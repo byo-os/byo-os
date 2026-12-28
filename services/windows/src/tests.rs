@@ -2767,6 +2767,12 @@ fn title_bars_across_the_frame() {
         out[at..].split(" height=").next().unwrap().to_owned()
     };
     assert!(!bar(&out).contains("skin-titlebar"));
+    // It comes and goes with the theme.
+    let out = t.send(&format!("+appearance settings:look {SQUARES} {sizes}"));
+    has(&out, "-view app_-a-wide");
+    let theme = format!("{SQUARES} titlebar-shape=wide {sizes}");
+    let out = t.send(&format!("+appearance settings:look {theme}"));
+    has(&out, &format!("+view app_-a-wide class=\"{wide}"));
     // Without a frame, there is.
     let out = t.send(".maximize app:a");
     has(

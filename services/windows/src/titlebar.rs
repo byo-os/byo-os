@@ -495,6 +495,7 @@ impl Window {
             parts.extend(self.grips().iter().map(|(name, _)| *name));
         }
         parts.extend(self.marks().iter().map(|(name, _)| *name));
+        parts.extend(self.wide_back().map(|_| "wide"));
         parts
     }
 
@@ -511,6 +512,11 @@ impl Window {
         }
         if self.is_wrapped() {
             self.wrap_again(em)?;
+        }
+        if let Some(back) = self.wide_back() {
+            em.patch_with("view", &part("line"), &[], |em| {
+                em.upsert("view", &part("wide"), &back)
+            })?;
         }
         if self.is_sheet() {
             self.draw_controls(em)?;
