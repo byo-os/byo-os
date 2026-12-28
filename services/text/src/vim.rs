@@ -440,9 +440,17 @@ impl Vim {
     pub fn block(&self, e: &Editor, seat: &str) -> Option<usize> {
         match self.mode {
             Mode::Insert => None,
-            _ if self.is_visual() => Some(self.cursor),
+            // Something else may have changed the text or the selection, such as the menu.
+            _ if self.is_visual() && self.is_as_made(e, seat) => Some(self.cursor),
             _ => e.seats.get(seat).map(|s| s.head),
         }
+    }
+
+    /// Whether what is selected is still what visual mode has selected
+    fn is_as_made(&self, e: &Editor, seat: &str) -> bool {
+        let range = e.seats.get(seat).map(|s| s.range());
+        let mut ends = [self.anchor, self.cursor].into_iter();
+        self.made.is_some() && self.made == range && ends.all(|i| e.text().is_char_boundary(i))
     }
 
     /// See whether the pointer has selected something, or the text isn't what it was.
@@ -451,7 +459,7 @@ impl Vim {
         if self.is_inserting() {
             return;
         }
-        if self.is_visual() && self.made.as_ref() == Some(&range) {
+        if self.is_visual() && self.is_as_made(e, seat) {
             return;
         }
         if range.is_empty() {
@@ -1390,6 +1398,9 @@ impl Vim {
         let Some(register) = register.filter(|r| !r.text.is_empty()) else {
             return;
         };
+        if e.is_read_only {
+            return;
+        }
         let text = register.text.repeat(count);
         if register.is_lines && !e.is_multiline {
             e.edit(seat, beside..beside, text.trim_end_matches('\n'));
@@ -1691,6 +1702,20 @@ mod tests {
     #[track_caller]
     fn check(before: &str, keys: &str, after: &str) {
         Test::new(before).keys(keys, after);
+    }
+
+    #[test]
+    fn a_text_that_others_change() {
+        let mut t = Test::new("|ab\u{e9}");
+        t.keys("vl", "a|b\u{e9}");
+        // Such as Cut in the menu
+        t.editor.insert("a", "", 0, 0);
+        assert_eq!(t.vim.block(&t.editor, "a"), Some(0));
+        t.vim.sync(&mut t.editor, "a");
+        assert!(!t.vim.is_visual());
+        let mut t = Test::new("|abc");
+        t.editor.is_read_only = true;
+        t.keys("yyp", "|abc");
     }
 
     #[test]

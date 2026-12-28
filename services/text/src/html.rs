@@ -16,8 +16,7 @@ const TAGS: [(u8, &str); 5] = [
 
 fn escape(text: &str) -> String {
     let text = text.replace('&', "&amp;").replace('<', "&lt;");
-    let text = text.replace('>', "&gt;").replace('"', "&quot;");
-    text.replace("  ", " &nbsp;")
+    text.replace('>', "&gt;").replace('"', "&quot;")
 }
 
 /// A part of a text as HTML
@@ -58,6 +57,8 @@ pub fn write(text: &str, runs: &Runs, range: Range<usize>) -> String {
             Block::Plain => "p",
         };
         write!(out, "<{tag}>").ok();
+        // One can't see spaces at the start in HTML, and several are like one, but not in `pre`.
+        let mut is_after_space = block != Block::Code;
         for (part, look) in runs.within(start..end) {
             let tags = TAGS.iter().filter(|(style, _)| look.styles & style != 0);
             let tags: Vec<&str> = tags.map(|(_, tag)| *tag).collect();
@@ -65,7 +66,13 @@ pub fn write(text: &str, runs: &Runs, range: Range<usize>) -> String {
                 write!(out, "<a href=\"{}\">", escape(link)).ok();
             }
             out.extend(tags.iter().map(|t| format!("<{t}>")));
-            out.push_str(&escape(&text[part]));
+            for c in text[part].chars() {
+                match c {
+                    ' ' if is_after_space => out.push_str("&nbsp;"),
+                    c => out.push_str(&escape(c.encode_utf8(&mut [0; 4]))),
+                }
+                is_after_space = c == ' ' && block != Block::Code;
+            }
             out.extend(tags.iter().rev().map(|t| format!("</{t}>")));
             if look.link.is_some() {
                 out.push_str("</a>");
@@ -401,6 +408,17 @@ mod tests {
         let runs = Runs::parse(text, spans, paragraphs);
         let html = write(text, &runs, 0..text.len());
         check(&html, text, spans, paragraphs);
+        // Spaces stay as they are.
+        for (text, paragraphs) in [
+            (" two", ""),
+            (" ", ""),
+            ("a   b", ""),
+            ("  a\n  b", ""),
+            ("if x:\n    y", "0 code, 1 code"),
+        ] {
+            let runs = Runs::parse(text, "", paragraphs);
+            check(&write(text, &runs, 0..text.len()), text, "", paragraphs);
+        }
         // A part of one paragraph doesn't take along what kind that is.
         assert_eq!(
             write(text, &runs, 1..3),

@@ -4,13 +4,13 @@
 //! its own. Positions are byte offsets, always between characters as people
 //! see them (grapheme clusters).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::ops::Range;
 
 use byo_kit::diff;
 
 use crate::html::{self, Pasted};
-use crate::rich::{Block, Look, Run, Runs, clean_link};
+use crate::rich::{self, Block, Look, Run, Runs, clean_link};
 use unicode_segmentation::{GraphemeCursor, UnicodeSegmentation};
 
 /// How many edits can be undone, by all seats together.
@@ -365,12 +365,34 @@ impl Editor {
 
     // -- styles ---------------------------------------------------------------
 
+    /// How the text in a range looks, with line breaks as parts of their own
+    fn parts(&self, range: Range<usize>) -> Vec<(Range<usize>, Look)> {
+        let mut parts = Vec::new();
+        for (part, look) in self.runs.within(range) {
+            let mut at = part.start;
+            for line in self.text[part].split_inclusive('\n') {
+                let letters = at + line.trim_end_matches('\n').len();
+                let end = at + line.len();
+                let new = [at..letters, letters..end].into_iter();
+                parts.extend(new.filter(|p| !p.is_empty()).map(|p| (p, look.clone())));
+                at = end;
+            }
+        }
+        parts
+    }
+
+    fn is_line_break(&self, at: usize) -> bool {
+        self.text.as_bytes()[at] == b'\n'
+    }
+
     /// How letters look that a seat types now
     pub fn look(&self, seat: &str) -> Look {
         let range = self.seats.get(seat).map_or(0..0, Selection::range);
         if !range.is_empty() {
             // What all of them have
-            let mut all = self.runs.within(range).into_iter().map(|(_, look)| look);
+            let all = self.parts(range).into_iter();
+            let letters = all.filter(|(part, _)| !self.is_line_break(part.start));
+            let mut all = letters.map(|(_, look)| look);
             let first = all.next().unwrap_or_default();
             return all.fold(first, |a, b| Look {
                 styles: a.styles & b.styles,
@@ -429,14 +451,15 @@ impl Editor {
             self.pending.insert(seat.to_owned(), (range.start, look));
             return;
         }
-        let new = self.runs.within(range.clone()).into_iter();
+        let new = self.parts(range.clone()).into_iter();
         let new = new.map(|(part, mut look)| {
-            if self.text.as_bytes()[part.start] != b'\n' {
+            if !self.is_line_break(part.start) {
                 change(&mut look);
             }
             (part.len(), look)
         });
-        let new: Vec<Run> = new.collect();
+        let mut new: Vec<Run> = new.collect();
+        rich::merge(&mut new);
         let old = self.runs.replace(range.clone(), &new);
         if old == new {
             return;
@@ -770,6 +793,8 @@ impl Editor {
             && last.seat == seat
             && last.kind == Kind::Do
             && !last.reverted
+            // Something that was redone has to stay as long as what it stands for.
+            && last.reverts.is_none()
             && removed.is_empty()
             && last.at + last.inserted.len() == range.start
             && !last.inserted.is_empty()
@@ -843,6 +868,9 @@ impl Editor {
     }
 
     fn revert_group(&mut self, seat: &str, kind: Kind) {
+        if self.is_read_only {
+            return;
+        }
         let group = self.last_group(seat, kind);
         while self.revert(seat, kind) && group.is_some() && self.last_group(seat, kind) == group {}
     }
@@ -859,12 +887,17 @@ impl Editor {
 
         let mut at = edit.at;
         let after = &self.history[index + 1..];
+        // An edit that was reverted since hasn't moved anything, and neither has what reverted it. If that was
+        // reverted as well, the first one counts again.
+        let mut void = HashSet::new();
+        for later in after.iter().rev().filter(|e| e.reverts.is_some()) {
+            let reverted = after.iter().find(|e| Some(e.id) == later.reverts);
+            if let Some(reverted) = reverted.filter(|_| !void.contains(&later.id)) {
+                void.extend([later.id, reverted.id]);
+            }
+        }
         for later in after {
-            // An edit that was reverted since hasn't moved anything, and neither has
-            // what reverted it.
-            let reverted = |other: &Edit| other.reverts == Some(later.id);
-            let reverts = |other: &Edit| later.reverts == Some(other.id);
-            if after.iter().any(|o| reverted(o) || reverts(o)) {
+            if void.contains(&later.id) {
                 continue;
             }
             if later.at + later.removed.len() <= at {
@@ -942,6 +975,42 @@ mod tests {
 
     fn head(editor: &Editor, seat: &str) -> usize {
         editor.seats[seat].head
+    }
+
+    #[test]
+    fn undo_after_someone_else_has_redone() {
+        let mut e = editor("");
+        e.insert("a", "world", 0, 0);
+        e.put_caret("b", 0, false);
+        e.insert("b", "hello ", 0, 0);
+        e.undo("b");
+        e.redo("b");
+        assert_eq!(e.text(), "hello world");
+        e.undo("a");
+        assert_eq!(e.text(), "hello ");
+        e.redo("a");
+        assert_eq!(e.text(), "hello world");
+        // What people can't change stays also with this.
+        e.is_read_only = true;
+        e.undo("a");
+        assert_eq!(e.text(), "hello world");
+    }
+
+    #[test]
+    fn styles_of_several_paragraphs() {
+        let mut e = Editor::new("", true);
+        e.is_rich = true;
+        e.set_rich_text("one\ntwo", "0-3 bold", "");
+        e.put_caret("a", 0, false);
+        e.put_caret("a", 7, true);
+        let bold = |e: &Editor| (e.look("a").styles & rich::BOLD != 0, e.styles().0);
+        assert!(!bold(&e).0);
+        e.toggle("a", rich::BOLD);
+        assert_eq!(bold(&e), (true, "0-3 bold, 4-7 bold".into()));
+        e.toggle("a", rich::BOLD);
+        assert_eq!(bold(&e), (false, String::new()));
+        e.undo("a");
+        assert!(bold(&e).0);
     }
 
     #[test]

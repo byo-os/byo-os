@@ -631,7 +631,8 @@ impl Daemon {
         field.search = sign;
         field.set_props(props);
         field.set_keys(self.keys);
-        Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))
+        Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))?;
+        self.save(id)
     }
 
     /// What an input method may want to know about the text and where it is.

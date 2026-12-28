@@ -119,6 +119,17 @@ impl Default for Runs {
     }
 }
 
+/// Those next to each other that look the same become one.
+pub fn merge(runs: &mut Vec<Run>) {
+    runs.dedup_by(|b, a| {
+        let is_same = a.1 == b.1;
+        if is_same {
+            a.0 += b.0;
+        }
+        is_same
+    });
+}
+
 impl Runs {
     pub fn plain(len: usize) -> Self {
         Self(vec![(len + 1, Look::default())])
@@ -149,13 +160,7 @@ impl Runs {
         let end = self.split(range.end);
         let new = new.iter().filter(|(len, _)| *len > 0).cloned();
         let old = self.0.splice(start..end, new).collect();
-        self.0.dedup_by(|b, a| {
-            let is_same = a.1 == b.1;
-            if is_same {
-                a.0 += b.0;
-            }
-            is_same
-        });
+        merge(&mut self.0);
         old
     }
 

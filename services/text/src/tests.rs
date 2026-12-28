@@ -1011,3 +1011,18 @@ fn search_fields_have_a_sign_in_some_themes() {
     has(&out, "-icon app_-f-sign");
     has_not(&out, "pr-6.5");
 }
+
+#[test]
+fn fields_that_become_passwords_arent_saved() {
+    let mut t = Test::new("");
+    has(&t.event("textinput", "text=hunter2"), "+state app_-f-state");
+    let out = t.send("?expand 1 app:f kind=text-field purpose=password");
+    has(&out, "-state app_-f-state");
+    has_not(&t.event("textinput", "text=x"), "+state");
+}
+
+#[test]
+fn rich_fields_only_say_what_has_changed() {
+    let mut t = Test::new("multiline rich value=x");
+    has_not(&t.event("blur", ""), "!change");
+}

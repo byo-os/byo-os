@@ -166,7 +166,7 @@ impl Field {
             search: None,
             has_sign: false,
             prefix: id_prefix(id),
-            committed: editor.text().to_owned(),
+            committed: editor.snapshot(),
             value: prop(props, "value").map(str::to_owned),
             editor,
             props: Vec::new(),
@@ -214,6 +214,8 @@ impl Field {
             }
         }
         field.touched = true;
+        // There is an object for it.
+        field.saved = vec![Prop::val("for", id)];
         field
     }
 
@@ -223,12 +225,13 @@ impl Field {
     }
 
     /// Props with all that the app doesn't know, if they have changed. Passwords aren't
-    /// saved. What was saved has to go if there are none, as the text is too long by now.
+    /// saved. What was saved has to go if there are none, such as if the text is too long by now.
     pub fn unsaved(&mut self, id: &str) -> Option<&[Prop]> {
-        if !self.touched || self.is_secret() {
+        if !self.touched {
             return None;
         }
-        if self.editor.text().len() > MAX_SAVED {
+        // It can become a password later.
+        if self.is_secret() || self.editor.text().len() > MAX_SAVED {
             let had_some = !std::mem::take(&mut self.saved).is_empty();
             return had_some.then_some(&[]);
         }
