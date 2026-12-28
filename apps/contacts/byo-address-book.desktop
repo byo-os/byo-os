@@ -5,6 +5,7 @@ GenericName=Address Book
 Comment=Addresses, phone numbers, and birthdays
 Keywords=contact;address;phone;mail;people;vcard;birthday;
 Icon=org.byo.Contacts
+X-BYO-Accent=#a16207
 Exec=byo-address-book %U
 Categories=Office;ContactManagement;
 MimeType=text/vcard;text/x-vcard;x-scheme-handler/byo-contacts;

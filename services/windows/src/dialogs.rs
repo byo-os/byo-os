@@ -68,10 +68,55 @@ impl Daemon {
             None => (parent.and_then(|p| self.windows.get(p)))
                 .map_or(String::new(), |w| w.title.clone()),
         });
+        let accent = self.accent_for(id);
         if let Some(window) = self.windows.get_mut(id) {
+            window.accent = accent;
             window.app_icon = icon;
             window.app_name = name.unwrap_or_default();
         }
+    }
+
+    /// The accent color of a window: its own, that of the window that it belongs to, or that of its app
+    fn accent_for(&self, id: &str) -> Option<String> {
+        let mut id = id;
+        // It could be its own parent.
+        for _ in 0..4 {
+            let window = self.windows.get(id)?;
+            if window.own_accent.is_some() {
+                return window.own_accent.clone();
+            }
+            match window.parent.as_deref() {
+                Some(parent) if self.windows.contains_key(parent) => id = parent,
+                _ => break,
+            }
+        }
+        let accent = text(self.app_of(id)?, "accent");
+        (!accent.is_empty()).then(|| accent.to_owned())
+    }
+
+    /// That of something next to the windows of an app, such as a panel
+    pub(super) fn accent_near(&self, id: &str, parent: Option<&str>) -> Option<Prop> {
+        let window = parent.and_then(|p| self.windows.get(p)).or_else(|| {
+            let (client, _) = id.split_once(':')?;
+            let is_ours = |w: &&String| w.split_once(':').is_some_and(|(c, _)| c == client);
+            self.windows.get(self.stack.iter().rev().find(is_ours)?)
+        });
+        window?.accent_prop()
+    }
+
+    /// The accent colors of apps may be others now.
+    pub(super) fn read_accents(&mut self) -> io::Result<()> {
+        for id in self.stack.clone() {
+            let accent = self.accent_for(&id);
+            let Some(window) = self.windows.get_mut(&id).filter(|w| w.accent != accent) else {
+                continue;
+            };
+            window.accent = accent;
+            let new = window.accent_prop().unwrap_or(Prop::remove("accent"));
+            let root = format!("{}-root", window.prefix);
+            Emitter::new(&mut self.out).frame(|em| em.patch("view", &root, &[new]))?;
+        }
+        Ok(())
     }
 
     /// The icons of apps may be others now.

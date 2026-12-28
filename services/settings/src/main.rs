@@ -115,6 +115,32 @@ struct Settings {
     listed_from: Option<u64>,
 }
 
+/// Whether apps have their own accent colors: `on`, `off` or `auto`. In `appearance`, it is a flag.
+const APP_ACCENTS: &str = "app-accents";
+/// Whether icons in toolbars keep their colors (`own`) or have the accent color (`accent`), or `auto`
+const ICON_COLORS: &str = "icon-colors";
+
+/// Say what `auto` means for these two: without an accent color that someone has chosen, everything has its own colors.
+/// `is_chosen` is what the theme knows about that, if it has accent colors.
+fn settle_accents(props: &mut Vec<Prop>, is_chosen: Option<bool>) {
+    let is_chosen = is_chosen
+        .unwrap_or_else(|| get(props, "accent").is_some_and(|accent| accent != "multicolor"));
+    let has_app_accents = match get(props, APP_ACCENTS) {
+        Some("on") => true,
+        Some("off") => false,
+        _ => !is_chosen,
+    };
+    let icons = match get(props, ICON_COLORS) {
+        Some("own") => "own",
+        Some("accent") => "accent",
+        _ if is_chosen => "accent",
+        _ => "own",
+    };
+    props.retain(|p| ![APP_ACCENTS, ICON_COLORS].contains(&p.key()));
+    props.extend(has_app_accents.then(|| flag(APP_ACCENTS)));
+    props.push(val(ICON_COLORS, icons));
+}
+
 impl Wish {
     fn of(&self, name: &str) -> &str {
         get(&self.props, name).unwrap_or_default()
@@ -382,9 +408,16 @@ impl Settings {
             theme.listed_with(id, &accent, colors, saved)
         });
         let mut new: BTreeMap<_, _> = listed.chain(self.themes.standard()).collect();
+        let is_chosen = theme.as_ref().and_then(|t| t.has_chosen_accent(&accent));
+        settle_accents(props, is_chosen);
         match theme {
             Some(theme) => {
-                new.extend(theme.objects(&accent, get(props, "contrast") == Some("high")));
+                let has_contrast = get(props, "contrast") == Some("high");
+                new.extend(theme.objects(&accent, has_contrast));
+                if byo_kit::props::has(props, APP_ACCENTS) {
+                    let base = self.themes.get(&id).unwrap_or(&theme);
+                    new.extend(base.accent_objects(&theme, has_contrast));
+                }
                 theme.apply(props, own);
             }
             // Ours has no name. It also counts if the file isn't there any more.
@@ -729,6 +762,30 @@ mod tests {
     use byo::parser::parse;
 
     #[test]
+    fn whose_accent_color_counts() {
+        let settled = |props: &[Prop], is_chosen| {
+            let mut props = props.to_vec();
+            settle_accents(&mut props, is_chosen);
+            let has_app_accents = props.contains(&flag(APP_ACCENTS));
+            let icons = get(&props, ICON_COLORS).unwrap().to_owned();
+            assert!(props.iter().filter(|p| p.key() == APP_ACCENTS).count() < 2);
+            (has_app_accents, icons)
+        };
+        let (none, green) = (val("accent", "multicolor"), val("accent", "#22c55e"));
+        let is = |has_app_accents, icons: &str| (has_app_accents, icons.to_owned());
+        assert_eq!(settled(&[none.clone()], None), is(true, "own"));
+        assert_eq!(settled(&[green.clone()], None), is(false, "accent"));
+        // A theme knows it better.
+        assert_eq!(settled(&[green.clone()], Some(false)), is(true, "own"));
+        assert_eq!(settled(&[none.clone()], Some(true)), is(false, "accent"));
+        // All else can be wanted, too.
+        let own = [green, val(APP_ACCENTS, "on"), val(ICON_COLORS, "own")];
+        assert_eq!(settled(&own, None), is(true, "own"));
+        let other = [none, val(APP_ACCENTS, "off"), val(ICON_COLORS, "accent")];
+        assert_eq!(settled(&other, None), is(false, "accent"));
+    }
+
+    #[test]
     fn everyone_hears_about_what_they_asked_for() {
         let folder = std::env::temp_dir().join(format!("byo-settings-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
@@ -1001,7 +1058,7 @@ mod tests {
             &out,
             "+appearance look accent=\"#000080\" color-scheme=light",
         );
-        has(&out, "theme=old titlebars=always");
+        has(&out, "theme=old icon-colors=accent titlebars=always");
         let out = send(set(".set settings:look titlebars=auto"));
         has(&out, "titlebars=auto");
         // In these, nobody has chosen anything.

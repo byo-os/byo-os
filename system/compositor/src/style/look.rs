@@ -17,6 +17,8 @@ use crate::props::types::parse_f32;
 pub struct SkinProps {
     pub name: Option<String>,
     pub class: Option<String>,
+    /// Only for apps with that accent color, as in a palette
+    pub for_accent: Option<String>,
     // Files with an image instead of the background, for displays of these densities. See `images.rs`.
     pub image: Option<String>,
     pub image_2x: Option<String>,
@@ -115,16 +117,44 @@ impl Palette {
     }
 }
 
+/// All colors that a theme has for one accent color
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Accent {
+    /// The one that stands for it, in Oklab, where distances are as people see them
+    color: Oklaba,
+    dark: Palette,
+    light: Palette,
+    /// Those that are different with it, and their images
+    skins: HashMap<String, String>,
+    images: HashMap<String, Arc<SkinImage>>,
+}
+
+impl Accent {
+    pub fn palette(&self, is_light: bool) -> &Palette {
+        match is_light {
+            true => &self.light,
+            false => &self.dark,
+        }
+    }
+}
+
+/// How different two accent colors are. The hue counts most, as each theme has its own idea of how dark they are.
+fn distance(a: Oklaba, b: Oklaba) -> f32 {
+    (a.a - b.a).hypot(a.b - b.b) + 0.1 * (a.lightness - b.lightness).abs()
+}
+
 /// All skins and palettes that there are
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Look {
     skins: HashMap<String, String>,
     dark: Palette,
     light: Palette,
+    /// Palettes for apps that have such an accent color, see `for-accent`
+    pub accents: Vec<Accent>,
     /// If it only knows one of them, everything has that color scheme.
     pub is_light: Option<bool>,
     /// The images of skins that have one
-    pub images: HashMap<String, Arc<SkinImage>>,
+    images: HashMap<String, Arc<SkinImage>>,
 }
 
 impl Look {
@@ -141,6 +171,10 @@ impl Look {
                 Some("light") => (false, true),
                 _ => (true, true),
             };
+            if let Some(color) = palette.get("for-accent") {
+                look.add_accent(color, palette, is_dark, is_light);
+                continue;
+            }
             if is_dark {
                 look.dark.add(palette);
             }
@@ -152,12 +186,66 @@ impl Look {
         }
         look.is_light = (has_dark != has_light).then_some(has_light);
         for skin in skins {
-            if let Some(name) = &skin.name {
-                let class = skin.class.clone().unwrap_or_default();
-                look.skins.insert(name.clone(), class);
+            let Some(name) = &skin.name else {
+                continue;
+            };
+            let class = skin.class.clone().unwrap_or_default();
+            let skins = match skin.for_accent.as_deref() {
+                Some(color) => look.accent_for(color).map(|a| &mut a.skins),
+                None => Some(&mut look.skins),
+            };
+            if let Some(skins) = skins {
+                skins.insert(name.clone(), class);
             }
         }
         look
+    }
+
+    /// The images of all skins, as [`Files::read`](super::images::Files::read) finds them
+    pub fn add_images(&mut self, found: Vec<(&SkinProps, Arc<SkinImage>)>) {
+        for (skin, image) in found {
+            let images = match skin.for_accent.as_deref() {
+                Some(color) => self.accent_for(color).map(|a| &mut a.images),
+                None => Some(&mut self.images),
+            };
+            if let Some((images, name)) = images.zip(skin.name.clone()) {
+                images.insert(name, image);
+            }
+        }
+    }
+
+    fn accent_for(&mut self, color: &str) -> Option<&mut Accent> {
+        let color = Oklaba::from(parse_color(color)?);
+        self.accents.iter_mut().find(|a| a.color == color)
+    }
+
+    fn add_accent(&mut self, color: &str, palette: &PaletteProps, is_dark: bool, is_light: bool) {
+        let Some(color) = parse_color(color).map(Oklaba::from) else {
+            return;
+        };
+        let known = self.accents.iter().position(|a| a.color == color);
+        let at = known.unwrap_or_else(|| {
+            self.accents.push(Accent {
+                color,
+                ..Accent::default()
+            });
+            self.accents.len() - 1
+        });
+        if is_dark {
+            self.accents[at].dark.add(palette);
+        }
+        if is_light {
+            self.accents[at].light.add(palette);
+        }
+    }
+
+    /// Which of the accents is the most like a color
+    pub fn nearest(&self, color: Color) -> Option<usize> {
+        let color = Oklaba::from(color);
+        let all = self.accents.iter().enumerate();
+        let nearest = all
+            .min_by(|(_, a), (_, b)| distance(a.color, color).total_cmp(&distance(b.color, color)));
+        nearest.map(|(i, _)| i)
     }
 
     pub fn palette(&self, is_light: bool) -> &Palette {
@@ -167,10 +255,20 @@ impl Look {
         }
     }
 
-    /// The classes that a skin stands for
-    pub fn skin(&self, name: &str) -> &str {
-        let own = self.skins.get(name).map(String::as_str);
-        own.unwrap_or_else(|| skins::usual(name))
+    /// The classes that a skin stands for, with one of the accents or without
+    pub fn skin(&self, name: &str, accent: Option<usize>) -> &str {
+        let of_accent = accent.and_then(|i| self.accents.get(i)?.skins.get(name));
+        let own = of_accent.or_else(|| self.skins.get(name));
+        own.map_or_else(|| skins::usual(name), String::as_str)
+    }
+
+    /// Its image. If an accent has the skin without one, there is none.
+    pub fn image(&self, name: &str, accent: Option<usize>) -> Option<&Arc<SkinImage>> {
+        let accent = accent.and_then(|i| self.accents.get(i));
+        match accent.filter(|a| a.skins.contains_key(name)) {
+            Some(accent) => accent.images.get(name),
+            None => self.images.get(name),
+        }
     }
 }
 
@@ -204,6 +302,32 @@ mod tests {
     }
 
     #[test]
+    fn the_nearest_accent() {
+        let one = |color, scheme, surface| {
+            palette(&[
+                ("for-accent", color),
+                ("color-scheme", scheme),
+                ("surface", surface),
+            ])
+        };
+        let all = [
+            palette(&[("surface", "#ffffff")]),
+            one("#386a20", "light", "#f7fbf2"),
+            one("#386a20", "dark", "#101510"),
+            one("#8f4c38", "light", "#fff8f6"),
+        ];
+        let look = Look::new(all.iter(), std::iter::empty());
+        assert_eq!(look.accents.len(), 2);
+        assert_eq!(look.is_light, None, "only the first one is for everyone");
+        let nearest = |color| look.nearest(parse_color(color).unwrap());
+        assert_eq!((nearest("#22c55e"), nearest("#ef4444")), (Some(0), Some(1)));
+        let surface = |is_light| look.accents[0].palette(is_light).color("surface");
+        assert_eq!(surface(true), parse_color("#f7fbf2"));
+        assert_eq!(surface(false), parse_color("#101510"));
+        assert_eq!(Look::default().nearest(Color::WHITE), None);
+    }
+
+    #[test]
     fn palettes_for_one_scheme() {
         let light = palette(&[("color-scheme", "light")]);
         let look = Look::new([&light].into_iter(), std::iter::empty());
@@ -219,8 +343,19 @@ mod tests {
             ..SkinProps::default()
         };
         let look = Look::new(std::iter::empty(), [&skin].into_iter());
-        assert_eq!(look.skin("button"), "bg-red-500");
-        assert_eq!(look.skin("menu"), skins::usual("menu"));
-        assert_eq!(look.skin("nothing"), "");
+        assert_eq!(look.skin("button", None), "bg-red-500");
+        assert_eq!(look.skin("menu", None), skins::usual("menu"));
+        assert_eq!(look.skin("nothing", None), "");
+        // An accent can have others.
+        let red = palette(&[("for-accent", "#ff0000")]);
+        let own = SkinProps {
+            class: Some("bg-accent".into()),
+            for_accent: Some("#ff0000".into()),
+            ..skin.clone()
+        };
+        let look = Look::new([&red].into_iter(), [&own, &skin].into_iter());
+        assert_eq!(look.skin("button", None), "bg-red-500");
+        assert_eq!(look.skin("button", Some(0)), "bg-accent");
+        assert_eq!(look.skin("menu", Some(0)), skins::usual("menu"));
     }
 }

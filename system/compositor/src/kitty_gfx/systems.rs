@@ -15,6 +15,7 @@ use crate::buffer::memory::Memory;
 use crate::hdr::picture;
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
+use crate::style::legible;
 
 /// The largest file that an image can come from.
 const MAX_FILE: u64 = 1024 * 1024 * 1024;
@@ -317,6 +318,8 @@ fn handle_transmit(
         }
         return;
     }
+    let mut bevy_image = bevy_image;
+    bevy_image.asset_usage = legible::usages(img_width, img_height);
     let handle = images.add(bevy_image);
 
     debug!("stored image id={id} ({img_width}x{img_height})");

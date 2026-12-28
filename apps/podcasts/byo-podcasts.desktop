@@ -5,6 +5,7 @@ GenericName=Podcasts and Audiobooks
 Comment=Listen to podcasts and audiobooks
 Keywords=podcast;episode;audiobook;book;listen;audio;radio;show;
 Icon=org.byo.Podcasts
+X-BYO-Accent=#a855f7
 Exec=byo-podcasts %U
 Categories=AudioVideo;Audio;
 MimeType=audio/x-m4b;x-scheme-handler/podcast;x-scheme-handler/itpc;

@@ -5,6 +5,7 @@ GenericName=Weather Forecast
 Comment=Forecasts for your places
 Keywords=weather;forecast;rain;sun;temperature;wind;
 Icon=org.byo.Weather
+X-BYO-Accent=#0284c7
 Exec=byo-forecast %u
 Categories=Utility;
 MimeType=x-scheme-handler/byo-weather;

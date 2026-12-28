@@ -133,7 +133,7 @@ enum Place {
     Bar(usize),
 }
 
-const OBSERVED: [&str; 7] = [
+const OBSERVED: [&str; 8] = [
     "screen",
     "reserve",
     "popup",
@@ -141,6 +141,7 @@ const OBSERVED: [&str; 7] = [
     "menu-item",
     "key-bindings",
     "appearance",
+    "window-info",
 ];
 
 struct Popups {
@@ -186,6 +187,24 @@ impl Popups {
         let mut page = Page::new(());
         draw::frame(&mut page);
         page.send(&self.out);
+    }
+
+    /// The accent color of the window that a menu is about, or else that of what it opens at
+    fn accent_of(&self, popup: &Popup) -> Option<Prop> {
+        let client = |id: &str| id.split_once(':').map(|(client, _)| client.to_owned());
+        let named = popup.window.as_deref();
+        let own = client(&popup.id);
+        let mut windows = self.tree.objects_of_type("window-info");
+        windows.retain(|w| match named {
+            Some(window) => text(w, "window") == window,
+            None => client(text(w, "window")) == own,
+        });
+        let window = windows.iter().find(|w| is(w, "active")).or(windows.first());
+        if let Some(window) = window {
+            let accent = Some(text(window, "accent")).filter(|a| !a.is_empty())?;
+            return Some(val("accent", accent));
+        }
+        Some(val("accent-from", popup.at.clone()?))
     }
 
     /// Whether what opens below a `select` is a list, instead of a menu

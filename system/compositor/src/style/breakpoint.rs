@@ -5,7 +5,8 @@
 //! frame after that. Only which steps are reached counts, so nothing happens for most sizes.
 //!
 //! In the same way, everything hears whether it is on a phone if not all is: from the closest view with `device`, or else
-//! from its screen. Then `phone:` and sizes for fingers count for it. See `DEVICES.md`.
+//! from its screen. Then `phone:` and sizes for fingers count for it. See `DEVICES.md`. The accent color is that of the
+//! closest view with `accent`, see `THEME.md`.
 
 use std::collections::HashMap;
 
@@ -13,11 +14,13 @@ use bevy::prelude::*;
 use bevy::window::RequestRedraw;
 use byo::screens;
 
+use crate::id_map::IdMap;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
 use crate::props::view::ViewProps;
 use crate::render::layer::LayerRender;
 use crate::screens::{Screen, Screens};
+use crate::style::color::parse_color;
 use crate::tree::ByoNode;
 
 /// The same as in Tailwind
@@ -45,13 +48,15 @@ const CONTAINER: [(&str, f32); 13] = [
     ("@7xl", 1280.0),
 ];
 
-/// How many steps the window and the container around something reach, and what it is on
+/// How many steps the window and the container around something reach, what it is on, and its accent color
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct Widths {
+pub struct Around {
     window: u8,
     container: u8,
     /// Whether that is a phone, if it is something else than the main screen
     pub is_phone: Option<bool>,
+    /// The accent color of those that have one of their own
+    pub accent: Option<[u8; 3]>,
 }
 
 fn reached(steps: &[(&str, f32)], width: f32) -> u8 {
@@ -59,12 +64,20 @@ fn reached(steps: &[(&str, f32)], width: f32) -> u8 {
     steps.iter().take_while(|s| width + 0.01 >= s.1).count() as u8
 }
 
-impl Widths {
+impl Around {
+    pub const NOTHING: Self = Self {
+        window: 0,
+        container: 0,
+        is_phone: None,
+        accent: None,
+    };
+
     fn of(width: f32) -> Self {
         Self {
             window: reached(&WINDOW, width),
             container: reached(&CONTAINER, width),
             is_phone: None,
+            accent: None,
         }
     }
 
@@ -104,18 +117,18 @@ fn kind(props: &ViewProps) -> Kind {
 #[derive(Resource, Default)]
 pub struct Breakpoints {
     /// The main one
-    screen: Widths,
+    screen: Around,
     /// Those of the others, by ID
-    others: HashMap<String, Widths>,
+    others: HashMap<String, Around>,
     /// Whether the main one is that of a phone, as in the theme
     is_main_phone: bool,
     /// The steps that those which measure have reached
-    measured: HashMap<Entity, Widths>,
+    measured: HashMap<Entity, Around>,
     /// Those for which that has changed
     changed: Vec<Entity>,
     is_other_screen: bool,
     /// What there is for those that are inside of a view, unless it is as for the whole screen
-    insides: HashMap<Entity, Widths>,
+    insides: HashMap<Entity, Around>,
 }
 
 impl Breakpoints {
@@ -125,10 +138,10 @@ impl Breakpoints {
             return;
         };
         let is_main_phone = main.is_phone();
-        let screen = Widths::of(main.width());
-        let of = |s: &Screen| Widths {
+        let screen = Around::of(main.width());
+        let of = |s: &Screen| Around {
             is_phone: (s.is_phone() != is_main_phone).then_some(!is_main_phone),
-            ..Widths::of(s.width())
+            ..Around::of(s.width())
         };
         let others = screens.iter().skip(1);
         let others: HashMap<_, _> = others.map(|s| (s.id.clone(), of(s))).collect();
@@ -143,7 +156,7 @@ impl Breakpoints {
     }
 
     /// What there is for something at the top level
-    fn on_screen(&self, node: Option<&ByoNode>) -> Widths {
+    fn on_screen(&self, node: Option<&ByoNode>) -> Around {
         let id = node.and_then(|n| n.screen.as_deref());
         let id = id.map(|id| id.split_once(':').map_or(id, |(_, id)| id));
         let found = id.and_then(|id| self.others.get(id));
@@ -151,18 +164,31 @@ impl Breakpoints {
     }
 
     /// What there is for a view itself: it may say what it is on.
-    fn own(&self, props: &ViewProps, around: Widths) -> Widths {
+    fn own(&self, props: &ViewProps, ids: Option<&IdMap>, around: Around) -> Around {
+        let mut around = around;
+        let from = props.accent_from.as_deref();
+        let from = from.and_then(|id| self.insides.get(&ids?.get_entity(id)?));
+        if let Some(from) = from {
+            around.accent = from.accent;
+        }
+        if let Some(accent) = props.accent.as_deref() {
+            // Anything else, such as `usual`, is the one of the theme.
+            around.accent = parse_color(accent).map(|c| {
+                let color = c.to_srgba().to_u8_array();
+                [color[0], color[1], color[2]]
+            });
+        }
         let Some(device) = props.device.as_deref().filter(|d| screens::is_device(d)) else {
             return around;
         };
         let is_phone = screens::is_phone(device);
-        Widths {
+        Around {
             is_phone: (is_phone != self.is_main_phone).then_some(is_phone),
             ..around
         }
     }
 
-    fn inside(&self, entity: Entity, props: &ViewProps, around: Widths) -> Widths {
+    fn inside(&self, entity: Entity, props: &ViewProps, around: Around) -> Around {
         let kind = kind(props);
         let own = self.measured.get(&entity).copied();
         let mut inside = around;
@@ -170,6 +196,7 @@ impl Breakpoints {
             // Until it has been laid out, it is as if there were a lot of space.
             inside = own.unwrap_or(around);
             inside.is_phone = around.is_phone;
+            inside.accent = around.accent;
         } else if kind.is_container {
             inside.container = own.unwrap_or(around).container;
         }
@@ -204,7 +231,7 @@ pub fn measure(
         if node.size.x <= 0.0 {
             continue;
         }
-        let new = Widths::of(node.size.x * node.inverse_scale_factor);
+        let new = Around::of(node.size.x * node.inverse_scale_factor);
         if breakpoints.measured.insert(entity, new) != Some(new) {
             breakpoints.changed.push(entity);
             redraw.write(RequestRedraw);
@@ -240,6 +267,7 @@ pub fn inherit(
     parents: Query<&ChildOf>,
     children: Query<&Children>,
     nodes: Query<&ByoNode>,
+    ids: Option<Res<IdMap>>,
     mut breakpoints: ResMut<Breakpoints>,
 ) {
     breakpoints.see(&screens);
@@ -251,7 +279,7 @@ pub fn inherit(
     let breakpoints = &mut *breakpoints;
     // What is in a layer is somewhere else, but is on the same device.
     let content = |entity| layers.get(entity).ok().map(|(_, layer)| layer.ui_root);
-    let mut stack: Vec<(Entity, Option<Widths>)> = Vec::new();
+    let mut stack: Vec<(Entity, Option<Around>)> = Vec::new();
     if std::mem::take(&mut breakpoints.is_other_screen) {
         breakpoints.insides.clear();
         stack.extend(all.iter().map(|e| (e, None)));
@@ -275,29 +303,31 @@ pub fn inherit(
                     let found = found
                         .unwrap_or_else(|| breakpoints.on_screen(nodes.get(root_of(layer)).ok()));
                     around.is_phone = found.is_phone;
+                    around.accent = found.accent;
                 }
                 around
             })
         });
         if let Ok(mut text) = texts.get_mut(entity) {
-            if text.widths != around {
-                text.widths = around;
+            if text.around != around {
+                text.around = around;
             }
             continue;
         }
         if let Ok(mut tty) = ttys.get_mut(entity)
-            && tty.widths.is_phone != around.is_phone
+            && (tty.around.is_phone, tty.around.accent) != (around.is_phone, around.accent)
         {
-            tty.widths.is_phone = around.is_phone;
+            tty.around.is_phone = around.is_phone;
+            tty.around.accent = around.accent;
         }
         let Ok(mut props) = views.get_mut(entity) else {
             // There can still be some in it.
             stack.extend(children_of(&children, entity).map(|c| (c, Some(around))));
             continue;
         };
-        let around = breakpoints.own(&props, around);
-        if props.widths != around {
-            props.widths = around;
+        let around = breakpoints.own(&props, ids.as_deref(), around);
+        if props.around != around {
+            props.around = around;
         }
         let new = breakpoints.inside(entity, &props, around);
         if breakpoints.insides.insert(entity, new) != Some(new) {
@@ -323,10 +353,10 @@ mod tests {
 
     #[test]
     fn steps() {
-        let widths = Widths {
+        let around = Around {
             window: reached(&WINDOW, 768.0),
             container: reached(&CONTAINER, 400.0),
-            is_phone: None,
+            ..Around::default()
         };
         for (variant, applies) in [
             ("sm", Some(true)),
@@ -340,7 +370,7 @@ mod tests {
             ("dark", None),
             ("max-dark", None),
         ] {
-            assert_eq!(widths.applies(variant), applies, "{variant}");
+            assert_eq!(around.applies(variant), applies, "{variant}");
         }
     }
 }

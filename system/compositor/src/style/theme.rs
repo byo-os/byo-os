@@ -7,6 +7,7 @@ use std::sync::Arc;
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
 
+use super::breakpoint::Around;
 use super::images::{Files, SkinImage};
 use super::look::{Look, Palette, PaletteProps, SkinProps};
 use super::palette::tailwind_color;
@@ -32,13 +33,17 @@ pub struct Theme {
     pub text_scale: f32,
     pub has_reduced_motion: bool,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
-    /// kind of device, see [`on`].
+    /// kind of device, see [`within`].
     pub is_phone: bool,
     /// How many pixels of the display one of ours has
     pub density: f32,
     pixel_fonts: PixelFonts,
     /// What someone's theme says, if there is one
     look: Option<Arc<Look>>,
+    /// Views can have an accent color of their own.
+    has_app_accents: bool,
+    /// Which of those of the theme that is
+    own_palette: Option<usize>,
 }
 
 /// When text has the `pixel-font` of a theme
@@ -66,6 +71,8 @@ const DEFAULT: Theme = Theme {
     density: 1.0,
     pixel_fonts: PixelFonts::Auto,
     look: None,
+    has_app_accents: false,
+    own_palette: None,
 };
 
 /// Classes are resolved in many places. There is only one appearance for all of them.
@@ -105,27 +112,32 @@ mod shared {
 #[cfg(test)]
 pub use shared::set;
 
-thread_local!(static ON_PHONE: Cell<Option<bool>> = const { Cell::new(None) });
+thread_local!(static AROUND: Cell<Around> = const { Cell::new(Around::NOTHING) });
 
-/// The appearance of what is looked at just now, see [`on`]
+/// The appearance of what is looked at just now, see [`within`]
 pub fn current() -> Theme {
     let mut theme = shared::current();
-    if let Some(is_phone) = ON_PHONE.get() {
+    let around = AROUND.get();
+    if let Some(is_phone) = around.is_phone {
         theme.is_phone = is_phone;
+    }
+    if let Some(accent) = around.accent {
+        theme.give_accent(accent);
     }
     theme
 }
 
-/// Until this is dropped, [`current`] is about something on a phone or not, whatever the main screen is.
-pub struct On(Option<bool>);
+/// Until this is dropped, [`current`] is about something with this around it: it can be on another kind of device than the
+/// main screen, and have an accent color of its own.
+pub struct Within(Around);
 
-pub fn on(is_phone: Option<bool>) -> On {
-    On(ON_PHONE.replace(is_phone))
+pub fn within(around: Around) -> Within {
+    Within(AROUND.replace(around))
 }
 
-impl Drop for On {
+impl Drop for Within {
     fn drop(&mut self) {
-        ON_PHONE.set(self.0);
+        AROUND.set(self.0);
     }
 }
 
@@ -159,7 +171,30 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 
 impl Theme {
     fn palette(&self) -> Option<&Palette> {
-        Some(self.look.as_deref()?.palette(self.is_light))
+        let look = self.look.as_deref()?;
+        Some(match self.own_palette {
+            Some(i) => look.accents.get(i)?.palette(self.is_light),
+            None => look.palette(self.is_light),
+        })
+    }
+
+    /// Have the accent color that an app wants. A theme with several has all that belongs to one of them, so the nearest of
+    /// those is meant.
+    fn give_accent(&mut self, accent: [u8; 3]) {
+        if !self.has_app_accents {
+            return;
+        }
+        let [r, g, b] = accent;
+        let accent = Color::srgb_u8(r, g, b);
+        match self.look.as_deref().map(|look| look.nearest(accent)) {
+            Some(Some(i)) => self.own_palette = Some(i),
+            // It has colors that would not fit to any other.
+            Some(None) if self.says("accent") => {}
+            _ => {
+                self.accent = accent;
+                self.has_usual_accent = false;
+            }
+        }
     }
 
     fn accent(&self) -> Color {
@@ -176,14 +211,14 @@ impl Theme {
     /// The classes that `skin-…` stands for
     pub fn skin(&self, name: &str) -> &str {
         match &self.look {
-            Some(look) => look.skin(name),
+            Some(look) => look.skin(name, self.own_palette),
             None => skins::usual(name),
         }
     }
 
     /// The image that a skin has instead of its background
     pub fn image(&self, name: &str) -> Option<&Arc<SkinImage>> {
-        self.look.as_ref()?.images.get(name)
+        self.look.as_ref()?.image(name, self.own_palette)
     }
 
     /// Whether someone's theme has this color itself
@@ -583,6 +618,8 @@ pub fn tell_theme(
 pub struct AppearanceProps {
     pub color_scheme: Option<String>,
     pub accent: Option<ByoColor>,
+    /// Apps have their own accent colors, as `accent` of their views says.
+    pub app_accents: bool,
     pub contrast: Option<String>,
     pub text_scale: Option<f32>,
     pub reduced_motion: bool,
@@ -621,6 +658,8 @@ impl Theme {
             has_reduced_motion: props.reduced_motion,
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             density,
+            has_app_accents: props.app_accents,
+            own_palette: None,
             pixel_fonts: match props.pixel_fonts.as_deref() {
                 Some("always") => PixelFonts::Always,
                 Some("never") => PixelFonts::Never,
@@ -666,7 +705,7 @@ pub fn update_theme(
         let has_any = !palettes.is_empty() || !skins.is_empty();
         let mut new = Look::new(sorted(palettes.iter()), sorted(skins.iter()));
         if let Some(images) = &mut pictures.0 {
-            new.images = pictures.1.read(sorted(skins.iter()), images);
+            new.add_images(pictures.1.read(sorted(skins.iter()), images));
         }
         *look = has_any.then(|| Arc::new(new));
     }

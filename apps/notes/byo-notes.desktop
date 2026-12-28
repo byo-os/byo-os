@@ -5,6 +5,7 @@ GenericName=Notes
 Comment=Write and organize notes
 Keywords=note;text;write;list;markdown;memo;
 Icon=org.byo.Notes
+X-BYO-Accent=#b77904
 Exec=byo-notes %F
 Categories=Office;Utility;
 MimeType=text/markdown;

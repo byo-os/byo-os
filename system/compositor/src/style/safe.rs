@@ -220,7 +220,7 @@ fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
     let mut area = around;
     if area != SafeArea::default() {
         let classes = props.class.as_deref().unwrap_or_default();
-        super::tailwind::applicable(classes, props.widths, |class| {
+        super::tailwind::applicable(classes, props.around, |class| {
             let Some(class) = Class::parse(class) else {
                 return;
             };

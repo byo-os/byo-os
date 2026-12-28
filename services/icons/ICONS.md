@@ -69,6 +69,9 @@ With `NudgeMonochrome`, symbols have the color of the text around them, also in 
 - Icons of other themes for one color, which have `symbolic` in their path, get the color of the text as well.
 - It is the color `fg`, which is another one inside of what says so with `inside-fg-…`. If an app has its own dark color behind an icon,
   it needs `class="text-white"`, as text does. The accent color doesn't change them.
+- Symbols in several colors keep them everywhere, but their blue becomes the color of the text around them where it is hard to see, such as in
+  a blue or purple row that is selected. The compositor does that, see `background-image-key` in
+  [`THEME.md`](../../system/compositor/THEME.md).
 - `?picture`, and programs that draw icons themselves, get a gray that can be seen on dark and light.
 
 ## Which there are

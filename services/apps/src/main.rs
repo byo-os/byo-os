@@ -128,6 +128,7 @@ fn props_of(app: &App) -> Vec<Prop> {
         ("types", &app.types.join(" ")),
         ("shares", &app.shares.join(" ")),
         ("app-id", &window),
+        ("accent", &app.accent),
     ];
     let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
     let mut props: Vec<Prop> = texts.map(|(key, text)| val(key, text.as_str())).collect();

@@ -264,7 +264,7 @@ fn pixels(val: Option<Val>) -> Option<f32> {
 impl Mark {
     fn new(range: Range<usize>, classes: &str, text: &TextProps) -> Self {
         let mut props = ViewProps {
-            widths: text.widths,
+            around: text.around,
             ink: text.ink,
             ..default()
         };

@@ -123,6 +123,7 @@ impl Spot {
 struct Around {
     /// What it is on, if that isn't clear otherwise
     device: Option<Prop>,
+    accent: Option<Prop>,
     order: i64,
     is_hidden: bool,
     /// It isn't known yet where it belongs.
@@ -311,6 +312,7 @@ impl Panel {
             None => length("bottom", around.screen - spot.bottom),
         });
         props.extend(spot.height.map(|h| length("height", h)));
+        props.extend(around.accent.clone());
         if self.on_phone {
             props.push(length("translate-y", self.lower));
             let away = format!("translate-y-[{}px]", spot.most.round());
@@ -646,6 +648,7 @@ impl Daemon {
         };
         Around {
             device,
+            accent: self.accent_near(&panel.id, panel.parent.as_deref()),
             order,
             is_hidden: is_bound && (!window.is_some_and(is_shown) || id.is_some_and(is_behind)),
             is_unseen: panel.is_waiting || !self.knows_screen(),

@@ -15,6 +15,11 @@ pub struct Tint {
     light: f32,
     /// How much more colorful it is
     chroma: f32,
+    accent: [u8; 3],
+}
+
+fn hex([r, g, b]: [u8; 3]) -> String {
+    format!("#{r:02x}{g:02x}{b:02x}")
 }
 
 impl Tint {
@@ -30,7 +35,18 @@ impl Tint {
             // An accent that is almost black or white shouldn't make all of an icon that.
             light: light.clamp(0.35, 0.85).ln() / old_light.ln(),
             chroma: chroma / old_a.hypot(old_b),
+            accent: rgb,
         })
+    }
+
+    /// What our blue becomes
+    pub fn name(self) -> String {
+        hex(self.accent)
+    }
+
+    /// Without a tint
+    pub fn usual() -> String {
+        hex(BLUE)
     }
 
     pub fn apply(self, rgba: &mut [u8]) {

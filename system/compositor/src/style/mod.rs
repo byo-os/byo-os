@@ -8,6 +8,7 @@ pub mod edges;
 pub mod gradient;
 pub mod images;
 pub mod ink;
+pub mod legible;
 pub mod look;
 pub mod palette;
 pub mod safe;
@@ -56,7 +57,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
     let mut r = ViewProps {
         safe: props.safe,
         ink: props.ink,
-        widths: props.widths,
+        around: props.around,
         ..ViewProps::default()
     };
     if let Some(ref class) = props.class {
@@ -445,7 +446,7 @@ fn node_values(r: &ViewProps) -> Values {
 
 /// Limit a value to the range that makes a difference to how a node looks.
 ///
-/// Widths and heights stay within their minimum and maximum. We don't use the size
+/// Around and heights stay within their minimum and maximum. We don't use the size
 /// from the last layout for them, because growing and shrinking happens after.
 /// Corners can't be rounder than half the node, which `rounded-full` relies on.
 fn visible_value(
@@ -513,7 +514,7 @@ fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
     let mut other = ViewProps {
         safe: resolved.safe,
         ink: resolved.ink,
-        widths: resolved.widths,
+        around: resolved.around,
         ..ViewProps::default()
     };
     tailwind::apply_classes(&mut other, classes);
@@ -688,6 +689,8 @@ pub fn reconcile_views(
         old_splash,
     ) in &mut query
     {
+        // All colors of it are looked up with what is around it.
+        let _within = theme::within(props.around);
         let resolved = resolve_view_props(props);
         if let Some(enter) = props.enter.as_deref().filter(|_| active.is_new()) {
             let start = with_classes(&resolved, enter);
@@ -857,6 +860,7 @@ fn image_color(props: &ViewProps) -> Color {
     let Some(name) = props.background_image_color.as_deref() else {
         return Color::WHITE;
     };
+    let _within = theme::within(props.around);
     let color = |name| tailwind::color_in(name, props.ink);
     color(name).or_else(|| color("fg")).unwrap_or(Color::WHITE)
 }
@@ -882,7 +886,10 @@ pub fn reconcile_view_images(
     store: Res<KittyGfxImageStore>,
     ids: Res<IdMap>,
     buffers: Query<&Picture>,
+    mut images: ResMut<Assets<Image>>,
+    mut copies: Local<legible::Copies>,
 ) {
+    copies.begin();
     for (entity, props, computed, existing, mirror, skinned) in &query {
         let skinned = skinned.filter(|_| props.background_image.is_none());
         if props.background_image.is_none() && existing.is_none() && skinned.is_none() {
@@ -900,6 +907,7 @@ pub fn reconcile_view_images(
         };
         match shown {
             Some((image, image_mode, rect)) => {
+                let image = copies.instead_of(image, props, &mut images);
                 let color = image_color(props);
                 let is_same = |e: &ImageNode| {
                     e.image == image
@@ -924,6 +932,7 @@ pub fn reconcile_view_images(
             None => {}
         }
     }
+    copies.end();
 }
 
 /// Size of text that doesn't say otherwise.
@@ -938,7 +947,7 @@ fn usable_font_size(size: f32) -> f32 {
 /// Resolve class + individual props for text. Individual props always override class-derived values.
 fn resolve_text_props(props: &TextProps) -> TextProps {
     let mut r = TextProps {
-        widths: props.widths,
+        around: props.around,
         ink: props.ink,
         ..TextProps::default()
     };
@@ -1078,7 +1087,7 @@ fn place_text(
     transform: &mut Mut<UiTransform>,
 ) {
     let mut r = ViewProps {
-        widths: props.widths,
+        around: props.around,
         ..default()
     };
     tailwind::apply_classes(&mut r, props.class.as_deref().unwrap_or_default());
@@ -1175,6 +1184,7 @@ pub fn reconcile_text(
         was_cut,
     ) in &mut query
     {
+        let _within = theme::within(props.around);
         let resolved = resolve_text_props(props);
         match resolved.shade {
             Some(Shade { offset, color }) => {
@@ -1277,7 +1287,7 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
     let class_props = props
         .class
         .as_ref()
-        .map(|c| tailwind::apply_tty_classes(c, props.widths))
+        .map(|c| tailwind::apply_tty_classes(c, props.around))
         .unwrap_or_default();
 
     ResolvedTtyProps {
@@ -1322,8 +1332,9 @@ pub fn reconcile_tty_style(
     >,
 ) {
     for (entity, props, cell, computed, mut active, mut style, old_edges) in &mut query {
+        let _within = theme::within(props.around);
         let mut r = ViewProps {
-            widths: props.widths,
+            around: props.around,
             ..default()
         };
         if let Some(ref class) = props.class {

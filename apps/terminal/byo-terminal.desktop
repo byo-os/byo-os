@@ -5,6 +5,7 @@ GenericName=Terminal
 Comment=Use the command line
 Keywords=shell;prompt;command;commandline;console;run;programs;
 Icon=utilities-terminal
+X-BYO-Accent=#64748b
 Exec=byo-terminal %F
 Categories=System;TerminalEmulator;
 StartupWMClass=org.byo.Terminal

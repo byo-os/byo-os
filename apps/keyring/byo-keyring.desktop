@@ -5,6 +5,7 @@ GenericName=Password Manager
 Comment=Store passwords and verification codes securely
 Keywords=password;login;account;security;code;otp;2fa;keepass;keyring;
 Icon=org.byo.Passwords
+X-BYO-Accent=#7c7a3a
 Exec=byo-keyring %F
 Categories=Utility;Security;
 MimeType=application/x-keepass2;

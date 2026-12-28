@@ -30,7 +30,7 @@ pub struct TextProps {
     pub class: Option<String>,
     /// How much space there is around it, for classes such as `md:text-lg`
     #[prop(skip)]
-    pub widths: crate::style::breakpoint::Widths,
+    pub around: crate::style::breakpoint::Around,
     /// What `fg` is there, unless it is that of the theme. See `ink.rs`.
     #[prop(skip)]
     pub ink: Option<Color>,

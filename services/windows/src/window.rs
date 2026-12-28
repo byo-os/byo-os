@@ -202,6 +202,9 @@ pub struct Window {
     pub icon: Option<String>,
     /// The one in the title bar, if the look has any there
     pub app_icon: Option<String>,
+    /// The accent color that the app wants for this one, and the one that it has
+    pub own_accent: Option<String>,
+    pub accent: Option<String>,
     /// If its app runs on another computer
     pub remote: Option<Remote>,
     /// Docks don't show it, as it belongs to the desktop.
@@ -386,6 +389,8 @@ impl Window {
             pid: None,
             icon: None,
             app_icon: None,
+            own_accent: None,
+            accent: None,
             remote: None,
             is_unlisted: false,
             document: None,
@@ -575,6 +580,7 @@ impl Window {
         self.app = prop(props, "app-id").unwrap_or_default().to_owned();
         self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
         self.icon = prop(props, "icon").map(str::to_owned);
+        self.own_accent = prop(props, "accent").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
         self.token = prop(props, "token").unwrap_or_default().to_owned();
         self.is_unlisted = flag(props, "unlisted");
@@ -692,6 +698,7 @@ impl Window {
         props.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
         props.extend(self.is_unlisted.then(|| Prop::flag("unlisted")));
         props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
+        props.extend(self.accent_prop());
         props.push(Prop::val("order", self.order.to_string()));
         props.push(Prop::val("space", self.space.to_string()));
         props.push(Prop::val("view", format!("{}-root", self.prefix)));
@@ -1480,6 +1487,12 @@ impl Window {
             .then(|| Prop::val("device", "desktop"))
     }
 
+    /// What gives everything in it the accent color of its app
+    pub fn accent_prop(&self) -> Option<Prop> {
+        let accent = self.accent.as_ref()?;
+        Some(Prop::val("accent", accent.clone()))
+    }
+
     fn root_props(&self) -> Vec<Prop> {
         let (bar, at, size) = (self.bar(), self.drawn_at(), self.drawn());
         let mut root = vec![
@@ -1509,6 +1522,7 @@ impl Window {
         }
         // What is around a dialog says it for that.
         root.extend(self.device().filter(|_| !self.is_wrapped()));
+        root.extend(self.accent_prop());
         root.extend(self.edges());
         root.push(self.matte());
         root

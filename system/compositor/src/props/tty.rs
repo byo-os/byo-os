@@ -29,7 +29,7 @@ pub struct TtyProps {
     pub caret: Option<String>,
     /// Only whether it is on a phone, for classes such as `phone:text-lg`
     #[prop(skip)]
-    pub widths: crate::style::breakpoint::Widths,
+    pub around: crate::style::breakpoint::Around,
 }
 
 /// Defaults applied at resolution time.

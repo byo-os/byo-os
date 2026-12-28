@@ -5,6 +5,7 @@ GenericName=Map
 Comment=Find places and get directions with OpenStreetMap
 Keywords=map;route;directions;place;address;navigation;osm;openstreetmap;
 Icon=org.byo.Maps
+X-BYO-Accent=#16a34a
 Exec=byo-maps %u
 Categories=Utility;Maps;
 MimeType=x-scheme-handler/geo;

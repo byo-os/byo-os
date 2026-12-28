@@ -5,6 +5,7 @@ GenericName=Camera
 Comment=Take photos and videos
 Keywords=photo;picture;video;webcam;selfie;booth;record;
 Icon=org.byo.Camera
+X-BYO-Accent=#64748b
 Exec=byo-camera
 Categories=AudioVideo;Video;Recorder;
 StartupWMClass=org.byo.Camera

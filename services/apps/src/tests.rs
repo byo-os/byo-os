@@ -857,3 +857,46 @@ fn panels_are_not_apps_that_run() {
     let out = t.send("+window-info w:2 window=other:2 app-id=org.a.Own order=2");
     has(&out, "running");
 }
+
+/// The accent colors of our apps can be read, on a button as well as on what is behind everything.
+#[test]
+fn accent_colors_of_our_apps() {
+    let app = |line: &str| app("a", &format!("Exec=a\n{line}")).unwrap().accent;
+    assert_eq!(app("X-BYO-Accent=#b4570b"), "#b4570b");
+    assert_eq!([app("X-BYO-Accent=url(x)"), app("Name=B")], ["", ""]);
+    let light = |color: &str| {
+        let part = |i: usize| f64::from(u8::from_str_radix(&color[i..i + 2], 16).unwrap()) / 255.0;
+        let linear = |c: f64| match c <= 0.040_45 {
+            true => c / 12.92,
+            false => ((c + 0.055) / 1.055).powf(2.4),
+        };
+        0.2126 * linear(part(1)) + 0.7152 * linear(part(3)) + 0.0722 * linear(part(5)) + 0.05
+    };
+    let mut count = 0;
+    let apps = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps");
+    for folder in std::fs::read_dir(apps).unwrap().flatten() {
+        for entry in std::fs::read_dir(folder.path())
+            .into_iter()
+            .flatten()
+            .flatten()
+        {
+            let text = std::fs::read_to_string(entry.path()).unwrap_or_default();
+            let Some(color) = text.lines().find_map(|l| l.strip_prefix("X-BYO-Accent=")) else {
+                continue;
+            };
+            let light = light(color);
+            assert!(
+                1.05 / light >= 3.0,
+                "white on {color} of {:?}",
+                entry.path()
+            );
+            assert!(
+                light / 0.0593 >= 3.0,
+                "{color} of {:?} on dark",
+                entry.path()
+            );
+            count += 1;
+        }
+    }
+    assert!(count > 20, "{count}");
+}

@@ -5,6 +5,7 @@ GenericName=Virtual Machine Manager
 Comment=Run other operating systems in windows
 Keywords=vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso;
 Icon=org.byo.Machines
+X-BYO-Accent=#0891b2
 Exec=byo-machines %U
 Categories=System;Emulator;
 MimeType=application/x-qemu-disk;application/x-virtualbox-vdi;application/x-virtualbox-vhd;application/x-virtualbox-vhdx;application/x-virtualbox-vmdk;

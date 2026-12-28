@@ -16,6 +16,8 @@ pub struct App {
     pub icon: String,
     /// What to use instead if it is there, like the `name` of an `icon` object
     pub own_icon: String,
+    /// The accent color of its windows, as `#rrggbb`, or nothing
+    pub accent: String,
     pub keywords: String,
     pub categories: String,
     /// The MIME types that it can open
@@ -121,6 +123,12 @@ fn list(value: &str) -> impl Iterator<Item = &str> {
     value.split(';').map(str::trim).filter(|v| !v.is_empty())
 }
 
+/// Whether it is one like `#b4570b`
+fn is_color(text: &str) -> bool {
+    let digits = text.strip_prefix('#').unwrap_or_default();
+    digits.len() == 6 && digits.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
 impl App {
     /// `None` if there is nothing to start. `desktops` are what we are called.
     pub fn parse(
@@ -175,6 +183,9 @@ impl App {
             comment: local(main, "Comment"),
             icon: local(main, "Icon"),
             own_icon: get(main, "X-BYO-Icon"),
+            accent: Some(get(main, "X-BYO-Accent"))
+                .filter(|c| is_color(c))
+                .unwrap_or_default(),
             keywords: list(&local(main, "Keywords")).collect::<Vec<_>>().join(" "),
             categories: list(&get(main, "Categories")).collect::<Vec<_>>().join(" "),
             types: list(&types).map(str::to_owned).collect(),

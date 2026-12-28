@@ -33,11 +33,34 @@ fn may_say(props: &ViewProps) -> bool {
     class.contains(CLASS) || class.contains("skin-")
 }
 
+/// The color of text, and what is behind it, if that is only one color
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Inside {
+    ink: Color,
+    behind: Option<Color>,
+}
+
+/// A color on top of another one
+fn over(color: Color, behind: Option<Color>) -> Option<Color> {
+    if color.alpha() >= 1.0 {
+        return Some(color);
+    }
+    let behind = behind.or_else(|| theme::current().color("surface"))?;
+    let (top, below) = (color.to_srgba(), behind.to_srgba());
+    let mixed = below.mix(&top.with_alpha(1.0), top.alpha);
+    Some(mixed.with_alpha(1.0).into())
+}
+
 /// What it is for those inside of a view. The last class counts.
-fn inside(props: &ViewProps, around: Option<Color>) -> Option<Color> {
-    let mut ink = around;
+fn inside(props: &ViewProps, around: Option<Inside>) -> Option<Inside> {
+    let (around, outer) = (around.map(|a| a.ink), around.and_then(|a| a.behind));
+    let (mut ink, mut behind) = (around, outer);
     let classes = props.class.as_deref().unwrap_or_default();
-    applicable(classes, props.widths, |class| {
+    applicable(classes, props.around, |class| {
+        let own = ["bg-", "from-"].iter().find_map(|b| class.strip_prefix(b));
+        if let Some(color) = own.and_then(any_color) {
+            behind = over(color, outer);
+        }
         match class.strip_prefix(CLASS) {
             Some("normal") => ink = None,
             Some("inherit") => ink = around,
@@ -47,7 +70,7 @@ fn inside(props: &ViewProps, around: Option<Color>) -> Option<Color> {
             None => {}
         }
     });
-    ink
+    ink.map(|ink| Inside { ink, behind })
 }
 
 /// Tell each view and text what it is around it, before the classes are looked at.
@@ -67,14 +90,14 @@ pub fn inherit(
     parents: Query<&ChildOf>,
     children: Query<&Children>,
     // Only of views where it isn't that of the theme
-    mut insides: Local<HashMap<Entity, Color>>,
+    mut insides: Local<HashMap<Entity, Inside>>,
 ) {
     let changed = queries.p0();
     let says = |props: Option<&ViewProps>| props.is_some_and(|p| may_say(p));
     if insides.is_empty() && !changed.iter().any(|(_, props)| says(props)) {
         return;
     }
-    let mut stack: Vec<(Entity, Option<Option<Color>>)> = Vec::new();
+    let mut stack: Vec<(Entity, Option<Option<Inside>>)> = Vec::new();
     stack.extend(changed.iter().map(|(entity, _)| (entity, None)));
     let (mut views, mut texts) = queries.p1();
     insides.retain(|entity, _| views.contains(*entity));
@@ -85,8 +108,9 @@ pub fn inherit(
             parent.and_then(|p| insides.get(&p).copied())
         });
         if let Ok(mut text) = texts.get_mut(entity) {
-            if text.ink != around {
-                text.ink = around;
+            let ink = around.map(|a| a.ink);
+            if text.ink != ink {
+                text.ink = ink;
             }
             continue;
         }
@@ -96,15 +120,17 @@ pub fn inherit(
             stack.extend(inner.map(|c| (c, Some(around))));
             continue;
         };
-        if props.ink != around {
-            props.ink = around;
+        let ink = around.map(|a| a.ink);
+        let behind = around.and_then(|a| a.behind);
+        if (props.ink, props.behind) != (ink, behind) {
+            (props.ink, props.behind) = (ink, behind);
         }
         let new = match around.is_some() || may_say(&props) {
             true => inside(&props, around),
             false => None,
         };
         let old = match new {
-            Some(color) => insides.insert(entity, color),
+            Some(new) => insides.insert(entity, new),
             None => insides.remove(&entity),
         };
         if old != new {
@@ -124,7 +150,11 @@ mod tests {
                 class: Some(class.into()),
                 ..default()
             };
-            inside(&props, Some(Color::BLACK))
+            let around = Inside {
+                ink: Color::BLACK,
+                behind: None,
+            };
+            inside(&props, Some(around)).map(|i| i.ink)
         };
         assert_eq!(of("w-4"), Some(Color::BLACK));
         assert_eq!(of("inside-fg-normal"), None);
@@ -133,6 +163,24 @@ mod tests {
         assert_eq!(of("inside-fg-normal inside-fg-white"), any_color("white"));
         assert_eq!(of("inside-fg-on-accent"), any_color("on-accent"));
         assert_eq!(of("inside-fg-on-field"), None, "as usual");
+    }
+
+    #[test]
+    fn what_is_behind() {
+        let of = |class: &str| {
+            let props = ViewProps {
+                class: Some(class.into()),
+                ..default()
+            };
+            inside(&props, None).and_then(|i| i.behind)
+        };
+        assert_eq!(of("bg-black"), None, "nothing else is there either");
+        let hex = |class: &str| of(class).map(|c| c.to_srgba().to_hex());
+        assert_eq!(hex("bg-black inside-fg-white").as_deref(), Some("#000000"));
+        assert_eq!(hex("bg-linear-to-b inside-fg-white"), None);
+        let half = over(Color::WHITE.with_alpha(0.5), Some(Color::BLACK)).unwrap();
+        assert_eq!(half.to_srgba().red, 0.5);
+        assert_eq!(half.alpha(), 1.0);
     }
 
     #[test]

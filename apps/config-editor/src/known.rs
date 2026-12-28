@@ -97,7 +97,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 369] = [
+static KEYS: [Known; 371] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -109,7 +109,11 @@ static KEYS: [Known; 369] = [
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         "Dark or light appearance."),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],
-        "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and icons keep their own colors."),
+        "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."),
+    key("appearance", "app-accents", "'auto'", &["auto", "on", "off"],
+        "Let apps have their own accent colors. With “auto”, they do until you choose an accent color."),
+    key("appearance", "icon-colors", "'auto'", &["auto", "own", "accent"],
+        "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."),
     key("appearance", "contrast", "''", &["", "high"],
         "With “high”, lines and text stand out more."),
     key("appearance", "reduced-motion", "false", &[],

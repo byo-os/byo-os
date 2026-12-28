@@ -386,6 +386,9 @@ impl Themes {
             return None;
         }
         let i = id.strip_prefix("theme-accent-")?;
+        if i == "multicolor" {
+            return Some(Prop::remove("theme-accent"));
+        }
         let all = accents(self.of(look)?);
         let [id, ..] = all.get(i.parse::<usize>().ok()?)?;
         Some(val("theme-accent", *id))

@@ -5,6 +5,7 @@ GenericName=Translator
 Comment=Translate text into another language
 Keywords=translate;translation;translator;language;foreign;phrases;interpreter;
 Icon=org.byo.Translate
+X-BYO-Accent=#6366f1
 Exec=byo-translate
 Categories=Office;Languages;
 StartupWMClass=org.byo.Translate

@@ -5,6 +5,7 @@ GenericName=Container Manager
 Comment=Run and manage containers, images and volumes
 Keywords=docker;podman;compose;container;image;volume;orbstack;colima;
 Icon=org.byo.Containers
+X-BYO-Accent=#0284c7
 Exec=byo-containers
 Categories=Development;System;
 StartupWMClass=org.byo.Containers

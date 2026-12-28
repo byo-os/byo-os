@@ -5,6 +5,7 @@ GenericName=Tasks
 Comment=To-do lists with due dates
 Keywords=reminder;task;todo;to-do;list;shopping;due;
 Icon=org.byo.Reminders
+X-BYO-Accent=#ea580c
 Exec=byo-reminders %U
 Categories=Office;ProjectManagement;
 MimeType=x-scheme-handler/byo-reminders;

@@ -209,9 +209,14 @@ pub fn draw(
         let color = ACCENTS.iter().find(|(a, _)| *a == accent);
         let color = color.map_or(accent, |(_, color)| color);
         let chosen = own.iter().position(|a| a[0] == get("theme-accent"));
-        let chosen = chosen.unwrap_or(0);
-        let note = match own.get(chosen) {
-            Some([_, _, color]) => (*color).to_owned(),
+        let is_multicolor = match (own.is_empty(), has_accent) {
+            (true, false) => accent == ACCENTS[0].0,
+            (true, true) => false,
+            _ => chosen.is_none(),
+        };
+        let note = match chosen.map(|i| own[i]) {
+            Some([_, _, color]) => color.to_owned(),
+            None if !own.is_empty() => ACCENTS[0].1.to_owned(),
             None if has_accent => format!("Set by {name}"),
             None => color.to_owned(),
         };
@@ -223,9 +228,15 @@ pub fn draw(
             let width = if own.len() > 10 { "max-w-[256px]" } else { "" };
             let class = format!("flex flex-row flex-wrap justify-end gap-2 {width}");
             page.view("accents", &class, |page| {
+                if !own.is_empty() {
+                    let id = "theme-accent-multicolor";
+                    swatch(id, ACCENTS[0].1, "", is_multicolor, page, |page| {
+                        multicolor(&format!("{id}-c"), page);
+                    });
+                }
                 for (i, [_, color, name]) in own.iter().enumerate() {
                     let id = format!("theme-accent-{i}");
-                    swatch(&id, name, color, i == chosen, page, |_| ());
+                    swatch(&id, name, color, Some(i) == chosen, page, |_| ());
                 }
                 if !own.is_empty() {
                     return;
@@ -254,6 +265,20 @@ pub fn draw(
             let chosen = matching::effective(SYMBOLS, theme, settings);
             select(SYMBOLS, &options, chosen, page);
         });
+        // Without an accent color, they always are, and those of one color never.
+        let is_monochrome = matching::effective(SYMBOLS, theme, settings) == "NudgeMonochrome";
+        if !is_multicolor && !is_monochrome {
+            let is_on = settings.get("appearance-icon-colors") == "own";
+            row(
+                "icon-colors-r",
+                "Colorful toolbar icons",
+                "",
+                page,
+                |page| {
+                    switch("icon-colors", is_on, page);
+                },
+            );
+        }
         made(theme, settings, page);
     });
     reading(look, page);
@@ -311,6 +336,10 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
         }
         ("change", "icon-theme" | SYMBOLS) => Some(val(id, value)),
         ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(val(name, value)),
+        ("change", "icon-colors") => Some(match is_checked {
+            true => val("icon-colors", "own"),
+            false => Prop::remove("icon-colors"),
+        }),
         ("change", "contrast") => Some(match is_checked {
             true => val("contrast", "high"),
             false => Prop::remove("contrast"),

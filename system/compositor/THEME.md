@@ -39,6 +39,24 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `success`, `warning` | |
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of [hard edges](THEMES.md#edges) |
 
+### Accent colors of apps
+
+A view can say `accent="#b4570b"`, and everything in it has that accent color, also what daemons draw there: `accent`, `on-accent`,
+`selected`, `highlight` and so on. `accent=usual` ends that for a part. It only counts while the `appearance` has the flag
+`app-accents`, which the [settings](../../services/settings/SETTINGS.md#accent-colors) decide about.
+
+A menu that belongs to something else has `accent-from=<id of that>`. That is only looked up when it is made or changes.
+
+If the theme has accent colors of its own, the one whose hue is the nearest counts instead, with all colors that belong to it, such
+as those of title bars. These are `palette` objects with `for-accent`:
+
+```
++palette p1 for-accent="#386a20" color-scheme=light accent="#386a20" surface="#f7fbf2" titlebar="#f7fbf2" …
+```
+
+Apps don't do this by themselves. They have `X-BYO-Accent` in their `.desktop` file, and what draws their windows, menus and so on
+says it, see [`APPS.md`](../../services/apps/APPS.md#accent-colors).
+
 Programs that should always look the same use fixed colors such as `bg-zinc-900`. Props such as
 `background-color` only have fixed colors.
 
@@ -55,6 +73,11 @@ another place for the middle, `background-gradient` takes what CSS does, and als
 
 A `background-image` that is only a shape in white can have a color: `background-image-color=fg` is that of the text around it, and it
 takes all that classes such as `bg-` do.
+
+One in color can say with `background-image-key="#3b82f6"` which of its colors is that of a symbol. Where that is hard to see, as in a selected
+row or a title bar of nearly the same color, it has the color of the text there instead (`style/legible.rs`). Only the parts right on the
+background change: scissors keep their red handles, and an arrow on a folder stays as it is. This is for pictures of up to 128 × 128
+pixels in skins with `inside-fg-…`. `byo-icons` says it for all symbols.
 
 A gradient is on top of the background color, and below a `background-image`. There are up to 8 for a view, the first one on top.
 CSS mixes colors in sRGB unless one says `in oklab`, which classes always do. Transitions don't work for gradients, and

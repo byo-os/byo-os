@@ -304,6 +304,11 @@ impl Handler for Daemon {
                     self.follow_asked();
                 }
                 if has("application")
+                    && let Err(e) = self.read_accents()
+                {
+                    tracing::warn!("can't write: {e}");
+                }
+                if has("application")
                     && let Err(e) = self.read_icons()
                 {
                     tracing::warn!("can't write: {e}");

@@ -105,6 +105,13 @@ fn icons_with_the_accent_color_change_with_it() {
     let pink = written();
     assert!(pink.contains("-view i1-in") && pink.contains("a=d,d=I,i=1,"));
     assert!(!pink.contains("-view i2-in"), "{pink}");
+    // Someone can want a color for everything else.
+    say(&mut icons, "@appearance settings:look icon-colors=own");
+    assert_eq!(icons.tint, None);
+    say(&mut icons, "@appearance settings:look accent='#22c55e'");
+    assert_eq!(icons.tint, None);
+    say(&mut icons, "@appearance settings:look icon-colors=accent");
+    assert_eq!(icons.tint, Tint::new("#22c55e"));
 }
 
 #[test]

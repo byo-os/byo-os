@@ -5,6 +5,7 @@ GenericName=Cut and Convert Videos
 Comment=Cut, crop, combine and convert videos, and extract their audio
 Keywords=video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg;
 Icon=org.byo.VideoEditor
+X-BYO-Accent=#7c3aed
 Exec=byo-video-editor %F
 Categories=AudioVideo;Video;AudioVideoEditing;
 MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/mp2t;video/3gpp;video/x-m4v;

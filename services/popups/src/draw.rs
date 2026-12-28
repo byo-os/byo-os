@@ -170,6 +170,7 @@ fn draw_level(
     };
     let mut props = vec![val("class", class), val("events", events)];
     props.extend(popups.device_of(open));
+    props.extend(popups.accent_of(open));
     page.put_with("view", &level_id(number, index), &props, |page| {
         // Without any, all text starts as far from the edge as in other menus.
         let has_marks = !is_list && (popups.has_marks() || items.iter().any(|i| is(i, "checked")));

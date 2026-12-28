@@ -4944,6 +4944,59 @@ fn a_device_for_a_part() {
     assert_eq!(size(&app, "e"), small);
 }
 
+/// An app can have an accent color of its own, if that is allowed, and all that is in it has it.
+#[test]
+fn an_accent_for_a_part() {
+    let mut app = app();
+    let inside = "class='w-4 h-4 bg-accent'";
+    send(
+        &mut app,
+        &format!(
+            "+appearance x accent=multicolor
+             +view out {inside}
+             +view a accent='#00ff00' {{
+               +view b {{ +view c {inside} +text t content=a class='text-accent' }}
+               +view d accent=usual {{ +view e {inside} }}
+               +layer l {{ +view f {inside} }}
+             }}"
+        ),
+    );
+    app.update();
+    let back = |app: &App, id: &str| get::<BackgroundColor>(app, id).0.to_srgba().to_hex();
+    let (usual, green) = ("#3B82F5", "#00FF00");
+    let all = |app: &App| ["out", "c", "e", "f"].map(|id| back(app, id));
+    let blue = back(&app, "out");
+    assert!(blue.starts_with(&usual[..5]), "{blue}");
+    assert_eq!(all(&app), [&*blue; 4], "nobody has allowed it");
+    send(&mut app, "@appearance x app-accents");
+    app.update();
+    assert_eq!(all(&app), [&*blue, green, &*blue, green]);
+    let text = |app: &App| get::<TextColor>(app, "t").0.to_srgba().to_hex();
+    assert_eq!(text(&app), green);
+    // What opens somewhere else has it as well.
+    send(
+        &mut app,
+        &format!("+view m accent-from=b {{ +view n {inside} }}"),
+    );
+    app.update();
+    assert_eq!(back(&app, "n"), green);
+    send(&mut app, "@view a accent='#ff0000'");
+    app.update();
+    assert_eq!(all(&app), [&*blue, "#FF0000", &*blue, "#FF0000"]);
+    // With a theme, it is the one of its accents that is the nearest.
+    send(
+        &mut app,
+        "+palette p accent='#111111'
+         +palette q for-accent='#802020' accent='#902020' surface='#ffeeee'
+         +palette r for-accent='#208020' accent='#209020'",
+    );
+    app.update();
+    assert_eq!(all(&app), ["#111111", "#902020", "#111111", "#902020"]);
+    send(&mut app, "@view a ~accent");
+    app.update();
+    assert_eq!(all(&app), ["#111111"; 4]);
+}
+
 /// A phone next to a computer: nothing goes from one to the other.
 #[test]
 fn a_phone_among_screens() {

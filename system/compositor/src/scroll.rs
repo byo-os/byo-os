@@ -949,14 +949,19 @@ pub fn draw_glows(
     mut commands: Commands,
     physics: Res<ScrollPhysics>,
     pulled: Query<(Entity, &OverscrollState)>,
+    views: Query<&crate::props::view::ViewProps>,
     mut glows: Query<(Entity, &Glow, &mut Node, &mut BackgroundGradient)>,
 ) {
     if glows.is_empty() && (physics.ends != Ends::Glow || pulled.is_empty()) {
         return;
     }
-    let theme = theme::current();
-    let color = theme.color("accent").unwrap_or(Color::WHITE);
-    let look = |offset, is_sideways| glow(offset, is_sideways, color, theme.has_reduced_motion);
+    let look = |of, offset, is_sideways| {
+        let around = views.get(of).map(|v| v.around).unwrap_or_default();
+        let _within = theme::within(around);
+        let theme = theme::current();
+        let color = theme.color("accent").unwrap_or(Color::WHITE);
+        glow(offset, is_sideways, color, theme.has_reduced_motion)
+    };
     let offset = |state: &OverscrollState, is_sideways: bool| match is_sideways {
         _ if physics.ends != Ends::Glow => 0.0,
         true => state.offset_x,
@@ -971,7 +976,7 @@ pub fn draw_glows(
             continue;
         }
         there.push((glow.of, glow.is_sideways));
-        let (new_node, new_gradient) = look(offset, glow.is_sideways);
+        let (new_node, new_gradient) = look(glow.of, offset, glow.is_sideways);
         node.set_if_neq(new_node);
         gradient.set_if_neq(new_gradient);
     }
@@ -983,7 +988,7 @@ pub fn draw_glows(
             }
             commands.spawn((
                 Glow { of, is_sideways },
-                look(offset, is_sideways),
+                look(of, offset, is_sideways),
                 // It stays at the edge, above everything else, and nobody can press it.
                 IgnoreScroll(BVec2::TRUE),
                 ZIndex(i32::MAX),

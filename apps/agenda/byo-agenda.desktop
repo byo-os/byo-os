@@ -5,6 +5,7 @@ GenericName=Calendar
 Comment=Events, birthdays, and schedules
 Keywords=calendar;events;birthday;agenda;appointment;event;date;schedule;
 Icon=x-office-calendar
+X-BYO-Accent=#dc2626
 Exec=byo-agenda %U
 Categories=Office;Calendar;
 MimeType=text/calendar;x-scheme-handler/byo-calendar;

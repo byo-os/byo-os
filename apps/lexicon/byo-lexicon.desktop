@@ -5,6 +5,7 @@ GenericName=Dictionary and Thesaurus
 Comment=Look up definitions, synonyms and translations
 Keywords=dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon;
 Icon=org.byo.Dictionary
+X-BYO-Accent=#a0522d
 Exec=byo-lexicon %u
 Categories=Office;Dictionary;
 MimeType=x-scheme-handler/dict;

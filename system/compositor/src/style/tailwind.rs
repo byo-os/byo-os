@@ -10,7 +10,7 @@ use bevy::prelude::*;
 use crate::props::text::{Shade, TextProps};
 use crate::props::types::*;
 use crate::props::view::ViewProps;
-use crate::style::breakpoint::Widths;
+use crate::style::breakpoint::Around;
 use crate::style::color::parse_color;
 use crate::style::palette::tailwind_color;
 use crate::style::shadow::{parse_box_shadow, parse_text_shadow};
@@ -26,12 +26,12 @@ const SKIN_IMAGE: &str = "skin-image-";
 /// Do something for the classes that count with the current appearance, without what they depend on:
 /// with `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space. For
 /// one like `skin-button`, there are those that it stands for.
-pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) {
-    // Sizes and so on depend on what it is on, too.
-    let _on = super::theme::on(widths.is_phone);
+pub fn applicable(class_str: &str, around: Around, mut apply: impl FnMut(&str)) {
+    // Sizes and colors depend on that, too.
+    let _within = super::theme::within(around);
     let theme = super::theme::current();
     for class in class_str.split_whitespace() {
-        let Some(class) = without_variants(class, &theme, widths) else {
+        let Some(class) = without_variants(class, &theme, around) else {
             continue;
         };
         let Some(name) = class.strip_prefix("skin-") else {
@@ -40,7 +40,7 @@ pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) 
         };
         for class in theme.skin(name).split_whitespace() {
             // One can't have others in it, so that this has an end.
-            let class = without_variants(class, &theme, widths);
+            let class = without_variants(class, &theme, around);
             if let Some(class) = class.filter(|c| !c.starts_with("skin-")) {
                 apply(class);
             }
@@ -53,7 +53,7 @@ pub fn applicable(class_str: &str, widths: Widths, mut apply: impl FnMut(&str)) 
 }
 
 /// What is left of a class like `dark:bg-black`, if it counts
-fn without_variants<'a>(mut class: &'a str, theme: &Theme, widths: Widths) -> Option<&'a str> {
+fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Option<&'a str> {
     // There can be several.
     while let Some((variant, rest)) = class.split_once(':') {
         let applies = match variant {
@@ -65,7 +65,7 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, widths: Widths) -> Op
             "motion-safe" => !theme.has_reduced_motion,
             "phone" => theme.is_phone,
             "desktop" => !theme.is_phone,
-            _ => match widths.applies(variant) {
+            _ => match around.applies(variant) {
                 Some(applies) => applies,
                 None => break,
             },
@@ -80,7 +80,7 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, widths: Widths) -> Op
 
 /// Apply all Tailwind utility classes in `class_str` to `props`.
 pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
-    applicable(class_str, props.widths, |class| {
+    applicable(class_str, props.around, |class| {
         let class = match class.strip_prefix("chrome:") {
             Some(class) if props.safe.is_chrome => class,
             Some(_) => return,
@@ -97,7 +97,7 @@ pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
 ///
 /// Handles `text-{size}`, `text-{color}`, `text-{align}`, and `font-{weight}` classes.
 pub fn apply_text_classes(props: &mut TextProps, class_str: &str) {
-    applicable(class_str, props.widths, |class| {
+    applicable(class_str, props.around, |class| {
         apply_text_class(props, class);
     });
 }
@@ -357,7 +357,7 @@ fn sizing_scale(s: &str, is_height: bool) -> Option<Val> {
     }
 }
 
-/// Widths by name, e.g. for `max-w-md`.
+/// Around by name, e.g. for `max-w-md`.
 fn container_size(s: &str) -> Option<Val> {
     Some(Val::Px(match s {
         "3xs" => 256.0,
@@ -1644,7 +1644,7 @@ fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32>
 
 /// Apply transform + PBR shorthand classes for windows and layers. They are in 3D space, and as on the main screen.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
-    applicable(class_str, Widths::default(), |class| {
+    applicable(class_str, Around::default(), |class| {
         apply_transform_class(style, class);
     });
 }
@@ -2191,9 +2191,9 @@ pub struct TtyClassProps {
 ///
 /// View-layout classes (flex, bg, border, etc.) are ignored here —
 /// they are handled separately by [`apply_classes`].
-pub fn apply_tty_classes(class_str: &str, widths: Widths) -> TtyClassProps {
+pub fn apply_tty_classes(class_str: &str, around: Around) -> TtyClassProps {
     let mut props = TtyClassProps::default();
-    applicable(class_str, widths, |class| {
+    applicable(class_str, around, |class| {
         if let Some(rest) = class.strip_prefix("text-") {
             if let Some(size) = super::theme::current().text_size(rest) {
                 props.font_size = Some(size);

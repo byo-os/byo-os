@@ -183,6 +183,20 @@ files, and makes these objects:
 
 Nobody else can make a `skin`, `palette` or `desktop-theme`, see [`FIREWALL.md`](../../system/orchestrator/FIREWALL.md).
 
+### Accent colors
+
+`accent` and `theme-accent` say which color everything has. Without one (`multicolor`, and no `theme-accent`), it is the usual one, and
+apps and icons have their own. Two keys of the domain `appearance` can say something else. `auto` is what they are without anyone having changed them:
+
+| Key           | `auto`                                       | Otherwise                                        |
+|---------------|----------------------------------------------|--------------------------------------------------|
+| `app-accents` | `on` until someone chooses an accent color   | `on` or `off`                                    |
+| `icon-colors` | `own` until then, and `accent` with a color  | `own` for a green theme with colorful icons, for example, or `accent` |
+
+The app Settings only has the choice of a color, and “Colorful toolbar icons” if there is one. Other combinations are for the
+config editor. The `appearance` object has what follows from all this, so nobody else has to know about `auto`. With `app-accents`, there is
+also a `palette` for each accent color of the theme, with the color in `for-accent`.
+
 ### Another theme
 
 Themes say what everything looks like, but also how things work, such as whether there is a dock or a taskbar. Nobody wants the

@@ -95,6 +95,8 @@ pub struct ViewProps {
     pub background_image: Option<String>,
     // What color it has, if it is only a shape: "fg", or whatever classes can have
     pub background_image_color: Option<String>,
+    // The color in it that is the one of a symbol. Where that is hard to see, it is another one. See `legible.rs`.
+    pub background_image_key: Option<String>,
     // Below that image, but on top of the color, as in CSS: "linear-gradient(red, blue)"
     pub background_gradient: Option<String>,
     #[prop(skip)]
@@ -104,6 +106,9 @@ pub struct ViewProps {
     // What `fg` is in it, unless it is that of the theme. See `ink.rs`.
     #[prop(skip)]
     pub ink: Option<Color>,
+    // What is behind it there, if that is only one color
+    #[prop(skip)]
+    pub behind: Option<Color>,
     // One more inside of these, for what has the focus: `edge-dotted`
     #[prop(skip)]
     pub has_dotted_edge: bool,
@@ -153,9 +158,13 @@ pub struct ViewProps {
     pub safe: crate::style::safe::SafeArea,
     /// What it and all that is in it is on, such as `phone`, or `desktop`, unless it is as its screen
     pub device: Option<String>,
-    /// How much space there is around it, for classes such as `md:flex`, and whether it is on a phone
+    /// The accent color of it and all that is in it, or `usual` for that of the theme
+    pub accent: Option<String>,
+    /// The ID of another view that has the accent color that it should have, such as what a menu belongs to
+    pub accent_from: Option<String>,
+    /// How much space there is around it, for classes such as `md:flex`, whether it is on a phone, and the accent color
     #[prop(skip)]
-    pub widths: crate::style::breakpoint::Widths,
+    pub around: crate::style::breakpoint::Around,
     // Box shadow
     pub box_shadow: Option<String>,
     #[prop(skip)]

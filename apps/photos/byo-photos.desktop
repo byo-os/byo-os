@@ -5,6 +5,7 @@ GenericName=Photo Library
 Comment=Your photos and videos by date, album and place
 Keywords=photo;picture;image;gallery;album;camera;import;slideshow;video;
 Icon=org.byo.Photos
+X-BYO-Accent=#c0409f
 Exec=byo-photos
 Categories=Graphics;Photography;
 StartupWMClass=org.byo.Photos

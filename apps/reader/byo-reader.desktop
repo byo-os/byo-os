@@ -5,6 +5,7 @@ GenericName=Feeds and Books
 Comment=Articles of websites you follow, and books
 Keywords=reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading;
 Icon=org.byo.Reader
+X-BYO-Accent=#d9630a
 Exec=byo-reader %U
 Categories=Office;Network;News;Feed;Viewer;
 MimeType=application/epub+zip;text/x-opml;text/x-opml+xml;application/rss+xml;application/atom+xml;x-scheme-handler/feed;

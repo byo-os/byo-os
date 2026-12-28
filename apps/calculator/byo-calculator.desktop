@@ -5,6 +5,7 @@ GenericName=Calculator
 Comment=Basic, scientific and programmer calculations
 Keywords=math;arithmetic;scientific;hexadecimal;binary;octal;sum;
 Icon=accessories-calculator
+X-BYO-Accent=#ea580c
 Exec=byo-calculator
 Categories=Utility;Calculator;
 StartupWMClass=org.byo.Calculator

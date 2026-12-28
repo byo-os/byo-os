@@ -366,6 +366,8 @@ theirs in the window, too.
 |------------------|--------------------------------------------------------|
 | `color-scheme`   | `dark` or `light`. It is dark if nobody says otherwise |
 | `accent`         | A color for what is selected, as `#rrggbb`. With `multicolor` that is blue, and icons and so on have their own colors |
+| `app-accents`    | A flag: apps have [their own accent colors](apps/APPS.md#accent-colors). It is there unless someone has chosen a color for everything |
+| `icon-colors`    | `own` if icons in toolbars keep their colors, or `accent` if they have the accent color |
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |

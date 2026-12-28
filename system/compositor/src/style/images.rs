@@ -85,19 +85,19 @@ pub fn mark(commands: &mut Commands, entity: Entity, skin: Option<&str>, old: Op
 pub struct Files(HashMap<(String, String), Option<Handle<Image>>>);
 
 impl Files {
-    /// Read what these skins have, unless it is there already. The last one of a name counts.
+    /// Read what these skins have, unless it is there already. The last one of a name counts, for each accent color.
     pub fn read<'a>(
         &mut self,
         skins: impl Iterator<Item = &'a SkinProps>,
         images: &mut Assets<Image>,
-    ) -> HashMap<String, Arc<SkinImage>> {
+    ) -> Vec<(&'a SkinProps, Arc<SkinImage>)> {
         let mut old = std::mem::take(&mut self.0);
-        let mut found = HashMap::new();
+        let mut found: Vec<(&SkinProps, Arc<SkinImage>)> = Vec::new();
         for skin in skins {
-            let Some(name) = &skin.name else {
+            if skin.name.is_none() {
                 continue;
-            };
-            found.remove(name);
+            }
+            found.retain(|(s, _)| (&s.name, &s.for_accent) != (&skin.name, &skin.for_accent));
             let version = skin.image_version.as_deref().unwrap_or_default();
             let files = [
                 (1.0, &skin.image),
@@ -125,7 +125,7 @@ impl Files {
                 border: slice.unwrap_or_default(),
                 repeat: skin.image_repeat.clone().unwrap_or_default(),
             };
-            found.insert(name.clone(), Arc::new(image));
+            found.push((skin, Arc::new(image)));
         }
         found
     }
@@ -190,7 +190,7 @@ mod tests {
         let mut files = Files::default();
         let found = files.read([&skin].into_iter(), &mut images);
         assert_eq!(images.len(), 2);
-        let image = &found["button"];
+        let image = &found[0].1;
         for (density, expected) in [(1.0, 1.0), (1.5, 2.0), (2.0, 2.0), (3.0, 2.0)] {
             let (shown, mode) = image.shown(density).unwrap();
             let size = images.get(&shown).unwrap().width();
@@ -203,7 +203,8 @@ mod tests {
         }
         // The same files again, and then a skin of that name without any
         let again = files.read([&skin].into_iter(), &mut images);
-        assert_eq!((images.len(), &again), (2, &found));
+        assert_eq!(images.len(), 2);
+        assert_eq!(again[0].1, found[0].1);
         let plain = SkinProps {
             name: Some("button".into()),
             ..SkinProps::default()

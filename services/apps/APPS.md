@@ -18,6 +18,7 @@ something is installed, the objects change.
 | `keywords`, `categories` | To find it, with spaces between them                            |
 | `types`        | The MIME types that it can open, and `x-scheme-handler/https` for links  |
 | `app-id`       | What its [windows](../windows/WINDOWS.md) have as theirs                 |
+| `accent`       | Its [accent color](#accent-colors), as `#rrggbb`                         |
 | `native`       | A flag: it was made for BYO/OS                                           |
 | `web`          | A flag: it was made from a [website](../../apps/browser/BROWSER.md#websites-as-apps) |
 | `badge`        | What is [new in it](#badges): a number, or nothing if it doesn't say how many |
@@ -39,6 +40,19 @@ something is installed, the objects change.
 
 `paths` has one per line, and `url` is for something else than a file. The answer has an `error`
 if it doesn't work.
+
+## Accent colors
+
+An app can have an accent color of its own, so that people can tell its windows from others. A line in its `.desktop` file is enough:
+
+```
+X-BYO-Accent=#b4570b
+```
+
+`byo-windows` gives it to all windows of the app and their sheets, and `byo-popups` to its menus. A window can want another one with
+`accent`, and so can any view, see [`THEME.md`](../../system/compositor/THEME.md#accent-colors-of-apps). It only counts while people have
+chosen no accent color. A theme that has some of its own takes the most similar one, so the hue is what matters. Text on it has to be readable: it is
+white, unless the color is light.
 
 ## One app, however many processes
 

@@ -1170,13 +1170,22 @@ impl Theme {
 
     /// `skin` and `palette` objects. `accent` is the ID of the one that is chosen.
     pub fn objects(&self, accent: &str, has_contrast: bool) -> Vec<Object> {
-        let skins = self.skins.iter().map(|(name, class)| {
+        let skins = self.skin_objects();
+        let palettes = self.palette_objects(self.palettes(accent), has_contrast);
+        skins.chain(palettes).collect()
+    }
+
+    fn skin_objects(&self) -> impl Iterator<Item = Object> {
+        self.skins.iter().map(|(name, class)| {
             let mut props = vec![val("name", &**name), val("class", &**class)];
             let image = self.images.iter().find(|i| i.skin == *name);
             props.extend(image.into_iter().flat_map(|i| i.props.iter().cloned()));
             (("skin", format!("skin-{name}")), props)
-        });
-        let palettes = SCHEMES.into_iter().zip(self.palettes(accent));
+        })
+    }
+
+    fn palette_objects(&self, palettes: &[Option<Palette>; 2], has_contrast: bool) -> Vec<Object> {
+        let palettes = SCHEMES.into_iter().zip(palettes);
         let palettes = palettes.filter_map(|(scheme, palette)| {
             let mut props = vec![val("color-scheme", scheme)];
             let palette = palette.as_ref()?;
@@ -1192,7 +1201,48 @@ impl Theme {
             }
             Some((("palette", format!("palette-{scheme}")), props))
         });
-        skins.chain(palettes).collect()
+        palettes.collect()
+    }
+
+    /// Whether everyone has the accent color that someone has chosen, and not just the first one of the theme, or
+    /// `None` if it has no color for that
+    pub fn has_chosen_accent(&self, accent: &str) -> Option<bool> {
+        if !self.accents.is_empty() {
+            return Some(self.accents.iter().any(|a| a.id == accent));
+        }
+        let has_own = self
+            .palettes
+            .iter()
+            .flatten()
+            .any(|p| p.contains_key("accent"));
+        has_own.then_some(true)
+    }
+
+    /// What is different with each of the accents, for apps that have one of their own: the palettes, and also skins and
+    /// images. `shown` is the same theme as it is now, after [`Self::choose`].
+    pub fn accent_objects(&self, shown: &Self, has_contrast: bool) -> Vec<Object> {
+        let usual: Vec<_> = shown.skin_objects().collect();
+        let mut all = Vec::new();
+        for accent in &self.accents {
+            let Some(color) = accent
+                .palettes
+                .iter()
+                .flatten()
+                .find_map(|p| p.get("accent"))
+            else {
+                continue;
+            };
+            let mut own = self.clone();
+            own.choose("", &accent.id);
+            let mut skins: Vec<_> = own.skin_objects().collect();
+            skins.retain(|skin| !usual.contains(skin));
+            let palettes = self.palette_objects(&accent.palettes, has_contrast);
+            for ((kind, id), mut props) in palettes.into_iter().chain(skins) {
+                props.push(val("for-accent", &**color));
+                all.push(((kind, format!("{id}-{}", accent.id)), props));
+            }
+        }
+        all
     }
 
     /// For those who let people choose one, and its accent color
@@ -1853,6 +1903,28 @@ mod tests {
     }
 
     #[test]
+    fn accents_of_apps_have_their_own_skins() {
+        let theme = Theme::read(
+            "[palette.light]\naccent = \"#000080\"\n\
+             [accents]\nblue = { name = \"Blue\" }\nred = { name = \"Red\", accent = \"#800000\" }\n\
+             [skins]\nbutton = \"bg-blue-500\"\nmenu = \"bg-raised\"\n[colored]\nbutton = \"bg-accent\"\n",
+        );
+        assert_eq!(theme.mistakes, []);
+        let all = theme.accent_objects(&theme, false);
+        let ids: Vec<_> = all.iter().map(|((_, id), _)| &**id).collect();
+        assert_eq!(
+            ids,
+            ["palette-light-blue", "palette-light-red", "skin-button-red"]
+        );
+        let expected = [
+            ("name", "button"),
+            ("class", "bg-accent"),
+            ("for-accent", "#800000"),
+        ];
+        assert_eq!(all[2].1, expected.map(|(k, v)| val(k, v)));
+    }
+
+    #[test]
     fn pictures_of_themes() {
         let folder = std::env::temp_dir().join(format!("byo-previews-{}", std::process::id()));
         let write = |name: &str, bytes: &[u8]| {
@@ -2125,6 +2197,20 @@ mod tests {
         theme.apply(&mut props, &[]);
         assert_eq!(props[0], val("accent", "#800000"));
         assert!(props.contains(&val("dialog-padding", "12")));
+        // Until someone chooses one, apps have their own.
+        assert_eq!(theme.has_chosen_accent(""), Some(false));
+        assert_eq!(theme.has_chosen_accent("red"), Some(true));
+        let all = theme.accent_objects(&theme, false);
+        let ids: Vec<_> = all.iter().map(|((_, id), _)| &**id).collect();
+        assert!(ids.contains(&"palette-light-blue") && ids.contains(&"palette-light-red"));
+        let red = &all
+            .iter()
+            .find(|((_, id), _)| id == "palette-light-red")
+            .unwrap()
+            .1;
+        assert!(
+            red.contains(&val("for-accent", "#800000")) && red.contains(&val("line", "#808080"))
+        );
     }
 
     #[test]

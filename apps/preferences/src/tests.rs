@@ -200,13 +200,19 @@ fn accents_of_a_theme() {
          accents='sea #000080 Deep sea\\nmoss #004000 Moss'",
     );
     let out = t.send("@appearance s:look theme=a accent='#000080'");
-    has(&out, "note=\"Deep sea\"");
+    // Nobody has chosen one, so apps have their own.
+    has(&out, "note=Multicolor");
     has(&out, "aria-label=Moss");
+    has_not(&out, "Colorful toolbar icons");
     has_not(&out, "+view accent-1");
     let out = t.send("!pointerdown 0 theme-accent-1 !pointerdown 1 theme-accent-2");
     has(&out, ".set s:look theme-accent=moss");
     let out = t.send("@appearance s:look theme-accent=moss accent='#004000'");
     has(&out, "note=Moss");
+    has(&out, "Colorful toolbar icons");
+    let out = t.send("!change 0 icon-colors checked=true !pointerdown 2 theme-accent-multicolor");
+    has(&out, ".set s:look icon-colors=own");
+    has(&out, ".set s:look ~theme-accent");
     has(&t.send("@appearance s:look ~theme"), "+view accent-1");
 }
 

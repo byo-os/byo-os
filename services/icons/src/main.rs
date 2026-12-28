@@ -76,6 +76,10 @@ struct Icons {
     /// The icons of apps, by the names of their objects
     apps: HashMap<String, String>,
     /// What the accent color changes, if there is one
+    accent: Option<Tint>,
+    /// It doesn't, as someone wants that.
+    has_own_colors: bool,
+    /// What counts of these two
     tint: Option<Tint>,
     /// By the ID of the object of the app
     shown: HashMap<String, Shown>,
@@ -101,12 +105,19 @@ fn names_of(text: &str) -> Vec<String> {
     names.map(str::to_owned).collect()
 }
 
+/// Those of apps and files look the same everywhere.
+fn is_symbol(name: &str) -> bool {
+    !name.starts_with("mime:") && !name.starts_with("app:")
+}
+
 impl Icons {
     fn new(out: SharedOut) -> Self {
         Self {
             out,
             known: HashMap::new(),
             apps: HashMap::new(),
+            accent: None,
+            has_own_colors: false,
             tint: None,
             shown: HashMap::new(),
             next: 0,
@@ -156,10 +167,15 @@ impl Icons {
                     self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
-                if let Some(accent) = get(&props, "accent")
-                    && self.tint != Tint::new(accent)
-                {
-                    self.tint = Tint::new(accent);
+                if let Some(accent) = get(&props, "accent") {
+                    self.accent = Tint::new(accent);
+                }
+                if let Some(colors) = get(&props, "icon-colors") {
+                    self.has_own_colors = colors == "own";
+                }
+                let tint = self.accent.filter(|_| !self.has_own_colors);
+                if self.tint != tint {
+                    self.tint = tint;
                     self.load_again(|(.., has_accent)| *has_accent, |shown| shown.has_accent);
                 }
             }
@@ -284,16 +300,21 @@ impl Icons {
         flag_if(&mut props, "hidden", shown.is_hidden);
         let found = self.find(&shown.names, shown.size, shown.has_accent);
         let id = format!("i{}", shown.number);
+        let key = self.key_of(shown);
         page.put_with("view", &id, &props, |page| {
             let id = format!("{id}-in");
             let class = "w-full h-full items-center justify-center";
             match found {
                 Some(Found::Picture {
-                    image, is_shape, ..
+                    image,
+                    is_shape,
+                    key: (name, ..),
                 }) => {
                     let mut props = vec![val("class", "w-full h-full"), image];
                     if is_shape {
                         props.push(val("background-image-color", color_of(&shown.class)));
+                    } else if is_symbol(&name) {
+                        props.push(val("background-image-key", key));
                     }
                     page.put("view", &id, &props);
                 }
@@ -312,6 +333,14 @@ impl Icons {
                 }),
             }
         });
+    }
+
+    /// The color of a symbol, which the compositor changes where it is hard to see
+    fn key_of(&self, shown: &Shown) -> String {
+        match self.tint.filter(|_| shown.has_accent) {
+            Some(tint) => tint.name(),
+            None => Tint::usual(),
+        }
     }
 
     /// The first of the names that there is something for

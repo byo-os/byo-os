@@ -5,6 +5,7 @@ GenericName=Stock Prices
 Comment=Prices of shares, funds, currencies and crypto
 Keywords=stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance;
 Icon=org.byo.Stocks
+X-BYO-Accent=#0d9488
 Exec=byo-stocks
 Categories=Office;Finance;
 StartupWMClass=org.byo.Stocks
