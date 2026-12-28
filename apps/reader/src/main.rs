@@ -568,7 +568,8 @@ impl App {
         self.typed.clear();
         self.field += 1;
         self.choice = choice;
-        self.range = (0, 0);
+        // The list only asks for others if it needs more than those that it has asked for.
+        self.page(|page| page.message("reveal", "articles", &[val("index", "0")]));
         self.shown = None;
         self.show_article();
         self.refill();

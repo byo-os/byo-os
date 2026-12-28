@@ -258,6 +258,10 @@ impl Store {
             return sub.id.clone();
         }
         let id = hash(&outline.url);
+        if self.sub(&id).is_some() {
+            // It has moved since then, but it is the same one.
+            return id;
+        }
         self.subs.push(Sub {
             id: id.clone(),
             url: outline.url.clone(),
@@ -617,5 +621,15 @@ mod tests {
         assert!(sub.trusts("https://b.net/1", "https://img.a.org/1.png"));
         assert!(sub.trusts("https://b.net/1", "https://cdn.b.net/1.png"));
         assert!(!sub.trusts("", "https://pixel.example.com/1.png") && !sub.trusts("", "nothing"));
+    }
+
+    #[test]
+    fn the_old_address_of_one_that_has_moved() {
+        let mut store = Store::load(None);
+        let id = store.add(&outline("https://a.org/old", ""));
+        store.change(&id, |s| s.url = "https://a.org/new".into());
+        store.articles.insert(id.clone(), vec![Article::default()]);
+        assert_eq!(store.add(&outline("https://a.org/old", "")), id);
+        assert_eq!((store.subs.len(), store.articles[&id].len()), (1, 1));
     }
 }

@@ -428,6 +428,10 @@ impl App {
             }
         };
         let key = library::key(&book.about);
+        if let Some(open) = self.books.iter().find(|b| b.key == key) {
+            // A copy of one that is open. Both would write the same notes.
+            return self.open_book(open.path.clone());
+        }
         let mut state = self.states.get(&key).cloned().unwrap_or_default();
         state.opened = self.now;
         let title = match book.about.title.as_str() {
@@ -706,7 +710,7 @@ impl App {
         let book = self.book(number)?;
         let (from, to) = book.reading.paper.selected()?;
         let offset = book.offset();
-        let new = Highlight {
+        let mut new = Highlight {
             from: Place {
                 page: book.page,
                 spot: Spot::new(from.block + offset, from.at),
@@ -718,7 +722,14 @@ impl App {
             made: now,
         };
         book.reading.paper.selection = None;
-        // One in the same place is another color for it.
+        // One in the same place is another color for it, and keeps the note.
+        let all = &mut book.state.highlights;
+        if let Some(old) = all
+            .iter_mut()
+            .find(|h| (h.from, h.to) == (new.from, new.to))
+        {
+            new.note = std::mem::take(&mut old.note);
+        }
         book.state
             .highlights
             .retain(|h| (h.from, h.to) != (new.from, new.to));
