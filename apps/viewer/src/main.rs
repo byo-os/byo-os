@@ -21,7 +21,7 @@ use std::path::{Path, PathBuf};
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, flag, val};
-use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::types;

@@ -3,11 +3,10 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::props::number;
 
 use super::{BUBBLE, MENUS, Window, name_of};
 use crate::layout::Zoom;
-use crate::{layout, marks, tools};
+use crate::{layout, tools};
 
 /// What one can draw with, while one does
 pub(super) fn draw_tools(n: u64, window: &mut Window, page: &mut Page) {
