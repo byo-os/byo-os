@@ -6,16 +6,14 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use byo::Prop;
-use futures_util::StreamExt;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 use zbus::message::Header;
-use zbus::{
-    Connection, MatchRule, MessageStream, ObjectPath, OwnedObjectPath, OwnedVariant, interface,
-};
+use zbus::{Connection, MatchRule, ObjectPath, OwnedObjectPath, OwnedVariant, interface};
 
 use crate::gtk::{Actions, Parts};
 use crate::menu::{Item, Menu};
+use crate::signals::signals;
 use crate::{Event, prop};
 use byo_kit::out::{SharedOut, val};
 
@@ -64,7 +62,8 @@ impl All {
             .values()
             .filter(|w| w.place.pid == place.pid && !w.place.is_dialog && w.number < window.number);
         let at = match place.x11 {
-            Some(_) => 0,
+            // The newest one, as X11 gives numbers again to others, such as the same app after a crash.
+            Some(_) => same.len().saturating_sub(1),
             None => before.count(),
         };
         if let Some(found) = same.get(at).or(same.last()) {
@@ -342,7 +341,7 @@ impl Bar {
             .msg_type(zbus::message::Type::Signal)
             .sender(self.place.service.as_str())
             .build()?;
-        let mut signals = MessageStream::for_match_rule(rule, &self.connection, None).await?;
+        let mut signals = signals(rule, &self.connection).await?;
         let menu = match self.place.menu_bar.clone() {
             Some(path) => Some(Menu::new(&self.connection, &self.place.service, &path).await?),
             None => None,
@@ -354,14 +353,14 @@ impl Bar {
                     let Some(event) = event else { return Ok(()) };
                     self.event(menu.as_ref(), event).await;
                 }
-                signal = signals.next() => {
-                    let Some(Ok(signal)) = signal else { return Ok(()) };
+                signal = signals.recv() => {
+                    let Some(signal) = signal else { return Ok(()) };
                     if !self.is_ours(&signal.header()) {
                         continue;
                     }
                     // What else comes in the meantime is about the same.
                     tokio::time::sleep(PAUSE).await;
-                    while let Some(Some(_)) = futures_util::FutureExt::now_or_never(signals.next()) {}
+                    while signals.try_recv().is_ok() {}
                     self.read(menu.as_ref()).await;
                 }
             }

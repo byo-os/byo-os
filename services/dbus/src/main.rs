@@ -11,6 +11,7 @@ mod notifications;
 mod players;
 mod secrets;
 mod settings;
+mod signals;
 mod tray;
 mod windows;
 

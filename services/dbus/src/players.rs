@@ -9,6 +9,7 @@ use tokio::sync::mpsc;
 use zbus::{Connection, MatchRule, MessageStream, OwnedVariant, Variant, fdo};
 
 use crate::notifications::number;
+use crate::signals::signals;
 use crate::{Event, prop};
 use byo_kit::icons::{self, LARGE};
 use byo_kit::out::{Image, SharedOut, clean, val};
@@ -150,7 +151,7 @@ impl Player {
             .sender(self.name.as_str())
             .path(PATH)
             .build()?;
-        let mut signals = MessageStream::for_match_rule(rule, &self.connection, None).await?;
+        let mut signals = signals(rule, &self.connection).await?;
         let result = self.refresh().await;
         while result.is_ok() {
             tokio::select! {
@@ -158,9 +159,11 @@ impl Player {
                     Some(event) => self.event(event).await,
                     None => break,
                 },
-                signal = signals.next() => {
-                    let Some(Ok(_)) = signal else { break };
-                    while let Some(Some(_)) = futures_util::FutureExt::now_or_never(signals.next()) {}
+                signal = signals.recv() => {
+                    if signal.is_none() {
+                        break;
+                    }
+                    while signals.try_recv().is_ok() {}
                     if let Err(e) = self.refresh().await {
                         tracing::debug!("{}: {e}", self.name);
                     }

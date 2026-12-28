@@ -13,6 +13,7 @@ use zbus::{Connection, MatchRule, MessageStream, OwnedVariant, Variant, fdo, int
 
 use crate::markup::plain;
 use crate::menu::Menu;
+use crate::signals::signals;
 use crate::{Event, prop};
 use byo_kit::icons::{self, Picture};
 use byo_kit::out::{Image, SharedOut, clean, flag, val};
@@ -195,7 +196,7 @@ impl Item {
             .msg_type(zbus::message::Type::Signal)
             .sender(self.name.as_str())
             .build()?;
-        let mut signals = MessageStream::for_match_rule(rule, &self.connection, None).await?;
+        let mut signals = signals(rule, &self.connection).await?;
         let rule = MatchRule::builder()
             .msg_type(zbus::message::Type::Signal)
             .sender("org.freedesktop.DBus")
@@ -210,17 +211,24 @@ impl Item {
                     Some(event) => self.event(event).await,
                     None => break,
                 },
-                signal = signals.next() => {
-                    let Some(Ok(signal)) = signal else { break };
-                    let interface = signal.header().interface().map(|i| i.to_string());
-                    let is_menu = interface.as_deref() == Some("com.canonical.dbusmenu");
+                signal = signals.recv() => {
+                    let Some(signal) = signal else { break };
+                    let is_menu = |signal: &zbus::Message| {
+                        let header = signal.header();
+                        header.interface().is_some_and(|i| i.as_str() == "com.canonical.dbusmenu")
+                    };
+                    let (mut has_menu, mut has_item) = (is_menu(&signal), !is_menu(&signal));
                     // What else comes in the meantime is about the same.
                     tokio::time::sleep(PAUSE).await;
-                    while let Some(Some(_)) = futures_util::FutureExt::now_or_never(signals.next()) {}
-                    if self.is_open && is_menu {
-                        self.show_menu().await;
-                    } else if !is_menu && let Err(e) = self.refresh().await {
+                    while let Ok(next) = signals.try_recv() {
+                        has_menu |= is_menu(&next);
+                        has_item |= !is_menu(&next);
+                    }
+                    if has_item && let Err(e) = self.refresh().await {
                         tracing::debug!("{}: {e}", self.name);
+                    }
+                    if has_menu && self.is_open {
+                        self.show_menu().await;
                     }
                 }
                 owner = owners.next() => {
