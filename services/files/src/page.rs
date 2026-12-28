@@ -68,7 +68,7 @@ impl Icons {
     /// The names of the icon of a file, the best first
     pub fn of(&self, entry: &Entry) -> String {
         match self.special.get(&entry.path).filter(|_| entry.is_folder) {
-            Some(name) => format!("mime:{name} mime:{FOLDER}"),
+            Some(role) => format!("mime:{}", types::folder_for(role)),
             None => format!("mime:{}", entry.kind),
         }
     }

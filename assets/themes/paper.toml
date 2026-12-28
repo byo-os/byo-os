@@ -12,7 +12,8 @@
 name = "Paper"
 
 [appearance]
-icon-theme = "paper"
+icon-theme = "NudgeFlat"
+symbol-theme = "NudgeMonochrome"
 titlebars = "always"
 titlebar-height = 40
 window-signs = "flat"

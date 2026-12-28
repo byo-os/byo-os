@@ -233,7 +233,9 @@ impl Settings {
                 all.retain(|(key, setting)| !themes::is_up_to_theme(key, &setting.value));
             }
             // What is only built in counts less than what a theme says about icons.
-            let is_own = |key: &str| key != "icon-theme" || self.store.is_written(domain, key);
+            let is_own = |key: &str| {
+                !matches!(key, "icon-theme" | "symbol-theme") || self.store.is_written(domain, key)
+            };
             let own = all.iter().map(|(key, _)| key).filter(|key| is_own(key));
             let own: Vec<String> = own.cloned().collect();
             let mut props: Vec<_> = all
@@ -671,7 +673,10 @@ fn watch(folders: [&[PathBuf]; 2], sender: Sender<Input>) -> Option<Watch> {
     Some(watch)
 }
 
-fn run(store: Store) {
+fn run(mut store: Store) {
+    if let Err(e) = store.renew() {
+        tracing::warn!("{e}");
+    }
     let (sender, inputs) = mpsc::channel();
     let themes = Themes::new(Themes::usual_folders());
     let _watcher = watch([store.folders(), themes.folders()], sender.clone());

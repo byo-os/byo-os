@@ -4,8 +4,11 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
 
+use byo::Prop;
 use image::ImageDecoder;
 use resvg::{tiny_skia, usvg};
+
+use crate::props::get;
 
 /// What symbols are drawn with. Nobody says which color is behind them, and this can be seen on
 /// dark and light.
@@ -33,20 +36,43 @@ const MAX_SIDE: u32 = 16384;
 static CHOSEN: RwLock<String> = RwLock::new(String::new());
 const DEFAULT: &str = "Nudge";
 
-/// Use what `icon-theme` of the `appearance` object says. Returns whether icons are different now.
-pub fn set_theme(name: Option<&str>) -> bool {
-    let name = name.filter(|n| !n.contains('/') && !n.starts_with('.'));
-    let name = name.unwrap_or(DEFAULT);
-    let old = chosen();
-    if let Ok(mut chosen) = CHOSEN.write() {
-        name.clone_into(&mut chosen);
-    }
-    old != name
+/// The same for symbols, such as those in toolbars, which is a choice of its own
+static SYMBOLS: RwLock<String> = RwLock::new(String::new());
+
+/// The flat version of our icons
+const FLAT: &str = "NudgeFlat";
+
+/// Symbols of one color, that of the text around them
+const MONOCHROME: &str = "NudgeMonochrome";
+
+/// Use what the `appearance` object says in `icon-theme` and `symbol-theme`, if it does. Returns whether icons are
+/// different now.
+pub fn follow(look: &[Prop]) -> bool {
+    let set = |name: &str, chosen: &RwLock<String>| {
+        let new = get(look, name).filter(|n| !n.contains('/') && !n.starts_with('.'));
+        let old = name_in(chosen);
+        if let (Some(new), Ok(mut chosen)) = (new, chosen.write()) {
+            new.clone_into(&mut chosen);
+        }
+        old != name_in(chosen)
+    };
+    // Both have to be set, whatever the first one says.
+    let is_new = [set("icon-theme", &CHOSEN), set("symbol-theme", &SYMBOLS)];
+    is_new.contains(&true)
 }
 
-/// What the theme is called that people have chosen
+/// What the theme for apps and files is called that people have chosen
 pub fn chosen() -> String {
-    let name = CHOSEN.read().map(|c| c.clone()).unwrap_or_default();
+    name_in(&CHOSEN)
+}
+
+/// What the theme for symbols is called that people have chosen
+pub fn chosen_symbols() -> String {
+    name_in(&SYMBOLS)
+}
+
+fn name_in(chosen: &RwLock<String>) -> String {
+    let name = chosen.read().map(|c| c.clone()).unwrap_or_default();
     if name.is_empty() {
         DEFAULT.to_owned()
     } else {
@@ -59,8 +85,6 @@ pub fn chosen() -> String {
 struct Index {
     /// Those that have what it doesn't, the best first
     inherits: Vec<String>,
-    /// Symbols have one color, that of the text around them. See `ICONS.md`.
-    is_flat: bool,
 }
 
 impl Index {
@@ -70,15 +94,10 @@ impl Index {
         let lines = lines.skip(1).take_while(|l| !l.starts_with('['));
         let mut index = Self::default();
         for (name, value) in lines.filter_map(|l| l.split_once('=')) {
-            match (name.trim(), value.trim()) {
-                ("Inherits", names) => {
-                    let names = names.split(',').map(str::trim);
-                    let is_name =
-                        |n: &&str| !n.is_empty() && !n.contains('/') && !n.starts_with('.');
-                    index.inherits = names.filter(is_name).map(str::to_owned).collect();
-                }
-                ("X-BYO-Symbols", value) => index.is_flat = value == "one-color",
-                _ => {}
+            if name.trim() == "Inherits" {
+                let names = value.split(',').map(str::trim);
+                let is_name = |n: &&str| !n.is_empty() && !n.contains('/') && !n.starts_with('.');
+                index.inherits = names.filter(is_name).map(str::to_owned).collect();
             }
         }
         index
@@ -100,9 +119,9 @@ impl Index {
     }
 }
 
-/// Whether symbols have one color in the theme that people have chosen, that of the text around them
-pub fn is_flat() -> bool {
-    Index::of(&chosen()).is_flat
+/// Whether people have chosen symbols of one color, that of the text around them
+pub fn is_monochrome() -> bool {
+    chosen_symbols() == MONOCHROME
 }
 
 /// The theme that people have chosen, and those that it builds on
@@ -120,6 +139,10 @@ fn chain() -> Vec<String> {
             }
         }
         at += 1;
+    }
+    // Also if it couldn't be fetched
+    if all[0] == FLAT && !all.iter().any(|t| t == DEFAULT) {
+        all.push(DEFAULT.to_owned());
     }
     all
 }
@@ -419,7 +442,11 @@ pub fn themes_for_files() -> Vec<String> {
 
 /// The same for symbols
 pub fn themes_of_symbols() -> Vec<String> {
-    with_chosen(&[DEFAULT])
+    let mut all = vec![chosen_symbols()];
+    if all[0] != DEFAULT {
+        all.push(DEFAULT.to_owned());
+    }
+    all
 }
 
 /// Without any theme, there still are folders and sheets of paper.
@@ -517,20 +544,24 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     }
 }
 
-/// Where symbols have one color, those that mean the same are there instead of our colored icons for actions.
+/// Our icons for actions are symbols, too. So where people have chosen others for these, this is the one that means the
+/// same there.
 fn instead(name: &str, size: u32) -> Option<Picture> {
-    if !is_flat() {
-        return None;
-    }
+    let symbols = chosen_symbols();
     let path = find(name, None, size)?;
+    let is_of = |theme: &str| path.iter().any(|part| part == theme);
     let is_action = path.parent().and_then(context_of).as_deref() == Some("actions");
-    if !is_action || !is_ours(&path) {
+    if !is_action || !(is_of(DEFAULT) || is_of(FLAT)) || is_of(&symbols) {
         return None;
     }
-    let name = format!("fd:{}", path.file_stem()?.to_str()?);
-    let same = crate::same_icons::of(&name);
-    let mut symbols = same.iter().filter_map(|n| n.strip_prefix("sf:"));
-    symbols.find_map(|n| symbol(n, size))
+    let name = path.file_stem()?.to_str()?;
+    let same = crate::same_icons::of(&format!("fd:{name}"));
+    let mut same = same.iter().filter_map(|n| n.strip_prefix("sf:"));
+    same.find_map(|n| symbol(n, size)).or_else(|| {
+        let from = if is_monochrome() { DEFAULT } else { &symbols };
+        let file = find_in(name, &theme(from), size.max(FLATTENED))?;
+        drawn(&file, size)
+    })
 }
 
 /// An emoji as a picture, which is how Nudge has them. It isn't there without that font. Of two
@@ -664,11 +695,7 @@ fn wrap(mut below: Picture, above: &Picture) -> Picture {
 /// What the icons can be called for all the `mime:` in a name
 fn kinds_in(name: &str) -> Vec<String> {
     let kinds = name.split(' ').filter_map(|n| n.strip_prefix("mime:"));
-    let names = kinds.flat_map(|kind| match kind.contains('/') {
-        true => crate::types::icons_of(kind),
-        false => vec![kind.to_owned()],
-    });
-    names.collect()
+    kinds.flat_map(crate::types::icons_of).collect()
 }
 
 /// The file that [`by_name`] reads. `None` if there is no such icon, or if it isn't from a file.
@@ -683,21 +710,24 @@ pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
     }
 }
 
-/// A picture for one of the names of SF Symbols, in the colors that the theme wants
+/// A picture for one of the names of SF Symbols, in the colors that people have chosen
 fn symbol(name: &str, size: u32) -> Option<Picture> {
-    if !is_flat() {
+    if !is_monochrome() {
         return colored_symbol(name, size);
     }
     // What is a line and what is an area can be told better in a large one.
     let mut files = symbol_files(name, size.max(FLATTENED)).into_iter();
-    files.find_map(|file| {
-        if !is_ours(&file) {
-            return read(&file, size).ok();
-        }
-        let picture = read(&file, u32::MAX).ok()?.in_one_color().shrink(size);
-        // That it is one color shouldn't depend on rounding.
-        Some(picture.painted([GRAY; 3]))
-    })
+    files.find_map(|file| drawn(&file, size))
+}
+
+/// A symbol in a file. With one color, those that have several are made flat.
+fn drawn(file: &Path, size: u32) -> Option<Picture> {
+    if !is_monochrome() || !is_ours(file) {
+        return read(file, size).ok();
+    }
+    let picture = read(file, u32::MAX).ok()?.in_one_color().shrink(size);
+    // That it is one color shouldn't depend on rounding.
+    Some(picture.painted([GRAY; 3]))
 }
 
 /// The picture in `symbols/<theme>/<size>` of the data folders
@@ -988,15 +1018,9 @@ mod tests {
 
     #[test]
     fn what_themes_say() {
-        let text = "[Icon Theme]\nName=A\nInherits=B, C,../d\nX-BYO-Symbols=one-color\n\n[16x16/apps]\nInherits=E\n";
-        let index = Index::parse(text);
-        assert_eq!(index.inherits, ["B", "C"]);
-        assert!(index.is_flat);
+        let text = "[Icon Theme]\nName=A\nInherits=B, C,../d\n\n[16x16/apps]\nInherits=E\n";
+        assert_eq!(Index::parse(text).inherits, ["B", "C"]);
         assert_eq!(Index::parse("Inherits=B"), Index::default());
-        // The one in this repository
-        let paper = Index::parse(include_str!("../../../assets/icons/paper/index.theme"));
-        assert_eq!(paper.inherits[..2], ["NudgeFlat", DEFAULT]);
-        assert!(paper.is_flat);
     }
 
     #[test]

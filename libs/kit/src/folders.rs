@@ -11,21 +11,22 @@ pub fn home() -> PathBuf {
         .unwrap_or_else(|| "/".into())
 }
 
-/// Folders of the user with a meaning, as in `user-dirs.dirs`.
+/// Folders of the user with a meaning, as in `user-dirs.dirs`, and what they are for: the `role` of
+/// [`crate::types::folder_for`]
 pub fn special() -> Vec<(PathBuf, &'static str)> {
     const ALL: [(&str, &str, &str); 7] = [
-        ("DESKTOP", "Desktop", "user-desktop"),
-        ("DOCUMENTS", "Documents", "folder-documents"),
-        ("DOWNLOAD", "Downloads", "folder-download"),
-        ("PICTURES", "Pictures", "folder-pictures"),
-        ("MUSIC", "Music", "folder-music"),
-        ("VIDEOS", "Videos", "folder-videos"),
-        ("PUBLICSHARE", "Public", "folder-publicshare"),
+        ("DESKTOP", "Desktop", "desktop"),
+        ("DOCUMENTS", "Documents", "documents"),
+        ("DOWNLOAD", "Downloads", "downloads"),
+        ("PICTURES", "Pictures", "pictures"),
+        ("MUSIC", "Music", "music"),
+        ("VIDEOS", "Videos", "videos"),
+        ("PUBLICSHARE", "Public", "public"),
     ];
     let home = home();
     let config = config();
     let names = fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
-    let folders = ALL.map(|(key, default, icon)| {
+    let folders = ALL.map(|(key, default, role)| {
         let start = format!("XDG_{key}_DIR=\"");
         let set = names.lines().find_map(|l| l.trim().strip_prefix(&start));
         let set = set.and_then(|l| l.strip_suffix('"'));
@@ -34,7 +35,7 @@ pub fn special() -> Vec<(PathBuf, &'static str)> {
             Some((path, _)) if path.starts_with('/') => path.into(),
             _ => home.join(default),
         };
-        (path, icon)
+        (path, role)
     });
     // Those that people don't want are set to the home folder.
     folders.into_iter().filter(|(p, _)| *p != home).collect()

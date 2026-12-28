@@ -344,7 +344,7 @@ only counts for schemes of the same program.
 | Prop | |
 |---|---|
 | `place` | Where it begins. All that is below belongs to it |
-| `name`, `icon` | What people see. The icon is that of a type, such as `folder-remote` or `application/zip` |
+| `name`, `icon` | What people see. The icon is that of a type, such as `application/zip` or `inode/directory;role=remote` |
 | `note` | What it is, in a few words |
 | `size`, `free` | In bytes |
 | `can` | as above, but only for this one |

@@ -99,7 +99,7 @@ impl Options {
             _ if self.folder.starts_with('/') => PathBuf::from(&self.folder),
             _ => {
                 let special = folders::special().into_iter();
-                let found = special.filter(|(_, icon)| *icon == "folder-download");
+                let found = special.filter(|(_, role)| *role == "downloads");
                 let mut found = found.map(|(path, _)| path);
                 found.next().unwrap_or_else(|| home.join("Downloads"))
             }

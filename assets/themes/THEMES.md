@@ -123,7 +123,7 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
 `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
-`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `icon-theme` are only what the theme recommends. If people choose it in Settings,
+`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme` and `symbol-theme` are only what the theme recommends. If people choose it in Settings,
 these stay as they were, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
@@ -131,7 +131,8 @@ So a theme has to look right without them, too, such as with a dock instead of a
 |---|---|
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
-| `icon-theme` | the icons that fit to the theme, `Nudge` or `paper`. If someone has chosen others that they have installed, these stay, and nobody is asked |
+| `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
+| `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
 | `titlebar-shape` | `bar`, `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |

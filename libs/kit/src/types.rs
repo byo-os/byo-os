@@ -7,6 +7,25 @@ use std::path::PathBuf;
 use std::sync::OnceLock;
 
 pub const FOLDER: &str = "inode/directory";
+
+/// What folders are for, as in `inode/directory;role=music`, and their icons. The parameter is ours. Whoever doesn't
+/// know it sees a folder.
+const ROLES: [(&str, &str); 14] = [
+    ("home", "user-home"),
+    ("desktop", "user-desktop"),
+    ("documents", "folder-documents"),
+    ("downloads", "folder-download"),
+    ("pictures", "folder-pictures"),
+    ("music", "folder-music"),
+    ("videos", "folder-videos"),
+    ("public", "folder-publicshare"),
+    ("templates", "folder-templates"),
+    ("trash", "user-trash"),
+    ("trash-full", "user-trash-full"),
+    ("computer", "folder-root"),
+    ("remote", "folder-remote"),
+    ("drive", "drive-harddisk"),
+];
 pub const TEXT: &str = "text/plain";
 pub const UNKNOWN: &str = "application/octet-stream";
 pub const PROGRAM: &str = "application/x-executable";
@@ -272,10 +291,33 @@ pub fn with_parents(kind: &str) -> Vec<String> {
     all
 }
 
-/// Names of icons, the most precise first.
+/// The type of a folder that is for something, such as `music`
+pub fn folder_for(role: &str) -> String {
+    format!("{FOLDER};role={role}")
+}
+
+/// The type of a folder with this icon, if it says more than that it is one
+pub fn folder_with(icon: &str) -> Option<String> {
+    let role = ROLES
+        .iter()
+        .find(|(_, i)| *i == icon)
+        .map(|(role, _)| *role);
+    role.or_else(|| icon.strip_prefix("folder-"))
+        .map(folder_for)
+}
+
+/// Names of icons, the most precise first. Of the parameters of a type, only the `role` of a folder counts.
 pub fn icons_of(kind: &str) -> Vec<String> {
+    let mut parts = kind.split(';').map(str::trim);
+    let kind = parts.next().unwrap_or_default();
     if kind == FOLDER {
-        return vec!["folder".into(), "inode-directory".into()];
+        let role = parts.find_map(|p| p.strip_prefix("role="));
+        let icon = role.map(|role| match ROLES.iter().find(|(r, _)| *r == role) {
+            Some((_, icon)) => (*icon).to_owned(),
+            None => format!("folder-{role}"),
+        });
+        let usual = ["folder", "inode-directory"].map(str::to_owned);
+        return icon.into_iter().chain(usual).collect();
     }
     let mut names = vec![kind.replace('/', "-")];
     names.extend(database().generic.get(kind).cloned());
@@ -308,6 +350,30 @@ mod tests {
         assert_eq!(all.find("README.now"), Some("text/x-readme"));
         assert_eq!(all.find("nothing"), None);
         assert_eq!(all.generic["text/x-makefile"], "text-x-script");
+    }
+
+    #[test]
+    fn folders_for_something() {
+        let all = |kind: &str| icons_of(kind).join(" ");
+        assert_eq!(all(FOLDER), "folder inode-directory");
+        assert_eq!(
+            all("inode/directory;role=downloads"),
+            "folder-download folder inode-directory"
+        );
+        assert_eq!(
+            all(&folder_for("games")),
+            "folder-games folder inode-directory"
+        );
+        assert_eq!(
+            folder_with("user-trash").as_deref(),
+            Some("inode/directory;role=trash")
+        );
+        assert_eq!(
+            folder_with("folder-games").as_deref(),
+            Some("inode/directory;role=games")
+        );
+        assert_eq!(folder_with("folder"), None);
+        assert_eq!(all("text/plain;charset=utf-8"), all("text/plain"));
     }
 
     #[test]

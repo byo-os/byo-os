@@ -9,9 +9,8 @@ use byo::Prop;
 use byo::protocol::Command;
 use byo::screens::{Place, Screen, Screens};
 use byo_kit::device;
-use byo_kit::icons;
 use byo_kit::keys::KeyStyle;
-use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 
@@ -219,7 +218,6 @@ pub struct Service {
     pub desk: Desk,
     /// What the menu bar has, and its icon
     tray: Option<Vec<Prop>>,
-    sign: Option<Image>,
 }
 
 /// What the property of a flag or value of an object is now, after `+` or `@`
@@ -319,7 +317,6 @@ impl Service {
             above: Parts::default(),
             desk: Desk::default(),
             tray: None,
-            sign: None,
         }
     }
 
@@ -1631,14 +1628,10 @@ impl Service {
         if new == self.tray {
             return;
         }
-        if self.sign.is_none() && new.is_some() {
-            let picture = icons::by_name("sf:keyboard", 40);
-            self.sign = picture.map(|p| self.out.lock().upload(&p));
-        }
-        let icon = self.sign.as_ref().map(|s| s.prop("icon"));
+        let icon = val("icon", "sf:keyboard fd:input-keyboard");
         self.out.batch(|em| match &new {
             Some(props) => {
-                let props: Vec<Prop> = props.iter().cloned().chain(icon).collect();
+                let props: Vec<Prop> = props.iter().cloned().chain([icon]).collect();
                 em.upsert("tray-item", TRAY, &props)
             }
             None => em.destroy("tray-item", TRAY),

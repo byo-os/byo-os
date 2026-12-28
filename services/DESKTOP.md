@@ -141,6 +141,8 @@ A program that runs without a window, or has something to say about its state:
 +tray-item sync app-id=cloud title="Cloud" icon="$img(1)" status=active tooltip="Up to date" has-menu
 ```
 
+- `icon` has names of an [icon](icons/ICONS.md), such as `sf:doc.on.clipboard`, or is a picture, such as `$img(1)`. One with a name looks as
+  people have chosen in the settings.
 - `status` is `passive` if it can be hidden, `active`, or `attention`.
 - `empty` says that there is nothing in it, such as in the clipboard. It can still be clicked, and says so then.
 - `menu-only` means that a click opens the menu, too.
@@ -367,7 +369,8 @@ theirs in the window, too.
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
-| `icon-theme`     | The name of a folder with an icon theme. A theme can recommend one, which counts if nobody has chosen any |
+| `icon-theme`     | Icons of apps, files and folders: the name of a folder with an icon theme. A theme can recommend one, which counts if nobody has chosen any |
+| `symbol-theme`   | The same for what is in toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, see [`ICONS.md`](icons/ICONS.md#themes) |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
 | `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-gap`, `window-button-height`, `window-frame-width`, `window-frame-top`, `window-box-width`, `scroll-bars`, `scroll-arrows`, `menu-look`, `menu-signs`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `navigation-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `launcher-look`, `desktop-look`, `file-icon-size`, `dock-tile`, `dock-gap`, `dock-margin`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `search-sign`, `panel-logo`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |

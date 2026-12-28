@@ -15,15 +15,13 @@ pub fn title(what: &str, time: &Zoned) -> String {
 /// The folder for something, by its name in the settings: `desktop`, `documents`, `pictures`, or
 /// a path
 pub fn folder(setting: &str) -> PathBuf {
-    let icon = match setting {
-        "documents" => "folder-documents",
-        "pictures" => "folder-pictures",
-        "videos" => "folder-videos",
+    let role = match setting {
+        "documents" | "pictures" | "videos" => setting,
         path if path.starts_with('/') => return path.into(),
-        _ => "user-desktop",
+        _ => "desktop",
     };
     let mut all = folders::special().into_iter();
-    let found = all.find_map(|(path, i)| (i == icon).then_some(path));
+    let found = all.find_map(|(path, r)| (r == role).then_some(path));
     found.unwrap_or_else(folders::home)
 }
 

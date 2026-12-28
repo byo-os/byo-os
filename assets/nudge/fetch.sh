@@ -15,7 +15,7 @@ nudge=https://raw.githubusercontent.com/coreh/emoji-font/28eef6dca617d09a4521116
 font=c466ca31d4314bbaa29b5352da5299cf1c33832ddc2743e37793248de4ac8e5a
 icons=ee1d2bc32f156633844035969a5b3e9cf24425c8543ea43f58f01cfd5bcb4941
 wine=f983dad4c9b7e5ebcec8c073d677ff2dd6be37a420999097b7ac04fe66c11889
-# Flat icons and symbols, for the icon theme Paper
+# Flat icons, and symbols that are flat or have one color
 flat=20cb5031409224f3e45e312ef7e64ed54fdbd61971b545435de5089331a1293b
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
@@ -36,12 +36,10 @@ if [ "${1:-}" = --user ]; then
   ln -sfn "$dir/icons/Nudge" "$data/icons/Nudge"
   ln -sfn "$dir/symbols/Nudge" "$data/symbols/Nudge"
   ln -sf "$dir/NudgeEmoji.ttf" "$data/fonts/NudgeEmoji.ttf"
-  # Paper is in this repository, and shows the flat ones if they are there.
-  ln -sfn "${dir%/*}/icons/paper" "$data/icons/paper"
-  for name in icons symbols; do
-    if [ -d "$dir/flat/$name/NudgeFlat" ]; then
-      ln -sfn "$dir/flat/$name/NudgeFlat" "$data/$name/NudgeFlat"
-    fi
+  # What was in here before there were flat ones
+  if [ "$(readlink "$data/icons/paper" || :)" = "${dir%/*}/icons/paper" ]; then rm "$data/icons/paper"; fi
+  for name in icons/NudgeFlat symbols/NudgeFlat symbols/NudgeMonochrome; do
+    if [ -d "$dir/flat/$name" ]; then ln -sfn "$dir/flat/$name" "$data/$name"; fi
   done
   for name in games crayons wine-icons; do
     if [ -d "$dir/$name" ]; then
@@ -104,23 +102,19 @@ unpack_theme() {
 }
 
 # unpack_flat <file> <version>
-# An icon theme, and symbols in one color, which go where the others are: `icons/NudgeFlat` and `symbols/NudgeFlat`.
-# Those with several colors aren't used here.
+# An icon theme, and symbols with several colors or one, which go where the others are: `icons/NudgeFlat`,
+# `symbols/NudgeFlat` and `symbols/NudgeMonochrome`.
 unpack_flat() {
   new=$dir/flat.new
   rm -rf "$new"
-  mkdir -p "$new/icons" "$new/symbols/NudgeFlat"
+  mkdir -p "$new/icons" "$new/symbols/NudgeFlat" "$new/symbols/NudgeMonochrome"
   tar -xJf "$1" -C "$new" --no-same-owner
-  [ -f "$new/NudgeFlat/index.theme" ]
+  sed 's/^Name=NudgeFlat$/Name=Nudge Flat/' "$new/NudgeFlat/index.theme" >"$new/index"
+  mv "$new/index" "$new/NudgeFlat/index.theme"
   mv "$new/NudgeFlat" "$new/icons/"
-  # People choose Paper, which has these and symbols in the color of the text.
-  theme_file=$new/icons/NudgeFlat/index.theme
-  if ! grep -q ^Hidden= "$theme_file"; then
-    awk '{ print } /^Name=/ && !done { print "Hidden=true"; done = 1 }' "$theme_file" >"$new/index"
-    mv "$new/index" "$theme_file"
-  fi
-  mv "$new/NudgeFlatSymbols/mono" "$new/symbols/NudgeFlat/symbolic"
-  mv "$new/NudgeFlatSymbols/LICENSE" "$new/symbols/NudgeFlat/"
+  for name in NudgeFlat NudgeMonochrome; do cp "$new/NudgeFlatSymbols/LICENSE" "$new/symbols/$name/"; done
+  mv "$new/NudgeFlatSymbols/color" "$new/symbols/NudgeFlat/scalable"
+  mv "$new/NudgeFlatSymbols/mono" "$new/symbols/NudgeMonochrome/symbolic"
   rm -rf "$new/NudgeFlatSymbols"
   echo "$2" >"$new/version"
   rm -rf "$dir/flat"
@@ -209,7 +203,8 @@ if [ "$(cat "$dir/themes/version" 2>/dev/null)" != "$theme" ]; then
   get "$theme" NudgeTheme.tar.xz "$looks"
   unpack_theme "$part/NudgeTheme.tar.xz" "$theme"
 fi
-if [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat" ]; then
+if [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat-2" ]; then
   get "$flat" NudgeFlat.tar.xz
-  unpack_flat "$part/NudgeFlat.tar.xz" "$flat"
+  # What is made of it has changed since the first version.
+  unpack_flat "$part/NudgeFlat.tar.xz" "$flat-2"
 fi

@@ -443,14 +443,15 @@ impl Catalog {
                     Some(name) => format!("fd:{name}"),
                     None => format!("fd:{}-symbolic", icon.name),
                 });
-                guess(format!("mime:{}", icon.name));
+                if let Some(kind) = types::folder_with(&icon.name) {
+                    guess(format!("mime:{kind}"));
+                }
                 guess(format!("mime:{}", icon.name.replacen('-', "/", 1)));
             }
-            Set::Kinds if icon.name.contains('/') => {
+            Set::Kinds => {
                 let names = types::icons_of(&icon.name);
                 names.iter().for_each(|n| guess(format!("fd:{n}")));
             }
-            Set::Kinds => guess(format!("fd:{}", icon.name)),
             _ => {}
         }
         all.iter_mut().for_each(|(name, has)| *has = is_there(name));

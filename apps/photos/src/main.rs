@@ -226,7 +226,7 @@ fn can_be_edited(photo: &Photo) -> bool {
 
 fn default_folder() -> PathBuf {
     let special = folders::special();
-    let pictures = special.into_iter().find(|(_, name)| *name == "Pictures");
+    let pictures = special.into_iter().find(|(_, role)| *role == "pictures");
     pictures.map_or_else(|| folders::home().join("Pictures"), |(path, _)| path)
 }
 

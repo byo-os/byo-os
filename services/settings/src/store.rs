@@ -8,11 +8,12 @@ use std::path::{Path, PathBuf};
 use toml_edit::{Array, DocumentMut, Item, TableLike, Value};
 
 /// What counts if nobody, not even whoever made the system, has said anything else
-const BUILT_IN: [(&str, &str, &str); 5] = [
+const BUILT_IN: [(&str, &str, &str); 6] = [
     ("appearance", "color-scheme", "dark"),
     ("appearance", "accent", "multicolor"),
     ("appearance", "text-scale", "1"),
     ("appearance", "icon-theme", "Nudge"),
+    ("appearance", "symbol-theme", "Nudge"),
     ("keys", "style", "mac"),
 ];
 
@@ -269,6 +270,19 @@ impl Store {
             .is_some()
     }
 
+    /// There was an icon theme `paper` for what are two choices now.
+    pub fn renew(&mut self) -> Result<(), String> {
+        let icons = self.get_only("appearance", "icon-theme");
+        if icons.is_none_or(|s| s.value != "paper") {
+            return Ok(());
+        }
+        let new = |name: &str| Some(Setting::new("string", name));
+        if !self.is_written("appearance", "symbol-theme") {
+            self.set("appearance", "symbol-theme", new("NudgeMonochrome"))?;
+        }
+        self.set("appearance", "icon-theme", new("NudgeFlat"))
+    }
+
     /// All keys that a domain has itself or that are built in, in the order of the alphabet
     pub fn all(&self, domain: &str) -> Vec<(String, Setting)> {
         let written = self.documents.iter().filter(|((_, d), _)| d == domain);
@@ -441,6 +455,29 @@ fn write(file: &Path, text: &str) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn paper_was_an_icon_theme() {
+        let folder = std::env::temp_dir().join(format!("byo-renew-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let file = folder.join("appearance.toml");
+        for (old, icons, symbols) in [
+            ("icon-theme = \"paper\"\n", "NudgeFlat", "NudgeMonochrome"),
+            (
+                "icon-theme = \"paper\"\nsymbol-theme = \"Nudge\"\n",
+                "NudgeFlat",
+                "Nudge",
+            ),
+            ("icon-theme = \"breeze\"\n", "breeze", "Nudge"),
+        ] {
+            std::fs::write(&file, old).unwrap();
+            let mut store = Store::new(vec![folder.clone()]);
+            store.renew().unwrap();
+            let get = |key: &str| store.get("appearance", key).unwrap().value;
+            assert_eq!([get("icon-theme"), get("symbol-theme")], [icons, symbols]);
+        }
+        std::fs::remove_dir_all(folder).unwrap();
+    }
 
     #[test]
     fn layers_and_comments() {

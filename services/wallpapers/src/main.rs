@@ -889,7 +889,7 @@ fn chance(count: usize) -> usize {
 /// Where pictures go that someone wants to have
 fn pictures() -> PathBuf {
     let mut all = byo_kit::folders::special().into_iter();
-    let found = all.find(|(_, icon)| *icon == "folder-pictures");
+    let found = all.find(|(_, role)| *role == "pictures");
     let folder = found.map_or_else(
         || byo_kit::folders::home().join("Pictures"),
         |(path, _)| path,

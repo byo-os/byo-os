@@ -10,8 +10,7 @@ use std::time::{Duration, Instant};
 use byo::screens::Screens;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::icons;
-use byo_kit::out::{Image, SharedOut, clean, flag, val};
+use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_remote_frames::clipboard::{Clips, Say};
@@ -77,7 +76,6 @@ struct Agent {
     /// The desktop can't be shared at all.
     is_off: bool,
     has_menu: bool,
-    icon: Option<Image>,
     is_over: bool,
 }
 
@@ -147,7 +145,6 @@ impl Agent {
             next: 0,
             is_off: false,
             has_menu: false,
-            icon: None,
             is_over: false,
         };
         agent
@@ -434,21 +431,16 @@ impl Agent {
         let Some(viewer) = &self.viewer else {
             return;
         };
-        if self.icon.is_none()
-            && let Some(picture) = icons::by_name("sf:rectangle.on.rectangle", 40)
-        {
-            self.icon = Some(self.out.lock().upload(&picture));
-        }
         let what = what_they_do(viewer);
-        let mut sign = vec![
+        let sign = vec![
             val("app-id", APP),
             val("title", "Screen Sharing"),
+            val("icon", "sf:rectangle.on.rectangle fd:video-display"),
             val("status", "attention"),
             val("tooltip", what.as_str()),
             flag("has-menu"),
             flag("menu-only"),
         ];
-        sign.extend(self.icon.as_ref().map(|i| i.prop("icon")));
         let note = [
             val("app", NAME),
             val("app-id", APP),

@@ -300,9 +300,9 @@ fn is_picture(path: &Path) -> bool {
 /// What was chosen last, and then the newest ones of where pictures usually are
 fn look_for_pictures() -> Vec<PathBuf> {
     let mut found = remembered();
-    let icons = ["folder-pictures", "folder-download", "user-desktop"];
+    let roles = ["pictures", "downloads", "desktop"];
     let folders = byo_kit::folders::special().into_iter();
-    let folders = folders.filter(|(_, icon)| icons.contains(icon));
+    let folders = folders.filter(|(_, role)| roles.contains(role));
     let mut new: Vec<(SystemTime, PathBuf)> = Vec::new();
     for (folder, _) in folders {
         let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();

@@ -99,7 +99,6 @@ pub struct Service {
     next: u64,
     sequences: u64,
     images: HashMap<u64, Image>,
-    sign: Option<Image>,
     has_tray: bool,
     /// What the icon says about that, so that the panel can show it differently, or not at all
     is_tray_empty: bool,
@@ -159,7 +158,6 @@ impl Service {
             next: 0,
             sequences: REQUESTS,
             images: HashMap::new(),
-            sign: None,
             has_tray: false,
             is_tray_empty: false,
             has_menu: false,
@@ -466,11 +464,6 @@ impl Service {
             }
             return;
         }
-        if self.sign.is_none()
-            && let Some(picture) = icons::by_name("sf:doc.on.clipboard", 40)
-        {
-            self.sign = Some(self.out.lock().upload(&picture));
-        }
         let tooltip = match self.settings.is_paused {
             true => "Clipboard History (Paused)",
             false => "Clipboard History",
@@ -478,11 +471,11 @@ impl Service {
         let mut props = vec![
             val("app-id", "org.byo.Clipboard"),
             val("title", "Clipboard"),
+            val("icon", "sf:doc.on.clipboard fd:edit-paste"),
             val("status", "active"),
             val("tooltip", tooltip),
             flag("has-menu"),
         ];
-        props.extend(self.sign.as_ref().map(|s| s.prop("icon")));
         self.is_tray_empty = self.history.count() == 0;
         let is_new = !std::mem::replace(&mut self.has_tray, true);
         match self.is_tray_empty {

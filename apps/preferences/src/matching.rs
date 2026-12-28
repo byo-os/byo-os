@@ -17,8 +17,21 @@ use crate::settings::Settings;
 use crate::themes::STANDARD;
 
 /// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
-static DESKTOP: [Made; 8] = [
-    (ICONS, "Icons", &[("Nudge", "Nudge"), ("paper", "Paper")]),
+static DESKTOP: [Made; 9] = [
+    (
+        ICONS,
+        "App and file icons",
+        &[("Nudge", "Nudge"), ("NudgeFlat", "Nudge Flat")],
+    ),
+    (
+        SYMBOLS,
+        "Toolbar icons",
+        &[
+            ("Nudge", "Nudge"),
+            ("NudgeFlat", "Nudge Flat"),
+            ("NudgeMonochrome", "Nudge Monochrome"),
+        ],
+    ),
     (
         DOCK_LOOK,
         "Dock style",
@@ -121,6 +134,7 @@ pub const DOCK_SIDE: &str = "dock-side";
 pub const LAUNCHER_LOOK: &str = "launcher-look";
 const DESKTOP_LOOK: &str = "desktop-look";
 const ICONS: &str = "icon-theme";
+pub const SYMBOLS: &str = "symbol-theme";
 
 const SHEET: &str = "match-sheet";
 const ASK: &str = "match-ask";
@@ -144,7 +158,7 @@ fn is_shown(key: &str, settings: &Settings) -> bool {
                 && settings.get("desktop-color").is_empty()
                 && settings.get("wallpapers-source") == "off"
         }
-        "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
+        SYMBOLS | "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
         // Those that someone has installed have nothing to do with themes, and stay.
         ICONS => {
             let chosen = settings.chosen("appearance-icon-theme");
@@ -163,7 +177,7 @@ fn keys(settings: &Settings) -> impl Iterator<Item = &'static str> {
     shown.map(|(key, ..)| *key)
 }
 
-fn values(key: &str) -> &'static [(&'static str, &'static str)] {
+pub fn values(key: &str) -> &'static [(&'static str, &'static str)] {
     match all().find(|(k, ..)| *k == key) {
         Some((.., values)) => values,
         None => &[],
@@ -719,7 +733,7 @@ mod tests {
     fn icons_of_others_stay() {
         let mut settings = Settings::default();
         let mut matching = Matching::default();
-        let paper = vec![val("theme", "paper"), val(ICONS, "paper")];
+        let paper = vec![val("theme", "paper"), val(ICONS, "NudgeFlat")];
         assert_eq!(effective(ICONS, None, &settings), "Nudge");
         matching.begin(None, &settings);
         let props = matching.choose(Some(&paper), &settings);

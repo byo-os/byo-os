@@ -261,7 +261,10 @@ fn picture(id: &str, item: &Item, size: u32, page: &mut Page) {
         return page.put("file-icon", id, &props);
     }
     let name = match item.types.first() {
-        Some(kind) if paths.is_empty() => format!("mime:{kind} sf:doc fd:text-x-generic"),
+        Some(kind) if paths.is_empty() => {
+            let kind = kind.split(';').next().unwrap_or_default().trim();
+            format!("mime:{kind} sf:doc fd:text-x-generic")
+        }
         _ => "sf:doc.on.doc fd:edit-copy".to_owned(),
     };
     let props = [val("name", name), val("size", size.to_string())];

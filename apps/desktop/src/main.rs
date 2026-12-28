@@ -228,7 +228,7 @@ fn expand(path: &str) -> PathBuf {
 fn desktop_folder() -> PathBuf {
     // Without one, it is the home folder there, which nobody wants to see all of.
     let mut all = folders::special().into_iter();
-    let found = all.find(|(_, icon)| *icon == "user-desktop");
+    let found = all.find(|(_, role)| *role == "desktop");
     found.map_or_else(|| home().join("Desktop"), |(path, _)| path)
 }
 

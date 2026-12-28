@@ -89,12 +89,10 @@ if [ -d assets/nudge/symbols ]; then
   mkdir -p "$root/usr/share/symbols"
   ln -sfn ../byo-os/assets/nudge/symbols/Nudge "$root/usr/share/symbols/Nudge"
 fi
-# The icon theme Paper is flat, and consists of these if they are there.
-ln -sfn ../byo-os/assets/icons/paper "$root/usr/share/icons/paper"
-for name in icons symbols; do
-  if [ -d "assets/nudge/flat/$name/NudgeFlat" ]; then
-    mkdir -p "$root/usr/share/$name"
-    ln -sfn "../byo-os/assets/nudge/flat/$name/NudgeFlat" "$root/usr/share/$name/NudgeFlat"
+for name in icons/NudgeFlat symbols/NudgeFlat symbols/NudgeMonochrome; do
+  if [ -d "assets/nudge/flat/$name" ]; then
+    mkdir -p "$root/usr/share/${name%/*}"
+    ln -sfn "../byo-os/assets/nudge/flat/$name" "$root/usr/share/$name"
   fi
 done
 for name in games crayons wine-icons; do

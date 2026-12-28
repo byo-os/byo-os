@@ -152,9 +152,7 @@ impl Icons {
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
                 if kind == "appearance" =>
             {
-                if let Some(theme) = get(&props, "icon-theme")
-                    && icons::set_theme(Some(theme))
-                {
+                if icons::follow(&props) {
                     self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
@@ -193,6 +191,7 @@ impl Icons {
             let props = [
                 val("version", self.version.to_string()),
                 val("theme", icons::chosen()),
+                val("symbol-theme", icons::chosen_symbols()),
             ];
             self.out.batch(|em| em.upsert("icons", ALL, &props));
         }
@@ -359,7 +358,8 @@ impl Icons {
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
             }
-            let is_shape = icons::is_flat() && picture.as_ref().is_some_and(Picture::is_one_color);
+            let is_shape =
+                icons::is_monochrome() && picture.as_ref().is_some_and(Picture::is_one_color);
             if is_shape {
                 picture = picture.map(|p| p.painted([255; 3]));
             } else if let (Some(picture), Some(tint), true) = (&mut picture, self.tint, has_accent)

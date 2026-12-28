@@ -814,9 +814,7 @@ impl App {
     fn books_folder(&self) -> PathBuf {
         let usual = || {
             let special = folders::special();
-            let documents = special
-                .into_iter()
-                .find(|(_, name)| *name == "folder-documents");
+            let documents = special.into_iter().find(|(_, role)| *role == "documents");
             documents
                 .map_or_else(|| folders::home().join("Documents"), |(path, _)| path)
                 .join("Books")

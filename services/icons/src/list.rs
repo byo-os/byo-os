@@ -125,10 +125,11 @@ impl List {
             };
             entries.insert(kind.to_owned(), entry);
         }
-        let is_folder = |name: &str| name.starts_with("folder") || name.starts_with("user-");
         for (name, entry) in files.entries {
-            if is_folder(&name) && entry.groups.contains("places") {
-                entries.insert(name, entry);
+            if let Some(kind) = types::folder_with(&name)
+                && entry.groups.contains("places")
+            {
+                entries.insert(kind, entry);
             }
         }
         Self {

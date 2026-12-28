@@ -6,7 +6,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::devices;
-use crate::matching;
+use crate::matching::{self, SYMBOLS};
 use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
@@ -243,10 +243,17 @@ pub fn draw(
             let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
             let note = "Reopen apps to see the new icons";
-            row("icons", "Icon theme", note, page, |page| {
+            row("icons", "App and file icons", note, page, |page| {
                 select("icon-theme", &options, get("icon-theme"), page);
             });
         }
+        let options = matching::values(SYMBOLS).iter();
+        let options = options.map(|(id, name)| format!("{id}={name}"));
+        let options = options.collect::<Vec<_>>().join("\n");
+        row("symbols", "Toolbar icons", "", page, |page| {
+            let chosen = matching::effective(SYMBOLS, theme, settings);
+            select(SYMBOLS, &options, chosen, page);
+        });
         made(theme, settings, page);
     });
     reading(look, page);
@@ -302,7 +309,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
         }
-        ("change", "icon-theme") => Some(val("icon-theme", value)),
+        ("change", "icon-theme" | SYMBOLS) => Some(val(id, value)),
         ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(val(name, value)),
         ("change", "contrast") => Some(match is_checked {
             true => val("contrast", "high"),

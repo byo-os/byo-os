@@ -59,9 +59,8 @@ for page in apps/*/HELP.md; do
   cp "$page" "$data/help/${name##*/}.md"
 done
 
-# The icon theme that is in this repository
-mkdir -p target/share/icons
-ln -sfn "$PWD/assets/icons/paper" target/share/icons/paper
+# Where the icon theme of an older version was
+rm -f target/share/icons/paper
 
 echo "==> Licenses"
 "target/$profile/byo-licenses-collect" || echo "The app Licenses shows an older list." >&2

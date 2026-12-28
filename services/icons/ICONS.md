@@ -11,7 +11,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 |---|---|
 | `name` | names of icons, the best first. The first one that there is counts |
 | `size` | in px, 16 if it isn't there. It takes up as much space even without a picture |
-| `class` | for the view around it, such as `opacity-50`. `text-white` is the color of [flat symbols](#flat-symbols) |
+| `class` | for the view around it, such as `opacity-50`. `text-white` is the color of [symbols in one color](#symbols-in-one-color) |
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `hidden` | |
 
@@ -23,7 +23,7 @@ The same name means different things in different sets, so there are prefixes:
 |---|---|---|
 | `sf:` | names of SF Symbols | `sf:list.bullet.indent` |
 | `fd:` | names of freedesktop.org, in the icon theme that people have chosen, or in others | `fd:go-previous` |
-| `mime:` | a kind of files, or a folder with a meaning. There always is one | `mime:image/png`, `mime:folder-music` |
+| `mime:` | a kind of files. There always is one | `mime:image/png`, `mime:inode/directory;role=music` |
 | `app:` | an app: the ID of its `application` object | `app:org_gnome_Calculator` |
 | `emoji:` | an emoji | `emoji:🦆` |
 | | without a prefix: `fd:`, and then `sf:` | `edit-copy` |
@@ -33,6 +33,10 @@ The same name means different things in different sets, so there are prefixes:
   of files should look alike.
 - If there is nothing for any of the names, what is inside is shown, such as
   `+icon i name=sf:foo { +text t content="Foo" }`.
+- A folder that is for something says so with the parameter `role` of its type: `home`, `desktop`, `documents`, `downloads`, `pictures`,
+  `music`, `videos`, `public`, `templates`, `trash`, `trash-full`, `computer`, `remote` or `drive`. For any other, the theme is asked for
+  `folder-<role>`. If it has none, it is an ordinary folder. The parameter is only for icons: cut it off when you look for an app that opens
+  a type. All other parameters are ignored, and there can't be a space before one. In a prop, the name needs quotes because of the `=`.
 - `file-icon` is for the icon of a file (see [`FILES.md`](../files/FILES.md)).
 
 The symbols are those of Nudge: only the names are those of Apple, the drawings are original. They are in
@@ -41,35 +45,31 @@ the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG
 
 ## Themes
 
-Whatever the chosen theme doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at a time, and then in
-the usual ones. This is the same for `fd:`, `mime:` and `sf:`. The theme Nudge has its own order.
+People choose icons for two things in the settings, which are in the [`appearance`](../DESKTOP.md) object. Which one counts follows from the name:
 
-### Flat symbols
+| | For | Names | Ours |
+|---|---|---|---|
+| `icon-theme` | apps, files and folders | `app:`, `mime:`, and `fd:` for those | `Nudge`, `NudgeFlat` |
+| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome` |
 
-With this in the `index.theme` of a theme, symbols have a single color, that of the text around them, also in the selected row of a list
-or on a colored toolbar:
+- An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
+  a time, and then in the usual ones. The theme Nudge has its own order.
+- Symbols that a theme doesn't have are those of Nudge.
+- If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
+  (`same_icons` in `libs/kit`).
+- `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`.
 
-```ini
-X-BYO-Symbols=one-color
-```
+### Symbols in one color
 
-- Those of the theme are SVG files in `symbols/<theme>/symbolic`. Only their shape counts.
-- If it has none by a name, that of Nudge is made flat (`in_one_color` in `libs/kit`): an arrow becomes its shape, and in a clock or a
-  sheet of paper, what is light is fainter than what is dark. So a theme looks right before anyone has drawn anything for it.
-- `fd:` names of actions, such as `fd:edit-copy`, are shown as the symbol that means the same (`same_icons` in `libs/kit`), unless
-  the theme has one itself.
+With `NudgeMonochrome`, symbols have the color of the text around them, also in the selected row of a list or on a colored toolbar.
+
+- They are SVG files in `symbols/NudgeMonochrome/symbolic`. Only their shape counts.
+- If there is none by a name, that of Nudge is made flat (`in_one_color` in `libs/kit`): an arrow becomes its shape, and in a clock or a
+  sheet of paper, what is light is fainter than what is dark.
 - Icons of other themes for one color, which have `symbolic` in their path, get the color of the text as well.
 - It is the color `fg`, which is another one inside of what says so with `inside-fg-…`. If an app has its own dark color behind an icon,
   it needs `class="text-white"`, as text does. The accent color doesn't change them.
 - `?picture`, and programs that draw icons themselves, get a gray that can be seen on dark and light.
-
-Icons of apps, files and folders keep their colors.
-
-### Paper
-
-The theme `paper` in `assets/icons/paper` is for our theme of that name, but can be chosen with any. It has no pictures itself: it has
-flat symbols, and gets everything else from `NudgeFlat`, a flat version of the icons of Nudge, and from Nudge where that has nothing. `assets/nudge/fetch.sh`
-gets it to `assets/nudge/flat`, as `icons/NudgeFlat` (an ordinary icon theme) and `symbols/NudgeFlat`.
 
 ## Which there are
 
@@ -77,7 +77,7 @@ gets it to `assets/nudge/flat`, as `icons/NudgeFlat` (an ordinary icon theme) an
 [icon browser](../../apps/icon-browser), asks that:
 
 ```
-+icons all version=3 theme=Nudge
++icons all version=3 theme=Nudge symbol-theme=Nudge
 ?icons 0 icons:all set=fd
 .icons 0 count=4210 themes="Nudge\nhicolor\nAdwaita" path=/proc/88/fd/14
 ```
@@ -111,8 +111,8 @@ folder	places	0 1 2
 
 Each picture is sent to the compositor once, twice as large as it is shown, however many programs have it. It is
 made smaller with a sharp filter (Lanczos), and small ones get more contrast at their lines (`Picture::shrink` in `libs/kit`). Some
-that nobody shows any more stay there for later. If someone chooses another theme (`icon-theme` of
-[`appearance`](../DESKTOP.md)), all are drawn again.
+that nobody shows any more stay there for later. If someone chooses another theme,
+all are drawn again.
 
 With `accent`, all colors get the hue of the accent color (`tint.rs`). How light they look stays, so icons have as much
 depth as before, and a folder is still lighter than the arrow on it. A gray accent makes them gray. If the accent

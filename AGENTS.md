@@ -1078,8 +1078,8 @@ See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 ### Icons
 
 Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
-`byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. In flat icon themes such as Paper, symbols have
-the color of the text around them, so on a dark color of your own they need `class="text-white"`. See
+`byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. People choose those of apps and files
+(`mime:`, `app:`) and symbols (`sf:`) separately. Symbols can have the color of the text around them, so on a dark color of your own they need `class="text-white"`. See
 [`services/icons/ICONS.md`](services/icons/ICONS.md).
 
 ### Fonts

@@ -214,7 +214,7 @@ group = "art"
 license = "MIT"
 in = ["byo-icons"]
 homepage = "https://github.com/coreh/emoji-font"
-summary = "Flat icons and symbols, for the icon theme Paper."
+summary = "Flat icons of apps and files, and symbols that are flat or have one color."
 needs = "assets/nudge/flat/version"
 texts = ["assets/nudge/flat/icons/NudgeFlat/LICENSE"]
 

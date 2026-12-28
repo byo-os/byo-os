@@ -203,7 +203,7 @@ impl Source {
             let mut props = vec![
                 val("place", place::of(id, path)),
                 val("name", name),
-                val("icon", "folder-remote"),
+                val("icon", byo_kit::types::folder_for("remote")),
                 val("note", "Remote computer"),
                 val("version", mount.version.to_string()),
             ];

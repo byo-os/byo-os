@@ -554,8 +554,8 @@ pub fn describe_time(time: Option<SystemTime>, now: &jiff::Zoned) -> String {
 pub struct Place {
     pub label: String,
     pub path: PathBuf,
-    /// Names of icons, the best first.
-    pub icons: Vec<String>,
+    /// The type that its icon is of
+    pub kind: String,
     /// People can remove it.
     pub can_go: bool,
 }
@@ -676,11 +676,11 @@ fn changed_lines(old: &str, path: &Path, is_special: bool, is_shown: bool) -> St
     lines.iter().map(|l| format!("{l}\n")).collect()
 }
 
-fn place(label: &str, path: PathBuf, icon: &str) -> Place {
+fn place(label: &str, path: PathBuf, role: &str) -> Place {
     Place {
         label: label.to_owned(),
         path,
-        icons: vec![icon.to_owned(), "folder".to_owned()],
+        kind: byo_kit::types::folder_for(role),
         can_go: true,
     }
 }
@@ -692,22 +692,22 @@ fn default_places() -> [Vec<Place>; 2] {
         let name = path.file_name().unwrap_or_default();
         name.to_string_lossy().into_owned()
     };
-    let mut folders = vec![place("Home", home(), "user-home")];
+    let mut folders = vec![place("Home", home(), "home")];
     let special = special_folders().into_iter().filter(|(p, _)| p.is_dir());
-    folders.extend(special.map(|(path, icon)| place(&name(&path), path, icon)));
+    folders.extend(special.map(|(path, role)| place(&name(&path), path, role)));
 
     let mut rest = Vec::new();
     let trash = crate::ops::trash_files();
     if trash.is_dir() || std::fs::create_dir_all(&trash).is_ok() {
-        rest.push(place("Trash", trash, "user-trash"));
+        rest.push(place("Trash", trash, "trash"));
     }
-    rest.push(place("Computer", "/".into(), "folder-root"));
+    rest.push(place("Computer", "/".into(), "computer"));
     let user = std::env::var("USER").unwrap_or_default();
     let roots = ["/run/media", "/media"].map(|r| Path::new(r).join(&user));
     for root in roots.into_iter().chain(["/Volumes".into()]) {
         let disks = std::fs::read_dir(root).into_iter().flatten().flatten();
         let disks = disks.map(|d| d.path()).filter(|p| p.is_dir());
-        rest.extend(disks.map(|path| place(&name(&path), path, "drive-harddisk")));
+        rest.extend(disks.map(|path| place(&name(&path), path, "drive")));
     }
     [folders, rest]
 }
@@ -749,11 +749,11 @@ mod tests {
     fn default_places_can_go() {
         let folders = || {
             vec![
-                place("Home", "/h".into(), "user-home"),
-                place("Music", "/h/m".into(), "folder-music"),
+                place("Home", "/h".into(), "home"),
+                place("Music", "/h/m".into(), "music"),
             ]
         };
-        let rest = || vec![place("Trash", "/t".into(), "user-trash")];
+        let rest = || vec![place("Trash", "/t".into(), "trash")];
         let paths = |shown: &str, hidden: &str| {
             let all = Bookmarks::parse(shown, hidden).arrange([folders(), rest()]);
             let paths = all.iter().map(|p| p.path.to_string_lossy().into_owned());

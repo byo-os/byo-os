@@ -33,7 +33,7 @@ const FADES: Duration = Duration::from_millis(200);
 const OPENS: Duration = Duration::from_millis(450);
 
 /// What of an `appearance` one sees everywhere
-const SEEN: [&str; 7] = [
+const SEEN: [&str; 8] = [
     "theme",
     "theme-accent",
     "color-scheme",
@@ -41,6 +41,7 @@ const SEEN: [&str; 7] = [
     "contrast",
     "text-scale",
     "icon-theme",
+    "symbol-theme",
 ];
 
 pub struct CoverPlugin;

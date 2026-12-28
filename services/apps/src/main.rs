@@ -367,9 +367,7 @@ impl Apps {
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
                 if kind == "appearance" =>
             {
-                if let Some(theme) = get(&props, "icon-theme")
-                    && icons::set_theme(Some(theme))
-                {
+                if icons::follow(&props) {
                     let all = self.shown.iter();
                     let all =
                         all.map(|(id, s)| (id.clone(), s.app.icon.clone(), s.app.own_icon.clone()));

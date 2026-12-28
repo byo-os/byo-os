@@ -214,7 +214,7 @@ impl View {
                         } else if i == 0 {
                             // It stands for the folder, and can be dragged.
                             let icon = match self.places.iter().find(|p| p.path == *path) {
-                                Some(place) => place.icons.join(" mime:"),
+                                Some(place) => place.kind.clone(),
                                 None => "inode/directory".to_owned(),
                             };
                             let icon = format!("mime:{icon}");
@@ -293,11 +293,10 @@ impl View {
             ];
             page.put_with("source-list", &id("list"), &list, |page| {
                 for (i, place) in self.places.iter().enumerate() {
-                    let names: Vec<_> = place.icons.iter().map(|n| format!("mime:{n}")).collect();
                     let props = [
                         val("index", i.to_string()),
                         val("label", shorten(&place.label, 80)),
-                        val("icon", names.join(" ")),
+                        val("icon", format!("mime:{}", place.kind)),
                     ];
                     let id = id(&format!("place{i}"));
                     page.put_with("source-item", &id, &props, |page| {

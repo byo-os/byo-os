@@ -25,9 +25,10 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 33] = [
+const STRUCTURE: [(&str, &[&str]); 34] = [
     // Those that come with us. People can also choose others.
-    ("icon-theme", &["Nudge", "paper"]),
+    ("icon-theme", &["Nudge", "NudgeFlat"]),
+    ("symbol-theme", &["Nudge", "NudgeFlat", "NudgeMonochrome"]),
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -117,8 +118,9 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 16] = [
+const CHOICES: [&str; 17] = [
     "icon-theme",
+    "symbol-theme",
     "window-buttons",
     "scroll-bars",
     "scroll-bar-side",
@@ -1939,7 +1941,7 @@ mod tests {
 
     #[test]
     fn icons_are_only_what_a_theme_recommends() {
-        let theme = Theme::read("[appearance]\nicon-theme = \"paper\"\n");
+        let theme = Theme::read("[appearance]\nicon-theme = \"NudgeFlat\"\n");
         assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
         let shown = |own: &[String]| {
             let mut props = vec![val("icon-theme", "Nudge")];
@@ -1947,11 +1949,11 @@ mod tests {
             let mut all = props.into_iter().filter(|p| p.key() == "icon-theme");
             (all.next(), all.next())
         };
-        assert_eq!(shown(&[]), (Some(val("icon-theme", "paper")), None));
+        assert_eq!(shown(&[]), (Some(val("icon-theme", "NudgeFlat")), None));
         let own = ["icon-theme".to_owned()];
         assert_eq!(shown(&own), (Some(val("icon-theme", "Nudge")), None));
         let (_, listed) = theme.listed("a", "");
-        assert!(listed.contains(&val("icon-theme", "paper")));
+        assert!(listed.contains(&val("icon-theme", "NudgeFlat")));
         assert_eq!(
             Theme::read("[appearance]\nicon-theme = \"../x\"\n")
                 .mistakes

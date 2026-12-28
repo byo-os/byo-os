@@ -241,22 +241,17 @@ impl Launcher {
         let stacks = stacks.map(|l| l.lines().map(PathBuf::from).collect());
         let special = folders::special();
         let is = |wanted: &[&str]| {
-            let all = special.iter().filter(|(_, icon)| wanted.contains(icon));
+            let all = special.iter().filter(|(_, role)| wanted.contains(role));
             all.map(|(path, _)| path.clone()).collect::<Vec<_>>()
         };
         let mut places = vec![folders::home()];
-        places.extend(is(&[
-            "folder-documents",
-            "folder-download",
-            "folder-pictures",
-            "folder-music",
-        ]));
+        places.extend(is(&["documents", "downloads", "pictures", "music"]));
         Self {
             user: user_name(),
             places,
             kind: 0,
             stacks: stacks.unwrap_or_else(|| {
-                let mut usual = is(&["folder-download"]);
+                let mut usual = is(&["downloads"]);
                 usual.push(folders::trash_files());
                 usual
             }),

@@ -399,7 +399,10 @@ impl View {
         self.places.extend(mounts.map(|mount| Place {
             label: mount.name,
             path: mount.place,
-            icons: vec![mount.icon, "folder-remote".to_owned()],
+            kind: match mount.icon.is_empty() {
+                true => byo_kit::types::folder_for("remote"),
+                false => mount.icon,
+            },
             can_go: false,
         }));
     }

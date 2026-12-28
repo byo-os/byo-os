@@ -419,6 +419,11 @@ pub fn tray_picture(object: &Object, number: u32, faint: &str, look: &Look) -> S
                 look.text
             )
         }
+        // One with a name looks as people want icons to look.
+        icon if !icon.starts_with('$') => format!(
+            "+icon icon-{number} name={} size=20 class=\"{faint}\"",
+            quote(icon)
+        ),
         icon => format!(
             "+view icon-{number} background-image={} class=\"w-5 h-5 {faint}\"",
             quote(icon)

@@ -97,7 +97,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 368] = [
+static KEYS: [Known; 369] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -119,7 +119,9 @@ static KEYS: [Known; 368] = [
     key("appearance", "text-scale", "1", &[],
         "The scale of all text, such as 1.2."),
     key("appearance", "icon-theme", "'Nudge'", &[],
-        "The icon theme: the name of a folder in “icons” in the data folders."),
+        "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."),
+    key("appearance", "symbol-theme", "'Nudge'", &["Nudge", "NudgeFlat", "NudgeMonochrome"],
+        "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."),
     key("appearance", "pointer-size", "1", &[],
         "The scale of the pointer, up to 4."),
     key("appearance", "pointer-color", "''", &[],
