@@ -690,7 +690,7 @@ impl ImagePicker {
                     (None, true) => Format::Jpeg,
                     (None, false) => Format::Png,
                 };
-                let data = pixels::encode(&result, format)?;
+                let data = pixels::encode(&result, format, pixels::about(&path).profile)?;
                 let to = pixels::temporary(format.ending());
                 byo_kit::files::store(&to, &data)
                     .map_err(|e| format!("The image can’t be saved: {e}"))?;

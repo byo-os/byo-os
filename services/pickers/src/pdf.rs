@@ -981,6 +981,7 @@ impl Document {
                 "Threads",
                 "OCProperties",
                 "Perms",
+                "AF",
             ] {
                 dict.remove(key);
             }
@@ -996,6 +997,25 @@ impl Document {
                 dict.set("Names", Object::Dict(names));
             }
             self.change(root, Object::Dict(dict));
+        }
+        self.trailer.remove("Info");
+        for sheet in self.sheets() {
+            let Object::Dict(mut dict) = self.get(sheet.number) else {
+                continue;
+            };
+            for key in ["AF", "Metadata", "PieceInfo"] {
+                dict.remove(key);
+            }
+            if let Some(Object::Array(mut all)) = self.entry(&dict, "Annots") {
+                let is_file = |one: &Object| {
+                    let one = self.resolve(one);
+                    let kind = one.dict().and_then(|d| self.entry(d, "Subtype"));
+                    kind == Some(Object::name("FileAttachment"))
+                };
+                all.retain(|one| !is_file(one));
+                dict.set("Annots", Object::Array(all));
+            }
+            self.change(sheet.number, Object::Dict(dict));
         }
     }
 
@@ -1164,8 +1184,12 @@ struct Writer {
 
 /// Numbers as others can read them: without an exponent, and with as many digits as matter
 pub fn write_number(number: f64) -> String {
+    write_digits(number, 5)
+}
+
+fn write_digits(number: f64, digits: usize) -> String {
     let number = if number.is_finite() { number } else { 0.0 };
-    let text = format!("{number:.5}");
+    let text = format!("{number:.digits$}");
     let text = text.trim_end_matches('0').trim_end_matches('.');
     if text == "-0" { "0" } else { text }.to_owned()
 }
@@ -1216,7 +1240,10 @@ impl Writer {
             Object::Null => out.extend(b"null"),
             Object::Bool(value) => out.extend(value.to_string().bytes()),
             Object::Int(value) => out.extend(value.to_string().bytes()),
-            Object::Real(value) => out.extend(write_number(*value).bytes()),
+            Object::Real(value) => {
+                // Those of others stay as they are. Sizes of fonts can be small.
+                out.extend(write_digits(*value, 10).bytes());
+            }
             Object::Text(text) => {
                 out.push(b'<');
                 text.iter()

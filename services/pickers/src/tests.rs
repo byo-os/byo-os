@@ -69,7 +69,7 @@ impl File {
             height: 50,
             rgba: vec![255; 100 * 50 * 4],
         };
-        let data = pixels::encode(&picture, pixels::Format::Png).unwrap();
+        let data = pixels::encode(&picture, pixels::Format::Png, None).unwrap();
         std::fs::write(&path, data).unwrap();
         Self(path)
     }

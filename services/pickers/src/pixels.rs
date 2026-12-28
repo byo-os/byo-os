@@ -5,7 +5,7 @@ use std::process::{Command, Stdio};
 
 use byo_kit::icons::{self, Picture};
 use image::ExtendedColorType::{Rgb8, Rgba8};
-use image::ImageEncoder as _;
+use image::{ImageDecoder as _, ImageEncoder as _};
 
 /// The largest file that is read
 const MOST: u64 = 512 * 1024 * 1024;
@@ -68,31 +68,83 @@ pub fn flat(picture: &Picture) -> Vec<u8> {
     on_white.collect()
 }
 
+/// What is special about a picture in a file, besides its pixels
+#[derive(Default)]
+pub struct About {
+    /// What its colors mean
+    pub profile: Option<Vec<u8>>,
+    /// It has more than one picture.
+    pub is_animated: bool,
+}
+
+pub fn about(path: &Path) -> About {
+    let open = || std::fs::File::open(path).ok().map(std::io::BufReader::new);
+    let is_animated = match Format::of(path) {
+        Some(Format::Png) => open()
+            .and_then(|file| image::codecs::png::PngDecoder::new(file).ok())
+            .is_some_and(|d| d.is_apng().unwrap_or(false)),
+        Some(Format::Webp) => open()
+            .and_then(|file| image::codecs::webp::WebPDecoder::new(file).ok())
+            .is_some_and(|d| d.has_animation()),
+        _ => false,
+    };
+    let profile = || {
+        let reader = image::ImageReader::new(open()?);
+        let mut decoder = reader.with_guessed_format().ok()?.into_decoder().ok()?;
+        // Others, such as those for printers, don't fit to what we write.
+        let is_rgb = |profile: &Vec<u8>| profile.get(16..20) == Some(b"RGB ");
+        decoder.icc_profile().ok()?.filter(is_rgb)
+    };
+    let profile = std::panic::catch_unwind(profile).ok().flatten();
+    About {
+        profile,
+        is_animated,
+    }
+}
+
 pub fn jpeg(picture: &Picture, quality: u8) -> Result<Vec<u8>, String> {
+    jpeg_with(picture, quality, None)
+}
+
+fn jpeg_with(picture: &Picture, quality: u8, profile: Option<Vec<u8>>) -> Result<Vec<u8>, String> {
     let mut data = Vec::new();
-    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut data, quality)
+    let mut encoder = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut data, quality);
+    if let Some(profile) = profile {
+        let _ = encoder.set_icc_profile(profile);
+    }
+    encoder
         .write_image(&flat(picture), picture.width, picture.height, Rgb8)
         .map_err(|e| e.to_string())?;
     Ok(data)
 }
 
-pub fn encode(picture: &Picture, format: Format) -> Result<Vec<u8>, String> {
+/// `profile` says what the colors mean, if that isn't sRGB.
+pub fn encode(
+    picture: &Picture,
+    format: Format,
+    profile: Option<Vec<u8>>,
+) -> Result<Vec<u8>, String> {
+    fn write(
+        mut encoder: impl image::ImageEncoder,
+        picture: &Picture,
+        profile: Option<Vec<u8>>,
+    ) -> image::ImageResult<()> {
+        if let Some(profile) = profile {
+            let _ = encoder.set_icc_profile(profile);
+        }
+        encoder.write_image(&picture.rgba, picture.width, picture.height, Rgba8)
+    }
     let mut data = Vec::new();
-    let (width, height) = (picture.width, picture.height);
     let done = match format {
-        Format::Png => image::codecs::png::PngEncoder::new(&mut data).write_image(
-            &picture.rgba,
-            width,
-            height,
-            Rgba8,
-        ),
-        Format::Webp => image::codecs::webp::WebPEncoder::new_lossless(&mut data).write_image(
-            &picture.rgba,
-            width,
-            height,
-            Rgba8,
-        ),
-        Format::Jpeg => return jpeg(picture, QUALITY),
+        Format::Png => {
+            let encoder = image::codecs::png::PngEncoder::new(&mut data);
+            write(encoder, picture, profile)
+        }
+        Format::Webp => {
+            let encoder = image::codecs::webp::WebPEncoder::new_lossless(&mut data);
+            write(encoder, picture, profile)
+        }
+        Format::Jpeg => return jpeg_with(picture, QUALITY, profile),
     };
     done.map_err(|e| e.to_string())?;
     Ok(data)
@@ -200,7 +252,7 @@ mod tests {
         assert!(!is_opaque(&picture));
         assert_eq!(flat(&picture), [255, 0, 0, 255, 255, 255]);
         for format in [Format::Png, Format::Webp] {
-            let data = encode(&picture, format).unwrap();
+            let data = encode(&picture, format, None).unwrap();
             let again = icons::decode(&data, 10).unwrap();
             assert_eq!(
                 (again.width, again.rgba[..4].to_vec()),
@@ -209,7 +261,7 @@ mod tests {
             assert_eq!(Format::parse(format.mime()), Some(format));
         }
         assert!(
-            encode(&picture, Format::Jpeg)
+            encode(&picture, Format::Jpeg, None)
                 .unwrap()
                 .starts_with(&[0xff, 0xd8])
         );

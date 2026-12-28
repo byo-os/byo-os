@@ -162,11 +162,15 @@ fn save(
     } else {
         let format = format.or_else(|| Format::of(to));
         let format = format.ok_or("Images can only be saved as PNG, JPEG or WebP")?;
+        let about = pixels::about(&source.path);
+        if about.is_animated && to == source.path {
+            return Err("Animated images can only be saved as a copy".into());
+        }
         let mut picture = pixels::read(&source.path, u32::MAX)?;
         if let Some(marks) = pages.get(&1) {
             paint::flatten(&mut picture, marks, 1.0);
         }
-        (pixels::encode(&picture, format)?, true)
+        (pixels::encode(&picture, format, about.profile)?, true)
     };
     byo_kit::files::write(to, &data).map_err(|e| format!("The file can’t be saved: {e}"))?;
     Ok(is_flattened)
@@ -1778,7 +1782,7 @@ mod tests {
             height: 40,
             rgba: vec![255; 40 * 40 * 4],
         };
-        let data = pixels::encode(&white, Format::Png).unwrap();
+        let data = pixels::encode(&white, Format::Png, None).unwrap();
         std::fs::write(&from, &data).unwrap();
         let source = Source {
             path: from.clone(),
@@ -1794,6 +1798,20 @@ mod tests {
         let new = pixels::read(&to, 100).unwrap();
         assert_eq!(new.rgba[(20 * 40 + 20) * 4..][..4], [0, 0, 0, 255]);
         assert!(save(&source, &folder.join("a.gif"), None, &pages).is_err());
+        // What the colors mean stays the same.
+        let mut profile = vec![0; 128];
+        profile[16..20].copy_from_slice(b"RGB ");
+        for format in [Format::Png, Format::Jpeg, Format::Webp] {
+            let data = pixels::encode(&white, format, Some(profile.clone())).unwrap();
+            let from = folder.join(format!("p.{}", format.ending()));
+            std::fs::write(&from, &data).unwrap();
+            let source = Source {
+                path: from.clone(),
+                ..source.clone()
+            };
+            assert_eq!(save(&source, &from, None, &pages), Ok(true));
+            assert_eq!(pixels::about(&from).profile.as_ref(), Some(&profile));
+        }
         std::fs::remove_dir_all(folder).unwrap();
     }
 }

@@ -241,7 +241,7 @@ mod tests {
             height: 20,
             rgba: vec![255; 40 * 20 * 4],
         };
-        let data = pixels::encode(&picture, pixels::Format::Png).unwrap();
+        let data = pixels::encode(&picture, pixels::Format::Png, None).unwrap();
         std::fs::write(&path, data).unwrap();
         let (content, sizes) = open(&[path.clone(), path.clone()]).unwrap();
         assert_eq!(sizes, [(30.0, 15.0); 2]);
