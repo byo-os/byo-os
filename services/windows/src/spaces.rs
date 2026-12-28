@@ -253,7 +253,7 @@ impl Spaces {
     }
 
     /// One sees `new` instead of `old`, if one saw that.
-    fn replace(&mut self, old: u64, new: u64) {
+    pub fn replace(&mut self, old: u64, new: u64) {
         if self.is_shown(old) {
             let screen = self.screen(new).to_owned();
             self.shown.retain(|_, s| *s != old);
@@ -448,7 +448,10 @@ impl Daemon {
                 (window.home, window.space) = (window.space, space);
             }
         }
-        self.spaces.replace(from, space);
+        // Otherwise, there is nothing to see in it until it comes back.
+        if !self.windows[id].minimized {
+            self.spaces.replace(from, space);
+        }
     }
 
     /// Whatever is in the space of a window that filled the screen goes back to its desktop.
@@ -617,7 +620,8 @@ impl Daemon {
         };
         for w in self.stack.clone() {
             if self.is_in(&w, &group) {
-                self.windows.get_mut(&w).expect("it is there").space = space;
+                let window = self.windows.get_mut(&w).expect("it is there");
+                (window.space, window.home) = (space, space);
                 self.save(&w)?;
             }
         }

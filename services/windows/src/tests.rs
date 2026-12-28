@@ -3191,5 +3191,80 @@ fn screens_show_their_numbers() {
 mod devices;
 /// Small panels next to something
 mod panels;
+#[test]
+fn a_window_vanishes_while_someone_holds_it() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    t.open("b", "width=400 height=300 x=200 y=300");
+    t.pointer("pointerdown", "app_-a-bar", 200, 190);
+    let out = t.pointer("pointermove", "app_-a-root", 2, 400);
+    has(&out, "+view snap-hint");
+    has(&t.send("-app-window app:a"), "-view snap-hint");
+    // The same in the overview
+    t.open("a", "width=400 height=300 x=100 y=200");
+    t.send("!activate 0 w:show-all seat=c:s");
+    t.pointer("pointerdown", "app_-a-root", 200, 300);
+    t.send("-app-window app:a");
+    t.pointer("pointerup", "app_-b-root", 200, 300);
+    assert!(t.0.is_overview_open());
+}
+
+#[test]
+fn minimized_windows_dont_take_the_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    t.send(".minimize app:b");
+    t.send(".fullscreen app:b");
+    assert_eq!(t.0.spaces.current, t.window("a").space);
+    t.send(".activate app:b");
+    assert_eq!(t.0.spaces.current, t.window("b").space);
+    assert_ne!(t.window("b").space, t.window("a").space);
+}
+
+#[test]
+fn the_full_screen_of_another_screen_isnt_left_empty() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=100 y=136");
+    t.open("b", "width=300 height=200 x=1100 y=136");
+    t.open("c", "width=300 height=200 x=1200 y=136");
+    t.send(".fullscreen app:b");
+    t.send(".activate app:a");
+    t.send(".minimize app:b");
+    assert!(t.0.spaces.is_shown(t.window("c").space));
+    assert!(t.window("a").active);
+}
+
+#[test]
+fn the_full_screen_of_a_screen_that_vanishes_is_still_seen() {
+    let mut t = two_screens();
+    t.open("a", "width=300 height=200 x=100 y=136");
+    t.open("b", "width=300 height=200 x=1100 y=136");
+    t.send(".fullscreen app:b");
+    t.send("-screen c:dp-2");
+    assert!(t.window("b").active);
+    assert!(t.0.spaces.is_shown(t.window("b").space));
+}
+
+#[test]
+fn windows_stay_in_the_space_that_they_were_moved_to() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    let out = t.send(".to-space app:b to=new");
+    let state = out.lines().rfind(|l| l.contains("for=app:b"));
+    has(state.expect("it is saved"), "space=2");
+}
+
+#[test]
+fn sheets_fit_on_a_smaller_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=300 x=100 y=136");
+    t.open("b", "width=300 height=600 parent=a sheet");
+    let out = t.send("!resize 0 screen width=1000 height=500");
+    has(&out, "!configure");
+    assert!(t.window("b").limit.is_some_and(|l| l.h < 500.0), "{out}");
+}
+
 /// Windows on a phone
 mod phone;

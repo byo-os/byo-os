@@ -1128,7 +1128,15 @@ impl Daemon {
         self.forget_zoom(id);
         self.prefixes.remove(&window.prefix);
         self.stack.retain(|w| w != id);
-        self.drags.retain(|_, d| d.window != id);
+        let drags = self.drags.iter().filter(|(_, d)| d.window == id);
+        let seats: Vec<_> = drags.map(|(seat, _)| seat.clone()).collect();
+        for seat in seats {
+            self.drags.remove(&seat);
+            self.end_snap(&seat)?;
+        }
+        if let Some(overview) = &mut self.overview {
+            overview.let_go(id);
+        }
         let state = format!("{}-state", window.prefix);
         Emitter::new(&mut self.out).frame(|em| em.destroy("state", &state))?;
         // It may have been why others are in front of the panels.
@@ -1214,6 +1222,10 @@ impl Daemon {
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
         if self.windows.get(id).is_some_and(|w| w.phone.is_some()) {
             return self.activate_on_phone(id, seat);
+        }
+        if !self.windows.contains_key(id) {
+            // It was closed while someone pressed it, such as its card.
+            return Ok(());
         }
         let group = self.group(id);
         let mut shown = self.stack.clone();
@@ -1440,6 +1452,12 @@ impl Daemon {
             self.configure(w, None)?;
         }
         if !had_active {
+            let space = self.windows[id].space;
+            let is_empty = self.shown_in(space).next().is_none();
+            if is_empty && self.spaces.is_full(space) {
+                // Another screen would show nothing from now on.
+                self.spaces.replace(space, self.spaces.desktop_near(space));
+            }
             return Ok(());
         }
         self.stay_on_desk(self.windows[id].space);
@@ -2395,10 +2413,23 @@ impl Daemon {
         if self.read_screens()? {
             self.follow_screens()?;
             self.arrange_all()?;
+            self.show_active();
         }
         match std::mem::take(&mut self.has_other_scale) {
             true => self.fit_all(),
             false => Ok(()),
+        }
+    }
+
+    /// Whoever has the focus in the full screen of a screen that is gone goes on seeing that on another one.
+    fn show_active(&mut self) {
+        if self.overview.is_some() || self.peek.is_some() {
+            return;
+        }
+        let is_active = |w: &&Window| w.active && w.phone.is_none();
+        let space = self.windows.values().find(is_active).map(|w| w.space);
+        if let Some(space) = space.filter(|s| !self.spaces.is_shown(*s)) {
+            self.spaces.show(space);
         }
     }
 

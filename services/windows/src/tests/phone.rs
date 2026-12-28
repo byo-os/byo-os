@@ -481,3 +481,20 @@ fn nothing_of_a_desktop_is_on_a_phone() {
         "-view hot-top-left",
     );
 }
+
+#[test]
+fn an_app_ends_while_someone_presses_its_card() {
+    let mut t = phone();
+    t.open("a", OVERLAY);
+    t.open("b", OVERLAY);
+    t.pointer("pointerdown", BAR, 195, 834);
+    t.pointer("pointermove", BAR, 195, 814);
+    t.pointer("pointermove", BAR, 195, 514);
+    t.pointer("pointerup", BAR, 195, 514);
+    assert_eq!(view(&t), View::Cards);
+    t.later(1000);
+    t.pointer("pointerdown", "phone-cards", 195, 400);
+    t.send("-app-window app:b");
+    t.pointer("pointerup", "phone-cards", 195, 400);
+    assert!(t.0.windows.contains_key("app:a"));
+}

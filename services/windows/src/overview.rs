@@ -64,6 +64,13 @@ pub struct Overview {
     scrolled_at: Option<Instant>,
 }
 
+impl Overview {
+    /// A window is gone, also if someone holds it.
+    pub fn let_go(&mut self, id: &str) {
+        self.held.take_if(|held| held.window == id);
+    }
+}
+
 /// A window that is pressed, or dragged
 #[derive(Debug)]
 struct Held {

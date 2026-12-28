@@ -362,6 +362,14 @@ impl Daemon {
             let size = self.center(id);
             self.write_position(id)?;
             self.configure(id, size)?;
+        } else if window.is_sheet() && window.is_placed {
+            // Nobody can move it, and its buttons are at the lower end.
+            let size = self.hang(id);
+            self.windows.get_mut(id).expect("it is there").limit = size;
+            self.write_position(id)?;
+            if size.is_some() {
+                self.configure(id, size)?;
+            }
         } else if window.mode != Mode::Floating {
             let size = window.arrange(whole, free);
             self.write_position(id)?;
