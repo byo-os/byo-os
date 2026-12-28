@@ -340,6 +340,55 @@ fn only_the_window_daemon_knows_where_files_are_opened_from() {
     );
 }
 
+/// The token in what was written, after `start`
+#[track_caller]
+fn token_after<'a>(out: &'a str, start: &str) -> &'a str {
+    let at = out
+        .find(start)
+        .unwrap_or_else(|| panic!("no {start:?} in {out}"));
+    let rest = &out[at..];
+    let rest = &rest[..rest.find('\n').unwrap_or(rest.len())];
+    let at = rest.find("token=").expect("it has one") + "token=".len();
+    let token = &rest[at..at + 16];
+    assert!(byo_kit::opening::is_token(token), "{rest}");
+    token
+}
+
+#[test]
+fn apps_get_the_token_that_the_window_daemon_knows() {
+    let from = "from=\"1 2 64 64\"";
+    let mut t = Test::new();
+    t.send("+window-manager windows:manager");
+    // Ours have a name of their own for it.
+    let out = t.send(&format!("?launch 0 org_a_Own {from}"));
+    let token = token_after(&out, ".opens windows:manager");
+    has(&out, &format!(" env=\"BYO_TOKEN={token}\""));
+    has_no(&t.send("?launch 1 org_a_Own new"), "BYO_TOKEN");
+    let out = t.send(&format!("?launch 2 org_a_Other {from}"));
+    let token = token_after(&out, ".opens windows:manager");
+    let env = format!(" env=\"XDG_ACTIVATION_TOKEN={token} DESKTOP_STARTUP_ID={token}\"");
+    has(&out, &env);
+
+    // One that runs is told.
+    let mut t = Test::new();
+    t.send(
+        "+window-manager windows:manager +process orchestrator:app-own
+            +app app-own:main app-id=org.a.Own
+            +window-info w:1 window=app-own:1 app-id=org.a.Own order=1",
+    );
+    let out = t.send(&format!("?launch 0 org_a_Own paths=/a {from}"));
+    let first = token_after(&out, ".opens windows:manager").to_owned();
+    assert_eq!(token_after(&out, "!open 0"), first);
+    let out = t.send(&format!("?launch 1 org_a_Own {from}"));
+    let second = token_after(&out, ".opens windows:manager").to_owned();
+    assert_eq!(token_after(&out, "!activate 0"), second);
+    assert_ne!(first, second);
+    // Its window comes to the front instead.
+    let out = t.send("!ack activate 0 handled=false");
+    has(&out, &format!(".activate app-own:1 token={second}"));
+    has_no(&t.send("?launch 2 org_a_Own"), "token=");
+}
+
 #[test]
 fn windows_open_on_the_screen_that_was_asked_for() {
     let mut t = Test::new();

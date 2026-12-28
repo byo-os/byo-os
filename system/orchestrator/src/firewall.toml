@@ -67,6 +67,8 @@ rules = [
   # Whoever has one gets the clock and the tray icons of the panel.
   "deny  make    status-area",
   "deny  ask     status-area?*",
+  # Where the next window of any app comes from, and on which screen it is
+  "deny  ask     window-manager?opens",
   # Answers have parts of files.
   "deny  ask     search?*",
   # Where someone will be, and with whom
@@ -179,6 +181,7 @@ rules = [
   "allow event   app!*",
   "allow ask     system-menu?*",
   "allow ask     search?*",
+  "allow ask     window-manager?opens",
 ]
 
 # Changes the volume, networks and so on

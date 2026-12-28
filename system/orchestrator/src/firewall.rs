@@ -857,6 +857,31 @@ mod tests {
     }
 
     #[test]
+    fn few_say_where_windows_come_from() {
+        let firewall = firewall("");
+        let may = |access: &Access| access.may("p", Action::Ask, "window-manager", "opens", "w");
+        let app = firewall.access("app-x", &[], &Profiles::None).unwrap();
+        assert!(!may(&app));
+        // They say it to whoever starts the app.
+        assert!(app.may("p", Action::Ask, "application", "launch", "apps"));
+        let launcher = Profiles::One("launcher".into());
+        assert!(may(&firewall.access("apps", &[], &launcher).unwrap()));
+        let ours = include_str!("../config/system.toml");
+        let boot = include_str!("../../boot/system.toml");
+        for config in [ours, boot] {
+            let config: toml::Table = toml::from_str(config).unwrap();
+            for name in ["controls", "panel"] {
+                let mut all = config["process"].as_array().unwrap().iter();
+                let process = all.find(|p| p["name"].as_str() == Some(name)).unwrap();
+                let rules = process["rules"].as_array().unwrap().iter();
+                let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
+                let access = firewall.access(name, &rules, &Profiles::None).unwrap();
+                assert!(may(&access), "{name}");
+            }
+        }
+    }
+
+    #[test]
     fn nobody_works_in_what_others_have_open() {
         let firewall = firewall("");
         let app = firewall.access("app-x", &[], &Profiles::None).unwrap();

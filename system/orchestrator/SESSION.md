@@ -13,7 +13,7 @@ their stdin and stdout.
 |-----------|----------------------------------------------------------------------------|
 | `command` | The program and its arguments, with quotes and `\` as in a shell. There is no shell that runs it, though |
 | `name`    | What to call it, or else what the program is called. It gets `app-` in front, and a number at the end if there already is one |
-| `env`     | Variables for it, such as `"LANG=de A='b c'"`                              |
+| `env`     | Variables for it, such as `"LANG=de A='b c'"`. `byo-apps` gives the [token](../../services/windows/WINDOWS.md#tokens) of its first window to it in `BYO_TOKEN` |
 | `folder`  | Where to start it                                                          |
 | `foreign` | A flag: it doesn't use the protocol, as with Wayland apps. What it writes to stdout goes to the log |
 | `sandbox` | The name of its [sandbox](SANDBOX.md), unless there is another one for it by its name |

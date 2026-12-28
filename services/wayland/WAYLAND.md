@@ -36,6 +36,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `zwp_text_input_v2`       | The same for older versions of Qt                                  |
 | `zwp_input_method_v2`     | An `ime`, so that Fcitx and others work in all apps           |
 | `zwp_virtual_keyboard_v1` | Types into Wayland apps, and is a `keyboard` for others       |
+| `xdg-activation`, `_NET_STARTUP_ID` | The [`token`](../windows/WINDOWS.md#tokens) of a window, if it is the one that the program was started or told with. Tokens that apps make for each other only bring a window to the front |
 | `xdg-toplevel-drag`       | Tabs that are torn off are windows at once, and move with the pointer |
 | `idle-notify`, `idle-inhibit` | `?idle` and `?active`, and the `keep-awake` prop          |
 | `gtk_shell1`, `org_kde_kwin_appmenu` | `window-bus`, which says where the [menu bar](../dbus/DBUS.md#menu-bars) is |

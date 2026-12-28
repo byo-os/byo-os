@@ -564,14 +564,16 @@ What is behind the windows in the overview gets out of focus and darker, bit by 
 ### Where windows come from
 
 A window that someone opens from an icon grows out of that. Whoever has the icon asks where it is with
-`?measure`, and says so with `from="x y width height"` in `?open` or `?launch`. `byo-apps` tells this daemon, but not
-the app:
+`?measure`, or knows it from [what was pressed](#what-was-pressed), and says so with `from="x y width height"` in `?open` or `?launch`.
+`byo-apps` tells this daemon, and gives the app only a [token](#tokens) for it:
 
 ```
-.opens windows:manager app=apps:org_byo_Viewer paths="/home/ana/a.png" from="100 200 64 64"
+.opens windows:manager app=apps:org_byo_Viewer paths="/home/ana/a.png" from="100 200 64 64" token=9f2c51d07be3a846
+!open 3 main paths="/home/ana/a.png" token=9f2c51d07be3a846
++app-window w title="a.png" path="/home/ana/a.png" token=9f2c51d07be3a846
 ```
 
-The next window with one of these as `path`, or of that app without any `path`, comes from there. If an app is started without files, there are no
+For apps that don't pass it on, it can only be guessed which window is meant: the next one with one of these as `path`, or of that app without any `path`, comes from there. If an app is started without files, there are no
 `paths`, and its next window is meant, whatever it shows. So all that apps
 have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always, as `window-animation` says.
 With `client=notes-app` instead of `app`, it is the next window of that program. That is how a [tab](../controls/TABS.md#dragging-tabs) that was
@@ -583,6 +585,43 @@ already has.
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.
+
+#### Tokens
+
+A token stands for one thing that someone has opened. It is random, 16 hexadecimal digits, so nobody can guess one.
+
+- Whoever sends `.opens` makes it: `byo-apps` for all that is launched or opened, `byo-controls` for tabs, and `byo-panel` for notifications,
+  tasks and icons of apps that already run. [Nobody else may](../../system/orchestrator/FIREWALL.md#where-windows-come-from). Those who open
+  something only say `from` and `screen`.
+- The app gets it with the event that tells it what to do (`!activate`, `!open`, `!action`, `!share`, `!run`, `!detach`), or in the variable
+  `BYO_TOKEN` if it is started for that. It puts it on the `app-window` that it makes, or on its `.activate` if it shows one that is
+  there. Apps in Rust do nothing for that: `byo_kit::opening` adds it to the next window, once, unless someone does something else in
+  the app before.
+- There is no time limit. The window with the token is the one that was meant, whatever other windows the app opens in between.
+- It is used up by its first window. If there were several `paths`, it counts for as many windows as those.
+- A window without a token may still be guessed, as above, but the token isn't used up by that. One with a token is never guessed, so
+  one that nobody knows does nothing.
+- They are only in memory, at most 64. The oldest go first. Those of a program that has ended are kept until then, as another process of the app may
+  show the window.
+- `.activate` with `token` and `needs-token` does nothing if the token isn't known. `byo-wayland` uses that for apps that ask to
+  come to the front.
+
+Programs that don't use the protocol get it as `XDG_ACTIVATION_TOKEN` and `DESKTOP_STARTUP_ID`, see
+[`WAYLAND.md`](../wayland/WAYLAND.md#what-becomes-what).
+
+#### What was pressed
+
+Whatever opens a window of another program should say where one has pressed. As it may be a panel that closes at once, that comes with the event:
+`!press` of buttons, `!activate` of what was chosen in a menu, and `!open` of lists have `from="x y width height"`. For a menu, it is the button or
+title that has opened it. Events of the pointer have the same in other props. With keys, there is none, and the window appears as usual.
+
+In Rust, `byo_kit::opening::asked_by(props)` makes `seat` and `from` for `?launch` and `?open` from any of these events:
+
+```rust
+let mut wish = opening::asked_by(props);
+wish.push(val("url", url));
+self.ask("launch", "apps:byo-lexicon", &wish);
+```
 
 ### As themes want it
 

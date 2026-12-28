@@ -69,7 +69,7 @@ Choosing the ordinary icon of an app that is only open on the other device opens
 | `window-manager` | `home` and `cards` for what a phone shows, `overview` for the desktop. Its messages take `screen=<id>`, and are about the one that someone uses without it |
 | `reserve` | `screen=<id>`, the only one that it counts on |
 | `appearance` | `device` of the main screen |
-| `?launch`, `?open` | `screen=<id>`, where the window should be. `byo-apps` passes it on in `.opens <manager> app=… screen=<id>`, with or without `from` |
+| `?launch`, `?open` | `screen=<id>`, where the window should be. `byo-apps` passes it on in `.opens <manager> app=… screen=<id>`, with or without `from`, and the window has the [`token`](windows/WINDOWS.md#tokens) of that |
 | anything that is drawn | `device`, inherited by all that is in it. `device=desktop` ends that |
 | `?expand` | `device`, from the closest object around that has one, or else from its `screen` |
 

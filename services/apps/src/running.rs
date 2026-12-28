@@ -45,6 +45,8 @@ pub struct Wish {
     pub from: Option<String>,
     /// Which screen the window should be on
     pub screen: Option<String>,
+    /// What the window daemon knows about both by, and that the app gets, too
+    pub token: Option<String>,
 }
 
 impl Wish {
@@ -61,6 +63,7 @@ impl Wish {
             seat: None,
             from: None,
             screen: None,
+            token: None,
         }
     }
 
@@ -72,6 +75,20 @@ impl Wish {
     fn seat(&self) -> Vec<Prop> {
         let seat = self.seat.iter();
         seat.map(|s| val("seat", s.as_str())).collect()
+    }
+
+    pub fn token(&self) -> Option<Prop> {
+        self.token.as_ref().map(|t| val("token", t.as_str()))
+    }
+
+    /// The token as a variable, for a program that is started. Others know it by two names.
+    pub fn environment(&self, is_native: bool) -> Option<Prop> {
+        let token = self.token.as_ref()?;
+        let env = match is_native {
+            true => format!("BYO_TOKEN={token}"),
+            false => format!("XDG_ACTIVATION_TOKEN={token} DESKTOP_STARTUP_ID={token}"),
+        };
+        Some(val("env", env))
     }
 }
 
@@ -276,7 +293,7 @@ impl Apps {
                 return Ok(());
             }
         }
-        self.tell_origin(&wish);
+        wish.token = self.tell_origin(&wish);
         let can_share = !app.shares.is_empty();
         if let Some(action) = &wish.action
             && !app.actions.iter().any(|a| a.id == *action)
@@ -344,15 +361,14 @@ impl Apps {
     }
 
     /// The window daemon gets to know where the window comes from, and which screen it is for. The app doesn't, as it is none of its
-    /// business where something is on the screen.
-    fn tell_origin(&self, wish: &Wish) {
+    /// business where something is on the screen. It only gets the token that is returned.
+    fn tell_origin(&self, wish: &Wish) -> Option<String> {
         let managers = self.tree.objects_of_type("window-manager");
-        let Some(manager) = managers.first() else {
-            return;
-        };
+        let manager = managers.first()?;
         if wish.from.is_none() && wish.screen.is_none() {
-            return;
+            return None;
         }
+        let token = byo_kit::opening::new_token();
         let paths = wish.items.iter().map(|i| super::desktop::as_path(i));
         let paths = paths.collect::<Vec<_>>().join("\n");
         let mut props = vec![val("app", format!("apps:{}", wish.app))];
@@ -361,8 +377,10 @@ impl Apps {
         }
         props.extend(wish.from.iter().map(|f| val("from", f.as_str())));
         props.extend(wish.screen.iter().map(|s| val("screen", s.as_str())));
+        props.extend(token.iter().map(|t| val("token", t.as_str())));
         self.out
             .batch(|em| em.message("opens", &manager.id, &props));
+        token
     }
 
     /// Have the window daemon do something. Nothing is started, so nothing runs afterwards.
@@ -392,8 +410,9 @@ impl Apps {
     }
 
     fn show_window(&self, window: &str, wish: &Wish) {
-        self.out
-            .batch(|em| em.message("activate", window, &wish.seat()));
+        let mut props = wish.seat();
+        props.extend(wish.token());
+        self.out.batch(|em| em.message("activate", window, &props));
     }
 
     /// Have an app that runs do it.
@@ -421,6 +440,7 @@ impl Apps {
             "activate"
         };
         props.extend(wish.seat());
+        props.extend(wish.token());
         let seq = self.event(kind, object, &props);
         self.asked.insert((kind, seq), wish);
     }
@@ -481,6 +501,7 @@ impl Apps {
                 .collect();
             props.push(val("urls", urls.join("\n")));
         }
+        props.extend(wish.token());
         let seq = self.next;
         self.next += 1;
         self.out

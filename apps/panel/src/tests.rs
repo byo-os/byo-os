@@ -160,6 +160,57 @@ fn the_system_menu() {
 }
 
 #[test]
+fn windows_come_out_of_what_was_pressed() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed(
+        "+window-manager windows:manager +application a:t app-id=org.byo.TaskManager
+         +application a:s app-id=org.byo.Preferences",
+    );
+    let out = feed("!press 0 tasks-app seat=c:s from=\"5 6 70 20\"");
+    let asked = "?launch 0 a:t action=tasks seat=c:s from=\"5 6 70 20\"";
+    assert!(out.contains(asked), "{out}");
+    // Whoever has shown the menu says where that was.
+    for message in [
+        "!activate 0 sys-settings",
+        ".choose panel:system name=settings",
+    ] {
+        let out = feed(&format!("{message} seat=c:s from=\"1 0 40 30\""));
+        let asked = " a:s seat=c:s from=\"1 0 40 30\"";
+        assert!(out.contains(asked), "{out}");
+    }
+}
+
+#[test]
+fn notifications_give_tokens_to_apps() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed(
+        "+window-manager windows:manager +notification app-x:n title=A default
+         +notification calendar:n title=B default",
+    );
+    let place = "x=5 y=5 client-x=905 client-y=45 width=300 height=80 seat=c:s";
+    let click = |feed: &mut dyn FnMut(&str) -> String, title: &str| {
+        let out = (1..9).map(|n| feed(&format!("!click 0 note-{n} button=0 {place}")));
+        let out = out.collect::<Vec<_>>();
+        let found = out.into_iter().find(|o| o.contains(title));
+        found.expect("it is told")
+    };
+    let out = click(&mut feed, "app-x:n");
+    let opens = ".opens windows:manager from=\"900.0 40.0 300.0 80.0\" token=";
+    let at = out.find(opens).expect("the place is known") + opens.len();
+    let token = &out[at..at + 16];
+    assert!(out[at..].contains(" client=app-x"), "{out}");
+    let told = format!("!activate 0 app-x:n seat=c:s token={token}");
+    assert!(out.contains(&told), "{out}");
+    // A service opens an app for it.
+    let out = click(&mut feed, "calendar:n");
+    assert!(!out.contains(".opens"), "{out}");
+    let told = "calendar:n seat=c:s from=\"900.0 40.0 300.0 80.0\"";
+    assert!(out.contains(told), "{out}");
+}
+
+#[test]
 fn forcing_apps_to_quit() {
     let (mut panel, now) = (panel(), Instant::now());
     let mut feed = |commands: &str| feed(&mut panel, commands, now);

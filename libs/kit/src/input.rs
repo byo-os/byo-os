@@ -16,6 +16,7 @@ impl<F: FnMut(Vec<Command>)> Handler for Reader<F> {
         match commands {
             Ok(commands) => {
                 crate::formats::hear(&commands);
+                crate::opening::hear(&commands);
                 (self.0)(commands);
             }
             Err(e) => tracing::warn!("can't parse: {e}"),

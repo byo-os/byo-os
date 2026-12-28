@@ -259,6 +259,10 @@ impl Notifications {
         let Some((sender, name, stays)) = known.filter(|_| kind == "activate") else {
             return;
         };
+        // What the app opens now comes out of the notification.
+        if let Some(token) = prop(props, "token") {
+            tell(connection, &sender, "ActivationToken", &(id, token)).await;
+        }
         tell(connection, &sender, "ActionInvoked", &(id, name)).await;
         if !stays {
             self.close(connection, id, Reason::Dismissed).await;

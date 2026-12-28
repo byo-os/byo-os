@@ -538,7 +538,8 @@ impl Sources {
         let is_on_phone = phone::is_on(&item.props);
         if (kind, part.as_str()) == ("press", "action") {
             let seq = daemon.next_seq("press");
-            frame(out, |em| em.event("press", seq, owner, seat.as_slice()))?;
+            let asked = byo_kit::opening::asked_by(props);
+            frame(out, |em| em.event("press", seq, owner, &asked))?;
             return Ok(true.into());
         }
         if item.is("disabled") {

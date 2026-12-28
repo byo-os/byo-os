@@ -13,6 +13,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::Duration;
 
 use byo::{Command, Prop};
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
 use jiff::civil::{Date, DateTime, Time};
@@ -695,11 +696,16 @@ impl Calendars {
                 }
                 self.tell();
             }
-            Command::Event { kind, seq, id, .. } => {
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
                 let kind = kind.as_str();
                 let handled = [val("handled", "true")];
                 self.out.batch(|em| em.ack(kind, seq, &handled));
-                self.answered(kind, &id);
+                self.answered(kind, &id, &props);
             }
             Command::Upsert { kind, id, .. } if kind == "opener" => {
                 self.opener = Some(id.to_string());
@@ -710,7 +716,7 @@ impl Calendars {
     }
 
     /// Someone did something with a reminder.
-    fn answered(&mut self, kind: &str, id: &str) {
+    fn answered(&mut self, kind: &str, id: &str, props: &[Prop]) {
         let Some((name, number)) = id.rsplit_once('-') else {
             return;
         };
@@ -750,10 +756,11 @@ impl Calendars {
                     }
                 });
                 if let (Some(opener), Some(url)) = (&self.opener, url) {
-                    let url = [val("url", url)];
+                    let mut wish = vec![val("url", url)];
+                    wish.extend(opening::asked_by(props));
                     self.requests += 1;
                     self.out
-                        .batch(|em| em.request("open", self.requests, opener, &url));
+                        .batch(|em| em.request("open", self.requests, opener, &wish));
                 }
             }
             (_, "close") => drop(self.reminders.remove(&number)),

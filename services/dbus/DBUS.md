@@ -99,3 +99,6 @@ being started again. [`byo-apps`](../apps/APPS.md#one-app-however-many-processes
 ```
 
 With neither, the app is only activated. It is never started from here.
+
+`token` is the one that [its window should have](../windows/WINDOWS.md#tokens). The app gets it as `activation-token` and `desktop-startup-id`, as
+it does with `ActivationToken` before `ActionInvoked` of a notification.

@@ -46,6 +46,7 @@ use std::sync::mpsc;
 use byo::{Command, Prop};
 use byo_about::Facts;
 use byo_kit::device;
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
@@ -800,8 +801,8 @@ impl App {
     }
 
     /// Another of our apps. It is an `application` object of `byo-apps`.
-    fn launch(&mut self, app: &str, seat: Option<&str>) {
-        let props: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
+    fn launch(&mut self, app: &str, by: &[Prop]) {
+        let props = opening::asked_by(by);
         let target = format!("apps:byo-{app}");
         self.hardware.launch(target, &props, &self.out);
     }
@@ -990,7 +991,7 @@ impl App {
                 self.open(seat);
             }
             ("action", "main") => match get(props, "name") {
-                Some("config") => self.launch("config-editor", seat),
+                Some("config") => self.launch("config-editor", props),
                 _ => {}
             },
             ("activate", "settings") => {
@@ -1005,25 +1006,25 @@ impl App {
                     self.go(name);
                 }
             }
-            ("press", "launch-mixer") => self.launch("mixer", seat),
-            ("press", "launch-disk-usage") => self.launch("disk-usage", seat),
-            ("press", "launch-disk-utility") => self.launch("disk-utility", seat),
+            ("press", "launch-mixer") => self.launch("mixer", props),
+            ("press", "launch-disk-usage") => self.launch("disk-usage", props),
+            ("press", "launch-disk-utility") => self.launch("disk-utility", props),
             ("press", id) if id.starts_with("link-") => self.go(&id["link-".len()..]),
-            ("press", "launch-device") => self.launch("device-info", seat),
-            ("press", "launch-licenses") => self.launch("licenses", seat),
-            ("press", "launch-config") => self.launch("config-editor", seat),
+            ("press", "launch-device") => self.launch("device-info", props),
+            ("press", "launch-licenses") => self.launch("licenses", props),
+            ("press", "launch-config") => self.launch("config-editor", props),
             ("press", "speech-more") => self.go(components::NAME),
             ("press", "launch-clipboard") => {
-                let mut props = vec![val("action", "settings")];
-                props.extend(seat.map(|s| val("seat", s)));
+                let mut asked = vec![val("action", "settings")];
+                asked.extend(opening::asked_by(props));
                 let app = "apps:byo-clipboard-history".to_owned();
-                self.hardware.launch(app, &props, &self.out);
+                self.hardware.launch(app, &asked, &self.out);
             }
             ("press", id) => {
                 if let Some((app, action)) = self.programs.pressed(id) {
-                    let mut props = vec![action];
-                    props.extend(seat.map(|s| val("seat", s)));
-                    self.hardware.launch(app, &props, &self.out);
+                    let mut asked = vec![action];
+                    asked.extend(opening::asked_by(props));
+                    self.hardware.launch(app, &asked, &self.out);
                 }
             }
             ("close", "settings") => return self.close(),

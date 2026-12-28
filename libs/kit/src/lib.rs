@@ -25,6 +25,7 @@ pub mod mac_keys;
 pub mod markdown;
 pub mod motion;
 pub mod objects;
+pub mod opening;
 pub mod order;
 pub mod out;
 pub mod page;

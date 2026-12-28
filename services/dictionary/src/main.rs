@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 use byo::{Command, Prop};
 use byo_kit::dictionary::{Installed, url_of, write};
 use byo_kit::floating::{self, Rect};
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
@@ -434,7 +435,7 @@ impl Service {
             selected => selected.to_owned(),
         };
         if word.is_empty() {
-            return self.open_app(&seat);
+            return self.open_app(&seat, &[]);
         }
         if let Some(wish) = self.wish_of(&seat) {
             wish.word = word;
@@ -486,8 +487,8 @@ impl Service {
         self.page(|page| gone.iter().for_each(|p| page.remove(floating::KIND, &p.id)));
     }
 
-    /// Show the app instead, with the word if there is one.
-    fn open_app(&mut self, seat: &str) {
+    /// Show the app instead, with the word if there is one. It comes out of what was pressed in the event `by`, if any.
+    fn open_app(&mut self, seat: &str, by: &[Prop]) {
         let word = self.panels.iter().find(|p| p.seat == seat);
         let word = word.map(|p| p.word.clone()).unwrap_or_default();
         self.forget(seat);
@@ -499,6 +500,7 @@ impl Service {
             props.push(val("url", url_of(&word)));
         }
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        props.extend(opening::place(by).map(|from| val("from", from)));
         let number = self.number();
         self.out
             .batch(|em| em.request("launch", number, APP, &props));
@@ -514,7 +516,7 @@ impl Service {
             match state {
                 State::Place(_) => self.placed(&seat, None),
                 // There is no text where the focus is.
-                _ => self.open_app(&seat),
+                _ => self.open_app(&seat, &[]),
             }
         }
     }
@@ -575,10 +577,10 @@ impl Service {
             ("", "moved") => panel.is_pinned = true,
             ("-panel", "keydown") if !has_mod => match get(props, "key") {
                 Some("Escape") => self.close(&seat),
-                Some("Enter") => self.open_app(&seat),
+                Some("Enter") => self.open_app(&seat, &[]),
                 _ => return false,
             },
-            ("-app", "press") => self.open_app(&seat),
+            ("-app", "press") => self.open_app(&seat, props),
             _ => return false,
         }
         true

@@ -32,10 +32,13 @@ The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for 
 be undone.
 
 ```
-!activate 0 rename seat=compositor:seat       someone chose this
+!activate 0 rename seat=compositor:seat from="80 40 60 28"   someone chose this
 !open-menu 0 more seat=compositor:seat        opened a submenu, which can be filled now
 !close 0 actions reason=done                  it isn't shown any more: `done` or `dismissed`, with `x` and `y` if someone pressed there
 ```
+
+`from` is where the button or title is that has opened the menu, if there is one: `x y width height`. What the item opens can
+[come out of that](../windows/WINDOWS.md#what-was-pressed).
 
 `!activate` goes to whoever made the item, before `!close` to whoever made the popup, who
 destroys it. To show it again, make it again with `+`.

@@ -1105,7 +1105,8 @@ impl Bars {
                         None => button.to_owned(),
                     };
                     let seq = daemon.next_seq("press");
-                    frame(out, |em| em.event("press", seq, &button, seat.as_slice()))?;
+                    let asked = byo_kit::opening::asked_by(props);
+                    frame(out, |em| em.event("press", seq, &button, &asked))?;
                 }
             }
             ("close", _) => {

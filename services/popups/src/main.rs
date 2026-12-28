@@ -729,8 +729,15 @@ impl Popups {
         let Some(at) = popup.levels.get(level) else {
             return;
         };
-        let seat = popup.seat.clone();
-        let window = popup.window.clone().map(|w| val("window", w));
+        let mut about: Vec<Prop> = popup.window.iter().map(|w| val("window", &**w)).collect();
+        about.extend(popup.seat.iter().map(|s| val("seat", &**s)));
+        // What it opens comes out of whatever has opened the menu, as that is still there afterwards.
+        let opener = popup.levels.first().and_then(|l| l.anchor);
+        let opener = opener.filter(|r| r.w > 0.0 && r.h > 0.0);
+        about.extend(opener.map(|Rect { x, y, w, h }| {
+            let place = format!("{x:.1} {y:.1} {w:.1} {h:.1}");
+            val("from", place)
+        }));
         let is_open = popup.levels.len() > level + 1 && at.current == Some(index);
         let shuts = popup.stays && is_open;
         let Some(item) = self.items(at).get(index).map(|i| (*i).clone()) else {
@@ -746,7 +753,7 @@ impl Popups {
             }
             return;
         }
-        self.tell("activate", &item.id, seat, window.as_slice());
+        self.tell("activate", &item.id, None, &about);
         self.finish(number, "done");
     }
 

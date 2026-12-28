@@ -21,6 +21,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop, mime};
 use byo_kit::floating::{self, Rect};
 use byo_kit::keys::KeyStyle;
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
@@ -717,7 +718,7 @@ impl Characters {
             ("app", "press") => {
                 let item = self.picker(number).and_then(|p| p.view.current());
                 let text = item.map(|i| DATA.text(i, self.used.tone));
-                let mut wish = vec![val("seat", get(props, "seat").unwrap_or_default())];
+                let mut wish = opening::asked_by(props);
                 let text = text.filter(|t| !t.is_empty());
                 wish.extend(text.map(|t| val("url", format!("character:{}", codes(&t)))));
                 self.close(number);

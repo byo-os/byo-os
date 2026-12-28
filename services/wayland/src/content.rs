@@ -133,6 +133,8 @@ pub struct Content {
     alpha: f32,
     /// Whether the client wants a frame around it, which it can say before it is a window.
     pub is_framed: bool,
+    /// Which of the things that someone has opened it is for, which the client can say before, too
+    pub token: String,
     /// How many objects of the app say that whoever sees this isn't idle.
     pub keeps_awake: u32,
     pub callbacks: Callbacks,
@@ -160,6 +162,7 @@ impl Content {
             colors: Colors::default(),
             alpha: 1.0,
             is_framed: false,
+            token: String::new(),
             keeps_awake: 0,
             callbacks: Callbacks::default(),
             waiting: Vec::new(),

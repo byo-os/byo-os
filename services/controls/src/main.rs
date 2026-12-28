@@ -1354,12 +1354,9 @@ impl StdinHandler {
                 em.frame(|em| {
                     byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
                     if let Some(seq) = press_seq {
-                        let seat: Vec<_> = props
-                            .iter()
-                            .filter(|p| p.key() == "seat")
-                            .cloned()
-                            .collect();
-                        em.event("press", seq, source_qid, &seat)?;
+                        // What it opens can come out of it.
+                        let asked = byo_kit::opening::asked_by(props);
+                        em.event("press", seq, source_qid, &asked)?;
                     }
                     Ok(())
                 })?;
@@ -4265,6 +4262,12 @@ mod tests {
             ".opens windows:manager client=app from=\"470 390 320 188\"",
         );
         assert!(out.find(".opens") < out.find("!detach"), "{out}");
+        let token = |start: &str| {
+            let line = line(&out, start);
+            let at = line.find(" token=").expect("it has one") + " token=".len();
+            line[at..at + 16].to_owned()
+        };
+        assert_eq!(token(".opens"), token("!detach"));
         let out = t.send("-tab app:b");
         has(&out, "-view app_-v-tv-ghost");
         has(&line(&out, "+view app_-v-tv-i-c "), "translate-x=0.00");

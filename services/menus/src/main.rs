@@ -17,6 +17,7 @@ use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Command, Prop};
 use byo_kit::bar::whole;
 use byo_kit::device;
+use byo_kit::opening::asked_by;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -267,7 +268,7 @@ impl Menus {
                     if kind.as_str() == "activate" {
                         let id = id.split_once(':').map_or(&*id, |(_, id)| id);
                         let window = get(&props, "window").map(|w| val("window", w));
-                        self.activate(id, get(&props, "seat").unwrap_or_default(), window, now);
+                        self.activate(id, &asked_by(&props), window, now);
                     }
                 }
                 Command::Response { props, .. } => {
@@ -286,8 +287,10 @@ impl Menus {
         self.tree.apply(&objects, str::to_owned, |_, _| ());
     }
 
-    /// `window` is the one that its menu is about, which the app may want to know.
-    fn activate(&mut self, id: &str, seat: &str, window: Option<Prop>, now: Instant) {
+    /// `asked` says who wants it, and where the menu is. `window` is the one that it is about, which the app may want to
+    /// know.
+    fn activate(&mut self, id: &str, asked: &[Prop], window: Option<Prop>, now: Instant) {
+        let seat = get(asked, "seat").unwrap_or_default();
         let Some(does) = self.does.get(id).cloned() else {
             return;
         };
@@ -319,7 +322,7 @@ impl Menus {
             }
             Does::Item(item) => {
                 let mut props: Vec<Prop> = window.into_iter().collect();
-                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                props.extend_from_slice(asked);
                 let seq = self.seq();
                 self.out
                     .batch(|em| em.event("activate", seq, &item, &props));
@@ -367,14 +370,14 @@ impl Menus {
                     .batch(|em| em.request("console", seq, &app, &window));
             }
             Does::Launch(app, action) => {
-                let props = action.map(|a| val("action", a));
+                let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
+                props.extend_from_slice(asked);
                 let seq = self.seq();
-                self.out
-                    .batch(|em| em.request("launch", seq, &app, props.as_slice()));
+                self.out.batch(|em| em.request("launch", seq, &app, &props));
             }
             Does::Link(app, url) => {
                 let mut props = vec![val("url", url)];
-                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                props.extend_from_slice(asked);
                 let seq = self.seq();
                 self.out.batch(|em| em.request("launch", seq, &app, &props));
             }

@@ -67,6 +67,12 @@ fn clicks_in_the_dock() {
     let a = t.launcher.number("a");
     let click = format!("!click 0 app-{a} button=0 seat=c:s");
     has(&t.send(&click), "?launch 0 apps:a seat=c:s");
+    // The window comes out of the icon.
+    let place = "x=4 y=5 client-x=104 client-y=705 width=48 height=48";
+    has(
+        &t.send(&format!("{click} {place}")),
+        "?launch 1 apps:a from=\"100.0 700.0 48.0 48.0\" seat=c:s",
+    );
     // Only once, until it is there
     has(&t.send("@application apps:a starting"), "opacity-40");
     assert!(!t.send(&click).contains("?launch"));
@@ -93,7 +99,7 @@ fn clicks_in_the_dock() {
     assert!(at("x:3").is_some() && at("x:3") < at("x:2"), "{out}");
     assert!(at("x:1").is_none() && at("x:5").is_none(), "{out}");
     let middle = format!("!auxclick 0 app-{a} button=1");
-    has(&t.send(&middle), "?launch 1 apps:a new");
+    has(&t.send(&middle), "?launch 2 apps:a new");
 }
 
 #[test]

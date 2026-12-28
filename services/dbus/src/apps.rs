@@ -32,7 +32,12 @@ async fn tell(connection: &Connection, props: &[Prop]) -> zbus::Result<bool> {
         return Ok(false);
     }
     let path = path(name);
-    let context: HashMap<&str, Variant> = HashMap::new();
+    // Its next window says what it is for with that.
+    let context: HashMap<&str, Variant> = prop(props, "token")
+        .map(|token| ["activation-token", "desktop-startup-id"].map(|name| (name, token.into())))
+        .into_iter()
+        .flatten()
+        .collect();
     let (service, path, interface) = (Some(bus_name), path.as_str(), Some(INTERFACE));
     if let Some(action) = prop(props, "action") {
         let body = (action, Vec::<Variant>::new(), context);

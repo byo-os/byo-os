@@ -28,6 +28,7 @@ use byo::protocol::{Command, EventKind};
 use byo::scanner::{Handler, Scanner};
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
+use byo_kit::opening::{asked_by, new_token};
 
 use draw::{LOOK, Part};
 
@@ -277,6 +278,28 @@ impl<W: Write> Panel<W> {
         self.batch(|em| em.event(kind, number, target, &props));
     }
 
+    /// Someone has pressed what an object of a program is shown as, so a window that it opens comes out of that. `by` is the event
+    /// for it. Our services only pass on the place, as the window is that of an app.
+    fn activate(&mut self, id: &str, by: &[Prop]) {
+        let mut props = asked_by(by);
+        let client = id.split(':').next().unwrap_or_default();
+        let is_app = client.starts_with("app-");
+        let place = props.iter().position(|p| p.key() == "from");
+        if let Some(place) = place.filter(|_| is_app || client == "dbus") {
+            let mut opens = vec![props.remove(place)];
+            let manager = self.manager().map(|m| m.id.clone());
+            let token = manager.zip(new_token());
+            if let Some((manager, token)) = token {
+                let token = Prop::val("token", token);
+                props.push(token.clone());
+                opens.push(token);
+                opens.extend(is_app.then(|| Prop::val("client", client.to_owned())));
+                self.batch(|em| em.message("opens", &manager, &opens));
+            }
+        }
+        self.tell("activate", id, None, &props);
+    }
+
     fn update(&mut self, commands: Vec<Command>, now: Instant) {
         let mut objects = Vec::new();
         self.notice_lost(&commands);
@@ -317,7 +340,7 @@ impl<W: Write> Panel<W> {
                     ..
                 } if kind.as_str() == "choose" && target.ends_with(system::ID) => {
                     let name = prop(&props, "name").unwrap_or_default();
-                    self.choose_system(name, prop(&props, "seat"));
+                    self.choose_system(name, &props);
                 }
                 Command::Response {
                     kind, seq, props, ..
@@ -443,10 +466,10 @@ impl<W: Write> Panel<W> {
         if self.windows_event(kind, view, props, now) || self.floating_event(kind, view, props) {
             return;
         }
-        if self.calendar_event(kind, view, seat) {
+        if self.calendar_event(kind, view, props) {
             return;
         }
-        if self.weather_event(kind, view, seat) {
+        if self.weather_event(kind, view, props) {
             return;
         }
         if self.control_event(kind, view, props, now) {
@@ -499,20 +522,20 @@ impl<W: Write> Panel<W> {
                 let body = format!("{view}-body");
                 return self.batch(|em| em.message("focus", &body, seat.as_slice()));
             }
-            ("activate", "force-key") => return self.choose_system("force", seat),
+            ("activate", "force-key") => return self.choose_system("force", props),
             _ => {}
         }
         if kind == "activate"
             && let Some(name) = view.strip_prefix("sys-")
         {
-            return self.choose_system(name, seat);
+            return self.choose_system(name, props);
         }
         if self.system_event(kind, view, prop(props, "key").unwrap_or_default()) {
             return;
         }
         if kind == "press" && view == "tasks-app" {
             self.are_tasks_open = false;
-            return self.show_tasks(seat);
+            return self.show_tasks(props);
         }
         if kind == "click" && button == "0" {
             match view {
@@ -558,12 +581,12 @@ impl<W: Write> Panel<W> {
             }
             ("note", "click", "0") => {
                 if self.tree.get(&id).is_some_and(|o| is(o, "default")) {
-                    self.tell("activate", &id, seat, &[]);
+                    self.activate(&id, props);
                 }
             }
             ("task", "click", "0") => {
                 if self.tree.get(&id).is_some_and(|o| is(o, "default")) {
-                    self.tell("activate", &id, seat, &[]);
+                    self.activate(&id, props);
                 }
             }
             ("hold" | "end", "click", "0") => {
@@ -576,14 +599,14 @@ impl<W: Write> Panel<W> {
                 };
                 self.tell(event, &id, seat, &[]);
             }
-            ("action", "click", "0") => self.tell("activate", &id, seat, &[]),
+            ("action", "click", "0") => self.activate(&id, props),
             ("close", "click", "0") => {
                 self.tell("close", &id, seat, &[Prop::val("reason", "dismissed")]);
             }
-            ("play" | "next" | "previous" | "raise", "click", "0") => {
+            ("raise", "click", "0") => self.activate(&id, props),
+            ("play" | "next" | "previous", "click", "0") => {
                 let event = match part {
                     "play" => "play-pause",
-                    "raise" => "activate",
                     other => other,
                 };
                 self.tell(event, &id, seat, &[]);
@@ -600,7 +623,7 @@ impl<W: Write> Panel<W> {
                 } else if !is_menu {
                     // Some have nothing but a menu to show then.
                     self.menu = Some((id.clone(), seat.map(str::to_owned)));
-                    self.tell("activate", &id, seat, &[]);
+                    self.activate(&id, props);
                 }
             }
             ("tray", "pointerdown", "1") => self.tell("activate-secondary", &id, seat, &[]),
@@ -633,7 +656,7 @@ impl<W: Write> Panel<W> {
     }
 
     /// The clock, and what it opens. Returns whether it was about that.
-    fn calendar_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
+    fn calendar_event(&mut self, kind: &str, view: &str, by: &[Prop]) -> bool {
         let is_press = matches!(kind, "click" | "press");
         if view == "time" && is_press {
             let was_open = self.calendar.is_open;
@@ -649,7 +672,7 @@ impl<W: Write> Panel<W> {
         }
         if is_press && (view == "cal-app" || view.starts_with("cal-row-")) {
             let mut props = vec![Prop::val("url", self.calendar.link(view))];
-            props.extend(seat.map(|seat| Prop::val("seat", seat)));
+            props.extend(asked_by(by));
             self.calendar.is_open = false;
             self.ask("open", "apps:opener", &props);
         } else if is_press && self.calendar.turn(view) {
@@ -683,7 +706,7 @@ impl<W: Write> Panel<W> {
     }
 
     /// The weather, and what it opens. Returns whether it was about that.
-    fn weather_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
+    fn weather_event(&mut self, kind: &str, view: &str, by: &[Prop]) -> bool {
         if view == "weather" && kind == "click" {
             let was_open = self.forecast.is_open;
             self.close_cards();
@@ -698,7 +721,7 @@ impl<W: Write> Panel<W> {
         }
         if view == "wx-app" && kind == "press" {
             let mut props = vec![Prop::val("url", self.forecast.link())];
-            props.extend(seat.map(|seat| Prop::val("seat", seat)));
+            props.extend(asked_by(by));
             self.forecast.close();
             self.ask("open", "apps:opener", &props);
         }
@@ -745,7 +768,7 @@ impl<W: Write> Panel<W> {
             }
         } else if view == "ctl-settings" {
             self.controls.is_open = false;
-            self.choose_system("settings", seat.as_deref());
+            self.choose_system("settings", props);
             Vec::new()
         } else if view == "ctl-quiet" {
             let is_quiet = prop(props, "checked") == Some("true");

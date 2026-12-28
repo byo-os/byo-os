@@ -387,6 +387,8 @@ impl Root {
         self.frame_sent.clear();
         self.body_sent.clear();
         self.bus_sent.clear();
+        // It only counts for the first time that it is shown.
+        Content::of(&self.surface, |c| c.token.clear());
     }
 
     pub fn bus_id(&self) -> String {
@@ -469,6 +471,13 @@ impl Root {
         }
         if let Some(parent) = &self.parent {
             props.push(Prop::val("parent", parent.as_str()));
+        }
+        let token = match &self.role {
+            Role::X11(window) => window.startup_id().unwrap_or_default(),
+            _ => Content::of(&self.surface, |c| c.token.clone()),
+        };
+        if byo_kit::opening::is_token(&token) {
+            props.push(Prop::val("token", token));
         }
         if self.is_modal {
             props.push(Prop::flag("modal"));

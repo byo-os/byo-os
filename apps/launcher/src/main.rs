@@ -30,7 +30,7 @@ use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
-use byo_kit::{find, folders};
+use byo_kit::{find, folders, opening};
 
 use home::{FolderDoes, Home};
 use icons::Icons;
@@ -162,6 +162,8 @@ struct Launcher {
     /// The number of each app, as our own IDs can't have those of others in them
     numbers: Vec<String>,
     is_open: bool,
+    /// Where the thing is that was pressed, which windows come out of
+    pressed: Option<String>,
     query: String,
     current: usize,
     /// The items of the grid that are needed.
@@ -295,6 +297,7 @@ impl Launcher {
             order: Vec::new(),
             numbers: Vec::new(),
             is_open: false,
+            pressed: None,
             query: String::new(),
             current: 0,
             range: (0, 0),
@@ -596,7 +599,8 @@ impl Launcher {
         let seq = self.seq("launch");
         let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
         props.extend(is_new.then(|| flag("new")));
-        props.extend(self.home_from(app).map(|from| val("from", from)));
+        let from = self.home_from(app).or_else(|| self.pressed.clone());
+        props.extend(from.map(|from| val("from", from)));
         props.extend(self.asked_here());
         props.extend(seat.map(|s| val("seat", s)));
         self.out
@@ -933,6 +937,7 @@ impl Launcher {
     fn event(&mut self, kind: &str, view: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat");
         let button = get(props, "button").unwrap_or("0");
+        self.pressed = opening::place(props);
         if let Some(handled) = self.home_event(kind, view, props, Instant::now()) {
             return handled;
         }

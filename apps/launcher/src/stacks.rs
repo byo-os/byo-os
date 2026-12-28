@@ -48,7 +48,7 @@ impl Launcher {
     }
 
     /// Open a file or folder with the app that is there for it. `from` is where its icon is, which the window
-    /// comes out of.
+    /// comes out of. Without it, that is what was pressed.
     pub fn open_file(&mut self, path: &Path, seat: Option<&str>, from: Option<&str>) {
         let opener = self.tree.objects_of_type("opener").pop();
         let Some(opener) = opener.map(|o| o.id.clone()) else {
@@ -57,6 +57,7 @@ impl Launcher {
         let seq = self.seq("open");
         let mut props = vec![val("paths", path.to_string_lossy())];
         props.extend(seat.map(|s| val("seat", s)));
+        let from = from.map(str::to_owned).or_else(|| self.pressed.clone());
         props.extend(from.map(|f| val("from", f)));
         props.extend(self.asked_here());
         self.out
@@ -132,6 +133,7 @@ impl Launcher {
         self.open(false, seat);
         let mut props = vec![val("name", name)];
         props.extend(seat.map(|s| val("seat", s)));
+        props.extend(self.pressed.clone().map(|from| val("from", from)));
         self.out.batch(|em| em.message("choose", &menu, &props));
     }
 

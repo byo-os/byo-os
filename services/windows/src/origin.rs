@@ -15,7 +15,11 @@ use crate::window::{Area, Point, Size};
 use crate::{Daemon, prop};
 
 /// Later than that, nobody would know any more why a window comes from there.
+/// That is only for apps that don't pass on the token.
 const COUNTS: Duration = Duration::from_secs(2);
+
+/// How much that no window shows yet is remembered. The oldest is forgotten first.
+const MOST: usize = 64;
 
 /// How large a window is when it fades, if there is no icon
 const FADED: f64 = 0.95;
@@ -106,24 +110,37 @@ struct Wanted {
     /// The program itself, if what opens comes out of one of its own windows, such as a tab
     client: String,
     paths: Vec<String>,
+    /// The window that is meant says this. Without one, it can only be guessed.
+    token: String,
+    /// How many windows with the token there may still be: one for each path
+    left: usize,
+    /// A window without a token may be the one that is meant.
+    is_open: bool,
 }
 
 impl Wanted {
     fn read(props: &[Prop]) -> Self {
         let value = |name| prop(props, name).unwrap_or_default().to_owned();
+        let paths: Vec<_> = value("paths").lines().map(str::to_owned).collect();
         Self {
             app: value("app"),
             client: value("client"),
-            paths: value("paths").lines().map(str::to_owned).collect(),
+            token: value("token"),
+            left: paths.len().max(1),
+            is_open: true,
+            paths,
         }
     }
 
     fn has(&self, path: &str) -> bool {
-        self.paths.iter().any(|p| p == path)
+        self.is_open && self.paths.iter().any(|p| p == path)
     }
 
     /// Whether a program shows it. `app` is the `application` of that, if it is known.
     fn is_for(&self, client: &str, app: Option<&str>) -> bool {
+        if !self.is_open {
+            return false;
+        }
         if !self.client.is_empty() {
             return self.client == client;
         }
@@ -136,6 +153,28 @@ impl Wanted {
         let is_its = process.is_some_and(|rest| rest.is_empty() || rest.starts_with('-'));
         app == Some(&*self.app) || (is_its && !name.is_empty())
     }
+
+    /// A window without the token was taken for it. One that has the token still counts. Returns whether it is over.
+    fn was_guessed(&mut self, path: &str) -> bool {
+        let shows = self.has(path);
+        self.paths.retain(|p| p != path);
+        // The others may get windows of their own.
+        self.is_open = shows && !self.paths.is_empty();
+        !self.is_open && self.token.is_empty()
+    }
+
+    /// The window with the token is there. Returns whether it is over.
+    fn was_used(&mut self, path: &str) -> bool {
+        self.paths.retain(|p| p != path);
+        self.left -= 1;
+        self.left == 0
+    }
+
+    /// Someone wants something else of the app, or it shows a window that it already has. Returns whether it is over.
+    fn close(&mut self) -> bool {
+        self.is_open = false;
+        self.token.is_empty()
+    }
 }
 
 /// Files that someone has opened, and that no window shows yet
@@ -143,7 +182,7 @@ impl Wanted {
 pub struct Opened {
     what: Wanted,
     from: Origin,
-    /// It only decides what that looks like, so it doesn't count for long.
+    /// It only decides what that looks like, so it doesn't count for long without a token.
     until: Instant,
 }
 
@@ -160,7 +199,7 @@ pub struct Asked {
 impl Daemon {
     /// `.opens`: an app is told to open something now.
     pub fn expect_window(&mut self, props: &[Prop], now: Instant) {
-        self.opened.retain(|o| o.until > now);
+        self.forget_late(now);
         let from = prop(props, "from").map_or(Origin::Hidden, Origin::parse);
         let what = Wanted::read(props);
         let screen = prop(props, "screen").map(str::to_owned);
@@ -171,44 +210,75 @@ impl Daemon {
         // Between desktops, people can just drag it.
         if let Some(screen) = screen.filter(|_| self.is_mixed()) {
             let is_same = |a: &Asked| (&a.what.app, &a.what.client) == (&what.app, &what.client);
-            self.asked.retain(|a| !is_same(a));
+            self.asked.retain_mut(|a| !is_same(a) || !a.what.close());
             self.asked.push(Asked {
                 what: what.clone(),
                 screen,
                 has_run: false,
             });
+            // Some never get a window.
+            let most = self.asked.len().saturating_sub(MOST);
+            self.asked.drain(..most);
             self.follow_asked();
         }
         if from != Origin::Hidden {
             let until = now + COUNTS;
             self.opened.push(Opened { what, from, until });
+            let most = self.opened.len().saturating_sub(MOST);
+            self.opened.drain(..most);
         }
+    }
+
+    /// Those with a token don't depend on time.
+    fn forget_late(&mut self, now: Instant) {
+        self.opened.retain_mut(|o| o.until > now || !o.what.close());
     }
 
     /// The screen where someone has asked for a new window of an app. It counts once.
     pub fn asked_screen(&mut self, id: &str) -> Option<String> {
-        let path = self.windows[id].path.clone();
+        let window = &self.windows[id];
+        let (path, token) = (window.path.clone(), window.token.clone());
+        if !token.is_empty() {
+            let at = self.asked.iter().position(|a| a.what.token == token)?;
+            let screen = self.asked[at].screen.clone();
+            if self.asked[at].what.was_used(&path) {
+                self.asked.remove(at);
+            }
+            return Some(screen);
+        }
         let client = id.split(':').next().unwrap_or_default();
         let app = self.app_of(id).map(|app| app.id.as_str());
         let shows = self.asked.iter().position(|a| a.what.has(&path));
         let next = || self.asked.iter().position(|a| a.what.is_for(client, app));
         let at = shows.or_else(next)?;
-        let asked = &mut self.asked[at];
-        let screen = asked.screen.clone();
-        asked.what.paths.retain(|p| *p != path);
-        // The others may get windows of their own.
-        if shows.is_none() || asked.what.paths.is_empty() {
+        let screen = self.asked[at].screen.clone();
+        if self.asked[at].what.was_guessed(&path) {
             self.asked.remove(at);
         }
         Some(screen)
     }
 
+    /// Whether someone has opened something with this token that no window shows yet
+    pub fn knows_token(&self, token: &str) -> bool {
+        let opened = self.opened.iter().map(|o| &o.what);
+        let mut all = opened.chain(self.asked.iter().map(|a| &a.what));
+        !token.is_empty() && all.any(|w| w.token == token)
+    }
+
     /// An app shows a window that it already has instead.
-    pub fn has_shown(&mut self, id: &str) {
+    pub fn has_shown(&mut self, id: &str, token: &str) {
+        if !token.is_empty() {
+            let path = &self.windows[id].path;
+            let is_over = |w: &mut Wanted| w.token == token && w.was_used(path);
+            self.opened.retain_mut(|o| !is_over(&mut o.what));
+            self.asked.retain_mut(|a| !is_over(&mut a.what));
+            return;
+        }
         let client = id.split(':').next().unwrap_or_default();
         let app = self.app_of(id).map(|app| app.id.clone());
         let app = app.as_deref();
-        self.asked.retain(|a| !a.what.is_for(client, app));
+        self.asked
+            .retain_mut(|a| !a.what.is_for(client, app) || !a.what.close());
     }
 
     /// An app may have ended without showing anything, or the screen may be gone.
@@ -221,13 +291,15 @@ impl Daemon {
             let has_ended = asked.has_run && !runs;
             asked.has_run |= runs;
             let is_there = |d: &Display| d.id == asked.screen || d.key == asked.screen;
-            !has_ended && displays.iter().any(is_there)
+            // Only what has started the app may have ended, and the token still says who is meant.
+            let is_over = has_ended && asked.what.close();
+            !is_over && displays.iter().any(is_there)
         });
     }
 
     /// Where what a new window shows was opened. It counts once.
     pub fn origin_of(&mut self, id: &str, now: Instant) -> Option<Origin> {
-        self.opened.retain(|o| o.until > now);
+        self.forget_late(now);
         if self.opened.is_empty() {
             return None;
         }
@@ -235,21 +307,25 @@ impl Daemon {
         if window.parent.is_some() {
             return None;
         }
-        let path = window.path.as_str();
+        let (path, token) = (window.path.clone(), window.token.clone());
+        if !token.is_empty() {
+            let at = self.opened.iter().position(|o| o.what.token == token)?;
+            let from = self.opened[at].from;
+            if self.opened[at].what.was_used(&path) {
+                self.opened.remove(at);
+            }
+            return Some(from);
+        }
         let client = id.split(':').next().unwrap_or_default();
         let app = self.app_of(id).map(|app| app.id.as_str());
-        let Some(at) = self.opened.iter().position(|o| o.what.has(path)) else {
-            // Many don't say what they show, or only later. What shows another file than those that were opened wasn't
-            // meant.
-            let may_be = |w: &Wanted| path.is_empty() || w.paths.is_empty();
-            let is_it = |o: &Opened| may_be(&o.what) && o.what.is_for(client, app);
-            let at = self.opened.iter().position(is_it)?;
-            return Some(self.opened.remove(at).from);
-        };
-        let opened = &mut self.opened[at];
-        let from = opened.from;
-        opened.what.paths.retain(|p| p != path);
-        if opened.what.paths.is_empty() {
+        let shows = self.opened.iter().position(|o| o.what.has(&path));
+        // Many don't say what they show, or only later. What shows another file than those that were opened wasn't
+        // meant.
+        let may_be = |w: &Wanted| path.is_empty() || w.paths.is_empty();
+        let is_it = |o: &Opened| may_be(&o.what) && o.what.is_for(client, app);
+        let at = shows.or_else(|| self.opened.iter().position(is_it))?;
+        let from = self.opened[at].from;
+        if self.opened[at].what.was_guessed(&path) {
             self.opened.remove(at);
         }
         Some(from)

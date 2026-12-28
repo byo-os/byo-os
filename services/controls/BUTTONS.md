@@ -17,7 +17,8 @@
 | `opens-menu` | a flag: it opens a [`popup`](../popups/POPUPS.md). `!press` comes as soon as it is pressed, so that one can go on to an item and release it there. Leave it out in something that scrolls, as fingers can't scroll from such a button |
 | `toggles` | the ID of a [`navigation-view`](CONTROLS.md#navigation) of the same app, whose sidebar it opens and closes. There is no `!press` then |
 
-It sends `!press`, with the `seat` that did it, also if that was with [keys](CONTROLS.md#keys).
+It sends `!press`, with the `seat` that did it, also if that was with [keys](CONTROLS.md#keys). Otherwise, `from` says [where the button is](../windows/WINDOWS.md#what-was-pressed),
+for windows that come out of it.
 
 Buttons that can be pressed have a hairline around them, and a bit more light above than below. It is so faint
 that one should hardly notice it. What is pressed, `disabled` or `ghost` is entirely flat.

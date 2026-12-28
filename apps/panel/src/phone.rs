@@ -527,7 +527,7 @@ impl<W: Write> Panel<W> {
             }
             (_, BAR_VIEW | GRIP | SHEET) => {}
             ("pointerdown", "phone-behind") => self.close_sheet(now),
-            ("click", _) if view.starts_with("phone-") => self.use_tile(view, seat, now),
+            ("click", _) if view.starts_with("phone-") => self.use_tile(view, props, now),
             ("click", _) => {
                 self.make_way(view, now);
                 return false;
@@ -836,7 +836,8 @@ impl<W: Write> Panel<W> {
         streams.iter().any(|s| text(s, "direction") == "input")
     }
 
-    fn use_tile(&mut self, view: &str, seat: Option<&str>, now: Instant) {
+    fn use_tile(&mut self, view: &str, by: &[Prop], now: Instant) {
+        let seat = prop(by, "seat");
         let radio = |kind| crate::controls::radio(&self.tree, kind).is_some_and(|r| is(r, "on"));
         let switch = match view {
             "phone-wifi" => Some(("ctl-wifi", radio("wifi"))),
@@ -866,11 +867,11 @@ impl<W: Write> Panel<W> {
             }
             "phone-lock" => {
                 self.close_sheet(now);
-                self.choose_system("lock", seat);
+                self.choose_system("lock", by);
             }
             "phone-settings" => {
                 self.close_sheet(now);
-                self.choose_system("settings", seat);
+                self.choose_system("settings", by);
             }
             "phone-stop" => {
                 let recording = self.own_recording().map(|r| r.id.clone());
@@ -901,7 +902,7 @@ impl<W: Write> Panel<W> {
                     Some(_) => self.phone.page = Page::Sure(*name),
                     None => {
                         self.close_sheet(now);
-                        self.choose_system(name, seat);
+                        self.choose_system(name, by);
                     }
                 }
             }

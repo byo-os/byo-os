@@ -35,7 +35,7 @@ rules = [
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"
-rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
+rules = ["allow claim alert,button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,share-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator", "allow ask window-manager?opens"]
 
 [[process]]
 name = "text"
@@ -287,7 +287,7 @@ command = "cargo run -p byo-hardware"
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
-rules = ["allow start *", "allow end *", "allow ask status-area?*"]
+rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens"]
 profile = ["hardware", "calendar", "weather"]
 
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.

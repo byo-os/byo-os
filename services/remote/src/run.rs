@@ -15,6 +15,7 @@ use std::time::{Duration, Instant};
 use byo::emitter::Emitter;
 use byo::scanner::{Handler, Scanner};
 use byo::{Command, kitty_gfx};
+use byo_kit::opening;
 use byo_remote_helper::link::{Frame, Frames, Link};
 use byo_remote_helper::{HELLO, new_token};
 
@@ -77,6 +78,8 @@ enum End {
 /// Never returns if there is something to run.
 pub fn main() -> std::process::ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    // Tokens of windows stay here, as nobody there knows them.
+    opening::read_environment();
     let words: Vec<String> = std::env::args().skip(1).collect();
     let client = std::env::var("BYO_CLIENT").unwrap_or_default();
     let wanted = words
@@ -262,6 +265,7 @@ impl Runner {
     }
 
     fn pass_on(&self, commands: Vec<Command>) {
+        opening::hear(&commands);
         let commands = lock(&self.translator).to_app(commands);
         let is_there = match &self.way {
             Way::Link(link) => link.is_connected(),
@@ -310,8 +314,14 @@ impl Runner {
         if commands.is_empty() {
             return;
         }
+        let mut data = Vec::new();
+        let written = Emitter::new(&mut data).frame(|em| em.commands(commands));
+        written.expect("there is memory");
+        if opening::is_waiting() {
+            data = opening::add_to(&data);
+        }
         let mut out = lock(&self.out);
-        let written = Emitter::new(&mut *out).frame(|em| em.commands(commands));
+        let written = out.write_all(&data);
         if written.and_then(|()| out.flush()).is_err() {
             std::process::exit(1);
         }

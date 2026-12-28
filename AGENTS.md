@@ -757,6 +757,10 @@ A dialog about one window is a `sheet` of it, which hangs below its toolbar, or 
 Small panels next to something, such as a selected word, are a `floating-panel` with an `anchor` (in Rust, `byo_kit::floating`). People can move them,
 and they look like small windows of the theme. Don't draw your own.
 
+Windows come out of what someone has pressed. Whatever opens another program passes on `byo_kit::opening::asked_by(props)` of the event in `?launch` or
+`?open`. `byo-apps` makes a `token` for that, which the kit puts on the next window of the app, so nobody has to guess which one is meant. See
+[Tokens](services/windows/WINDOWS.md#tokens).
+
 What windows go to is a dock, a taskbar with a button for each, or icons on the desktop for those that are minimized (`style` in the domain `dock`, or `dock-look` of the theme). The first two have
 live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). With `panel-look=taskbar` of the theme, `byo-panel` is at the end of the
 taskbar instead of the top of the screen, in a view that the launcher's `status-area` names, see [`DESKTOP.md`](services/DESKTOP.md#the-end-of-a-taskbar). Any view can show another one with

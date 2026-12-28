@@ -166,6 +166,10 @@ impl Translator {
             props.retain(|p| p.key() != "within");
             props.push(val("within", place::of(&self.computer, "")));
         }
+        if kind == "app-window" {
+            // It doesn't know any, see `run.rs`.
+            props.retain(|p| p.key() != "token");
+        }
         if kind == "setting" {
             let own = get(&props, "domain").map(|d| format!("remote.{}.{d}", self.computer));
             if let Some(own) = own {
@@ -391,12 +395,17 @@ impl Translator {
                 seq,
                 id,
                 props,
-            } => Command::Event {
-                kind,
-                seq,
-                id,
-                props: self.props_in(props),
-            },
+            } => {
+                let mut props = self.props_in(props);
+                // It means nothing there, and `run.rs` has it.
+                props.retain(|p| p.key() != "token");
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                }
+            }
             Command::Request {
                 kind,
                 seq,
@@ -627,6 +636,15 @@ mod tests {
             "!select 0 f paths=\"/home/ana/a\"",
         );
         same(&into("!open 0 main paths=\"/home/me/b\""), "!open 0 main");
+        // Tokens of windows stay here.
+        same(
+            &into("!activate 0 main token=a1 seat=c:s"),
+            "!activate 0 main seat=c:s",
+        );
+        same(
+            &out("+app-window w title=a token=a1"),
+            "+app-window w title=a",
+        );
         same(
             &into("?paste 2 copy type=\"*/*\""),
             "?paste 2 copy type=\"*/*\" inline",

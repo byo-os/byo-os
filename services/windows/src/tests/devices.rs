@@ -337,6 +337,13 @@ fn slow_apps_open_where_they_were_launched() {
     t.send(launch);
     t.send("@application apps:slow ~running");
     assert!(t.0.asked.is_empty());
+    // With a token, others can open meanwhile, and what has started it can end.
+    t.send(&format!("{launch} token=a1"));
+    t.send("@application apps:slow starting");
+    t.send("@application apps:slow ~starting");
+    assert!(!slow(&mut t, "d"));
+    t.send("?expand 91 app-slow:e kind=app-window width=300 height=200 token=a1");
+    assert!(t.0.windows["app-slow:e"].phone.is_some() && t.0.asked.is_empty());
     // Its screen is gone.
     t.send(launch);
     t.send("-screen c:dsi-1");

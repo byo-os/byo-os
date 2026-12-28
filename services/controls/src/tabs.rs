@@ -2499,14 +2499,19 @@ impl Tabs {
         };
         let mut place = vec![px("x", x), px("y", y)];
         place.extend(seat);
+        // The app says it at the window, however long that takes.
+        let token = byo_kit::opening::new_token().filter(|_| look.is_picture);
+        let token = token.map(|t| Prop::val("token", t));
+        place.extend(token.clone());
         let seq = daemon.next_seq("detach");
         frame(out, |em| {
             if look.is_picture {
                 let ((x, y), (width, height)) = (look.at, look.size);
-                let opens = [
+                let mut opens = vec![
                     Prop::val("client", client(id).to_owned()),
                     Prop::val("from", format!("{x:.0} {y:.0} {width:.0} {height:.0}")),
                 ];
+                opens.extend(token);
                 em.message("opens", "windows:manager", &opens)?;
             }
             em.event("detach", seq, &tab.id, &place)

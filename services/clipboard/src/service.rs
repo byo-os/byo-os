@@ -25,7 +25,7 @@ use byo_kit::objects::text;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
-use byo_kit::{apps, bar, mac_keys};
+use byo_kit::{apps, bar, mac_keys, opening};
 
 use crate::history::{Entry, Form, History, Source, is_secret, wanted};
 use crate::keeper::{Keeper, MAX_INLINE, SMALL, prop, types_of};
@@ -541,7 +541,7 @@ impl Service {
         }
     }
 
-    fn menu(&mut self, name: &str, seat: &str) {
+    fn menu(&mut self, name: &str, seat: &str, from: Option<String>) {
         self.close_menu();
         match name {
             "open" => self.open(seat, Anchor::Bar),
@@ -554,15 +554,17 @@ impl Service {
                 self.choose_setting("paused", value);
             }
             "clear" => self.clear(false),
-            "app" => self.launch(seat, false),
-            "settings" => self.launch(seat, true),
+            "app" => self.launch(seat, false, from),
+            "settings" => self.launch(seat, true, from),
             _ => {}
         }
     }
 
-    fn launch(&mut self, seat: &str, is_settings: bool) {
+    /// `from` is where the thing is that was pressed.
+    fn launch(&mut self, seat: &str, is_settings: bool, from: Option<String>) {
         let mut props = vec![val("seat", seat)];
         props.extend(is_settings.then(|| val("action", "settings")));
+        props.extend(from.map(|from| val("from", from)));
         self.ask("launch", APP, &props);
     }
 
@@ -703,12 +705,12 @@ impl Service {
     }
 
     /// What someone does with the one that is chosen
-    fn act(&mut self, number: u64, name: &str, seat: &str) {
+    fn act(&mut self, number: u64, name: &str, seat: &str, from: Option<String>) {
         let row = self.picker(number).and_then(|p| p.row().cloned());
         match (name, row) {
             ("app" | "settings", _) => {
                 self.close(number);
-                self.launch(seat, name == "settings");
+                self.launch(seat, name == "settings", from);
             }
             (_, None) => {}
             ("paste" | "plain" | "copy", Some(row)) => {
@@ -798,12 +800,12 @@ impl Service {
         let is_empty = self.picker(number).is_some_and(|p| p.text.is_empty());
         if has_command {
             match key {
-                "p" | "P" => self.act(number, "pin", seat),
-                "," => self.act(number, "settings", seat),
-                "Delete" => self.act(number, "remove", seat),
+                "p" | "P" => self.act(number, "pin", seat, None),
+                "," => self.act(number, "settings", seat, None),
+                "Delete" => self.act(number, "remove", seat, None),
                 // Otherwise, it is for what someone has typed.
-                "Backspace" if is_empty => self.act(number, "remove", seat),
-                "c" | "C" if is_empty => self.act(number, "copy", seat),
+                "Backspace" if is_empty => self.act(number, "remove", seat, None),
+                "c" | "C" if is_empty => self.act(number, "copy", seat, None),
                 digit if digit.len() == 1 && digit.as_bytes()[0].is_ascii_digit() => {
                     let index = usize::from(digit.as_bytes()[0] - b'0');
                     let count = self.picker(number).map_or(0, |p| p.rows.len());
@@ -813,7 +815,7 @@ impl Service {
                     if let Some(picker) = self.picker(number) {
                         picker.current = index - 1;
                     }
-                    self.act(number, "paste", seat);
+                    self.act(number, "paste", seat, None);
                 }
                 _ => return false,
             }
@@ -825,7 +827,12 @@ impl Service {
                 return true;
             }
             "Enter" => {
-                self.act(number, if has_shift { "plain" } else { "paste" }, seat);
+                self.act(
+                    number,
+                    if has_shift { "plain" } else { "paste" },
+                    seat,
+                    None,
+                );
                 return true;
             }
             // To select in the field
@@ -877,10 +884,10 @@ impl Service {
                 if let Some(picker) = self.picker(number) {
                     picker.current = at("index");
                 }
-                self.act(number, "paste", seat);
+                self.act(number, "paste", seat, None);
             }
             (_, "press") => match part.strip_prefix("do-") {
-                Some(name) => self.act(number, name, seat),
+                Some(name) => self.act(number, name, seat, opening::place(props)),
                 None => return false,
             },
             _ => return false,
@@ -995,7 +1002,7 @@ impl Service {
                     return true;
                 }
                 if let Some(name) = id.strip_prefix("menu-").filter(|_| kind == "activate") {
-                    self.menu(name, seat);
+                    self.menu(name, seat, opening::place(props));
                     return true;
                 }
                 let (start, part) = id.split_once('-').unwrap_or((id, ""));

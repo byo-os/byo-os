@@ -83,7 +83,8 @@ replaced with `+`.
 ```
 
 It is shown on the screen that someone uses. Whoever shows it says when its time is over, because it knows whether someone is just
-looking at it. The owner destroys the object then. After `!activate`, it does that, too,
+looking at it. `!activate` has [`from`](windows/WINDOWS.md#what-was-pressed), or a [`token`](windows/WINDOWS.md#tokens) if the owner is an app, so that
+its window comes out of the notification. The same goes for tasks and tray icons. The owner destroys the object then. After `!activate`, it does that, too,
 unless the notification is still of use.
 
 With the setting `do-not-disturb` in the domain `panel`, `byo-panel` doesn't show them by themselves, nor tasks that are done, but

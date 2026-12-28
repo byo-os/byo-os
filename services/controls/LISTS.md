@@ -146,7 +146,7 @@ the context menu, as not everyone finds it.
 | `!range` | `first`, `last`: make the items from one to the other. Others can go |
 | `!select` | `selected`: all that are now, `current`: the last one, and the `seat` |
 | `!dragstart` | `index`, `seat`: the app makes a [`drag`](../../system/compositor/CLIPBOARD.md#dragging) with what is selected |
-| `!open` | `index`: double-clicked, or Enter |
+| `!open` | `index`: double-clicked, or Enter. `from` is [where the item is](../windows/WINDOWS.md#what-was-pressed), unless it was a key |
 | `!press` | `action`, `index`, `seat`: a button of a [swiped row](#swiping-rows) |
 | `!refresh` | `seat`: someone has [pulled](CONTROLS.md#pull-to-refresh) it down |
 | `!focus`, `!blur` | `seat`: the keyboard is in the list, or not any more. Only if `events` has them |

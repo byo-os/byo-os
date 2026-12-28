@@ -3,9 +3,10 @@
 use std::fmt::Write;
 
 use byo::Prop;
+use byo_kit::opening::asked_by;
 
 use crate::draw::quote;
-use crate::{Object, Panel, is, text};
+use crate::{Object, Panel, is, prop, text};
 
 /// Its number, which nothing else gets
 pub const NUMBER: u32 = 0;
@@ -133,10 +134,12 @@ impl<W: std::io::Write> Panel<W> {
         }
     }
 
-    pub(crate) fn choose_system(&mut self, name: &str, seat: Option<&str>) {
+    /// `by` is the event for it, which says who and where that was.
+    pub(crate) fn choose_system(&mut self, name: &str, by: &[Prop]) {
+        let seat = prop(by, "seat");
         match name {
-            "about" => self.show_app("about", "org.byo.About", seat),
-            "settings" => self.show_app("preferences", "org.byo.Preferences", seat),
+            "about" => self.show_app("about", "org.byo.About", by),
+            "settings" => self.show_app("preferences", "org.byo.Preferences", by),
             "force" => self.open_programs(seat),
             "sleep" => self.run("systemctl suspend"),
             "lock" => self.lock(),
@@ -210,32 +213,31 @@ impl<W: std::io::Write> Panel<W> {
     }
 
     /// All tasks, in Task Manager
-    pub fn show_tasks(&mut self, seat: Option<&str>) {
+    pub fn show_tasks(&mut self, by: &[Prop]) {
         let apps = self.tree.objects_of_type("application");
         let app = apps
             .iter()
             .find(|a| text(a, "app-id") == "org.byo.TaskManager");
         if let Some(app) = app.map(|a| a.id.clone()) {
             let mut props = vec![Prop::val("action", "tasks")];
-            props.extend(seat.map(|s| Prop::val("seat", s.to_owned())));
+            props.extend(asked_by(by));
             self.ask("launch", &app, &props);
         }
     }
 
     /// One of our apps: its window if there is one already, or else a new one. `name` is that of the program without `byo-`.
-    fn show_app(&mut self, name: &str, app_id: &str, seat: Option<&str>) {
+    fn show_app(&mut self, name: &str, app_id: &str, by: &[Prop]) {
         let apps = self.tree.objects_of_type("application");
         let app = apps.iter().find(|a| text(a, "app-id") == app_id);
         if let Some(app) = app.map(|a| a.id.clone()) {
-            let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
-            return self.ask("launch", &app, seat.as_slice());
+            return self.ask("launch", &app, &asked_by(by));
         }
         // Nothing here knows apps, so it is started without that.
         let windows = self.tree.objects_of_type("window-info");
         let mut targets = windows.iter().map(|w| text(w, "window"));
         let client = format!("app-{name}:");
         match targets.find(|w| w.starts_with(&client)).map(str::to_owned) {
-            Some(window) => self.show("", &window, seat),
+            Some(window) => self.show("", &window, prop(by, "seat")),
             None => {
                 let command = Prop::val("command", format!("byo-{name}"));
                 let name = Prop::val("name", name.to_owned());

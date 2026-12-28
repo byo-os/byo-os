@@ -6,6 +6,7 @@
 
 #![cfg(target_os = "linux")]
 
+mod activation;
 mod bridge;
 mod capture;
 mod clipboard;

@@ -84,7 +84,8 @@ An app that was made for BYO/OS says which it is, and gets events then:
 | `!run 0 main command=… folder=…`      | Only for `byo-terminal`: run this in a new window         |
 | `!quit 0 main`                        | End, or ask first if something isn't saved                |
 
-All have a `seat` if a person did it. With `handled=false` for `!activate`, its window in front
+All have a `seat` if a person did it, and a [`token`](../windows/WINDOWS.md#tokens), which the next window that the app makes for it
+should have. Apps in Rust that use `byo_kit` do nothing for that. With `handled=false` for `!activate`, its window in front
 comes to the front, which is all that most need if they have one.
 
 ### Badges
@@ -157,13 +158,14 @@ If it doesn't matter with which app:
 ```
 
 With `from="x y width height"`, which `?launch` has, too, its window [comes out of the icon](../windows/WINDOWS.md#where-windows-come-from)
-that is there on the screen. The app isn't told about that.
+that is there on the screen. The app isn't told about that, but gets a `token` which its window has to have. If it is started, that is in
+`BYO_TOKEN`, or in `XDG_ACTIVATION_TOKEN` and `DESKTOP_STARTUP_ID` if it isn't `native`. A `token` in `?launch` or `?open` doesn't count.
 
 With several screens, both can have `screen=<id>`, the one where someone has asked for it. The window daemon hears about both:
 
 ```
 ?launch 4 apps:org_byo_Notes from="100 700 64 64" screen=compositor:dp-2
-.opens windows:manager app=apps:org_byo_Notes from="100 700 64 64" screen=compositor:dp-2
+.opens windows:manager app=apps:org_byo_Notes from="100 700 64 64" screen=compositor:dp-2 token=9f2c51d07be3a846
 ```
 
 If the app only has windows on another [kind of device](../DEVICES.md), such as on a phone while someone uses the dock of a monitor, and it isn't told to

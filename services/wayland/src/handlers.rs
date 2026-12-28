@@ -48,8 +48,8 @@ use smithay::{
     delegate_idle_inhibit, delegate_kde_decoration, delegate_keyboard_shortcuts_inhibit,
     delegate_output, delegate_pointer_constraints, delegate_pointer_gestures,
     delegate_presentation, delegate_primary_selection, delegate_relative_pointer, delegate_seat,
-    delegate_single_pixel_buffer, delegate_viewporter, delegate_xdg_activation,
-    delegate_xdg_decoration, delegate_xdg_dialog, delegate_xdg_shell,
+    delegate_single_pixel_buffer, delegate_viewporter, delegate_xdg_decoration,
+    delegate_xdg_dialog, delegate_xdg_shell,
 };
 
 use smithay::reexports::wayland_protocols_misc::zwp_virtual_keyboard_v1::server::zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1;
@@ -484,7 +484,6 @@ delegate_relative_pointer!(State);
 delegate_seat!(State);
 delegate_single_pixel_buffer!(State);
 delegate_viewporter!(State);
-delegate_xdg_activation!(State);
 delegate_xdg_decoration!(State);
 delegate_xdg_dialog!(State);
 delegate_xdg_shell!(State);

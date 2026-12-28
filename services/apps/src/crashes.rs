@@ -227,6 +227,7 @@ impl Apps {
         };
         let mut wish = Wish::ours(notice.app.clone());
         wish.seat = byo_kit::props::get(props, "seat").map(str::to_owned);
+        wish.from = byo_kit::opening::place(props);
         let result = match (kind, action) {
             ("close", _) => Ok(()),
             ("activate", "reopen") => self.wish(wish, now),

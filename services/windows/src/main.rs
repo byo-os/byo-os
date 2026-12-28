@@ -549,7 +549,11 @@ impl Daemon {
     fn message(&mut self, kind: &str, id: &str, props: &[Prop]) -> io::Result<()> {
         let seat = prop(props, "seat").unwrap_or_default();
         if matches!(kind, "activate" | "to-screen") {
-            self.has_shown(id);
+            let token = prop(props, "token").unwrap_or_default();
+            if flag(props, "needs-token") && !self.knows_token(token) {
+                return Ok(());
+            }
+            self.has_shown(id, token);
         }
         if self.windows[id].phone.is_some() && kind != "to-screen" {
             return self.message_on_phone(kind, id, seat);

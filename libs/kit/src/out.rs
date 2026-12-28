@@ -9,6 +9,7 @@ use byo::Prop;
 use byo::emitter::Emitter;
 
 use crate::icons::Picture;
+use crate::opening;
 
 /// How much base64 goes into one sequence.
 const PART: usize = 64 * 1024;
@@ -18,12 +19,35 @@ pub struct Out {
     next_image: u32,
 }
 
+/// What was written, instead of sending it
+#[derive(Clone, Default)]
+struct Buffer(Arc<Mutex<Vec<u8>>>);
+
+impl Buffer {
+    fn take(&self) -> Vec<u8> {
+        std::mem::take(&mut *self.0.lock().expect("nobody panics with it"))
+    }
+}
+
+impl Write for Buffer {
+    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+        let mut all = self.0.lock().expect("nobody panics with it");
+        all.extend_from_slice(data);
+        Ok(data.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
 /// All parts of this program write to the same place.
 #[derive(Clone)]
 pub struct SharedOut(Arc<Mutex<Out>>);
 
 impl SharedOut {
     pub fn new(writer: impl Write + Send + 'static) -> Self {
+        opening::read_environment();
         // Stdout alone would write each line by itself. All that is sent ends with a flush.
         let writer = Box::new(io::BufWriter::new(writer));
         Self(Arc::new(Mutex::new(Out {
@@ -41,7 +65,16 @@ impl SharedOut {
         f: impl FnOnce(&mut Emitter<&mut Box<dyn Write + Send>>) -> io::Result<()>,
     ) {
         let mut out = self.lock();
-        let result = Emitter::new(&mut out.writer).frame(f);
+        let result = match opening::is_waiting() {
+            false => Emitter::new(&mut out.writer).frame(f),
+            true => {
+                let commands = Buffer::default();
+                let mut writer: Box<dyn Write + Send> = Box::new(commands.clone());
+                let result = Emitter::new(&mut writer).frame(f);
+                let commands = opening::add_to(&commands.take());
+                result.and_then(|()| out.writer.write_all(&commands))
+            }
+        };
         out.check(result);
     }
 }
@@ -49,6 +82,8 @@ impl SharedOut {
 impl Out {
     /// Commands that were written with an [`Emitter`] before.
     pub fn send(&mut self, commands: &[u8]) {
+        let changed = opening::is_waiting().then(|| opening::add_to(commands));
+        let commands = changed.as_deref().unwrap_or(commands);
         let parts = [b"\x1b_B", commands, b"\x1b\\"];
         let result = parts.iter().try_for_each(|p| self.writer.write_all(p));
         self.check(result);
@@ -134,22 +169,8 @@ pub fn clean(text: &str, limit: usize) -> String {
 /// For tests. Also returns what was written since the last time.
 #[doc(hidden)]
 pub fn test_out() -> (SharedOut, impl Fn() -> String) {
-    #[derive(Clone, Default)]
-    struct Buffer(Arc<Mutex<Vec<u8>>>);
-    impl Write for Buffer {
-        fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-            self.0.lock().unwrap().extend(data);
-            Ok(data.len())
-        }
-        fn flush(&mut self) -> io::Result<()> {
-            Ok(())
-        }
-    }
     let buffer = Buffer::default();
     let out = SharedOut::new(buffer.clone());
-    let take = move || {
-        let data = std::mem::take(&mut *buffer.0.lock().unwrap());
-        String::from_utf8(data).unwrap()
-    };
+    let take = move || String::from_utf8(buffer.take()).unwrap();
     (out, take)
 }

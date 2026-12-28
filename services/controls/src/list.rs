@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::byo_write;
 use byo::emitter::Emitter;
+use byo_kit::opening;
 
 use crate::expand::split_classes;
 use crate::phone;
@@ -1391,6 +1392,8 @@ impl Lists {
             ("dblclick", Some(index)) => {
                 let mut open = vec![Prop::val("index", index.to_string())];
                 open.extend(seat);
+                // What is opened comes out of the item.
+                open.extend(opening::place(props).map(|from| Prop::val("from", from)));
                 let is_held = |p: &&Prop| matches!(p.key(), "mod-ctrl" | "mod-meta");
                 open.extend(props.iter().filter(is_held).cloned());
                 self.event(out, "open", &id, &open)?;
@@ -1436,6 +1439,7 @@ impl Lists {
             if let Some(index) = current.filter(|_| taps) {
                 let mut open = vec![Prop::val("index", index.to_string())];
                 open.extend(seat);
+                open.extend(opening::place(props).map(|from| Prop::val("from", from)));
                 self.event(&mut *out, "open", &id, &open)?;
             }
         }

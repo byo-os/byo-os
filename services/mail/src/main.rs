@@ -32,6 +32,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has, number};
@@ -599,30 +600,32 @@ impl Mailer {
         }
     }
 
-    fn open(&mut self, url: &str) {
+    /// `by` is the event that asks for it.
+    fn open(&mut self, url: &str, by: &[Prop]) {
         let seq = self.number();
+        let mut props = vec![val("url", url)];
+        props.extend(opening::asked_by(by));
         if let Some(opener) = &self.opener {
-            self.out
-                .batch(|em| em.request("open", seq, opener, &[val("url", url)]));
+            self.out.batch(|em| em.request("open", seq, opener, &props));
         }
     }
 
     /// Someone has clicked on a notification, or closed it.
-    fn noticed(&mut self, kind: &str, id: &str) {
+    fn noticed(&mut self, kind: &str, id: &str, props: &[Prop]) {
         if kind == "activate" {
             if let Some(mail) = id.strip_prefix("new-") {
-                self.open(&format!("byo-mail:message/{mail}"));
+                self.open(&format!("byo-mail:message/{mail}"), props);
             } else if let Some(mail) = id.strip_prefix("reply-") {
-                self.open(&format!("byo-mail:reply/{mail}"));
+                self.open(&format!("byo-mail:reply/{mail}"), props);
             } else if let Some(mail) = id.strip_prefix("archive-") {
                 let props = [val("ids", mail), val("role", "archive")];
                 if let Err(why) = self.move_to(&props) {
                     self.complain("The message couldn’t be archived", &why);
                 }
             } else if id.starts_with("problem-") {
-                self.open("byo-mail:outbox");
+                self.open("byo-mail:outbox", props);
             } else {
-                self.open("byo-mail:inbox");
+                self.open("byo-mail:inbox", props);
             }
         }
         let mail = ["new-", "reply-", "archive-"]
@@ -684,7 +687,7 @@ impl Mailer {
                 match kind {
                     "change" => self.set(&id, &props),
                     "cancel" => self.cancel(&id),
-                    "activate" | "close" => self.noticed(kind, &id),
+                    "activate" | "close" => self.noticed(kind, &id, &props),
                     _ => {}
                 }
             }

@@ -72,7 +72,7 @@ All have the `seat`.
 | `!close` | tab | It should be closed. The app removes it, or asks first |
 | `!move index= order=` | tab | It has another place. `order` has all of them |
 | `!pin pinned=`, `!mute muted=` | tab | The app sets `pinned` or `sound` |
-| `!detach x= y=` | tab | It was let go outside, or should go to a window of its own. From the menu, there is no place |
+| `!detach x= y= token=` | tab | It was let go outside, or should go to a window of its own, which gets the [`token`](../windows/WINDOWS.md#tokens). `byo_kit` does that by itself. From the menu, there is no place |
 | `!new` | view | The app adds a tab |
 | `!attach tab= index=` | view | A tab from another view of the same app was dropped here. The app moves it |
 | `!overview open` | view | All tabs are shown at once, or without `open`, not any more |
@@ -87,7 +87,7 @@ away from where it was pressed:
 - It grows into a small picture of its window at the pointer, with its title and the page, live. The others close the gap.
 - Over a bar that it can go to, its own or that of another window, it is a tab again, and the others make space for it.
 - Let go there, it is moved with `!move` or `!attach`. The space stays until the app has put it there.
-- Let go elsewhere, there is a `!detach`, and the next window of the app within 2 seconds [comes out of the
+- Let go elsewhere, there is a `!detach` with a token, and the window with that, however long it takes, [comes out of the
   picture](../windows/WINDOWS.md#where-windows-come-from). The picture stays until the tab is gone from its old view, so there is always something to see.
 - With Escape, it goes back to its place. If the app hasn't done anything with it after 1.5 seconds, too.
 

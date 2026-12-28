@@ -963,6 +963,80 @@ fn windows_come_out_of_what_was_opened() {
 }
 
 #[test]
+fn slow_windows_say_what_they_are_for() {
+    let mut t = Test::new();
+    let opens = |token: &str, more: &str| format!(".opens manager token={token} {more}");
+    let late = |t: &mut Test| {
+        t.0.expect_window(&[], Instant::now() + Duration::from_secs(60))
+    };
+    let props = "width=400 height=364 x=300 y=200";
+    t.send(&opens("a1", "client=app from=\"10 20 64 64\""));
+    t.send(&opens("b2", "from=\"900 20 64 64\""));
+    late(&mut t);
+    // Another window of the same app, and one with a token that nobody knows
+    for other in ["", "token=c3"] {
+        let out = t.open("other", &format!("{props} {other}"));
+        assert!(!out.contains("opacity=0"), "{out}");
+        t.send("-app-window app:other");
+    }
+    has(
+        &t.open("a", &format!("{props} token=a1")),
+        "translate-x=-458.0",
+    );
+    has(
+        &t.open("b", &format!("{props} token=b2")),
+        "translate-x=432",
+    );
+    t.later(60);
+    // It only counts once.
+    let out = t.open("again", &format!("{props} token=a1"));
+    assert!(!out.contains("opacity=0"), "{out}");
+    assert!(t.0.opened.is_empty());
+}
+
+#[test]
+fn a_window_that_was_guessed_leaves_the_token() {
+    let mut t = Test::new();
+    let props = "width=400 height=364 x=300 y=200";
+    t.send(".opens manager token=a1 client=app from=\"10 20 64 64\"");
+    // It doesn't pass on the token, so it could be the one.
+    has(&t.open("a", props), "opacity=0");
+    t.later(60);
+    let out = t.open("b", props);
+    assert!(!out.contains("opacity=0"), "{out}");
+    has(&t.open("c", &format!("{props} token=a1")), "opacity=0");
+    // Two files, which are in two windows
+    t.send(".opens manager token=b2 paths=\"/a\n/b\" from=\"10 20 64 64\"");
+    for name in ["d", "e"] {
+        let out = t.open(name, &format!("{props} token=b2"));
+        has(&out, "opacity=0");
+    }
+    t.later(60);
+    let out = t.open("f", &format!("{props} token=b2"));
+    assert!(!out.contains("opacity=0"), "{out}");
+}
+
+#[test]
+fn a_window_that_is_there_uses_the_token() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    let opens = ".opens manager token=a1 from=\"10 20 64 64\"";
+    // Someone else who wants to be in front has to know it.
+    t.send(opens);
+    t.send(".activate app:a token=c3 needs-token");
+    assert!(t.window("b").active);
+    t.send(".activate app:a token=a1 needs-token");
+    assert!(t.window("a").active && t.0.opened.is_empty());
+    // The oldest are forgotten.
+    t.send(opens);
+    for i in 0..64 {
+        t.send(&opens.replace("a1", &format!("n{i}")));
+    }
+    assert!(t.0.opened.len() == 64 && !t.0.knows_token("a1") && t.0.knows_token("n0"));
+}
+
+#[test]
 fn windows_come_out_of_tabs() {
     let mut t = Test::new();
     t.send(".opens manager client=app from=\"10 20 320 240\"");

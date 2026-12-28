@@ -295,6 +295,8 @@ pub struct Window {
     pub resizing: bool,
     /// What it is opened from, if the app says that. It goes back there when it is closed.
     pub origin: Option<Origin>,
+    /// Which of the things that someone has opened it is for
+    pub token: String,
     /// It is drawn where it comes from, until then.
     pub arrival: Option<(Origin, Instant)>,
     /// The edges that are or were dragged. What is opposite of them stays. The app may
@@ -437,6 +439,7 @@ impl Window {
             active: false,
             resizing: false,
             origin: None,
+            token: String::new(),
             arrival: None,
             dragged: None,
             dropped: None,
@@ -570,6 +573,7 @@ impl Window {
         self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
         self.icon = prop(props, "icon").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
+        self.token = prop(props, "token").unwrap_or_default().to_owned();
         self.is_unlisted = flag(props, "unlisted");
         self.wants_menu_bar = match prop(props, "menus") {
             Some("bar") => Some(true),

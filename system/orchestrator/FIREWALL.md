@@ -124,6 +124,13 @@ one. Apps on other computers can't have them.
 `deny make status-area` and `deny ask status-area?*` are for everyone but `byo-launcher` and `byo-panel`. The clock and the icons go into the view
 of whoever has [such an object](../../services/DESKTOP.md#the-end-of-a-taskbar), and it could put something else in their place.
 
+### Where windows come from
+
+`deny ask window-manager?opens` is for everyone but `byo-apps`, `byo-controls` (for tabs that become windows) and `byo-panel` (for notifications). An app
+could have the next window of another one come from the wrong place, or open on another screen, otherwise. Apps say `from` and `screen` to `byo-apps`
+instead, which only counts for what they open with that. A [token](../../services/windows/WINDOWS.md#tokens) can't be guessed, and is only of use for the
+window that it is for.
+
 ### What works with language models
 
 `deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon, `byo-webview` and the browser send what

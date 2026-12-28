@@ -218,10 +218,10 @@ fn from_a_menu() {
     let out = t.send("!pointerdown 1 p3-text1-go0 button=0 seat=c:s");
     check(&out, "!ack pointerdown 1 handled=false");
 
-    let out = t.send("!press 0 p3-app seat=c:s");
+    let out = t.send("!press 0 p3-app seat=c:s from=\"1 2 30 40\"");
     check(
         &out,
-        "launch 5 apps:byo-lexicon url=dict://other%20word seat=c:s",
+        "launch 5 apps:byo-lexicon url=dict://other%20word seat=c:s from=\"1 2 30 40\"",
     );
     check(&out, "-floating-panel p3");
     assert!(t.service.panels.is_empty());

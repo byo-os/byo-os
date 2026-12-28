@@ -6,6 +6,7 @@ use std::sync::mpsc;
 use byo::{Command, Prop};
 use byo_about::{Facts, VERSION};
 use byo_kit::icons::decode;
+use byo_kit::opening;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
@@ -62,12 +63,11 @@ impl App {
                 return (!closes, Some(closes));
             }
             ("more", "press") => {
-                let seat = seat.map(|s| val("seat", s));
+                let asked = opening::asked_by(props);
                 let seq = self.requests;
                 self.requests += 1;
                 let app = "apps:byo-device-info";
-                self.out
-                    .batch(|em| em.request("launch", seq, app, seat.as_slice()));
+                self.out.batch(|em| em.request("launch", seq, app, &asked));
             }
             _ => {}
         }

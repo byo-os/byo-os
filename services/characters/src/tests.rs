@@ -427,10 +427,11 @@ fn categories_with_keys_and_clicks() {
 fn the_app_knows_more() {
     let mut t = start();
     t.open();
-    let out = t.send("!press 0 k1-app seat=c:s");
+    let out = t.send("!press 0 k1-app seat=c:s from=\"1 2 30 40\"");
     has(&out, "-floating-panel k1");
+    // The window comes out of the arrow, although that is gone.
     has(
         &out,
-        "?launch 3 apps:byo-character-map seat=c:s url=character:1F600",
+        "?launch 3 apps:byo-character-map seat=c:s from=\"1 2 30 40\" url=character:1F600",
     );
 }

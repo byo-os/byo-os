@@ -28,6 +28,7 @@ use byo::screens::Screens;
 use byo::{Command, Prop, memory, mime};
 use byo_capture::sound;
 use byo_kit::icons::Picture;
+use byo_kit::opening;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, shorten};
 use byo_kit::props::{get, has, number};
@@ -889,7 +890,9 @@ impl Capture {
                     self.drag(seat);
                 }
             }
-            ("pointerup", _) if corner.pressed.take().is_some() => self.corner_act("open", seat),
+            ("pointerup", _) if corner.pressed.take().is_some() => {
+                self.corner_act("open", seat, props);
+            }
             _ => {}
         }
     }
@@ -919,7 +922,7 @@ impl Capture {
     }
 
     /// Something from its menu
-    fn corner_act(&mut self, name: &str, seat: &str) {
+    fn corner_act(&mut self, name: &str, seat: &str, props: &[Prop]) {
         if name == "share" {
             return self.share_corner(seat);
         }
@@ -927,7 +930,8 @@ impl Capture {
             return;
         };
         let (path, is_video) = (corner.path.clone(), corner.is_video);
-        let paths = [val("paths", path.to_string_lossy())];
+        let mut paths = vec![val("paths", path.to_string_lossy())];
+        paths.extend(opening::asked_by(props));
         match name {
             "open" => {
                 let failed = Asked::Other("No app is installed that can open this file");
@@ -1465,7 +1469,7 @@ impl Capture {
             },
             (_, "activate") => match id.split_once('-') {
                 Some(("key", name)) => self.shortcut(name, seat),
-                Some(("corner", name)) => self.corner_act(name, seat),
+                Some(("corner", name)) => self.corner_act(name, seat, props),
                 Some(("sign", name)) => self.sign_act(name),
                 Some(("save" | "timer" | "microphone" | "on", _)) => self.choose_option(id),
                 _ => return false,

@@ -200,7 +200,6 @@ impl Daemon {
         props: &[Prop],
     ) -> io::Result<Option<bool>> {
         if let Some(item) = id.strip_prefix(MENU) {
-            let seat = prop(props, "seat").unwrap_or_default();
             match (kind.as_str(), item.strip_prefix('-')) {
                 ("close", None) => {
                     Emitter::new(&mut self.out).frame(|em| em.destroy("popup", MENU))?;
@@ -211,7 +210,7 @@ impl Daemon {
                         .ok()
                         .and_then(|i: usize| self.proxies.menu.get(i));
                     if let Some(path) = item.cloned() {
-                        self.show_in_files(&path, seat)?;
+                        self.show_in_files(&path, &byo_kit::opening::asked_by(props))?;
                     }
                 }
                 _ => return Ok(Some(false)),
@@ -286,7 +285,7 @@ impl Daemon {
     }
 
     /// Open a folder, or that of a file, where the file is selected then.
-    fn show_in_files(&mut self, path: &str, seat: &str) -> io::Result<()> {
+    fn show_in_files(&mut self, path: &str, asked: &[Prop]) -> io::Result<()> {
         let apps = self.others.objects_of_type("application").into_iter();
         let files = apps.map(|a| a.id.clone()).find(|id| id.ends_with(FILES));
         let (kind, target) = match (files, self.opener.clone()) {
@@ -295,7 +294,7 @@ impl Daemon {
             _ => return Ok(()),
         };
         let mut props = vec![val("paths", path)];
-        props.extend(seat_prop(seat));
+        props.extend_from_slice(asked);
         let seq = self.proxies.requests;
         self.proxies.requests += 1;
         Emitter::new(&mut self.out).frame(|em| em.request(kind, seq, &target, &props))
