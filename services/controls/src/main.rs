@@ -162,7 +162,8 @@ impl Handler for StdinHandler {
         if let Err(e) = self.update_phone() {
             tracing::warn!("can't write: {e}");
         }
-        if let Err(e) = self.tabs.tell_actions(&mut self.stdout) {
+        let result = self.tabs.redraw_old(&mut self.stdout);
+        if let Err(e) = result.and_then(|()| self.tabs.tell_actions(&mut self.stdout)) {
             tracing::warn!("can't write: {e}");
         }
     }

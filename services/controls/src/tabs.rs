@@ -264,6 +264,8 @@ struct View {
     menu: Option<String>,
     is_faint: bool,
     is_pulsing: bool,
+    /// Tabs came or went since it was drawn.
+    is_old: bool,
     /// The bar gets the keys of someone.
     has_focus: bool,
     /// Tabs look like folders in the theme, and nothing about them moves.
@@ -1669,6 +1671,7 @@ impl Tabs {
             menu: None,
             is_faint: false,
             is_pulsing: false,
+            is_old: false,
             has_focus: false,
             is_folders,
             strip: 0.0,
@@ -1787,10 +1790,11 @@ impl Tabs {
                 view.land(em)?;
             }
             match is_other {
-                true => view.redraw(em),
+                true => Ok(()),
                 false => view.redraw_item(em, &name),
             }
         })?;
+        view.is_old |= is_other;
         match inside.filter(|_| at.is_none()) {
             Some(view) => self.follow_active(out, daemon, &view),
             None => Ok(()),
@@ -1828,9 +1832,19 @@ impl Tabs {
                 view.destroy_ghost(em)?;
             }
             em.destroy("view", &view.part(&format!("i-{name}")))?;
-            view.pulse(em)?;
-            view.redraw(em)
-        })
+            view.pulse(em)
+        })?;
+        view.is_old = true;
+        Ok(())
+    }
+
+    /// Draw views whose tabs came or went. If there are many at once, that is only done after the last of them.
+    pub fn redraw_old(&mut self, out: Out) -> io::Result<()> {
+        for view in self.views.values_mut().filter(|v| v.is_old) {
+            view.is_old = false;
+            frame(out, |em| view.redraw(em))?;
+        }
+        Ok(())
     }
 
     /// Several objects are about to go. Nothing has to be said about tabs whose view is one of them.
@@ -3101,5 +3115,25 @@ mod tests {
         );
         let front = said.find("!select 0 a:v1").expect(&said);
         assert!(front > said.find("!attach").unwrap(), "{said}");
+    }
+    #[test]
+    fn many_tabs_are_drawn_once() {
+        let (mut tabs, mut out, mut daemon) = (Tabs::default(), Vec::new(), Daemon::new());
+        let mut expand = |id: &str, all: &[(&str, &str)]| {
+            let props = all.iter().map(|(k, v)| ((*k).into(), (*v).into()));
+            tabs.expand(&mut out, &mut daemon, 0, id, props.collect())
+                .unwrap();
+        };
+        expand("a:v", &[("kind", "tab-view")]);
+        for i in 0..50 {
+            expand(&format!("a:t{i}"), &[("kind", "tab"), ("in", "a:v")]);
+        }
+        tabs.redraw_old(&mut out).unwrap();
+        tabs.redraw_old(&mut out).unwrap();
+        let said = String::from_utf8(out).unwrap();
+        let count = |id: &str| said.matches(&format!("+view {id} ")).count();
+        let first = tabs.views["a:v"].part("i-t0");
+        assert_eq!(count(&first), 1, "{first}");
+        assert_eq!(count(&tabs.views["a:v"].part("i-t49")), 1);
     }
 }
