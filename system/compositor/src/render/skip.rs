@@ -4,6 +4,7 @@
 //! everything again. So the world only goes to the renderer if something in it has changed
 //! that can be seen. If we should be wrong about that, it is corrected a moment later.
 
+use std::cell::UnsafeCell;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -36,6 +37,7 @@ use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
+use crate::render::keep::{Changes, Keeper};
 use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::screens;
@@ -107,6 +109,7 @@ struct Last {
     skipped: Option<Instant>,
     /// Components that can't be seen.
     ignored: HashSet<ComponentId>,
+    keeper: Keeper,
 }
 
 impl Last {
@@ -114,19 +117,26 @@ impl Last {
         let now = Instant::now();
         let is_late = (self.skipped).is_some_and(|since| now - since >= CORRECTED_AFTER);
         // Both have to be asked, as they remember what they have said.
+        let is_wanted = take_wish(world);
         let has_other_picture = has_other_picture(world);
         let has_other_window = self.has_other_window(world);
-        let is_new = has_other_picture || has_other_window || self.has_changed(world);
+        let mut changes = self.changes(world);
+        changes.is_all |= is_wanted || has_other_window;
+        let is_new = has_other_picture || changes.is_all || !changes.entities.is_empty();
         // Whoever has a copy of a screen may need one now, even if nothing is new.
         let is_copied = screens::is_due(world, is_new || is_late);
-        if is_new || is_late || is_copied || is_asked_for(world) {
+        let is_asked_for = is_asked_for(world);
+        if is_new || is_late || is_copied || is_asked_for {
+            changes.is_all |= is_asked_for || has_screenshots(world);
+            changes.is_late = is_late;
+            self.keeper.note(world, changes, self.tick);
             self.tick = Some(world.change_tick());
             self.skipped = None;
             let now = crate::frame::now();
             world.resource_mut::<Drawn>().last = now;
             if is_new {
                 world.resource_mut::<Drawn>().new = now;
-                if !world.resource::<ScreenshotRequests>().0.is_empty() {
+                if has_screenshots(world) {
                     // They wait for something new, so this is the right frame.
                     let result = world.run_system_cached(crate::screenshot::take);
                     if let Err(e) = result {
@@ -155,9 +165,13 @@ impl Last {
         is_other
     }
 
-    fn has_changed(&mut self, world: &mut World) -> bool {
+    fn changes(&mut self, world: &mut World) -> Changes {
+        let mut changes = Changes::default();
         let Some(last) = self.tick else {
-            return true;
+            changes.is_all = true;
+            let mut nodes = world.query_filtered::<Entity, With<ComputedNode>>();
+            changes.entities.extend(nodes.iter(world));
+            return changes;
         };
         let this = world.change_tick();
         // Bevy writes these every time.
@@ -187,15 +201,15 @@ impl Last {
         self.ignore::<Parts>(world);
         self.ignore::<ObservedBy>(world);
         self.ignore::<Observer>(world);
-        let mut removed = world.removed_components().iter();
-        let has_removed = removed.any(|(id, messages)| {
+        for (id, messages) in world.removed_components().iter() {
             // Resources are taken out of the world for a while when they are used.
             let is_resource = world.resource_entities().get(*id).is_some();
-            let mut messages = messages.iter_current_update_messages();
-            !is_resource && !self.ignored.contains(id) && messages.next().is_some()
-        });
-        if has_removed {
-            return true;
+            if is_resource || self.ignored.contains(id) {
+                continue;
+            }
+            for message in messages.iter_current_update_messages() {
+                changes.entities.insert(Entity::from(message.clone()));
+            }
         }
         let skipped = [
             world.component_id::<IsResource>(),
@@ -206,22 +220,31 @@ impl Last {
             archetype.is_empty() || skipped.any(|id| archetype.contains(*id))
         };
         let tables = &world.storages().tables;
-        let mut archetypes = world.archetypes().iter().filter(|a| !is_skipped(a));
-        archetypes.any(|archetype| {
+        // Several archetypes can share one.
+        let mut seen = HashSet::new();
+        for archetype in world.archetypes().iter().filter(|a| !is_skipped(a)) {
             let Some(table) = tables.get(archetype.table_id()) else {
-                return false;
+                continue;
             };
-            let mut components = archetype.table_components();
-            components.any(|id| {
+            if !seen.insert(archetype.table_id().as_usize()) {
+                continue;
+            }
+            for id in archetype.table_components() {
                 if self.ignored.contains(&id) {
-                    return false;
+                    continue;
                 }
+                let is_new = |tick: &UnsafeCell<Tick>| {
+                    // SAFETY: Nothing else uses the world.
+                    unsafe { *tick.get() }.is_newer_than(last, this)
+                };
                 let ticks = table.get_changed_ticks_slice_for(id).unwrap_or_default();
-                // SAFETY: Nothing else uses the world.
-                let mut ticks = ticks.iter().map(|tick| unsafe { *tick.get() });
-                ticks.any(|tick| tick.is_newer_than(last, this))
-            })
-        })
+                let new = ticks.iter().enumerate().filter(|(_, tick)| is_new(tick));
+                changes
+                    .entities
+                    .extend(new.map(|(row, _)| table.entities()[row]));
+            }
+        }
+        changes
     }
 
     fn ignore<C: Component>(&mut self, world: &World) {
@@ -236,14 +259,22 @@ fn is_asked_for(world: &mut World) -> bool {
         || !world.resource::<FrameRequests>().visible.is_empty()
 }
 
-fn has_other_picture(world: &World) -> bool {
+/// Whether someone has said that everything has to be drawn
+fn take_wish(world: &World) -> bool {
     let needs_frame = &world.resource::<NeedsFrame>().0;
     needs_frame.swap(false, Ordering::Relaxed)
-        || world.resource::<Conversions>().is_waiting()
         || has_messages::<WindowOccluded>(world)
+        || has_messages::<AssetEvent<Shader>>(world)
+}
+
+fn has_screenshots(world: &World) -> bool {
+    !world.resource::<ScreenshotRequests>().0.is_empty()
+}
+
+fn has_other_picture(world: &World) -> bool {
+    world.resource::<Conversions>().is_waiting()
         || has_messages::<AssetEvent<Image>>(world)
         || has_messages::<AssetEvent<Mesh>>(world)
-        || has_messages::<AssetEvent<Shader>>(world)
         || has_messages::<AssetEvent<StandardMaterial>>(world)
         || has_messages::<AssetEvent<GroupMaterial>>(world)
         || has_messages::<AssetEvent<ReliefMaterial>>(world)

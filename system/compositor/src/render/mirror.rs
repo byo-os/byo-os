@@ -42,6 +42,13 @@ pub struct Mirror {
     cut: Option<Cut>,
 }
 
+impl Mirror {
+    /// Who draws what it shows, if that is known
+    pub fn camera(&self) -> Option<Entity> {
+        self.cut.as_ref().map(|cut| cut.camera)
+    }
+}
+
 /// What of a drawing goes where in the image
 #[derive(Clone, Debug, PartialEq)]
 struct Cut {

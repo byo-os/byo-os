@@ -5,6 +5,7 @@ pub mod cover;
 pub mod detail;
 pub mod edges;
 pub mod group;
+pub mod keep;
 pub mod layer;
 pub mod mirror;
 pub mod relief;

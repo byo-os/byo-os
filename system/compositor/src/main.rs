@@ -41,12 +41,14 @@ mod wake;
 use std::f32::consts::FRAC_PI_6;
 
 use bevy::asset::AssetPlugin;
+use bevy::camera::CameraMainTextureUsages;
 use bevy::camera::Hdr;
 use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::light::GlobalAmbientLight;
 use bevy::pbr::ScreenSpaceTransmission;
 use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
+use bevy::render::render_resource::TextureUsages;
 use bevy::window::ExitCondition;
 use bevy::winit::{WinitPlugin, WinitSettings};
 
@@ -97,10 +99,15 @@ fn main() {
             ..default()
         },
     };
-    let plugins = DefaultPlugins.set(windows).set(AssetPlugin {
-        file_path: font::assets_dir().to_string_lossy().into_owned(),
-        ..default()
-    });
+    // Nothing here is for gamepads, and looking for their input all the time costs energy.
+    let plugins = DefaultPlugins
+        .build()
+        .disable::<bevy::gilrs::GilrsPlugin>()
+        .set(windows)
+        .set(AssetPlugin {
+            file_path: font::assets_dir().to_string_lossy().into_owned(),
+            ..default()
+        });
     app.insert_resource(fonts);
     if headless {
         app.add_plugins(plugins.disable::<WinitPlugin>());
@@ -117,6 +124,13 @@ fn main() {
                 app.insert_resource(screens::Turns::of_windows());
             }
         }
+    }
+    if std::env::var_os("BYO_GPU_TIMES").is_some() {
+        // How long each pass takes, now and then. See `RenderDiagnosticsPlugin` for where this works.
+        app.add_plugins((
+            bevy::render::diagnostic::RenderDiagnosticsPlugin,
+            bevy::diagnostic::LogDiagnosticsPlugin::default(),
+        ));
     }
     // What an appearance has behind everything
     app.insert_resource(ClearColor(Color::srgb(0.035, 0.035, 0.043)))
@@ -137,6 +151,8 @@ fn setup(mut commands: Commands) {
     // Tonemapping::None preserves exact UI texture colors.
     commands.spawn((
         screens::MainCamera,
+        // Its picture is kept, see `render/keep.rs`.
+        CameraMainTextureUsages::default().with(TextureUsages::COPY_DST),
         Camera3d::default(),
         Tonemapping::None,
         DebandDither::Disabled,

@@ -152,6 +152,20 @@ pixels: that takes `?screenshot`.
 - Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
   as large as the group with its shadow.
 
+### What is drawn again
+
+If nothing changes, nothing is drawn. Otherwise, only as much as has to be (`src/render/skip.rs` and `src/render/keep.rs`):
+
+- `skip.rs` finds the objects whose components have changed. `keep.rs` knows where everything was drawn, and where it is now.
+- A group without changes keeps its texture. Of the main picture, only the rectangles around changes are drawn (at most 3).
+  Glass blurs what is behind it again if a change is there.
+- Twice a second while things move, and once after they stop, everything is drawn again, in case something was missed.
+
+A new component, material or texture that others can change, and that shows, belongs into `skip.rs`, or changes of it are only seen later. Systems
+shouldn't mark components as changed that are the same as before. With `BYO_REDRAW=strict`, nothing is put right,
+so that one sees what was missed, and `BYO_REDRAW=all` always draws everything. If the pictures of both are the same, it works.
+`BYO_GPU_TIMES=1` writes how long each pass takes to the log.
+
 ### What is scaled down
 
 Text and pictures have more detail than there are pixels for if a group is drawn smaller, such as a window in the

@@ -151,6 +151,11 @@ impl Conversions {
     pub fn is_waiting(&self) -> bool {
         !(self.new.is_empty() && self.failed.is_empty())
     }
+
+    /// The images that are written to in the next frame
+    pub fn images(&self) -> impl Iterator<Item = AssetId<Image>> {
+        self.new.iter().map(|c| c.image.id())
+    }
 }
 
 fn numbers<T: std::str::FromStr>(list: Option<&str>) -> Vec<T> {

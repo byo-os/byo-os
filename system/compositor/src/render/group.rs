@@ -633,7 +633,7 @@ pub fn pick_by_window(
 }
 
 /// Bevy has no other way to make one. It would have to come from the parent.
-fn target_camera(camera: Entity) -> ComputedUiTargetCamera {
+pub(super) fn target_camera(camera: Entity) -> ComputedUiTargetCamera {
     let mut target = ComputedUiTargetCamera::default();
     let field = target.field_mut("camera");
     match field.and_then(|f| f.try_downcast_mut::<Option<Entity>>()) {
@@ -1462,7 +1462,7 @@ pub(crate) fn clipped(rect: Rect, clip: Option<&CalculatedClip>) -> Rect {
 }
 
 /// How far shadows reach beyond a node, in physical pixels.
-fn shadow_extent(shadows: &BoxShadow, node: &ComputedNode) -> f32 {
+pub(super) fn shadow_extent(shadows: &BoxShadow, node: &ComputedNode) -> f32 {
     let scale = 1.0 / node.inverse_scale_factor;
     let px = |val: Val| match val {
         Val::Px(px) => px * scale,

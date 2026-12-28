@@ -9,6 +9,8 @@
 //! With `clip-corners`, they are there to cut something off where the container ends. So only those
 //! are round that are in its corners, and one below a title bar has square ones at its top.
 
+use bevy::ecs::change_detection::Tick;
+use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, UiGlobalTransform};
 
@@ -46,7 +48,9 @@ pub fn round_corners(
     marked: Query<(Entity, &Concentric)>,
     mut nodes: Query<(&mut ComputedNode, &UiGlobalTransform, &Node)>,
     parents: Query<&ChildOf>,
+    mut last: Local<EntityHashMap<(ComputedNode, Tick)>>,
 ) {
+    last.retain(|entity, _| marked.contains(*entity));
     // What is outside comes first, as others can be in something that is concentric itself.
     let depth = |(entity, marked): (Entity, &Concentric)| {
         let depth = parents.iter_ancestors(entity).count();
@@ -73,6 +77,11 @@ pub fn round_corners(
         ];
         for ((own, found), _) in own.into_iter().zip(found).zip(corners).filter(|(_, c)| *c) {
             *own = own.max(Vec2::splat(found)).min(Vec2::splat(most));
+        }
+        // If all is as it was after the last time, nothing has to be drawn again because of it.
+        match last.get(&entity) {
+            Some((old, tick)) if *old == *node => node.set_last_changed(*tick),
+            _ => _ = last.insert(entity, (*node, node.last_changed())),
         }
     }
 }

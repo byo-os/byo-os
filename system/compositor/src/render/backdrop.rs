@@ -14,6 +14,7 @@
 //! what the main camera has drawn for all of them, see [`crate::screens`].
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
 
 use bevy::asset::{embedded_asset, load_embedded_asset};
 use bevy::core_pipeline::FullscreenShader;
@@ -21,6 +22,7 @@ use bevy::core_pipeline::{Core2d, Core2dSystems, Core3d, Core3dSystems, upscalin
 use bevy::ecs::schedule::ScheduleCleanupPolicy;
 use bevy::prelude::*;
 use bevy::render::camera::ExtractedCamera;
+use bevy::render::diagnostic::RecordDiagnostics;
 use bevy::render::render_asset::RenderAssets;
 use bevy::render::render_phase::ViewSortedRenderPhases;
 use bevy::render::render_resource::binding_types::{sampler, texture_2d, uniform_buffer};
@@ -34,9 +36,10 @@ use bevy::ui::ComputedUiTargetCamera;
 use bevy::ui_render::{TransparentUi, UiCameraView, UiMaterialPlugin, UiViewTarget};
 
 use super::cover;
-use super::detail::Drawing;
+use super::detail::{Drawing, Raster};
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
+use super::keep::{Changed, Damage};
 use super::mirror::{self, Mirrors};
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
@@ -73,6 +76,7 @@ impl Plugin for GroupPlugin {
             .init_resource::<SpecializedRenderPipelines<TurnPipeline>>()
             .init_resource::<Backdrops>()
             .init_resource::<Shadows>()
+            .init_resource::<Picture>()
             .add_systems(
                 RenderStartup,
                 (
@@ -617,6 +621,7 @@ fn reduce(
             Some((*at, bind_group, pipeline))
         })
         .collect();
+    let recorder = ctx.diagnostic_recorder();
     // The window may just have become smaller.
     let size = info.physical_target_size.unwrap_or_default();
     let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
@@ -632,6 +637,8 @@ fn reduce(
         occlusion_query_set: None,
         multiview_mask: None,
     });
+    let diagnostics = recorder.as_deref();
+    let span = diagnostics.pass_span(&mut pass, "reduce");
     for (at, bind_group, pipeline) in &parts {
         if let Some(at) = at {
             let at = at.intersect(URect::from_corners(UVec2::ZERO, size));
@@ -644,18 +651,89 @@ fn reduce(
         pass.set_bind_group(0, bind_group, &[]);
         pass.draw(0..3, 0..1);
     }
+    span.end(&mut pass);
 }
 
-/// Draw the UI of a camera, and capture what is behind glass on the way.
+/// The picture of the main camera, as it was in the last frame. Only what has changed is drawn into it.
+#[derive(Resource, Default)]
+struct Picture(Mutex<Option<OldPicture>>);
+
+struct OldPicture {
+    texture: Texture,
+    view: TextureView,
+    /// See [`Changed::frame`]
+    frame: u64,
+}
+
+impl OldPicture {
+    fn new(device: &RenderDevice, like: &Texture) -> Self {
+        let texture = device.create_texture(&TextureDescriptor {
+            label: Some("byo_picture"),
+            size: like.size(),
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: TextureDimension::D2,
+            format: like.format(),
+            usage: TextureUsages::RENDER_ATTACHMENT
+                | TextureUsages::TEXTURE_BINDING
+                | TextureUsages::COPY_SRC
+                | TextureUsages::COPY_DST,
+            view_formats: &[],
+        });
+        let view = texture.create_view(&default());
+        Self {
+            texture,
+            view,
+            frame: 0,
+        }
+    }
+
+    fn is_like(&self, other: &Texture) -> bool {
+        self.texture.size() == other.size() && self.texture.format() == other.format()
+    }
+}
+
+fn copy(ctx: &mut RenderContext, from: &Texture, to: &Texture, part: URect) {
+    let of = |texture| TexelCopyTextureInfo {
+        texture,
+        mip_level: 0,
+        origin: Origin3d {
+            x: part.min.x,
+            y: part.min.y,
+            z: 0,
+        },
+        aspect: TextureAspect::All,
+    };
+    let size = Extent3d {
+        width: part.width(),
+        height: part.height(),
+        depth_or_array_layers: 1,
+    };
+    (ctx.command_encoder()).copy_texture_to_texture(of(from), of(to), size);
+}
+
+/// What of the picture to draw, in its pixels. `None` if all of it has to be.
+fn damaged(damage: &Damage, drawn: &Raster, size: UVec2) -> Vec<URect> {
+    let all = Rect::from_corners(Vec2::ZERO, size.as_vec2());
+    let rects = damage.rects.iter().filter_map(|rect| {
+        let rect = drawn.local(*rect).intersect(all);
+        let rect = Rect::from_corners(rect.min.floor(), rect.max.ceil());
+        (!rect.is_empty()).then(|| rect.as_urect())
+    });
+    rects.collect()
+}
+
+/// Draw the UI of a camera, and capture what is behind glass on the way. Of the main camera's picture, only what isn't
+/// as it was in the last frame is drawn.
 #[allow(clippy::too_many_arguments)]
 fn ui_pass(
     world: &World,
     view: ViewQuery<&UiCameraView>,
     ui_views: Query<(&ExtractedView, &UiViewTarget)>,
-    targets: Query<(&ViewTarget, &ExtractedCamera)>,
+    targets: Query<(&ViewTarget, &ExtractedCamera, &Msaa)>,
     phases: Res<ViewSortedRenderPhases<TransparentUi>>,
-    backdrops: Res<Backdrops>,
-    shadows: Res<Shadows>,
+    (backdrops, shadows, drawings): (Res<Backdrops>, Res<Shadows>, Res<Drawings>),
+    (picture, changed): (Res<Picture>, Res<Changed>),
     images: Res<RenderAssets<GpuImage>>,
     blur: Res<BlurPipeline>,
     pipelines: Res<PipelineCache>,
@@ -665,7 +743,7 @@ fn ui_pass(
     let Ok((view, target)) = ui_views.get(ui_view) else {
         return;
     };
-    let Ok((target, camera)) = targets.get(target.0) else {
+    let Ok((target, camera, msaa)) = targets.get(target.0) else {
         return;
     };
     let Some(phase) = phases.get(&view.retained_view_entity) else {
@@ -675,25 +753,58 @@ fn ui_pass(
         return;
     }
 
+    let main_texture = target.main_texture();
+    let size = UVec2::new(main_texture.width(), main_texture.height());
+    let all = URect::from_corners(UVec2::ZERO, size);
+    let this_camera = view.retained_view_entity.main_entity;
+    let is_main = changed.main == Some(this_camera);
+    // With planes in space, everything can have changed, and the picture isn't in one texture.
+    let mut picture = (picture.0.lock().ok()).filter(|_| is_main && *msaa == Msaa::Off);
+    let mut damage = None;
+    if let Some(picture) = picture.as_deref_mut() {
+        if !picture.as_ref().is_some_and(|p| p.is_like(main_texture)) {
+            *picture = Some(OldPicture::new(ctx.render_device(), main_texture));
+        }
+        let is_last = picture
+            .as_ref()
+            .is_some_and(|p| p.frame + 1 == changed.frame);
+        damage = changed.damage.as_ref().filter(|_| is_last);
+    }
+    let old = picture.as_deref().and_then(Option::as_ref);
+    let old = old.filter(|_| damage.is_some());
+    let drawn = drawings.0.get(&this_camera).copied().unwrap_or_default();
+    let parts = damage.map(|damage| damaged(damage, &drawn.drawn, size));
+    if let (Some(old), Some(parts)) = (old, &parts) {
+        // What is behind everything
+        for part in parts {
+            copy(&mut ctx, main_texture, &old.texture, *part);
+        }
+    }
+    // What is new: an image of glass or of a shadow
+    let is_new = |id| damage.is_none_or(|d| d.captures.contains(&id));
+
     // Where the pass is interrupted, and the glass that needs it.
     let mut breaks: Vec<(usize, Vec<&BackdropRender>)> = Vec::new();
+    let mut level = None;
     if !backdrops.glass.is_empty() {
         for (index, item) in phase.items.values().enumerate() {
             let Some(render) = backdrops.glass.get(&item.entity.1) else {
                 continue;
             };
-            match breaks.last_mut() {
-                Some((_, glass)) if glass[0].backdrop.level == render.backdrop.level => {
-                    glass.push(render);
-                }
-                _ => breaks.push((index, vec![render])),
+            // Always at the same place, whether only some or all of a level is new
+            if level.replace(render.backdrop.level) != Some(render.backdrop.level) {
+                breaks.push((index, Vec::new()));
+            }
+            if render.backdrop.images().any(|i| is_new(i.0.id())) {
+                breaks.last_mut().expect("there is one").1.push(render);
             }
         }
+        breaks.retain(|(_, glass)| !glass.is_empty());
     }
 
     if let Some(pipeline) = pipelines.get_render_pipeline(blur.pipeline) {
-        let camera = view.retained_view_entity.main_entity;
-        for render in shadows.0.iter().filter(|s| s.target == camera) {
+        let shadows = shadows.0.iter().filter(|s| s.target == this_camera);
+        for render in shadows.filter(|s| is_new(s.shadow.image.id())) {
             if let (Some(prepared), Some(content), Some(image)) = (
                 &render.prepared,
                 images.get(&render.shadow.content),
@@ -707,24 +818,46 @@ fn ui_pass(
         }
     }
 
+    let recorder = ctx.diagnostic_recorder();
+    let diagnostics = recorder.as_deref();
+    let name = if is_main { "main" } else { "group" };
     let end = (phase.items.len(), Vec::new());
     let mut from = 0;
     for (to, glass) in breaks.iter().chain([&end]) {
-        if from < *to {
+        if from < *to && parts.as_ref().is_none_or(|parts| !parts.is_empty()) {
+            let attachment = match old {
+                Some(old) => RenderPassColorAttachment {
+                    view: &old.view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: Operations {
+                        load: LoadOp::Load,
+                        store: StoreOp::Store,
+                    },
+                },
+                None => target.get_unsampled_color_attachment(),
+            };
             let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
                 label: Some("ui"),
-                color_attachments: &[Some(target.get_unsampled_color_attachment())],
+                color_attachments: &[Some(attachment)],
                 depth_stencil_attachment: None,
                 timestamp_writes: None,
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
+            let span = diagnostics.pass_span(&mut pass, name);
             if let Some(viewport) = camera.viewport.as_ref() {
                 pass.set_camera_viewport(viewport);
             }
-            if let Err(err) = phase.render_range(&mut pass, world, ui_view, from..*to) {
-                error!("can't draw the UI: {err:?}");
+            for part in parts.as_deref().unwrap_or(&[all]) {
+                if parts.is_some() {
+                    pass.set_scissor_rect(part.min.x, part.min.y, part.width(), part.height());
+                }
+                if let Err(err) = phase.render_range(&mut pass, world, ui_view, from..*to) {
+                    error!("can't draw the UI: {err:?}");
+                }
             }
+            span.end(&mut pass);
         }
         from = *to;
         let Some(pipeline) = pipelines.get_render_pipeline(blur.pipeline) else {
@@ -733,18 +866,27 @@ fn ui_pass(
         let mut drawn = HashSet::new();
         let captures = glass.iter().map(|g| &g.backdrop);
         for (image, ..) in captures.flat_map(|b| b.images()) {
-            if !drawn.insert(image.id()) {
+            if !is_new(image.id()) || !drawn.insert(image.id()) {
                 continue;
             }
             if let (Some(prepared), Some(image)) =
                 (backdrops.blurs.get(&image.id()), images.get(image))
             {
-                let (source, output) = (target.main_texture_view(), &image.texture_view);
+                let source = old.map_or(target.main_texture_view(), |old| &old.view);
+                let output = &image.texture_view;
                 draw_blur(
                     &mut ctx, &pipelines, &blur, pipeline, prepared, source, output,
                 );
             }
         }
+    }
+
+    if let Some(Some(picture)) = picture.as_deref_mut() {
+        match parts.is_some() {
+            true => copy(&mut ctx, &picture.texture, main_texture, all),
+            false => copy(&mut ctx, main_texture, &picture.texture, all),
+        }
+        picture.frame = changed.frame;
     }
 }
 
@@ -760,6 +902,8 @@ fn draw_blur(
     let between = || prepared.between.iter().map(|t| &t.default_view);
     let sources = std::iter::once(source).chain(between());
     let outputs = between().chain([output]);
+    let diagnostics = ctx.diagnostic_recorder();
+    let diagnostics = diagnostics.as_deref();
     for ((source, output), uniform) in sources.zip(outputs).zip(&prepared.uniforms) {
         let bind_group = ctx.render_device().create_bind_group(
             "byo_blur",
@@ -779,9 +923,11 @@ fn draw_blur(
             occlusion_query_set: None,
             multiview_mask: None,
         });
+        let span = diagnostics.pass_span(&mut pass, "blur");
         pass.set_render_pipeline(pipeline);
         pass.set_bind_group(0, &bind_group, &[]);
         pass.draw(0..3, 0..1);
+        span.end(&mut pass);
     }
 }
 
