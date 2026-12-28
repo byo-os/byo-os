@@ -449,16 +449,12 @@ impl ScrollPhysics {
 
     /// Handle a winit `TouchPhase::Started` event.
     pub fn on_gesture_started(&mut self) {
-        if self.phase_reliable && self.gesture == GesturePhase::Idle {
+        // Only macOS has momentum of its own, and that comes in another way. So these are fingers,
+        // also while what they did before still glides.
+        if self.phase_reliable && self.gesture != GesturePhase::Touching {
             self.stop_momentum();
         }
-        self.gesture = match self.gesture {
-            GesturePhase::Idle => GesturePhase::Touching,
-            GesturePhase::Released => GesturePhase::NativeMomentum,
-            // Re-touch during momentum cancels it (new gesture)
-            GesturePhase::NativeMomentum => GesturePhase::Touching,
-            other => other,
-        };
+        self.gesture = GesturePhase::Touching;
     }
 
     /// Handle a winit `TouchPhase::Moved` event.
@@ -1459,5 +1455,18 @@ mod tests {
         }
         // Should have sprung back and been cleaned up
         assert!(physics.states.is_empty() || physics.states[&entity].overflow_y().abs() < 0.5);
+    }
+
+    #[test]
+    fn a_second_flick_counts() {
+        let mut physics = ScrollPhysics {
+            phase_reliable: true,
+            ..ScrollPhysics::default()
+        };
+        physics.on_gesture_started();
+        physics.on_gesture_ended();
+        assert!(physics.gesture == GesturePhase::Released);
+        physics.on_gesture_started();
+        assert!(physics.gesture == GesturePhase::Touching);
     }
 }

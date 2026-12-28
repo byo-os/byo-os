@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::input::mouse::{MouseButtonInput, MouseMotion, MouseWheel};
+use bevy::input::touch::TouchInput;
 use bevy::prelude::*;
 use bevy::ui::UiSystems;
 use bevy::window::CursorMoved;
@@ -91,8 +92,9 @@ fn note_pointer(
     mut motion: MessageReader<MouseMotion>,
     mut buttons: MessageReader<MouseButtonInput>,
     mut wheel: MessageReader<MouseWheel>,
+    mut touches: MessageReader<TouchInput>,
 ) {
-    let count = moved.read().count() + motion.read().count();
+    let count = moved.read().count() + motion.read().count() + touches.read().count();
     if count + buttons.read().count() + wheel.read().count() > 0
         && let Some(seat) = seats.as_ref().and_then(|s| s.pointer_seat())
     {

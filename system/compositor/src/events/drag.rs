@@ -129,6 +129,8 @@ struct Drag {
     /// Who would take it, and what they would do.
     target: Option<(String, String)>,
     last: Option<(Over, Instant)>,
+    /// What is below the pointer
+    front: Option<Entity>,
     /// Nobody has answered the last one yet.
     is_waiting: bool,
     is_released: bool,
@@ -161,6 +163,7 @@ impl Drag {
             from: None,
             target: None,
             last: None,
+            front: None,
             is_waiting: false,
             is_released: false,
             is_asked_last: false,
@@ -520,12 +523,16 @@ pub fn update_drags(
         if (node.left, node.top, node.display) != (left, top, Display::Flex) {
             (node.left, node.top, node.display) = (left, top, Display::Flex);
         }
+        // The pointer of a finger is gone as soon as it is lifted, but it still counts where that was.
+        if !(drag.is_released && drag.pointer.is_touch()) {
+            let hits = hover.get(&drag.pointer).into_iter().flatten();
+            let front = hits.min_by(|a, b| a.1.depth.total_cmp(&b.1.depth));
+            drag.front = front.map(|(entity, _)| *entity);
+        }
         if !drag.is_waiting {
-            let hits = hover.get(&drag.pointer);
-            let front = hits.and_then(|h| h.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth)));
             let props_chosen = props.chosen(&keys).map(|_| Prop::flag("chosen"));
             let over = Over {
-                entity: front.map(|(entity, _)| *entity),
+                entity: drag.front,
                 at: drag.at,
                 action: props.action(&keys).to_owned(),
             };
