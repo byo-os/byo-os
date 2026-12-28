@@ -1,6 +1,7 @@
 //! What is inside of the files. All of it is kept as it is, also what we know nothing about, so
 //! that other programs find it again.
 
+use base64::prelude::{BASE64_STANDARD, Engine};
 use quick_xml::Reader;
 use quick_xml::events::Event;
 use zeroize::Zeroizing;
@@ -112,7 +113,14 @@ impl Node {
                         return Err(bad);
                     };
                     if node.is_secret {
-                        node.text = stream.show(&node.text);
+                        node.text = match node.name.as_str() {
+                            // An attachment in KDBX 3, which is in Base64 like the others
+                            "Binary" => {
+                                let bytes = stream.show_bytes(&node.text);
+                                Zeroizing::new(BASE64_STANDARD.encode(&*bytes))
+                            }
+                            _ => stream.show(&node.text),
+                        };
                     } else if !node.children.is_empty() && node.text.trim().is_empty() {
                         node.text.clear();
                     }

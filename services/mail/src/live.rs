@@ -337,7 +337,12 @@ impl Live {
         if let Some(job) = self.next_wanted(out) {
             return Some(job);
         }
-        if let Some(change) = self.mailbox.next_change()
+        let change = self.mailbox.next_change().filter(|change| {
+            // As long as a folder wasn't read once, nobody can say whether its numbers are still right.
+            let folder = self.mailbox.folder(change.folder());
+            folder.is_some_and(|f| f.validity != 0)
+        });
+        if let Some(change) = change
             && let Some(job) = self.job_of(&change)
         {
             return Some((Running::Change(change), job));

@@ -409,10 +409,16 @@ impl Stream {
     }
 
     pub fn show(&mut self, text: &str) -> Zeroizing<String> {
+        let bytes = self.show_bytes(text);
+        Zeroizing::new(String::from_utf8_lossy(&bytes).into_owned())
+    }
+
+    /// The same for what isn't text, such as attachments
+    pub fn show_bytes(&mut self, text: &str) -> Zeroizing<Vec<u8>> {
         let bytes = base64::prelude::BASE64_STANDARD.decode(text.trim());
         let mut bytes = Zeroizing::new(bytes.unwrap_or_default());
         self.apply(&mut bytes);
-        Zeroizing::new(String::from_utf8_lossy(&bytes).into_owned())
+        bytes
     }
 
     pub fn hide(&mut self, text: &str) -> String {

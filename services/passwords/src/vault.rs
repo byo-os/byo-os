@@ -250,13 +250,8 @@ fn modernize(file: &mut Node, container: &mut Container) {
     let mut places = std::collections::HashMap::new();
     let meta = file.child_mut("Meta");
     for binary in meta.child("Binaries").iter().flat_map(|b| b.all("Binary")) {
-        let mut data = match binary.is_secret {
-            true => Zeroizing::new(binary.text.as_bytes().to_vec()),
-            false => {
-                let data = BASE64_STANDARD.decode(binary.text.trim());
-                Zeroizing::new(data.unwrap_or_default())
-            }
-        };
+        let data = BASE64_STANDARD.decode(binary.text.trim());
+        let mut data = Zeroizing::new(data.unwrap_or_default());
         let is_packed = binary.attribute("Compressed");
         if is_packed.is_some_and(|c| c.eq_ignore_ascii_case("true"))
             && let Ok(all) = crate::kdbx::unpack(&data)
