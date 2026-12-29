@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use byo::protocol::ResponseKind;
-use byo::screens::{Screens, is_phone};
+use byo::screens::{Screens, is_single};
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders::{self, home};
@@ -421,14 +421,14 @@ impl Desktop {
     fn host(&self) -> Option<String> {
         let main = self.screens.main();
         if self.screens.len() < 2 {
-            let says_so = self.look.get("device").is_some_and(|d| is_phone(d));
-            let is_phone = says_so || main.is_some_and(|s| s.is_phone());
+            let says_so = self.look.get("device").is_some_and(|d| is_single(d));
+            let is_phone = says_so || main.is_some_and(|s| s.is_single());
             return (!is_phone).then(String::new);
         }
-        if main.is_none_or(|s| !s.is_phone()) {
+        if main.is_none_or(|s| !s.is_single()) {
             return Some(String::new());
         }
-        let others = self.screens.iter().filter(|s| !s.is_phone());
+        let others = self.screens.iter().filter(|s| !s.is_single());
         let first = others.min_by(|a, b| a.id.cmp(&b.id));
         first.map(|s| s.key().to_owned())
     }
@@ -616,7 +616,7 @@ impl Desktop {
         };
         // With a phone next to it, the window should be here and not there.
         if let Some(key) = self.host()
-            && self.screens.iter().any(|s| s.is_phone())
+            && self.screens.iter().any(|s| s.is_single())
         {
             what.push(val("screen", self.id_of(&key)));
         }
@@ -765,7 +765,7 @@ impl Desktop {
         for other in &self.others {
             let screen = self.screens.iter().find(|s| s.key() == other.key);
             let mut shown = other.shown.lock().expect("nobody panics with it");
-            match screen.filter(|s| s.is_phone()) {
+            match screen.filter(|s| s.is_single()) {
                 Some(screen) if shown.told.is_none() && shown.number > 0 => {
                     tell_picture(&mut shown, &other.key, &screen.id, &mut page);
                 }
@@ -799,7 +799,7 @@ impl Desktop {
             shown.wanted = wanted.clone();
         }
         let (out, shown, wall) = (self.out.clone(), shown.clone(), wall_of(key));
-        let phone = self.screens.get(id).filter(|s| s.is_phone());
+        let phone = self.screens.get(id).filter(|s| s.is_single());
         let phone = phone.map(|s| (key.to_owned(), s.id.clone()));
         std::thread::spawn(move || show(&out, &shown, &wanted, &wall, phone));
     }

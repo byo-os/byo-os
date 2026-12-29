@@ -88,7 +88,7 @@ impl Launcher {
         if all.len() < 2 {
             return Vec::new();
         }
-        all.retain(|s| !apart::is_phone(text(s, "device")));
+        all.retain(|s| !apart::is_single(text(s, "device")));
         all.sort_by(|a, b| (!is(a, "main"), &a.id).cmp(&(!is(b, "main"), &b.id)));
         let number = |s: &crate::Object, name| text(s, name).parse().unwrap_or(0.0);
         let screen = |s: &crate::Object| Screen {

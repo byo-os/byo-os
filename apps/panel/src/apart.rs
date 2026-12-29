@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 use byo::emitter::Emitter;
 use byo::parser::parse;
 use byo::protocol::{Command, Prop};
-pub use byo::screens::is_phone;
+pub use byo::screens::is_single;
 use byo::tree::{ObjectState, ObjectTree, PropValue, map_to_props};
 
 /// After the name of the screen in the prefix. Our own IDs don't have it.
@@ -37,7 +37,7 @@ fn screens(tree: &ObjectTree) -> Vec<&ObjectState> {
 
 fn phones(tree: &ObjectTree) -> Vec<&ObjectState> {
     let mut all = screens(tree);
-    all.retain(|s| is_phone(text(s, "device")));
+    all.retain(|s| is_single(text(s, "device")));
     all
 }
 
@@ -66,7 +66,7 @@ impl Role {
         if all.len() < 2 {
             let mut who = all.into_iter().chain(tree.objects_of_type("appearance"));
             return Self {
-                is_phone: who.any(|o| is_phone(text(o, "device"))),
+                is_phone: who.any(|o| is_single(text(o, "device"))),
                 ..Self::default()
             };
         }
@@ -78,6 +78,26 @@ impl Role {
                 ..Self::default()
             },
         }
+    }
+
+    /// Like phones, web screens are separate, but have no shell of their own.
+    pub fn is_web(&self, tree: &ObjectTree) -> bool {
+        if !self.is_phone {
+            return false;
+        }
+        if self.is_apart {
+            return tree
+                .get(&self.screen)
+                .is_some_and(|s| text(s, "device") == "web");
+        }
+        screens(tree)
+            .first()
+            .is_some_and(|s| text(s, "device") == "web")
+            || (tree.objects_of_type("screen").is_empty()
+                && tree
+                    .objects_of_type("appearance")
+                    .iter()
+                    .any(|s| text(s, "device") == "web"))
     }
 
     /// Whether what is on this screen is ours. What doesn't say where it is belongs to the monitors.
@@ -323,6 +343,17 @@ mod tests {
         let (desktop, phone) = (Role::new(&tree, None), Role::new(&tree, Some("c:p")));
         assert!(desktop.has(&tree, "c:b") && desktop.has(&tree, "") && !desktop.has(&tree, "c:p"));
         assert!(phone.has(&tree, "c:p") && !phone.has(&tree, "c:b") && !phone.has(&tree, ""));
+    }
+
+    #[test]
+    fn web_has_no_panel_or_dock_even_next_to_a_monitor() {
+        let all = tree("+screen c:web main device=web +screen c:desk");
+        assert_eq!(others(&all), ["c:web"]);
+        let desk = Role::new(&all, None);
+        assert!(!desk.is_web(&all) && !desk.has(&all, "c:web"));
+        assert!(Role::new(&all, Some("c:web")).is_web(&all));
+        let only = tree("+screen c:web main device=web");
+        assert!(Role::new(&only, None).is_web(&only));
     }
 
     #[test]

@@ -3,6 +3,7 @@
 #
 #   ./run.sh             the way it was built last
 #   ./run.sh --release   or --debug, if there are both
+#   ./run.sh --web       fill the main screen with one app, keeping dialogs separate
 #   ./run.sh --phone     in a window with the size of a phone, see services/PHONES.md
 #   ./run.sh --phone-and-desktop   both at once, in two windows
 #   ./run.sh --phone --turn-window   has the window turn instead of what is in it if the phone is turned
@@ -17,6 +18,7 @@ turns=
 while :; do
   case ${1:-} in
     --release | --debug) profile=${1#--} && shift ;;
+    --web) export BYO_WEB_SCREEN=1; shift ;;
     --phone) phone="--size 390x844" && shift ;;
     --phone-and-desktop) phone="--screens phone,desktop" && shift ;;
     --turn-window) turns=" --turn-window" && shift ;;

@@ -256,6 +256,11 @@ impl Launcher {
     pub fn follow_device(&mut self) {
         self.role = apart::Role::new(&self.tree, self.own.as_deref());
         let is_phone = self.role.is_phone;
+        if self.role.is_web(&self.tree) && self.home.is_drawn {
+            let mut page = Page::new(());
+            self.leave_home(&mut page);
+            page.send(&self.out);
+        }
         if self.home.is_on == is_phone {
             return;
         }

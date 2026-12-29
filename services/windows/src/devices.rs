@@ -36,9 +36,9 @@ pub struct Handing {
 }
 
 impl Display {
-    /// It shows one window at a time, for fingers. The names that aren't done yet are what comes closest to them.
+    /// Use the single-page window manager for both phones and web screens.
     pub fn is_phone(&self) -> bool {
-        byo_kit::device::is_small(&self.device)
+        byo::screens::is_single(&self.device)
     }
 }
 

@@ -204,6 +204,7 @@ impl Shape {
 
 #[derive(Default)]
 pub struct Phone {
+    is_web: bool,
     pub is_on: bool,
     /// The pictures for the bar are only needed here, but don't go away.
     pub has_signs: bool,
@@ -327,6 +328,10 @@ impl<W: Write> Panel<W> {
     /// It may have become a phone, or isn't one any more. This comes before anything is drawn.
     pub fn follow_phone(&mut self) {
         self.role = apart::Role::new(&self.tree, self.own.as_deref());
+        let web = self.role.is_web(&self.tree);
+        if self.phone.is_on && self.role.is_phone && self.phone.is_web != web {
+            self.leave_phone();
+        }
         match (self.phone.is_on, self.role.is_phone) {
             (false, true) => self.become_phone(),
             (true, false) => self.leave_phone(),
@@ -369,6 +374,17 @@ impl<W: Write> Panel<W> {
         out += self.leave_bar();
         out += &self.leave_screens();
         out += &self.leave_menus();
+        if self.role.is_web(&self.tree) {
+            out += "-reserve space\n";
+            self.phone = Phone {
+                is_web: true,
+                is_on: true,
+                has_signs: self.phone.has_signs,
+                ..Phone::default()
+            };
+            self.batch(|em| em.raw(out.as_bytes()));
+            return;
+        }
         out += draw::FRAME;
         self.tray.leave();
         let has_signs = std::mem::replace(&mut self.phone.has_signs, true);
@@ -484,6 +500,9 @@ impl<W: Write> Panel<W> {
 
     /// Windows go below the bar, and only what is in them doesn't.
     pub fn write_phone_reserve(&mut self) {
+        if self.phone.is_web {
+            return;
+        }
         self.phone.shape = self.phone_shape();
         let Shape {
             top,
@@ -517,6 +536,9 @@ impl<W: Write> Panel<W> {
     }
 
     pub fn draw_phone(&mut self) {
+        if self.phone.is_web {
+            return;
+        }
         self.place_phone();
         if self.phone.shape != self.phone_shape() {
             self.write_reserve();

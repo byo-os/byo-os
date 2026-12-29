@@ -588,6 +588,9 @@ impl Daemon {
 
     fn draw_home_bar(&mut self, s: usize) -> io::Result<()> {
         let stage = &self.stages[s];
+        if stage.device == "web" {
+            return Emitter::new(&mut self.out).frame(|em| em.destroy("view", &stage.name(BAR)));
+        }
         let class = "absolute left-0 bottom-0 w-full flex-row items-end justify-center pb-[7px]";
         let mut bar = vec![
             val("class", class),

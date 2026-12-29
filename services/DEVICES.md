@@ -20,12 +20,27 @@ without starting again.
 | `device` | Windows | What surrounds them | Pointer | If someone doesn't know it |
 |---|---|---|---|---|
 | (none) | many | menu bar and dock | mouse | |
+| `web` | one full-screen page and centered dialogs | no panel, dock or home bar | mouse or touch | desktop input |
 | `phone` | one, as large as the screen | status bar, home screen | finger | |
 | `tablet` | one or two next to each other | status bar, dock | finger | `phone`, but wide |
 | `car` | one, or two parts | a bar at the side with few large buttons | finger, knob | `tablet` |
 | `watch` | one | nothing | finger, crown | `phone` |
 
-`phone` and none come first. The others are only names for now, so that nothing has to be renamed later.
+Tablet, car and watch are reserved names.
+
+## Web screen mode
+
+Choose **Web** under **Settings → Displays → Use as**, or try
+`./run.sh --web byo-calculator` for one session. The command overrides the
+main display only. Supply an app because this mode hides the launcher.
+The BYO screen fills its compositor window. The native host window can
+still be resized. The mode is independent of running a browser.
+
+A screen with `device=web` gives one foreground app its full content area.
+The window manager reports `device=web` in configure events. Parented
+windows remain centered dialogs. The mode shares phone window placement
+but keeps desktop input and style conventions. It is never selected by
+automatic sizing. Other screens keep their own modes.
 
 ## Who hears it
 

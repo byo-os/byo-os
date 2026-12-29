@@ -28,7 +28,7 @@ const SHARED: f64 = 40.0;
 pub const GAP: f64 = 64.0;
 
 /// What a `device` can be. A desktop has none.
-const DEVICES: [&str; 4] = ["phone", "tablet", "car", "watch"];
+const DEVICES: [&str; 5] = ["phone", "tablet", "car", "watch", "web"];
 
 /// The name of a device, or nothing if it is a desktop, or something that nobody knows
 pub fn device(name: &str) -> Option<&'static str> {
@@ -44,6 +44,11 @@ pub fn is_device(name: &str) -> bool {
 /// yet are like what comes closest to them.
 pub fn is_phone(device: &str) -> bool {
     matches!(device, "phone" | "watch")
+}
+
+/// Screens with one foreground page. Web keeps ordinary mouse and keyboard input.
+pub fn is_single(device: &str) -> bool {
+    device == "web" || is_phone(device)
 }
 
 /// Whether that says when a screen shows things that are brighter than white
@@ -299,6 +304,10 @@ impl Screen {
 
     pub fn is_phone(&self) -> bool {
         self.device.as_deref().is_some_and(is_phone)
+    }
+
+    pub fn is_single(&self) -> bool {
+        self.device.as_deref().is_some_and(is_single)
     }
 
     /// It is wider than high now.
@@ -751,4 +760,12 @@ mod tests {
             }]
         );
     }
+}
+
+#[cfg(test)]
+#[test]
+fn web_is_a_single_page_without_phone_input() {
+    assert!(is_device("web") && is_single("web") && !is_phone("web"));
+    assert!(!is_single("desktop"));
+    assert!(is_single("phone") && is_phone("phone"));
 }

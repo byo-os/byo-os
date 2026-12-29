@@ -241,7 +241,7 @@ impl Window {
     fn place_on_phone(&self, on: &OnPhone, kind: Kind, space: &Space) -> Place {
         match kind {
             Kind::Page => self.as_page(on, space),
-            Kind::Sheet if self.is_middle() => self.as_middle(space),
+            Kind::Sheet if space.device == "web" || self.is_middle() => self.as_middle(space),
             Kind::Sheet => self.as_sheet(on, space),
         }
     }
@@ -266,7 +266,7 @@ impl Window {
             ..Place::default()
         };
         let top = if on.is_full { 0.0 } else { space.top };
-        if self.knows_covered() {
+        if space.device == "web" || self.knows_covered() {
             return Place {
                 safe: Some((top, space.covered())),
                 asks: self.resizable.then_some(whole.size),
@@ -765,6 +765,14 @@ impl Daemon {
             panels.map(|r| r.sides[side]).fold(0.0, f64::max)
         };
         let device = byo::screens::device(&self.display(here).device);
+        if device == Some("web") {
+            return Space {
+                screen: self.screen(here),
+                device: "web",
+                keyboard: most(3, true),
+                ..Space::default()
+            };
+        }
         Space {
             screen: self.screen(here),
             device: device.unwrap_or("phone"),

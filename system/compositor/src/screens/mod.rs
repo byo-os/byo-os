@@ -216,7 +216,7 @@ impl Screens {
 
     /// Whether some are on a part of the plane of their own
     pub fn is_apart(&self) -> bool {
-        self.all.len() > 1 && self.all.iter().any(Screen::is_phone)
+        self.all.len() > 1 && self.all.iter().any(Screen::is_single)
     }
 
     /// Which part of the plane belongs to a screen and those next to it, from the left to the right, in logical pixels.
@@ -328,13 +328,17 @@ impl Screen {
         self.place.height as f32
     }
 
+    pub fn is_single(&self) -> bool {
+        self.device.is_some_and(screens::is_single)
+    }
+
     pub fn is_phone(&self) -> bool {
         self.device.is_some_and(screens::is_phone)
     }
 
     /// Whether it is this one, or both are arranged with each other. A phone isn't with any.
     fn is_next_to(&self, other: &Self) -> bool {
-        self.id == other.id || !(self.is_phone() || other.is_phone())
+        self.id == other.id || !(self.is_single() || other.is_single())
     }
 }
 
@@ -792,7 +796,7 @@ fn put(found: Vec<Found>) -> Vec<Screen> {
             right = place.right();
         }
     }
-    let is_phone: Vec<bool> = found.iter().map(|f| f.screen.is_phone()).collect();
+    let is_phone: Vec<bool> = found.iter().map(|f| f.screen.is_single()).collect();
     settle_apart(&mut places, &is_phone);
     let screens = found.into_iter().map(|f| f.screen).zip(places);
     screens

@@ -67,7 +67,7 @@ impl<W: Write> Panel<W> {
             return Vec::new();
         }
         let mut all: Vec<_> = (all.into_iter())
-            .filter(|s| !apart::is_phone(text(s, "device")))
+            .filter(|s| !apart::is_single(text(s, "device")))
             .map(|s| {
                 let sides = |names: [&str; 2]| names.map(|n| text(s, n).parse().unwrap_or(0.0));
                 Screen {

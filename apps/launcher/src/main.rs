@@ -1333,6 +1333,9 @@ impl Launcher {
 
     fn draw(&mut self) {
         if self.home.is_on {
+            if self.role.is_web(&self.tree) {
+                return;
+            }
             return self.draw_home();
         }
         let mut page = Page::new(());

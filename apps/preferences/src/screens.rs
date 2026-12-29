@@ -179,7 +179,10 @@ impl Displays {
 
     /// Those that are next to each other, as phones aren't
     fn arranged(&self) -> Vec<(String, Place)> {
-        let all = self.places.iter().filter(|(key, _)| !self.is_phone(key));
+        let all = self
+            .places
+            .iter()
+            .filter(|(key, _)| !self.screen(key).is_some_and(Screen::is_single));
         all.cloned().collect()
     }
 
@@ -267,11 +270,11 @@ impl Displays {
 
     /// Whether each is a phone or not
     pub fn draw_devices(&self, settings: &Settings, page: &mut Page) {
-        let options = "auto=Automatic\nphone=Phone\ndesktop=Desktop";
+        let options = "auto=Automatic\nphone=Phone\ndesktop=Desktop\nweb=Web";
         if !self.has_several() {
             let key = self.places.first().map_or("", |(key, _)| key);
             let device = self.device(key, settings);
-            let note = "Phones have a home screen, and apps that fill the screen";
+            let note = "Web fills the screen with one app. Phone also has a home screen.";
             card("device", "", page, |page| {
                 row("device-r", "Use as", note, page, |page| {
                     select(&format!("opt-{DEVICE}"), options, &device, page);
@@ -280,7 +283,7 @@ impl Displays {
             self.draw_orientations(settings, page);
             return;
         }
-        let note = "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays.";
+        let note = "Web fills the screen with one app. Phone also has a home screen. They aren’t arranged with other displays.";
         card_with_note("device", "Use as", note, page, |page| {
             for (i, (key, _)) in self.places.iter().enumerate() {
                 let id = match i {
@@ -338,7 +341,7 @@ impl Displays {
             let class = format!("relative shrink-0 w-[{width}px] h-[{height}px] overflow-clip");
             page.view("screens-canvas", &class, |page| {
                 for (i, (key, place)) in self.places.iter().enumerate() {
-                    if self.is_phone(key) {
+                    if self.screen(key).is_some_and(Screen::is_single) {
                         continue;
                     }
                     let id = box_id(key);
@@ -540,9 +543,9 @@ impl Displays {
                 }
                 all.iter_mut().for_each(|wanted| wanted.is_main = false);
                 for (i, (key, place)) in self.places.iter().enumerate() {
-                    let is_phone = self.is_phone(key);
+                    let separate = self.screen(key).is_some_and(Screen::is_single);
                     change(&mut all, key, |wanted| {
-                        if !is_phone {
+                        if !separate {
                             wanted.at = Some((place.x, place.y));
                         }
                         wanted.is_main = i == 0;

@@ -36,7 +36,7 @@ const OBJECTS: [(&str, &str, &str); 4] = [
 /// The key in the domain `display` for where screens are, and so on. Each has an object for it.
 const SCREENS: &str = "screens";
 
-/// What this runs on, in the domain `appearance`: `auto`, `desktop` or `phone`. It is about the main screen. The others have
+/// What this runs on, in the domain `appearance`: `auto`, `desktop`, `web` or `phone`. It is about the main screen. The others have
 /// it in [`SCREENS`]. See `PHONES.md`.
 const DEVICE: &str = "device";
 
@@ -355,6 +355,9 @@ impl Settings {
     fn device_of(&self, screen: &Screen, wanted: Option<&Wanted>) -> Option<&'static str> {
         // Those who only know of one device change this one, so it counts more.
         let is_main = self.screens.main().is_some_and(|m| m.id == screen.id);
+        if is_main && std::env::var_os("BYO_WEB_SCREEN").is_some() {
+            return Some("web");
+        }
         let of_main = self.store.get("appearance", DEVICE).filter(|_| is_main);
         let of_main = of_main.map(|setting| setting.value);
         let own = wanted.and_then(|w| w.device.clone());
@@ -955,6 +958,10 @@ mod tests {
         has(&out, "name=dsi-1 device=phone cutout=");
         let out = send(".set settings:look device=auto");
         assert!(!looks(&out).contains(" device="), "{out}");
+        let out = send(&set(
+            "dp-1 device=web\ndsi-1 device=desktop cutout=130,0,130,40",
+        ));
+        has(&out, "+screen-settings screen-dp-1 name=dp-1 device=web");
         let out = send(&set("dp-1 device=watch"));
         has(&out, "+screen-settings screen-dp-1 name=dp-1 device=watch");
         has(

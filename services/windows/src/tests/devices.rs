@@ -349,3 +349,20 @@ fn slow_apps_open_where_they_were_launched() {
     t.send("-screen c:dsi-1");
     assert!(t.0.asked.is_empty());
 }
+
+#[test]
+fn web_fills_its_own_screen_and_centers_dialogs() {
+    let mut t = Test::new();
+    let out = t.send(&MONITOR.replace("device=phone", "device=web"));
+    has_no(&out, "+view phone-home ");
+    let out = open_on(&mut t, "dp-1", "a", "width=400 height=300");
+    has(&out, "+view app_-a-bar");
+    let out = open_on(&mut t, "dsi-1", "b", "width=280 height=200");
+    has(&out, "device=web width=390 height=844");
+    has_no(&out, "app_-b-row");
+    t.open("c", "width=300 height=200 parent=b sheet modal fixed");
+    let place = &t.window("c").phone.as_ref().unwrap().place;
+    assert_eq!(place.kind, Kind::Sheet);
+    assert_eq!(place.frame.at.x, 3045.0);
+    assert_eq!(place.frame.at.y, 322.0);
+}
