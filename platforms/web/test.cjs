@@ -71,10 +71,75 @@ async function checkCalculator(browser, width) {
     await page.close();
 }
 
+async function checkNavigation(browser) {
+    const page = await browser.newPage({viewport:{width:375, height:720}});
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.setDefaultTimeout(4000);
+    await page.context().setOffline(true);
+    const file = path.resolve(process.env.CARGO_TARGET_DIR || "target", "trails.html");
+    const url = "https://trails.test/";
+    await page.route(url, request => request.fulfill({contentType:"text/html", body:readFileSync(file)}));
+    await page.goto(url);
+    const back = page.getByRole("button", {name:"Back"});
+    const title = page.locator("[data-id=name]");
+    const index = page.locator("[data-id=index]");
+    const length = () => page.evaluate(() => history.length);
+    const route = hash => page.waitForFunction(h => location.hash === h, hash);
+    await index.waitFor();
+    const start = await length();
+    assert(await title.isHidden());
+    await page.locator("[data-id=cove]").click();
+    await route("#/cove");
+    assert.equal(await title.textContent(), "Fern Cove");
+    assert(await index.isHidden());
+    await page.setViewportSize({width:960,height:640});
+    await index.waitFor();
+    assert(await back.isHidden());
+    assert.equal(await length(), start + 1);
+    await page.locator("[data-id=ridge]").click();
+    await route("#/ridge");
+    if (process.env.SCREENSHOTS) await page.screenshot({path:path.join(process.env.SCREENSHOTS,"trails-web.png")});
+    await page.goBack();
+    await route("#/cove");
+    assert.equal(await title.textContent(), "Fern Cove");
+    await page.goForward();
+    await route("#/ridge");
+    assert.equal(await title.textContent(), "Sunset Ridge");
+    await page.reload();
+    await title.waitFor();
+    assert.equal(await title.textContent(), "Sunset Ridge");
+    assert.equal(await length(), start + 2);
+    await page.setViewportSize({width:375,height:720});
+    await back.click();
+    await route("#/");
+    await index.waitFor();
+    await page.goForward();
+    await route("#/cove");
+    assert.equal(await title.textContent(), "Fern Cove");
+    await page.goto(url + "#/dunes");
+    await route("#/dunes");
+    assert.equal(await title.textContent(), "Sand Dunes");
+    await back.click();
+    await route("#/");
+    assert(await index.isVisible());
+    await page.locator("[data-id=cove]").click();
+    await route("#/cove");
+    await page.keyboard.press("Control+[");
+    await route("#/");
+    assert(await index.isVisible());
+    await page.goto(url + "#/unknown");
+    await route("#/");
+    assert(await index.isVisible());
+    assert.deepEqual(errors, []);
+    await page.close();
+}
+
 async function test() {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM});
     try {
         await checkTree(browser);
+        await checkNavigation(browser);
         for (const width of [360, 1280]) {
             const page = await browser.newPage({viewport: {width, height: 780}});
             const errors = [];

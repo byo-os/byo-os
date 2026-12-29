@@ -22,3 +22,7 @@ byo-calculator = { path = "../../apps/calculator", default-features = false }
 [[example]]
 name = "calculator-gtk"
 required-features = ["gtk"]
+
+[[example]]
+name = "trails-gtk"
+required-features = ["gtk"]

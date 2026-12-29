@@ -26,7 +26,7 @@ impl Web {
             let kind = node.kind.as_type().unwrap_or("view");
             let handle = if matches!(
                 kind,
-                "button" | "menu-item" | "text-field" | "checkbox" | "slider"
+                "navigation-view" | "button" | "menu-item" | "text-field" | "checkbox" | "slider"
             ) || (kind == "app-window" && node.props.contains_key("parent"))
             {
                 Some(*self.handles.entry(id.clone()).or_insert_with(|| {
@@ -48,7 +48,17 @@ impl Web {
                     (key.clone(), value)
                 })
                 .collect();
+            let navigation = (kind == "navigation-view").then(|| {
+                use byo_runtime::navigation::{Navigation, SPLIT_WIDTH, sidebar_id};
+                let panes = |wide| {
+                    let n = Navigation::for_view(node, wide);
+                    json!({"sidebar":n.sidebar,"content":n.content,"back":n.back})
+                };
+                json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH,
+                       "compact":panes(false), "wide":panes(true)})
+            });
             nodes.push(json!({
+                "navigation": navigation,
                 "id": id, "kind": kind, "props": props, "handle": handle,
                 "children": node.children, "parent": node.parent,
             }));

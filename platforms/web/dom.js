@@ -1,6 +1,10 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
 function renderer(root, send) {
     const elements = new Map();
+    const layouts = new Map();
+    const observer = new ResizeObserver(entries => {
+        for (const {target} of entries) layouts.get(target)?.();
+    });
     const tags = new Map([
         ["app-window", "section"], ["text", "span"], ["button", "button"],
         ["menu", "details"], ["menu-item", "button"], ["toolbar", "div"],
@@ -8,13 +12,14 @@ function renderer(root, send) {
         ["view", "div"], ["layer", "div"],
     ]);
 
-    function update({ id, kind, props, handle }) {
+    function update({ id, kind, props, handle, navigation }) {
         let el = elements.get(id);
         const tag = kind === "app-window" && props.parent ? "dialog" : tags.get(kind) ?? "div";
         if (el?.dataset.kind !== kind || el.localName !== tag) {
             const next = document.createElement(tag);
             next.dataset.kind = kind;
             next.dataset.id = id;
+            if (layouts.delete(el)) observer.unobserve(el);
             el?.replaceWith(next);
             elements.set(id, next);
             el = next;
@@ -30,7 +35,41 @@ function renderer(root, send) {
             }
         }
         const disabled = "disabled" in props && !["false", "0"].includes(props.disabled);
-        if (kind === "menu") {
+        if (navigation) {
+            if (!el.firstChild) {
+                const back = document.createElement("button");
+                back.textContent = "‹  Back";
+                back.setAttribute("aria-label", "Back");
+                el.append(back, document.createElement("div"));
+                observer.observe(el);
+            }
+            const back = el.firstChild;
+            back.onclick = () => send(handle, 5);
+            el.onkeydown = e => {
+                if (!back.hidden && e.ctrlKey && e.key === "[") {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    back.click();
+                }
+            };
+            layouts.set(el, () => {
+                const panes = el.clientWidth >= navigation.split ? navigation.wide : navigation.compact;
+                const active = document.activeElement;
+                const inside = el.contains(active);
+                back.hidden = !panes.back;
+                for (const child of el.lastChild.children) {
+                    const side = child.dataset.id === navigation.sidebar;
+                    child.toggleAttribute("data-sidebar", side);
+                    child.hidden = !(side ? panes.sidebar : panes.content);
+                }
+                if (inside && active.closest("[hidden]")) {
+                    const target = back.hidden
+                        ? el.querySelector("div > [data-sidebar]:not([hidden]) button:enabled")
+                        : back;
+                    target?.focus({preventScroll:true});
+                }
+            });
+        } else if (kind === "menu") {
             if (!el.firstChild) el.append(document.createElement("summary"), document.createElement("div"));
             el.firstChild.textContent = props.label ?? "Menu";
             el.onkeydown = e => {
@@ -105,13 +144,14 @@ function renderer(root, send) {
 
     function container(id) {
         const el = elements.get(id);
-        return el?.localName === "details" ? el.lastChild : el;
+        return el?.localName === "details" || layouts.has(el) ? el.lastChild : el;
     }
 
     return ({nodes, removed}) => {
         for (const id of removed) {
             const el = elements.get(id);
             if (el instanceof HTMLDialogElement && el.open) el.close();
+            if (layouts.delete(el)) observer.unobserve(el);
             el?.remove();
             elements.delete(id);
         }
@@ -133,6 +173,7 @@ function renderer(root, send) {
                 if (el.children[i] !== child) el.insertBefore(child, el.children[i] ?? null);
             });
         }
+        for (const layout of layouts.values()) layout();
         // Mount all the content before letting the browser choose initial focus.
         for (const {id, props} of nodes) {
             const el = elements.get(id);
@@ -144,24 +185,84 @@ function renderer(root, send) {
     };
 }
 
+// One opt-in route owner per document. Restoring history is synchronous
+// through the WASM adapter, so its resulting commit must not push again.
+function routeHistory(send) {
+    let current;
+    let restoring = false;
+    let ready = false;
+    const read = () => {
+        try { return decodeURIComponent(location.hash.slice(1)); }
+        catch { return ""; }
+    };
+    const url = route => "#" + encodeURIComponent(route).replaceAll("%2F", "/");
+    function restore(initial = false) {
+        if (!current) return;
+        const route = read() || (initial ? current.route : "/");
+        if (current.route !== route) {
+            restoring = true;
+            try { send(current.handle, 6, route); }
+            finally { restoring = false; }
+        }
+        // Canonicalize unknown routes and initial deep links in place.
+        const stack = history.state?.byoRoutes;
+        if (!Array.isArray(stack) || stack.at(-1) !== current.route || read() !== current.route) {
+            history.replaceState({...history.state, byoRoutes:[current.route]}, "", url(current.route));
+        }
+    }
+    return {
+        start() {
+            ready = true;
+            restore(true);
+            window.addEventListener("popstate", () => restore());
+        },
+        commit({nodes, removed}, back) {
+            if (current && removed.includes(current.id)) current = undefined;
+            for (const {id, navigation, handle, props} of nodes) {
+                if (id === current?.id && typeof props.route !== "string") current = undefined;
+                if (!navigation || typeof props.route !== "string") continue;
+                const previous = current;
+                current = {id, handle, route:props.route};
+                if (!ready || restoring || previous?.route === current.route) continue;
+                const stack = Array.isArray(history.state?.byoRoutes) ? history.state.byoRoutes : [];
+                if (back) {
+                    const index = stack.lastIndexOf(current.route);
+                    if (index >= 0 && index < stack.length - 1) history.go(index + 1 - stack.length);
+                    else history.replaceState({...history.state, byoRoutes:[current.route]}, "", url(current.route));
+                } else {
+                    history.pushState({byoRoutes:[...stack.slice(-49), current.route]}, "", url(current.route));
+                }
+            }
+        },
+    };
+}
+
 async function mount(root, wasm) {
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
-    const apply = renderer(root, (handle, code, value) => {
+    let back = false;
+    function send(handle, code, value) {
         if (value !== undefined) {
             const bytes = encoder.encode(value);
             const offset = instance.exports.input_buffer(bytes.length);
             new Uint8Array(instance.exports.memory.buffer, offset, bytes.length).set(bytes);
         }
-        instance.exports.control(handle, code);
-    });
+        back = code === 5;
+        try { instance.exports.control(handle, code); }
+        finally { back = false; }
+    }
+    const routes = routeHistory(send);
+    const apply = renderer(root, send);
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
             commit(ptr, size) {
                 const bytes = new Uint8Array(instance.exports.memory.buffer, ptr, size);
-                apply(JSON.parse(decoder.decode(bytes)));
+                const batch = JSON.parse(decoder.decode(bytes));
+                apply(batch);
+                routes.commit(batch, back);
             },
         },
     });
     instance.exports.main(0, 0);
+    routes.start();
 }

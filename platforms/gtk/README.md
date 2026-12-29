@@ -38,3 +38,6 @@ Run the native interaction test under a display or Xvfb.
 ```sh
 xvfb-run -a cargo test -p byo-gtk --features gtk -- --ignored
 ```
+
+The [Trail guide](../NAVIGATION.md) demonstrates adaptive list and detail
+panes, the native Back button and keyboard navigation.

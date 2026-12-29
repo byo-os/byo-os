@@ -11,6 +11,7 @@ use byo::{Command, EventKind, Prop};
 
 #[cfg(feature = "layout")]
 pub mod layout;
+pub mod navigation;
 
 /// Decode arbitrary chunks from a pipe or embedded writer. Each complete BYO
 /// frame gets its own result, so a bad payload cannot swallow the next batch.
@@ -54,7 +55,8 @@ impl Runtime {
     /// Apply a complete batch. The host can dispatch non-tree commands
     /// separately using the same input slice. Repeated writes coalesce.
     pub fn apply(&mut self, commands: &[Command]) -> Changes {
-        self.tree.apply(commands, str::to_owned, |_, _| ());
+        self.tree
+            .apply(&navigation::scope_slots(commands), str::to_owned, |_, _| ());
         let mut changes = Changes::default();
         self.previous.retain(|id, _| {
             let present = self.tree.get(id).is_some();
@@ -96,6 +98,8 @@ impl Runtime {
 /// User actions translated by the native and browser adapters.
 pub enum Action {
     Press,
+    Back,
+    Navigate(String),
     Close,
     Input(String),
     Change(String),
@@ -116,6 +120,15 @@ impl Runtime {
             return None;
         }
         let (kind, props) = match (node.kind.as_type()?, action) {
+            ("navigation-view", Action::Back)
+                if navigation::Navigation::for_view(node, false).back =>
+            {
+                (EventKind::from_wire("back"), vec![])
+            }
+            ("navigation-view", Action::Navigate(route)) if node.props.contains_key("route") => (
+                EventKind::from_wire("byo.navigate"),
+                vec![Prop::val("route", route)],
+            ),
             ("button", Action::Press) => (EventKind::Press, vec![]),
             ("menu-item", Action::Press) => (EventKind::from_wire("activate"), vec![]),
             ("app-window", Action::Close)

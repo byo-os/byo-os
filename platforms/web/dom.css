@@ -23,3 +23,8 @@ dialog[data-kind]:not([open]) { display: none; }
 [data-kind="checkbox"] { display: flex; align-items: center; gap: 8px; }
 .text-right { text-align: right; }
 .font-bold { font-weight: bold; }
+[data-kind="navigation-view"] { display: flex; flex-direction: column; }
+[data-kind="navigation-view"] > button { align-self: start; }
+[data-kind="navigation-view"] > div { display: flex; gap: inherit; flex: 1; min-width: 0; }
+[data-kind="navigation-view"] > div > [hidden] { display: none; }
+[data-sidebar] { flex: 1; }

@@ -21,7 +21,10 @@ fn text<'a>(obj: &'a ObjectState, key: &str) -> &'a str {
     }
 }
 
+mod navigation;
+
 struct Host {
+    observers: HashMap<String, gtk4::WidgetPaintable>,
     runtime: Runtime,
     widgets: HashMap<String, Widget>,
     windows: HashMap<String, ApplicationWindow>,
@@ -41,6 +44,7 @@ pub fn run(
     let host = Rc::new(RefCell::new(Host {
         runtime: Runtime::default(),
         widgets: HashMap::new(),
+        observers: HashMap::new(),
         windows: HashMap::new(),
         update: Box::new(update),
     }));
@@ -55,6 +59,7 @@ impl Host {
         let state = &mut *state;
         let mut present = vec![];
         for id in &changes.removed {
+            state.observers.remove(id);
             if let Some(widget) = state.widgets.remove(id) {
                 detach(&widget);
             }
@@ -122,6 +127,7 @@ impl Host {
                         menu.set_popover(Some(&popup));
                         menu.upcast()
                     }
+                    "navigation-view" => navigation::create(emit),
                     "toolbar" => {
                         let bar = Row::new(Orientation::Horizontal, 0);
                         bar.add_css_class("toolbar");
@@ -183,6 +189,9 @@ impl Host {
                 );
             }
             let widget = &state.widgets[id];
+            if obj.kind.as_type() == Some("navigation-view") {
+                continue;
+            }
             let menu_box = widget
                 .downcast_ref::<MenuButton>()
                 .and_then(|m| m.popover())
@@ -200,6 +209,28 @@ impl Host {
                     row.reorder_child_after(child, last);
                 }
                 last = Some(child);
+            }
+        }
+        // Styling a direct child can reset its visibility, even if its
+        // navigation-view was unchanged in this batch.
+        let mut affected = std::collections::HashSet::new();
+        for id in &changes.changed {
+            let node = state.runtime.tree().get(id).unwrap();
+            for key in std::iter::once(id).chain(node.parent.iter()) {
+                let Some(view) = state.runtime.tree().get(key) else {
+                    continue;
+                };
+                if view.kind.as_type() == Some("navigation-view") && affected.insert(key) {
+                    state.observers.insert(
+                        key.clone(),
+                        navigation::link(
+                            &state.widgets[key],
+                            view,
+                            &state.widgets,
+                            state.runtime.tree(),
+                        ),
+                    );
+                }
             }
         }
         present.sort_by_key(|id| state.windows[id].transient_for().is_some());
@@ -259,11 +290,13 @@ fn style(widget: &Widget, obj: &ObjectState) {
     } else if let Some(menu) = widget.downcast_ref::<MenuButton>() {
         menu.set_label(text(obj, "label"));
     } else if let Some(row) = widget.downcast_ref::<Row>() {
-        row.set_orientation(if has("flex-col") {
-            Orientation::Vertical
-        } else {
-            Orientation::Horizontal
-        });
+        row.set_orientation(
+            if has("flex-col") || obj.kind.as_type() == Some("navigation-view") {
+                Orientation::Vertical
+            } else {
+                Orientation::Horizontal
+            },
+        );
         row.set_spacing(spacing("gap-").unwrap_or(0));
         let p = spacing("p-").unwrap_or(if obj.kind.as_type() == Some("app-window") {
             20
@@ -283,7 +316,12 @@ fn style(widget: &Widget, obj: &ObjectState) {
         } else {
             0.5
         });
-        label.set_ellipsize(gtk4::pango::EllipsizeMode::Start);
+        label.set_wrap(has("wrap"));
+        label.set_ellipsize(if has("wrap") {
+            gtk4::pango::EllipsizeMode::None
+        } else {
+            gtk4::pango::EllipsizeMode::Start
+        });
     } else if let Some(button) = widget.downcast_ref::<Button>() {
         button.set_label(text(obj, "label"));
         if obj.props.contains_key("selected") || obj.props.contains_key("primary") {
@@ -328,7 +366,7 @@ mod tests {
 
     #[test]
     #[ignore = "requires a display, e.g. xvfb-run -a cargo test -p byo-gtk --features gtk -- --ignored"]
-    fn button_opens_a_native_dialog_and_closing_it_calls_the_app() {
+    fn native_dialog_and_navigation_round_trips() {
         gtk4::init().unwrap();
         let app = Application::builder()
             .flags(gtk4::gio::ApplicationFlags::NON_UNIQUE)
@@ -337,6 +375,7 @@ mod tests {
         let host = Rc::new(RefCell::new(Host {
             runtime: Runtime::default(),
             widgets: HashMap::new(),
+            observers: HashMap::new(),
             windows: HashMap::new(),
             update: Box::new(|event| match event {
                 Command::Event {
@@ -372,6 +411,24 @@ mod tests {
         dialog.close();
         assert!(!host.borrow().windows.contains_key("question"));
         assert!(button.is_sensitive());
+        host.borrow_mut().update = Box::new(|event| {
+            assert!(
+                matches!(event, Command::Event {kind, id, ..} if kind.as_str()=="back" && id=="nav")
+            );
+            byo_vec! { @navigation-view nav panes=sidebar }
+        });
+        let nav = byo::parser::parse("@app-window main { +navigation-view nav panes=content { ::sidebar { +text list } +text detail } }").unwrap();
+        Host::apply(&host, &app, &nav, true);
+        let back = host.borrow().widgets["nav"]
+            .first_child()
+            .unwrap()
+            .downcast::<Button>()
+            .unwrap();
+        assert!(back.is_visible());
+        back.emit_clicked();
+        assert!(!back.is_visible());
+        assert!(!host.borrow().widgets["detail"].is_visible());
+        assert!(host.borrow().widgets["list"].parent().unwrap().is_visible());
         host.borrow().windows["main"].destroy();
     }
 }

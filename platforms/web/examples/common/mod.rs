@@ -48,6 +48,8 @@ pub extern "C" fn control(key: u32, code: u32) {
         2 => value().map(Action::Input),
         3 => value().map(Action::Change),
         4 => value().map(Action::Enter),
+        5 => Some(Action::Back),
+        6 => value().map(Action::Navigate),
         _ => None,
     }) else {
         return;

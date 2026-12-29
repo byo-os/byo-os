@@ -142,3 +142,27 @@ fn controls_validate_actions_and_encode_enter() {
         matches!(host.control("open", Action::Press), Some(Command::Event {kind, ..}) if kind.as_str()=="activate")
     );
 }
+
+#[test]
+fn independent_sidebars_and_back_eligibility() {
+    use byo_runtime::{
+        Action,
+        navigation::{Navigation, sidebar_id},
+    };
+    let mut host = Runtime::default();
+    host.apply(&parse("+navigation-view outer showing=content { ::sidebar { +text a } +navigation-view inner first=content showing=sidebar { ::sidebar { +text b } +text c } }").unwrap());
+    for (id, child) in [("outer", "a"), ("inner", "b")] {
+        assert_eq!(host.tree().get(&sidebar_id(id)).unwrap().children, [child]);
+        let node = host.tree().get(&id.to_string()).unwrap();
+        assert!(Navigation::for_view(node, false).back);
+        assert!(!Navigation::for_view(node, true).back);
+        assert!(host.control(id, Action::Back).is_some());
+    }
+    host.apply(
+        &parse("@navigation-view inner can-go-back=false @navigation-view outer panes=both")
+            .unwrap(),
+    );
+    for id in ["inner", "outer"] {
+        assert!(host.control(id, Action::Back).is_none());
+    }
+}

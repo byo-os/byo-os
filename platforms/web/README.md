@@ -8,15 +8,18 @@ and the repository's Rust toolchain.
 rustup target add wasm32-unknown-unknown
 python3 platforms/web/build.py
 python3 platforms/web/build.py calculator
+python3 platforms/web/build.py trails
 ```
 
-Open `target/calculator.html` or `target/tally.html` in a browser that permits local scripts, or serve
+Open `target/trails.html`, `target/calculator.html` or `target/tally.html` in a browser that permits local scripts, or serve
 that file over HTTP. It contains the WASM, JavaScript and CSS and makes no
 network requests. The source HTML is a template.
 
 The default web screen fills the viewport. Append `?screen=desktop` to the
 URL to use the compact preview. Press Reset after adding a step to try
 the native HTML dialog. Escape asks the app to close it without resetting.
+
+See [navigation](../NAVIGATION.md) for the Trail guide and URL history.
 
 ## How the example works
 
@@ -48,7 +51,7 @@ cargo test -p byo-web -p byo-runtime --all-features
 node platforms/web/test.cjs
 ```
 
-The second command requires both generated HTML files, Node.js and Playwright with
+The second command requires all three generated HTML files, Node.js and Playwright with
 Chromium. Set `CHROMIUM` to use an installed browser. The test loads the
 HTML offline at phone and desktop widths and also exercises DOM moves,
 replacement and literal text handling.

@@ -1,6 +1,38 @@
 # Mapping BYO navigation to platform hosts
 
-Design proposal. The portable hosts do not yet implement these bindings.
+## Available on GTK4 and the web
+
+Run the [shared trail guide](../examples/trails/mod.rs) from the workspace root.
+
+```sh
+cargo run -p byo-gtk --features gtk --example trails-gtk
+python3 platforms/web/build.py trails
+```
+
+Open `target/trails.html` in a browser. Select a trail, resize the window,
+and try Back and Forward. Append `#/ridge` to start on Sunset Ridge.
+
+Both hosts group `::sidebar` separately from content. At 640 logical pixels
+of available navigation width they show both panes. Below that threshold
+`showing` selects a pane. The shared runtime also honors `panes`,
+`first=content` and `can-go-back=false`. An inline Back button sends
+`!back` and waits for the app to change the view. Ctrl+[ works with focus
+inside the view, and GTK accepts Alt+Left.
+
+On the web, opt one navigation-view into URL history by setting `route` to
+a stable path such as `/ridge`. The host uses the URL fragment so a single
+HTML file needs no server routing. On initial load and popstate the host
+sends `!byo.navigate` with a `route` property if selection must change.
+Validate the path and return the canonical route and selection together
+in the synchronous update. The example maps unknown paths to the index.
+History tracks up to 50 recent route keys per entry for in-app Back. If the
+parent is unknown the host replaces the entry instead of leaving the app.
+
+This first implementation assumes one route owner per page. It omits
+asynchronous vetoes, integrated toolbar titles, tab mode, animated gestures
+and mobile platform bindings. The following notes describe the broader design.
+
+## Shared model
 
 [BYO navigation-view](../services/controls/CONTROLS.md) already describes
 sidebar and content panes. Nested pairs can represent folders → messages →
@@ -14,7 +46,7 @@ two different messages in the same pane. For example, the route
 widget IDs. The app needs a way to restore a route, including its selection,
 for deep links and Forward. This is an extension to the existing protocol.
 
-## Native hosts
+## Proposed mobile hosts
 
 - **iOS** — Use UISplitViewController for columns and UINavigationController
   for a collapsed stack. Keep controllers keyed by destination. Reconcile
@@ -32,7 +64,7 @@ Suppress callbacks caused by applying that reply. If the app declines the
 transition, restore the previous presentation. At the root let the system
 handle Back.
 
-## Browser
+## Browser design
 
 Seed the current entry with history.replaceState. Call history.pushState
 once per accepted forward destination. Use popstate to restore the target
