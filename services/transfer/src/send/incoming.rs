@@ -23,8 +23,8 @@ use rustix::io::Errno;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    Answer, CHUNK, DEEPEST, END, Entry, HASHES, Hash, Have, KEPT, Offer, Say, chunks_of, length_of,
-    near, now, ranges,
+    ARRIVED, Answer, CHUNK, DEEPEST, END, Entry, HASHES, Hash, Have, KEPT, Offer, Say, chunks_of,
+    length_of, near, now, ranges,
 };
 use crate::door::{self, Peer, key_of, lock};
 use crate::names::{Taken, is_possible};
@@ -1325,7 +1325,7 @@ impl Inbox {
         let synced = incoming.sync(&mut batch);
         let result = result.and(synced);
         match &result {
-            Ok(()) => stream.write_all(&[1])?,
+            Ok(()) => stream.write_all(&[ARRIVED])?,
             Err(e) => {
                 tracing::debug!("a stream with files has ended: {e}");
                 incoming.fail(e);
@@ -1356,6 +1356,7 @@ fn receive(
             return Err(wrong("a part is damaged"));
         }
         incoming.keep((session, n, chunk), &data, hash, batch)?;
+        stream.write_all(&[ARRIVED])?;
         if batch.bytes >= STEP || batch.files.len() > 500 {
             incoming.sync(batch)?;
         }

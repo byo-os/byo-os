@@ -7,7 +7,7 @@ use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::mpsc::{Receiver, channel};
+use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -16,6 +16,7 @@ use byo_kit::files::store;
 use byo_peers::Backoff;
 use serde::{Deserialize, Serialize};
 
+use super::flight::Flight;
 use super::list::{List, Trouble, scan};
 use super::{
     Answer, END, Hash, Have, KEPT, Offer, PAGE, STREAMS, Say, chunks_of, near, now, ranges,
@@ -124,6 +125,15 @@ impl Lines {
         }
         ends.all.push(stream.try_clone()?);
         Ok(())
+    }
+
+    /// All but the first one, in which the other side may still say why
+    fn close_files(&self) {
+        let mut ends = lock(&self.0);
+        let first = 1.min(ends.all.len());
+        for stream in ends.all.split_off(first) {
+            let _ = stream.shutdown(Shutdown::Both);
+        }
     }
 
     fn close(&self) {
@@ -953,12 +963,13 @@ impl<'a> Session<'a> {
             unreadable: Mutex::default(),
             is_over: AtomicBool::new(false),
             lines: self.lines.clone(),
+            flight: Flight::new(),
         };
         let (outbox, outgoing, device) = (self.outbox, self.outgoing, self.device);
         let together = &shared;
         let ends: Vec<io::Result<()>> = thread::scope(|scope| {
             let all: Vec<_> = (0..streams)
-                .map(|_| scope.spawn(move || together.send(outbox, outgoing, device)))
+                .map(|n| scope.spawn(move || together.send(n as usize, outbox, outgoing, device)))
                 .collect();
             all.into_iter()
                 .map(|t| {
@@ -996,13 +1007,23 @@ struct Shared<'a> {
     /// One of them has failed.
     is_over: AtomicBool,
     lines: Lines,
+    flight: Flight,
 }
 
 impl Shared<'_> {
-    fn send(&self, outbox: &Outbox, outgoing: &Outgoing, device: &str) -> io::Result<()> {
+    fn send(&self, n: usize, outbox: &Outbox, outgoing: &Outgoing, device: &str) -> io::Result<()> {
+        // The others are only of use if there is a lot to send at once.
+        let is_needless = || {
+            let is_empty = || lock(&self.work).is_empty();
+            outgoing.is_halted() || self.is_over.load(Ordering::Relaxed) || is_empty()
+        };
+        if !self.flight.joins(n, is_needless) {
+            return Ok(());
+        }
         let result = self.send_some(outbox, outgoing, device);
         if result.is_err() {
             self.is_over.store(true, Ordering::Relaxed);
+            self.lines.close_files();
         }
         result
     }
@@ -1012,9 +1033,47 @@ impl Shared<'_> {
         self.lines.add(&stream)?;
         stream.set_write_timeout(Some(Duration::from_secs(60)))?;
         door::write(&mut stream, &Say::Data(outgoing.id.clone()))?;
+        // A slow disk there can take a while.
+        stream.set_read_timeout(Some(Duration::from_secs(300)))?;
+        let mut answers = stream.try_clone()?;
+        let (sent, on_the_way) = channel::<(u64, Instant)>();
+        thread::scope(|scope| {
+            // Answers are read all the time, as neither side may wait for the other one to read.
+            let landing = scope.spawn(move || -> io::Result<()> {
+                let mut answer = || {
+                    answers.read_exact(&mut [0]).inspect_err(|_| {
+                        // Whoever waits for room has to know that there won't be any.
+                        self.is_over.store(true, Ordering::Relaxed);
+                    })
+                };
+                for (bytes, began) in on_the_way {
+                    answer()?;
+                    outgoing.done.fetch_add(bytes, Ordering::Relaxed);
+                    self.flight.lands(bytes, began.elapsed());
+                }
+                // It is on the disk there once this comes.
+                answer()
+            });
+            let result = self.send_parts(&mut stream, outgoing, sent);
+            if result.is_err() {
+                let _ = stream.shutdown(Shutdown::Both);
+            }
+            let landed = landing.join();
+            result?;
+            landed.unwrap_or_else(|_| Err(io::Error::other("a thread has ended")))
+        })
+    }
+
+    fn send_parts(
+        &self,
+        stream: &mut UnixStream,
+        outgoing: &Outgoing,
+        sent: Sender<(u64, Instant)>,
+    ) -> io::Result<()> {
+        let is_over = || outgoing.is_halted() || self.is_over.load(Ordering::Relaxed);
         let mut data = Vec::new();
         loop {
-            if outgoing.is_halted() || self.is_over.load(Ordering::Relaxed) {
+            if is_over() {
                 return Err(io::ErrorKind::Interrupted.into());
             }
             let Some((n, chunk)) = lock(&self.work).pop_front() else {
@@ -1025,20 +1084,18 @@ impl Shared<'_> {
             }
             match self.list.items[n as usize].read(chunk, &mut data) {
                 Ok(hash) => {
-                    write_part(&mut stream, (n, chunk), &data, &hash)?;
-                    outgoing
-                        .done
-                        .fetch_add(data.len() as u64, Ordering::Relaxed);
+                    let bytes = data.len() as u64;
+                    let is_lost = || sent.send((bytes, Instant::now())).is_err();
+                    if !self.flight.takes_off(bytes, is_over) || is_lost() {
+                        return Err(io::ErrorKind::Interrupted.into());
+                    }
+                    write_part(stream, (n, chunk), &data, &hash)?;
                 }
                 Err(Trouble::Changed) => drop(lock(&self.changed).insert(n)),
                 Err(Trouble::Unreadable) => drop(lock(&self.unreadable).insert(n)),
             }
         }
-        write_part(&mut stream, (END, 0), &[], &[0; 32])?;
-        // It is on the disk there once this comes. A slow one can take a while.
-        stream.set_read_timeout(Some(Duration::from_secs(300)))?;
-        let mut all = [0];
-        stream.read_exact(&mut all)
+        write_part(stream, (END, 0), &[], &[0; 32])
     }
 }
 

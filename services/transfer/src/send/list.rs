@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use rustix::fs::OFlags;
 
-use super::{CHUNK, DEEPEST, Entry, Hash, MOST_ITEMS, Offer, TOP, Top, length_of};
+use super::{CHUNK, DEEPEST, Entry, Hash, MOST_ITEMS, Offer, TOP, Top};
 use crate::names::is_possible;
 use crate::outside::HIDDEN;
 
@@ -154,8 +154,14 @@ impl Item {
         options.open(&self.from)
     }
 
-    /// Read a chunk into `to`. That is only right if the file is the same before and after.
+    /// Read a chunk into `to`.
     pub fn read(&self, chunk: u32, to: &mut Vec<u8>) -> Result<Hash, Trouble> {
+        self.read_at(u64::from(chunk) * CHUNK, CHUNK, to)?;
+        Ok(*blake3::hash(to).as_bytes())
+    }
+
+    /// Read so many bytes, or fewer at the end. That is only right if the file is the same before and after.
+    pub fn read_at(&self, place: u64, most: u64, to: &mut Vec<u8>) -> Result<(), Trouble> {
         let file = self.open().map_err(|_| Trouble::Unreadable)?;
         let is_same = || {
             let facts = file.metadata().map_err(|_| Trouble::Unreadable)?;
@@ -165,14 +171,12 @@ impl Item {
             }
         };
         is_same()?;
-        to.resize(length_of(self.entry.size, chunk), 0);
-        file.read_exact_at(to, u64::from(chunk) * CHUNK)
-            .map_err(|e| match e.kind() {
-                io::ErrorKind::UnexpectedEof => Trouble::Changed,
-                _ => Trouble::Unreadable,
-            })?;
-        is_same()?;
-        Ok(*blake3::hash(to).as_bytes())
+        to.resize(self.entry.size.saturating_sub(place).min(most) as usize, 0);
+        file.read_exact_at(to, place).map_err(|e| match e.kind() {
+            io::ErrorKind::UnexpectedEof => Trouble::Changed,
+            _ => Trouble::Unreadable,
+        })?;
+        is_same()
     }
 
     /// Look at a file again that has changed.

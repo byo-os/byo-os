@@ -3,6 +3,7 @@
 //! The sender opens a stream for its offer. Everything after that is about what *is* there, so it can end anywhere, and
 //! begins again with the same offer.
 
+mod flight;
 pub mod incoming;
 pub mod list;
 pub mod near;
@@ -16,9 +17,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::outside::LARGEST;
 
-/// What is sent and checked as one
-pub const CHUNK: u64 = 4 * 1024 * 1024;
-/// How many streams have files in them at once
+/// What is sent and checked as one. If the connection is cut, only what hasn’t arrived as a whole has to come again.
+pub const CHUNK: u64 = 1024 * 1024;
+/// How many streams have files in them at once, at most
 pub const STREAMS: usize = 4;
 /// So long, an offer and what is there of it are kept.
 pub const KEPT: Duration = Duration::from_secs(7 * 86400);
@@ -38,6 +39,8 @@ pub const HASHES: usize = 10_000;
 
 /// Instead of the number of a file: there is no more to come in this stream.
 pub const END: u32 = u32::MAX;
+/// The answer to each part, and to the end once all is on the disk
+pub const ARRIVED: u8 = 1;
 
 pub type Hash = [u8; 32];
 

@@ -863,7 +863,8 @@ impl Source {
             .checked_sub(1);
         let index = index.ok_or(Unread::Unreadable)?;
         let mut data = Vec::new();
-        self.items[index].read(number - self.firsts[index], &mut data)?;
+        let place = u64::from(number - self.firsts[index]) * PART;
+        self.items[index].read_at(place, PART, &mut data)?;
         Ok(self.secret.seal(&self.drop, number, &data))
     }
 }

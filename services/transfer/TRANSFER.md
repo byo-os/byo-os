@@ -64,8 +64,10 @@ is deleted. If it is cancelled, refused or older than 7 days, all of it is.
 
 - An **offer** says what comes, with a list of names and sizes. It is a stream of the feature `send`, and stays open until all is over. The files
   are in up to four other streams, so that the offer is never stuck behind them.
-- Files are sent in **chunks** of 4 MiB, each with its BLAKE3 hash. The receiver writes in the journal which it has, but only after they are on the disk, so after
+- Files are sent in **chunks** of 1 MiB, each with its BLAKE3 hash. The receiver writes in the journal which it has, but only after they are on the disk, so after
   a crash of either side it only asks for the rest. Small files come one after the other in the same stream, without waiting for each other.
+- The receiver answers each chunk, and only those that have arrived count as done. No more is sent ahead than arrives in a second or two (`flight.rs`), as whatever is
+  on its way is lost if the connection is cut. The other streams are only used if one isn't enough for that.
 - If a file changes while it is sent, only the chunks that are different come again. After three times, it is left out, and both sides hear of that.
 - Nothing gets its name before it is complete. Nothing is replaced: `Plan.pdf` becomes `Plan 2.pdf`.
 - It is tried again after 0, 1, 2, 5, 15 and 60 seconds, and at once if the device comes back. More than 50 MB don't go over a metered network
