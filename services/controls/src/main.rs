@@ -807,8 +807,11 @@ impl StdinHandler {
             match prop.key() {
                 "group-look" => self.rows.set_etched(&mut self.stdout, is("etched"))?,
                 "switch-look" => {
-                    self.forms
-                        .set_look(&mut self.stdout, "switch", is("button"))?;
+                    let look = match prop {
+                        Prop::Value { value, .. } => forms::SwitchLook::parse(value),
+                        _ => forms::SwitchLook::default(),
+                    };
+                    self.forms.set_switches(&mut self.stdout, look)?;
                 }
                 "tab-look" => {
                     self.forms

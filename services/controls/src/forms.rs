@@ -31,6 +31,35 @@ const REPEAT: u64 = 60;
 /// How long a bar without a value takes to get to the other side
 const SWEEP: u64 = 1100;
 
+/// What a switch is, which is up to the theme
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub enum SwitchLook {
+    /// With a knob that goes from one side to the other
+    #[default]
+    Slide,
+    /// A button with a light, which stays down
+    Button,
+    /// Two radio buttons, On and Off. Systems had nothing that slides before phones came.
+    Radios,
+    /// The same as two buttons that touch each other
+    Segments,
+    /// A checkbox without a text of its own
+    Check,
+}
+
+impl SwitchLook {
+    pub fn parse(name: &str) -> Self {
+        match name {
+            "button" => Self::Button,
+            "radio" => Self::Radios,
+            "segmented" => Self::Segments,
+            "check" => Self::Check,
+            _ => Self::Slide,
+        }
+    }
+}
+
+#[derive(Default)]
 struct Form {
     kind: String,
     prefix: String,
@@ -44,9 +73,11 @@ struct Form {
     has_focus: bool,
     /// Where the light of a bar without a value is
     is_at_end: bool,
-    /// It is made in the other way that a theme can want: a switch as a button that stays pressed, tabs
-    /// that stick out of the page, and a stepper with its buttons above each other.
+    /// It is made in the other way that a theme can want: tabs that stick out of the page, and a stepper with its
+    /// buttons above each other.
     is_themed: bool,
+    /// What switches are in the theme
+    switch_look: SwitchLook,
     /// Such a switch is held now.
     is_pressed: bool,
     /// A bar is filled with whole blocks, each as wide as this with the gap after it.
@@ -67,6 +98,7 @@ pub struct Forms {
     prefixes: HashMap<String, String>,
     /// Those that the theme wants to be made in another way
     themed: HashSet<&'static str>,
+    switch_look: SwitchLook,
     /// See [`Form::block`]
     block: Option<f64>,
 }
@@ -126,6 +158,15 @@ fn shares<'a>(options: &[(&'a str, &'a str)]) -> Vec<Share<'a>> {
         }
     });
     shares.collect()
+}
+
+/// Which option something is a part of. A control is told about what is in it, where only the option has a meaning.
+fn option_in(target: Option<&str>, prefix: &str) -> Option<usize> {
+    let target = target?;
+    let target = target.rsplit(':').next().unwrap_or(target);
+    let index = target.strip_prefix(prefix)?;
+    let index = index.trim_start_matches(|c: char| !c.is_ascii_digit());
+    index.parse().ok()
 }
 
 /// As few digits as there can be
@@ -206,7 +247,7 @@ impl Form {
         if !self.is("disabled") {
             let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
             // A button only does something when it is released.
-            let more = match self.is_themed && self.kind == "switch" {
+            let more = match self.look() == Some(SwitchLook::Button) {
                 true => ", pointerup, click",
                 false => "",
             };
@@ -242,10 +283,69 @@ impl Form {
         }
     }
 
+    /// What a switch is here. Next to a text of its own, On and Off would make no sense, so it is a checkbox then.
+    fn look(&self) -> Option<SwitchLook> {
+        let has_label = !self.get("label").is_empty();
+        (self.kind == "switch").then_some(match self.switch_look {
+            SwitchLook::Radios | SwitchLook::Segments if has_label => SwitchLook::Check,
+            look => look,
+        })
+    }
+
+    /// Whether it is a switch with a part for On and another one for Off
+    fn is_pair(&self) -> bool {
+        matches!(self.look(), Some(SwitchLook::Radios | SwitchLook::Segments))
+    }
+
+    /// Those two are drawn like other controls with options.
+    fn draw_pair(&self, em: &mut Em, kind: &str) -> io::Result<()> {
+        let kept = ["class", "aria-label", "disabled"];
+        let kept = kept
+            .into_iter()
+            .filter_map(|name| Some((name, self.props.get(name)?)));
+        let mut props: HashMap<String, String> = kept
+            .map(|(name, value)| (name.to_owned(), value.clone()))
+            .collect();
+        for (name, value) in [
+            ("options", "true=On\nfalse=Off"),
+            ("inline", ""),
+            ("size", "sm"),
+        ] {
+            props.insert(name.to_owned(), value.to_owned());
+        }
+        let pair = Form {
+            kind: kind.to_owned(),
+            prefix: self.prefix.clone(),
+            props,
+            value: self.is_on().to_string(),
+            hover: self.hover.clone(),
+            has_focus: self.has_focus,
+            ..Form::default()
+        };
+        pair.draw(em)
+    }
+
     /// The classes of the two parts of a switch, whichever kind the theme wants: of what is around, and
     /// of what is in it.
     fn switch_looks(&self) -> (String, String) {
-        if self.is_themed {
+        if self.look() == Some(SwitchLook::Check) {
+            let state = match (self.is_on(), self.is_hovered("root")) {
+                (true, false) => "skin-checkbox-on",
+                (true, true) => "skin-checkbox-on skin-checkbox-on-hover",
+                (false, true) => "skin-checkbox-hover",
+                (false, false) => "",
+            };
+            let around = format!(
+                "w-check h-check shrink-0 flex items-center justify-center skin-checkbox {state} {}",
+                self.ring()
+            );
+            let sign = match self.is_on() {
+                true => "shrink-0 skin-checkbox-sign",
+                false => "hidden",
+            };
+            return (around, sign.to_owned());
+        }
+        if self.look() == Some(SwitchLook::Button) {
             let is_on = self.is_on();
             let on = if is_on { "skin-switch-button-on" } else { "" };
             let pressed = match self.is_pressed {
@@ -284,6 +384,11 @@ impl Form {
     }
 
     fn draw_switch(&self, em: &mut Em) -> io::Result<()> {
+        match self.look() {
+            Some(SwitchLook::Radios) => return self.draw_pair(em, "radio-group"),
+            Some(SwitchLook::Segments) => return self.draw_pair(em, "segmented"),
+            _ => {}
+        }
         let (track, knob) = self.switch_looks();
         let look = format!(
             "flex-row items-center gap-group rounded-full {} {}",
@@ -860,6 +965,7 @@ impl Forms {
                 has_focus: false,
                 is_at_end: false,
                 is_themed: false,
+                switch_look: self.switch_look,
                 is_pressed: false,
                 block: None,
                 room: None,
@@ -870,6 +976,7 @@ impl Forms {
         });
         form.block = self.block;
         form.is_themed = self.themed.contains(form.kind.as_str());
+        form.switch_look = self.switch_look;
         if !form.props.is_empty() {
             swept = form.sweeps();
         }
@@ -912,6 +1019,20 @@ impl Forms {
         frame(out, |em| {
             for form in forms {
                 form.is_themed = is_themed;
+                form.draw_differently(em)?;
+            }
+            Ok(())
+        })
+    }
+
+    pub fn set_switches(&mut self, out: Out, look: SwitchLook) -> io::Result<()> {
+        if std::mem::replace(&mut self.switch_look, look) == look {
+            return Ok(());
+        }
+        let forms = self.forms.values_mut().filter(|f| f.kind == "switch");
+        frame(out, |em| {
+            for form in forms {
+                form.switch_look = look;
                 form.is_pressed = false;
                 form.draw_differently(em)?;
             }
@@ -1046,7 +1167,11 @@ impl Forms {
             ("pointerdown", _) if get("button").unwrap_or("0") != "0" => return Ok(false),
             ("pointerdown", part) => {
                 match form.kind.as_str() {
-                    "switch" if form.is_themed => form.is_pressed = true,
+                    "switch" if form.look() == Some(SwitchLook::Button) => form.is_pressed = true,
+                    "switch" if form.is_pair() => {
+                        value =
+                            option_in(get("target"), &form.prefix).map(|i| (i == 0).to_string());
+                    }
                     "switch" => value = Some((!form.is_on()).to_string()),
                     // Pressing it again chooses none.
                     "share-bar" => {
@@ -1071,13 +1196,8 @@ impl Forms {
                         hold = Some(HOLD);
                     }
                     _ => {
-                        // It is told about what is in it, where only the option has a meaning.
-                        let target = get("target").unwrap_or_default();
-                        let target = target.rsplit(':').next().unwrap_or(target);
-                        let target = target.strip_prefix(&form.prefix).unwrap_or_default();
-                        let index = target.trim_start_matches(|c: char| !c.is_ascii_digit());
-                        let index = index.parse().ok();
-                        let option = index.and_then(|i: usize| form.options().get(i).copied());
+                        let index = option_in(get("target"), &form.prefix);
+                        let option = index.and_then(|i| form.options().get(i).copied());
                         value = option.map(|(v, _)| v.to_owned());
                     }
                 }
@@ -1109,6 +1229,8 @@ impl Forms {
                     _ => 0,
                 };
                 match form.kind.as_str() {
+                    // On is the first one.
+                    "switch" if step != 0 && form.is_pair() => value = Some((step < 0).to_string()),
                     "switch" if matches!(key, " " | "Enter") => {
                         value = Some((!form.is_on()).to_string());
                     }
@@ -1203,6 +1325,15 @@ impl Form {
             em.patch("view", &self.part("top"), &top)?;
         }
         self.draw_again(em)?;
+        if self.kind == "switch" {
+            let (kind, gone) = match self.is_pair() {
+                true => ("view", ["track"].as_slice()),
+                false => ("view", ["option0", "option1"].as_slice()),
+            };
+            return gone
+                .iter()
+                .try_for_each(|name| em.destroy(kind, &self.part(name)));
+        }
         let gone = match (self.kind.as_str(), self.is_themed) {
             ("tabs", false) => {
                 let each = |i: usize| [format!("shape{i}"), format!("box{i}")];

@@ -419,6 +419,46 @@ fn switches_can_be_buttons() {
 }
 
 #[test]
+fn switches_can_be_on_and_off() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:w kind=switch");
+    let out = t.send("@appearance settings:look switch-look=radio");
+    has(&out, "content=On");
+    has(&out, "content=Off");
+    has(&out, "skin-radio-on");
+    has(&out, "-view app_-w-track");
+    // Only the other one does something.
+    has_not(
+        &t.send("!pointerdown 0 app_-w-root target=app_-w-option1"),
+        "!change",
+    );
+    has_not(&t.send("!pointerdown 1 app_-w-root"), "!change");
+    let out = t.send("!pointerdown 2 app_-w-root target=controls:app_-w-option0 seat=c:s");
+    has(&out, "!change 0 app:w checked=true seat=c:s");
+    has_not(&t.send("!keydown 0 app_-w-root key=ArrowLeft"), "!change");
+    let out = t.send("!keydown 1 app_-w-root key=ArrowRight");
+    has(&out, "!change 1 app:w checked=false");
+    let out = t.send("!keydown 2 app_-w-root key=\" \"");
+    has(&out, "!change 2 app:w checked=true");
+    // With a text of its own, it is a checkbox.
+    let out = t.send("?expand 1 app:l kind=switch label=Sound checked=true");
+    has(&out, "skin-checkbox skin-checkbox-on");
+    has_not(&out, "content=Off");
+    has(&t.send("!pointerdown 3 app_-l-root"), "checked=false");
+
+    let out = t.send("@appearance settings:look switch-look=segmented");
+    has(&out, "skin-segmented-selected");
+    let out = t.send("@appearance settings:look switch-look=check");
+    has(&out, "+view app_-w-track");
+    has(&out, "-view app_-w-option1");
+    has(&t.send("!pointerdown 4 app_-w-root"), "!change");
+    has(
+        &t.send("@appearance settings:look ~switch-look"),
+        "skin-switch-knob",
+    );
+}
+
+#[test]
 fn rows_that_change_places() {
     let mut t = Test::new();
     let out = t.send(

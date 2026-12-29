@@ -84,7 +84,10 @@ const STRUCTURE: [(&str, &[&str]); 37] = [
     ("menu-look", &["glass", "plain"]),
     ("menu-signs", &["always", "auto"]),
     ("group-look", &["card", "etched"]),
-    ("switch-look", &["slide", "button"]),
+    (
+        "switch-look",
+        &["slide", "button", "radio", "segmented", "check"],
+    ),
     ("tab-look", &["pill", "folder"]),
     ("stepper-look", &["sides", "stacked"]),
     ("select-look", &["menu", "list"]),

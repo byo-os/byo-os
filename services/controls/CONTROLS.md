@@ -44,7 +44,9 @@ On a [phone](../PHONES.md), `segmented` and `tabs` whose options don't fit next 
 
 What they look like is up to the [theme](../../assets/themes/THEMES.md): the daemon only says `skin-button skin-button-hover`, and the
 compositor knows which classes that is. Whatever is in `class` comes after that. Some things in the `appearance` object change how
-they are made: with `switch-look=button`, a `switch` is a button with a light, which stays down while it is on. With
+they are made: with `switch-look=radio`, a `switch` is two radio buttons, On and Off, with `segmented` the same as
+two buttons that touch each other, with `check` a checkbox, and with `button` a button with a light, which stays down while it is on. One with a `label` is a
+checkbox instead of the first two. With
 `group-look=etched`, the title of a `form-group` is in the line around it, and there are no lines between rows. With `tab-look=folder`, tabs
 stick out of the page, and with `stepper-look=stacked`, the buttons of a `stepper` are arrows above each other. With `scroll-bars=always`,
 the bars of a `scroll-view`, and so of lists, have their own space, as with `scrollbar=classic`. While there is nothing to
