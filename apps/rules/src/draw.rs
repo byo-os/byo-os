@@ -600,11 +600,17 @@ pub fn rule_menu(groups: &[Group], at: usize, seat: &str, page: &mut Page) {
 /// What is in the sheet for a rule
 fn rule_form(app: &App, form: &crate::fields::Form) -> Vec<Part> {
     let own = form.own();
-    let subject = match own.profile.as_str() {
-        "" if own.process.contains('*') => format!("For all programs named {}", own.process),
-        "" => format!("For “{}”", title(app, &Place::Program(own.process.clone()))),
-        name => format!("For all programs with the profile “{name}”"),
+    let whom = match own.profile.as_str() {
+        "" if own.process.contains('*') => format!("all programs named {}", own.process),
+        "" => format!("“{}”", title(app, &Place::Program(own.process.clone()))),
+        name => format!("all programs with the profile “{name}”"),
     };
+    let what = if form.at.is_some() {
+        "Rule"
+    } else {
+        "New rule"
+    };
+    let subject = format!("{what} for {whom}");
     let mut all = vec![Part::new("text", "sheet-subject", |id, page| {
         page.text(id, &subject, "text-base font-semibold text-fg");
     })];

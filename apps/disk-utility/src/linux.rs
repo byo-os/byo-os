@@ -478,8 +478,14 @@ const SUPPORT_LASTS: Duration = Duration::from_secs(60);
 
 fn explain(error: &zbus::Error) -> String {
     let zbus::Error::MethodError(name, text, _) = error else {
-        // It is about D-Bus, which means nothing to people.
-        tracing::warn!("the disk service: {error}");
+        // It is about D-Bus, which means nothing to people. The disks are read every few seconds, so say it once.
+        static SAID: Mutex<String> = Mutex::new(String::new());
+        let text = error.to_string();
+        let mut said = SAID.lock().unwrap_or_else(PoisonError::into_inner);
+        if *said != text {
+            tracing::warn!("the disk service: {text}");
+            *said = text;
+        }
         return "The disk service isn’t running.".to_owned();
     };
     let name = name.as_str();

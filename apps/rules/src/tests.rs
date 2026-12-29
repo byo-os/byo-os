@@ -154,7 +154,7 @@ fn adding_and_applying() {
         &out,
         &[
             "+app-window sheet",
-            "For “Notes”",
+            "New rule for “Notes”",
             "Only applies to /usr/bin/notes",
         ],
     );
