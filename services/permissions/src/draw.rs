@@ -97,7 +97,10 @@ pub fn question(of: &Question, page: &mut Page) {
         let title = format!("Allow “{}” to {}?", cut(&of.name, 60), of.question);
         page.text(&format!("title-{number}"), &title, TITLE);
         page.text(&format!("note-{number}"), of.note, NOTE);
-        page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
+        // Devices have none, and an empty text would still be as high as a line.
+        if !of.program.is_empty() {
+            page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
+        }
         if let Some(change) = &of.change {
             rules(number, change, page);
         }
