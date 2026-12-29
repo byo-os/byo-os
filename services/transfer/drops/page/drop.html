@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shared Files</title>
+<link rel="stylesheet" href="/drop/drop.css">
+<main>
+  <h1 id="title">Loading…</h1>
+  <p id="text" role="status"></p>
+  <blockquote id="note" hidden></blockquote>
+  <div id="message" hidden></div>
+  <ul id="files"></ul>
+  <form id="send" hidden>
+    <label class="button second">Choose Files…<input id="choose" type="file" multiple></label>
+    <input id="from" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name">
+  </form>
+  <progress id="progress" max="1" value="0" hidden></progress>
+  <div id="buttons"></div>
+  <p id="hint"></p>
+  <noscript>This page needs JavaScript, as the files are decrypted in your browser.</noscript>
+</main>
+<script src="/drop/crypt.js"></script>
+<script src="/drop/zip.js"></script>
+<script src="/drop/drop.js"></script>
+</html>
