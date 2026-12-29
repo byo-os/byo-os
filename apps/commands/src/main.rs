@@ -9,6 +9,7 @@ use std::io;
 use byo::protocol::Command;
 use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
+use byo_kit::found::{self, Hit};
 use byo_kit::keys::KeyStyle;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
@@ -16,14 +17,19 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has};
 use byo_kit::{bar, find};
 
-const OBSERVED: [&str; 6] = [
+const OBSERVED: [&str; 8] = [
     "menu",
     "menu-item",
     "window-info",
     "commands",
     "command",
     "key-bindings",
+    "search-all",
+    "application",
 ];
+
+/// What the IDs of entries begin with that aren't commands. No object has such an ID.
+const THING: &str = "thing ";
 
 /// What opens it, if people haven't chosen something else
 const KEYS: &str = "Meta+Shift+P";
@@ -33,6 +39,9 @@ const ROWS: usize = 10;
 
 /// How many of those that were used last come first
 const RECENT: usize = 30;
+
+/// How many things that aren't commands come after them
+const THINGS: usize = 5;
 
 /// Something that one can choose
 #[derive(Debug, Clone, PartialEq)]
@@ -65,6 +74,9 @@ struct Commands {
     rows: Parts,
     /// Who is asked for more
     asked: Vec<String>,
+    /// What apps have, and the last request for it. Files are for the launcher.
+    things: Vec<Hit>,
+    asked_things: Option<u64>,
 }
 
 impl Commands {
@@ -91,6 +103,8 @@ impl Commands {
             seqs: HashMap::new(),
             rows: Parts::default(),
             asked: Vec::new(),
+            things: Vec::new(),
+            asked_things: None,
         }
     }
 
@@ -174,7 +188,69 @@ impl Commands {
         });
         let mut found: Vec<_> = ranked.collect();
         found.sort_by_key(|(rank, _)| std::cmp::Reverse(*rank));
-        found.into_iter().map(|(_, e)| e).collect()
+        let commands = found.into_iter().map(|(_, e)| e);
+        let things = self.things.iter().enumerate().map(|(i, thing)| Entry {
+            id: format!("{THING}{i}"),
+            label: thing.title.clone(),
+            path: join(thing.heading(), &thing.detail),
+            keywords: String::new(),
+            shortcut: String::new(),
+            icon: thing.icon().into(),
+            is_checked: false,
+            was_asked: true,
+        });
+        commands.chain(things).collect()
+    }
+
+    fn next(&mut self, kind: &'static str) -> u64 {
+        let next = self.seqs.entry(kind).or_default();
+        *next += 1;
+        *next - 1
+    }
+
+    /// Ask for what apps have. It comes later.
+    fn find_things(&mut self) {
+        self.things.clear();
+        self.asked_things = None;
+        let text = self.query.trim().to_owned();
+        let search = self
+            .tree
+            .objects_of_type("search-all")
+            .pop()
+            .map(|s| s.id.clone());
+        let Some(search) = search.filter(|_| text.chars().count() >= 2) else {
+            return;
+        };
+        let seq = self.next("search");
+        self.asked_things = Some(seq);
+        let props = [
+            val("text", text),
+            val("limit", "40"),
+            val("for", "commands"),
+        ];
+        self.out
+            .batch(|em| em.request("search", seq, &search, &props));
+    }
+
+    fn open_thing(&mut self, thing: &Hit, typed: &str, seat: Option<&str>) {
+        let app = self.tree.objects_of_type("application").into_iter();
+        let mut app = app.filter(|a| a.id.rsplit(':').next() == Some(thing.app.as_str()));
+        let app = app.next().map(|a| a.id.clone());
+        let search = self
+            .tree
+            .objects_of_type("search-all")
+            .pop()
+            .map(|s| s.id.clone());
+        let (Some(app), Some(search)) = (app, search) else {
+            return;
+        };
+        let seq = self.next("launch");
+        let mut props = vec![val("url", thing.uri.as_str())];
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out.batch(|em| {
+            em.request("launch", seq, &app, &props)?;
+            em.message("used", &search, &thing.used(typed))
+        });
     }
 
     fn open(&mut self, seat: Option<&str>) {
@@ -202,6 +278,8 @@ impl Commands {
     fn close(&mut self) {
         self.is_open = false;
         self.asked.clear();
+        self.things.clear();
+        self.asked_things = None;
         let mut page = Page::new(());
         page.remove("view", "screen");
         page.send(&self.out);
@@ -217,12 +295,22 @@ impl Commands {
             self.tell("query", source, &props);
         }
         self.asked = sources;
+        self.find_things();
     }
 
     fn choose(&mut self, index: usize, seat: Option<&str>) {
         let Some(entry) = self.found().into_iter().nth(index) else {
             return;
         };
+        let at = entry
+            .id
+            .strip_prefix(THING)
+            .and_then(|i| i.parse::<usize>().ok());
+        if let Some(thing) = at.and_then(|i| self.things.get(i)).cloned() {
+            let typed = self.query.trim().to_owned();
+            self.close();
+            return self.open_thing(&thing, &typed, seat);
+        }
         self.recent.retain(|r| *r != entry.name());
         self.recent.push(entry.name());
         if self.recent.len() > RECENT {
@@ -323,6 +411,14 @@ impl Commands {
                 | Command::Destroy { .. }
                 | Command::Push { .. }
                 | Command::Pop => objects.push(command),
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "search" && self.asked_things == Some(seq) => {
+                    let mut things = found::read(&props);
+                    things.retain(|t| t.path.is_empty() && t.place.is_empty() && !t.app.is_empty());
+                    things.truncate(THINGS);
+                    self.things = things;
+                }
                 _ => {}
             }
         }
