@@ -144,8 +144,8 @@ a child whose parents live apart.
 ### Shared groups
 
 A shared group is a signed log like an account, with accounts as members instead of devices. Its operations are `genesis { kind, name }`, `invite`, `accept`,
-`role`, `leave`, `remove` and `rename`, each signed by a device of a member's account. Nobody is a member without an `accept` of their own, for this group and this
-role, for the same reason as devices of an account. All members keep the whole log and pass it on to each other, so all come to the same set, without a server, too.
+`role`, `leave`, `remove` and `rename`, each signed by a device of a member's account. Nobody is a member without an `accept` of their own, for this group and the role
+they were invited as, for the same reason as devices of an account. All members keep the whole log and pass it on to each other, so all come to the same set, without a server, too.
 
 | Role | May |
 |---|---|
@@ -156,8 +156,8 @@ role, for the same reason as devices of an account. All members keep the whole l
 - Whoever makes the group is an organizer. There can be several, and two are suggested for a family.
 - The last organizer can't leave or step down without naming another one, unless nobody else is there. If two remove each other at once, both stay as adults, and if there is no organizer then,
   all adults are.
-- A new role only counts once the person has accepted it if it takes something away from others' protection: someone becomes `child` only by their own
-  acceptance. From `child` to `adult`, an organizer decides.
+- Joining and becoming a `child` need that person's own `accept`, which names the group and the role. All other changes of roles are up to an organizer, and
+  count at once.
 - Joining makes contacts of all members. They count as verified by the one who invited, and the app says so: “Verified by Ana”.
 - A group has a key that all members have, as an account does, for what it shares: folders, calendars and lists. A new one is made when someone leaves.
 - A team is the same with the roles `organizer` and `member`.
