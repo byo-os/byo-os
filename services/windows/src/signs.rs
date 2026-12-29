@@ -27,6 +27,8 @@ pub enum Signs {
     Flat,
     /// Like squares, but with a bar at the bottom, and a triangle above it for the full size
     Wedges,
+    /// Round ones with colors of their own, whose signs only show while someone points at any of them. Windows have no frame.
+    Beads,
     /// One piece that hangs from the upper edge of the window, with squares that share the lines between them. Signs
     /// have a line around them, so that one can see them on anything.
     Strip,
@@ -260,6 +262,19 @@ fn in_wedge(button: &str, is_floating: bool, (w, h): (f64, f64)) -> Vec<Stroke> 
     }
 }
 
+/// The signs in beads, which are 8 by 8 pixels at most: a cross, a line and a plus
+fn in_bead(button: &str, (w, h): (f64, f64)) -> Vec<Stroke> {
+    // As even as the button is, so that they are in its middle
+    let side = 8.0 - (w % 2.0);
+    let (x, y) = (((w - side) / 2.0).floor(), ((h - 2.0) / 2.0).floor());
+    let line = stroke(x, y, side, 2.0);
+    match button {
+        "minimize" => vec![line],
+        "maximize" => vec![line, Stroke { turn: 90, ..line }],
+        _ => [45, -45].map(|turn| Stroke { turn, ..line }).to_vec(),
+    }
+}
+
 impl Stroke {
     fn props(self, from: (f64, f64), class: &str) -> Vec<Prop> {
         // Edges are only smooth within a view, so one that is turned has a transparent border.
@@ -293,7 +308,7 @@ impl Signs {
 
     /// Windows have a frame around them, instead of a shadow and lines.
     pub fn has_frame(self) -> bool {
-        !matches!(self, Self::Dots | Self::Flat)
+        !matches!(self, Self::Dots | Self::Flat | Self::Beads)
     }
 
     /// The space between a button and the one before it
@@ -305,6 +320,7 @@ impl Signs {
             Self::Squares | Self::Wedges => 0.0,
             Self::Flat => 4.0,
             Self::Boxes => 3.0,
+            Self::Beads => 7.0,
             Self::Arrows | Self::Blocks | Self::Strip => 0.0,
         }
     }
@@ -318,6 +334,7 @@ impl Signs {
             Self::Arrows => in_arrow(button, is_floating, size),
             Self::Blocks => in_block(button, is_floating, size),
             Self::Wedges => in_wedge(button, is_floating, size),
+            Self::Beads => in_bead(button, size),
             Self::Strip => in_strip(button, is_floating, size),
         }
     }
@@ -361,16 +378,16 @@ impl Window {
                 look += &format!(" skin-window-button-{state}");
             }
         }
-        // Some themes have another color for the one that closes the window.
-        if button == "close" {
-            look += " skin-window-button-close";
+        // Some themes have another color for the one that closes the window, and beads all have their own.
+        if button == "close" || signs == Signs::Beads && button != "menu" {
+            look += &format!(" skin-window-button-{button}");
             for (state, counts) in [
                 ("inactive", is_inactive),
                 ("hover", is_at),
                 ("pressed", is_down),
             ] {
                 if counts {
-                    look += &format!(" skin-window-button-close-{state}");
+                    look += &format!(" skin-window-button-{button}-{state}");
                 }
             }
         }
@@ -420,8 +437,12 @@ impl Window {
         };
         // They are on top of it, as its border would move them otherwise.
         let draw_strokes = |em: &mut Emitter<W>| {
-            let strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
+            let mut strokes = signs.strokes(button, self.mode == Mode::Floating, (w, h));
+            if signs == Signs::Beads && !self.usage.is_open {
+                strokes.clear();
+            }
             let count = match (signs, button) {
+                (Signs::Beads, _) => 2,
                 (Signs::Squares | Signs::Arrows, "maximize") => 8,
                 (Signs::Flat, "maximize") => 6,
                 (Signs::Strip, "maximize") => MOST,
@@ -435,7 +456,10 @@ impl Window {
                 (false, _) => "pointer-events-none skin-window-sign",
             };
             // It goes down with its button, unless that stays where it is.
-            let stays = matches!(signs, Signs::Boxes | Signs::Blocks | Signs::Flat);
+            let stays = matches!(
+                signs,
+                Signs::Boxes | Signs::Blocks | Signs::Flat | Signs::Beads
+            );
             let shift = f64::from(u8::from(is_down && !stays));
             let line = match is_inactive {
                 true => "pointer-events-none skin-window-sign-line skin-window-sign-line-inactive",
@@ -490,6 +514,9 @@ mod tests {
                     (Signs::Wedges, "minimize", true),
                     (Signs::Wedges, "maximize", true),
                     (Signs::Wedges, "maximize", false),
+                    (Signs::Beads, "minimize", true),
+                    (Signs::Beads, "maximize", true),
+                    (Signs::Beads, "close", true),
                     (Signs::Blocks, "minimize", true),
                     (Signs::Blocks, "maximize", false),
                 ] {

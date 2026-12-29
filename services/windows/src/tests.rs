@@ -3299,6 +3299,28 @@ fn windows_stay_in_the_space_that_they_were_moved_to() {
 }
 
 #[test]
+fn beads_show_their_signs_together() {
+    let mut t = Test::new();
+    t.send("+appearance s:look titlebars=always window-buttons=left window-signs=beads");
+    let out = t.open("a", "width=600 height=300 x=100 y=136");
+    has(&out, "skin-window-button-minimize");
+    has(&out, "skin-window-button-maximize");
+    // It stands on its lower edge, and has a shadow instead of a frame.
+    has(&out, "rounded-t-window");
+    assert!(!out.contains("skin-window-frame"));
+    let sign = "+view app_-a-closesign0 class=\"absolute border";
+    assert!(!out.contains(sign));
+    // Whichever one the pointer is at, all show what they do.
+    let out = t.pointer("pointerenter", "app_-a-buttons", 0, 0);
+    has(&out, sign);
+    has(&out, "+view app_-a-maximizesign1 class=\"absolute border");
+    assert!(
+        !t.pointer("pointerleave", "app_-a-buttons", 0, 0)
+            .contains(sign)
+    );
+}
+
+#[test]
 fn windows_that_wait_for_a_box_get_darker() {
     let mut t = Test::new();
     t.open("a", "width=600 height=300 x=100 y=136");

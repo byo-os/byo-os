@@ -253,7 +253,7 @@ impl Daemon {
                         | Signs::Strip
                         | Signs::Wedges => false,
                         // Themes can hide those of windows that aren't active.
-                        Signs::Boxes => u.was_behind,
+                        Signs::Boxes | Signs::Beads => u.was_behind,
                     };
                     u.skips_click = was_hidden && is_touch && !u.by_touch;
                     if u.skips_click {

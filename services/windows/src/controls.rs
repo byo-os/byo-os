@@ -314,6 +314,7 @@ impl Sizes {
             Signs::Squares | Signs::Wedges => (26, (20, 18)),
             Signs::Flat => (40, (32, 32)),
             Signs::Boxes => (26, (16, 16)),
+            Signs::Beads => (22, (14, 14)),
             Signs::Arrows | Signs::Blocks => (26, (22, 24)),
             Signs::Strip => (22, (28, 18)),
         };
@@ -390,9 +391,18 @@ impl Look {
             let size = f64::from(size);
             (size * 0.88).round().max(least).min(size) as u16
         };
+        let is_bead = self.signs == Signs::Beads;
         let sizes = Sizes {
-            bar: less(old.bar, 16.0),
-            button: (less(old.button.0, 11.0), less(old.button.1, 11.0)),
+            // Panels had much smaller ones there.
+            bar: if is_bead {
+                16.min(old.bar)
+            } else {
+                less(old.bar, 16.0)
+            },
+            button: match is_bead {
+                true => (11, 11),
+                false => (less(old.button.0, 11.0), less(old.button.1, 11.0)),
+            },
             close: old.close.map(|width| less(width, 11.0)),
             frame_bottom: old.frame,
             raise: 0,
@@ -419,6 +429,7 @@ impl Look {
             "boxes" => Signs::Boxes,
             "arrows" => Signs::Arrows,
             "strip" => Signs::Strip,
+            "beads" => Signs::Beads,
             "wedges" => Signs::Wedges,
             "blocks" => Signs::Blocks,
             _ => Signs::Dots,

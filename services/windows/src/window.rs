@@ -154,6 +154,7 @@ const ARM: f64 = 12.0;
 /// Lines at the edge that are a single pixel of the screen, as on macOS. The outer one is dark,
 /// and the inner one light, so that windows stand out from each other in any color.
 const OUTER: &str = "hairline rgba(0,0,0,0.8)";
+const SOFT: &str = "hairline rgba(0,0,0,0.25)";
 const INNER: &str = "inset hairline rgba(255,255,255,0.06)";
 
 /// Who draws the frame
@@ -997,10 +998,19 @@ impl Window {
         self.look.has_frame() && !self.is_undecorated()
     }
 
+    /// Those with beads are only round at the top, as if they were standing.
+    fn has_square_foot(&self) -> bool {
+        self.look.signs == crate::signs::Signs::Beads
+            && !self.is_undecorated()
+            && !self.shift.is_lifted
+    }
+
     fn rounded(&self) -> &'static str {
         match self.radius() > 0.0 || self.shift.is_lifted {
             _ if self.has_frame() => "",
+            true if self.has_square_foot() && self.is_sheet() => "",
             true if self.is_sheet() => "rounded-b-window",
+            true if self.has_square_foot() => "rounded-t-window",
             true => "rounded-window",
             false => "",
         }
@@ -1009,10 +1019,17 @@ impl Window {
     /// The shadow and the line around it. Those of a rectangle cost next to nothing. For any
     /// other shape, the window has to be drawn into a texture first.
     fn edges(&self) -> [Prop; 3] {
+        let is_bead = self.look.signs == crate::signs::Signs::Beads;
+        // The shadow is enough around these.
+        let outer = if is_bead { SOFT } else { OUTER };
         let shadow = match self.active {
             // It isn't far above its window.
+            true if self.is_sheet() && is_bead => "0 5px 14px rgba(0,0,0,0.65)",
             true if self.is_sheet() => "0 6px 18px rgba(0,0,0,0.35)",
             false if self.is_sheet() => "0 4px 12px rgba(0,0,0,0.25)",
+            // Close and dark, as if they were thick
+            true if is_bead => "0 8px 17px rgba(0,0,0,0.7), 0 5px 12px rgba(0,0,0,0.4)",
+            false if is_bead => "0 4px 11px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.2)",
             true => "0 22px 70px rgba(0,0,0,0.8)",
             false => "0 10px 30px rgba(0,0,0,0.58)",
         };
@@ -1025,8 +1042,8 @@ impl Window {
             _ => Shape::Own,
         };
         let (rect, alpha, outline) = match shape {
-            Shape::Rect => (shadow, "none", OUTER.to_owned()),
-            Shape::Alpha => ("none", shadow, format!("{OUTER}, {INNER}")),
+            Shape::Rect => (shadow, "none", outer.to_owned()),
+            Shape::Alpha => ("none", shadow, format!("{outer}, {INNER}")),
             Shape::Own => ("none", "none", "none".to_owned()),
         };
         [
@@ -1290,7 +1307,7 @@ impl Window {
 
     fn mask_props(&self) -> [Prop; 3] {
         let corners = match self.bar() > 0.0 && self.mode == Mode::Floating {
-            _ if self.has_frame() => "",
+            _ if self.has_frame() || self.has_square_foot() => "",
             true => "rounded-b-window",
             false => self.rounded(),
         };
@@ -1410,7 +1427,7 @@ impl Window {
         // Below a title bar, it isn't round at the top. What is in it asks the closest view that is round.
         let has_bar = self.decorations == Decorations::Overlay && self.bar() > 0.0;
         let corners = match has_bar && !self.has_mask() {
-            true if !self.rounded().is_empty() => "rounded-b-window",
+            true if !self.rounded().is_empty() && !self.has_square_foot() => "rounded-b-window",
             _ => "",
         };
         let position = if self.is_box() {

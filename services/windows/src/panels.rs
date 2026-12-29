@@ -6,6 +6,7 @@ use byo_kit::floating::Rect;
 use super::*;
 use crate::phone::HOME;
 use crate::screens::Display;
+use crate::signs::Signs;
 use crate::window::{id_prefix, length, window_skin};
 
 /// The type of these objects
@@ -257,8 +258,13 @@ impl Panel {
         !self.on_phone && self.frame.look.has_frame()
     }
 
+    /// Whether its title bar is the one of small windows. Those with beads have it without a frame.
+    fn has_window_bar(&self) -> bool {
+        !self.on_phone && (self.frame.look.has_frame() || self.frame.look.signs == Signs::Beads)
+    }
+
     fn bar(&self) -> f64 {
-        match (self.on_phone, self.has_frame()) {
+        match (self.on_phone, self.has_window_bar()) {
             (true, _) => HEAD_ON_PHONE,
             (_, true) => self.frame.look.bar(),
             _ => HEAD,
@@ -453,12 +459,12 @@ impl Panel {
                 // It keeps its height if there is little space.
                 let top = [Prop::val("class", "w-full flex-col shrink-0")];
                 em.upsert_with("view", &self.part("top"), &top, |em| {
-                    match self.has_frame() {
+                    match self.has_window_bar() {
                         true => self.frame.expand_bar(em),
                         false => self.draw_head(em),
                     }
                 })?;
-                let look = match self.has_frame() {
+                let look = match self.has_window_bar() {
                     true => "skin-window-content",
                     false => "skin-floating-panel-content",
                 };
