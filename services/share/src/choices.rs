@@ -47,17 +47,24 @@ impl Choices {
         }
     }
 
-    /// As people have put them. All others come after that, ours first, by their names.
+    /// As people have put them. All others come after that, by their names: own devices, other people, those nearby, then
+    /// apps, ours first.
     pub fn sort(&self, targets: &mut [Target]) {
         let place = |id: &String| self.order.iter().position(|o| o == id);
         targets.sort_by_cached_key(|t| {
-            let is_other = !matches!(t.does, Does::Share(_));
+            let rank = match &t.does {
+                Does::Send(to) if to.starts_with("device:") => 0,
+                Does::Send(to) if to.starts_with("person:") => 1,
+                Does::Send(_) => 2,
+                Does::Share(_) => 3,
+                _ => 4,
+            };
             // Actions are in the right order already.
             let name = match t.is_action() {
                 true => String::new(),
                 false => t.name.to_lowercase(),
             };
-            (place(&t.id).unwrap_or(usize::MAX), is_other, name)
+            (place(&t.id).unwrap_or(usize::MAX), rank, name)
         });
     }
 
@@ -163,9 +170,10 @@ mod tests {
             icon: String::new(),
             types: vec!["text/plain".into()],
             is_off,
-            does: match id.starts_with("app:") {
-                true => Does::Share(id.into()),
-                false => Does::Mail,
+            does: match id.split_once(':') {
+                Some(("app", _)) => Does::Share(id.into()),
+                Some(("send", to)) => Does::Send(to.into()),
+                _ => Does::Mail,
             },
         }
     }
@@ -201,6 +209,21 @@ mod tests {
         choices.turn(&all[3], false);
         choices.turn(&all[1], true);
         assert!(choices.hidden.is_empty() && choices.shown.is_empty());
+    }
+
+    #[test]
+    fn devices_and_people_come_first() {
+        let mut all = [
+            "file:a",
+            "app:b",
+            "send:devices:near",
+            "send:person:ana",
+            "send:device:z",
+        ]
+        .map(|id| target(id, false));
+        Choices::default().sort(&mut all);
+        let names = all.map(|t| t.name);
+        assert_eq!(names, ["z", "ana", "near", "b", "a"]);
     }
 
     #[test]

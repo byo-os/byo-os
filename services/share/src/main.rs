@@ -53,6 +53,9 @@ const SETTINGS: [(&str, &str); 4] = [
     ("recent-first", "true"),
 ];
 
+/// It is of no use without anybody to write to.
+const CHAT: &str = "byo-chat";
+
 /// What an app that writes mail opens
 const MAILTO: &str = "x-scheme-handler/mailto";
 
@@ -223,9 +226,11 @@ impl Share {
                 .unwrap_or(APP_ICON)
                 .to_owned()
         };
+        let has_people = !self.tree.objects_of_type("linked-person").is_empty();
         let ours = apps
             .iter()
-            .filter(|a| !text(a, "shares").is_empty() && !is(a, "hidden"));
+            .filter(|a| !text(a, "shares").is_empty() && !is(a, "hidden"))
+            .filter(|a| has_people || !local(&a.id).starts_with(CHAT));
         let ours = ours.map(|app| Target {
             id: format!("app:{}", local(&app.id)),
             name: text(app, "name").to_owned(),
@@ -272,6 +277,8 @@ impl Share {
                 continue;
             }
             let (id, name, icon) = match text(device, "person") {
+                // Guests and devices that one manages for others are nobody's own.
+                "" if !is(device, "own") => continue,
                 "" => {
                     let icon = match text(device, "kind") {
                         "phone" => "sf:iphone fd:phone",

@@ -62,6 +62,7 @@ From top to bottom:
 
 1. **People**: who got something last, and *Contacts…*, which looks for others in the [contacts](../contacts/CONTACTS.md). They get it as mail.
 2. **Apps** of ours that take it, and targets from files, see below. The three that were used last come first.
+   Own devices and other people that can be reached now are in front of the apps, and nobody sees them without any.
    With fewer than three people, there is only one row: the people, *Contacts…*, and then the apps. Without anybody, *Contacts…* is at its end.
 3. **Actions**: *Copy*, *Copy link*, *Save to files…*, *Print…* for pictures and PDFs, and *Set as wallpaper* for a picture.
 4. **Open with**: all other apps that can open every one of the files, or the link.
