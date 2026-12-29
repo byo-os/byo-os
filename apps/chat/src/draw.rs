@@ -382,14 +382,15 @@ fn side(app: &App) -> Vec<Part> {
     }
     if app.rows().is_empty() && app.has_service {
         let say = match app.query.trim() {
-            "" => "No Conversations".to_owned(),
+            // It is next to this, with what to do about it, if there is space for both.
+            "" if app.is_narrow() => "No Conversations".to_owned(),
+            "" => String::new(),
             query => format!("No results for “{}”", shorten(query, 30)),
         };
-        all.push(text(
-            "side-none",
-            &say,
-            "w-full text-sm text-fg-muted text-center pt-6",
-        ));
+        if !say.is_empty() {
+            let class = "w-full text-sm text-fg-muted text-center pt-6";
+            all.push(text("side-none", &say, class));
+        }
     }
     all
 }
@@ -619,12 +620,12 @@ fn nothing(app: &App) -> Part {
         (true, _) => Empty::new("No Conversation Selected").icon(icon),
         (_, true) => Empty::new("No Conversations")
             .icon(icon)
-            .note("Write to people and groups that you have in Devices.")
+            .note("Write to your people and groups.")
             .button("do-new-here", "New Conversation…", "primary")
             .button("do-add-person", "Add Person…", ""),
         _ => Empty::new("No Conversations")
             .icon(icon)
-            .note("Add a person in Devices to write to them.")
+            .note("Add a person to write to them.")
             .button("do-add-person", "Add Person…", "primary"),
     })
 }
@@ -1146,7 +1147,7 @@ fn new_sheet(app: &App, title: &'static str, chosen: Option<&str>) -> Vec<Part> 
         let has_any = app.all.iter().any(|c| !c.is_closed);
         let empty = match has_any {
             true => Empty::line("No results"),
-            false => Empty::new("No People").note("Add a person in Devices to write to them."),
+            false => Empty::new("No People").note("Add a person to write to them."),
         };
         all.push(empty.part("people-none"));
     } else {
@@ -1245,9 +1246,9 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
         );
     });
     let open = if one.is_group {
-        "Show Group in Devices"
+        "Show Group in Settings"
     } else {
-        "Show in Devices"
+        "Show in Settings"
     };
     vec![
         head,

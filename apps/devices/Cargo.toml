@@ -5,12 +5,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-base64 = "0.22"
 byo.workspace = true
-byo-folders-page = { path = "../../services/folders/page" }
+byo-devices-pages = { path = "../../services/devices/pages" }
 byo-kit.workspace = true
-jiff = "0.2"
-qrcode = { version = "0.15", default-features = false }
-serde_json = "1"
-tracing.workspace = true
 tracing-subscriber.workspace = true

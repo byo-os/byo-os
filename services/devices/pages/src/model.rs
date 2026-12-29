@@ -184,6 +184,14 @@ pub struct Account {
     pub wait: Option<i64>,
     /// There is a passphrase for remote access.
     pub has_passphrase: bool,
+    /// For how many days one's other devices can refuse a recovery
+    pub recovery_wait: u32,
+    /// A shorter time that only counts later, and from when
+    pub recovery_wait_next: Option<(u32, i64)>,
+    /// The server is an older one that always uses this time.
+    pub is_wait_fixed: bool,
+    /// Until when someone who recovers it has to wait
+    pub recovering_until: Option<i64>,
     /// When it is asked for: `once`, `month`, `always` or `here`
     pub passphrase_when: String,
     pub visible: Option<i64>,
@@ -446,6 +454,13 @@ fn invite(object: &Object) -> Invite {
     }
 }
 
+/// The choices for that. Nothing else is taken for one.
+pub const WAITS: [u32; 5] = [0, 1, 3, 7, 14];
+
+fn recovery_wait(days: &str) -> Option<u32> {
+    days.parse().ok().filter(|d| WAITS.contains(d))
+}
+
 fn account(object: &Object) -> Account {
     Account {
         state: text(object, "state").to_owned(),
@@ -458,6 +473,11 @@ fn account(object: &Object) -> Account {
         email: clean(text(object, "email")),
         wait: time(object, "wait"),
         has_passphrase: is_on(object, "passphrase"),
+        recovery_wait: recovery_wait(text(object, "recovery-wait")).unwrap_or(3),
+        recovery_wait_next: recovery_wait(text(object, "recovery-wait-next"))
+            .zip(time(object, "recovery-wait-from")),
+        is_wait_fixed: is_on(object, "recovery-wait-fixed"),
+        recovering_until: time(object, "recovering-until"),
         passphrase_when: text(object, "passphrase-when").to_owned(),
         visible: time(object, "visible"),
         receiving: time(object, "receiving"),

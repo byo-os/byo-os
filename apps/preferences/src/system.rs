@@ -417,6 +417,12 @@ impl Hardware {
         self.asks.insert(number, Ask::Import);
     }
 
+    /// The path of the picture of whoever uses this
+    pub fn picture(&self) -> Option<&str> {
+        let picture = text(self.own_account()?, "picture");
+        (!picture.is_empty()).then_some(picture)
+    }
+
     fn own_account(&self) -> Option<&Object> {
         self.all("user-account").into_iter().find(|u| is(u, "own"))
     }

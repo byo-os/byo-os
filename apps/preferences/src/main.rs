@@ -1,6 +1,7 @@
 //! A window for the settings that `byo-settings` keeps.
 
 mod about;
+mod account;
 mod changes;
 mod colors;
 mod components;
@@ -44,7 +45,7 @@ mod writing;
 mod zones;
 
 use std::io;
-use std::sync::mpsc;
+use std::sync::mpsc::{self, RecvTimeoutError};
 
 use byo::{Command, Prop};
 use byo_about::Facts;
@@ -56,6 +57,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::split::{self, Panes};
 
+use account::Account;
 use components::Components;
 use defaults::Defaults;
 use devices::Devices;
@@ -122,6 +124,7 @@ fn dictionaries() -> Vec<String> {
 
 struct App {
     out: SharedOut,
+    account: Account,
     index: Index,
     /// Our pages, for `byo-search`
     findable: Findable,
@@ -207,15 +210,17 @@ impl App {
             em.observe_many(&neighbors::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let account = Account::new(out.clone());
         settings.start(&out);
         let typing = Typing::default();
         typing.start(&out);
         let writing = Writing::default();
         writing.start(&out);
         let mut findable = Findable::new(out.clone(), "Settings", "byo-preferences");
-        findable.set(pages::findable());
+        findable.set(pages::findable(false));
         Self {
             out,
+            account,
             index: Index::new(),
             findable,
             look: Domain::default(),
@@ -242,7 +247,7 @@ impl App {
             components: Components::default(),
             lists: tray::Lists::default(),
             wallpapers: Wallpapers::default(),
-            place: Place::page(PAGES[0].name),
+            place: Place::page(pages::FIRST),
             is_in_page: false,
             width: 0.0,
             entered: Place::default(),
@@ -364,6 +369,7 @@ impl App {
             speech::DICTATION => self.speech.can_listen(),
             pages::INPUT => self.typing.is_there(),
             components::NAME => self.components.is_there(),
+            page if account::has(page) => self.account.has_page(page),
             page => self.hardware.has(page),
         }
     }
@@ -371,6 +377,7 @@ impl App {
     fn has_place(&self, place: &Place) -> bool {
         match (place.page, place.of.as_str()) {
             (page, "") => self.has(page),
+            (page, _) if account::has(page) => self.account.is_there(place),
             (programs::NAME, app) => self.programs.has(app, &self.privacy, &self.defaults),
             (_, permission) => self.privacy.has(permission),
         }
@@ -379,6 +386,7 @@ impl App {
     fn title_of(&self, place: &Place) -> String {
         match (place.page, place.of.as_str()) {
             (_, "") => place.info().shown_title().to_owned(),
+            (page, _) if account::has(page) => self.account.title(place),
             (programs::NAME, app) => self.programs.label(app, &self.privacy),
             (_, permission) => self.privacy.label(permission).to_owned(),
         }
@@ -393,7 +401,7 @@ impl App {
             }
             place = wanted.parent();
         }
-        Place::page(PAGES[0].name)
+        Place::page(pages::FIRST)
     }
 
     /// Whether something about components is on a page
@@ -430,6 +438,7 @@ impl App {
             self.entered = place.clone();
             self.is_marked = false;
             self.hardware.enter(place.page, &self.out);
+            self.account.enter(&place);
             if root.name == programs::NAME {
                 self.defaults.enter();
                 self.defaults.refresh(&self.out);
@@ -445,7 +454,10 @@ impl App {
             }
         }
         let (side, chosen) = match self.query.trim() {
-            "" => (side::pages(&pages), side::place_of(&pages, root.name)),
+            "" => {
+                let all = side::pages(&pages, |i, id| self.account.draw_row(i, id));
+                (all, side::place_of(&pages, root.name))
+            }
             query => {
                 // Something can have come or gone.
                 self.found = pages::search(query, self.singles(), |found| self.is_there(found));
@@ -539,8 +551,15 @@ impl App {
                 });
             });
         }
-        let below = self.part_of(&Place::page(root.name));
-        self.parts.update(&content, vec![below], page);
+        // Pages of `account.rs` can have the same objects, and only know about one place at a time. So the other of the two is
+        // empty, and is so first.
+        let is_alone = account::has(root.name);
+        if is_alone && !is_inside {
+            self.inner.update(&inner, Vec::new(), page);
+        }
+        let below = (!is_alone || !is_inside).then(|| self.part_of(&Place::page(root.name)));
+        self.parts
+            .update(&content, below.into_iter().collect(), page);
         // While it slides away, it stays as it was.
         if is_inside {
             let part = self.part_of(place);
@@ -558,7 +577,7 @@ impl App {
                 place.page,
                 privacy::NAME | privacy::SANDBOXES | "notifications"
             );
-            let is_about_apps = is_about_apps || !place.of.is_empty();
+            let is_about_apps = is_about_apps || !place.of.is_empty() || account::has(place.page);
             flag_if(&mut props, "only-people", is_about_apps);
             page.put_with("view", id, &props, |page| self.draw_page(place, page));
         })
@@ -594,6 +613,8 @@ impl App {
 
     fn draw_page(&self, place: &Place, page: &mut Page) {
         match (place.page, place.of.as_str()) {
+            (account::TOGETHER, _) => self.account.draw_together(&self.settings, page),
+            (name, _) if account::has(name) => self.account.draw(page),
             (name, "") => self.draw_named(name, page),
             (programs::NAME, app) => {
                 (self.programs).draw_app(app, &self.privacy, &self.defaults, page);
@@ -664,6 +685,7 @@ impl App {
             "apps" => self.defaults.draw(page),
             privacy::NAME => {
                 self.privacy.draw(page);
+                self.account.draw_receiving(page);
                 self.draw_links(name, page);
             }
             privacy::SANDBOXES => self.privacy.draw_sandboxes(page),
@@ -675,8 +697,10 @@ impl App {
             }
             "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
             "clipboard" => others::draw_clipboard(&self.settings, page),
-            "together" => others::draw_together(&self.settings, page),
-            "files" => others::draw_files(&self.settings, &self.index, page),
+            "files" => {
+                let has_others = self.account.has_others();
+                others::draw_files(&self.settings, &self.index, has_others, page);
+            }
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
             writing::NAME => self.writing.draw(page),
@@ -752,6 +776,35 @@ impl App {
         // Also if it is shown already: this looks for networks again.
         self.entered = Place::default();
         self.draw();
+    }
+
+    fn go_to_address(&mut self, url: &str) {
+        let Some(place) = Place::of_address(url) else {
+            return;
+        };
+        let is_account = account::has(place.page) && place.page != account::TOGETHER;
+        self.go_to_place(place);
+        if is_account {
+            // It knows who and what there is, and may have to wait for that.
+            self.account.pages.open_address(url);
+            self.follow();
+        }
+    }
+
+    /// Go where the pages about the account and people have gone by themselves, such as to someone new.
+    fn follow(&mut self) {
+        if let Some(place) = self.account.take_move(self.place.page) {
+            self.go_to_place(place);
+        }
+    }
+
+    /// Time goes on, which some pages show.
+    fn tick(&mut self) {
+        self.account.tick();
+        self.follow();
+        if self.account.has_changed() {
+            self.draw();
+        }
     }
 
     /// The next page in the sidebar, or the one before
@@ -901,7 +954,8 @@ impl App {
             "change" | "press" | "reorder" => self.others(),
             _ => Vec::new(),
         };
-        let is_about = self.programs.event(kind, id, props)
+        let is_about = self.account.event(kind, id, props)
+            || self.programs.event(kind, id, props)
             || self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)
@@ -1061,9 +1115,7 @@ impl App {
                 if let Some(id) = url.and_then(components::of_address) {
                     self.components.want(id);
                 }
-                if let Some(page) = url.and_then(Place::of_address) {
-                    self.go_to_place(page);
-                }
+                self.go_to_address(url.unwrap_or_default());
                 self.open(seat);
             }
             ("action", "main") => match get(props, "name") {
@@ -1142,6 +1194,7 @@ impl App {
     /// Returns whether to go on.
     fn close(&mut self) -> bool {
         self.is_open = false;
+        self.account.leave();
         self.colors.forget();
         self.hardware.leave(&self.out);
         self.out.batch(|em| {
@@ -1157,7 +1210,13 @@ impl App {
         let mut has_changed = self.programs.update(&commands);
         has_changed |= byo_kit::formats::is_new(&commands);
         has_changed |= self.neighbors.update(&commands);
+        let had_account = self.account.is_ready();
+        self.account.set_time();
         for command in commands {
+            if self.account.update(&command) {
+                has_changed = true;
+                continue;
+            }
             self.devices.update(&command);
             if self.screens.update(&command) {
                 has_changed = true;
@@ -1323,6 +1382,12 @@ impl App {
                 _ => {}
             }
         }
+        self.account.set_picture(self.hardware.picture());
+        has_changed |= self.account.has_changed();
+        if self.account.is_ready() != had_account {
+            self.findable.set(pages::findable(!had_account));
+        }
+        self.follow();
         if self.root == programs::NAME && self.is_open {
             self.defaults.refresh(&self.out);
         }
@@ -1342,13 +1407,7 @@ impl App {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut app = App::new(SharedOut::new(io::stdout()));
-    if let Some(page) = std::env::args()
-        .nth(1)
-        .as_deref()
-        .and_then(Place::of_address)
-    {
-        app.go_to_place(page);
-    }
+    app.go_to_address(&std::env::args().nth(1).unwrap_or_default());
     app.open(None);
     let (sender, inputs) = mpsc::channel();
     let said = sender.clone();
@@ -1359,11 +1418,19 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::Gone);
     });
-    for input in inputs {
+    loop {
+        let input = match app.account.pages.wait() {
+            Some(time) => inputs.recv_timeout(time),
+            None => inputs.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        };
         let goes_on = match input {
-            Input::Commands(commands) => app.update(commands),
-            Input::Dictionary(said) => app.heard(said),
-            Input::Gone => {
+            Ok(Input::Commands(commands)) => app.update(commands),
+            Ok(Input::Dictionary(said)) => app.heard(said),
+            Err(RecvTimeoutError::Timeout) => {
+                app.tick();
+                true
+            }
+            Ok(Input::Gone) | Err(RecvTimeoutError::Disconnected) => {
                 app.spelling.dictionaries.stop(&app.out);
                 false
             }

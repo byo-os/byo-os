@@ -1160,7 +1160,8 @@ nobody else should run them on folders of people. See [`services/versions/VERSIO
 
 `byo-devices` connects own devices and those of friends, with keys instead of passwords. Others open streams with `byo_peers` (`?pass`, `?serve` to
 `devices:link`), and never talk to the network themselves. What a device may do is decided by the one that gives it. See
-[`services/devices/CONNECTED.md`](services/devices/CONNECTED.md) and [`DAEMON.md`](services/devices/DAEMON.md).
+[`services/devices/CONNECTED.md`](services/devices/CONNECTED.md) and [`DAEMON.md`](services/devices/DAEMON.md). The app Devices has the devices, and Settings the
+account, family and people: `byo-devices-pages` draws all pages and sheets about them for both, see [`PAGES.md`](services/devices/pages/PAGES.md).
 
 ### Other computers
 

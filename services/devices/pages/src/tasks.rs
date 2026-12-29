@@ -39,8 +39,8 @@ pub static TASKS: [Task; 6] = [
     },
     Task {
         name: "install",
-        label: "Install App…",
-        title: "Install App",
+        label: "Install Pages…",
+        title: "Install Pages",
         question: None,
     },
     Task {

@@ -21,6 +21,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::uri::encode_part;
 use byo_kit::{context, find, keys, opening};
 
 use model::{Clock, Conversation, Message, bare};
@@ -1254,7 +1255,7 @@ impl App {
             ("devices", _) => {
                 let who = self
                     .conversation()
-                    .map(|c| format!("byo-devices:{}", c.who));
+                    .map(|c| format!("byo-settings:people?id={}", encode_part(&c.who)));
                 if let Some(who) = who {
                     self.open_with("url", &who, props);
                 }

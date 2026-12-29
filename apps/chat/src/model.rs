@@ -112,7 +112,7 @@ pub struct Conversation {
     pub id: String,
     pub title: String,
     pub is_group: bool,
-    /// The ID of the person or group in Devices
+    /// The ID of the person or group of `byo-devices`
     pub who: String,
     /// All others in it
     pub names: Vec<String>,

@@ -1,14 +1,14 @@
 #!/bin/bash
 # Devices and people that nobody has, to look at the window without `byo-devices`
 #
-#   cargo run -p byo-orchestrator, with this as a process called “devices” instead of byo-devices, next to byo-device-center
+#   cargo run -p byo-orchestrator, with this as a process called “devices” instead of byo-devices, next to byo-device-center or byo-preferences
 #
 #   demo.sh            with an account, in a family as an organizer
 #   demo.sh child      the account of a child in that family
-#   demo.sh recovered  after getting back in, on the new device
+#   demo.sh recovered  after the account was recovered, on the new device
 #   demo.sh rejoin     the same on one of the others
 #   demo.sh waiting    signed in with a password, but one has to wait
-#   demo.sh lost       one device is lost, someone has changed how to get back in, and someone was refused
+#   demo.sh lost       one device is lost, someone has changed how to recover the account, and someone was refused
 #   demo.sh guests     with a guest pass, and open for anyone nearby
 #   demo.sh move       a device that has an account already gets into another one
 #   demo.sh new        without one, for connecting two devices
@@ -29,7 +29,7 @@ grants='[{"feature":"print","answer":"never","from":"person:bob"},{"feature":"me
 ready() {
   send "
     +link-account account state=ready name=\"Ana Silva\" server=\"devices.example.org\" server-state=online recovery=\"devices people\"
-      passwords passphrase passphrase-when=once
+      passwords passphrase passphrase-when=once recovery-wait=7 recovery-wait-next=1 recovery-wait-from=$((now + 300000))
     +linked-group friends name=\"Friends\" kind=list
     +linked-group choir name=\"Choir\" kind=list
     +linked-group lee name=\"Lee\" kind=family shared role=organizer state=member
@@ -100,7 +100,7 @@ case "$1" in
   lost)
     ready
     send "
-      @linked-device phone lost=waiting state=offline erasable
+      @linked-device phone lost=waiting state=offline
       +link-change c1 what=password device=phone until=$((now + 80000))
       +link-refusal r1 device=tablet feature=screen time=$((now - 1800))
       +link-refusal r2 device=desk1 feature=shell time=$((now - 9000))
@@ -169,12 +169,9 @@ while IFS= read -r -d '\' message; do
         send ".set-password $seq @link-account account email=\"ana@example.org\" recovery=\"devices people password\"" ;;
       set-passphrase) send ".set-passphrase $seq @link-account account passphrase" ;;
       remote-access)
-        case "$rest" in
-          *backups=true*) change=passphrase-backups ;;
-          *backups=false*) change='~passphrase-backups' ;;
-          *) change="passphrase-when=${rest##*ask=}" ;;
-        esac
-        send ".remote-access $seq @link-account account $change" ;;
+        send ".remote-access $seq @link-account account passphrase-when=${rest##*ask=}" ;;
+      recovery-wait)
+        send ".recovery-wait $seq @link-account account recovery-wait=${rest##*days=} ~recovery-wait-next ~recovery-wait-from" ;;
       create-group)
         send ".create-group $seq group=new-group
           +linked-group new-group name=\"New Group\" kind=household shared role=organizer state=member" ;;
@@ -203,8 +200,13 @@ while IFS= read -r -d '\' message; do
         purpose=device
         [[ $rest == *purpose=person* ]] && purpose=person
         [[ $rest == *purpose=child* ]] && purpose=child
+        # Others nearby can see this device while this one is there. It has no code.
+        if [[ $rest == *way=near* ]]; then
+          send "+link-invite i$number purpose=$purpose way=near state=waiting .invite $seq invite=i$number"
+          continue
+        fi
         send "
-          +link-invite i$number purpose=$purpose way=text state=waiting until=$((now + 100000))
+          +link-invite i$number purpose=$purpose way=code state=waiting until=$((now + 100000))
             code=\"7421-guitar-orbit\" text=\"byo1:NVXW4ZLTMVRXEZLUOJQW443GN5ZG22LOM4QG6YTKMVRXI43\"
           .$kind $seq invite=i$number
         "
@@ -212,7 +214,7 @@ while IFS= read -r -d '\' message; do
         if [ "$1" = new ] && [ "$kind" = join ] && [ -z "$named" ]; then
           # Neither has an account yet, so someone enters a name.
           send "@link-invite i$number state=name found name=\"Mia’s Phone\""
-        elif [ "$kind" = join ] || [[ $rest == *way=compare* ]]; then
+        elif [ "$kind" = join ]; then
           send "@link-invite i$number state=compare digits=482915 name=\"Mia’s Phone\""
         fi ;;
       confirm)
@@ -232,15 +234,9 @@ while IFS= read -r -d '\' message; do
       replace-device) send ".replace-device $seq -linked-device ${rest##*old=}" ;;
       refuse-change) send ".refuse-change $seq -link-change c1" ;;
       delete-account) send ".delete-account $seq @link-account account state=none" ;;
-      allow-erase)
-        [[ $rest == *on=true* ]] && change=erasable || change='~erasable'
-        send ".allow-erase $seq @linked-device here $change" ;;
       receive-nearby)
         [[ $rest == *seconds=0* ]] && until=0 || until=$(($(date +%s) + 600))
         send ".receive-nearby $seq @link-account account receiving=$until" ;;
-      visible)
-        [[ $rest == *seconds=0* ]] && until=0 || until=$(($(date +%s) + 600))
-        send ".visible $seq @link-account account visible=$until" ;;
       *) send ".$kind $seq error=unhandled" ;;
     esac
   done

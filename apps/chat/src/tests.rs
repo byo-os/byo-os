@@ -442,7 +442,10 @@ fn details() {
         &t.send("!change 0 switch-mute checked=true"),
         "conversation=g-choir on=true",
     );
-    has(&t.send("!press 1 sheet-devices"), "url=byo-devices:choir");
+    has(
+        &t.send("!press 1 sheet-devices"),
+        "byo-settings:people?id=choir",
+    );
 }
 
 #[test]

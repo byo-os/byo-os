@@ -1,4 +1,4 @@
-<!-- org.byo.Preferences | preferences-system | preferences, options, configuration, network, bluetooth, sound, display, power, default apps -->
+<!-- org.byo.Preferences | preferences-system | preferences, options, account, family, people, groups, children, recovery, sync, server, help, administrator, configuration, network, bluetooth, sound, display, power, default apps -->
 # Settings
 
 Change how the computer looks and works.
@@ -13,6 +13,7 @@ Pages that belong together are in one place, such as Date and Time in General. A
 
 | Page | What you can change |
 |---|---|
+| [Account](byo-settings:account) | Your devices, how to recover your account, and what your devices share |
 | [Network](byo-settings:network) | Wi-Fi and other connections |
 | [Bluetooth](byo-settings:bluetooth) | Headphones, keyboards and other devices |
 | [Sound](byo-settings:sound) | Speakers, microphones and their volume |
@@ -22,6 +23,82 @@ Pages that belong together are in one place, such as Date and Time in General. A
 | [Notifications](byo-settings:notifications) | Which apps can show notifications |
 | [Privacy and Security](byo-settings:privacy) | What apps may use, such as your calendars |
 | [Components](byo-settings:components) | Programs, dictionaries and voices that apps use: what is installed, how large it is, and removing it |
+
+## Set up an account
+
+An account connects your devices. It only exists on them, so there is nothing to sign up for.
+
+1. Select *Set Up Account* at the top, and press *Add Device…*.
+2. Do the same on the other device, or enter the code of one on the other.
+3. Compare the numbers on both.
+
+Below the numbers, choose what the other device can do without asking. You can change that later in [Devices](help:devices).
+
+Only do this with a device that you have in front of you. If someone asks you to enter or send a code, don’t.
+
+## Choose what your devices share
+
+Open [Shared Between My Devices](byo-settings:together). To have the same settings and themes as on another device, choose it in *Settings and themes*. The settings from before are kept for 30 days.
+
+To stop all sharing for a while, turn on *Pause all sharing*.
+
+## Be prepared to lose all devices
+
+If you have another device, it can add a new one. If you lose all of them, you can only get back in if you have set up one of these in [Sign-In and Recovery](byo-settings:recovery):
+
+- **Trusted people** confirm that it’s you. They can’t see your files, or use your account. Two of them together, or one and whoever runs your server, could take it over while all of your devices are off, so choose people that you trust. Without a server, you need two.
+- **An email address and a password**, if your server offers that. Whoever runs the server could try to guess the password, so choose a long one that you don’t use anywhere else.
+- **A Recovery Kit** is a page with a code. Print or save it, and keep it in a safe place. Anyone who has it can take over your account.
+
+Changes to these count after a day. Until then, any of your devices can refuse them.
+
+With a server, you also choose how long a new device has to wait after recovery. In that time, your other devices can refuse it. A shorter time only counts once the old one is over.
+
+## Recover your account
+
+On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them, and tell them the digits that you see.
+
+Devices that you still have don’t share anything with the new one until you confirm it on each of them. If one of them says that a new device wants to use your account and it isn’t yours, press *Refuse…*.
+
+If you can’t recover it, set up a new account. Files on your devices don’t need the old one, but what is only stored encrypted elsewhere is lost.
+
+## Reach your devices everywhere
+
+Without a server, devices only find each other in the same network. To use one, open [Sign-In and Recovery](byo-settings:recovery).
+
+A server sees the network addresses of your devices, which of them connect, when, and how much they send. It can’t read what they send, or add a device to your account.
+
+The same page has a passphrase for remote access. Even someone who gets a device into your account can’t control the others without it. It is never sent to a server.
+
+## Add a person
+
+Open [People and Groups](byo-settings:people), and give the code only to this person. They enter it on the same page of their device. Then choose what they may do.
+
+To make sure that it’s really them, compare the numbers on their page while you are in the same room, or in a call. Do that again if their account was recovered, as it could be somebody else.
+
+A list is only for you, and decides what the people in it may do. Everyone in a shared group sees the same members.
+
+## Set up a family
+
+Open [Family](byo-settings:family), and invite someone as an adult or a child. Nobody is in the family before they have accepted.
+
+- *Organizers* invite and remove people, and change roles. Make a second adult an organizer, so that someone can still do that if you lose your account.
+- *Adults* decide for themselves, and help to decide for children.
+- For *children*, adults decide what they can do without asking. The child can see all of that.
+
+What the others can do on your devices is still up to you. Someone who can reinstall a device can get around the rules for children.
+
+## Get help from someone
+
+Open [Help and Management](byo-settings:management), and choose a person, or tell a code to the person who helps you. They only see your screen. If they want to control it, you’re asked again.
+
+If they need to make administrator changes, you’re asked, and enter your password yourself. Never tell it to anyone. Nobody from a bank, a store, or a software company calls to ask for any of this.
+
+## Let someone manage this device
+
+Someone who manages a device can change settings, install apps, and restart it, also when nobody is there. That is for your own servers, the computer of a relative, or those of a team.
+
+At the device, open [Help and Management](byo-settings:management). This isn’t possible from another device. The page also shows what administrators did.
 
 ## Make everything larger or smaller
 

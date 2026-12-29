@@ -1,69 +1,52 @@
-//! The sheets: a new account, getting back in to one, connecting with a device or a person, and so on. Only one is there at a
+//! The sheets: recovering an account, connecting with a device or a person, and so on. Only one is there at a
 //! time, and all are made of the same parts, so that one step can follow another in the same window.
 
 use std::fmt;
+use std::sync::atomic::Ordering;
 
 use byo::Prop;
 use byo_kit::form;
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
 
 use crate::model::{Device, Invite, Person, State};
 use crate::tasks::{Outcome, Task};
-use crate::{APP, App, family, words};
+use crate::{Pages, family, words};
 
 const NOTE: &str = "text-sm text-fg-muted w-full";
 const TEXT: &str = "text-sm text-fg w-full";
 const WIDTH: u32 = 460;
 
-/// How two devices find each other
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Way {
-    /// This one shows a code.
-    Show,
-    /// Someone enters the code of the other one here.
-    Enter,
-    Nearby,
-}
-
-impl Way {
-    pub const ALL: [(Self, &str, &str); 3] = [
-        (Self::Show, "show", "Show Code"),
-        (Self::Enter, "enter", "Enter Code"),
-        (Self::Nearby, "nearby", "Nearby"),
-    ];
-
-    pub fn read(name: &str) -> Option<Self> {
-        Self::ALL.iter().find(|w| w.1 == name).map(|w| w.0)
-    }
-
-    fn name(self) -> &'static str {
-        Self::ALL.iter().find(|w| w.0 == self).map_or("", |w| w.1)
-    }
-}
-
 /// Connecting with a device of one's own, or with a person. They never mix.
 #[derive(Debug, PartialEq)]
 pub struct Pair {
     pub is_for_person: bool,
-    pub way: Way,
     /// It is for a child who has no account yet: the group, and what the child is called
     pub child: Option<(String, String)>,
-    /// The short code instead of the picture
-    pub is_short: bool,
+    /// The person should then get into a group.
+    pub member: Option<Joining>,
     /// Which question to the service counts. Answers to older ones are for something that nobody wants any more.
     pub turn: u64,
+    /// The code of this device, or what has come of any way to connect
     pub invite: Option<String>,
-    /// That is only so that others nearby find this device while someone looks for them.
-    pub is_window: bool,
-    /// When that began
+    /// That is only so that others nearby find this device in the meantime.
+    pub window: Option<String>,
+    /// The two were asked for, and there is no answer yet.
+    pub is_making: bool,
+    pub is_opening: bool,
+    /// When something was heard of them last
     pub since: i64,
+    /// There can't be a short code, so there is one that is long, with a picture.
+    pub is_long: bool,
+    /// The camera looks for the code of the other device.
+    pub is_scanning: bool,
+    /// The code of another device was entered, or one nearby was chosen.
+    pub is_joining: bool,
     /// It got to where both sides have something to do.
     pub was_met: bool,
     /// What was entered is the text of a guest pass.
     pub is_pass: bool,
-    /// Someone has opened or scanned that, so nobody has entered anything here.
+    /// Someone has opened that, so nobody has entered anything here.
     pub is_link: bool,
     /// This device had no account when it began, so it gets into that of the other side.
     pub is_new: bool,
@@ -73,27 +56,32 @@ pub struct Pair {
     pub is_found: bool,
     pub name: String,
     pub typed: String,
-    /// It was entered or chosen, and there is no answer yet.
+    /// Something was entered, chosen or confirmed, and there is no answer yet.
     pub is_busy: bool,
     pub error: String,
     /// It is only about comparing numbers with someone who is known already.
     pub is_check: bool,
     /// Adults may manage the device of the child.
     pub is_managed: bool,
+    /// What the other device may use here without a question
+    pub allow: Vec<&'static str>,
 }
 
 impl Pair {
-    pub fn new(is_for_person: bool, way: Way) -> Self {
+    pub fn new(is_for_person: bool) -> Self {
         Self {
             is_for_person,
             child: None,
-            is_managed: true,
-            way,
-            is_short: false,
+            member: None,
             turn: 0,
             invite: None,
-            is_window: false,
+            window: None,
+            is_making: false,
+            is_opening: false,
             since: 0,
+            is_long: false,
+            is_scanning: false,
+            is_joining: false,
             was_met: false,
             is_pass: false,
             is_link: false,
@@ -105,6 +93,8 @@ impl Pair {
             is_busy: false,
             error: String::new(),
             is_check: false,
+            is_managed: true,
+            allow: Vec::new(),
         }
     }
 
@@ -123,14 +113,38 @@ impl Pair {
         true
     }
 
-    /// Nobody has got in touch yet with this device, which others can find nearby.
-    pub fn is_looking(&self) -> bool {
-        self.is_window && !self.was_met
+    /// Both sides have something to do or to read now. A code of this device that has ended is no reason to stop, as there
+    /// is a new one.
+    pub fn is_met(&self) -> bool {
+        match &*self.seen {
+            "" | "waiting" => false,
+            "failed" => self.was_met || self.is_joining || self.is_check,
+            _ => true,
+        }
     }
 
-    /// Both sides have something to do or to read now, instead of looking for each other.
-    pub fn is_met(&self) -> bool {
-        !matches!(&*self.seen, "" | "waiting")
+    /// Whether this device shows a code. That of a child only enters one, as adults choose the group.
+    pub fn has_code(&self) -> bool {
+        let is_of_child = self
+            .child
+            .as_ref()
+            .is_some_and(|(group, _)| group.is_empty());
+        !is_of_child && !self.is_link && !self.is_check
+    }
+
+    /// Whether one can enter the code of another device. Adults only show theirs for a child.
+    pub fn has_field(&self) -> bool {
+        let is_for_child = self
+            .child
+            .as_ref()
+            .is_some_and(|(group, _)| !group.is_empty());
+        !is_for_child && !self.is_link && !self.is_check
+    }
+
+    /// Whether someone can say here what the other device may do without a question, which is only for one's own
+    pub fn has_choice(&self, invite: &Invite) -> bool {
+        let is_own = !invite.is_for_person && !invite.is_for_guest && !invite.is_for_child;
+        is_own && !self.is_for_person && self.child.is_none() && !self.is_check && !self.is_pass
     }
 }
 
@@ -142,8 +156,6 @@ pub struct Lost {
     pub message: String,
     pub error: String,
     pub is_busy: bool,
-    /// The last thing has worked.
-    pub is_done: bool,
 }
 
 /// What a guest can be given: the features, and what they are called
@@ -153,19 +165,33 @@ pub const FOR_GUESTS: [(&str, &str, &str); 3] = [
     ("send", "Send files to this device", "Send"),
 ];
 
-/// A code that this device hands out, or that someone has got
-#[derive(Debug, PartialEq)]
-pub struct Handed {
-    /// For help with this device, or else for devices that should be managed by a team
-    pub is_help: bool,
+/// Help with this device
+#[derive(Debug, Default, PartialEq)]
+pub struct Helping {
+    /// For whoever has no account in common with this one
     pub code: String,
-    pub until: Option<i64>,
+    pub error: String,
+    pub is_busy: bool,
 }
 
-/// The name of a new shared group, or of a child
+/// Someone for a shared group
+#[derive(Debug, Default, PartialEq)]
+pub struct Joining {
+    /// Nothing for a family that isn't there yet
+    pub group: String,
+    pub role: String,
+    /// Nothing for someone who isn't known yet
+    pub person: String,
+    /// They should also help with recovery.
+    pub is_trusted: bool,
+    pub error: String,
+    pub is_busy: bool,
+}
+
+/// The name of a child
 #[derive(Debug, Default, PartialEq)]
 pub struct Naming {
-    /// The kind of the group, or the group that the child gets into
+    /// The group that the child gets into
     pub about: String,
     pub name: String,
     pub error: String,
@@ -192,23 +218,20 @@ pub struct Found {
 
 #[derive(Debug, PartialEq)]
 pub enum Sheet {
-    /// Whose devices these are, for a new account, or for the first person that someone connects with
+    /// What others see, before connecting with the first person
     Name {
-        is_for_person: bool,
         name: String,
         error: String,
         is_busy: bool,
     },
-    /// The account is there. That is all, except for the next device.
-    Ready,
-    /// How to get back in to an account whose devices are lost
+    /// How to recover an account whose devices are lost
     BackIn,
     /// The numbers for a trusted person, once they are there
     Digits {
         digits: String,
         error: String,
     },
-    /// Get back in with an address and a password
+    /// Recover it with an address and a password
     SignIn {
         address: String,
         password: Secret,
@@ -258,29 +281,24 @@ pub enum Sheet {
         is_busy: bool,
     },
     Pair(Pair),
-    /// A new shared group. `true` if someone also chooses its kind.
-    Group(Naming, bool),
-    /// Someone for a group: which group, and who, once that was chosen
-    Invite {
-        group: String,
-        person: Option<String>,
+    /// An own device that got in without another one: what it may use here without a question
+    Confirm {
+        device: String,
+        allow: Vec<&'static str>,
         error: String,
         is_busy: bool,
     },
+    Member(Joining),
     Child(Naming),
-    /// Have someone see this screen, or also control it
-    GetHelp {
-        can_control: bool,
-        error: String,
-        is_busy: bool,
-    },
+    GetHelp(Helping),
     /// The code of someone who needs help
     GiveHelp {
         typed: String,
         error: String,
         is_busy: bool,
     },
-    Handed(Handed),
+    /// The code of a team, for devices that it should manage
+    TeamCode(String),
     /// Who may manage this device
     Allow {
         error: String,
@@ -355,42 +373,49 @@ pub fn here() -> Prop {
 }
 
 impl Drawn {
-    pub fn update(&mut self, app: &App, page: &mut Page) {
+    pub fn update(&mut self, app: &Pages, page: &mut Page) {
         let Some(sheet) = &app.sheet else {
             if self.is_there {
-                page.remove("app-window", "sheet");
+                page.remove("app-window", "dp-sheet");
                 *self = Self::default();
             }
             return;
         };
         let look = look(app, sheet);
-        let size = (look.title.clone(), look.height);
+        let has_symbol = symbol(app, sheet).is_some();
+        let size = (
+            look.title.clone(),
+            look.height + if has_symbol { 48 } else { 0 },
+        );
         if !self.is_there {
             self.is_there = true;
-            open(&size, page);
+            open(app, &size, page);
         } else if self.size != size {
             let props = [val("title", &*size.0), val("height", size.1.to_string())];
-            page.patch("app-window", "sheet", &props);
+            page.patch("app-window", "dp-sheet", &props);
         }
         self.size = size;
-        let title = text("sheet-title", &look.title, byo_kit::page::SHEET_TITLE);
-        self.head.update("sheet-head", vec![title], page);
-        self.parts.update("sheet-main", look.parts, page);
+        let mut head = Vec::new();
+        head.extend(symbol(app, sheet).map(sign));
+        let class = "text-base font-semibold text-fg text-center w-full shrink-0 skin-sheet-title";
+        head.push(text("dp-sheet-title", &look.title, class));
+        self.head.update("dp-sheet-head", head, page);
+        self.parts.update("dp-sheet-main", look.parts, page);
         let people = match sheet {
-            Sheet::Allow { .. } | Sheet::Setup { .. } => here(),
+            Sheet::Allow { .. } | Sheet::Setup { .. } | Sheet::Confirm { .. } => here(),
             _ => flag("only-people"),
         };
-        self.sent.patch("view", "sheet-buttons", &[people], page);
+        self.sent.patch("view", "dp-sheet-buttons", &[people], page);
         let buttons = buttons(look.left, look.right);
-        self.buttons.update("sheet-buttons", buttons, page);
+        self.buttons.update("dp-sheet-buttons", buttons, page);
     }
 }
 
-fn open((title, height): &(String, u32), page: &mut Page) {
+fn open(app: &Pages, (title, height): &(String, u32), page: &mut Page) {
     let window = [
         val("title", &**title),
-        val("app-id", APP),
-        val("parent", "w"),
+        val("app-id", app.home.app_id()),
+        val("parent", &*app.window),
         val("width", WIDTH.to_string()),
         val("height", height.to_string()),
         flag("fixed"),
@@ -398,11 +423,11 @@ fn open((title, height): &(String, u32), page: &mut Page) {
         flag("modal"),
     ];
     let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put_with("view", "sheet-body", &body, |page| {
-            page.view("sheet-head", "w-full shrink-0 flex-col", |_| ());
+    page.put_with("app-window", "dp-sheet", &window, |page| {
+        page.put_with("view", "dp-sheet-body", &body, |page| {
+            page.view("dp-sheet-head", "w-full shrink-0 flex-col gap-2", |_| ());
             let outside = "flex-1 min-h-0 -mx-dialog";
-            page.scroll("sheet-main", outside, "flex-col gap-3 px-dialog", |_| ());
+            page.scroll("dp-sheet-main", outside, "flex-col gap-3 px-dialog", |_| ());
             // No other program may agree to anything here.
             let row = [
                 val(
@@ -411,14 +436,14 @@ fn open((title, height): &(String, u32), page: &mut Page) {
                 ),
                 flag("only-people"),
             ];
-            page.put_with("view", "sheet-buttons", &row, |_| ());
+            page.put_with("view", "dp-sheet-buttons", &row, |_| ());
         });
     });
 }
 
 fn buttons(left: Option<Button>, right: Vec<Button>) -> Vec<Part> {
     let button = |(name, label, variant, is_possible): Button| {
-        Part::new("button", format!("sheet-{name}"), |id, page| {
+        Part::new("button", format!("dp-sheet-{name}"), |id, page| {
             let mut props = vec![val("label", label), val("class", "shrink-0")];
             props.extend((!variant.is_empty()).then(|| val("variant", variant)));
             flag_if(&mut props, "disabled", !is_possible);
@@ -427,7 +452,7 @@ fn buttons(left: Option<Button>, right: Vec<Button>) -> Vec<Part> {
     };
     let mut all: Vec<_> = left.into_iter().map(button).collect();
     if !all.is_empty() {
-        all.push(Part::new("view", "sheet-space", |id, page| {
+        all.push(Part::new("view", "dp-sheet-space", |id, page| {
             page.view(id, "flex-1", |_| ());
         }));
     }
@@ -449,7 +474,7 @@ fn text(id: &str, content: &str, class: &str) -> Part {
 
 /// What went wrong, if something did
 fn problem(error: &str) -> Option<Part> {
-    (!error.is_empty()).then(|| text("sheet-error", error, "text-sm text-danger w-full"))
+    (!error.is_empty()).then(|| text("dp-sheet-error", error, "text-sm text-danger w-full"))
 }
 
 /// A field with its label. What is in it stays there, as the app never says anything else about it.
@@ -459,7 +484,7 @@ fn field(name: &str, label: &str, placeholder: &str, is_long: bool) -> Part {
 
 /// `first` is what is in it at first.
 fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: &str) -> Part {
-    Part::new("view", format!("field-{name}"), |id, page| {
+    Part::new("view", format!("dp-field-{name}"), |id, page| {
         page.view(id, "w-full flex-col gap-1", |page| {
             page.text(&format!("{id}-label"), label, "text-sm text-fg-muted");
             let mut props = vec![
@@ -480,7 +505,7 @@ fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: 
             if is_long {
                 props.extend([flag("multiline"), flag("submit"), val("rows", "4")]);
             }
-            page.put("text-field", &format!("in-{name}"), &props);
+            page.put("text-field", &format!("dp-in-{name}"), &props);
         });
     })
 }
@@ -496,17 +521,16 @@ impl Sheet {
             | Self::Code { error, is_busy, .. }
             | Self::Password { error, is_busy, .. }
             | Self::Help { error, is_busy, .. }
-            | Self::Invite { error, is_busy, .. }
-            | Self::GetHelp { error, is_busy, .. }
+            | Self::Confirm { error, is_busy, .. }
             | Self::GiveHelp { error, is_busy, .. }
             | Self::Allow { error, is_busy }
             | Self::Replace { error, is_busy }
             | Self::Guest { error, is_busy, .. }
             | Self::Setup { error, is_busy, .. }
             | Self::Server { error, is_busy, .. } => Some((error, is_busy)),
-            Self::Group(naming, _) | Self::Child(naming) => {
-                Some((&mut naming.error, &mut naming.is_busy))
-            }
+            Self::Child(naming) => Some((&mut naming.error, &mut naming.is_busy)),
+            Self::Member(joining) => Some((&mut joining.error, &mut joining.is_busy)),
+            Self::GetHelp(help) => Some((&mut help.error, &mut help.is_busy)),
             Self::Lost(lost) => Some((&mut lost.error, &mut lost.is_busy)),
             _ => None,
         }
@@ -523,89 +547,117 @@ pub fn is_pass(text: &str) -> bool {
 /// Which field gets the focus when a step begins
 pub fn first_field(sheet: &Sheet) -> &'static str {
     match sheet {
-        Sheet::Name { .. } | Sheet::Group(..) | Sheet::Child(_) => "in-name",
-        Sheet::Kit { .. } => "in-kit",
-        Sheet::SignIn { .. } => "in-address",
-        Sheet::Code { .. } => "in-mail-code",
-        Sheet::Password { .. } => "in-email",
-        Sheet::Help { .. } => "in-digits",
-        Sheet::Contact { .. } => "in-find",
-        Sheet::GiveHelp { .. } => "in-help-code",
-        Sheet::Setup { .. } => "in-setup-code",
-        Sheet::Pair(pair) if pair.is_found => "in-name",
-        Sheet::Pair(pair) if pair.is_link => "sheet-body",
-        Sheet::Pair(pair) if pair.way == Way::Enter && pair.invite.is_none() => "in-code",
-        Sheet::Server { has_one: true, .. } => "in-server",
-        _ => "sheet-body",
+        Sheet::Name { .. } | Sheet::Child(_) => "dp-in-name",
+        Sheet::Kit { .. } => "dp-in-kit",
+        Sheet::SignIn { .. } => "dp-in-address",
+        Sheet::Code { .. } => "dp-in-mail-code",
+        Sheet::Password { .. } => "dp-in-email",
+        Sheet::Help { .. } => "dp-in-digits",
+        Sheet::Contact { .. } => "dp-in-find",
+        Sheet::GiveHelp { .. } => "dp-in-help-code",
+        Sheet::Setup { .. } => "dp-in-setup-code",
+        Sheet::Pair(pair) if pair.is_found => "dp-in-name",
+        Sheet::Pair(pair) if !pair.has_field() || pair.is_met() || pair.is_scanning => {
+            "dp-sheet-body"
+        }
+        Sheet::Pair(_) => "dp-in-code",
+        Sheet::Lost(_) => "dp-in-message",
+        Sheet::Server { has_one: true, .. } => "dp-in-server",
+        _ => "dp-sheet-body",
     }
 }
 
+fn sign(icon: &'static str) -> Part {
+    Part::new("view", "dp-sheet-sign", |id, page| {
+        page.view(id, "w-full flex-row justify-center", |page| {
+            page.any_icon("dp-sheet-icon", icon, 40.0, "text-accent");
+        });
+    })
+}
+
+/// What a sheet is about, as a picture above its title
+fn symbol(app: &Pages, sheet: &Sheet) -> Option<&'static str> {
+    Some(match sheet {
+        Sheet::Name { .. } => PERSON,
+        Sheet::BackIn
+        | Sheet::Digits { .. }
+        | Sheet::SignIn { .. }
+        | Sheet::Approve { .. }
+        | Sheet::Code { .. }
+        | Sheet::Wait { .. }
+        | Sheet::Password { .. }
+        | Sheet::Kit { .. } => RECOVERY,
+        Sheet::Trust | Sheet::Help { .. } | Sheet::Member(_) | Sheet::Child(_) => PEOPLE,
+        Sheet::GetHelp(_) | Sheet::GiveHelp { .. } => HELP,
+        Sheet::Pair(pair) if pair.is_for_person || pair.is_found => PERSON,
+        // The code needs the space.
+        Sheet::Pair(pair) if !pair.is_met() && app.qr.is_some() => return None,
+        Sheet::Pair(_) => DEVICES,
+        Sheet::Confirm { device, .. } | Sheet::Lost(Lost { device, .. }) => {
+            words::icon(app.model.device(device).map_or("", |d| &*d.kind))
+        }
+        _ => return None,
+    })
+}
+
+pub const PERSON: &str = "sf:person.crop.circle fd:avatar-default";
+pub const PEOPLE: &str = "sf:person.2 fd:system-users";
+pub const DEVICES: &str = "sf:laptopcomputer.and.iphone fd:computer-laptop fd:computer";
+const RECOVERY: &str = "sf:key fd:dialog-password";
+const HELP: &str = "sf:lifepreserver fd:help-browser";
+
 const CANCEL: Button = ("cancel", "Cancel", "", true);
 
-fn look(app: &App, sheet: &Sheet) -> Look {
+fn look(app: &Pages, sheet: &Sheet) -> Look {
     match sheet {
         Sheet::Name {
-            is_for_person,
             name,
             error,
             is_busy,
         } => {
             let note = "People you connect with see this name.";
             let mut parts = vec![
-                text("sheet-note", note, NOTE),
+                text("dp-sheet-note", note, NOTE),
                 field("name", "Your name", "Ana Silva", false),
             ];
             parts.extend(problem(error));
             let can = !name.trim().is_empty() && !is_busy;
             Look {
-                title: if *is_for_person {
-                    "Your Name"
-                } else {
-                    "Set Up This Device"
-                }
-                .to_owned(),
+                title: "Your Name".to_owned(),
                 height: 240,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "Continue", "primary", can)],
             }
         }
-        Sheet::Ready => Look {
-            title: "This Device Is Ready".to_owned(),
-            height: 260,
-            parts: vec![
-                sign("sf:checkmark.circle.fill fd:emblem-default"),
-                middle(
-                    "Add your other computers and phones next, to share files, the clipboard, and more with them.",
-                ),
-            ],
-            left: None,
-            right: vec![
-                ("cancel", "Done", "", true),
-                ("add", "Add Device…", "primary", true),
-            ],
-        },
         Sheet::BackIn => {
-            let ways = Part::new("form-group", "back-ways", |id, page| {
+            let own = Part::new("form-group", "dp-back-own", |id, page| {
                 form::card(id, "", page, |page| {
-                    for (name, label, note) in WAYS_BACK {
-                        form::row(&format!("back-{name}"), label, note, page, |page| {
-                            let choose = if name == "password" {
-                                "Sign In…"
-                            } else {
-                                "Choose…"
-                            };
-                            let props = [val("label", choose), val("size", "sm")];
-                            page.put("button", &format!("sheet-back-{name}"), &props);
+                    let title = "If you still have one of your devices";
+                    form::row("dp-back-device", title, "", page, |page| {
+                        let props = [
+                            val("label", "Add Device…"),
+                            val("size", "sm"),
+                            val("variant", "primary"),
+                        ];
+                        page.put("button", "dp-sheet-back-device", &props);
+                    });
+                });
+            });
+            let ways = Part::new("form-group", "dp-back-ways", |id, page| {
+                form::card(id, "", page, |page| {
+                    for (name, label) in WAYS_BACK {
+                        form::row(&format!("dp-back-{name}"), label, "", page, |page| {
+                            let props = [val("label", "Choose…"), val("size", "sm")];
+                            page.put("button", &format!("dp-sheet-back-{name}"), &props);
                         });
                     }
                 });
             });
-            let note = "Without any of these, set up this device as a new one. Files on your devices don’t need the account.";
             Look {
-                title: "Get Back In to Your Account".to_owned(),
-                height: 440,
-                parts: vec![ways, text("sheet-note", note, NOTE)],
+                title: "Recover Account".to_owned(),
+                height: 330,
+                parts: vec![own, ways],
                 left: None,
                 right: vec![CANCEL],
             }
@@ -646,19 +698,19 @@ fn look(app: &App, sheet: &Sheet) -> Look {
             let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
             let has_digits = !digits.is_empty();
             let what =
-                "In Devices on a device that you use already, choose this one below Requests.";
-            let mut parts = vec![text("sheet-note", what, TEXT)];
+                "On a device that you use already, open Devices, and choose this one below Nearby.";
+            let mut parts = vec![text("dp-sheet-note", what, TEXT)];
             match has_digits {
                 true => {
                     let same = "Only agree if both devices show the same numbers:";
-                    parts.push(text("approve-same", same, TEXT));
-                    parts.push(text("approve-digits", &words::digits(digits), class));
+                    parts.push(text("dp-approve-same", same, TEXT));
+                    parts.push(text("dp-approve-digits", &words::digits(digits), class));
                 }
                 false if error.is_empty() => parts.push(middle("Waiting for the other device…")),
                 false => {}
             }
             if *is_confirmed {
-                parts.push(text("pair-busy", "Confirm on the other device.", NOTE));
+                parts.push(text("dp-pair-busy", "Confirm on the other device.", NOTE));
             }
             parts.extend(problem(error));
             let mut right = vec![CANCEL];
@@ -685,7 +737,7 @@ fn look(app: &App, sheet: &Sheet) -> Look {
         } => {
             let note = "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them.";
             let mut parts = vec![
-                text("sheet-note", note, TEXT),
+                text("dp-sheet-note", note, TEXT),
                 field("mail-code", "Code", "482 915", false),
             ];
             parts.extend(problem(error));
@@ -701,9 +753,9 @@ fn look(app: &App, sheet: &Sheet) -> Look {
         Sheet::Wait { until } => {
             let when = format!("You can use your account from {}.", words::at(*until));
             Look {
-                title: "Almost There".to_owned(),
-                height: 280,
-                parts: vec![middle(&when), text("wait-why", WHY_WAIT, NOTE)],
+                title: "Recover Account".to_owned(),
+                height: 220,
+                parts: vec![middle(&when), text("dp-wait-why", WHY_WAIT, NOTE)],
                 left: None,
                 right: vec![("cancel", "Done", "primary", true)],
             }
@@ -719,11 +771,11 @@ fn look(app: &App, sheet: &Sheet) -> Look {
             let old = account.map_or("", |a| &*a.email);
             let note = "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email.";
             let mut parts = vec![
-                text("sheet-note", note, TEXT),
+                text("dp-sheet-note", note, TEXT),
                 field_with("email", "Email address", "ana@example.org", false, old),
                 field("password", "New password", "", false),
                 field("again", "Repeat the password", "", false),
-                text("password-guess", GUESS, NOTE),
+                text("dp-password-guess", GUESS, NOTE),
             ];
             let is_different = !again.0.is_empty() && password != again;
             let is_done = again.0.len() >= password.0.len();
@@ -753,7 +805,7 @@ fn look(app: &App, sheet: &Sheet) -> Look {
         } => {
             let note = "Open the file that you saved, or enter the 24 words that are on the page.";
             let mut parts = vec![
-                text("sheet-note", note, TEXT),
+                text("dp-sheet-note", note, TEXT),
                 field("kit", "Words", "", true),
             ];
             parts.extend(problem(error));
@@ -763,30 +815,27 @@ fn look(app: &App, sheet: &Sheet) -> Look {
                 height: 330,
                 parts,
                 left: Some(("open", "Open File…", "", !is_busy)),
-                right: vec![CANCEL, ("next", "Get Back In", "primary", can)],
+                right: vec![CANCEL, ("next", "Recover Account", "primary", can)],
             }
         }
         Sheet::Trust => look_of_trust(app),
-        Sheet::Group(naming, has_kinds) => look_of_group(naming, *has_kinds),
-        Sheet::Invite {
-            group,
-            person,
+        Sheet::Confirm {
+            device,
+            allow,
             error,
             is_busy,
-        } => look_of_invite(app, group, person.as_deref(), error, *is_busy),
+        } => look_of_confirm(app, device, allow, error, *is_busy),
+        Sheet::Member(joining) => look_of_member(app, joining),
         Sheet::Child(naming) => {
-            let note =
-                "The child gets an account of their own. Have the new device in front of you.";
-            let more = "Adults in your family decide who the child gets to know. The child sees all of that in Devices, and nobody can secretly watch them.";
+            let note = "The name that your family sees. Have the child’s device in front of you.";
             let mut parts = vec![
-                text("sheet-note", note, TEXT),
+                text("dp-sheet-note", note, TEXT),
                 field("name", "Name of the child", "Ben", false),
-                text("child-more", more, NOTE),
             ];
             parts.extend(problem(&naming.error));
             Look {
-                title: "Set Up a Child’s Device".to_owned(),
-                height: 330,
+                title: "Child’s Name".to_owned(),
+                height: 250,
                 parts,
                 left: None,
                 right: vec![
@@ -808,12 +857,12 @@ fn look(app: &App, sheet: &Sheet) -> Look {
         } => {
             let name = app.model.person(person).map_or("", |p| &*p.name);
             let call = format!(
-                "Someone wants to get back in to the account of “{name}”. Call them on a number that you know, or meet them."
+                "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
             );
-            let sure = "Only continue if you’re sure that it’s them. Messages can be from someone else, who could take over the account.";
+            let sure = "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account.";
             let mut parts = vec![
-                text("sheet-note", &call, TEXT),
-                text("help-sure", sure, TEXT),
+                text("dp-sheet-note", &call, TEXT),
+                text("dp-help-sure", sure, TEXT),
                 field(
                     "digits",
                     "The six digits that they tell you",
@@ -832,17 +881,13 @@ fn look(app: &App, sheet: &Sheet) -> Look {
             }
         }
         Sheet::Pair(pair) => look_of_pair(app, pair),
-        Sheet::GetHelp {
-            can_control,
-            error,
-            is_busy,
-        } => look_of_help(app, *can_control, error, *is_busy),
+        Sheet::GetHelp(help) => look_of_help(app, help),
         Sheet::GiveHelp {
             typed,
             error,
             is_busy,
         } => {
-            let note = "The other person chooses Get Help… in Devices, and tells you the code. You see their screen once they have agreed.";
+            let note = "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed.";
             look_of_code(
                 "Help Someone",
                 note,
@@ -869,7 +914,7 @@ fn look(app: &App, sheet: &Sheet) -> Look {
                 *is_busy,
             )
         }
-        Sheet::Handed(handed) => look_of_handed(app, handed),
+        Sheet::TeamCode(code) => look_of_team_code(code),
         Sheet::Allow { error, is_busy } => look_of_allow(app, error, *is_busy),
         Sheet::Outcomes(task, all) => look_of_outcomes(task, all),
         Sheet::Replace { error, is_busy } => look_of_replace(app, error, *is_busy),
@@ -887,7 +932,7 @@ fn look(app: &App, sheet: &Sheet) -> Look {
             error,
             is_busy,
         } => {
-            let choices = Part::new("radio-group", "server-kind", |id, page| {
+            let choices = Part::new("radio-group", "dp-server-kind", |id, page| {
                 let value = if *has_one { "server" } else { "local" };
                 let props = [
                     val("options", "local=Local network only\nserver=Use a server"),
@@ -902,10 +947,11 @@ fn look(app: &App, sheet: &Sheet) -> Look {
                 }
                 true => {
                     "Your devices also find each other elsewhere. The server sees their network addresses, which of them \
-                     connect, when, and how much they send. It can’t read what they send, or add a device."
+                     connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever \
+                     runs it guesses a password that you have set for your account."
                 }
             };
-            let mut parts = vec![choices, text("sheet-note", note, NOTE)];
+            let mut parts = vec![choices, text("dp-sheet-note", note, NOTE)];
             if *has_one {
                 let hint = "devices.example.org";
                 parts.push(field("server", "Address of the server", hint, false));
@@ -923,27 +969,27 @@ fn look(app: &App, sheet: &Sheet) -> Look {
         Sheet::Contact { found, typed, .. } => {
             let note = "The name and photo of the contact are shown for this person. It doesn’t change what they can do.";
             let mut parts = vec![
-                text("sheet-note", note, NOTE),
+                text("dp-sheet-note", note, NOTE),
                 field("find", "Contact", "Name", false),
             ];
             parts.extend(found.iter().enumerate().map(|(i, found)| {
-                Part::new("form-group", format!("found-{i}"), |id, page| {
+                Part::new("form-group", format!("dp-found-{i}"), |id, page| {
                     form::card(id, "", page, |page| {
                         form::row(
-                            &format!("found-{i}"),
+                            &format!("dp-found-{i}"),
                             &found.name,
                             &found.detail,
                             page,
                             |page| {
                                 let props = [val("label", "Choose"), val("size", "sm")];
-                                page.put("button", &format!("choose-{i}"), &props);
+                                page.put("button", &format!("dp-choose-{i}"), &props);
                             },
                         );
                     });
                 })
             }));
             if found.is_empty() && !typed.trim().is_empty() {
-                parts.push(text("sheet-none", "No contacts found", NOTE));
+                parts.push(text("dp-sheet-none", "No contacts found", NOTE));
             }
             Look {
                 title: "Choose Contact".to_owned(),
@@ -959,47 +1005,30 @@ fn look(app: &App, sheet: &Sheet) -> Look {
 /// Whoever chooses this way has to know what it relies on.
 pub const GUESS: &str = "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else.";
 
-pub const WHY_WAIT: &str = "One of your devices was online in the last 30 days, so this takes a day. All of them are told, and can refuse it if it isn’t you.";
+pub const WHY_WAIT: &str = "Your other devices are told, and can refuse this until then.";
 
-const WAYS_BACK: [(&str, &str, &str); 4] = [
-    (
-        "password",
-        "With Email and Password",
-        "If you have set a password for your account",
-    ),
-    (
-        "device",
-        "With Another Device",
-        "If you still have one of your devices",
-    ),
-    (
-        "person",
-        "With a Trusted Person",
-        "If you have chosen someone who can help you",
-    ),
-    (
-        "kit",
-        "With a Recovery Kit",
-        "If you have printed or saved one",
-    ),
+const WAYS_BACK: [(&str, &str); 3] = [
+    ("person", "Trusted person"),
+    ("password", "Email and password"),
+    ("kit", "Recovery Kit"),
 ];
 
 /// What someone tells a trusted person
 fn look_of_digits(digits: &str, error: &str) -> Look {
     let mut parts = Vec::new();
     if !digits.is_empty() {
-        let what = "Call a person that you have chosen for this, or meet them, and tell them these numbers. They choose you in Devices, and then Person > Help Get Back In….";
+        let what = "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you.";
         let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
-        let long = "If two people help, this device is added right away. If only one does, it can take 3 days. Your other devices are told, and can refuse it.";
-        parts.push(text("sheet-note", what, TEXT));
-        parts.push(text("back-digits", &words::digits(digits), class));
-        parts.push(text("back-long", long, NOTE));
+        let long = "If two people help, this device is added right away. If only one does, you may have to wait. Your other devices are told, and can refuse it.";
+        parts.push(text("dp-sheet-note", what, TEXT));
+        parts.push(text("dp-back-digits", &words::digits(digits), class));
+        parts.push(text("dp-back-long", long, NOTE));
     } else if error.is_empty() {
         parts.push(middle("One moment…"));
     }
     parts.extend(problem(error));
     Look {
-        title: "With a Trusted Person".to_owned(),
+        title: "Trusted Person".to_owned(),
         height: 340,
         parts,
         left: None,
@@ -1007,26 +1036,26 @@ fn look_of_digits(digits: &str, error: &str) -> Look {
     }
 }
 
-fn look_of_trust(app: &App) -> Look {
+fn look_of_trust(app: &Pages) -> Look {
     let can = "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account.";
     // Whoever chooses has to know this.
-    let could = "Two of them together, or one of them and whoever runs your server, could take over your account while all of your devices are off. Choose people that you trust.";
+    let could = "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust.";
     let mut parts = vec![
-        text("sheet-note", can, TEXT),
-        text("trust-could", could, NOTE),
+        text("dp-sheet-note", can, TEXT),
+        text("dp-trust-could", could, NOTE),
     ];
     let mut people: Vec<_> = app.model.could_be_trusted();
     // Most will choose one of these. The place in this list is what the buttons mean.
     people.sort_by_key(|p| app.model.adult_in(&p.id).is_none());
     if people.is_empty() {
         parts.push(text(
-            "trust-none",
+            "dp-trust-none",
             "Add a person to choose them here.",
             TEXT,
         ));
     } else {
         parts.push(choices(
-            "trust-people",
+            "dp-trust-people",
             "People",
             flag("only-people"),
             |page| {
@@ -1038,9 +1067,9 @@ fn look_of_trust(app: &App) -> Look {
                         None => String::new(),
                     };
                     let note = &*note;
-                    form::row(&format!("trust-{i}"), &person.name, note, page, |page| {
+                    form::row(&format!("dp-trust-{i}"), &person.name, note, page, |page| {
                         let props = [val("label", "Choose"), val("size", "sm")];
-                        page.put("button", &format!("trust-{i}"), &props);
+                        page.put("button", &format!("dp-trust-{i}"), &props);
                     });
                 }
             },
@@ -1055,129 +1084,100 @@ fn look_of_trust(app: &App) -> Look {
     }
 }
 
-fn look_of_group(naming: &Naming, has_kinds: bool) -> Look {
-    let kind = family::word(&naming.about);
+/// Who else can be in a group, and as what. Organizers are chosen on the page of the group, once someone is in it.
+pub fn roles_for(app: &Pages, group: &str) -> Vec<&'static family::Role> {
+    let group = app.model.group(group);
+    let kind = group.map_or("family", |g| &*g.kind);
+    let is_organizer = group.is_none_or(|g| g.is_organizer());
+    let all = family::roles(kind).iter().rev();
+    let mut all: Vec<_> = all
+        .filter(|r| r.name != "organizer")
+        // Others can only invite adults.
+        .filter(|r| is_organizer || r.name == "adult")
+        .collect();
+    all.sort_by_key(|r| matches!(r.name, "child" | "administrator"));
+    all
+}
+
+fn look_of_member(app: &Pages, joining: &Joining) -> Look {
+    let kind = app
+        .model
+        .group(&joining.group)
+        .map_or("family", |g| &*g.kind);
+    let roles = roles_for(app, &joining.group);
+    let is_child = joining.role == "child";
     let mut parts = Vec::new();
-    if has_kinds {
-        let value = naming.about.clone();
-        parts.push(Part::new("segmented", "group-kind", |id, page| {
-            let options = family::KINDS.map(|(name, label)| format!("{name}={label}"));
+    if roles.len() > 1 {
+        parts.push(Part::new("segmented", "dp-member-role", |id, page| {
+            let options: Vec<_> = roles
+                .iter()
+                .map(|r| format!("{}={}", r.name, r.label))
+                .collect();
             let props = [
                 val("options", options.join("\n")),
-                val("value", value),
+                val("value", &*joining.role),
                 val("events", "change"),
                 val("class", "self-center"),
             ];
             page.put("segmented", id, &props);
         }));
     }
-    let note = format!(
-        "Everyone in the {kind} sees the same members. You’re its organizer, and invite the others next."
-    );
-    let own = "What the others can do on your devices is still up to you.";
-    parts.extend([
-        text("sheet-note", &note, TEXT),
-        field(
-            "name",
-            "Name",
-            if kind == "family" { "Lee" } else { "" },
-            false,
-        ),
-        text("group-own", own, NOTE),
-    ]);
-    parts.extend(problem(&naming.error));
-    let can = !naming.name.trim().is_empty() && !naming.is_busy;
+    if let Some(role) = family::role(&joining.role) {
+        parts.push(text("dp-sheet-note", role.note, NOTE));
+    }
+    let people = app.model.could_join(&joining.group);
+    if !people.is_empty() {
+        parts.push(Part::new("radio-group", "dp-member-who", |id, page| {
+            // Names are from others, so only their places are values.
+            let mut options = String::new();
+            let mut value = "new".to_owned();
+            for (i, person) in people.iter().enumerate() {
+                options += &format!("{i}={}\n", person.name);
+                if person.id == joining.person {
+                    value = i.to_string();
+                }
+            }
+            options += match is_child {
+                true => "new=A child without an account",
+                false => "new=Someone else",
+            };
+            let props = [
+                val("options", options),
+                val("value", value),
+                val("events", "change"),
+            ];
+            page.put("radio-group", id, &props);
+        }));
+    }
+    let can_help = !is_child && kind != "team";
+    if can_help {
+        parts.push(Part::new("view", "dp-member-trust", |id, page| {
+            let props = [
+                val("class", "w-full shrink-0 flex-col gap-1"),
+                flag("only-people"),
+            ];
+            page.put_with("view", id, &props, |page| {
+                let mut props = vec![val("label", "Can help me recover my account")];
+                flag_if(&mut props, "checked", joining.is_trusted);
+                page.put("checkbox", "dp-member-trusted", &props);
+                let note = "Two trusted people together, or one and whoever runs your server, can recover your account.";
+                page.text("dp-member-trust-note", note, NOTE);
+            });
+        }));
+    }
+    parts.extend(problem(&joining.error));
+    let rows = people.len().min(5) as u32;
     Look {
-        title: match has_kinds {
-            true => "New Shared Group".to_owned(),
-            false => "Set Up Family".to_owned(),
-        },
-        height: if has_kinds { 340 } else { 300 },
+        title: "Add Member".to_owned(),
+        height: 230 + 26 * rows + if can_help { 70 } else { 0 },
         parts,
         left: None,
-        right: vec![CANCEL, ("next", "Continue", "primary", can)],
-    }
-}
-
-/// First who, then as what. A group that isn't there yet has just been made by whoever sees this.
-/// The buttons for the second step do it at once, as each says what it means.
-fn look_of_invite(
-    app: &App,
-    group: &str,
-    person: Option<&str>,
-    error: &str,
-    is_busy: bool,
-) -> Look {
-    let kind = app.model.group(group).map_or("family", |g| &*g.kind);
-    let person = person.and_then(|id| app.model.person(id));
-    let mut parts = Vec::new();
-    if let Some(person) = person {
-        let note = format!("Invite “{}” as:", person.name);
-        parts.push(text("sheet-note", &note, TEXT));
-        let is_organizer = app.model.group(group).is_none_or(|g| g.is_organizer());
-        parts.push(choices("invite-roles", "", flag("only-people"), |page| {
-            // Others can only invite adults.
-            let roles = family::roles(kind).iter();
-            for role in roles.filter(|r| is_organizer || r.name == "adult") {
-                form::row(
-                    &format!("as-{}", role.name),
-                    role.label,
-                    role.note,
-                    page,
-                    |page| {
-                        let mut props = vec![val("label", "Invite"), val("size", "sm")];
-                        flag_if(&mut props, "disabled", is_busy);
-                        page.put("button", &format!("sheet-as-{}", role.name), &props);
-                    },
-                );
-            }
-        }));
-        let note = "They have to accept this first. Everyone in it sees who else is.";
-        parts.push(text("invite-note", note, NOTE));
-    } else {
-        let people = app.model.could_join(group);
-        if people.is_empty() {
-            let note = "Everyone that you know is in it already. Add someone else first, then invite them.";
-            parts.push(text("sheet-note", note, TEXT));
-        } else {
-            parts.push(Part::new("form-group", "invite-people", |id, page| {
-                form::card(id, "People", page, |page| {
-                    for (i, person) in people.iter().enumerate() {
-                        form::row(&format!("pick-{i}"), &person.name, "", page, |page| {
-                            let props = [val("label", "Choose"), val("size", "sm")];
-                            page.put("button", &format!("pick-{i}"), &props);
-                        });
-                    }
-                });
-            }));
-        }
-        let is_organizer = app.model.group(group).is_none_or(|g| g.is_organizer());
-        if is_organizer && family::roles(kind).iter().any(|r| r.name == "child") {
-            parts.push(Part::new("form-group", "invite-child", |id, page| {
-                form::card(id, "", page, |page| {
-                    let title = "A child without an account";
-                    form::row("child-device", title, "", page, |page| {
-                        let props = [val("label", "Set Up a Child’s Device…"), val("size", "sm")];
-                        page.put("button", "sheet-child", &props);
-                    });
-                });
-            }));
-        }
-    }
-    parts.extend(problem(error));
-    Look {
-        title: format!("Invite to {}", family::title(kind)),
-        height: 400,
-        parts,
-        left: person
-            .is_none()
-            .then_some(("person", "Add Person…", "", true)),
-        right: vec![CANCEL],
+        right: vec![CANCEL, ("next", "Continue", "primary", !joining.is_busy)],
     }
 }
 
 /// Those who could help with this device. Their places are what the buttons mean.
-pub fn helpers(app: &App) -> Vec<&Person> {
+pub fn helpers(app: &Pages) -> Vec<&Person> {
     app.model
         .people
         .iter()
@@ -1185,42 +1185,49 @@ pub fn helpers(app: &App) -> Vec<&Person> {
         .collect()
 }
 
-fn look_of_help(app: &App, can_control: bool, error: &str, is_busy: bool) -> Look {
-    let kinds = Part::new("segmented", "help-kind", |id, page| {
-        let props = [
-            val("options", "see=See My Screen\ncontrol=See and Control"),
-            val("value", if can_control { "control" } else { "see" }),
-            val("events", "change"),
-            val("class", "self-center"),
-        ];
-        page.put("segmented", id, &props);
-    });
-    let note = "Close what the other person shouldn’t see. You can stop at any time, and are asked again before they can make administrator changes.";
-    let warning = "Nobody from a bank, a store, or a software company calls to ask for this.";
-    let mut parts = vec![
-        kinds,
-        text("sheet-note", note, TEXT),
-        text("help-warning", warning, TEXT),
-    ];
+fn look_of_help(app: &Pages, help: &Helping) -> Look {
+    let warning = "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this.";
+    let note = "They go to Settings > General > Help and Management, and choose Help Someone.";
+    let mut parts = vec![text("dp-sheet-note", warning, TEXT)];
+    if help.code.is_empty() {
+        if help.error.is_empty() {
+            parts.push(middle("Creating a code…"));
+        }
+    } else {
+        let class = "text-2xl font-semibold text-fg text-center w-full py-3";
+        parts.push(text("dp-help-code", &help.code, class));
+        parts.push(text("dp-help-how", note, NOTE));
+    }
     let people = helpers(app);
     if !people.is_empty() {
-        parts.push(choices("helpers", "People", flag("only-people"), |page| {
-            for (i, person) in people.iter().enumerate() {
-                let note = if person.is_verified { "Verified" } else { "" };
-                form::row(&format!("helper-{i}"), &person.name, note, page, |page| {
-                    let mut props = vec![val("label", "Ask"), val("size", "sm")];
-                    flag_if(&mut props, "disabled", is_busy);
-                    page.put("button", &format!("helper-{i}"), &props);
-                });
-            }
-        }));
+        parts.push(choices(
+            "dp-helpers",
+            "Or ask",
+            flag("only-people"),
+            |page| {
+                for (i, person) in people.iter().enumerate() {
+                    let note = if person.is_verified { "Verified" } else { "" };
+                    form::row(
+                        &format!("dp-helper-{i}"),
+                        &person.name,
+                        note,
+                        page,
+                        |page| {
+                            let mut props = vec![val("label", "Ask"), val("size", "sm")];
+                            flag_if(&mut props, "disabled", help.is_busy);
+                            page.put("button", &format!("dp-helper-{i}"), &props);
+                        },
+                    );
+                }
+            },
+        ));
     }
-    parts.extend(problem(error));
+    parts.extend(problem(&help.error));
     Look {
         title: "Get Help".to_owned(),
-        height: 430,
+        height: 300 + 44 * people.len().min(4) as u32,
         parts,
-        left: Some(("help-code", "Show Short Code", "", !is_busy)),
+        left: None,
         right: vec![CANCEL],
     }
 }
@@ -1235,7 +1242,7 @@ fn look_of_code(
     is_busy: bool,
 ) -> Look {
     let mut parts = vec![
-        text("sheet-note", note, TEXT),
+        text("dp-sheet-note", note, TEXT),
         field(name, "Code", "7421-guitar-orbit", false),
     ];
     parts.extend(problem(error));
@@ -1249,45 +1256,23 @@ fn look_of_code(
     }
 }
 
-fn look_of_handed(app: &App, handed: &Handed) -> Look {
-    let (title, note) = match handed.is_help {
-        true => (
-            "Get Help",
-            "The person who helps you chooses Help Someone… in Devices, and enters this code. Only give it to someone you know.",
-        ),
-        false => (
-            "Setup Code",
-            "On the device, open Devices, choose Management and Enter Setup Code…. Your team’s administrators can then manage it.",
-        ),
-    };
+fn look_of_team_code(code: &str) -> Look {
+    let note = "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device.";
     let class = "text-2xl font-semibold text-fg text-center w-full py-4";
-    let mut parts = vec![
-        text("sheet-note", note, TEXT),
-        text("handed-code", &handed.code, class),
-    ];
-    parts.extend(handed.until.map(|until| {
-        let left = until.saturating_sub(app.now);
-        let note = match left > 0 {
-            true => format!("Expires in {}", formats::clock(left.unsigned_abs())),
-            false => "This code has expired.".to_owned(),
-        };
-        text(
-            "handed-until",
-            &note,
-            "text-sm text-fg-muted text-center w-full",
-        )
-    }));
     Look {
-        title: title.to_owned(),
-        height: 290,
-        parts,
+        title: "Setup Code".to_owned(),
+        height: 260,
+        parts: vec![
+            text("dp-sheet-note", note, TEXT),
+            text("dp-team-code", code, class),
+        ],
         left: None,
         right: vec![("cancel", "Done", "primary", true)],
     }
 }
 
 /// Who could manage this device: as a grant has it, what they are called, and what they are. Their places are what the buttons mean.
-pub fn managers(app: &App) -> Vec<(String, String, &'static str)> {
+pub fn managers(app: &Pages) -> Vec<(String, String, &'static str)> {
     let model = &app.model;
     let is_new = |to: &String| model.managers.iter().all(|m| m.to != *to);
     let own = model.devices.iter().filter(|d| {
@@ -1326,23 +1311,23 @@ pub fn managers(app: &App) -> Vec<(String, String, &'static str)> {
         .collect()
 }
 
-fn look_of_allow(app: &App, error: &str, is_busy: bool) -> Look {
+fn look_of_allow(app: &Pages, error: &str, is_busy: bool) -> Look {
     let note = "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time.";
-    let mut parts = vec![text("sheet-note", note, TEXT)];
+    let mut parts = vec![text("dp-sheet-note", note, TEXT)];
     let all = managers(app);
     if all.is_empty() {
         parts.push(text(
-            "managers-none",
+            "dp-managers-none",
             "Add a person or another device first.",
             NOTE,
         ));
     } else {
-        parts.push(choices("managers-new", "", here(), |page| {
+        parts.push(choices("dp-managers-new", "", here(), |page| {
             for (i, (_, name, what)) in all.iter().enumerate() {
-                form::row(&format!("manager-{i}"), name, what, page, |page| {
+                form::row(&format!("dp-manager-{i}"), name, what, page, |page| {
                     let mut props = vec![val("label", "Allow"), val("size", "sm")];
                     flag_if(&mut props, "disabled", is_busy);
-                    page.put("button", &format!("manager-{i}"), &props);
+                    page.put("button", &format!("dp-manager-{i}"), &props);
                 });
             }
         }));
@@ -1358,24 +1343,24 @@ fn look_of_allow(app: &App, error: &str, is_busy: bool) -> Look {
 }
 
 /// Devices whose place this one can take, in the order of the buttons
-pub fn old_devices(app: &App) -> Vec<&Device> {
+pub fn old_devices(app: &Pages) -> Vec<&Device> {
     let is_old = |d: &&Device| d.is_own && !d.is_this && !d.is_shared && !d.is_unconfirmed;
     app.model.devices.iter().filter(is_old).collect()
 }
 
-fn look_of_replace(app: &App, error: &str, is_busy: bool) -> Look {
+fn look_of_replace(app: &Pages, error: &str, is_busy: bool) -> Look {
     let note = "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again.";
     let mut parts = vec![
-        text("sheet-note", note, TEXT),
+        text("dp-sheet-note", note, TEXT),
         choices(
-            "old-devices",
+            "dp-old-devices",
             "Which one does this device replace?",
             flag("only-people"),
             |page| {
                 for (i, device) in old_devices(app).iter().enumerate() {
                     let (icon, state) = (words::icon(&device.kind), words::state(device, app.now));
                     form::row_with_icon(
-                        &format!("old-{i}"),
+                        &format!("dp-old-{i}"),
                         icon,
                         &device.name,
                         &state,
@@ -1383,7 +1368,7 @@ fn look_of_replace(app: &App, error: &str, is_busy: bool) -> Look {
                         |page| {
                             let mut props = vec![val("label", "Replace…"), val("size", "sm")];
                             flag_if(&mut props, "disabled", is_busy);
-                            page.put("button", &format!("old-{i}"), &props);
+                            page.put("button", &format!("dp-old-{i}"), &props);
                         },
                     );
                 }
@@ -1400,80 +1385,50 @@ fn look_of_replace(app: &App, error: &str, is_busy: bool) -> Look {
     }
 }
 
-fn look_of_lost(app: &App, lost: &Lost) -> Look {
+fn look_of_lost(app: &Pages, lost: &Lost) -> Look {
     let device = app.model.device(&lost.device);
     let is_online = device.is_some_and(|d| d.state == State::Online);
     let title = device.map_or("Lost Device".to_owned(), |d| format!("Lost “{}”", d.name));
-    let note = match is_online {
-        true => "It is online.",
-        false => "It isn’t online. What you choose is done as soon as it is.",
-    };
-    let ways = vec![
-        ("ring", "Ring", "", "Ring"),
-        (
-            "lock",
-            "Lock",
-            "It shows your message until someone unlocks it.",
-            "Lock",
-        ),
-        (
-            "sign-out",
-            "Sign out",
-            "It can’t connect to your devices any more, and loses everything that is synchronized.",
-            "Sign Out…",
-        ),
-    ];
-    let mut parts = vec![
-        text("sheet-note", note, TEXT),
-        field(
-            "message",
-            "Message for whoever finds it",
-            "Please call 555 0123",
-            false,
-        ),
-        choices("lost-ways", "", flag("only-people"), |page| {
-            for (name, label, note, button) in ways {
-                form::row(&format!("lost-{name}"), label, note, page, |page| {
-                    let mut props = vec![val("label", button), val("size", "sm")];
-                    flag_if(&mut props, "disabled", lost.is_busy);
-                    page.put("button", &format!("sheet-lost-{name}"), &props);
-                });
-            }
-        }),
-    ];
-    if lost.is_done {
-        let done = if is_online {
-            "Done"
-        } else {
-            "This is done as soon as the device is online."
-        };
-        parts.push(text("lost-done", done, NOTE));
+    let mut parts = vec![field(
+        "message",
+        "Message on its lock screen",
+        "Phone number or message",
+        false,
+    )];
+    if !is_online {
+        let note = "It isn’t online, and is locked as soon as it is.";
+        parts.push(text("dp-sheet-note", note, NOTE));
     }
     parts.extend(problem(&lost.error));
     Look {
         title,
-        height: 470,
+        height: 230,
         parts,
-        left: None,
-        right: vec![("cancel", "Done", "primary", true)],
+        left: Some((
+            "lost-remove",
+            "Remove from Account…",
+            "ghost",
+            !lost.is_busy,
+        )),
+        right: vec![CANCEL, ("next", "Lock", "primary", !lost.is_busy)],
     }
 }
 
 fn look_of_guest(features: &[&str], is_tomorrow: bool, error: &str, is_busy: bool) -> Look {
     let note = "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts.";
-    let can = choices("guest", "", flag("only-people"), |page| {
+    let can = choices("dp-guest", "", flag("only-people"), |page| {
         for (name, label, _) in FOR_GUESTS {
-            form::row(&format!("guest-{name}"), label, "", page, |page| {
-                form::switch(&format!("guest-{name}"), features.contains(&name), page);
+            form::row(&format!("dp-guest-{name}"), label, "", page, |page| {
+                form::switch(&format!("dp-guest-{name}"), features.contains(&name), page);
             });
         }
-        form::row("guest-until", "Valid until", "", page, |page| {
+        form::row("dp-guest-until", "Valid until", "", page, |page| {
             let value = if is_tomorrow { "tomorrow" } else { "today" };
             let options = "today=End of today\ntomorrow=End of tomorrow";
-            form::select_as_wide("guest-until", options, value, "w-48", page);
+            form::select_as_wide("dp-guest-until", options, value, "w-48", page);
         });
     });
-    let mut parts = vec![text("sheet-note", note, TEXT), can];
+    let mut parts = vec![text("dp-sheet-note", note, TEXT), can];
     parts.extend(problem(error));
     let can = !features.is_empty() && !is_busy;
     Look {
@@ -1496,14 +1451,15 @@ pub fn names_of(features: &[String]) -> String {
     all.join(", ")
 }
 
-fn look_of_pass(app: &App, invite: &str) -> Look {
+fn look_of_pass(app: &Pages, invite: &str) -> Look {
     let invite = app.model.invite(invite).filter(|i| i.is_for_guest);
-    let note =
-        "The guest scans this code, or enters its text in Devices. Everyone who has it can use it.";
-    let mut parts = vec![text("sheet-note", note, TEXT)];
-    match invite {
-        Some(invite) => parts.extend(code(app, invite, false)),
-        None => parts.push(middle("Creating a code…")),
+    let note = "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it.";
+    let mut parts = vec![text("dp-sheet-note", note, TEXT)];
+    parts.extend(code(app, invite));
+    if let Some(until) = invite.and_then(|i| i.until) {
+        let class = "text-sm text-fg-muted text-center w-full";
+        let until = format!("Valid until {}", words::at(until));
+        parts.push(text("dp-pass-until", &until, class));
     }
     Look {
         title: "Guest Pass".to_owned(),
@@ -1524,7 +1480,7 @@ fn look_of_pass(app: &App, invite: &str) -> Look {
 
 fn look_of_outcomes(task: &Task, all: &[Outcome]) -> Look {
     let parts = all.iter().enumerate().map(|(i, outcome)| {
-        Part::new("view", format!("outcome-{i}"), |id, page| {
+        Part::new("view", format!("dp-outcome-{i}"), |id, page| {
             page.view(id, "w-full shrink-0 flex-col gap-1", |page| {
                 page.text(
                     &format!("{id}-name"),
@@ -1568,66 +1524,72 @@ pub fn six_digits(typed: &str) -> Option<String> {
 
 // -- Connecting --------------------------------------------------------------------------------
 
-/// What there is to say about a code of this device, or what to do with that of the other one
+/// What another own device can use here without a question, if someone says so while adding it: the feature, and how it
+/// is called. The page of the device has switches for the same.
+pub const MAY: [(&str, &str); 3] = [
+    ("shell", "Use files, apps and the terminal"),
+    ("screen", "See this screen"),
+    ("control", "Control this device"),
+];
+
+/// Nothing is checked at first. `name` is what the other device is called.
+fn without_asking(name: &str, allow: &[&'static str]) -> Part {
+    let title = format!("Without asking, {name} can:");
+    let allow = allow.to_vec();
+    Part::new("view", "dp-may", move |id, page| {
+        // No other program may allow anything here.
+        let props = [
+            val("class", "w-full shrink-0 flex-col gap-2"),
+            flag("only-people"),
+        ];
+        page.put_with("view", id, &props, |page| {
+            page.text("dp-may-title", &title, TEXT);
+            for (feature, label) in MAY {
+                let mut props = vec![val("label", label)];
+                flag_if(&mut props, "checked", allow.contains(&feature));
+                page.put("checkbox", &format!("dp-may-{feature}"), &props);
+            }
+            page.text(
+                "dp-may-later",
+                "You can change this later in Devices.",
+                NOTE,
+            );
+        });
+    })
+}
+
+/// Where to go on the other device, so that it has the same sheet
 fn hint(pair: &Pair) -> &'static str {
-    // That of a child makes an account by itself, long before anything is done.
-    let has_account = !pair.is_new;
-    if pair.child.is_some() {
-        return match (has_account, pair.way) {
-            (true, Way::Nearby) => {
-                "The child’s device has to be in the same network, with Devices open at “Set Up a Child’s Device”."
-            }
-            (true, _) => {
-                "On the child’s device, open Devices, choose “Set Up a Child’s Device”, and use this code."
-            }
-            (false, Way::Nearby) => {
-                "An adult of the family has to be in the same network, with Devices open at “Set Up a Child’s Device”."
-            }
-            (false, _) => {
-                "An adult of the family gets the code in Devices, with Invite and “Set Up a Child’s Device”. \
-                 Adults then decide who the child gets to know. The child can always see that."
-            }
-        };
-    }
-    match (pair.is_for_person, has_account, pair.way) {
-        (true, _, Way::Show) => {
-            "In Devices on their computer or phone, the other person chooses “Add Person”, and enters this code. \
-             Only give it to them."
+    match (&pair.child, pair.is_for_person, pair.is_new) {
+        (Some(_), _, false) => {
+            "On your child’s device, go to Settings > Set Up Account, and choose Add Device and For a Child. \
+             Then enter this code there."
         }
-        (true, _, Way::Enter) => {
-            "Enter the code that the other person sees in Devices, or their address, such as ana@example.org."
+        (Some(_), ..) => {
+            "An adult of your family opens Settings, chooses Family and Add Member…, and gets a code for this device."
         }
-        (true, _, Way::Nearby) => {
-            "The other person has to be in the same network, with Devices open at “Add Person” and “Nearby”, or “Visible to Everyone” turned on."
+        (None, true, _) => {
+            "The other person goes to Settings > People and Groups on their device, and chooses Add Person. \
+             Enter or scan the code of one device on the other. Only give it to them."
         }
-        (false, true, Way::Show) => {
-            "On your other device, open Devices, choose “Connect a Device”, and enter this code. \
-             Never give it to anyone else."
+        (None, false, true) => {
+            "On your other device, open Devices and choose Add Device. Then enter or scan the code of one device on the other."
         }
-        (false, true, Way::Enter) => {
-            "Enter the code that your other device shows. Never enter one that someone has sent you."
-        }
-        (false, false, Way::Show) => {
-            "On your other device, open Devices, choose “Connect a Device” or “Add Device”, and enter this code."
-        }
-        (false, false, Way::Enter) => {
-            "On your other device, open Devices, choose “Connect a Device” or “Add Device”, and enter the code that it shows here."
-        }
-        (false, _, Way::Nearby) => {
-            "Your other device has to be in the same network. Open Devices there, choose “Add Device” or “Connect a Device”, and then “Nearby”."
+        (None, false, false) => {
+            "On the other device, go to Settings > Set Up Account, and choose Add Device. Then enter or scan the code of one device \
+             on the other. Never use a code that someone has sent you."
         }
     }
 }
 
-fn look_of_pair(app: &App, pair: &Pair) -> Look {
+fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
     let invite = pair.invite.as_ref().and_then(|id| app.model.invite(id));
-    let title = match (pair.is_for_person, pair.is_new) {
+    let title = match pair.is_for_person {
         _ if pair.is_check => "Compare Numbers",
         _ if pair.is_pass => "Guest Pass",
         _ if pair.child.is_some() => "Set Up a Child’s Device",
-        (true, _) => "Add Person",
-        (false, false) => "Add Device",
-        (false, true) => "Connect a Device",
+        true => "Add Person",
+        false => "Add Device",
     };
     let look = |height, parts, right| Look {
         title: title.to_owned(),
@@ -1638,8 +1600,7 @@ fn look_of_pair(app: &App, pair: &Pair) -> Look {
     };
     let state = invite.map_or("", |i| &*i.state);
     match (invite, state) {
-        // If the invite for that has ended, there will be another one in a moment.
-        _ if pair.is_looking() => {}
+        _ if !pair.is_met() => {}
         // Nobody is asked about these, so there is nothing to agree to.
         (Some(invite), "name" | "compare" | "asks") if invite.is_for_guest => {}
         (Some(_), "name") if pair.is_found => return your_name(pair),
@@ -1654,38 +1615,10 @@ fn look_of_pair(app: &App, pair: &Pair) -> Look {
             )];
             return look(200, parts, vec![CANCEL]);
         }
-        (Some(invite), "compare") => return compare(title, invite, pair),
-        (Some(invite), "asks") => return asks(title, invite, pair),
-        (Some(invite), "done") => {
-            let name = name_of(invite);
-            let what = match (invite.is_for_person, pair.is_check) {
-                (_, true) => format!("“{name}” is verified."),
-                _ if pair.child.is_some() => "The child’s device is set up.".to_owned(),
-                _ if pair.is_pass => format!("You can use “{name}” as a guest now."),
-                (false, _) if pair.is_new => {
-                    format!(
-                        "This device is now one of the devices of “{}”.",
-                        owner(invite)
-                    )
-                }
-                (true, _) => format!("You’re connected with “{name}”."),
-                (false, _) => format!("“{name}” and this device are connected."),
-            };
-            let parts = vec![
-                sign("sf:checkmark.circle.fill fd:emblem-default"),
-                middle(&what),
-            ];
-            return look(260, parts, vec![("done", "Done", "primary", true)]);
-        }
+        (Some(invite), "compare" | "asks") => return asks(title, invite, pair),
         (Some(invite), "failed") => return failed(title, &why(&invite.error, pair), pair),
-        (None, _) if pair.seen == "done" => {
-            let parts = vec![middle("The connection was set up.")];
-            return look(200, parts, vec![("done", "Done", "primary", true)]);
-        }
         // It is gone, as it has expired or was canceled elsewhere.
-        (None, _) if !pair.seen.is_empty() => {
-            return failed(title, &why("expired", pair), pair);
-        }
+        (None, _) => return failed(title, &why("expired", pair), pair),
         _ => {}
     }
     if pair.is_link {
@@ -1695,68 +1628,88 @@ fn look_of_pair(app: &App, pair: &Pair) -> Look {
         let parts = vec![middle("Waiting for the other device…")];
         return look(200, parts, vec![CANCEL]);
     }
-    let ways = Part::new("segmented", "pair-way", |id, page| {
-        let options = Way::ALL.map(|(_, name, label)| format!("{name}={label}"));
-        let props = [
-            val("options", options.join("\n")),
-            val("value", pair.way.name()),
-            val("events", "change"),
-            val("class", "self-center"),
-        ];
-        page.put("segmented", id, &props);
-    });
-    let mut parts = vec![ways, text("sheet-note", hint(pair), TEXT)];
-    match pair.way {
-        Way::Show => {
-            let is_short = pair.is_short;
-            parts.extend(match invite {
-                Some(invite) => code(app, invite, is_short),
-                None if pair.error.is_empty() => vec![middle("Creating a code…")],
-                None => Vec::new(),
-            });
-            parts.extend(problem(&pair.error));
-            let other = if is_short {
-                "Show QR Code"
-            } else {
-                "Show Short Code"
-            };
-            let mut right = vec![CANCEL];
-            match (invite, is_short) {
-                (Some(i), false) if !i.text.is_empty() => {
-                    right.push(("copy", "Copy as Text", "", true));
-                }
-                (None, _) if !pair.error.is_empty() => {
-                    right.push(("again", "Try Again", "primary", true));
-                }
-                _ => {}
-            }
-            Look {
-                left: Some(("other", other, "", true)),
-                ..look(if is_short { 340 } else { 560 }, parts, right)
-            }
+    if pair.is_scanning {
+        return scan(title, pair);
+    }
+    let mut parts = vec![text("dp-sheet-note", hint(pair), TEXT)];
+    let mut height = 300;
+    let is_waiting = pair.is_joining;
+    if pair.has_code() && !is_waiting {
+        parts.extend(code(app, invite));
+        height += 60 + app.qr.as_ref().map_or(0, |qr| qr.width as u32);
+    }
+    let has_field = pair.has_field();
+    if has_field {
+        let label = "Code from the other device";
+        parts.push(field("code", label, "7421-guitar-orbit", false));
+        if app.has_camera.load(Ordering::Relaxed) {
+            parts.push(Part::new("button", "dp-sheet-scan", |id, page| {
+                let mut props = vec![
+                    val("label", "Scan Code…"),
+                    val("size", "sm"),
+                    val("class", "self-start"),
+                ];
+                flag_if(&mut props, "disabled", is_waiting);
+                page.put("button", id, &props);
+            }));
+            height += 36;
         }
-        Way::Enter => {
-            parts.push(field("code", "Code", "7421-guitar-orbit", false));
-            let is_waiting = pair.is_busy || pair.invite.is_some();
-            if is_waiting {
-                parts.push(text("pair-busy", "Connecting…", NOTE));
-            }
-            parts.extend(problem(&pair.error));
-            let can = !pair.typed.trim().is_empty() && !is_waiting;
-            look(
-                330,
-                parts,
-                vec![CANCEL, ("next", "Continue", "primary", can)],
-            )
+    }
+    if is_waiting {
+        parts.push(text("dp-pair-busy", "Connecting…", NOTE));
+    }
+    parts.extend(problem(&pair.error));
+    // Nothing is said about devices nearby if there are none, as the code works without that.
+    if !app.model.nearby.is_empty() {
+        parts.push(nearby(app, is_waiting));
+        height += 60 + 48 * app.model.nearby.len().min(3) as u32;
+    }
+    let can = !pair.typed.trim().is_empty() && !is_waiting;
+    let mut right = vec![CANCEL];
+    right.extend(has_field.then_some(("next", "Continue", "primary", can)));
+    let left = match invite {
+        Some(invite) if !invite.text.is_empty() && !is_waiting => {
+            Some(("copy", "Copy as Text", "", true))
         }
-        Way::Nearby => {
-            parts.push(nearby(app, pair));
-            if is_connecting(pair) {
-                parts.push(text("pair-busy", "Connecting…", NOTE));
-            }
-            parts.extend(problem(&pair.error));
-            look(420, parts, vec![CANCEL])
+        _ if pair.is_new && pair.child.is_none() && !pair.is_for_person => {
+            Some(("for-child", "For a Child…", "ghost", !is_waiting))
         }
+        _ => None,
+    };
+    Look {
+        left,
+        ..look(height, parts, right)
+    }
+}
+
+/// What a picture of the code has in it
+pub fn text_of(invite: &Invite) -> &str {
+    if invite.text.is_empty() {
+        &invite.code
+    } else {
+        &invite.text
+    }
+}
+
+fn scan(title: &str, pair: &Pair) -> Look {
+    let mut parts = vec![
+        text(
+            "dp-sheet-note",
+            "Hold the code of the other device in front of the camera.",
+            TEXT,
+        ),
+        Part::new("code-scanner", "dp-scan", |id, page| {
+            let props = [val("kinds", "qr"), val("class", "w-full h-64 shrink-0")];
+            page.put("code-scanner", id, &props);
+        }),
+    ];
+    parts.extend(problem(&pair.error));
+    Look {
+        title: title.to_owned(),
+        height: 440,
+        parts,
+        left: Some(("type", "Enter Code…", "", true)),
+        right: vec![CANCEL],
     }
 }
 
@@ -1769,17 +1722,9 @@ pub fn name_of(invite: &Invite) -> &str {
     }
 }
 
-fn sign(icon: &'static str) -> Part {
-    Part::new("view", "sheet-sign", |id, page| {
-        page.view(id, "w-full flex-row justify-center pt-3", |page| {
-            page.any_icon("sheet-icon", icon, 48.0, "");
-        });
-    })
-}
-
 fn middle(content: &str) -> Part {
     text(
-        "sheet-middle",
+        "dp-sheet-middle",
         content,
         "text-sm text-fg text-center w-full py-3",
     )
@@ -1792,146 +1737,58 @@ fn failed(title: &str, why: &str, pair: &Pair) -> Look {
     }
     Look {
         title: title.to_owned(),
-        height: 260,
-        parts: vec![
-            sign("sf:exclamationmark.triangle fd:dialog-warning"),
-            middle(why),
-        ],
+        height: 240,
+        parts: vec![middle(why)],
         left: None,
         right,
     }
 }
 
-/// The code of this device, large, and how long it can be used
-fn code(app: &App, invite: &Invite, is_short: bool) -> Vec<Part> {
-    let mut all = Vec::new();
-    match (is_short, &app.qr) {
-        (false, Some(qr)) if qr.text == invite.text => {
-            let picture = qr.image.prop("background-image");
-            let side = qr.width;
-            all.push(Part::new("view", "pair-qr", |id, page| {
-                page.view(id, "w-full shrink-0 flex-row justify-center", |page| {
-                    let props = [
-                        val(
-                            "class",
-                            format!("w-[{side}px] h-[{side}px] shrink-0 bg-white"),
-                        ),
-                        val("label", "QR code"),
-                        picture,
-                    ];
-                    page.put("view", "pair-picture", &props);
-                });
-            }));
-        }
-        (true, _) if !invite.code.is_empty() => {
-            let class = "text-2xl font-semibold text-fg text-center w-full py-4";
-            all.push(text("pair-code", &invite.code, class));
-        }
-        _ if invite.text.is_empty() && invite.code.is_empty() => {
-            all.push(middle("Creating a code…"));
-        }
-        // It is too long for a picture.
-        _ => all.push(middle("Copy the code as text to use it.")),
-    }
-    let left = invite.until.map(|until| until.saturating_sub(app.now));
-    let note = match left {
-        Some(left) if left > 0 && invite.is_for_guest => {
-            format!(
-                "Valid until {}",
-                words::at(invite.until.unwrap_or_default())
-            )
-        }
-        Some(left) if left > 0 => {
-            let left = formats::clock(left.unsigned_abs());
-            format!("Expires in {left}. It can be used once.")
-        }
-        Some(_) => "This code has expired.".to_owned(),
-        None if invite.is_for_guest => String::new(),
-        None => "It can be used once.".to_owned(),
+/// The code of this device, large. The picture is there if there is a long one, too.
+fn code(app: &Pages, invite: Option<&Invite>) -> Vec<Part> {
+    let Some(invite) = invite.filter(|i| !i.text.is_empty() || !i.code.is_empty()) else {
+        return vec![middle("Creating a code…")];
     };
-    let class = "text-sm text-fg-muted text-center w-full";
-    all.push(text("pair-until", &note, class));
+    let mut all = Vec::new();
+    if let Some(qr) = app.qr.as_ref().filter(|qr| qr.text == text_of(invite)) {
+        let picture = qr.image.prop("background-image");
+        let side = qr.width;
+        all.push(Part::new("view", "dp-pair-qr", move |id, page| {
+            page.view(id, "w-full shrink-0 flex-row justify-center", |page| {
+                let class = format!("w-[{side}px] h-[{side}px] shrink-0 bg-white");
+                let props = [val("class", class), val("label", "QR code"), picture];
+                page.put("view", "dp-pair-picture", &props);
+            });
+        }));
+    }
+    if !invite.code.is_empty() {
+        let class = "text-2xl font-semibold text-fg text-center w-full py-3";
+        all.push(text("dp-pair-code", &invite.code, class));
+    } else if !invite.is_for_guest {
+        let note = "Scan this code there, or copy it as text.";
+        all.push(text(
+            "dp-pair-long",
+            note,
+            "text-sm text-fg-muted text-center w-full",
+        ));
+    }
     all
 }
 
-/// Someone has chosen another device.
-fn is_connecting(pair: &Pair) -> bool {
-    pair.is_busy || (pair.invite.is_some() && !pair.is_window)
-}
-
-fn nearby(app: &App, pair: &Pair) -> Part {
-    let is_waiting = is_connecting(pair);
-    Part::new("form-group", "pair-nearby", |id, page| {
+fn nearby(app: &Pages, is_waiting: bool) -> Part {
+    Part::new("form-group", "dp-pair-nearby", |id, page| {
         form::card(id, "Nearby devices", page, |page| {
             for (i, (_, name, kind)) in app.model.nearby.iter().enumerate() {
-                let row = format!("near-{i}");
+                let row = format!("dp-near-{i}");
                 let (icon, note) = (words::icon(kind), words::kind(kind));
                 form::row_with_icon(&row, icon, name, note, page, |page| {
                     let mut props = vec![val("label", "Connect"), val("size", "sm")];
                     flag_if(&mut props, "disabled", is_waiting);
-                    page.put("button", &format!("near-{i}"), &props);
-                });
-            }
-            if app.model.nearby.is_empty() {
-                form::plain_row("near-none", page, |page| {
-                    page.text("near-none-text", "Searching…", NOTE);
+                    page.put("button", &row, &props);
                 });
             }
         });
     })
-}
-
-/// What people here agree to when the numbers match, if no question about it follows
-fn consequence(invite: &Invite, pair: &Pair) -> Option<String> {
-    let name = name_of(invite);
-    Some(match pair.child {
-        _ if pair.is_check || invite.is_for_person => return None,
-        Some(_) if pair.is_new => "This device is then set up for a child.".to_owned(),
-        Some(_) => format!("“{name}” is then set up for a child."),
-        None if invite.is_move => match &*invite.account {
-            "" => "This device then moves to the account of the other one.".to_owned(),
-            account => format!("This device then moves to {account}’s account."),
-        },
-        None if pair.is_new => format!(
-            "This device is then added to the devices of “{}”. Only continue if that is you.",
-            owner(invite)
-        ),
-        None => format!("“{name}” is then added to your devices."),
-    })
-}
-
-fn compare(title: &str, invite: &Invite, pair: &Pair) -> Look {
-    let digits = words::digits(&invite.digits);
-    let name = name_of(invite);
-    let question = match pair.is_check || invite.is_for_person {
-        true => format!(
-            "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
-        ),
-        // Its name isn't known here, only that of whoever it belongs to.
-        false if pair.is_new => "Does the other device show the same numbers?".to_owned(),
-        false => format!("Does “{name}” show the same numbers?"),
-    };
-    let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
-    let mut parts = vec![
-        text("sheet-note", &question, TEXT),
-        text("pair-digits", &digits, class),
-    ];
-    let consequence = consequence(invite, pair);
-    parts.extend(consequence.map(|what| text("pair-means", &what, TEXT)));
-    let mut right = vec![("no", "Numbers Are Different", "", true)];
-    match pair.is_busy || invite.is_confirmed {
-        // The numbers stay, as someone may still have to compare them there.
-        true => parts.push(text("pair-busy", &there(invite, pair), NOTE)),
-        false => right.push(("yes", "Numbers Match", "primary", !digits.is_empty())),
-    }
-    parts.extend(problem(&pair.error));
-    Look {
-        title: title.to_owned(),
-        height: 320,
-        parts,
-        left: None,
-        right,
-    }
 }
 
 /// Someone has agreed here, but not there yet. What has to be done on the other side now
@@ -1967,46 +1824,35 @@ fn joining(invite: &Invite, pair: &Pair) -> Agreement {
     if pair.child.is_some() {
         return Agreement {
             question: "Set up this device for a child?".to_owned(),
-            notes: vec![
-                format!(
-                    "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
-                ),
-                format!("Only continue if “{name}” is an adult in your family."),
-            ],
+            notes: vec![format!(
+                "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+            )],
             no: "Cancel",
             yes: "Set Up",
         };
     }
     Agreement {
-        question: format!("Add this device to the devices of “{name}”?"),
+        question: format!("Add this device to “{name}”?"),
         notes: vec![
-            "The other devices can then use its clipboard, send files to it, and remove it."
+            "Only continue if that is you. Your other devices can then use its clipboard, send files to it, and remove it."
                 .to_owned(),
-            "Only continue if that is you.".to_owned(),
         ],
         no: "Cancel",
         yes: "Join",
     }
 }
 
-/// Someone has scanned or opened a guest pass, which doesn't do anything by itself.
+/// Someone has opened a guest pass, which doesn't do anything by itself.
 fn use_pass(pair: &Pair) -> Look {
-    let is_busy = is_connecting(pair);
+    let is_busy = pair.is_joining;
     let note = "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one.";
-    let mut parts = vec![
-        text(
-            "ask-title",
-            "Use this guest pass?",
-            "text-base font-semibold text-fg w-full",
-        ),
-        text("sheet-note", note, TEXT),
-    ];
+    let mut parts = vec![text("dp-sheet-note", note, TEXT)];
     if is_busy {
-        parts.push(text("pair-busy", "Connecting…", NOTE));
+        parts.push(text("dp-pair-busy", "Connecting…", NOTE));
     }
     parts.extend(problem(&pair.error));
     Look {
-        title: "Guest Pass".to_owned(),
+        title: "Use this guest pass?".to_owned(),
         height: 260,
         parts,
         left: None,
@@ -2015,16 +1861,15 @@ fn use_pass(pair: &Pair) -> Look {
 }
 
 /// Why it has ended. Codes of this device aren't created on the other one.
-fn why(error: &str, pair: &Pair) -> String {
-    let is_shown = pair.way == Way::Show;
+pub fn why(error: &str, pair: &Pair) -> String {
+    let is_shown = !pair.is_joining;
     match error {
         "expired" if pair.is_pass => "This guest pass has ended. Ask for a new one.",
         "used" if pair.is_pass => "Too many devices have used this guest pass. Ask for a new one.",
         "wrong" if pair.is_pass => "This guest pass can’t be used any more. Ask for a new one.",
-        "expired" if pair.is_check || pair.way == Way::Nearby => "This took too long. Try again.",
-        "expired" if is_shown => "The code has expired.",
+        "expired" if is_shown => "This took too long. Try again.",
         "used" if is_shown => "This code was used already.",
-        "void" if is_shown => "The code was entered incorrectly too many times.",
+        "void" if is_shown => "The code was entered incorrectly too many times. This is a new one.",
         error => return words::error(error),
     }
     .to_owned()
@@ -2032,13 +1877,13 @@ fn why(error: &str, pair: &Pair) -> String {
 
 /// Two new devices have found each other.
 fn your_name(pair: &Pair) -> Look {
-    let note = "This is your first device. People you connect with see this name.";
+    let note = "People you connect with see this name.";
     let mut parts = vec![
-        text("sheet-note", note, TEXT),
+        text("dp-sheet-note", note, TEXT),
         field("name", "Your name", "Ana Silva", false),
     ];
     if pair.is_busy {
-        parts.push(text("pair-busy", "Connecting…", NOTE));
+        parts.push(text("dp-pair-busy", "Connecting…", NOTE));
     }
     parts.extend(problem(&pair.error));
     let can = !pair.name.trim().is_empty() && !pair.is_busy;
@@ -2058,9 +1903,8 @@ fn moving(invite: &Invite) -> Agreement {
         name => format!("Move this device to {name}’s account?"),
     };
     let notes = [
-        "The people, groups, and shared folders that you have here come along.",
-        "The account that this device has now ends if no other device uses it.",
         "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead.",
+        "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it.",
     ];
     Agreement {
         question,
@@ -2071,56 +1915,100 @@ fn moving(invite: &Invite) -> Agreement {
 }
 
 /// The last step: what the other one gets, or this one. Both sides are asked, and nothing happens before both have agreed.
+/// Devices that have found each other nearby have numbers to compare, which come first. A code proves who has read it.
 fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
-    if pair.is_busy || invite.is_confirmed {
+    let digits = words::digits(&invite.digits);
+    let has_digits = invite.state == "compare";
+    let is_waiting = pair.is_busy || invite.is_confirmed;
+    let large = || {
+        let class = "text-[40px] font-semibold text-fg text-center w-full py-2";
+        text("dp-pair-digits", &digits, class)
+    };
+    if is_waiting {
+        let mut parts = Vec::new();
+        // The numbers stay, as someone may still have to compare them there.
+        parts.extend(has_digits.then(large));
+        parts.push(middle(&there(invite, pair)));
         return Look {
             title: title.to_owned(),
-            height: 200,
-            parts: vec![middle(&there(invite, pair))],
+            height: if has_digits { 260 } else { 200 },
+            parts,
             left: None,
             right: vec![CANCEL],
         };
     }
     let is_child = pair.child.is_some();
-    let Agreement {
-        question,
-        notes,
-        no,
-        yes,
-    } = match () {
+    let mut agreement = match () {
+        () if pair.is_check => Agreement {
+            question: title.to_owned(),
+            notes: Vec::new(),
+            no: "",
+            yes: "",
+        },
         () if pair.is_new && !invite.is_for_person => joining(invite, pair),
         () if invite.is_move => moving(invite),
         () => adding(invite, pair),
     };
-    let mut parts = vec![text(
-        "ask-title",
-        &question,
-        "text-base font-semibold text-fg w-full",
-    )];
-    let notes = notes.iter().enumerate();
-    parts.extend(notes.map(|(i, note)| text(&format!("ask-note-{i}"), note, TEXT)));
+    let mut parts = Vec::new();
+    if has_digits {
+        let same = match invite.is_for_person || pair.is_check {
+            true => format!(
+                "Does “{}” see the same numbers? Ask in person or in a call, not in a message.",
+                name_of(invite)
+            ),
+            false => "Do both devices show these numbers?".to_owned(),
+        };
+        parts.extend([text("dp-pair-same", &same, TEXT), large()]);
+        agreement.no = "Numbers Don’t Match";
+        agreement.yes = "Numbers Match";
+    }
+    let notes = agreement.notes.iter().enumerate();
+    parts.extend(notes.map(|(i, note)| text(&format!("dp-ask-note-{i}"), note, NOTE)));
+    let has_choice = pair.has_choice(invite);
+    if has_choice {
+        // On the new device, only the name of the account is known.
+        let name = match pair.is_new || invite.is_move {
+            true => "the other device".to_owned(),
+            false => format!("“{}”", name_of(invite)),
+        };
+        parts.push(without_asking(&name, &pair.allow));
+    }
     // Adults decide that. The device of the child only hears of it.
     if is_child && !pair.is_new {
-        parts.push(choices("child-managed", "", flag("only-people"), |page| {
-            let note = "They can install apps and updates, and restart it. The child sees this.";
-            form::row(
-                "child-manage",
-                "Let adults manage this device",
-                note,
-                page,
-                |page| {
-                    form::switch("child-manage", pair.is_managed, page);
-                },
-            );
-        }));
+        parts.push(choices(
+            "dp-child-managed",
+            "",
+            flag("only-people"),
+            |page| {
+                let note =
+                    "They can install apps and updates, and restart it. The child sees this.";
+                let title = "Let adults manage this device";
+                form::row("dp-child-manage", title, note, page, |page| {
+                    form::switch("dp-child-manage", pair.is_managed, page);
+                });
+            },
+        ));
     }
     parts.extend(problem(&pair.error));
+    let rest = match () {
+        () if has_choice => 390,
+        () if is_child => 350,
+        () => 300,
+    };
     Look {
-        title: title.to_owned(),
-        height: if is_child { 420 } else { 340 },
+        title: agreement.question,
+        height: rest + if has_digits { 90 } else { 0 },
         parts,
         left: None,
-        right: vec![("no", no, "", true), ("yes", yes, "primary", true)],
+        right: vec![
+            ("no", agreement.no, "", true),
+            (
+                "yes",
+                agreement.yes,
+                "primary",
+                !has_digits || !digits.is_empty(),
+            ),
+        ],
     }
 }
 
@@ -2128,47 +2016,58 @@ fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
 fn adding(invite: &Invite, pair: &Pair) -> Agreement {
     let name = name_of(invite);
     let child = pair.child.as_ref().map(|(_, child)| &**child);
-    let (question, notes, yes): (_, &[&str], _) = match invite.is_for_person {
+    let (question, note, no, yes) = match invite.is_for_person {
         _ if child.is_some() => (
             match child.unwrap_or_default() {
                 "" => format!("Set up “{name}” for a child?"),
                 child => format!("Set up “{name}” for “{child}”?"),
             },
-            &[
-                "The child gets an account of their own, and is a child in your family.",
-                "Adults in it decide who the child gets to know. The child sees all of that.",
-                "Someone who can reinstall the device can get around these rules.",
-            ],
+            "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules.",
+            "Don’t Set Up",
             "Set Up",
         ),
         true => (
             format!("Connect with “{name}”?"),
-            &[
-                "They can see when you’re online, and ask to send you files.",
-                "Everything else is asked first, or isn’t allowed. You can change this for each person.",
-            ],
+            "They can see when you’re online, and ask to send you files. Everything else is asked first, or isn’t allowed.",
+            "Don’t Connect",
             "Connect",
         ),
         false => (
             format!("Add “{name}” to your devices?"),
-            &[
-                "It can then use your clipboard, send files to your devices, and add or remove devices.",
-                "Only continue if you have this device in front of you. If someone asked you to do this, choose “Don’t Add”.",
-                "All of your other devices show that it was added.",
-            ],
+            "Only add a device that is yours, and in front of you. It gets your messages, clipboard and shared settings.",
+            "Don’t Add",
             "Add Device",
         ),
     };
-    let no = match invite.is_for_person {
-        _ if child.is_some() => "Don’t Set Up",
-        true => "Don’t Connect",
-        false => "Don’t Add",
-    };
     Agreement {
         question,
-        notes: notes.iter().map(|&note| note.to_owned()).collect(),
+        notes: vec![note.to_owned()],
         no,
         yes,
+    }
+}
+
+/// An own device that got in without another one, and is confirmed here
+fn look_of_confirm(
+    app: &Pages,
+    device: &str,
+    allow: &[&'static str],
+    error: &str,
+    is_busy: bool,
+) -> Look {
+    let name = app.model.device(device).map_or("", |d| &*d.name);
+    let note = "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device.";
+    let mut parts = vec![
+        text("dp-sheet-note", note, NOTE),
+        without_asking(&format!("“{name}”"), allow),
+    ];
+    parts.extend(problem(error));
+    Look {
+        title: format!("Confirm “{name}”?"),
+        height: 390,
+        parts,
+        left: None,
+        right: vec![CANCEL, ("next", "Confirm", "primary", !is_busy)],
     }
 }
 

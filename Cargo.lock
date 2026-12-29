@@ -2905,14 +2905,9 @@ dependencies = [
 name = "byo-device-center"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
  "byo",
- "byo-folders-page",
+ "byo-devices-pages",
  "byo-kit",
- "jiff",
- "qrcode",
- "serde_json",
- "tracing",
  "tracing-subscriber",
 ]
 
@@ -2956,6 +2951,21 @@ dependencies = [
  "tracing-subscriber",
  "zbus",
  "zeroize",
+]
+
+[[package]]
+name = "byo-devices-pages"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-cameras",
+ "byo-codes",
+ "byo-folders-page",
+ "byo-kit",
+ "jiff",
+ "serde_json",
+ "tracing",
 ]
 
 [[package]]
@@ -3682,6 +3692,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-about",
+ "byo-devices-pages",
  "byo-kit",
  "jiff",
  "tracing-subscriber",

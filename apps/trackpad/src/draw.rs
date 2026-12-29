@@ -113,7 +113,7 @@ pub fn body(app: &App) -> Vec<Part> {
     if app.devices.is_empty() {
         let empty = Empty::new("No Devices")
             .icon("sf:rectangle.and.hand.point.up.left fd:input-touchpad")
-            .note("Connect one in Devices, and allow this computer to control it.");
+            .note("Add a device to control it from here.");
         return vec![empty.part("none")];
     }
     if !app.is_on() {

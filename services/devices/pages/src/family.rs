@@ -54,7 +54,7 @@ static TEAM: [Role; 3] = [
 
 pub const KINDS: [(&str, &str); 3] = [
     ("family", "Family"),
-    ("household", "Household"),
+    ("household", "Group"),
     ("team", "Team"),
 ];
 
@@ -79,7 +79,7 @@ pub fn title(kind: &str) -> &'static str {
 pub fn word(kind: &str) -> &'static str {
     match kind {
         "family" => "family",
-        "household" => "household",
+        "household" => "group",
         "team" => "team",
         _ => "group",
     }
@@ -181,10 +181,10 @@ impl Group {
 }
 
 impl Model {
-    pub fn has_family(&self) -> bool {
-        self.groups
-            .iter()
-            .any(|g| g.is_shared && g.kind == "family" && !g.is_invitation())
+    /// The one that this account is in
+    pub fn family(&self) -> Option<&Group> {
+        let is_one = |g: &&Group| g.is_shared && g.kind == "family" && !g.is_invitation();
+        self.groups.iter().find(is_one)
     }
 
     /// A child of a group in which this account is an adult
@@ -207,6 +207,12 @@ impl Model {
     }
 
     /// The other members of a shared group, in the same order for as long as nobody comes or goes
+    /// The shared groups that someone is in, not those that they or this account are only invited to
+    pub fn memberships(&self, person: &str) -> Vec<(&Group, &Member)> {
+        let all = self.roles_of(person);
+        all.filter(|(group, _)| !group.is_invitation()).collect()
+    }
+
     pub fn members_of(&self, group: &str) -> Vec<&Member> {
         self.members.iter().filter(|m| m.group == group).collect()
     }

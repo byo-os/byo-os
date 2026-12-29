@@ -59,6 +59,14 @@ const HARDWARE: &str = "+radio h:wifi kind=wifi name=Wi-Fi on
     +user-account h:user-1000 name='Ana Silva' login=ana own changeable
     +storage h:storage-0 name=System path=/ size=100000000000 free=25000000000 system";
 
+const ACCOUNT: &str =
+    "+link-account d:account state=ready name='Ana Silva' recovery=devices recovery-wait=3
+    +linked-device d:here name=Laptop kind=laptop own this state=online
+    +linked-device d:phone name=Phone kind=phone own state=online
+    +linked-person d:bob name=Bob state=accepted
+    +linked-group d:lee name=Lee kind=family shared role=organizer state=member
+    +shared-settings t:settings state=alone";
+
 const APPS: &str = "+opener a:opener
     +application a:web name=Web types='text/html x-scheme-handler/https x-scheme-handler/http'
     +application a:other name=Other types='x-scheme-handler/https image/png'
@@ -831,6 +839,7 @@ fn all_pages() {
          !change 1 set-desktop-wallpaper value='/a.png' !change 2 set-desktop-fit value=contain",
     );
     t.send("!change 3 set-appearance-app-icon-shape value=circle");
+    t.send(ACCOUNT);
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
         device::set(WINDOW, page == home::NAME);
@@ -857,11 +866,13 @@ fn all_pages() {
     t.send(PERMISSIONS);
     let singles = t.0.singles().into_iter().map(|(place, _)| place);
     let named = PAGES.iter().map(|info| Place::page(info.name));
-    for place in named.chain(singles).collect::<Vec<_>>() {
+    // Those from `byo-devices-pages` are only right for the place that is shown.
+    let is_ours = |p: &Place| p.page == account::TOGETHER || !account::has(p.page);
+    for place in named.chain(singles).filter(is_ours).collect::<Vec<_>>() {
         let name = place.name();
         let mut page = Page::new(());
         // The page that leads to it is there as well.
-        if let Some(parent) = place.parent() {
+        if let Some(parent) = place.parent().filter(is_ours) {
             t.0.draw_page(&parent, &mut page);
         }
         t.0.draw_page(&place, &mut page);
@@ -1180,7 +1191,7 @@ fn links(out: &str) -> Vec<String> {
 #[test]
 fn every_page_can_be_reached() {
     let mut t = Test::with_settings();
-    for all in [HARDWARE, APPS, PERMISSIONS] {
+    for all in [HARDWARE, APPS, PERMISSIONS, ACCOUNT] {
         t.send(all);
     }
     t.send(
@@ -1215,6 +1226,132 @@ fn every_page_can_be_reached() {
         }
     }
     device::set(WINDOW, false);
+}
+
+#[test]
+fn without_an_account() {
+    let mut t = Test::with_settings();
+    // Without the service, there is nothing to set up.
+    assert!(!t.0.has(account::NAME));
+    let out = t.send("+link-account d:account state=none");
+    has(&out, "+source-item go-account");
+    has(
+        &out,
+        "label=\"Set Up Account\" detail=\"Connect your devices\"",
+    );
+    has_not(&out, "badge=");
+    for name in ["family", "people"] {
+        has_not(&out, &format!("go-{name}"));
+    }
+    // It is only the first row, and not what one sees first.
+    assert_eq!(t.0.entered.name(), pages::FIRST);
+    assert!(!links(&t.send("!activate 0 to-general")).contains(&"management".to_owned()));
+    t.send("!input 0 find value=family");
+    assert_eq!(t.0.found.len(), 1);
+    assert_eq!(t.0.found[0].place.name(), account::NAME);
+    has_not(&t.send("!activate 1 to-files"), "search-devices-r");
+
+    let out = t.send("!activate 2 to-account");
+    has(&out, "Use Your Devices Together");
+    has(&out, "#observe");
+    has(&t.send("!press 0 dp-go-add-device"), "+app-window dp-sheet");
+}
+
+#[test]
+fn the_account_and_people() {
+    let mut t = Test::with_settings();
+    let out = t.send(ACCOUNT);
+    has(&out, "label=\"Ana Silva\" detail=Account");
+    has(&out, "content=AS");
+    has(&out, "+source-item go-family");
+    let out = t.send("!activate 0 to-account");
+    has(&out, " only-people");
+    let all = links(&out);
+    assert!(
+        ["recovery", "together", "shared-folders"]
+            .iter()
+            .all(|l| all.contains(&(*l).to_owned()))
+    );
+    let out = t.send("!press 0 link-recovery");
+    has(&out, "title=\"Sign-In and Recovery\"");
+    // What is there of both pages would be in the wrong one.
+    has(&out, "-view page-account");
+    let out = t.send("!back 0 steps-account");
+    let (gone, new) = (
+        out.find("-view page-recovery"),
+        out.find("+view page-account"),
+    );
+    assert!(gone.is_some() && gone < new, "{out}");
+
+    let out = t.send("!open 0 main url='byo-settings:people?id=person%3Abob'");
+    has(&out, "+view page-people-person_bob");
+    has(&out, "title=Bob");
+    let out = t.send("!open 9 main url='byo-settings:people?id=allowed%3Aperson%3Abob'");
+    has(&out, "title=Permissions");
+    t.send("!back 1 steps-people");
+    assert_eq!(t.0.entered.of, "person:bob");
+    t.send("!back 2 steps-people");
+    assert_eq!(t.0.entered.name(), "people");
+    // Someone who is gone has no page.
+    t.send("!open 1 main url='byo-settings:people?id=person%3Abob' -linked-person d:bob");
+    assert_eq!(t.0.entered.name(), "people");
+    // Whatever changes there, other pages stay.
+    t.send(
+        "+linked-person d:bob name=Bob state=accepted !open 2 main url='byo-settings:people?id=bob'",
+    );
+    t.send("!activate 1 to-dock");
+    t.send("-linked-person d:bob");
+    assert_eq!(t.0.entered.name(), "dock");
+    t.send("!activate 2 to-family @link-account d:account state=none");
+    assert_eq!(t.0.entered.name(), pages::FIRST);
+}
+
+#[test]
+fn an_address_comes_before_the_account() {
+    let mut t = Test::with_settings();
+    t.send("!open 0 main url='byo-settings:people?id=person%3Abob'");
+    assert_eq!(t.0.entered.name(), pages::FIRST);
+    t.send(ACCOUNT);
+    assert_eq!(t.0.entered.of, "person:bob");
+}
+
+#[test]
+fn settings_of_other_devices() {
+    let mut t = Test::with_settings();
+    t.send(ACCOUNT);
+    let out = t.send("!activate 0 to-together");
+    has(&out, "+switch dp-pause");
+    has(
+        &out,
+        "only=Only for This Device\\nfrom:phone=Same as “Phone”",
+    );
+    has(&out, "kept for 30 days");
+    // One that isn’t there can't be chosen.
+    has_not(&t.send("!change 0 together-use value=from:other"), "?use");
+    let out = t.send("!change 1 together-use value=from:phone");
+    has(&out, "t:settings from=phone");
+    let (_, seq) = out.split_once("?use ").unwrap();
+    let seq = seq.split(' ').next().unwrap().to_owned();
+    has(
+        &t.send(&format!(".use {seq} error=unknown")),
+        "can’t be reached",
+    );
+    let out = t.send("@shared-settings t:settings state=joined status=\"Up to date\"");
+    has(
+        &out,
+        "options=\"all=Same on All Devices\\nonly=Only for This Device\" value=all",
+    );
+    has(&out, "Up to date");
+    let out = t.send("!change 2 together-use value=only");
+    has(&out, "t:settings from=\"\"");
+
+    // On which devices they appear is only of interest while they do.
+    has_not(&out, "dp-notices-");
+    let out = t.send("!change 3 opt-together-notifications checked=true");
+    has(&out, ".set set-together-notifications value=true");
+    let out = t.send("!activate 1 to-privacy");
+    has(&out, "+form-row dp-receive-row");
+    has(&t.send("!press 0 dp-go-receive"), "?receive-nearby");
 }
 
 #[test]

@@ -4,7 +4,7 @@ use byo_kit::formats;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
-use crate::model::{Account, Device, Model, State};
+use crate::model::{Account, Device, State};
 
 pub fn icon(kind: &str) -> &'static str {
     match kind {
@@ -51,18 +51,16 @@ pub fn ago(now: i64, then: i64) -> String {
 
 /// How it is with a device, in a few words
 pub fn state(device: &Device, now: i64) -> String {
-    match (device.state, &*device.way) {
+    match device.state {
         _ if device.is_this => "This device".to_owned(),
         // It is only connected while something is used there.
         _ if device.is_guest => match device.until {
             Some(until) => format!("Until {}", at(until)),
             None => "As a guest".to_owned(),
         },
-        (State::Online, "local") => "On the same network".to_owned(),
-        (State::Online, "relayed") => "Online, relayed".to_owned(),
-        (State::Online, _) => "Online".to_owned(),
-        (State::Asleep, _) => "Asleep".to_owned(),
-        (State::Offline, _) => match device.seen {
+        State::Online => "Online".to_owned(),
+        State::Asleep => "Asleep".to_owned(),
+        State::Offline => match device.seen {
             Some(seen) => format!("Last seen {}", ago(now, seen)),
             None => "Offline".to_owned(),
         },
@@ -78,34 +76,13 @@ pub fn server(account: &Account) -> &'static str {
     }
 }
 
-/// How someone gets back in to their account
-pub fn back_in(model: &Model) -> String {
-    if model.is_at_risk() {
-        return "If you lose this device, you can’t get back in to your account.".to_owned();
-    }
-    let names: Vec<&str> = model.trusted().iter().map(|p| &*p.name).collect();
-    let recovery = model.account.iter().flat_map(|a| &a.recovery);
-    let ways = recovery.filter_map(|way| {
-        Some(match (&**way, &names[..]) {
-            ("devices", _) => "Your other devices can add a new one.".to_owned(),
-            ("people", [one]) => format!("{one} can help you."),
-            ("people", [one, other]) => format!("{one} and {other} can help you."),
-            ("people", _) => "Trusted people can help you.".to_owned(),
-            ("password", _) => "You can sign in with your email address and password.".to_owned(),
-            ("kit", _) => "You have a recovery kit.".to_owned(),
-            _ => return None,
-        })
-    });
-    ways.collect::<Vec<_>>().join(" ")
-}
-
 /// How a device came in to the account, if not with another one
 pub fn joined(way: &str) -> &'static str {
     match way {
-        "password" => "got in with email and password",
-        "people" => "got in with the help of a trusted person",
-        "kit" => "got in with a recovery kit",
-        _ => "got in without your other devices",
+        "password" => "was added with email and password",
+        "people" => "was added with the help of a trusted person",
+        "kit" => "was added with a recovery kit",
+        _ => "was added without your other devices",
     }
 }
 
@@ -161,15 +138,16 @@ pub fn reason(name: &str) -> Option<&'static str> {
             "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
         }
         "cancelled" => "This was canceled on the other device.",
-        "lost" => "The connection was lost. Try again.",
+        "interrupted" => "The connection was lost. Try again.",
+        "lost" => "This device was reported as lost.",
         "unanswered" => "Nobody answered. Try again.",
         "known" => "You’re already connected with this device.",
         "self" => "This code is from this device. Enter it on the other one.",
         "both" => {
-            "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+            "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
         }
         "neither" => {
-            "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+            "Neither device has an account yet. Try again, and enter your name on one of them."
         }
         "no-server" => {
             "Short codes only work in the same network without a server. Use the QR code or its text."
@@ -189,7 +167,7 @@ pub fn reason(name: &str) -> Option<&'static str> {
         "unconfirmed" => {
             "The other device hasn’t confirmed this one. Confirm it there, then try again."
         }
-        "no-passphrase" => "Choose a passphrase for remote access first.",
+        "no-passphrase" => "Set a passphrase for remote access first.",
         "not-administrator" => "The person there isn’t an administrator of that device.",
         "not-managed" => "This device doesn’t allow you to manage it.",
         "not-allowed" => "The rules of your family or group don’t allow this.",
@@ -217,12 +195,9 @@ mod tests {
     fn states() {
         let mut device = Device {
             state: State::Online,
-            way: "local".into(),
             ..Device::default()
         };
-        assert_eq!(state(&device, 0), "On the same network");
-        device.way = "relayed".into();
-        assert_eq!(state(&device, 0), "Online, relayed");
+        assert_eq!(state(&device, 0), "Online");
         device.state = State::Offline;
         assert_eq!(state(&device, 0), "Offline");
         device.seen = Some(1000);
@@ -244,7 +219,7 @@ mod tests {
     /// Those that the service says it has
     #[test]
     fn each_error_has_a_sentence() {
-        let all = include_str!("../../../services/devices/DAEMON.md");
+        let all = include_str!("../../DAEMON.md");
         let (_, all) = all.split_once("Words in `error`:").expect("the list");
         let (all, _) = all.split_once("\n\n").expect("its end");
         let names: Vec<&str> = all.split('`').skip(1).step_by(2).collect();

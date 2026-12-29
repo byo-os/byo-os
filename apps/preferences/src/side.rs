@@ -4,6 +4,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::split;
 
+use crate::account;
 use crate::pages::{Found, Info, all_inside};
 
 /// The field to search in, below the buttons of the window. It stays, while what is below it changes.
@@ -42,7 +43,8 @@ pub fn draw_list(page: &mut Page) {
 /// The pages in their groups, with what is above each of these
 fn rows<'a>(all: &[&'a Info]) -> Vec<Result<&'a Info, &'static str>> {
     let mut rows = Vec::new();
-    let mut group = "";
+    // The first ones have no heading.
+    let mut group = all.first().map_or("", |info| info.group);
     for info in all {
         if info.group != group {
             group = info.group;
@@ -72,12 +74,14 @@ fn heading(id: &str, index: usize, label: &str, page: &mut Page) {
     page.put("source-item", id, &props);
 }
 
-pub fn pages(all: &[&Info]) -> Vec<Part> {
+/// `account` draws the row for that one, which is about a person.
+pub fn pages(all: &[&Info], account: impl Fn(usize, &str) -> Part) -> Vec<Part> {
     let rows = rows(all).into_iter().enumerate();
     let parts = rows.map(|(i, row)| match row {
         Err(group) => Part::new("source-item", format!("group-{group}"), |id, page| {
             heading(id, i, group, page);
         }),
+        Ok(info) if info.name == account::NAME => account(i, &format!("go-{}", info.name)),
         Ok(info) => Part::new("source-item", format!("go-{}", info.name), |id, page| {
             let props = [
                 val("index", i.to_string()),

@@ -85,6 +85,7 @@ members = [
     "libs/link",
     "libs/peers",
     "services/devices",
+    "services/devices/pages",
     "services/devices/server",
     "libs/pointers",
     "libs/rfb",

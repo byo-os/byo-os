@@ -4,7 +4,7 @@ use byo_kit::find::rank;
 use byo_kit::findable::Item;
 
 use crate::parts::app_icon;
-use crate::{components, devices, home, privacy, programs, speech};
+use crate::{account, components, devices, home, privacy, programs, speech};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -63,12 +63,18 @@ pub const INPUT: &str = "input";
 pub const SPELLING: &str = "spelling";
 pub const SCREEN_KEYS: &str = "screen-keys";
 
-const DEVICES: &str = "Devices";
+/// What is about the account is above all others.
+const ACCOUNT: &str = "account";
+const HARDWARE: &str = "Hardware";
 const SYSTEM: &str = "System";
 
-/// Pages for `byo-search`
-pub fn findable() -> impl Iterator<Item = Item> {
-    PAGES.iter().map(|page| Item {
+/// The one that is shown if nobody wants another
+pub const FIRST: &str = "looks";
+
+/// Pages for `byo-search`. Those about the account and people are only there once there is one.
+pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
+    let is_there = move |p: &&Info| has_account || !account::needs_one(p.name);
+    PAGES.iter().filter(is_there).map(|page| Item {
         key: page.name.into(),
         kind: "setting",
         title: page.title.into(),
@@ -79,7 +85,21 @@ pub fn findable() -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 39] = [
+pub static PAGES: [Info; 45] = [
+    // Without an account, the first of them is the only one, so it can be found with the words of all.
+    page(ACCOUNT, account::NAME, "Account", "sf:person.crop.circle.fill fd:avatar-default",
+        "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"),
+    inside(account::NAME, account::RECOVERY, "Sign-In and Recovery", "sf:key fd:dialog-password",
+        "recover lost password email passphrase kit trusted people server devices get back"),
+    inside(account::NAME, account::TOGETHER, "Shared Between My Devices",
+        "sf:arrow.triangle.2.circlepath fd:emblem-synchronizing fd:view-refresh",
+        "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"),
+    inside(account::NAME, account::FOLDERS, "Shared Folders", "sf:folder.badge.person.crop fd:folder-publicshare fd:folder",
+        "sync share files link people devices"),
+    page(ACCOUNT, account::FAMILY, "Family", "sf:figure.2.and.child.holdinghands fd:system-users",
+        "children child parental controls adults members organizer"),
+    page(ACCOUNT, account::PEOPLE, "People and Groups", "sf:person.2.fill fd:system-users",
+        "friends contacts list lists team household blocked guest pass permissions"),
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
     page("", WORKSPACE, "Desktop and Dock", "sf:menubar.dock.rectangle fd:user-desktop", "wallpaper windows menu bar"),
     inside(WORKSPACE, "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
@@ -88,14 +108,14 @@ pub static PAGES: [Info; 39] = [
     page("", home::NAME, "Home Screen", "sf:square.grid.3x3.fill fd:view-app-grid", "apps folders dock reset"),
     page("", "notifications", "Notifications", "sf:bell.badge.fill fd:preferences-system-notifications",
         "quiet alerts messages permissions"),
-    page(DEVICES, "wifi", "Wi-Fi", "sf:wifi fd:network-wireless", "wireless wlan internet network password hidden"),
-    page(DEVICES, "network", "Network", "sf:network fd:network-wired",
+    page(HARDWARE, "wifi", "Wi-Fi", "sf:wifi fd:network-wireless", "wireless wlan internet network password hidden"),
+    page(HARDWARE, "network", "Network", "sf:network fd:network-wired",
         "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"),
-    page(DEVICES, "bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth", "devices headphones"),
-    page(DEVICES, "sound", "Sound", "sf:speaker.wave.2.fill fd:audio-volume-high", "audio"),
-    page(DEVICES, "display", "Display", "sf:display fd:video-display", "screen screens monitor monitors resolution arrangement"),
-    page(DEVICES, "power", "Power", "sf:battery.100 fd:battery", "energy"),
-    page(DEVICES, KEYBOARD, "Keyboard", "sf:keyboard.fill fd:input-keyboard", "typing languages shortcuts"),
+    page(HARDWARE, "bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth", "devices headphones"),
+    page(HARDWARE, "sound", "Sound", "sf:speaker.wave.2.fill fd:audio-volume-high", "audio"),
+    page(HARDWARE, "display", "Display", "sf:display fd:video-display", "screen screens monitor monitors resolution arrangement"),
+    page(HARDWARE, "power", "Power", "sf:battery.100 fd:battery", "energy"),
+    page(HARDWARE, KEYBOARD, "Keyboard", "sf:keyboard.fill fd:input-keyboard", "typing languages shortcuts"),
     inside(KEYBOARD, SCREEN_KEYS, "On-Screen Keyboard", "sf:keyboard fd:input-keyboard-virtual", "touch virtual phone tablet"),
     inside(KEYBOARD, INPUT, "Input Sources", "sf:globe fd:preferences-desktop-locale",
         "input methods languages layout typing japanese chinese korean"),
@@ -103,8 +123,8 @@ pub static PAGES: [Info; 39] = [
         "dictionaries dictionary mistakes text"),
     inside(KEYBOARD, speech::DICTATION, "Dictation", "sf:mic.fill fd:audio-input-microphone",
         "voice speak speech to text microphone whisper accessibility"),
-    page(DEVICES, "pointer", "Mouse Pointer", "sf:cursorarrow fd:input-mouse", "cursor cursors"),
-    page(DEVICES, "printers", "Printers", "sf:printer.fill fd:printer", "print printing queue jobs scanner"),
+    page(HARDWARE, "pointer", "Mouse Pointer", "sf:cursorarrow fd:input-mouse", "cursor cursors"),
+    page(HARDWARE, "printers", "Printers", "sf:printer.fill fd:printer", "print printing queue jobs scanner"),
     page(SYSTEM, GENERAL, "General", "sf:gearshape fd:preferences-system", "system computer"),
     inside(GENERAL, "about", "About", "sf:info.circle fd:help-about", "version computer processor memory licenses"),
     inside(GENERAL, "region", "Language and Region", "sf:globe fd:preferences-desktop-locale",
@@ -115,11 +135,11 @@ pub static PAGES: [Info; 39] = [
     inside(GENERAL, "users", "Users", "sf:person.2.fill fd:system-users", "accounts name picture avatar"),
     inside(GENERAL, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
     inside(GENERAL, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
-    inside(GENERAL, "together", "Other Devices", "sf:laptopcomputer.and.iphone fd:computer-laptop fd:computer",
-        "sync share clipboard notifications continue settings themes printers media phone laptop"),
     inside(GENERAL, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
     inside(GENERAL, "writing", "Writing Tools", "sf:text.badge.checkmark fd:tools-check-spelling",
         "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"),
+    inside(GENERAL, account::MANAGEMENT, "Help and Management", "sf:wrench.and.screwdriver fd:applications-system",
+        "get help support remote administrator manage setup code team"),
     page(SYSTEM, programs::NAME, "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
         "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
     inside(programs::NAME, "apps", "Default Apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
@@ -191,6 +211,11 @@ impl Place {
         }
     }
 
+    /// One person, group and so on, as `byo-devices-pages` calls them. `page` is the one that led there.
+    pub fn someone(page: &'static str, name: String) -> Self {
+        Self { page, of: name }
+    }
+
     pub fn permission(name: &str) -> Self {
         Self {
             page: privacy::NAME,
@@ -218,11 +243,16 @@ impl Place {
         if components::of_address(address).is_some() {
             return Some(Self::page(components::NAME));
         }
+        // What follows, such as which person it is, is up to `account.rs`.
+        let name = name.split('?').next().unwrap_or_default();
         Self::find(name.trim_matches('/'))
     }
 
     /// Also the end of IDs
     pub fn name(&self) -> String {
+        if account::has(self.page) && !self.of.is_empty() {
+            return format!("{}-{}", self.page, self.of.replace([':', '/'], "_"));
+        }
         let start = SINGLE.iter().find(|(_, page)| *page == self.page);
         match start.filter(|_| !self.of.is_empty()) {
             Some((start, _)) => format!("{start}{}", self.of),
@@ -231,14 +261,24 @@ impl Place {
     }
 
     pub fn info(&self) -> &'static Info {
-        find(self.page).unwrap_or(&PAGES[0])
+        find(self.page).or_else(|| find(FIRST)).unwrap_or(&PAGES[0])
     }
 
     /// The page that one gets to when going back
     pub fn parent(&self) -> Option<Self> {
         match self.of.is_empty() {
             true => self.info().parent().map(|p| Self::page(p.name)),
-            false => Some(Self::page(self.page)),
+            false => Some(self.around()),
+        }
+    }
+
+    /// What someone may do is one step behind their own page. The family itself is a page in the sidebar.
+    fn around(&self) -> Self {
+        let whose = self.of.strip_prefix("allowed:");
+        let is_shown = |of: &&str| self.page != account::FAMILY || of.starts_with("person:");
+        match whose.filter(is_shown) {
+            Some(whose) if account::has(self.page) => Self::someone(self.page, whose.to_owned()),
+            _ => Self::page(self.page),
         }
     }
 
@@ -259,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 145] = [
+pub static SETTINGS: [Setting; 147] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -375,6 +415,7 @@ pub static SETTINGS: [Setting; 145] = [
     ("apps", "default-mail-r", "Default email app", "for mail"),
     ("together", "together-clipboard-r", "Shared Clipboard", "copy paste other devices"),
     ("together", "together-notifications-r", "Show notifications on my other devices", "phone laptop allow"),
+    ("together", "dp-pause", "Pause all sharing", "stop other devices"),
     ("together", "together-players-r", "Media controls", "music video play pause other devices"),
     ("together", "together-continue-r", "Continue on Other Devices", "go on dock apps windows"),
     ("together", "together-settings-r", "Settings and themes", "sync same wallpaper look other devices"),
@@ -399,6 +440,7 @@ pub static SETTINGS: [Setting; 145] = [
     ("clipboard", "clipboard-share-with-host-r", "Share clipboard with host system", "outside mac window copy paste"),
     ("writing", "writing-provider-r", "Writing Tools provider", "ai language model who local ollama agent claude codex"),
     ("writing", "writing-languages-r", "Languages in Translate menu", "translate add language"),
+    (privacy::NAME, "dp-receive", "Receive from anyone nearby", "files send strangers localsend unknown"),
     ("lock", "lock-after-r", "Lock the screen automatically", "by itself minutes idle time"),
     ("lock", "lock-sleep-r", "Lock the screen before sleep", "sleeping suspend"),
     ("lock", "passwords-r", "Lock passwords automatically", "by themselves minutes keyring time"),
@@ -514,6 +556,15 @@ mod tests {
                     .all(|(start, _)| !info.name.starts_with(start))
             );
         }
+        let person = |page| Place::someone(page, "allowed:person:ana".to_owned());
+        for page in [account::PEOPLE, account::FAMILY] {
+            let ana = person(page).parent().unwrap();
+            assert_eq!(ana, Place::someone(page, "person:ana".to_owned()));
+            assert_eq!(person(page).root().name, page);
+        }
+        let family = Place::someone(account::FAMILY, "allowed:group:lee".to_owned());
+        assert_eq!(family.parent(), Some(Place::page(account::FAMILY)));
+        assert_eq!(person(account::PEOPLE).name(), "people-allowed_person_ana");
         let app = Place::app("byo-notes");
         assert_eq!(app.parent(), Some(Place::page(programs::NAME)));
         assert_eq!(app.root().name, programs::NAME);

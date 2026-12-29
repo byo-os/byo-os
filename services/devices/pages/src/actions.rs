@@ -5,6 +5,7 @@
 use byo::Prop;
 use byo_kit::out::val;
 
+use crate::LINK;
 use crate::model::{Device, State};
 
 /// Who does it, and how they are asked. They get `device=<id>` with it.
@@ -18,7 +19,7 @@ pub enum How {
     /// Its files, as a place in Files
     Folder,
     /// An app opens, with the device as its address: `byo-device:<id>`.
-    App(&'static str),
+    Pages(&'static str),
     Ask {
         target: &'static str,
         kind: &'static str,
@@ -28,7 +29,11 @@ pub enum How {
 #[derive(Debug, PartialEq)]
 pub struct Action {
     pub name: &'static str,
+    /// In a menu
     pub label: &'static str,
+    /// Below its round button, or nothing if it has none
+    pub word: &'static str,
+    pub icon: &'static str,
     /// The device needs one of these.
     services: &'static [&'static str],
     pub how: How,
@@ -40,12 +45,56 @@ pub struct Action {
     pub failed: &'static str,
 }
 
-const REACH: &str = "reach:all";
-
-pub static ACTIONS: [Action; 9] = [
+pub static ACTIONS: [Action; 7] = [
+    Action {
+        name: "files",
+        label: "Open Files",
+        word: "Files",
+        icon: "sf:folder fd:folder",
+        services: &["shell"],
+        how: How::Folder,
+        is_for_people: false,
+        can_wait: false,
+        failed: "Can’t open the files",
+    },
+    Action {
+        name: "terminal",
+        label: "Open Terminal",
+        word: "Terminal",
+        icon: "sf:terminal fd:utilities-terminal",
+        services: &["shell"],
+        how: How::Pages("apps:byo-terminal"),
+        is_for_people: false,
+        can_wait: false,
+        failed: "Can’t open the terminal",
+    },
+    Action {
+        name: "apps",
+        label: "Open Apps",
+        word: "Apps",
+        icon: "sf:square.grid.2x2 fd:view-app-grid fd:view-grid",
+        services: &["shell"],
+        how: How::Pages("apps:byo-remote-apps"),
+        is_for_people: false,
+        can_wait: false,
+        failed: "Can’t open the apps",
+    },
+    Action {
+        name: "desktop",
+        label: "Show Screen",
+        word: "Screen",
+        icon: "sf:display fd:video-display",
+        services: &["screen"],
+        how: How::Pages("apps:byo-remote-desktop"),
+        is_for_people: true,
+        can_wait: false,
+        failed: "Can’t show the screen",
+    },
     Action {
         name: "send",
-        label: "Send Files…",
+        label: "Send…",
+        word: "Send",
+        icon: "sf:paperplane fd:document-send",
         services: &["transfer", "send"],
         how: How::Files {
             target: "transfer:all",
@@ -56,50 +105,13 @@ pub static ACTIONS: [Action; 9] = [
         failed: "Can’t send the files",
     },
     Action {
-        name: "files",
-        label: "Open Files",
-        services: &["shell"],
-        how: How::Folder,
-        is_for_people: false,
-        can_wait: false,
-        failed: "Can’t open the files",
-    },
-    Action {
-        name: "apps",
-        label: "Remote Apps",
-        services: &["shell"],
-        how: How::App("apps:byo-remote-apps"),
-        is_for_people: false,
-        can_wait: false,
-        failed: "Can’t open Remote Apps",
-    },
-    Action {
-        name: "desktop",
-        label: "Remote Desktop",
-        services: &["screen"],
-        how: How::App("apps:byo-remote-desktop"),
-        is_for_people: true,
-        can_wait: false,
-        failed: "Can’t open Remote Desktop",
-    },
-    Action {
-        name: "mirror",
-        label: "Show My Screen There",
-        services: &["mirror"],
-        how: How::Ask {
-            target: REACH,
-            kind: "mirror",
-        },
-        is_for_people: true,
-        can_wait: false,
-        failed: "Can’t show your screen there",
-    },
-    Action {
         name: "input",
         label: "Use as Trackpad and Keyboard",
+        word: "Trackpad",
+        icon: "sf:rectangle.and.hand.point.up.left fd:input-touchpad",
         services: &["input"],
         how: How::Ask {
-            target: REACH,
+            target: "reach:all",
             kind: "control",
         },
         is_for_people: false,
@@ -107,35 +119,13 @@ pub static ACTIONS: [Action; 9] = [
         failed: "Can’t control this device",
     },
     Action {
-        name: "sound",
-        label: "Play Sound There",
-        services: &["sound"],
-        how: How::Ask {
-            target: REACH,
-            kind: "sound",
-        },
-        is_for_people: true,
-        can_wait: false,
-        failed: "Can’t play sound there",
-    },
-    Action {
-        name: "backup",
-        label: "Back Up There…",
-        services: &["store"],
-        how: How::Ask {
-            target: "backup:backups",
-            kind: "add",
-        },
-        is_for_people: true,
-        can_wait: false,
-        failed: "Can’t set up a backup there",
-    },
-    Action {
         name: "ring",
         label: "Ring",
+        word: "",
+        icon: "",
         services: &["ring"],
         how: How::Ask {
-            target: "devices:link",
+            target: LINK,
             kind: "ring",
         },
         is_for_people: false,
@@ -177,7 +167,7 @@ impl Action {
                 let props = vec![val("paths", place), val("type", "inode/directory")];
                 (opener?.to_owned(), "open", props)
             }
-            How::App(app) => {
+            How::Pages(app) => {
                 let url = val("url", format!("byo-device:{device}"));
                 (app.to_owned(), "launch", vec![url])
             }
@@ -203,7 +193,10 @@ mod tests {
             let all = ACTIONS.iter().filter(|a| f(a, device));
             all.map(|a| a.name).collect()
         };
-        assert_eq!(names(&device, Action::is_there), ["send", "files", "apps"]);
+        assert_eq!(
+            names(&device, Action::is_there),
+            ["files", "terminal", "apps", "send"]
+        );
         device.state = State::Offline;
         assert_eq!(names(&device, Action::is_possible), ["send"]);
         device.is_own = false;
