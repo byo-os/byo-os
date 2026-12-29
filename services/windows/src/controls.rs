@@ -745,7 +745,7 @@ impl Window {
             return self.buttons.as_ref().is_none_or(|names| !names.is_empty());
         }
         (self.resizable || button != "maximize")
-            && (!self.is_wrapped() || button == "close")
+            && (!(self.is_wrapped() || self.is_tool) || button == "close")
             && (self.buttons.as_ref()).is_none_or(|names| names.iter().any(|n| n == button))
     }
 

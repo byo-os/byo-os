@@ -447,7 +447,7 @@ impl Daemon {
         let shown = self.shown_in(self.spaces.current);
         let shown = shown.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
         // Sheets are parts of their windows.
-        let shown = shown.filter(|w| !self.windows[*w].is_wrapped());
+        let shown = shown.filter(|w| !self.windows[*w].is_wrapped() && !self.windows[*w].is_tool);
         let with_frame = |w: &String| (w.clone(), self.windows[w].frame());
         let items: Vec<_> = shown.map(with_frame).collect();
         let away = self.stack.iter().filter(|w| {

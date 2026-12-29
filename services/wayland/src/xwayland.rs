@@ -382,6 +382,10 @@ impl State {
         root.app = clean(&window.class(), MOST_TITLE);
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
+        root.is_tool = matches!(
+            window.window_type(),
+            Some(WmWindowType::Utility | WmWindowType::Toolbar)
+        );
         root.is_modal = is_modal || window.is_popup(); // This is what Smithay calls it.
         self.refresh(&id);
     }

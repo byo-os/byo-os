@@ -210,6 +210,8 @@ pub struct Window {
     pub remote: Option<Remote>,
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
+    /// It has tools for another window, such as a palette. That has a small frame, and is in no list or overview.
+    pub is_tool: bool,
     /// The app wants someone to look at it, and whether that has happened since
     pub attention: bool,
     pub is_noticed: bool,
@@ -394,6 +396,7 @@ impl Window {
             accent: None,
             remote: None,
             is_unlisted: false,
+            is_tool: false,
             document: None,
             wants_menu_bar: None,
             chosen_menu_bar: None,
@@ -584,7 +587,7 @@ impl Window {
         self.own_accent = prop(props, "accent").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
         self.token = prop(props, "token").unwrap_or_default().to_owned();
-        self.is_unlisted = flag(props, "unlisted");
+        self.is_unlisted = self.is_tool || flag(props, "unlisted");
         self.wants_menu_bar = match prop(props, "menus") {
             Some("bar") => Some(true),
             Some("button") => Some(false),
@@ -749,6 +752,14 @@ impl Window {
     pub fn can_resize(&self) -> bool {
         let is_free = !self.is_dialog || (self.has_least && !self.is_box());
         self.resizable && !self.is_sheet() && is_free
+    }
+
+    /// The look of all windows, as it is for this one
+    pub fn own_look(&self, look: Look) -> Look {
+        match self.is_tool {
+            true => look.small(),
+            false => look,
+        }
     }
 
     /// Make it what the theme wants dialogs to be, if it is one that apps mean as a sheet.

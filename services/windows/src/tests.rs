@@ -3321,6 +3321,26 @@ fn beads_show_their_signs_together() {
 }
 
 #[test]
+fn tools_are_small_and_in_no_list() {
+    let mut t = Test::new();
+    t.send("+appearance s:look titlebars=always window-buttons=left window-signs=beads titlebar-height=22");
+    t.open("a", "width=600 height=400 x=100 y=136");
+    let out = t.open("b", "width=200 height=300 x=200 y=200 parent=a tool");
+    has(&out, "unlisted");
+    has(&out, "app_-b-close");
+    assert!(!out.contains("app_-b-minimize"));
+    let bar = |t: &Test, id: &str| t.window(id).look.bar();
+    assert!(bar(&t, "b") < bar(&t, "a"));
+    t.send(".minimize app:b");
+    assert!(!t.window("b").minimized);
+    // It stays small in another theme.
+    t.send("@appearance s:look titlebar-height=30");
+    assert!(bar(&t, "b") < bar(&t, "a"));
+    t.send("!activate 0 w:show-all seat=c:s");
+    assert!(t.0.is_picked_from("app:a") && !t.0.is_picked_from("app:b"));
+}
+
+#[test]
 fn windows_that_wait_for_a_box_get_darker() {
     let mut t = Test::new();
     t.open("a", "width=600 height=300 x=100 y=136");

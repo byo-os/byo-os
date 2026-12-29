@@ -694,7 +694,9 @@ impl Daemon {
                 None => Window::new(id),
             };
             self.prefixes.insert(window.prefix.clone(), id.to_owned());
-            window.look = self.look;
+            // It stays what it was when it opened. A sheet belongs to its window anyway.
+            window.is_tool = flag(props, "tool") && !flag(props, "sheet");
+            window.look = window.own_look(self.look);
             window.remote = self.remote_of(id);
             self.windows.insert(id.to_owned(), window);
             self.stack.push(id.to_owned());
@@ -1178,6 +1180,10 @@ impl Daemon {
             return self.leave_page(id, seat);
         }
         let id = &self.owner(id);
+        if self.windows[id].is_tool {
+            // Nothing would show where it is. It goes with the window that it belongs to.
+            return Ok(());
+        }
         let mut hidden = self.stack.clone();
         // Its dialogs can't do without it.
         hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
@@ -1263,7 +1269,7 @@ impl Daemon {
         };
         self.look = look;
         // Those on a phone find out when they are on a desktop again.
-        let is_old = |w: &Window| w.phone.is_none() && w.look != look;
+        let is_old = |w: &Window| w.phone.is_none() && w.look != w.own_look(look);
         if look == old && !self.windows.values().any(is_old) {
             return Ok(());
         }
@@ -1277,6 +1283,7 @@ impl Daemon {
             if !is_old(&self.windows[&id]) {
                 continue;
             }
+            let look = self.windows[&id].own_look(look);
             if !self.windows[&id].look.is_built_like(&look) {
                 self.build_again(&id, look)?;
                 continue;

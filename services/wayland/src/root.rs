@@ -132,6 +132,8 @@ pub struct Root {
     pub is_menu: bool,
     /// Its parent waits for it.
     pub is_modal: bool,
+    /// It has tools for its parent.
+    pub is_tool: bool,
     /// What others can make dialogs for it with, see `foreign.rs`
     pub handles: Vec<String>,
     /// The app wants the pointer to stay where it is.
@@ -178,6 +180,7 @@ impl Root {
             caret: None,
             is_menu: false,
             is_modal: false,
+            is_tool: false,
             handles: Vec::new(),
             is_locked: false,
             wishes: Vec::new(),
@@ -484,6 +487,9 @@ impl Root {
         }
         if self.is_sheet() {
             props.push(Prop::flag("sheet"));
+        }
+        if self.is_tool && self.parent.is_some() {
+            props.push(Prop::flag("tool"));
         }
         // The client draws each size itself.
         props.push(Prop::flag("picture"));

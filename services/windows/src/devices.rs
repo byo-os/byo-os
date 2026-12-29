@@ -229,7 +229,7 @@ impl Daemon {
             }
             // The theme may be another one than before.
             let bar = window.usual_bar();
-            window.look = self.look;
+            window.look = window.own_look(self.look);
             window.chosen_menu_bar = self.bars.choice(&window.app);
             window.use_sheet_look();
             window.move_frame(bar - window.usual_bar());
