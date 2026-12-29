@@ -185,7 +185,7 @@ read. Any `linked-device` has `backup-recovery`, with the flag `backup-recovery-
 | `?get-help person=` | Asks all devices of a contact that are connected. `offline`, `busy`, `not-allowed` (adults have decided about it) |
 | `?get-help way=code` | `code`, `until`. A pairing for this alone, so it isn't shown as a `link-invite` |
 | `?give-help code=` | Answers once the other side has agreed, or with why not |
-| `?end-help session=` | Only for whoever gets help. For the one who helps, it ends 5 minutes after they have closed the screen |
+| `?end-help session=\|device=` | `device` is whoever helps, for *Stop Sharing* in the menu bar. Only for whoever gets help. For the one who helps, it ends 5 minutes after they have closed the screen |
 | `?request-elevation device=` | From whoever helps. Answers once someone there has: `denied`, `not-administrator`, `locked`, `busy` (they don't control it, or someone else does), `expired`, `interrupted` |
 | `?allow-management to= scripts`, `?forbid-management to=` | `person:<id>` (one's own is all other own devices), `device:<id>` or `group:<id>/administrator` of a team |
 | `?setup-code group=`, `?allow-management code=` | `code`, `until`: for one device and a week, from an administrator of a team |

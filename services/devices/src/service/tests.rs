@@ -2864,8 +2864,10 @@ fn help_with_a_code() {
     assert_eq!(elevations(&one), 1);
 
     // It all ends together, and both don't know each other anymore.
-    let session = shown_of(&one, "help-session")[0].0.to_owned();
-    let seq = one.ask("end-help", &[val("session", session)]);
+    let seq = one.ask("end-help", &[val("device", "nobody")]);
+    assert_eq!(one.error("end-help", seq).as_deref(), Some("unknown"));
+    let helper = two.service.me().to_string();
+    let seq = one.ask("end-help", &[val("device", helper)]);
     assert_eq!(one.error("end-help", seq), None);
     assert_eq!(elevations(&one), 0);
     let end = std::thread::spawn(move || {

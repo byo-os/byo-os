@@ -826,8 +826,8 @@ impl<W: Work> Service<W> {
             (false, _) => format!("Receiving {what}"),
         };
         let status = match (&*shown.text, is_out) {
-            ("", true) => format!("To “{}”", shown.who),
-            ("", false) => format!("From “{}”", shown.who),
+            ("", true) => format!("To {}", shown.who),
+            ("", false) => format!("From {}", shown.who),
             (text, _) => text.to_owned(),
         };
         let icon = match is_out {

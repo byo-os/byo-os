@@ -269,6 +269,36 @@ fn devices_are_in_the_list() {
 }
 
 #[test]
+fn opened_for_a_device() {
+    let mut t = test();
+    t.hears("!close 0 w");
+    t.app.is_over = false;
+    // It has only just allowed it.
+    let out = t.hears("!open 0 main url=byo-device:ben");
+    assert!(!out.contains("+app-window"), "{out}");
+    let out = t.hears(DEVICES);
+    assert!(out.contains("+app-window w1"), "{out}");
+    assert!(!t.app.is_open && t.app.wanted.is_none());
+    // Its window is there already.
+    let out = t.hears("!open 1 main url=byo-device:ben");
+    assert!(
+        out.contains(".activate w1") && !out.contains("+app-window"),
+        "{out}"
+    );
+
+    t.hears("+linked-device devices:nas name=NAS own state=online services=display");
+    t.hears("!open 2 main url=byo-device:nas");
+    t.app.wanted.as_mut().unwrap().1 = Instant::now();
+    t.app.tick();
+    let out = (t.take)();
+    assert!(
+        out.contains("“NAS” doesn’t let you see its screen."),
+        "{out}"
+    );
+    assert!(out.contains("+app-window w "), "{out}");
+}
+
+#[test]
 fn a_device_that_has_to_confirm_this_one() {
     let mut t = test();
     t.views(0);

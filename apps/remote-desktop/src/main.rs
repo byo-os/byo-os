@@ -46,6 +46,8 @@ const INCOMING: &str = "byo-remote-desktop:incoming";
 
 /// How long to wait for that screen without a window
 const COMING: Duration = Duration::from_secs(10);
+/// The same for a device whose screen this was opened for, as it may only just have allowed that
+const PATIENCE: Duration = Duration::from_secs(10);
 
 pub enum Input {
     Commands(Vec<Command>),
@@ -79,6 +81,8 @@ pub struct App {
     last_asked: u64,
     /// Until when to wait for a screen that another device shows here
     coming: Option<Instant>,
+    /// The device whose screen this was opened for, and until when to wait for it
+    wanted: Option<(String, Instant)>,
     images: HashMap<String, Image>,
     windows: BTreeMap<u32, Viewer>,
     /// The number of the last window
@@ -132,6 +136,7 @@ impl App {
             asked: BTreeMap::new(),
             last_asked: 0,
             coming: None,
+            wanted: None,
             images: HashMap::new(),
             windows: BTreeMap::new(),
             last: 0,
@@ -237,7 +242,7 @@ impl App {
     }
 
     fn end_if_idle(&mut self) {
-        self.is_over |= !self.is_open && self.windows.is_empty();
+        self.is_over |= !self.is_open && self.windows.is_empty() && self.wanted.is_none();
     }
 
     fn save(&mut self) {
@@ -339,6 +344,47 @@ impl App {
             Some(_) => return,
         };
         self.connect(computer, way);
+    }
+
+    /// Show the screen of a device, for another program. It may only just have allowed that.
+    fn open_address(&mut self, url: &str) {
+        match byo_kit::linked::of_address(url) {
+            Some(device) => {
+                self.wanted = Some((device.to_owned(), Instant::now() + PATIENCE));
+                self.show_wanted();
+            }
+            None => self.open(),
+        }
+    }
+
+    fn show_wanted(&mut self) {
+        let device = |(id, _): &(String, Instant)| self.devices.get(id).filter(|d| d.has_screen);
+        let Some(device) = self.wanted.as_ref().and_then(device) else {
+            return;
+        };
+        self.wanted = None;
+        let computer = device.computer();
+        self.chosen = Some(computer.id.clone());
+        let way = Way::Linked {
+            device: device.id,
+            is_own: device.is_own,
+        };
+        self.connect(computer, way);
+    }
+
+    /// It didn't come.
+    fn give_up(&mut self, id: &str) {
+        let device = self.devices.get(id);
+        self.problem = match &device {
+            Some(device) => {
+                let name = byo_kit::page::cut(&device.name, 60);
+                format!("“{name}” doesn’t let you see its screen.")
+            }
+            None => "The device can’t be reached.".to_owned(),
+        };
+        self.chosen = device.map(|d| d.computer().id);
+        self.open();
+        self.draw();
     }
 
     /// A desktop of one's own on the selected device
@@ -602,8 +648,12 @@ impl App {
         match (id, kind) {
             (_, "ping") => {}
             ("main", "activate") => self.open(),
-            // Whatever comes is an object that we hear about anyway.
-            ("main", "open") => {}
+            // Screens that others want to show here are objects that we hear about anyway.
+            ("main", "open") => {
+                if let Some(url) = get(props, "url") {
+                    self.open_address(url);
+                }
+            }
             ("main", "action") => {
                 self.open();
                 return self.act("settings", seat);
@@ -734,6 +784,7 @@ impl App {
             }
         }
         self.online = online;
+        self.show_wanted();
         self.draw();
     }
 
@@ -808,7 +859,8 @@ impl App {
     /// When there is something to do next
     fn wait(&self, now: Instant) -> Duration {
         let next = self.windows.values().filter_map(Viewer::wait);
-        let next = next.chain(self.coming).min();
+        let wanted = self.wanted.as_ref().map(|(_, until)| *until);
+        let next = next.chain(self.coming).chain(wanted).min();
         next.map_or(Duration::from_secs(3600), |t| {
             t.saturating_duration_since(now)
         })
@@ -822,6 +874,9 @@ impl App {
         let over = self.windows.values().filter(|w| w.is_over).map(|w| w.n);
         let over: Vec<u32> = over.collect();
         over.into_iter().for_each(|n| self.close_screen(n));
+        if let Some((id, _)) = self.wanted.take_if(|(_, until)| *until <= now) {
+            self.give_up(&id);
+        }
         if self.coming.take_if(|t| *t <= now).is_some() {
             self.end_if_idle();
         }
@@ -898,7 +953,8 @@ fn run() -> io::Result<()> {
             app.open();
             app.act("settings", "");
         }
-        _ => app.open(),
+        Some(url) => app.open_address(url),
+        None => app.open(),
     }
     while !app.is_over {
         match inputs.recv_timeout(app.wait(Instant::now())) {

@@ -347,9 +347,20 @@ impl Service {
     }
 
     pub(super) fn end_help_named(&mut self, props: &[Prop]) -> Answered {
-        let id = get(props, "session").and_then(|i| i.rsplit(':').next());
-        let number: Option<u64> = id.and_then(|i| i.strip_prefix('h')?.parse().ok());
-        let number = number.filter(|n| self.help.all.contains_key(n));
+        let number = match get(props, "session") {
+            Some(id) => {
+                let id = id.rsplit(':').next();
+                let number: Option<u64> = id.and_then(|i| i.strip_prefix('h')?.parse().ok());
+                number.filter(|n| self.help.all.contains_key(n))
+            }
+            // Whoever stops sharing the screen only knows who has seen it.
+            None => {
+                let device = self.device_id(props);
+                let is_it = |h: &Help| !h.is_giver && h.device.map(|(_, d)| d) == device;
+                let mut all = self.help.all.iter().filter(|(_, h)| h.device.is_some());
+                all.find(|(_, h)| is_it(h)).map(|(n, _)| *n)
+            }
+        };
         self.end_help(number.ok_or("unknown")?);
         Ok(Vec::new())
     }

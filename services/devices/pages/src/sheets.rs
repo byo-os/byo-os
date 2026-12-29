@@ -874,7 +874,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             is_busy,
         } => {
             let note = "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed.";
-            look_of_code(
+            let mut look = look_of_code(
                 "Help Someone",
                 note,
                 "help-code",
@@ -882,7 +882,13 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                 typed,
                 error,
                 *is_busy,
-            )
+            );
+            if *is_busy {
+                // Someone there is asked, which can take a while.
+                let what = "Waiting for the other person to allow it…";
+                look.parts.push(text("dp-help-busy", what, NOTE));
+            }
+            look
         }
         Sheet::Setup {
             typed,

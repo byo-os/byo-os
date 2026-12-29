@@ -70,6 +70,21 @@ fn without_computers() {
 }
 
 #[test]
+fn opened_for_a_device() {
+    let mut test = Test::new();
+    test.office("state=connected added");
+    test.send("!open 0 main url=byo-device:tv");
+    assert_eq!(test.app.shown.as_deref(), Some("office"));
+    // It comes later, and stays as it is once someone has chosen another one.
+    let tv = "+remote-computer remote:c-tv computer=tv name=TV device=tv state=off";
+    test.send(tv);
+    assert_eq!(test.app.shown.as_deref(), Some("tv"));
+    test.send("!select 0 computers selected=0");
+    test.send(tv);
+    assert_eq!(test.app.shown.as_deref(), Some("office"));
+}
+
+#[test]
 fn connecting() {
     let mut test = Test::new();
     test.office("state=off helper=unknown added");

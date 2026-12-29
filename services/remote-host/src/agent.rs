@@ -866,6 +866,15 @@ impl Agent {
         self.show_signs();
     }
 
+    /// If someone has helped here, that is over as well, not only this look. Otherwise, they could come back without anyone being asked.
+    fn end_help(&self, number: u64) {
+        if let Some(Door::Linked(from, _)) = self.viewers.get(&number).map(|v| &v.door) {
+            let device = [val("device", from.device.as_str())];
+            self.out
+                .batch(|em| em.request("end-help", number, byo_peers::LINK, &device));
+        }
+    }
+
     fn end_show(&mut self, device: &str, why: Option<&Error>) {
         let Some(ended) = self.shows.end(device) else {
             return;
@@ -1098,6 +1107,8 @@ impl Agent {
             ("sign-menu", "close") => self.with_signs(Signs::close_menu),
             ("stop", "activate") => {
                 self.with_signs(Signs::close_menu);
+                let all: Vec<u64> = self.viewers.keys().copied().collect();
+                all.into_iter().for_each(|n| self.end_help(n));
                 self.leave_all(State::Ended);
             }
             (id, "activate") if id.starts_with("end-") => {
@@ -1107,6 +1118,7 @@ impl Agent {
                 if let Some(device) = id.strip_prefix("end-d-") {
                     self.end_show(device, None);
                 } else if let Some(Ok(number)) = id.strip_prefix("end-v-").map(str::parse) {
+                    self.end_help(number);
                     self.leave(number, Some(State::Ended));
                 }
             }
@@ -1440,7 +1452,8 @@ mod tests {
         let out = t.hears("!press 0 ask button=look");
         assert!(out.contains("2 devices show screens"), "{out}");
         assert_eq!(state(&mut other), Some(State::Asking));
-        t.hears("!activate 0 end-v-1");
+        let out = t.hears("!activate 0 end-v-1");
+        assert!(out.contains("?end-help 1 devices:link device=d1"), "{out}");
         assert_eq!(state(&mut one), Some(State::Ended));
         assert_eq!(t.agent.viewers.len(), 1);
     }

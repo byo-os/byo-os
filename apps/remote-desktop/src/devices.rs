@@ -123,7 +123,10 @@ impl Devices {
 
     /// The one with this card
     pub fn of_card(&self, card: &str) -> Option<Device> {
-        let id = card.strip_prefix(CARD)?;
+        self.get(card.strip_prefix(CARD)?)
+    }
+
+    pub fn get(&self, id: &str) -> Option<Device> {
         self.all().into_iter().find(|d| d.id == id)
     }
 

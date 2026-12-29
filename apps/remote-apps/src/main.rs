@@ -112,6 +112,8 @@ struct App {
     running: Vec<Running>,
     /// The ID of the one that is shown
     shown: Option<String>,
+    /// The device that this was opened for, until it is among the computers
+    wanted: Option<String>,
     apps: HashMap<String, Vec<Entry>>,
     /// The IDs of those where the helper is just being copied
     installing: Vec<String>,
@@ -172,6 +174,7 @@ impl App {
             devices: Vec::new(),
             running: Vec::new(),
             shown: None,
+            wanted: None,
             apps: HashMap::new(),
             installing: Vec::new(),
             question: None,
@@ -196,6 +199,24 @@ impl App {
         self.is_open = true;
         self.page(draw::window);
         self.draw();
+    }
+
+    /// Show the apps of a device, for another program.
+    fn open_address(&mut self, url: &str) {
+        self.wanted = linked::of_address(url).map(str::to_owned);
+        self.show_wanted();
+        self.draw();
+    }
+
+    fn show_wanted(&mut self) {
+        let Some(device) = &self.wanted else {
+            return;
+        };
+        if let Some(computer) = self.computers.iter().find(|c| c.device == *device) {
+            self.shown = Some(computer.id.clone());
+            self.is_choosing = false;
+            self.wanted = None;
+        }
     }
 
     fn close(&mut self) {
@@ -289,6 +310,7 @@ impl App {
         });
         self.running = running.collect();
         self.running.sort_by(|a, b| a.object.cmp(&b.object));
+        self.show_wanted();
         if self.at().is_none() {
             self.shown = self.computers.first().map(|c| c.id.clone());
         }
@@ -589,7 +611,13 @@ impl App {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
         match (id, kind) {
-            ("main", "activate" | "open") => self.show(),
+            ("main", "activate") => self.show(),
+            ("main", "open") => {
+                self.show();
+                if let Some(url) = get(props, "url") {
+                    self.open_address(url);
+                }
+            }
             ("main", "action") => {
                 self.show();
                 return self.act(get(props, "name").unwrap_or_default(), seat);
@@ -613,6 +641,7 @@ impl App {
                 let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
                 if let Some(computer) = at.and_then(|at| self.computers.get(at)) {
                     self.shown = Some(computer.id.clone());
+                    self.wanted = None;
                     self.is_choosing = false;
                 }
                 self.draw();
@@ -740,8 +769,10 @@ fn main() {
     let mut app = App::new(SharedOut::new(io::stdout()));
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     app.show();
-    if std::env::args().any(|a| a == "--add") {
-        app.act("add", "");
+    match std::env::args().nth(1).as_deref() {
+        Some("--add") => drop(app.act("add", "")),
+        Some(url) => app.open_address(url),
+        None => {}
     }
     for commands in inputs {
         if !app.commands(commands) {
