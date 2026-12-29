@@ -832,20 +832,36 @@ fn a_wide_row_scrolls_like_any_other() {
 }
 
 #[test]
-fn a_press_opens_the_menu_of_the_app() {
+fn a_press_only_brings_the_titles() {
     let mut t = on_a_phone();
     t.send(TITLES);
+    t.send("!resize 0 p1-l0 width=374 height=56");
     let out = t.send(&at("pointerup", "p1", 200, 20));
     has(&out, "opacity=1.00");
-    has(&out, "content=About");
-    has(&t.send("!keydown 0 p1 key=ArrowRight"), "content=New");
-    has(&t.send("!keydown 1 p1 key=Escape"), "!close 0 p:menus");
+    has_not(&out, "content=About");
+    assert_eq!(t.at(), [None]);
+    has(
+        &t.send(&at("pointerdown", "p1-l0-i1", 100, 70)),
+        "content=New",
+    );
+    // With a keyboard, one begins at the first one.
+    let mut t = on_a_phone();
+    t.send(TITLES);
+    t.send(&at("pointerup", "p1", 200, 20));
+    has(&t.send("!keydown 0 p1 key=ArrowRight"), "content=About");
+    has(&t.send("!keydown 1 p1 key=ArrowRight"), "content=New");
+    has(&t.send("!keydown 2 p1 key=Escape"), "!close 0 p:menus");
     // One that is held brings them, too.
     let mut t = on_a_phone();
     t.send(TITLES);
     t.now += Duration::from_millis(200);
     t.popups.wait(t.now);
-    assert_eq!(t.at(), [Some(0), None]);
+    assert_eq!(t.at(), [None]);
+    // Moving a bit on the clock doesn't take them away again.
+    t.send("!resize 0 p1-l0 width=374 height=56");
+    let out = t.send(&at("pointermove", "p1", 200, 32));
+    has_not(&out, "opacity=0");
+    assert_eq!(t.at(), [None]);
 }
 
 #[test]

@@ -99,7 +99,8 @@ Whoever makes a popup does nothing for that, but has to make it when something i
 
 With `titles`, the items are titles in a row, as in a menu bar. `byo-panel` makes one for the menus of an app on a phone. The titles come from the top of the
 screen to `y`, together with the finger that was at `from-y` when it was pressed. The menu of a title is below it, and opens when a finger is on the title. Those that are
-pulled down less than half way go back up. After a short press, or if nobody moves the finger, they come by themselves, with the first menu. `strong` is for the
+pulled down less than half way go back up. After a short press, or if nobody moves the finger, they come by themselves, without a menu: that opens once
+someone presses a title, or goes to one. `strong` is for the
 name of the app.
 
 If the row is wider than the screen, it is cut off at the ends:

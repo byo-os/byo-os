@@ -18,7 +18,7 @@ use crate::settings::Settings;
 use crate::themes::STANDARD;
 
 /// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
-static DESKTOP: [Made; 10] = [
+static DESKTOP: [Made; 11] = [
     (
         ICONS,
         "App and file icons",
@@ -33,6 +33,11 @@ static DESKTOP: [Made; 10] = [
             ("squircle", "Squircle"),
             ("circle", "Circle"),
         ],
+    ),
+    (
+        ICON_SHADING,
+        "App icon shading",
+        &[("on", "On"), ("off", "Off")],
     ),
     (
         SYMBOLS,
@@ -114,7 +119,7 @@ static WINDOWS: [Made; 4] = [
     (
         APP_ACCENTS,
         "App accent colors",
-        &[("multicolor", "Different"), ("off", "Same for all")],
+        &[("off", "Same for all"), ("multicolor", "Different")],
     ),
     (BUTTONS, "Button position", &SIDES),
     (
@@ -156,10 +161,16 @@ pub const ICONS: &str = "icon-theme";
 pub const APP_ACCENTS: &str = "app-accents";
 pub const SYMBOLS: &str = "symbol-theme";
 pub const ICON_SHAPE: &str = "app-icon-shape";
+pub const ICON_SHADING: &str = "app-icon-shading";
 
 /// These always come with a theme, unless someone has chosen something themselves: nothing is in another place then,
-/// and windows of one theme with the dialogs or scroll bars of another look like a mistake.
-const OF_LOOK: [&str; 5] = [
+/// and windows of one theme with the dialogs, scroll bars or icons of another look like a mistake.
+const OF_LOOK: [&str; 10] = [
+    APP_ACCENTS,
+    ICONS,
+    ICON_SHAPE,
+    ICON_SHADING,
+    SYMBOLS,
     "sheet-look",
     "titlebars",
     "toolbar-look",
@@ -191,7 +202,7 @@ static GROUPS: [Group; 5] = [
     Group {
         id: "icons",
         title: "Colors and Icons",
-        keys: &[APP_ACCENTS, ICONS, ICON_SHAPE, SYMBOLS],
+        keys: &[APP_ACCENTS, ICONS, ICON_SHAPE, ICON_SHADING, SYMBOLS],
     },
     Group {
         id: "desktop",
@@ -281,6 +292,8 @@ fn counts(key: &str, theme: Theme, settings: &Settings, on_desktop: bool) -> boo
                 && settings.get("desktop-color").is_empty()
                 && settings.get("wallpapers-source") == "off"
         }
+        // Only the tiles have any.
+        ICON_SHADING => effective(ICON_SHAPE, theme, settings) != "none",
         SYMBOLS | ICON_SHAPE | "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
         // Those that someone has installed have nothing to do with themes, and stay.
         ICONS => {
@@ -1169,7 +1182,9 @@ mod tests {
         assert_eq!(effective(ICONS, None, &settings), "Nudge");
         matching.begin(None, &settings);
         let props = matching.choose(Some(&paper), &settings);
-        assert!(props.contains(&val(ICONS, "Nudge")), "{props:?}");
+        // They belong to the look, but aren't those of a theme that someone has chosen before.
+        assert!(!props.iter().any(|p| p.key() == ICONS), "{props:?}");
+        assert_eq!(effective(ICONS, Some(&paper), &settings), "NudgeFlat");
         settings.note("appearance", &[val(ICONS, "Papirus")]);
         let mut matching = Matching::default();
         matching.begin(None, &settings);
@@ -1188,8 +1203,10 @@ mod tests {
         let mut matching = Matching::default();
         matching.begin(None, &settings);
         let props = matching.choose(theme, &settings);
-        assert!(props.contains(&val(APP_ACCENTS, "multicolor")), "{props:?}");
-        settings.note("appearance", &props);
+        assert!(!props.iter().any(|p| p.key() == APP_ACCENTS), "{props:?}");
+        // Without a theme, all have the same as well.
+        assert_eq!(effective(APP_ACCENTS, None, &settings), "off");
+        settings.note("appearance", &[val(APP_ACCENTS, "multicolor")]);
         assert!(different(theme, &settings).contains(&APP_ACCENTS));
         // There is nothing to decide while everything has one color, or if someone has said more in the file.
         settings.note("appearance", &[val("theme-accent", "moss")]);

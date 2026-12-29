@@ -52,7 +52,7 @@ X-BYO-Accent=#b4570b
 
 `byo-windows` gives it to all windows of the app and their sheets, and `byo-popups` to its menus. A window can want another one with
 `accent`, and so can any view, see [`THEME.md`](../../system/compositor/THEME.md#accent-colors-of-apps). It only counts while people have
-chosen no accent color, and not in all themes: “App accent colors” in the settings can be the same for all. A theme that has some of its own takes the most similar one, so the hue is what matters. Text on it has to be readable: it is
+chosen no accent color, and only in some themes, or with “App accent colors” in the settings. A theme that has some of its own takes the most similar one, so the hue is what matters. Text on it has to be readable: it is
 white, unless the color is light.
 
 ## One app, however many processes

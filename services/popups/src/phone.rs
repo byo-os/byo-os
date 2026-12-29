@@ -547,15 +547,15 @@ impl Popups {
         let is_down = byo_kit::props::number(props, "buttons").is_some_and(|b| b > 0.0);
         if !is_down {
             // The mouse has none pressed, or it was released before we were there.
-            return self.let_out(number, now);
+            return self.let_out(number);
         }
         let Some(popup) = self.popup(number) else {
             return;
         };
         popup.scrolls = popup.scrolls.filter(|s| Some(s.level) == level);
-        let has_menu = popup.levels.len() > 1;
         let mut is_out = true;
-        if let Some(titles) = popup.titles.as_mut().filter(|t| !(t.is_out && has_menu)) {
+        // Once they are there, they stay.
+        if let Some(titles) = popup.titles.as_mut().filter(|t| !t.is_out) {
             let first = popup.first.map_or(point, |(_, at)| at);
             if titles.until.is_some() && distance(first, point) <= STILL {
                 return;
@@ -717,20 +717,10 @@ impl Popups {
         };
     }
 
-    /// The titles are there, with the first menu if there is none yet.
-    fn let_out(&mut self, number: u32, now: Instant) {
-        let Some(popup) = self.popup(number) else {
-            return;
-        };
-        let Some(titles) = popup.titles.as_mut() else {
-            return;
-        };
-        if titles.is_out && popup.levels.len() > 1 {
-            return;
-        }
-        (titles.is_out, titles.share, titles.until) = (true, 1.0, None);
-        if popup.levels.len() == 1 {
-            self.open_title(number, 0, now);
+    /// The titles are there. None of their menus is open before someone has been on one.
+    fn let_out(&mut self, number: u32) {
+        if let Some(titles) = self.popup(number).and_then(|p| p.titles.as_mut()) {
+            (titles.is_out, titles.share, titles.until) = (true, 1.0, None);
         }
     }
 
@@ -753,7 +743,7 @@ impl Popups {
         if let Some(titles) = popup.titles.filter(|t| !t.is_out) {
             return match titles.until.is_none() && titles.share < ENOUGH {
                 true => self.close(number, "dismissed"),
-                false => self.let_out(number, now),
+                false => self.let_out(number),
             };
         }
         // The row may still be on its way there, so another title can be below the finger.
@@ -769,7 +759,7 @@ impl Popups {
         match level.zip(index).filter(|_| is_drag.unwrap_or(has_moved)) {
             Some((_, BACK)) => popup.go_back(),
             Some((level, index)) => self.choose(number, level, index),
-            None => self.let_out(number, now),
+            None => self.let_out(number),
         }
     }
 
@@ -804,7 +794,7 @@ impl Popups {
         };
         let titles = popup.titles.and_then(|t| t.until);
         if titles.is_some_and(|until| until <= now) {
-            return self.let_out(number, now);
+            return self.let_out(number);
         }
         let Some((_, level, index)) = popup.next.take_if(|(at, ..)| *at <= now) else {
             return;
@@ -828,9 +818,13 @@ impl Popups {
             return false;
         }
         let count = self.items(&popup.levels[0]).len();
-        let at = popup.levels[0].current.unwrap_or(0);
+        let open = popup.levels[0].current;
+        let at = open.unwrap_or(0);
         match key {
             "Escape" | "Tab" => self.close(number, "dismissed"),
+            "ArrowRight" | "ArrowDown" | "Enter" | " " if count > 0 && open.is_none() => {
+                self.open_title(number, 0, now);
+            }
             "ArrowLeft" if count > 0 => self.open_title(number, (at + count - 1) % count, now),
             "ArrowRight" if count > 0 => {
                 let last = popup.levels.last().filter(|_| popup.levels.len() > 1);

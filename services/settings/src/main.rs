@@ -80,8 +80,8 @@ fn has_more(new: &str, old: &str) -> bool {
 #[derive(Default)]
 struct Wish {
     props: Vec<Prop>,
-    /// What they were told, or `None` if that hasn't happened yet
-    told: Option<Option<Setting>>,
+    /// What they were told, and whether someone had chosen that, or `None` if it hasn't happened yet
+    told: Option<(Option<Setting>, bool)>,
 }
 
 /// A `settings-domain` object
@@ -119,8 +119,8 @@ struct Settings {
 const ICON_COLORS: &str = "icon-colors";
 
 /// Say what `auto` means for these two: without an accent color that someone has chosen, everything has its own colors.
-/// `is_chosen` is what the theme knows about that, if it has accent colors, and `has_one` whether it recommends the same
-/// color for all apps. In `appearance`, `app-accents` is a flag then.
+/// `is_chosen` is what the theme knows about that, if it has accent colors, and `has_one` whether apps have the same
+/// color as everything else then, as without a theme. In `appearance`, `app-accents` is a flag then.
 fn settle_accents(props: &mut Vec<Prop>, is_chosen: Option<bool>, has_one: bool) {
     let is_chosen = is_chosen
         .unwrap_or_else(|| get(props, "accent").is_some_and(|accent| accent != "multicolor"));
@@ -307,21 +307,24 @@ impl Settings {
             page.send(&self.out);
         }
         for (id, wish) in &mut self.wishes {
-            let found = self.store.get(wish.domain(id), wish.of("key"));
+            let (domain, key) = (wish.domain(id), wish.of("key"));
+            let found = (
+                self.store.get(domain, key),
+                self.store.is_written(domain, key),
+            );
             if wish.told.as_ref() == Some(&found) {
                 continue;
             }
             let mut props = Vec::new();
-            match &found {
+            match &found.0 {
                 Some(setting) => {
                     props.push(val("value", &*setting.value));
                     props.push(val("type", setting.kind));
                 }
-                None => {
-                    props.extend(get(&wish.props, "default").map(|d| val("value", d)));
-                    props.push(flag("unset"));
-                }
+                None => props.extend(get(&wish.props, "default").map(|d| val("value", d))),
             }
+            // Nobody has chosen what is only built in, either.
+            props.extend((!found.1).then(|| flag("unset")));
             let seq = self.changes;
             self.changes += 1;
             self.out.batch(|em| em.event("change", seq, id, &props));
@@ -409,7 +412,7 @@ impl Settings {
         });
         let mut new: BTreeMap<_, _> = listed.chain(self.themes.standard()).collect();
         let is_chosen = theme.as_ref().and_then(|t| t.has_chosen_accent(&accent));
-        let has_one = theme.as_ref().is_some_and(|t| t.has_one_accent());
+        let has_one = theme.as_ref().is_none_or(|t| t.has_one_accent());
         settle_accents(props, is_chosen, has_one);
         match theme {
             Some(theme) => {
@@ -593,7 +596,9 @@ impl Settings {
             return;
         }
         // They have shown it already.
-        wish.told = Some(new.clone().or_else(|| wish.told.take().flatten()));
+        if new.is_some() {
+            wish.told = Some((new.clone(), true));
+        }
         if let Err(e) = self.store.set(&domain, &key, new) {
             tracing::warn!("{id}: {e}");
             wish.told = None;
@@ -868,7 +873,8 @@ mod tests {
         assert!(!out.contains("dock:s"), "{out}");
         assert_eq!(send(".set dock:s value=64"), "");
         let out = send(".set look ~color-scheme");
-        assert!(out.contains("a:look value=dark"), "{out}");
+        // That is only built in.
+        assert!(out.contains("a:look value=dark type=string unset"), "{out}");
         assert!(!out.contains("dock"), "{out}");
         let out = send(".set dock:s value=many");
         assert!(

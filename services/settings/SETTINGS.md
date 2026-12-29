@@ -65,7 +65,8 @@ then each time that it changes:
 | `default` | What to say if nobody has chosen anything. It isn't written anywhere |
 
 `!change` has the `value`, and its `type`: `string`, `number`, `bool` or `list`, which has an
-entry in each line. It is `toml` for tables, dates and so on, which `value` has as they are written in a file. With `unset`, there is no such setting, and `value` is the `default`, if any.
+entry in each line. It is `toml` for tables, dates and so on, which `value` has as they are written in a file. With `unset`, nobody has chosen it, and `value` is what is built in,
+or else the `default`, if any.
 
 `.set` changes it. `type` is optional, as for the command. Whoever sends it isn't told about it
 again, but all others are. If it can't be written, or isn't of that type, `!change` says what it
@@ -187,11 +188,11 @@ Nobody else can make a `skin`, `palette` or `desktop-theme`, see [`FIREWALL.md`]
 ### Accent colors
 
 `accent` and `theme-accent` say which color everything has. Without one (`multicolor`, and no `theme-accent`), it is the usual one, and
-apps and icons have their own. Two keys of the domain `appearance` can say something else. `auto` is what they are without anyone having changed them:
+icons have their own, and apps too if the theme or someone wants that. Two keys of the domain `appearance` can say something else. `auto` is what they are without anyone having changed them:
 
 | Key           | `auto`                                       | Otherwise                                        |
 |---------------|----------------------------------------------|--------------------------------------------------|
-| `app-accents` | `multicolor`, or what the theme recommends    | `multicolor` (`on` until someone chooses an accent color), `on` or `off` |
+| `app-accents` | `off`, or what the theme recommends          | `multicolor` (`on` until someone chooses an accent color), `on` or `off` |
 | `icon-colors` | `own` until then, and `accent` with a color  | `own` for a green theme with colorful icons, for example, or `accent` |
 
 The app Settings has the choice of a color, “Colorful toolbar icons” if there is one, and “App accent colors” if there is none. Other combinations are for the
@@ -205,7 +206,8 @@ menus somewhere else only because they like other colors. So the app Settings (`
 that change by itself:
 
 - For each of the settings above, it shows what counts now. There is no value for “as the theme says”.
-- Dialogs, title bars, scroll bars and window animations (`sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars` and `window-animation`) belong to the look. They
+- Dialogs, title bars, scroll bars, window animations, icons and accent colors of apps (`sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars`,
+  `window-animation`, `icon-theme`, `symbol-theme`, `app-icon-shape`, `app-icon-shading` and `app-accents`) belong to the look. They
   change with the theme, unless someone has chosen something themselves.
 - For the others, when someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
   theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock menu-bar=global`.

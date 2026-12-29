@@ -6,6 +6,7 @@
 name = "Redmond Blue"
 
 [appearance]
+app-accents = "multicolor"
 file-icon-size = 32
 desktop-look = "own"
 titlebars = "always"

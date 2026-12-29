@@ -130,11 +130,12 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 20] = [
+const CHOICES: [&str; 21] = [
     APP_ACCENTS,
     "icon-theme",
     "symbol-theme",
     "app-icon-shape",
+    "app-icon-shading",
     "window-buttons",
     "scroll-bars",
     "scroll-bar-side",
@@ -1236,9 +1237,10 @@ impl Theme {
         has_own.then_some(true)
     }
 
-    /// Whether it recommends that apps have the same accent color as everything else
+    /// Whether apps have the same accent color as everything else, unless people want something else. So it is without
+    /// a theme, and with those that don't say.
     pub fn has_one_accent(&self) -> bool {
-        byo_kit::props::get(&self.structure, APP_ACCENTS) == Some("off")
+        byo_kit::props::get(&self.structure, APP_ACCENTS) != Some("multicolor")
     }
 
     /// What is different with each of the accents, for apps that have one of their own: the palettes, and also skins and
@@ -2247,6 +2249,7 @@ mod tests {
         let read = |value: &str| Theme::read(&format!("[appearance]\napp-accents = \"{value}\"\n"));
         let theme = read("off");
         assert!(theme.has_one_accent() && !read("multicolor").has_one_accent());
+        assert!(Theme::read("").has_one_accent());
         // The settings hear about it. What counts has been decided by then.
         assert!(theme.listed("x", "").1.contains(&val(APP_ACCENTS, "off")));
         let mut props = vec![flag(APP_ACCENTS)];

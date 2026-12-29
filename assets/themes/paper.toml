@@ -12,6 +12,7 @@
 name = "Paper"
 
 [appearance]
+app-accents = "multicolor"
 icon-theme = "NudgeFlat"
 app-icon-shape = "circle"
 app-icon-shading = "off"
