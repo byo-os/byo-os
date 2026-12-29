@@ -1,8 +1,8 @@
 //! Buttons that are bubbles, and groups of them that share one. See `BUTTONS.md`.
 
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::io::{self, Write};
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
@@ -114,7 +114,7 @@ pub fn put_navigation(props: &mut HashMap<String, String>, is_it: bool) -> bool 
         true => props.insert(IS_NAVIGATION.to_owned(), String::new()),
         false => props.remove(IS_NAVIGATION),
     };
-    was_it != is_it && IS_ROUND.load(Ordering::Relaxed)
+    was_it != is_it && IS_ROUND.get()
 }
 
 /// Tell a group whether nothing in it can be pressed. Returns whether that is new.
@@ -127,12 +127,14 @@ pub fn put_idle(props: &mut HashMap<String, String>, is_it: bool) -> bool {
     was_it != is_it
 }
 
-/// Whether the theme has round buttons for going back and forward
-static IS_ROUND: AtomicBool = AtomicBool::new(false);
+thread_local! {
+    /// Whether the theme has round buttons for going back and forward
+    static IS_ROUND: Cell<bool> = const { Cell::new(false) };
+}
 
 /// Returns whether that is new.
 pub fn set_round(is_round: bool) -> bool {
-    IS_ROUND.swap(is_round, Ordering::Relaxed) != is_round
+    IS_ROUND.replace(is_round) != is_round
 }
 
 /// Where a button goes, as its icon says. Apps don't have to know that themes care about it.
@@ -161,7 +163,7 @@ fn round_sign(button: &ControlState) -> Option<Sign> {
 
 /// The same, if the theme has those
 fn arrow(button: &ControlState) -> Option<Sign> {
-    round_sign(button).filter(|_| IS_ROUND.load(Ordering::Relaxed))
+    round_sign(button).filter(|_| IS_ROUND.get())
 }
 
 /// Whether it looks different depending on `set_round`
@@ -216,17 +218,19 @@ pub fn patch_place<W: Write>(
     }
 }
 
-/// Whether what is in toolbars has its name below it, as people or their theme want it
-static HAS_CAPTIONS: AtomicBool = AtomicBool::new(false);
+thread_local! {
+    /// Whether what is in toolbars has its name below it, as people or their theme want it
+    static HAS_CAPTIONS: Cell<bool> = const { Cell::new(false) };
+}
 
 /// Returns whether that is new.
 pub fn set_captions(has_captions: bool) -> bool {
-    HAS_CAPTIONS.swap(has_captions, Ordering::Relaxed) != has_captions
+    HAS_CAPTIONS.replace(has_captions) != has_captions
 }
 
 /// There is no space for that on a phone.
 pub fn shows_captions(is_on_phone: bool) -> bool {
-    HAS_CAPTIONS.load(Ordering::Relaxed) && !is_on_phone
+    HAS_CAPTIONS.get() && !is_on_phone
 }
 
 /// How high names are. The compositor and the window daemon make toolbars higher by the same.
@@ -234,9 +238,9 @@ const CAPTION: u32 = 14;
 
 /// How high everything above the names is, so that these are in one line
 pub fn row_height() -> u32 {
-    let large = LARGE.load(Ordering::Relaxed);
+    let large = LARGE.get();
     let large = if large > 0 { large + AROUND } else { 0 };
-    HEIGHT.load(Ordering::Relaxed).max(large)
+    HEIGHT.get().max(large)
 }
 
 /// What is around something in a toolbar and its name
@@ -367,8 +371,8 @@ fn group_class(group: &ControlState) -> String {
     let class = group.props.get("class").map_or("", String::as_str);
     // The line of the first button is cut off, as it is to the left of it.
     let is_solid = is_set(&group.props, SOLID);
-    let shown = margins(group, HEIGHT.load(Ordering::Relaxed));
-    if group.props.contains_key(IS_NAVIGATION) && IS_ROUND.load(Ordering::Relaxed) {
+    let shown = margins(group, HEIGHT.get());
+    if group.props.contains_key(IS_NAVIGATION) && IS_ROUND.get() {
         return format!("flex-row items-center shrink-0 skin-navigation {class} {shown}");
     }
     let skins = bubble_skins("group", group.disabled, is_solid);
@@ -433,18 +437,22 @@ pub fn draw_sample<W: Write>(
     })
 }
 
-/// How high buttons are in a toolbar, as the theme says
-static HEIGHT: AtomicU32 = AtomicU32::new(USUAL_HEIGHT);
+thread_local! {
+    /// How high buttons are in a toolbar, as the theme says
+    static HEIGHT: Cell<u32> = const { Cell::new(USUAL_HEIGHT) };
+}
 const USUAL_HEIGHT: u32 = 32;
 
 /// `None` is for what it is without a theme. Returns whether icons have another size now.
 pub fn set_height(height: Option<f64>) -> bool {
     let height = height.map_or(USUAL_HEIGHT, |h| h.clamp(18.0, 44.0).round() as u32);
-    HEIGHT.swap(height, Ordering::Relaxed) != height
+    HEIGHT.replace(height) != height
 }
 
-/// How large the icons of buttons are that are alone in a toolbar, or 0 if they are like the others
-static LARGE: AtomicU32 = AtomicU32::new(0);
+thread_local! {
+    /// How large the icons of buttons are that are alone in a toolbar, or 0 if they are like the others
+    static LARGE: Cell<u32> = const { Cell::new(0) };
+}
 
 /// What is around such an icon
 const AROUND: u32 = 2;
@@ -452,7 +460,7 @@ const AROUND: u32 = 2;
 /// Returns whether that is new.
 pub fn set_large_icons(size: Option<f64>) -> bool {
     let size = size.map_or(0, |s| s.clamp(16.0, 40.0).round() as u32);
-    LARGE.swap(size, Ordering::Relaxed) != size
+    LARGE.replace(size) != size
 }
 
 /// The size of the icon of a button, if the theme has larger ones for it
@@ -463,7 +471,7 @@ fn large_icon(button: &ControlState) -> Option<u32> {
         && !props.contains_key(GROUP_SIZE)
         && !props.contains_key("size")
         && props.contains_key("icon");
-    Some(LARGE.load(Ordering::Relaxed)).filter(|size| can_be_it && *size > 0)
+    Some(LARGE.get()).filter(|size| can_be_it && *size > 0)
 }
 
 /// Icons have to fit into lower buttons.
@@ -473,7 +481,7 @@ fn icon_size(button: &ControlState) -> u32 {
     }
     let is_small = button.props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
     let usual = if is_small { 20 } else { 24 };
-    usual.min(HEIGHT.load(Ordering::Relaxed) - 4)
+    usual.min(HEIGHT.get() - 4)
 }
 
 fn part(state: &ControlState, name: &str) -> String {
@@ -492,7 +500,7 @@ pub fn root_class(button: &ControlState) -> String {
     let is_alone = !props.contains_key(GROUP_SIZE);
     if arrow(button).is_some() {
         // A bit larger than the others
-        let size = HEIGHT.load(Ordering::Relaxed) + 2;
+        let size = HEIGHT.get() + 2;
         return format!(
             "relative w-[{size}px] h-[{size}px] shrink-0 flex-row items-center justify-center {}",
             shown(button, size)
@@ -537,10 +545,7 @@ pub fn root_class(button: &ControlState) -> String {
     };
     format!(
         "relative flex-row {size} shrink-0 items-center justify-center {skins} {class} {}",
-        shown(
-            button,
-            large.unwrap_or_else(|| HEIGHT.load(Ordering::Relaxed))
-        )
+        shown(button, large.unwrap_or_else(|| HEIGHT.get()))
     )
 }
 
