@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Devices
+GenericName=Connected Devices
+Comment=Connect your devices with each other, and with family and friends
+Keywords=devices;pair;phone;laptop;family;friends;sharing;send;continue;clipboard;account;recovery;qr;help;support;management;
+Icon=org.byo.Devices
+X-BYO-Accent=#2f7d8c
+Exec=byo-device-center %u
+Categories=Settings;Network;
+MimeType=x-scheme-handler/byo-devices;x-scheme-handler/byo-guest1;
+StartupWMClass=org.byo.Devices
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=add-device;add-person;get-help;
+
+[Desktop Action add-device]
+Name=Add Device…
+Exec=byo-device-center --add-device
+
+[Desktop Action add-person]
+Name=Add Person…
+Exec=byo-device-center --add-person
+
+[Desktop Action get-help]
+Name=Get Help…
+Exec=byo-device-center --get-help
