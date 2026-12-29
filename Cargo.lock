@@ -3721,6 +3721,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-qt"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-calculator",
+ "byo-runtime",
+]
+
+[[package]]
 name = "byo-reach"
 version = "0.1.0"
 dependencies = [

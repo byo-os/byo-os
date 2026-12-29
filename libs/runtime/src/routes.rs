@@ -57,21 +57,20 @@ impl Routes {
             if !names.insert(name) {
                 return Err(format!("duplicate navigator name {name}"));
             }
-            if let Some(prev) = old.get(id).filter(|n| n.kind == view.kind) {
-                if prev.props.get("name") != view.props.get("name")
-                    || is_private(prev) != is_private(view)
-                {
-                    return Err(format!(
-                        "navigation-view {id} cannot change identity or privacy"
-                    ));
-                }
+            if let Some(prev) = old.get(id).filter(|n| n.kind == view.kind)
+                && (prev.props.get("name") != view.props.get("name")
+                    || is_private(prev) != is_private(view))
+            {
+                return Err(format!(
+                    "navigation-view {id} cannot change identity or privacy"
+                ));
             }
-            if let Some(PropValue::Str(s)) = view.props.get("private") {
-                if !matches!(s.as_str(), "true" | "false") {
-                    return Err(format!(
-                        "navigation-view {id} expects a boolean private flag"
-                    ));
-                }
+            if let Some(PropValue::Str(s)) = view.props.get("private")
+                && !matches!(s.as_str(), "true" | "false")
+            {
+                return Err(format!(
+                    "navigation-view {id} expects a boolean private flag"
+                ));
             }
             let default = if view.props.contains_key("history") {
                 prop("history")?

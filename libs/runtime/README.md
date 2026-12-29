@@ -49,7 +49,9 @@ for public and private stacks and one-shot operations.
 
 The runtime uses the named-object semantics of `byo::tree::ObjectTree`.
 Anonymous objects are skipped. The host must handle service requests and
-other non-tree commands separately. See [BYO Web](../../platforms/web) for a browser host. There is no window system, service
+other non-tree commands separately. See the [browser](../../platforms/web),
+[GTK](../../platforms/gtk) and [Qt Quick](../../platforms/qt) hosts.
+There is no window system, service
 emulation, native renderer, DOM binding or animation engine here yet.
 
 The optional Taffy adapter supports flex-row, flex-col, flex-1, hidden,

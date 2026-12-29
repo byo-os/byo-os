@@ -1,35 +1,38 @@
 # Mapping BYO navigation to platform hosts
 
-## Available on GTK4 and the web
+## Available on GTK4, Qt Quick and the web
 
 Run the [shared trail guide](../examples/trails/mod.rs) from the workspace root.
 
 ```sh
 cargo run -p byo-gtk --features gtk --example trails-gtk
+cargo run -p byo-qt --features qt --example trails-qt
 python3 platforms/web/build.py trails
 ```
 
 Open `target/trails.html` in a browser. Select a trail, resize the window,
 and try Back and Forward. Append `#/ridge` to start on Sunset Ridge.
 
-Both hosts group `::sidebar` separately from content. At 640 logical pixels
+All three hosts group `::sidebar` separately from content. At 640 logical pixels
 of available navigation width they show both panes. Below that threshold
 `showing` selects a pane. The shared runtime also honors `panes`,
 `first=content` and `can-go-back=false`. An inline Back button sends
 `!back` and waits for the app to change the view. Ctrl+[ works with focus
-inside the view, and GTK accepts Alt+Left.
+inside the view, and GTK and Qt accept Alt+Left.
 
 ## Transitions and Back gestures
 
 On compact views a change of page slides in the selected pane. GTK uses
 GtkStack and the browser uses Web Animations. Both respect the platform
-animation preference. Width changes switch layouts without a slide.
+animation preference. Qt animates a scene graph translation unless
+`BYO_REDUCED_MOTION=1` is set. Width changes switch layouts without a slide.
 
 Start a rightward drag within 24 logical pixels of the page edge. The
 shared Rust policy rejects vertical motion and requires one third of the
 width, bounded to 48–160 pixels, at release. The browser previews the
 previous pane without making its controls interactive. GTK shows drag
-progress and switches the stack only on acceptance. Escape, pointer
+progress and switches the stack only on acceptance. Qt tracks the drag
+with the current pane. In all three hosts, pointer
 cancellation and short drags leave the route unchanged. Only a completed
 gesture sends `!back`. The app must still acknowledge it with a new view
 state. System-wide gestures can take precedence over page gestures.

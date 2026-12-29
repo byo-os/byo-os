@@ -78,6 +78,7 @@ members = [
     "libs/runtime",
     "platforms/web",
     "platforms/gtk",
+    "platforms/qt",
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",

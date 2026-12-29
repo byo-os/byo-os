@@ -6,6 +6,21 @@ use crate::{Action, Runtime};
 use byo::{Command, tree::PropValue};
 use serde_json::{Value, json};
 
+/// Numeric callback ABI shared by the Qt and WASM adapters. Read the optional
+/// UTF-8 payload only for actions that actually consume one.
+pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Action> {
+    match code {
+        0 => Some(Action::Press),
+        1 => Some(Action::Close),
+        2 => value().map(Action::Input),
+        3 => value().map(Action::Change),
+        4 => value().map(Action::Enter),
+        5 => Some(Action::Back),
+        6 => value().map(Action::Navigate),
+        _ => None,
+    }
+}
+
 #[derive(Default)]
 pub struct Bridge {
     runtime: Runtime,
@@ -79,14 +94,12 @@ impl Bridge {
                 "children": node.children, "parent": node.parent,
             }));
         }
-        if record {
-            if let Some(checkpoint) = self.runtime.routes.checkpoint(self.runtime.tree()) {
-                self.serial = self.serial.checked_add(1).expect("history exhausted");
-                if self.checkpoints.len() == 50 {
-                    self.checkpoints.pop_front();
-                }
-                self.checkpoints.push_back((self.serial, checkpoint));
+        if record && let Some(checkpoint) = self.runtime.routes.checkpoint(self.runtime.tree()) {
+            self.serial = self.serial.checked_add(1).expect("history exhausted");
+            if self.checkpoints.len() == 50 {
+                self.checkpoints.pop_front();
             }
+            self.checkpoints.push_back((self.serial, checkpoint));
         }
         json!({"nodes": nodes, "removed": delta.removed,
             "checkpoint": record.then_some(self.serial)})

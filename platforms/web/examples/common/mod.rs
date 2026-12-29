@@ -42,16 +42,7 @@ pub extern "C" fn input_buffer(len: usize) -> *mut u8 {
 #[unsafe(no_mangle)]
 pub extern "C" fn control(key: u32, code: u32) {
     let value = || INPUT.with_borrow_mut(|buf| String::from_utf8(std::mem::take(buf)).ok());
-    let Some(action) = (match code {
-        0 => Some(Action::Press),
-        1 => Some(Action::Close),
-        2 => value().map(Action::Input),
-        3 => value().map(Action::Change),
-        4 => value().map(Action::Enter),
-        5 => Some(Action::Back),
-        6 => value().map(Action::Navigate),
-        _ => None,
-    }) else {
+    let Some(action) = byo_runtime::bridge::action(code, value) else {
         return;
     };
     dispatch(Some((key, action)));
