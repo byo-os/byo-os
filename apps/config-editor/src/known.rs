@@ -97,7 +97,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 371] = [
+static KEYS: [Known; 374] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -124,6 +124,12 @@ static KEYS: [Known; 371] = [
         "The scale of all text, such as 1.2."),
     key("appearance", "icon-theme", "'Nudge'", &[],
         "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."),
+    key("appearance", "app-icon-shape", "''", &["", "none", "rounded", "squircle", "circle"],
+        "The shape of the tiles behind icons of apps. With “none”, there are no tiles. If empty, the theme decides."),
+    key("appearance", "app-icon-background", "'auto'", &[],
+        "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."),
+    key("appearance", "app-icon-shading", "''", &["", "on", "off"],
+        "Whether these tiles have light, shadows and edges. If empty, the theme decides."),
     key("appearance", "symbol-theme", "'Nudge'", &["Nudge", "NudgeFlat", "NudgeMonochrome"],
         "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."),
     key("appearance", "pointer-size", "1", &[],

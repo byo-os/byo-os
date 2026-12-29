@@ -6,7 +6,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::devices;
-use crate::matching::{self, APP_ACCENTS, SYMBOLS};
+use crate::matching::{self, APP_ACCENTS, ICON_SHAPE, SYMBOLS};
 use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
@@ -271,6 +271,7 @@ pub fn draw(
                 select("icon-theme", &options, get("icon-theme"), page);
             });
         }
+        draw_tiles(get("app-icon-background"), theme, settings, page);
         let options = matching::values(SYMBOLS).iter();
         let options = options.map(|(id, name)| format!("{id}={name}"));
         let options = options.collect::<Vec<_>>().join("\n");
@@ -296,6 +297,56 @@ pub fn draw(
     });
     reading(look, page);
 }
+
+/// What is behind icons of apps, if anything is. `back` is the color, if someone has chosen one.
+fn draw_tiles(back: &str, theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
+    let options = matching::values(ICON_SHAPE).iter();
+    let options = options.map(|(id, name)| format!("{id}={name}"));
+    let options = options.collect::<Vec<_>>().join("\n");
+    let shape = matching::effective(ICON_SHAPE, theme, settings);
+    row("icon-shape-r", "App icon shape", "", page, |page| {
+        select(ICON_SHAPE, &options, shape, page);
+    });
+    if shape == "none" {
+        return;
+    }
+    let is_color = back.starts_with('#');
+    row("icon-back-r", "App icon background", "", page, |page| {
+        if is_color && !BACKS.iter().any(|(color, _)| *color == back) {
+            let props = [
+                val("label", "App icon background"),
+                val("value", back),
+                val("size", "sm"),
+                flag("popover"),
+            ];
+            page.put("color-well", "icon-back-well", &props);
+        }
+        let known = BACKS.iter().find(|(color, _)| *color == back);
+        let chosen = known.map_or(if is_color { CUSTOM } else { "auto" }, |(color, _)| *color);
+        let options = BACKS
+            .iter()
+            .map(|(color, name)| format!("{color}={name}"))
+            .collect::<Vec<_>>();
+        let options = format!(
+            "auto=Based on icon\n{}\n{CUSTOM}=Custom",
+            options.join("\n")
+        );
+        select("icon-back", &options, chosen, page);
+    });
+    let of_theme = theme.and_then(|t| get(t, "app-icon-shading"));
+    let own = settings.chosen("appearance-app-icon-shading");
+    let is_on = own.or(of_theme) != Some("off");
+    let note = "Adds light and shadows";
+    row("icon-shading-r", "App icon shading", note, page, |page| {
+        switch("icon-shading", is_on, page);
+    });
+}
+
+/// Backgrounds for icons of apps that need no picker
+const BACKS: [(&str, &str); 2] = [("#ffffff", "White"), ("#1c1c1e", "Black")];
+const CUSTOM: &str = "custom";
+/// The one to begin with
+const FIRST_BACK: &str = "#3b82f6";
 
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {
@@ -347,7 +398,16 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
         }
-        ("change", "icon-theme" | SYMBOLS | APP_ACCENTS) => Some(val(id, value)),
+        ("change", "icon-theme" | SYMBOLS | APP_ACCENTS | ICON_SHAPE) => Some(val(id, value)),
+        ("change", "icon-back" | "icon-back-well") => Some(match value {
+            "auto" | "" => Prop::remove("app-icon-background"),
+            CUSTOM => val("app-icon-background", FIRST_BACK),
+            color => val("app-icon-background", color),
+        }),
+        ("change", "icon-shading") => {
+            let is_on = if is_checked { "on" } else { "off" };
+            Some(val("app-icon-shading", is_on))
+        }
         ("change", name) if MADE.iter().any(|(n, ..)| *n == name) => Some(val(name, value)),
         ("change", "icon-colors") => Some(match is_checked {
             true => val("icon-colors", "own"),

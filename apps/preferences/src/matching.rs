@@ -18,11 +18,21 @@ use crate::settings::Settings;
 use crate::themes::STANDARD;
 
 /// Those of the desktop, in addition to [`WINDOWS`] and [`MADE`]. The first value is that without a theme.
-static DESKTOP: [Made; 9] = [
+static DESKTOP: [Made; 10] = [
     (
         ICONS,
         "App and file icons",
         &[("Nudge", "Nudge"), ("NudgeFlat", "Nudge Flat")],
+    ),
+    (
+        ICON_SHAPE,
+        "App icon shape",
+        &[
+            ("none", "Original"),
+            ("rounded", "Rounded"),
+            ("squircle", "Squircle"),
+            ("circle", "Circle"),
+        ],
     ),
     (
         SYMBOLS,
@@ -145,6 +155,7 @@ pub const PANEL_LOOK: &str = "panel-look";
 pub const ICONS: &str = "icon-theme";
 pub const APP_ACCENTS: &str = "app-accents";
 pub const SYMBOLS: &str = "symbol-theme";
+pub const ICON_SHAPE: &str = "app-icon-shape";
 
 /// These always come with a theme, unless someone has chosen something themselves: nothing is in another place then,
 /// and windows of one theme with the dialogs or scroll bars of another look like a mistake.
@@ -174,7 +185,7 @@ static GROUPS: [Group; 5] = [
     Group {
         id: "icons",
         title: "Colors and Icons",
-        keys: &[APP_ACCENTS, ICONS, SYMBOLS],
+        keys: &[APP_ACCENTS, ICONS, ICON_SHAPE, SYMBOLS],
     },
     Group {
         id: "desktop",
@@ -263,7 +274,7 @@ fn counts(key: &str, theme: Theme, settings: &Settings, on_desktop: bool) -> boo
                 && settings.get("desktop-color").is_empty()
                 && settings.get("wallpapers-source") == "off"
         }
-        SYMBOLS | "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
+        SYMBOLS | ICON_SHAPE | "scroll-bars" | "scroll-bar-side" | "overscroll" => true,
         // Those that someone has installed have nothing to do with themes, and stay.
         ICONS => {
             let chosen = settings.chosen("appearance-icon-theme");

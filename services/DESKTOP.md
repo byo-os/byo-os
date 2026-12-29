@@ -372,6 +372,7 @@ theirs in the window, too.
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
 | `icon-theme`     | Icons of apps, files and folders: the name of a folder with an icon theme. A theme can recommend one, which counts if nobody has chosen any |
+| `app-icon-shape`, `app-icon-background`, `app-icon-shading` | What is behind icons of apps, see [`ICONS.md`](icons/ICONS.md#shapes). Only `byo-icons` needs them |
 | `symbol-theme`   | The same for what is in toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, see [`ICONS.md`](icons/ICONS.md#themes) |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |

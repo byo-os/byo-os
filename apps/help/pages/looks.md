@@ -23,6 +23,8 @@ Many themes also recommend other settings, such as a taskbar instead of the dock
 
 To do this later, choose Match Settings to Theme… next to “Theme”.
 
+To give all icons of apps the same shape, as on phones, choose one next to “App icon shape”. You can also choose what color is behind them, and whether they have light and shadows.
+
 Most themes have several color schemes. Choose one in the menu next to “Color scheme”, or choose Customize… to make your own. The accent color marks what is selected.
 
 With the accent color Multicolor, each app can have its own. To give all of them the same one, choose “Same for all” next to “App accent colors”.

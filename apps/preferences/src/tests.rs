@@ -830,6 +830,7 @@ fn all_pages() {
         "!change 0 input-sources value=\"abc\\njapanese\"
          !change 1 set-desktop-wallpaper value='/a.png' !change 2 set-desktop-fit value=contain",
     );
+    t.send("!change 3 set-appearance-app-icon-shape value=circle");
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
         device::set(WINDOW, page == home::NAME);
@@ -1651,4 +1652,25 @@ fn a_phone_and_a_monitor_have_their_own_settings() {
     assert!(desktop.iter().all(|(page, row)| has_row(&t, page, row)));
     assert!(!has_row(&t, programs::NAME, "sidebars-tabs-r"));
     device::set(WINDOW, false);
+}
+
+#[test]
+fn tiles_behind_icons_of_apps() {
+    let mut t = Test::with_settings();
+    let out = t.send("!change 0 app-icon-shape value=squircle");
+    has(&out, ".set s:look app-icon-shape=squircle");
+    // Without a shape, there is nothing to choose for it.
+    has(&out, "+form-row icon-back-r-row");
+    has(&out, "+switch icon-shading checked=true");
+    has_not(&out, "+color-well icon-back-well");
+    let out = t.send("!change 1 icon-back value=custom");
+    has(&out, ".set s:look app-icon-background=\"#3b82f6\"");
+    let out = t.send("@appearance s:look app-icon-background='#3b82f6'");
+    has(&out, "+color-well icon-back-well");
+    let out = t.send("!change 2 icon-back value=auto");
+    has(&out, ".set s:look ~app-icon-background");
+    let out = t.send("!change 3 icon-shading checked=false");
+    has(&out, ".set s:look app-icon-shading=off");
+    let out = t.send("!change 4 app-icon-shape value=none");
+    has(&out, "-form-row icon-back-r-row");
 }

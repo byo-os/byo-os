@@ -28,11 +28,14 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 35] = [
+const STRUCTURE: [(&str, &[&str]); 37] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
     ("symbol-theme", &["Nudge", "NudgeFlat", "NudgeMonochrome"]),
+    // The first one is without tiles behind them.
+    ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
+    ("app-icon-shading", &["on", "off"]),
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "wide", "tab", "bubble"]),
     (
@@ -122,10 +125,11 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 18] = [
+const CHOICES: [&str; 19] = [
     APP_ACCENTS,
     "icon-theme",
     "symbol-theme",
+    "app-icon-shape",
     "window-buttons",
     "scroll-bars",
     "scroll-bar-side",

@@ -15,8 +15,8 @@ use byo_kit::props::{get, number};
 use byo_kit::wallpaper::{self, Fit};
 
 use crate::matching::{
-    APP_ACCENTS, BUTTONS, DOCK_LOOK, DOCK_SIDE, ICONS, MENU_BAR, MENU_BAR_STYLE, PANEL_LOOK,
-    SYMBOLS,
+    APP_ACCENTS, BUTTONS, DOCK_LOOK, DOCK_SIDE, ICON_SHAPE, ICONS, MENU_BAR, MENU_BAR_STYLE,
+    PANEL_LOOK, SYMBOLS,
 };
 
 /// How large the picture is, without the frame around it
@@ -187,7 +187,7 @@ impl Scene<'_> {
             val("class", "shrink-0"),
         ];
         // Those that someone has installed stay, so nothing is said about them.
-        for key in [ICONS, SYMBOLS] {
+        for key in [ICONS, SYMBOLS, ICON_SHAPE] {
             let theme = (self.value)(key);
             props.extend((!theme.is_empty()).then(|| val(key, theme)));
         }

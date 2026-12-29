@@ -244,12 +244,15 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 132] = [
+pub static SETTINGS: [Setting; 135] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icon theme", "icons"),
+    ("looks", "icon-shape-r", "App icon shape", "icons tiles rounded squircle circle ios android squares corners"),
+    ("looks", "icon-back-r", "App icon background", "icons tiles color white black"),
+    ("looks", "icon-shading-r", "App icon shading", "icons tiles light shadows depth gradient flat"),
     ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stretch glow light stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),

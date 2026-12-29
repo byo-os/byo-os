@@ -123,7 +123,7 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
 `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
-`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme` and `app-accents` are only what the theme recommends. If people choose it in Settings,
+`menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme`, `app-icon-shape` and `app-accents` are only what the theme recommends. If people choose it in Settings,
 these stay as they were, except for `sheet-look`, `titlebars`, `scroll-bars` and `window-animation`, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
@@ -134,6 +134,8 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
 | `app-accents` | whether [apps have accent colors of their own](../../services/apps/APPS.md#accent-colors) while people have chosen none: `multicolor`, or `off` for themes in which all windows should look the same |
 | `icon-theme` | the icons of apps, files and folders that fit to the theme, `Nudge` or `NudgeFlat`. If someone has chosen others that they have installed, these stay, and nobody is asked |
+| `app-icon-shape` | the shape of [tiles behind icons of apps](../../services/icons/ICONS.md#shapes): `none`, `rounded`, `squircle` or `circle` |
+| `app-icon-shading` | `on`, or `off` for flat ones |
 | `titlebar-shape` | `bar`, `wide` (it goes across the frame up to the edge of the window, which is good for shading), `tab` (only as wide as the title, and people can drag it along the window with Shift) or `bubble` (the title is in one that is higher than the title bar), unless the signs are `dots` or `flat` |
 | `titlebar-raise` | how far a `bubble` sticks out of the title bar, up to 10 pixels. What `window-frame-top` has of that is on the frame |
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |

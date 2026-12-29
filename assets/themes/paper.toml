@@ -13,6 +13,7 @@ name = "Paper"
 
 [appearance]
 icon-theme = "NudgeFlat"
+app-icon-shading = "off"
 symbol-theme = "NudgeMonochrome"
 titlebars = "always"
 titlebar-height = 40

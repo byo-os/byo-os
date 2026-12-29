@@ -33,7 +33,7 @@ const FADES: Duration = Duration::from_millis(200);
 const OPENS: Duration = Duration::from_millis(450);
 
 /// What of an `appearance` one sees everywhere
-const SEEN: [&str; 8] = [
+const SEEN: [&str; 11] = [
     "theme",
     "theme-accent",
     "color-scheme",
@@ -41,6 +41,9 @@ const SEEN: [&str; 8] = [
     "contrast",
     "text-scale",
     "icon-theme",
+    "app-icon-shape",
+    "app-icon-background",
+    "app-icon-shading",
     "symbol-theme",
 ];
 
