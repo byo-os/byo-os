@@ -25,11 +25,94 @@ async function checkTree(browser) {
 }
 
 async function checkCalculator(browser, width) {
-    const page = await browser.newPage({viewport:{width,height:780}});
+    const page = await browser.newPage({viewport:{width,height:780}, locale:"en-US"});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await page.context().setOffline(true);
     const output = path.resolve(process.env.CARGO_TARGET_DIR || "target", "calculator.html");
+    const url = "https://calculator.test/";
+    await page.route(url, request => request.fulfill({contentType:"text/html", body:readFileSync(output)}));
+    await page.addInitScript(() => {
+        Object.defineProperty(navigator,"clipboard",{value:{
+            writeText: async text => { window.copied = text; },
+            readText: async () => "2 * (3 + 4)",
+        }});
+        Object.defineProperty(navigator,"share",{value:async ({text}) => { window.shared = text; }});
+    });
+    page.setDefaultTimeout(4000);
+    const item = id => page.locator('[data-id="'+id+'"]');
+    const result = item("result");
+    await page.goto(url);
+    await item("key-6").waitFor();
+    const shot = async name => {
+        if (process.env.SCREENSHOTS) await page.screenshot({path: path.join(process.env.SCREENSHOTS,name+"-"+width+".png")});
+    };
+    for (const key of ["6", "multiply", "7", "equals"]) await item("key-"+key).click();
+    assert.equal(await result.textContent(), "42");
+    await shot("original");
+    await page.keyboard.press("Control+c");
+    assert.equal(await page.evaluate(() => window.copied),"42");
+    const menu = async (group,name) => {
+        await item("menus").locator(":scope > summary").click();
+        const title = item("title-"+group);
+        if (!(await title.evaluate(el=>el.open))) await title.locator("summary").click();
+        await item("menu-"+name).click();
+    };
+    await menu("Edit","paste");
+    await item("body").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await result.textContent(),"14");
+    await page.keyboard.press("Control+b");
+    await item("item-1").waitFor();
+    assert.equal(await item("front").isHidden(),width<600);
+    await item("item-1").click({button:"right"});
+    await item("pop-copy-result").click();
+    assert.equal(await page.evaluate(() => window.copied),"42");
+    await item("do-use-result").click();
+    assert.equal(await result.textContent(),"42");
+    if (width >= 600) await item("do-tape").click();
+    await item("mode").selectOption("scientific");
+    await item("key-memory-add").click();
+    assert(await item("key-memory-recall").isEnabled());
+    await item("do-share").click();
+    assert.match(await page.evaluate(()=>window.shared), /42/);
+    await item("mode").selectOption("programmer");
+    assert.equal(await item("key-sin").count(),0);
+    await item("base-hex").click();
+    await item("word").getByText("8",{exact:true}).click();
+    await item("sign").click();
+    await item("bit-0").click();
+    assert.equal(await result.textContent(),"2B");
+    await page.reload();
+    await item("bit-0").waitFor();
+    assert.equal(await item("mode").inputValue(),"programmer");
+    assert.equal(await item("word").locator('[aria-pressed=true]').textContent(),"8");
+    assert.equal(await result.textContent(),"2B");
+    await shot("programmer");
+    await item("mode").selectOption("regular");
+    await item("body").focus();
+    await page.keyboard.type("1200+34=");
+    assert.equal(await result.textContent(),"1,234");
+    await item("do-tape").click();
+    await item("item-1").waitFor();
+    await shot("history");
+    await item("do-clear-tape").click();
+    assert.equal(await page.getByRole("option").filter({hasText:"42"}).count(),0);
+    await item("do-tape").click();
+    await menu("View","toolbar");
+    await page.getByRole("checkbox",{name:"Copy", exact:true}).check();
+    await page.getByRole("button",{name:"Done"}).click();
+    assert(await item("do-copy").isVisible());
+    assert.deepEqual(errors,[]);
+    await page.close();
+}
+
+async function checkCompact(browser, width) {
+    const page = await browser.newPage({viewport:{width,height:780}});
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.context().setOffline(true);
+    const output = path.resolve(process.env.CARGO_TARGET_DIR || "target", "compact.html");
     await page.setContent(readFileSync(output, "utf8"));
     page.setDefaultTimeout(4000);
     const button = name => page.getByRole("button",{name, exact:true});
@@ -41,7 +124,7 @@ async function checkCalculator(browser, width) {
     await field.press("Enter");
     assert.equal(await result.textContent(), "1,234");
     assert.equal(await field.inputValue(), "");
-    if (process.env.SCREENSHOTS) await page.screenshot({path: path.join(process.env.SCREENSHOTS, "calculator-" + width + ".png")});
+    if (process.env.SCREENSHOTS) await page.screenshot({path: path.join(process.env.SCREENSHOTS, "compact-" + width + ".png")});
     await button("Display").click();
     await page.getByRole("checkbox").uncheck();
     await page.getByRole("slider").press("ArrowLeft");
@@ -317,6 +400,7 @@ async function test() {
             assert.deepEqual(errors, []);
             await page.close();
             await checkCalculator(browser, width);
+            await checkCompact(browser, width);
             console.log("Passed at width", width);
         }
     } finally {

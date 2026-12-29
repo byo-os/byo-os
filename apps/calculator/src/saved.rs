@@ -1,5 +1,6 @@
 //! What is still there the next time: the paper tape, the memory, and how it was set.
 
+#[cfg(feature = "desktop")]
 use std::path::PathBuf;
 
 use crate::calculator::{Calculator, Mode};
@@ -7,6 +8,7 @@ use crate::decimal::Decimal;
 use crate::functions::Angle;
 use crate::word::{Base, Word};
 
+#[cfg(feature = "desktop")]
 pub fn path() -> PathBuf {
     byo_kit::folders::data().join("byo-os/calculator/calculator.txt")
 }

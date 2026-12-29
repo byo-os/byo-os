@@ -45,6 +45,21 @@ before changing widgets. Use `Runtime::try_apply` when processing
 untrusted input without the bridge. See the [navigation contract](../../platforms/NAVIGATION.md)
 for public and private stacks and one-shot operations.
 
+## Embedding kit pages
+
+Build `byo-kit` with default features disabled for its lightweight page,
+menu, device and output modules. `SharedOut::capture()` supplies the app's
+usual output writer and a drain callback. After each synchronous app call,
+feed the drained bytes through `Frames` and apply the resulting commands
+together. See [Calculator](../../apps/calculator/src/app.rs).
+
+The runtime validates declared keyboard and pointer events, menu and
+choice actions, list ranges, selection and context targets before returning
+events. A host requests inclusive list ranges and supplies the current
+viewport on configure. The bridge carries focus and toolbar customization
+requests alongside the node delta. Storage, clipboard and share integration
+belong to the individual host.
+
 ## Current scope
 
 The runtime uses the named-object semantics of `byo::tree::ObjectTree`.
@@ -54,8 +69,10 @@ other non-tree commands separately. See the [browser](../../platforms/web),
 There is no window system, service
 emulation, native renderer, DOM binding or animation engine here yet.
 
-The optional Taffy adapter supports flex-row, flex-col, flex-1, hidden,
-w-full, h-full and numeric w-, h-, p- and gap- classes in four-pixel units.
+The optional Taffy adapter supports rows, columns, alignment, flex growth,
+hidden views, full sizing, numeric spacing in four-pixel units and bracketed
+pixel sizes. Absolute children can use percentage or pixel positions and
+dimensions.
 Other classes are ignored. A nested layer participates in layout like a view.
 Effects and plane composition belong to the renderer.
 

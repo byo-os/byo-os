@@ -9,6 +9,12 @@ thread_local! {
     static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
+#[allow(dead_code)]
+pub fn initialize(make: impl FnOnce(&str) -> App) {
+    let input = INPUT.with_borrow_mut(std::mem::take);
+    APP.with_borrow_mut(|(app, _)| *app = make(std::str::from_utf8(&input).unwrap_or_default()));
+}
+
 pub fn start() {
     dispatch(None);
 }

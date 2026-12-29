@@ -10,19 +10,32 @@ pub use taffy::{
 };
 
 fn spacing(token: &str) -> Option<f32> {
-    let n = token.parse::<f32>().ok()? * 4.0;
+    let n = match token.strip_prefix('[').and_then(|s| s.strip_suffix("px]")) {
+        Some(px) => px.parse::<f32>().ok()?,
+        None => token.parse::<f32>().ok()? * 4.0,
+    };
     (n.is_finite() && n >= 0.0).then_some(n)
 }
 
 fn style(node: &ObjectState) -> Style {
     let mut style = Style::default();
-    let Some(PropValue::Str(classes)) = node.props.get("class") else {
-        return style;
+    let classes = match node.props.get("class") {
+        Some(PropValue::Str(s)) => s.as_str(),
+        _ => "",
     };
     for token in classes.split_ascii_whitespace() {
         match token {
             "flex-col" => style.flex_direction = FlexDirection::Column,
             "flex-row" => style.flex_direction = FlexDirection::Row,
+            "absolute" => style.position = Position::Absolute,
+            "min-w-0" => style.min_size.width = length(0.0),
+            "min-h-0" => style.min_size.height = length(0.0),
+            "shrink-0" => style.flex_shrink = 0.0,
+            "items-center" => style.align_items = Some(AlignItems::CENTER),
+            "items-end" => style.align_items = Some(AlignItems::FLEX_END),
+            "justify-center" => style.justify_content = Some(JustifyContent::CENTER),
+            "justify-end" => style.justify_content = Some(JustifyContent::FLEX_END),
+            "justify-between" => style.justify_content = Some(JustifyContent::SPACE_BETWEEN),
             "hidden" => style.display = Display::None,
             "w-full" => style.size.width = percent(1.0),
             "h-full" => style.size.height = percent(1.0),
@@ -40,9 +53,43 @@ fn style(node: &ObjectState) -> Style {
                     "h" => style.size.height = length(px),
                     "gap" => style.gap = length(px),
                     "p" => style.padding = length(px),
+                    "px" => {
+                        style.padding.left = length(px);
+                        style.padding.right = length(px);
+                    }
+                    "py" => {
+                        style.padding.top = length(px);
+                        style.padding.bottom = length(px);
+                    }
+                    "pb" => style.padding.bottom = length(px),
+                    "pt" => style.padding.top = length(px),
                     _ => {}
                 }
             }
+        }
+    }
+    // BYO uses percentages for each keypad cell so the same tree reflows.
+    for key in ["left", "top", "width", "height"] {
+        let Some(PropValue::Str(raw)) = node.props.get(key) else {
+            continue;
+        };
+        let ratio = raw.ends_with('%');
+        let value = raw
+            .strip_suffix('%')
+            .or_else(|| raw.strip_suffix("px"))
+            .unwrap_or(raw);
+        let Ok(n) = value.parse::<f32>() else {
+            continue;
+        };
+        if !n.is_finite() || n < 0.0 && matches!(key, "width" | "height") {
+            continue;
+        }
+        match key {
+            "left" => style.inset.left = if ratio { percent(n / 100.) } else { length(n) },
+            "top" => style.inset.top = if ratio { percent(n / 100.) } else { length(n) },
+            "width" => style.size.width = if ratio { percent(n / 100.) } else { length(n) },
+            "height" => style.size.height = if ratio { percent(n / 100.) } else { length(n) },
+            _ => unreachable!(),
         }
     }
     style

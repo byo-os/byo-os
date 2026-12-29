@@ -8,17 +8,23 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
 use byo::emitter::Emitter;
 
+#[cfg(feature = "desktop")]
 use crate::icons::Picture;
+#[cfg(feature = "desktop")]
 use crate::opening;
 use crate::page::Page;
 use crate::plain;
 
 /// How much base64 goes into one sequence.
+#[cfg(feature = "desktop")]
 const PART: usize = 64 * 1024;
 
 pub struct Out {
     writer: Box<dyn Write + Send>,
+    #[cfg(feature = "desktop")]
     next_image: u32,
+    #[cfg(feature = "desktop")]
+    embedded: bool,
 }
 
 /// What was written, instead of sending it
@@ -49,13 +55,32 @@ pub struct SharedOut(Arc<Mutex<Out>>);
 
 impl SharedOut {
     pub fn new(writer: impl Write + Send + 'static) -> Self {
-        opening::read_environment();
+        Self::with_writer(writer, false)
+    }
+
+    fn with_writer(writer: impl Write + Send + 'static, embedded: bool) -> Self {
+        #[cfg(not(feature = "desktop"))]
+        let _ = embedded;
+        #[cfg(feature = "desktop")]
+        if !embedded {
+            opening::read_environment();
+        }
         // Stdout alone would write each line by itself. All that is sent ends with a flush.
         let writer = Box::new(io::BufWriter::new(writer));
         Self(Arc::new(Mutex::new(Out {
             writer,
+            #[cfg(feature = "desktop")]
             next_image: 1,
+            #[cfg(feature = "desktop")]
+            embedded,
         })))
+    }
+
+    /// Capture complete BYO frames for an in-process host. Drain after each app callback.
+    pub fn capture() -> (Self, impl Fn() -> Vec<u8>) {
+        let buffer = Buffer::default();
+        let out = Self::with_writer(buffer.clone(), true);
+        (out, move || buffer.take())
     }
 
     pub fn lock(&self) -> MutexGuard<'_, Out> {
@@ -74,7 +99,10 @@ impl SharedOut {
         f: impl FnOnce(&mut Emitter<&mut Box<dyn Write + Send>>) -> io::Result<()>,
     ) {
         let mut out = self.lock();
-        let result = match opening::is_waiting() {
+        #[cfg(not(feature = "desktop"))]
+        let result = Emitter::new(&mut out.writer).frame(f);
+        #[cfg(feature = "desktop")]
+        let result = match !out.embedded && opening::is_waiting() {
             false => Emitter::new(&mut out.writer).frame(f),
             true => {
                 let commands = Buffer::default();
@@ -91,7 +119,9 @@ impl SharedOut {
 impl Out {
     /// Commands that were written with an [`Emitter`] before.
     pub fn send(&mut self, commands: &[u8]) {
-        let changed = opening::is_waiting().then(|| opening::add_to(commands));
+        #[cfg(feature = "desktop")]
+        let changed = (!self.embedded && opening::is_waiting()).then(|| opening::add_to(commands));
+        #[cfg(feature = "desktop")]
         let commands = changed.as_deref().unwrap_or(commands);
         let parts = [b"\x1b_B", commands, b"\x1b\\"];
         let result = parts.iter().try_for_each(|p| self.writer.write_all(p));
@@ -106,6 +136,7 @@ impl Out {
         }
     }
 
+    #[cfg(feature = "desktop")]
     pub fn upload(&mut self, picture: &Picture) -> Image {
         let id = self.next_image;
         self.next_image += 1;
@@ -122,6 +153,7 @@ impl Out {
 }
 
 /// Send a picture. It has to be deleted when nobody needs it any more.
+#[cfg(feature = "desktop")]
 pub fn upload(writer: &mut impl Write, id: u32, picture: &Picture) -> io::Result<()> {
     let data = BASE64.encode(&picture.rgba);
     let mut parts = data.as_bytes().chunks(PART).enumerate().peekable();

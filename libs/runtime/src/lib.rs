@@ -146,6 +146,24 @@ pub enum Action {
     Input(String),
     Change(String),
     Enter(String),
+    Key {
+        down: bool,
+        key: String,
+        code: String,
+        modifiers: u8,
+    },
+    Blur,
+    Paste(String),
+    Configure {
+        width: u32,
+        height: u32,
+        phone: bool,
+    },
+    Range(usize, usize),
+    Select(usize),
+    Open(usize),
+    Done,
+    Context(String, i32, i32),
 }
 
 impl Runtime {
@@ -161,6 +179,17 @@ impl Runtime {
         if enabled("disabled") {
             return None;
         }
+        let text = |name: &str| match node.props.get(name) {
+            Some(PropValue::Str(s)) => s.as_str(),
+            _ => "",
+        };
+        let listens = |event| text("events").split(',').any(|e| e.trim() == event);
+        let in_list = |i: usize| text("count").parse::<usize>().is_ok_and(|n| i < n);
+        let option = |v: &str| {
+            text("options")
+                .lines()
+                .any(|o| o.split('=').next() == Some(v))
+        };
         let (kind, props) = match (node.kind.as_type()?, action) {
             ("navigation-view", Action::Back)
                 if navigation::Navigation::for_view(node, false).back =>
@@ -171,6 +200,95 @@ impl Runtime {
                 EventKind::from_wire("byo.navigate"),
                 vec![Prop::val("route", route)],
             ),
+            ("select" | "segmented", Action::Change(v)) if option(&v) => {
+                (EventKind::Change, vec![Prop::val("value", v)])
+            }
+            ("popup", Action::Close) => (EventKind::from_wire("close"), vec![]),
+            ("view", Action::Context(target, x, y)) if listens("pointerdown") => {
+                let item = self.tree.get(&target)?;
+                let list = self.tree.get(item.parent.as_ref()?)?;
+                if item.kind.as_type() != Some("list-item")
+                    || list.kind.as_type() != Some("list-view")
+                    || list.parent.as_deref() != Some(id)
+                {
+                    return None;
+                }
+                (
+                    EventKind::from_wire("pointerdown"),
+                    vec![
+                        Prop::val("button", "2"),
+                        Prop::val("target", target),
+                        Prop::val("client-x", x.to_string()),
+                        Prop::val("client-y", y.to_string()),
+                    ],
+                )
+            }
+            ("view", Action::Press) if listens("pointerdown") => (
+                EventKind::from_wire("pointerdown"),
+                vec![Prop::val("button", "0")],
+            ),
+            (
+                "view",
+                Action::Key {
+                    down,
+                    key,
+                    code,
+                    modifiers,
+                },
+            ) if listens(if down { "keydown" } else { "keyup" }) => {
+                let mut props = vec![Prop::val("key", key), Prop::val("code", code)];
+                for (bit, name) in ["mod-ctrl", "mod-shift", "mod-alt", "mod-meta"]
+                    .iter()
+                    .enumerate()
+                {
+                    if modifiers & (1 << bit) != 0 {
+                        props.push(Prop::flag(*name));
+                    }
+                }
+                (
+                    EventKind::from_wire(if down { "keydown" } else { "keyup" }),
+                    props,
+                )
+            }
+            ("view", Action::Blur) if listens("blur") => (EventKind::from_wire("blur"), vec![]),
+            ("view", Action::Paste(text)) if listens("paste") && text.len() <= 65536 => {
+                (EventKind::from_wire("paste"), vec![Prop::val("text", text)])
+            }
+            (
+                "app-window",
+                Action::Configure {
+                    width,
+                    height,
+                    phone,
+                },
+            ) if width > 0 && height > 0 => (
+                EventKind::from_wire("configure"),
+                vec![
+                    Prop::val("width", width.to_string()),
+                    Prop::val("height", height.to_string()),
+                    Prop::val("mode", "maximized"),
+                    Prop::val("device", if phone { "phone" } else { "web" }),
+                ],
+            ),
+            ("list-view", Action::Range(first, last)) if first <= last && in_list(last) => (
+                EventKind::from_wire("range"),
+                vec![
+                    Prop::val("first", first.to_string()),
+                    Prop::val("last", last.to_string()),
+                ],
+            ),
+            ("list-view", Action::Select(i)) if in_list(i) => (
+                EventKind::from_wire("select"),
+                vec![
+                    Prop::val("current", i.to_string()),
+                    Prop::val("selected", i.to_string()),
+                ],
+            ),
+            ("list-view", Action::Open(i)) if in_list(i) => (
+                EventKind::from_wire("open"),
+                vec![Prop::val("index", i.to_string())],
+            ),
+            ("share", Action::Done) => (EventKind::from_wire("done"), vec![]),
             ("button", Action::Press) => (EventKind::Press, vec![]),
             ("menu-item", Action::Press) => (EventKind::from_wire("activate"), vec![]),
             ("app-window", Action::Close)

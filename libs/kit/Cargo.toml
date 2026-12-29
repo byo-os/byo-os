@@ -5,25 +5,39 @@ edition.workspace = true
 license.workspace = true
 
 [features]
+default = ["desktop"]
+desktop = [
+    "dep:encoding_rs",
+    "dep:getrandom",
+    "dep:image",
+    "dep:jiff",
+    "dep:resvg",
+    "dep:rustix",
+    "dep:serde_json",
+    "dep:spellbook",
+    "dep:toml",
+    "dep:ttf-parser",
+    "dep:unicode-segmentation",
+]
 # Hearing of changes in folders
-watch = ["dep:notify"]
+watch = ["desktop", "dep:notify"]
 # QR codes, and pages to print
-paper = ["dep:qrcode"]
+paper = ["desktop", "dep:qrcode"]
 
 [dependencies]
 byo.workspace = true
 base64 = "0.22"
-encoding_rs = "0.8"
-getrandom = "0.4"
-image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
-jiff = "0.2"
+encoding_rs = { version = "0.8", optional = true }
+getrandom = { version = "0.4", optional = true }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"], optional = true }
+jiff = { version = "0.2", optional = true }
 notify = { version = "8", optional = true }
 qrcode = { version = "0.15", default-features = false, optional = true }
-resvg = { version = "0.51", default-features = false }
-rustix = { version = "1", features = ["fs", "process"] }
-serde_json = "1"
-spellbook = "0.4.2"
-toml.workspace = true
+resvg = { version = "0.51", default-features = false, optional = true }
+rustix = { version = "1", features = ["fs", "process"], optional = true }
+serde_json = { version = "1", optional = true }
+spellbook = { version = "0.4.2", optional = true }
+toml = { workspace = true, optional = true }
 tracing.workspace = true
-ttf-parser = "0.25"
-unicode-segmentation = "1.12"
+ttf-parser = { version = "0.25", optional = true }
+unicode-segmentation = { version = "1.12", optional = true }

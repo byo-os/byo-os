@@ -9,6 +9,7 @@ rustup target add wasm32-unknown-unknown
 python3 platforms/web/build.py
 python3 platforms/web/build.py calculator
 python3 platforms/web/build.py trails
+python3 platforms/web/build.py compact
 ```
 
 Open `target/trails.html`, `target/calculator.html` or `target/tally.html` in a browser that permits local scripts, or serve
@@ -33,16 +34,41 @@ See [navigation](../NAVIGATION.md) for the Trail guide and URL history.
   activations call the control export. Rust checks the handle and
   dispatches the corresponding BYO event. The module entry point runs once per mount.
 
-[Calculator](../../apps/calculator/src/portable.rs) shares its engine and
-keypad definitions with the desktop app. Try typing `sqrt(81)` in Scientific
-mode or `F+1` in Programmer mode (hexadecimal). Display opens a modal dialog.
+## Calculator
 
-The backend supports app-window, view, layer, text, button, text-field,
-checkbox, slider, toolbar, toolbar-space, menu and menu-item.
-Unknown objects use plain containers. Layers isolate CSS stacking contexts.
-The CSS subset covers the runtime's flex, spacing, sizing and hidden classes.
-The example supplies its own visual theme. System services,
-3D effects and launching other processes are outside this example.
+`calculator.html` uses the desktop [controller](../../apps/calculator/src/app.rs),
+[page definitions](../../apps/calculator/src/draw.rs) and
+[save format](../../apps/calculator/src/saved.rs). The embedded adapter
+drains the app's normal BYO frames into the runtime. No calculator logic
+or keypad definitions live in JavaScript. The HTML template supplies the
+browser theme. Narrow windows use the app's phone layout and History
+replaces the keypad. Wider windows show both panes. Append
+`?screen=desktop` for the app's preferred window dimensions.
+
+Type `6*7=`, open History, and select a row to reuse or copy it.
+Right-click a row for its context menu. In Programmer mode, select HEX,
+change the word size and toggle individual bits. The toolbar menu exposes
+the desktop menu groups, including View → Customize Toolbar.
+
+The host stores settings, memory, history and toolbar preferences in the
+origin's local storage under the app ID. Drafts use session storage.
+Storage may be unavailable or scoped differently for local files or private
+browsing. Clear site data to remove all saved values. Clipboard and share
+integration require the mount to opt in with `data-allow-clipboard`.
+Clipboard operations can prompt for text when browser APIs are unavailable.
+Sharing falls back to copying text if Web Share is unavailable.
+
+`compact.html` retains the earlier [compact frontend](../../apps/calculator/src/portable.rs)
+used by the GTK and Qt examples. It exercises text fields, sliders and dialogs.
+
+## Host coverage
+
+The browser supports windows, dialogs, layers, views, text, buttons,
+text fields, checkboxes, sliders, selects, segmented controls, toolbars,
+nested menus, popups, adaptive navigation and virtual lists. It implements
+the positioning, layout and interaction subset used by these examples.
+Unknown objects use plain containers. Desktop compositor effects and
+arbitrary desktop daemon requests remain outside the browser host.
 
 ## Checks
 
@@ -51,7 +77,7 @@ cargo test -p byo-web -p byo-runtime --all-features
 node platforms/web/test.cjs
 ```
 
-The second command requires all three generated HTML files, Node.js and Playwright with
+The second command requires all four generated HTML files, Node.js and Playwright with
 Chromium. Set `CHROMIUM` to use an installed browser. The test loads the
 HTML offline at phone and desktop widths and also exercises DOM moves,
 replacement and literal text handling.

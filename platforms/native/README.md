@@ -47,3 +47,13 @@ factory once per independent session.
 the session for the lifetime of the GUI loop. A Swift, JNI or Windows
 adapter would still need native widgets, event delivery and lifecycle
 integration. Those toolchains have not been validated here.
+
+## Additional control payloads
+
+The C actions in `byo.h` and the browser use the same numeric codes.
+Keydown and keyup take JSON `[key,code,modifiers]` with Ctrl, Shift, Alt,
+Meta in bits 0–3. Configure takes `[width,height,phone]` with integer
+logical sizes and a boolean. Range takes `[first,last]` inclusive.
+Select and open take a decimal row index. Context takes
+`[itemId,clientX,clientY]`. Paste takes plain UTF-8 up to 64 KiB.
+Blur and done carry no data. Each adapter chooses which controls it renders.

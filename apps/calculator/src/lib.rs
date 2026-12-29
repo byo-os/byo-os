@@ -1,4 +1,5 @@
-//! Shared calculator engine and key definitions. No desktop services required.
+//! Calculator controller, UI and engine shared across desktop and embedded hosts.
+pub mod app;
 pub mod calculator;
 pub mod decimal;
 pub mod expression;

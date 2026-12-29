@@ -6,7 +6,7 @@ license.workspace = true
 
 [features]
 default = ["desktop"]
-desktop = ["dep:byo-kit", "dep:tracing", "dep:tracing-subscriber"]
+desktop = ["byo-kit/desktop", "dep:tracing", "dep:tracing-subscriber"]
 
 [[bin]]
 name = "byo-calculator"
@@ -15,6 +15,7 @@ required-features = ["desktop"]
 
 [dependencies]
 byo.workspace = true
-byo-kit = { workspace = true, optional = true }
+byo-kit = { path = "../../libs/kit", default-features = false }
+byo-runtime = { path = "../../libs/runtime" }
 tracing = { workspace = true, optional = true }
 tracing-subscriber = { workspace = true, optional = true }

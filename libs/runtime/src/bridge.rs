@@ -17,6 +17,37 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
         4 => value().map(Action::Enter),
         5 => Some(Action::Back),
         6 => value().map(Action::Navigate),
+        7 | 8 => {
+            let down = code == 7;
+            let (key, code, modifiers) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Key {
+                down,
+                key,
+                code,
+                modifiers,
+            })
+        }
+        9 => Some(Action::Blur),
+        10 => value().map(Action::Paste),
+        11 => {
+            let (width, height, phone) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Configure {
+                width,
+                height,
+                phone,
+            })
+        }
+        12 => {
+            let (first, last) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Range(first, last))
+        }
+        13 => Some(Action::Select(value()?.parse().ok()?)),
+        14 => Some(Action::Open(value()?.parse().ok()?)),
+        15 => Some(Action::Done),
+        16 => {
+            let (target, x, y) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Context(target, x, y))
+        }
         _ => None,
     }
 }
@@ -50,8 +81,19 @@ impl Bridge {
             let kind = node.kind.as_type().unwrap_or("view");
             let handle = if matches!(
                 kind,
-                "navigation-view" | "button" | "menu-item" | "text-field" | "checkbox" | "slider"
-            ) || (kind == "app-window" && node.props.contains_key("parent"))
+                "navigation-view"
+                    | "button"
+                    | "menu-item"
+                    | "text-field"
+                    | "checkbox"
+                    | "slider"
+                    | "select"
+                    | "segmented"
+                    | "list-view"
+                    | "popup"
+                    | "share"
+                    | "app-window"
+            ) || (kind == "view" && node.props.contains_key("events"))
             {
                 Some(*self.handles.entry(id.clone()).or_insert_with(|| {
                     self.next = self.next.checked_add(1).expect("control handle exhausted");
@@ -101,7 +143,19 @@ impl Bridge {
             }
             self.checkpoints.push_back((self.serial, checkpoint));
         }
-        json!({"nodes": nodes, "removed": delta.removed,
+        let customize = commands.iter().rev().find_map(|cmd| match cmd {
+            Command::Message { kind, target, .. } if kind.as_str() == "customize" => {
+                Some(target.as_ref())
+            }
+            _ => None,
+        });
+        let focus = commands.iter().rev().find_map(|cmd| match cmd {
+            Command::Message { kind, target, .. } if kind.as_str() == "focus" => {
+                Some(target.as_ref())
+            }
+            _ => None,
+        });
+        json!({"nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
             "checkpoint": record.then_some(self.serial)})
         .to_string()
     }

@@ -33,3 +33,37 @@ dialog[data-kind]:not([open]) { display: none; }
 [data-kind="navigation-view"] > div > [data-preview] {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
 }
+[data-kind][hidden], [data-kind=app], [data-kind=state], [data-kind=clipboard],
+[data-kind=share], [data-kind=paste-request] { display:none; }
+.relative { position:relative; }
+.absolute { position:absolute; }
+.items-center { align-items:center; }
+.items-end { align-items:flex-end; }
+.justify-end { justify-content:flex-end; }
+.justify-center { justify-content:center; }
+.justify-between { justify-content:space-between; }
+.min-h-0 { min-height:0; }
+.shrink-0 { flex-shrink:0; }
+.overflow-clip { overflow:clip; }
+.whitespace-nowrap { white-space:nowrap; }
+.truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.max-w-full { max-width:100%; }
+.text-xs { font-size:12px; }
+.font-mono { font-family:monospace; }
+.font-semibold { font-weight:600; }
+.font-light { font-weight:300; }
+.opacity-50 { opacity:.5; }
+[data-kind=list-view] { overflow:auto; position:relative; }
+[data-kind=list-view]::before { content:""; display:block; height:var(--extent); }
+[data-kind=list-item] { display:flex; cursor:pointer; position:absolute; height:var(--row); }
+[data-kind=list-item][aria-selected=true] { background:Highlight; color:HighlightText; }
+[data-kind=segmented] { display:flex; }
+[data-kind=view][role=button] { cursor:pointer; }
+details[data-kind=menu-item] > div { display:grid; }
+[data-kind=menu] > div { max-height:75dvh; overflow:auto; }
+[data-kind=menu] hr { width:90%; border:0; border-top:1px solid #8885; }
+[data-kind=menu-item][aria-checked=true]::after { content:" ✓"; }
+[data-kind=popup]:popover-open { display:grid; position:fixed; inset:auto; margin:0; padding:5px;
+    border-radius:14px; border:1px solid #8884; box-shadow:0 8px 28px #14161a29; }
+dialog[aria-label="Customize toolbar"] { border:1px solid #8885; border-radius:18px; padding:20px; }
+dialog[aria-label="Customize toolbar"] label { display:block; margin:12px 0; }

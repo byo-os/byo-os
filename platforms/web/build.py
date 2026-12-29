@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 parser = argparse.ArgumentParser()
-parser.add_argument("app", nargs="?", choices=["tally", "calculator", "trails"], default="tally")
+parser.add_argument("app", nargs="?", choices=["tally", "calculator", "compact", "trails"], default="tally")
 app = parser.parse_args().app
 web = Path(__file__).resolve().parent
 workspace = web.parents[1]

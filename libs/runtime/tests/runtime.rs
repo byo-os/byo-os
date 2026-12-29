@@ -232,3 +232,76 @@ fn one_shot_operations_and_distinct_duplicate_entries() {
     host.apply(&parse("@navigation-view a route=\"/new\" operation=reset").unwrap());
     assert_eq!(host.routes().stack("primary").len(), 1);
 }
+
+#[cfg(feature = "layout")]
+#[test]
+fn keypad_percentages_reflow_without_an_app_patch() {
+    use byo_runtime::layout::{Size, compute};
+    let mut host = Runtime::default();
+    host.apply(
+        &parse(
+            r#"+view pad class=relative {
+        +view place class="absolute p-[3px]" left="50%" top="20%" width="25%" height="20%" {
+            +button key class="w-full h-full"
+        }
+    }"#,
+        )
+        .unwrap(),
+    );
+    for width in [320., 640.] {
+        let layout = compute(
+            host.tree(),
+            "pad",
+            Size {
+                width,
+                height: 400.,
+            },
+            |_, _, _| Size::ZERO,
+        )
+        .unwrap();
+        assert_eq!(layout["place"].location.x, width / 2.);
+        assert_eq!(layout["place"].location.y, 80.);
+        assert_eq!(layout["key"].size.width, width / 4. - 6.);
+        assert_eq!(layout["key"].size.height, 74.);
+    }
+}
+
+#[test]
+fn validate_options_ranges_and_event_targets() {
+    use byo_runtime::Action;
+    let mut host = Runtime::default();
+    host.apply(
+        &parse(
+            r#"+select mode options="regular=Basic"
+        +view body events="keydown,paste,pointerdown" {
+            +list-view tape count=2 { +list-item item index=0 }
+        }
+        +view other events=pointerdown"#,
+        )
+        .unwrap(),
+    );
+    assert!(
+        host.control("mode", Action::Change("regular".into()))
+            .is_some()
+    );
+    assert!(
+        host.control("mode", Action::Change("Basic".into()))
+            .is_none()
+    );
+    assert!(host.control("tape", Action::Range(0, 1)).is_some());
+    assert!(host.control("tape", Action::Range(1, 0)).is_none());
+    assert!(host.control("tape", Action::Open(2)).is_none());
+    assert!(
+        host.control("body", Action::Context("item".into(), 0, 0))
+            .is_some()
+    );
+    assert!(
+        host.control("other", Action::Context("item".into(), 0, 0))
+            .is_none()
+    );
+    assert!(host.control("body", Action::Blur).is_none());
+    assert!(
+        host.control("body", Action::Paste("a".repeat(65537)))
+            .is_none()
+    );
+}

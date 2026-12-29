@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator · BYO/OS</title>
+<style>
+/* DOM_CSS */
+body { margin:0; background:#eff0eb; color:#192629; font: 500 16px system-ui,sans-serif; accent-color:#135a56; }
+main { display:grid; place-items:center; }
+section[data-kind="app-window"] {
+    padding: clamp(12px, 4vw, 28px); background:#f8f9f4;
+    max-width: 480px; min-height: min(100dvh,740px); border-radius:28px;
+    border:1px solid #daddd6; box-shadow: 0 8px 36px #1823220d;
+}
+@media(min-width: 520px) {
+    main[data-screen="web"] > section[data-kind="app-window"] { min-height: min(92dvh,740px); }
+    section:has([data-id="key-and"]) { max-width: 610px; }
+    section:has([data-id="key-sin"]) { max-width: 800px; }
+}
+@media(max-width:519px) { section[data-kind="app-window"] { border:0; border-radius:0; } }
+button, summary, input { font:inherit; color:inherit; }
+button, summary {
+    background:#e7ebe5; border:0; border-radius:12px; min-height:42px; padding:0 14px;
+    cursor:pointer; touch-action:manipulation;
+}
+summary { align-content:center; list-style:none; }
+summary::after { content:"⌄"; padding-left:10px; }
+[data-id=tools] > button, [data-kind=menu-item] { background:transparent; }
+[data-kind=text-field] { border-radius:12px; border:1px solid #c8d1ca; padding:0 12px; }
+[data-id=screen] { padding:12px 5px; font-variant-numeric:tabular-nums; }
+[data-id=above] { min-height:24px; color:#556761; }
+[data-id=screen] span { overflow:auto; white-space:nowrap; }
+[data-id=pad] button {
+    background:white; box-shadow:0 2px #dee3db; border-radius:16px;
+    font-size:23px; min-height:48px; padding:0;
+}
+[data-id=pad] button[data-primary] { background:#cde8e0; color:#064f48; }
+[data-id=pad] [data-id=key-equals], [data-id=done] { background:#125950; color:white; }
+[data-id=pad]:has([data-id=key-and], [data-id=key-sin]) button { font-size:15px; }
+@media(max-width:650px) {
+    [data-id=pad]:has([data-id=key-sin]) > div {
+        display:grid; grid-template-columns:repeat(5, 1fr);
+    }
+    [data-id=pad]:has([data-id=key-and]) button { font-size:12px; }
+}
+button:disabled { opacity:.45; cursor:default; }
+button:enabled:hover, summary:hover { filter:brightness(.94); }
+button:enabled:active { transform: translateY(2px); }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #e9804f; }
+dialog { width:min(320px,92vw); color:inherit; border:none; border-radius:18px; }
+dialog::backdrop { background:#15252150; }
+[data-kind=slider], [data-kind=checkbox] { min-height:40px; }
+</style>
+<main aria-label="Calculator" data-screen="web"></main>
+<script type="module">
+/* DOM_JS */
+const root = document.querySelector("main");
+const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
+await mount(root, bytes);
+root.querySelector("[data-id=result]").setAttribute("aria-live", "polite");
+</script>
+</html>

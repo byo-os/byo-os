@@ -143,7 +143,7 @@ pub fn window(app: &App, page: &mut Page) {
     window.extend(app.size_props());
     let body = [
         class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
-        val("events", "keydown,keyup,blur"),
+        val("events", "keydown,keyup,blur,paste"),
         flag("focusable"),
         flag("autofocus"),
     ];
