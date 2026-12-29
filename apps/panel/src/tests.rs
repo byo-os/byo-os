@@ -326,6 +326,24 @@ fn menu_bars() {
 }
 
 #[test]
+fn the_bar_for_all_tasks() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut has = |tasks: &str, color: &str, width: u32| {
+        let out = feed(&mut panel, tasks, now);
+        let line = out.lines().find(|l| l.contains("view tasks-done "));
+        let line = line.unwrap_or_else(|| panic!("no bar in {out}"));
+        let is_right = line.contains(color) && line.contains(&format!("width=\"{width}%\""));
+        assert!(is_right, "{line}");
+    };
+    let two = "+task a:1 done=1 total=10 state=waiting +task a:2 done=3 total=10 state=running";
+    has(two, "bg-accent", 30);
+    // One that waits isn't done.
+    has("@task a:2 done=10 state=done", "bg-fg-muted", 10);
+    has("@task a:1 done=10 state=done", "bg-accent", 100);
+    has("@task a:1 done=1 state=failed", "bg-red-500", 100);
+}
+
+#[test]
 fn tasks() {
     let (mut panel, start) = (panel(), Instant::now());
     let at = |ms| start + Duration::from_millis(ms);

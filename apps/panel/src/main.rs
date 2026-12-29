@@ -915,6 +915,7 @@ impl<W: Write> Panel<W> {
         self.tray.settle(now);
         self.move_bar(now);
         self.phone.settle(now);
+        self.paces.values_mut().for_each(|p| p.look(now));
         let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
         let over = self.popups.iter().filter(|(_, p)| is_over(p));
         let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
@@ -938,7 +939,11 @@ impl<W: Write> Panel<W> {
             self.tray.next_move(),
             self.phone.next_move(),
         ];
-        popups.chain(others.into_iter().flatten()).min()
+        let paces = self.paces.values().filter_map(tasks::Pace::next_change);
+        popups
+            .chain(paces)
+            .chain(others.into_iter().flatten())
+            .min()
     }
 
     /// Send what is different from what is on the screen.

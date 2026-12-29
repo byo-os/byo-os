@@ -924,7 +924,7 @@ which item a shortcut belongs to. `copied` has text that was copied, `consent` a
 checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 Text from other programs, files and devices goes through `plain::line` (names and so on), `plain::lines` or `plain::marked` before people see it. `task::Task` is a
-`task` object, which comes once something has taken a while, and only sends what has changed. `folders::runtime` is a private folder for sockets, and
+`task` object, which comes once something has taken a while, and only sends what has changed. `pace::Pace` says how fast one of others is, and how long it still takes. `folders::runtime` is a private folder for sockets, and
 `folders::temporary` one that goes away by itself. `random::id`, `bytes` and `hex` are for what nobody should guess. `objects::local` and `owner` are the two parts of an
 ID, and `objects::is_metered` says whether the network costs something. `out::lines` is a prop with a line for each thing in a list. `formats::ago`, `names` and `initials`, and
 `dates::day` write “5 minutes ago”, “Ana, Ben and 3 more”, “AL” and “Yesterday”. `libs/cameras` (`byo-cameras`) has pictures of cameras, and `libs/codes` (`byo-codes`) finds QR codes in pictures. With the feature `paper`, `qr` makes QR codes, and `paper` pages to print, such as recovery kits.

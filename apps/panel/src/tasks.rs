@@ -2,91 +2,13 @@
 //! buttons to pause and end it.
 
 use std::fmt::Write;
-use std::time::{Duration, Instant};
 
 use byo_kit::formats;
 use byo_kit::objects::{is, share, text};
+pub use byo_kit::pace::{Pace, runs};
 
 use crate::Object;
 use crate::draw::{Look, Part, quote};
-
-/// Rates over less than this are only noise.
-const STEP: Duration = Duration::from_millis(500);
-
-/// Before this, nobody knows how long it takes.
-const SOON: Duration = Duration::from_secs(2);
-
-/// How much the last seconds count
-const SMOOTH: f64 = 6.0;
-
-/// Learns how fast something is.
-#[derive(Debug, Default)]
-pub struct Pace {
-    started: Option<Instant>,
-    /// When it was how far, as a share of all and in units
-    last: Option<(Instant, f64, f64)>,
-    /// Per second, both
-    rate: Option<(f64, f64)>,
-    now: Option<Instant>,
-}
-
-fn done(task: &Object) -> f64 {
-    text(task, "done").parse().unwrap_or(0.0)
-}
-
-pub fn runs(task: &Object) -> bool {
-    !matches!(
-        text(task, "state"),
-        "paused" | "waiting" | "failed" | "done"
-    )
-}
-
-impl Pace {
-    /// It is this far now.
-    pub fn learn(&mut self, task: &Object, now: Instant) {
-        self.now = Some(now);
-        let new = (now, share(task).unwrap_or(0.0), done(task));
-        // What was before a break says nothing about after it.
-        if !runs(task) {
-            self.last = None;
-            return;
-        }
-        self.started.get_or_insert(now);
-        let Some((then, share, count)) = self.last else {
-            self.last = Some(new);
-            return;
-        };
-        let time = now - then;
-        if new.1 < share || new.2 < count {
-            // It begins with something else.
-            *self = Self {
-                started: Some(now),
-                last: Some(new),
-                ..Self::default()
-            };
-        } else if time >= STEP {
-            let seconds = time.as_secs_f64();
-            let rate = ((new.1 - share) / seconds, (new.2 - count) / seconds);
-            let weight = 1.0 - (-seconds / SMOOTH).exp();
-            let mix = |old: f64, new: f64| old + (new - old) * weight;
-            self.rate = Some(match self.rate {
-                Some(old) => (mix(old.0, rate.0), mix(old.1, rate.1)),
-                None => rate,
-            });
-            self.last = Some(new);
-        }
-    }
-
-    /// How many seconds it still takes
-    fn left(&self, task: &Object) -> Option<f64> {
-        if let Ok(seconds) = text(task, "eta").parse::<f64>() {
-            return Some(seconds);
-        }
-        let known = self.now? - self.started? >= SOON;
-        let rate = self.rate?.0;
-        (known && rate > 1e-7).then_some((1.0 - share(task)?) / rate)
-    }
-}
 
 /// The line below the bar
 fn details(task: &Object, pace: &Pace) -> String {
@@ -118,9 +40,11 @@ fn details(task: &Object, pace: &Pace) -> String {
     }
     match text(task, "state") {
         "paused" => parts.push("paused".to_owned()),
+        // If it says what for, that is enough.
+        "waiting" if !text(task, "status").is_empty() => {}
         "waiting" => parts.push("waiting".to_owned()),
         _ => {
-            if let Some((_, rate)) = pace.rate.filter(|(_, r)| is_size && *r >= 1.0) {
+            if let Some(rate) = pace.rate().filter(|r| is_size && *r >= 1.0) {
                 parts.push(format!("{}/s", formats::bytes(rate as u64)));
             }
             parts.extend(pace.left(task).and_then(formats::left));
@@ -129,23 +53,28 @@ fn details(task: &Object, pace: &Pace) -> String {
     parts.join(" · ")
 }
 
-/// How far everything together is: the one that is the furthest from being done.
+/// How far everything together is: the one that is the furthest from being done. Those that wait only count if nothing else goes on.
 fn all_together(tasks: &[&Object]) -> f64 {
-    let shares = tasks.iter().filter(|t| runs(t)).filter_map(|t| share(t));
-    shares.min_by(f64::total_cmp).unwrap_or(0.0)
+    let least = |all: &mut dyn Iterator<Item = &&Object>| {
+        all.filter_map(|t| share(t)).min_by(f64::total_cmp)
+    };
+    let running = least(&mut tasks.iter().filter(|t| runs(t)));
+    let rest = || least(&mut tasks.iter().filter(|t| text(t, "state") != "done"));
+    running.or_else(rest).unwrap_or(1.0)
 }
 
 /// The one in the bar that shows and hides them
 pub fn button(tasks: &[&Object], is_open: bool, look: &Look) -> Part {
     let has_failed = tasks.iter().any(|t| text(t, "state") == "failed");
     let is_known = tasks.iter().any(|t| share(t).is_some());
+    let is_waiting = |t: &&Object| matches!(text(t, "state"), "paused" | "waiting");
     let color = match has_failed {
         true => "bg-red-500",
+        false if !tasks.iter().any(|t| runs(t)) && tasks.iter().any(is_waiting) => "bg-fg-muted",
         false => "bg-accent",
     };
     let width = match is_known || has_failed {
         true if has_failed => 100.0,
-        true if !tasks.iter().any(|t| runs(t)) => 100.0,
         true => (all_together(tasks) * 100.0).round(),
         false => 30.0,
     };

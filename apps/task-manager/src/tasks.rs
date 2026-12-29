@@ -2,13 +2,14 @@
 //! each, and what became of those that are over.
 
 use std::collections::{HashMap, VecDeque};
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 use byo::Prop;
 use byo::tree::ObjectTree;
 use byo_kit::formats;
 use byo_kit::objects::{Object, is, share, text};
 use byo_kit::out::{flag, val};
+use byo_kit::pace::{Pace, runs};
 use byo_kit::page::{Page, Part, Parts};
 
 use crate::groups::local;
@@ -16,94 +17,19 @@ use crate::history::History;
 use crate::plot::{self, Graph, POINTS, Pictures, Size};
 use crate::words::{describe_part, describe_rate, describe_size, scale_for};
 
-/// Rates over less than this are only noise.
-const STEP: Duration = Duration::from_millis(500);
-
-/// Before this, nobody knows how long it takes.
-const SOON: Duration = Duration::from_secs(2);
-
-/// How much the last seconds count
-const SMOOTH: f64 = 6.0;
-
 /// The graph of a rate, which can be seen on dark and light
 const COLOR: plot::Color = [43, 140, 207];
 
 /// How many are kept of those that are over
 const MOST: usize = 50;
 
-/// Learns how fast something is.
-#[derive(Debug, Default)]
-pub struct Pace {
-    started: Option<Instant>,
-    /// When it was how far, as a share of all and in units
-    last: Option<(Instant, f64, f64)>,
-    /// Per second, both
-    rate: Option<(f64, f64)>,
-    now: Option<Instant>,
-}
-
 fn number(task: &Object, name: &str) -> Option<f64> {
     let number = text(task, name).parse::<f64>().ok();
     number.filter(|n| n.is_finite())
 }
 
-pub fn runs(task: &Object) -> bool {
-    !matches!(
-        text(task, "state"),
-        "paused" | "waiting" | "failed" | "done"
-    )
-}
-
 fn is_over(task: &Object) -> bool {
     matches!(text(task, "state"), "done" | "failed")
-}
-
-impl Pace {
-    /// It is this far now.
-    pub fn learn(&mut self, task: &Object, now: Instant) {
-        self.now = Some(now);
-        let done = number(task, "done").unwrap_or(0.0);
-        let new = (now, share(task).unwrap_or(0.0), done);
-        // What was before a break says nothing about after it.
-        if !runs(task) {
-            self.last = None;
-            return;
-        }
-        self.started.get_or_insert(now);
-        let Some((then, share, count)) = self.last else {
-            self.last = Some(new);
-            return;
-        };
-        let time = now - then;
-        if new.1 < share || new.2 < count {
-            // It begins with something else.
-            *self = Self {
-                started: Some(now),
-                last: Some(new),
-                ..Self::default()
-            };
-        } else if time >= STEP {
-            let seconds = time.as_secs_f64();
-            let rate = ((new.1 - share) / seconds, (new.2 - count) / seconds);
-            let weight = 1.0 - (-seconds / SMOOTH).exp();
-            let mix = |old: f64, new: f64| old + (new - old) * weight;
-            self.rate = Some(match self.rate {
-                Some(old) => (mix(old.0, rate.0), mix(old.1, rate.1)),
-                None => rate,
-            });
-            self.last = Some(new);
-        }
-    }
-
-    /// How many seconds it still takes
-    fn left(&self, task: &Object) -> Option<f64> {
-        if let Some(seconds) = number(task, "eta") {
-            return Some(seconds);
-        }
-        let known = self.now? - self.started? >= SOON;
-        let rate = self.rate?.0;
-        (known && rate > 1e-7).then_some((1.0 - share(task)?) / rate)
-    }
 }
 
 /// How fast it is, in whatever it counts
@@ -140,10 +66,8 @@ fn describe(task: &Object, pace: &Pace) -> String {
         "waiting" => parts.push("Waiting".to_owned()),
         "done" | "failed" => {}
         _ => {
-            let rate = pace
-                .rate
-                .filter(|(_, rate)| !unit.is_empty() && *rate > 0.0);
-            parts.extend(rate.map(|(_, rate)| show_rate(rate, unit)));
+            let rate = pace.rate().filter(|r| !unit.is_empty() && *r > 0.0);
+            parts.extend(rate.map(|rate| show_rate(rate, unit)));
             parts.extend(pace.left(task).and_then(formats::left));
         }
     }
@@ -283,8 +207,9 @@ impl Tasks {
     pub fn tick(&mut self) {
         for entry in self.entries.values_mut() {
             let is_running = runs(&entry.object);
-            let rate = entry.pace.rate.filter(|_| is_running);
-            entry.rates.push(rate.map(|(_, rate)| rate));
+            entry.pace.look(Instant::now());
+            let rate = entry.pace.rate().filter(|_| is_running);
+            entry.rates.push(rate);
         }
     }
 
@@ -568,6 +493,7 @@ fn draw_graph(entry: &Entry, picture: Option<Prop>, page: &mut Page) {
 mod tests {
     use super::*;
     use byo::parser::parse;
+    use std::time::Duration;
 
     fn task(props: &str) -> Object {
         let mut tree = ObjectTree::new();
@@ -596,7 +522,7 @@ mod tests {
         assert_eq!(describe(&task(""), &Pace::default()), "");
         // It starts again.
         pace.learn(&task("done=5 total=100000000 unit=bytes"), at(5));
-        assert_eq!(pace.rate, None);
+        assert_eq!(pace.rate(), None);
     }
 
     #[test]

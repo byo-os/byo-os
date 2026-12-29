@@ -40,6 +40,7 @@ pub mod objects;
 pub mod opening;
 pub mod order;
 pub mod out;
+pub mod pace;
 pub mod page;
 #[cfg(feature = "paper")]
 pub mod paper;
