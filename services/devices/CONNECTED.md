@@ -124,47 +124,100 @@ begins the first.
 
 For a device of one's own, the one that is already in the account asks (with a button that only people can press), and says what it gives. All others are told.
 
-People are tied to a contact by hand; `byo-contacts` only gives names and pictures. Its group “Family” is a suggestion, never a right.
+People are tied to a contact by hand; `byo-contacts` only gives names and pictures. Its group “Family” is a suggestion of whom to invite, never a right.
 
 ## Groups and grants
 
-`own` are the devices of the account. Others are people, in groups: `family`, `friends` and those that someone makes. Groups are private notes: they
-are synchronized between one's own devices, and never sent to anyone else.
+`own` are the devices of the account. Others are people, in groups, of which there are two kinds:
+
+| | Shared group | Private list |
+|---|---|---|
+| Examples | A family, a household, a team | Friends, neighbors |
+| Members | The same for everyone in it. All see who is in it, and as what | Only its owner sees it. Nobody is told that they are on it |
+| Joining | Someone invites, and the person accepts | One puts people there |
+| Roles | Yes | No |
+| Leaving | Anyone, at any time, except children | Doesn't apply |
+
+`friends` is a private list that is always there. A family doesn't exist until someone chooses “Set Up Family…” or accepts an invitation. Someone can be in several, such as
+a child whose parents live apart.
+
+### Shared groups
+
+A shared group is a signed log like an account, with accounts as members instead of devices. Its operations are `genesis { kind, name }`, `invite`, `accept`,
+`role`, `leave`, `remove` and `rename`, each signed by a device of a member's account. Nobody is a member without an `accept` of their own, for this group and this
+role, for the same reason as devices of an account. All members keep the whole log and pass it on to each other, so all come to the same set, without a server, too.
+
+| Role | May |
+|---|---|
+| `organizer` | Everything an adult may; invite and remove people, change roles and the name |
+| `adult` | Invite adults if the organizers allow it, answer the requests of children, help others to get back in to their account |
+| `child` | Use what the group shares. See below |
+
+- Whoever makes the group is an organizer. There can be several, and two are suggested for a family.
+- The last organizer can't leave or step down without naming another one, unless nobody else is there. If two remove each other at once, both stay as adults, and if there is no organizer then,
+  all adults are.
+- A new role only counts once the person has accepted it if it takes something away from others' protection: someone becomes `child` only by their own
+  acceptance. From `child` to `adult`, an organizer decides.
+- Joining makes contacts of all members. They count as verified by the one who invited, and the app says so: “Verified by Ana”.
+- A group has a key that all members have, as an account does, for what it shares: folders, calendars and lists. A new one is made when someone leaves.
+- A team is the same with the roles `organizer` and `member`.
+
+What members have in common is the *set of people and their roles*. What each lets the others do on their own devices is still their own decision: the table below is what
+applies until someone changes it. Someone can also block a member for themselves, without the group changing. So being in a family never opens a device by itself, and an
+organizer has no power over the devices of other adults.
+
+### Children
+
+An account becomes that of a child by its own operation `managed { group }`, when it is set up as one, or accepts that role. Its devices then follow these rules by themselves:
+
+- Getting to know people outside the group, joining other groups and leaving this one have to be allowed by an adult, who gets a question “Ben wants to add Mia Chen”.
+- Nobody outside the group can see the screen, control anything, or send files without an adult having allowed that person. `shell` is never possible for others.
+- Adults can lower these limits one by one, for each child: older ones need fewer.
+- The account can be recovered by its adults without having been asked to prepare that.
+- **The child sees all of this.** Devices has a page with what adults can see and decide, and what they have decided. Nobody can see its screen, files or messages without
+  it being shown there while it happens, as with anybody else.
+
+If one is a child in two families, an adult of either can answer, and both see what was decided. The stricter limit counts.
+
+These are rules between people who mostly trust each other. Someone who can reinstall the device can get around them, and Devices says so.
 
 Each *feature* is given `always`, `once` (asked the first time for each device), `ask` or `never`, for a group, person or device, also with an
-end. The closest one counts: device, person, group, then the table. Between equals, the stricter one does. They are in
+end. The closest one counts: device, person, role in a group, group, then the table. Between equals, the stricter one does. They are in
 `~/.config/byo-os/devices.toml`:
 
 ```toml
 [[grant]]
-to = "group:family"      # or person:<id>, device:<id>
+to = "group:family/child"  # or group:family, person:<id>, device:<id>
 feature = "print"
 answer = "always"
 until = 2027-01-15
 ```
 
-| Feature | What | Own | Family | Friends |
-|---|---|---|---|---|
-| `presence` | See that I'm online | always | always | always |
-| `clipboard` | Shared clipboard | always | never | never |
-| `send` | Send me files, links and text | always | ask | ask |
-| `continue` | What I'm working on, to go on with it there | always | never | never |
-| `notifications` | Show and answer them | once | never | never |
-| `settings` | Settings and themes | once | never | never |
-| `print` | My printers | always | always | ask |
-| `shares` | Folders shared with them | always | always | always |
-| `sync` | Synchronized folders shared with them | always | always | always |
-| `media` | See and control what is playing | always | ask | never |
-| `play` | Play sound and videos here | always | ask | ask |
-| `screen` | See my screen | once | ask | ask |
-| `control` | Pointer and keyboard | once | ask | ask |
-| `app` | Use an app together | always | ask | ask |
-| `shell` | Terminal, apps and all files | once | never | never |
-| `agents` | Agents | once | never | never |
-| `search` | Search my files | once | never | never |
-| `store` | Keep their backups here | always | ask | ask |
+| Feature | What | Own | Family: adults | Family: children | Friends |
+|---|---|---|---|---|---|
+| `presence` | See that I'm online | always | always | always | always |
+| `clipboard` | Shared clipboard | always | never | never | never |
+| `send` | Send me files, links and text | always | ask | ask | ask |
+| `continue` | What I'm working on, to go on with it there | always | never | never | never |
+| `notifications` | Show and answer them | once | never | never | never |
+| `settings` | Settings and themes | once | never | never | never |
+| `print` | My printers | always | always | always | ask |
+| `shares` | Folders shared with them | always | always | always | always |
+| `sync` | Synchronized folders shared with them | always | always | always | always |
+| `media` | See and control what is playing | always | ask | ask | never |
+| `play` | Play sound and videos here | always | ask | ask | ask |
+| `screen` | See my screen | once | ask | never | ask |
+| `control` | Pointer and keyboard | once | ask | never | ask |
+| `app` | Use an app together | always | ask | ask | ask |
+| `shell` | Terminal, apps and all files | once | never | never | never |
+| `agents` | Agents | once | never | never | never |
+| `search` | Search my files | once | never | never | never |
+| `store` | Keep their backups here | always | ask | never | ask |
 
-Everyone else can only ask to be a contact. A **shared device**, such as a TV, counts as `family`, also for its owner.
+The columns say what these people may do on my device. A household or team is like friends, except that `print` is `always`.
+
+Everyone else can only ask to be a contact. A **shared device**, such as a TV or a printer server, can belong to a family instead of an account. It then counts as
+an adult of it without any say, also for its owner.
 
 No grant can change these: clipboards that are `secret`, passwords, `permissions.toml`, `rules.toml` and `devices.toml` never leave a device. A peer can't press what
 has `only-people`, nor answer questions of `byo-permissions`. Nothing that is received is opened by itself.
@@ -174,7 +227,7 @@ If a grant changes, open streams that it no longer allows are closed. After two 
 ### The firewall
 
 What a peer asks daemons goes through the orchestrator like anything else. A stream of the service `objects` is an ordinary client of it, a process called
-`peer-<feature>.<group>.<device>` that `byo-devices` starts, and its profile `peer-<feature>` only has the rules for this
+`peer-<feature>.<group>.<device>` (`family-child` and so on, if there are roles) that `byo-devices` starts, and its profile `peer-<feature>` only has the rules for this
 feature. So Firewall shows it, people can add rules such as `[[match]] process = "peer-*.friends.*"`, and
 a mistake in `byo-devices` doesn't open more than one feature. The process (`byo-devices-pipe`) also leaves out what is `secret`, and answers `!ping`.
 
@@ -223,7 +276,9 @@ asks for a key of its own.
 - `linked-device <id>`: `name`, `kind` (`laptop`, `desktop`, `phone`, `tablet`, `tv`, `server`), `system`, `own`, `this`, `shared`, `person`, `state` (`online`, `asleep`,
   `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has).
 - `linked-person <id>`: `name`, `groups`, `contact`, `verified`, `state` (`asked`, `asks`, `accepted`, `blocked`), `address`.
-- `linked-group <id>`: `name`.
+- `linked-group <id>`: `name`, `kind` (`family`, `household`, `team` or `list`), `shared`, `role` (one's own), `state` (`invited`, `member`).
+- `group-member <id>`: `group`, `person`, `role`, `state` (`invited`, `member`), `by`. Only for shared groups; lists are in `groups` of a person.
+- `group-question <id>`: `group`, `child`, `what`, `about`, for adults.
 - `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` (until when).
 - `link-invite <id>`: while pairing: `purpose` (`device`, `person`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
 
@@ -233,7 +288,9 @@ Requests to `devices:link`, only for programs with the profile `devices`:
   `?recover` on a new device (→ `digits`), `?help-recover person= digits=` on that of a trusted person.
 - `?invite purpose= way=` → `invite=<id>`. `?join text=|code=|device=` → `invite=<id>`. `?confirm invite=` and `?cancel invite=`.
 - `?remove device=|person=`, `?rename device= name=`, `?block person=`
-- `?group name= id=`, `?put person= groups= contact=`
+- `?create-group kind= name=`, `?invite-member group= person= role=`, `?join-group group=`, `?role group= person= role=`, `?leave-group group=`,
+  `?remove-member group= person=`, `?answer-child question= allow=`, `?limit child= what= answer=`.
+- `?group name= id=` (lists), `?put person= groups= contact=`
 - `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
 - `?server address=`, `?visible seconds=`, `?pause on=`
 
