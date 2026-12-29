@@ -30,7 +30,7 @@ version, *later* that nothing in the design stands in the way.
 | Someone wants to | What would have stopped them | Decision | |
 |---|---|---|---|
 | Send a file to someone nearby whom they just met | Only contacts can send | *Receive from Anyone Nearby* for 10 minutes. Both see the same digits, and nobody becomes a contact | now |
-| Send something to a friend in a café | Devices are only advertised at home | Contacts recognize each other in any network, by tags that change every 15 minutes and that say nothing to anybody else | now |
+| Send something to a friend in a café | Devices are only advertised with their name if someone wants that | Contacts recognize each other in any network, by tags that change every 15 minutes and that say nothing to anybody else | now |
 | Show slides on a screen in a meeting room, or have a guest print | Only contacts can ask | *Guest pass*: a QR code or digits on that device, for `play`, `print` or `send`, until the end of the day | now |
 | Send a photo to someone with an iPhone, Android or Windows | They need BYO/OS | *Send with a Link…*: a page that a browser can open, with the key in the part of the address that servers don't get. Also the other way, *Ask for Files…*. Nearby, [LocalSend](https://localsend.org), which exists for all systems | now |
 | Use their phone, which has another system, for the clipboard, notifications and as a trackpad | There is no app of ours for it | [KDE Connect](https://kdeconnect.kde.org) has apps for Android and iOS. Such a phone is a `linked-device` with fewer features. It doesn't have our algorithms, so it only gets what someone turns on, and never `shell`, `control` or `manage` | next |

@@ -1,0 +1,17 @@
+# From the folder of the whole repository:
+#   podman build -t byo-devices-server -f services/devices/server/Containerfile .
+#   podman run -d --name devices --restart=always -p 443:443 -p 7842:7842/udp -p 7843:7843/udp \
+#     -v devices:/var/lib/byo-devices-server -v ./server.toml:/etc/byo-devices-server.toml:ro byo-devices-server
+FROM docker.io/library/rust:1-slim-trixie AS build
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev pkg-config
+WORKDIR /src
+COPY . .
+RUN cargo build --release --locked -p byo-devices-server
+
+FROM docker.io/library/debian:trixie-slim
+# curl sends the emails.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+COPY --from=build /src/target/release/byo-devices-server /usr/local/bin/
+VOLUME /var/lib/byo-devices-server
+EXPOSE 443/tcp 7842/udp 7843/udp
+ENTRYPOINT ["/usr/local/bin/byo-devices-server"]

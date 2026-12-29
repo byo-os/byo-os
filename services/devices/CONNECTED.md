@@ -131,6 +131,9 @@ begins the first.
 | Local network | Both show the same 6 digits, which are fixed by a commitment before either side knows the other's part | One try in a million |
 | Address | `ana@example.org`, for people only, with WebFinger | Says “not verified” until both compare the digits |
 
+If neither device has an account yet, the one that has shown the text or code (or that was found nearby) asks for a name, makes the account, and the pairing goes on without another
+code. If the connection ends after that, the account stays.
+
 For a device of one's own, the one that is already in the account asks (with a button that only people can press), and says what it gives. All others are told.
 
 People are tied to a contact by hand; `byo-contacts` only gives names and pictures. Its group “Family” is a suggestion of whom to invite, never a right.
@@ -211,7 +214,7 @@ until = 2027-01-15
 | `send` | Send me files, links and text | always | ask | ask | ask |
 | `continue` | What I'm working on, to go on with it there | always | never | never | never |
 | `notifications` | Show and answer them | once | never | never | never |
-| `settings` | Settings and themes | once | never | never | never |
+| `settings` | Settings and themes, after someone has chosen that on both | always | never | never | never |
 | `chat` | Write me messages | always | always | always | always |
 | `print` | My printers | always | always | always | ask |
 | `shares` | Folders shared with them | always | always | always | always |
@@ -234,7 +237,7 @@ The columns say what these people may do on my device. A household or team is li
 Everyone else can only ask to be a contact, or use one of these, which end by themselves and make nobody a contact:
 
 - **Receive from Anyone Nearby**, for 10 minutes: only `send`, always asked, and both see the same digits.
-- **Guest pass** (`?invite purpose=guest features= until=`): a QR code or digits for `play`, `print` or `send` on this device, at most until the end of the next day.
+- **Guest pass** (`?invite purpose=guest features= until=`): a QR code for `play`, `print` or `send` on this device, at most until the end of the next day.
 
 A **shared device**, such as a TV or a printer server, can belong to a family instead of an account. It then counts as an adult of it without any say. Its members may always use `play`, `media`, `print`, `send`,
 `shares` and `sync` there, and `control` a TV. Everything else is up to the organizers, who can answer for it from their own devices.
@@ -300,21 +303,21 @@ to allow at the device first.
 
 1. Whoever needs help chooses *Get Help…*, and a person or a short code. That gives `screen`, and `control` if they want.
 2. If the helper meets something that needs more, they press *Request Administrator Access*. The person sees “Allow Sam to make administrator changes?”, with *Only This Once*, *For This Session* and *Don't Allow*,
-   and enters the password of the device. The helper never sees or gets that password. If they aren't an administrator of the device themselves, someone who may manage it agrees on their own device instead.
+   and enters the password of the device. The helper never sees or gets that password. Later, if they aren't an administrator of the device themselves, someone who may manage it agrees on their own device instead.
 3. While it lasts, the frame of the screen is colored, and the menu bar says “Sam can make changes”, with *Stop*. It ends with the session, when the screen locks, or after an hour.
-   With *Go On After a Restart*, the helper can come back once within 30 minutes.
+   With *Go On After a Restart*, the helper will be able to come back once within 30 minutes. That isn't there yet.
 
 **Management**, without anyone there, for one's own servers, a parent's computer or those of a team:
 
 - The feature `manage` is `never` for everyone, also for one's own devices, until it is turned on at the device itself: *Allow Management By…*, a person, a device or the role `administrator` of a group.
   In a team, someone with that role can also hand out a code to enter when a device is set up.
-- It allows a session with administrator rights, also at the login screen and while the device is locked (the screen then shows only that it is being managed), and a list of tasks without a screen: `status`, `updates`,
-  `restart`, `install`, `setting`, `logs`, `lock` and `command`. `byo-devices manage <device> <task>` does them for scripts and several devices at once.
+- It allows a session with administrator rights, also while the device is locked (the screen then shows only that it is being managed), and a list of tasks without a screen: `status`, `updates`,
+  `restart`, `install`, `logs` and `lock`. Commands and settings aren't among them, as they could change who may manage it. `byo-devices manage <device> <task>` does them for scripts and several devices at once.
 - Setting up a child's device asks whether the adults may manage it, and suggests it. The tasks `status` and `updates` can be allowed for scripts, without anyone there. All others need a session.
 - Each session needs the passphrase for remote access, or a security key at the device of the administrator. It is valid for 15 minutes without use.
-- The device shows who manages it, in Devices and on the login screen, and that can be ended there by an administrator of the device.
+- The device shows who manages it, in Devices, and that can be ended there by an administrator of the device.
 
-Every such session is in a log on the device, with who, when, which tasks and commands, and what was pressed. The person can read it, and an administrator from afar can't delete it.
+Every such session is in a log on the device, with who, when, and which tasks. The person can read it, and an administrator from afar can't delete it.
 
 Even then, some things need someone at the device, as they could make access permanent or reach everything else: confirming devices after an account was recovered, who may manage it, the passphrase, the log, and
 showing saved passwords. They are `only-people=here`.
@@ -325,8 +328,8 @@ showing saved passwords. They are `only-people=here`.
 ### The firewall
 
 What a peer asks daemons goes through the orchestrator like anything else. A stream of the service `objects` is an ordinary client of it, a process called
-`peer-<feature>.<group>.<device>` (`family-child` and so on, if there are roles) that `byo-devices` starts, and its profile `peer-<feature>` only has the rules for this
-feature. So Firewall shows it, people can add rules such as `[[match]] process = "peer-*.friends.*"`, and
+`app-peer-<feature>_<group>[-<role>]_<device>` (`family-child` and so on, if there are roles) that `byo-devices` starts, and its profile `peer-<feature>` only has the rules for this
+feature. So Firewall shows it, people can add rules such as `[[match]] process = "app-peer-*_friends_*"`, and
 a mistake in `byo-devices` doesn't open more than one feature. The process (`byo-devices-pipe`) also leaves out what is `secret`, and answers `!ping`.
 
 A daemon that wants something from another device writes ordinary commands into such a stream, such as `#observe notification`, and gets what is there now, also
@@ -356,8 +359,14 @@ changes from Wi-Fi to a mobile network without a stream noticing. We add:
 
 - **Sleep**: iroh doesn't notice it. If the clock that goes on during sleep is ahead of the one that doesn't, the endpoint is made anew. The same if it says it is
   online, but reaches nobody for 10 s.
-- **Local network**: devices are found with mDNS, and advertised with their name only in networks that someone calls home, or for 10 minutes. In all others, only with tags that
-  contacts and own devices can recognize (a hash of a secret that both have and the time, new every 15 minutes). Both dial, which opens firewalls on both sides.
+- **Local network**: devices are found with mDNS, and advertised with their key and name only for 10 minutes if someone wants that. Otherwise, only with tags that
+  contacts and own devices can recognize (a hash of its key, which only they know, and the time, new every 15 minutes). Both dial, which opens firewalls on both sides.
+  - Others in the network see that a computer with BYO/OS is there, and its address and UDP port, but no name or key. The port stays the same so that devices find each other after a
+    restart. So someone who watches several networks can guess from it that it is the same computer.
+  - Whoever has known the key once can recognize the device in networks where both are: also a device that was removed, a person who was, or someone who was in the same network
+    while it was visible with its key. They only learn that it is there.
+  - Someone who hides whether they are online still says the tag, as their own devices have to find them.
+  - A firewall may block mDNS (UDP port 5353). See [`DAEMON.md`](DAEMON.md).
 - **Trying again** after 0, 1, 2, 5, 15 and 60 s, and at once if the network changes.
 - **Metered networks**: nothing of the class `bulk` without asking. One can allow it for a network, with a limit for each month.
 - **Sleep of others**: `?wake device=` has another own device in the same network send Wake-on-LAN.
@@ -392,13 +401,25 @@ asks for a key of its own.
 ## Objects
 
 - `linked-device <id>`: `name`, `kind` (`laptop`, `desktop`, `phone`, `tablet`, `tv`, `server`), `system`, `own`, `this`, `shared`, `person`, `state` (`online`, `asleep`,
-  `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has).
+  `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has), `computer` (the same for all
+  people on one), `manage` (the tasks one may do there), `lost` (`waiting`, `locked`), `erasable`.
 - `linked-person <id>`: `name`, `groups`, `contact`, `verified`, `state` (`asked`, `asks`, `accepted`, `blocked`), `address`.
 - `linked-group <id>`: `name`, `kind` (`family`, `household`, `team` or `list`), `shared`, `role` (one's own), `state` (`invited`, `member`).
 - `group-member <id>`: `group`, `person`, `role`, `state` (`invited`, `member`), `by`. Only for shared groups; lists are in `groups` of a person.
 - `group-question <id>`: `group`, `child`, `what`, `about`, for adults.
-- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` (until when).
-- `link-invite <id>`: while pairing: `purpose` (`device`, `person`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
+- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` and `receiving` (until when), `signed-out`
+  (a flag with `state=removed`, only if another own device did that).
+  `near` is the ID that this device has for strangers nearby, as a `nearby-device`.
+- `nearby-device near-<key>`: `name`, `kind`, and the flag `receiving` while it takes files from anyone. `<key>` is that of its connection, so nobody else can have this ID.
+  `?pass device=near-<key> feature=send` leads to it. What comes from a stranger has `device=near-<key>`, `group=nearby`, `ask` and no `person`, and only ever is `send`.
+- `link-manager <id>`: `to`, `name`, `scripts`. Who may manage this device.
+- `help-session <id>`: `name`, `state` (`waiting`, `active`), `control`, `elevated`.
+- `link-change <id>`: `what` (`password`, `people`, `kit`), `device`, `until`. A new way to get back in that doesn't count yet.
+- `link-refusal <id>`: `device`, `feature`, `time`.
+- `elevation <id>`: `seat`, `until`, see [`PERMISSIONS.md`](../../system/orchestrator/PERMISSIONS.md#only-people).
+- `link-invite <id>`: while pairing: `purpose` (`device`, `person`, `child`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `name`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
+  In `name`, neither device has an account yet: the one with the flag `found` asks for a name and sends `?create-account`, and the other one waits. `asked`: `byo-devices` asks
+  about it in an alert, so the app doesn't. `confirmed`: someone here has agreed, and the other side hasn't yet.
 
 Requests to `devices:link`, only for programs with the profile `devices`:
 
@@ -412,7 +433,18 @@ Requests to `devices:link`, only for programs with the profile `devices`:
 - `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
 - `?set-passphrase` (the text is asked for by `byo-devices` itself, in a sheet that is `only-people`), `.forget-passphrase`, `?confirm-device device=` on the device that is asked.
   `?pass` can answer `error=unconfirmed`, with `passphrase` if that would help; `byo-devices` then asks for it.
-- `?get-help`, `?request-elevation` and `?elevate request= for=once|session`, `?manage device= task=`, `?allow-management to=`, `?forbid-management to=`, `?management-log`.
+- **Help:** `?get-help person=|way=code control=` → `code`, `until`. `?give-help code=`, `?end-help session=`. `?request-elevation device=`.
+- **Management:** `?allow-management to=|code= scripts`, `?forbid-management to=`, `?setup-code group=` → `code`, `until`. `?manage device= task= app=` → `text`.
+  `?management-log` → `log` (JSON: `[{"who","time","did":[…]}]`). `?allow-erase on=`. `?confirm` has `manage=` for a child's device.
+- **Devices:** `?replace-device old=`, `?wake device=`, `?lost device= do=ring|lock|sign-out|erase|found message=`.
+- **Guests:** `?receive-nearby seconds=`, `?invite purpose=guest features= until=` → `invite`.
+- **Links for everyone:** `?web-drop bytes= until= uses= ask` → `url`, `id` and `key` for a place on the own server that is as large as that, which any
+  browser can open. `byo-transfer` encrypts what is in it. Errors: `no-server`, `offline`, `full`.
+- `?group-devices group= devices=`, `?forget-refusal refusal=`, `?refuse-change change=`, `?rename-account name=`, `?delete-account`.
+- `?seal purpose=backup text=` → `sealed=` (base64), for up to 32 KB of text, for the devices of the account and its recovery key. `?unseal purpose= sealed=` → `text=`. The purpose is a part of what is sealed.
+
+Where the password of the device is needed, `byo-devices` asks for it itself, and answers `error=cancelled` if someone closes that.
+
 - `?server address=`, `?visible seconds=`, `?pause on=`
 
 ## Networks go away

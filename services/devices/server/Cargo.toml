@@ -1,0 +1,34 @@
+[package]
+name = "byo-devices-server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "byo_devices_server"
+
+[[bin]]
+name = "byo-devices-server"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+blake3 = "1.8"
+byo-drops = { path = "../../transfer/drops" }
+byo-kit.workspace = true
+byo-link.workspace = true
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.4"
+hyper = { version = "1", features = ["http1", "server"] }
+iroh = { version = "1.7.0", default-features = false, features = ["tls-ring-ml-kem", "portmapper", "metrics", "fast-apple-datapath"] }
+iroh-relay = { version = "1.7.0", default-features = false, features = ["server"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["std"] }
+serde.workspace = true
+serde_json = "1"
+tokio.workspace = true
+# What iroh-relay uses, too
+tokio-rustls-acme = { version = "0.11", default-features = false, features = ["tls-ring", "tls-webpki-roots"] }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

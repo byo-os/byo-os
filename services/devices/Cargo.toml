@@ -1,0 +1,46 @@
+[package]
+name = "byo-devices"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+default-run = "byo-devices"
+
+[lib]
+name = "byo_devices"
+
+[[bin]]
+name = "byo-devices"
+path = "src/main.rs"
+
+[[bin]]
+name = "byo-devices-pipe"
+path = "src/bin/pipe.rs"
+
+[dependencies]
+base64 = "0.22"
+byo.workspace = true
+byo-kit.workspace = true
+byo-link.workspace = true
+byo-peers.workspace = true
+bytes.workspace = true
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.4"
+iroh = { version = "1.7.0", default-features = false, features = ["tls-ring-ml-kem", "portmapper", "metrics", "fast-apple-datapath"] }
+iroh-mdns-address-lookup = "0.6.1"
+libc = "0.2"
+rustls = { version = "0.23", default-features = false }
+rustix = { version = "1", features = ["fs", "process", "system", "termios"] }
+serde.workspace = true
+serde_json = "1"
+shlex = "1"
+swarm-discovery = "0.6.6"
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "6.8", default-features = false, features = ["tokio", "proxy", "service"] }
+
+[dev-dependencies]
+byo-devices-server = { path = "server" }
