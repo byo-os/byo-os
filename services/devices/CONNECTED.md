@@ -27,7 +27,8 @@ What is built on it:
 | Daemon | What |
 |---|---|
 | `services/continuity` | Clipboard, notifications, players, handoff, settings and themes, printers |
-| `services/transfer` | Sending files, shared folders, synchronized folders |
+| `services/transfer` (`byo-transfer`) | Sending files, links and text once |
+| `services/folders` (`byo-folders`) | Folders that several devices or people have: opened from afar, synchronized, or stored encrypted for others |
 | `services/backup` | Backups, and storing those of others |
 | `services/remote`, `services/remote-host` | Terminals, apps, files and screens of other computers |
 | `services/reach` | Pointer and keyboard across devices, sound |
@@ -35,8 +36,35 @@ What is built on it:
 
 ## Accounts
 
-Each device makes three keys, which never leave it: `sign` (Ed25519) is who it is, `transport` (Ed25519) is that of its connections and
-can be exchanged, `box` (X25519) is for what others encrypt for it.
+Each device makes three keys, which never leave it: `sign` is who it is, `transport` is that of its connections and can be exchanged, and `box` is
+for what others encrypt for it.
+
+### Algorithms
+
+Everything uses two algorithms at once, an old and well-tested one, and one that a quantum computer can't break either. An attacker has to break both.
+
+| For | Algorithms |
+|---|---|
+| `sign` | Ed25519 and ML-DSA-87, combined as in [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html), with a label of our own. Both have to be right |
+| `box` | X25519 and ML-KEM-1024. The key is a hash (SHA3-256) of both secrets, both ciphertexts, both public keys and a label |
+| Recovery | Ed25519 and SLH-DSA-SHAKE-256s. This one only relies on a hash function, so it still works if someone finds a weakness in all of ML-KEM and ML-DSA |
+| Connections | TLS 1.3 with X25519MLKEM768, and nothing less. That is what iroh has |
+| Data | ChaCha20-Poly1305 or AES-256, and BLAKE3 with 256 bits |
+
+These are the highest levels there are, which is what [cryptographers advise](https://cirg.org/statements/1/) for new designs since a new attack on lattices was
+found in November 2026. It is far from being practical, but more may follow. RFC 10073 combines ML-DSA-87 only with Ed448, for which there is no well-tested library in Rust, so we take Ed25519.
+
+iroh knows devices by an Ed25519 key alone. So after each handshake, both sides sign a value that only this connection has (from
+`export_keying_material`) and who they are, with `sign`. Nothing else is accepted before that. Someone who could forge the key of iroh would still get nowhere.
+
+Each key, signature and sealed message begins with the number of its *suite* (this one is 1). If a suite has to be replaced, a device publishes new
+keys, signed with the old ones. Unknown suites are an error, and nobody is ever talked down to a weaker one. As these keys are long, devices and accounts are
+known by the hash of all of them.
+
+Two things aren't protected against someone who has a quantum computer *while* it happens: the short codes for pairing (SPAKE2), and SSH and Syncthing by
+themselves, which are only used inside our connections. What is recorded today can't be read later.
+
+### The log
 
 An account is a log of signed operations. The hash (BLAKE3) of the first one is the ID of the account:
 
