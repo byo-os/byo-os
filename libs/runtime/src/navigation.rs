@@ -77,3 +77,49 @@ pub(crate) fn scope_slots(commands: &[Command]) -> std::borrow::Cow<'_, [Command
     }
     scoped.into()
 }
+
+/// Distance in logical pixels from the leading edge where Back can begin.
+pub const BACK_EDGE: f64 = 24.0;
+pub const SLIDE_MS: u32 = 220;
+
+/// Hosts keep the live preview locally. No BYO event is sent until release.
+#[derive(Debug, PartialEq, Eq)]
+#[repr(u32)]
+pub enum Drag {
+    Pending,
+    Reject,
+    Preview,
+    Commit,
+}
+
+pub fn back_drag(width: f64, dx: f64, dy: f64) -> Drag {
+    if !width.is_finite() || width <= 0. || !dx.is_finite() || !dy.is_finite() {
+        return Drag::Reject;
+    }
+    if dx.abs().max(dy.abs()) < 8. {
+        Drag::Pending
+    } else if dx <= dy.abs() {
+        Drag::Reject
+    } else if dx >= (width / 3.).clamp(48., 160.) {
+        Drag::Commit
+    } else {
+        Drag::Preview
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn back_requires_deliberate_horizontal_movement() {
+        assert_eq!(back_drag(360., 4., 3.), Drag::Pending);
+        assert_eq!(back_drag(360., -80., 1.), Drag::Reject);
+        assert_eq!(back_drag(360., 55., 75.), Drag::Reject);
+        assert_eq!(back_drag(360., 119., 0.), Drag::Preview);
+        assert_eq!(back_drag(360., 120., 14.), Drag::Commit);
+        assert_eq!(back_drag(100., 40., 1.), Drag::Preview);
+        assert_eq!(back_drag(1200., 161., 1.), Drag::Commit);
+        assert_eq!(back_drag(0., 180., 0.), Drag::Reject);
+    }
+}

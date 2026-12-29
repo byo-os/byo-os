@@ -56,3 +56,9 @@ pub extern "C" fn control(key: u32, code: u32) {
     };
     dispatch(Some((key, action)));
 }
+
+/// Pure gesture decision shared with the native host.
+#[unsafe(no_mangle)]
+pub extern "C" fn back_drag(width: f64, dx: f64, dy: f64) -> u32 {
+    byo_runtime::navigation::back_drag(width, dx, dy) as u32
+}

@@ -19,6 +19,21 @@ of available navigation width they show both panes. Below that threshold
 `!back` and waits for the app to change the view. Ctrl+[ works with focus
 inside the view, and GTK accepts Alt+Left.
 
+## Transitions and Back gestures
+
+On compact views a change of page slides in the selected pane. GTK uses
+GtkStack and the browser uses Web Animations. Both respect the platform
+animation preference. Width changes switch layouts without a slide.
+
+Start a rightward drag within 24 logical pixels of the page edge. The
+shared Rust policy rejects vertical motion and requires one third of the
+width, bounded to 48–160 pixels, at release. The browser previews the
+previous pane without making its controls interactive. GTK shows drag
+progress and switches the stack only on acceptance. Escape, pointer
+cancellation and short drags leave the route unchanged. Only a completed
+gesture sends `!back`. The app must still acknowledge it with a new view
+state. System-wide gestures can take precedence over page gestures.
+
 ## Named navigators
 
 Every portable `navigation-view` requires a stable `name` and a nonempty
@@ -81,7 +96,7 @@ the current entry. Explicit push forces a new entry. Otherwise the host
 can traverse to a known matching snapshot without undoing changes to other
 navigators. The last 50 URL snapshots are tracked for this purpose. Browser
 Back and Forward restore destinations without pushing another entry.
-Asynchronous vetoes, integrated toolbar titles, tab mode, animated gestures
+Asynchronous vetoes, integrated toolbar titles, tab mode, interactive native page previews
 and mobile bindings remain future work.
 
 ## Shared model

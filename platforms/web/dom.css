@@ -28,3 +28,8 @@ dialog[data-kind]:not([open]) { display: none; }
 [data-kind="navigation-view"] > div { display: flex; gap: inherit; flex: 1; min-width: 0; }
 [data-kind="navigation-view"] > div > [hidden] { display: none; }
 [data-sidebar] { flex: 1; }
+[data-kind="navigation-view"] > div { position: relative; isolation: isolate; overflow: clip; }
+[data-can-back] { touch-action: pan-y pinch-zoom; }
+[data-kind="navigation-view"] > div > [data-preview] {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}

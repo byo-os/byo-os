@@ -19,7 +19,8 @@ subprocess.run([
 wasm = target / f"wasm32-unknown-unknown/release/examples/{app}.wasm"
 page = (web / f"examples/{app}.html").read_text()
 page = page.replace("/* DOM_CSS */", (web / "dom.css").read_text())
-page = page.replace("/* DOM_JS */", (web / "dom.js").read_text())
+scripts = ["navigation.js", "dom.js"]
+page = page.replace("/* DOM_JS */", "\n".join((web / script).read_text() for script in scripts))
 page = page.replace("WASM_BASE64", base64.b64encode(wasm.read_bytes()).decode())
 output = target / f"{app}.html"
 output.write_text(page)

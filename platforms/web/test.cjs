@@ -181,9 +181,81 @@ async function checkPathHistory(browser) {
     await page.close();
 }
 
+async function checkGestures(browser) {
+    const page = await browser.newPage({viewport:{width:375,height:720},hasTouch:true});
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    const file = path.resolve(process.env.CARGO_TARGET_DIR || "target", "trails.html");
+    await page.context().setOffline(true);
+    await page.route("https://gestures.test/", req => req.fulfill({contentType:"text/html", body:readFileSync(file)}));
+    page.setDefaultTimeout(4000);
+    await page.goto("https://gestures.test/");
+    const title = page.locator("[data-id=name]");
+    const deck = page.locator("[data-id=trails] > div");
+    const count = () => page.evaluate(() => history.length);
+    const animations = () => deck.evaluate(el => el.getAnimations({subtree:true}).length);
+    const select = () => page.locator("[data-id=cove]").click();
+    const wait = () => page.waitForFunction(() => document.getAnimations().length === 0);
+    assert(await deck.evaluate(el => { el.querySelector("[data-id=cove]").click(); return el.getAnimations({subtree:true}).length > 0; }));
+    await wait();
+    const start = await count();
+    const rect = await deck.boundingBox();
+    const y = rect.y + 100;
+    const drag = async (dx,dy=0,x=rect.x+6) => {
+        await page.mouse.move(x,y);
+        await page.mouse.down();
+        await page.mouse.move(x+dx,y+dy,{steps:6});
+    };
+    await drag(52);
+    assert.equal(await deck.locator("[data-preview][inert]").count(),1);
+    await page.mouse.up();
+    await wait();
+    await drag(152,0,rect.x+70);
+    await page.mouse.up();
+    await drag(120,175);
+    await page.mouse.up();
+    await drag(155);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.equal(await count(),start);
+    assert(await title.isVisible());
+    assert.equal(await deck.locator("[data-preview]").count(),0);
+    await drag(155);
+    await page.setViewportSize({width:880,height:720});
+    await page.waitForSelector("[data-id=index]");
+    await page.mouse.up();
+    assert.equal(await animations(),0);
+    await page.setViewportSize({width:375,height:720});
+    await page.getByRole("button",{name:"Back"}).waitFor();
+    await drag(162);
+    await page.mouse.up();
+    await page.waitForFunction(() => location.hash === "#/");
+    assert(await title.isHidden());
+    await wait();
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await select();
+    assert.equal(await animations(),0);
+    const session = await page.context().newCDPSession(page);
+    const touch = (type,x) => session.send("Input.dispatchTouchEvent",{
+        type,touchPoints:x ? [{x,y}] : [],
+    });
+    for (const end of ["touchCancel","touchEnd"]) {
+        await touch("touchStart",rect.x+5);
+        for (const offset of [22,55,95,155]) await touch("touchMove",rect.x+offset);
+        await touch(end);
+        if (end === "touchCancel") assert(await title.isVisible());
+    }
+    await page.waitForFunction(() => location.hash === "#/");
+    assert.equal(await animations(),0);
+    assert.deepEqual(errors,[]);
+    await page.close();
+}
+
 async function test() {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM});
     try {
+        await checkGestures(browser);
         await checkTree(browser);
         await checkNavigation(browser);
         await checkPathHistory(browser);

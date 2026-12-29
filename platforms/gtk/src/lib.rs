@@ -433,7 +433,12 @@ mod tests {
         assert!(back.is_visible());
         back.emit_clicked();
         assert!(!back.is_visible());
-        assert!(!host.borrow().widgets["detail"].is_visible());
+        assert_eq!(
+            navigation::stack(&host.borrow().widgets["nav"])
+                .visible_child_name()
+                .as_deref(),
+            Some("sidebar")
+        );
         assert!(host.borrow().widgets["list"].parent().unwrap().is_visible());
         host.borrow().windows["main"].destroy();
     }

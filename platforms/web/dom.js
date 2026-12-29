@@ -1,7 +1,11 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
-function renderer(root, send) {
+function renderer(root, send, decide) {
     const elements = new Map();
     const layouts = new Map();
+    function dispose(el) {
+        layouts.get(el)?.dispose();
+        if (layouts.delete(el)) observer.unobserve(el);
+    }
     const observer = new ResizeObserver(entries => {
         for (const {target} of entries) layouts.get(target)?.();
     });
@@ -19,7 +23,7 @@ function renderer(root, send) {
             const next = document.createElement(tag);
             next.dataset.kind = kind;
             next.dataset.id = id;
-            if (layouts.delete(el)) observer.unobserve(el);
+            dispose(el);
             el?.replaceWith(next);
             elements.set(id, next);
             el = next;
@@ -43,32 +47,9 @@ function renderer(root, send) {
                 el.append(back, document.createElement("div"));
                 observer.observe(el);
             }
-            const back = el.firstChild;
-            back.onclick = () => send(handle, 5);
-            el.onkeydown = e => {
-                if (!back.hidden && e.ctrlKey && e.key === "[") {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    back.click();
-                }
-            };
-            layouts.set(el, () => {
-                const panes = el.clientWidth >= navigation.split ? navigation.wide : navigation.compact;
-                const active = document.activeElement;
-                const inside = el.contains(active);
-                back.hidden = !panes.back;
-                for (const child of el.lastChild.children) {
-                    const side = child.dataset.id === navigation.sidebar;
-                    child.toggleAttribute("data-sidebar", side);
-                    child.hidden = !(side ? panes.sidebar : panes.content);
-                }
-                if (inside && active.closest("[hidden]")) {
-                    const target = back.hidden
-                        ? el.querySelector("div > [data-sidebar]:not([hidden]) button:enabled")
-                        : back;
-                    target?.focus({preventScroll:true});
-                }
-            });
+            if (!layouts.has(el)) {
+                layouts.set(el, navigationLayout(el, () => send(handle, 5), decide));
+            }
         } else if (kind === "menu") {
             if (!el.firstChild) el.append(document.createElement("summary"), document.createElement("div"));
             el.firstChild.textContent = props.label ?? "Menu";
@@ -151,7 +132,7 @@ function renderer(root, send) {
         for (const id of removed) {
             const el = elements.get(id);
             if (el instanceof HTMLDialogElement && el.open) el.close();
-            if (layouts.delete(el)) observer.unobserve(el);
+            dispose(el);
             el?.remove();
             elements.delete(id);
         }
@@ -173,7 +154,8 @@ function renderer(root, send) {
                 if (el.children[i] !== child) el.insertBefore(child, el.children[i] ?? null);
             });
         }
-        for (const layout of layouts.values()) layout();
+        const configs = new Map(nodes.filter(n => n.navigation).map(n => [elements.get(n.id), n.navigation]));
+        for (const [el, layout] of layouts) layout(configs.get(el));
         // Mount all the content before letting the browser choose initial focus.
         for (const {id, props} of nodes) {
             const el = elements.get(id);
@@ -295,7 +277,7 @@ async function mount(root, wasm) {
         finally { back = false; }
     }
     const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:");
-    const apply = renderer(root, send);
+    const apply = renderer(root, send, (...args) => instance.exports.back_drag(...args));
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
             commit(ptr, size) {

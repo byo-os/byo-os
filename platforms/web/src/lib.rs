@@ -54,12 +54,12 @@ impl Web {
                 })
                 .collect();
             let navigation = (kind == "navigation-view").then(|| {
-                use byo_runtime::navigation::{Navigation, SPLIT_WIDTH, sidebar_id};
+                use byo_runtime::navigation::{BACK_EDGE, Navigation, SLIDE_MS, SPLIT_WIDTH, sidebar_id};
                 let panes = |wide| {
                     let n = Navigation::for_view(node, wide);
                     json!({"sidebar":n.sidebar,"content":n.content,"back":n.back})
                 };
-                json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH,
+                json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH, "edge":BACK_EDGE, "duration":SLIDE_MS, "reverse":props["first"]=="content",
                        "compact":panes(false), "wide":panes(true)})
             });
             nodes.push(json!({
