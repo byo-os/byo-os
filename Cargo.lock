@@ -4178,6 +4178,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-web"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-runtime",
+ "serde_json",
+]
+
+[[package]]
 name = "byo-web-app"
 version = "0.1.0"
 dependencies = [

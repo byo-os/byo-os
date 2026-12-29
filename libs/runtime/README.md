@@ -39,7 +39,7 @@ rustup target. It checks portability of the core without a browser or DOM.
 
 The runtime uses the named-object semantics of `byo::tree::ObjectTree`.
 Anonymous objects are skipped. The host must handle service requests and
-other non-tree commands separately. There is no window system, service
+other non-tree commands separately. See [BYO Web](../../platforms/web) for a browser host. There is no window system, service
 emulation, native renderer, DOM binding or animation engine here yet.
 
 The optional Taffy adapter supports flex-row, flex-col, flex-1, hidden,

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally · BYO/OS</title>
+<style>
+/* DOM_CSS */
+body {
+    margin: 0; min-height: 100svh; display: grid; place-items: center;
+    font: 500 16px system-ui, sans-serif; color: #1e2928;
+    background: radial-gradient(#cbd0c7 .8px, transparent 1px) 0 0 / 16px 16px #e9ede5;
+}
+main { width: min(92vw, 400px); }
+section {
+    background: #fffef9; padding: clamp(20px, 6vw, 32px);
+    border-radius: 32px; border: 1px solid #d6dacd;
+    box-shadow: 0 4px 0 #d1d6ca, 0 18px 32px #34463917;
+}
+button {
+    font: inherit; border: 0; border-radius: 14px; cursor: pointer;
+    color: inherit; background: transparent; min-height: 44px;
+    touch-action: manipulation;
+}
+button:focus-visible { outline: 3px solid #1966cd; outline-offset: 2px; }
+button:enabled:active { transform: scale(.96); }
+button:disabled { opacity: .45; cursor: default; }
+[data-id=header], [data-id=steps] { align-items: center; }
+[data-id=title] {
+    font-size: 22px; font-weight: 750; letter-spacing: -.8px;
+    display: flex; align-items: center; gap: 10px; margin-right: auto;
+}
+[data-id=title]::before {
+    content: ""; width: 26px; height: 23px; transform: skew(-7deg);
+    background: linear-gradient(148deg, transparent 44%, #ef532c 45% 54%, transparent 55%),
+        repeating-linear-gradient(to right, #ef532c 0 3px, transparent 3px 7px);
+}
+[data-id=reset] { font-size: 15px; padding: 0 14px; background: #eef0e8; }
+[data-id=count] {
+    font: 650 clamp(80px, 25vw, 120px)/1.5 system-ui;
+    text-align: center; letter-spacing: -.06em; margin: 8px 0 24px;
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+[data-id=actions] button {
+    height: 78px; background: #e9eee7; font: 400 42px system-ui; border-radius: 22px;
+}
+[data-id=actions] [data-id=plus] { background: #ef532c; color: white; }
+[data-id=steps] { margin-top: 26px; }
+[data-id=hint] { margin-right: auto; color: #535f57; }
+[data-id=steps] button { width: 48px; font-weight: 600; }
+[aria-pressed=true] { background: #1e2928; color: white; }
+@media (prefers-reduced-motion:no-preference) {
+    button { transition: transform .12s, background-color .18s; }
+}
+</style>
+<main aria-label="Tally counter"></main>
+<script type="module">
+/* DOM_JS */
+const root = document.querySelector("main");
+try {
+    const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
+    await mount(root, bytes);
+    root.querySelector("[data-id=count]").setAttribute("aria-live", "polite");
+    root.querySelector("[data-id=minus]").setAttribute("aria-label", "Decrease");
+    root.querySelector("[data-id=plus]").setAttribute("aria-label", "Increase");
+} catch (error) {
+    root.textContent = "Tally could not start. Open this file in a browser with WebAssembly enabled.";
+    throw error;
+}
+</script>
+</html>

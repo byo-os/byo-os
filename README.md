@@ -26,6 +26,7 @@ cargo build --workspace    # build all crates
 ```
 libs/byo              core protocol library (scanner, emitter, types)
 libs/runtime          portable single-app runtime and optional flex layout
+platforms/web         browser backend and standalone WebAssembly counter
 system/compositor     Bevy/wgpu GPU renderer
 system/orchestrator   process manager + APC router
 services/controls     controls daemon (button, slider, checkbox)

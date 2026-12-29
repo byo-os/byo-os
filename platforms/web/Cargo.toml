@@ -1,0 +1,10 @@
+[package]
+name = "byo-web"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-runtime = { path = "../../libs/runtime" }
+serde_json = "1"

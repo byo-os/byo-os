@@ -76,6 +76,7 @@ members = [
     "libs/acp",
     "libs/byo",
     "libs/runtime",
+    "platforms/web",
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",
