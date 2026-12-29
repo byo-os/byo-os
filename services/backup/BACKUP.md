@@ -80,7 +80,7 @@ Requests to `backup:backups`, with `error` (for programs) and `message` (for peo
 Messages: `.start` (`place`, `on-metered`), `.stop`, `.pause seconds=`, `.resume`, `.remove place=`, `.measure`, `.leave-out` (`rule`, `path` or `folder`, with `on=false` to take
 it back), `.quota offer= bytes=`, `.withdraw offer=` (deletes all of it), `.undo offer= device= day=`, `.forget offer= device=`.
 
-**Devices of one's own don't need an offer first.** `store` is always allowed between them, so `?add device=` has the other one make an offer for all own devices by itself, if there is none, with half of what is free there. What was withdrawn is only made
+**Devices of one's own don't need an offer first.** `store` is always allowed between them, so `?add device=` has the other one make an offer for all own devices by itself, if there is none, with half of what can be used there: a tenth of the disk always stays free, but no more than 20 GB. What was withdrawn is only made
 again if someone adds it again. A device with an older version has to offer it itself.
 
 **After an account was recovered,** `byo-devices` has `backup-source` objects for the devices from before. One with `reading=ready` works in `?space` and `?add` with `read-only` like other devices. The new device can only read there: it can't add, delete or

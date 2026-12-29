@@ -1070,7 +1070,7 @@ impl Keyring {
                 }
             }
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
+                (Some(("do" | "page" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 (Some(("show", field)), "press") => self.reveal(field),

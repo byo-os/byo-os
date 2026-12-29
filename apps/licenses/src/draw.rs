@@ -803,7 +803,7 @@ fn head(app: &App, package: &Package) -> Part {
                         val("size", "sm"),
                         val("variant", "ghost"),
                     ];
-                    page.put("button", "do-website", &props);
+                    page.put("button", "page-website", &props);
                 });
             }
         });

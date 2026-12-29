@@ -378,14 +378,14 @@ impl Hosting {
         });
     }
 
-    /// How much is free where the stores are
+    /// How much stores can still take where they are
     fn free(&self, offer: Option<&Offer>) -> u64 {
         let folder = offer.map(|o| self.folder(o));
         // It isn't there before the first one.
         let folders = folder.iter().map(PathBuf::as_path);
         let mut folders = folders.chain(self.data.ancestors());
         let space = folders.find_map(shelf::space);
-        space.map_or(0, |(free, _)| free)
+        space.map_or(0, shelf::usable)
     }
 
     /// As much as one's own devices get here without anyone having decided about it
@@ -691,7 +691,8 @@ mod tests {
         let own = peer(true, "own");
         let info = read_info(&ask(own.clone(), &Want::Info).unwrap()).unwrap();
         assert_eq!(info.quota, 0);
-        assert!(info.free.is_some_and(|f| f > 0));
+        // Nothing, if the disk of whoever runs this is nearly full
+        assert!(info.free.is_some());
         for (peer, want) in [
             (peer(false, RECOVERED), Want::Info),
             (peer(false, RECOVERED), Want::Space),

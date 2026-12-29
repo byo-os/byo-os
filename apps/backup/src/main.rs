@@ -1400,7 +1400,7 @@ impl App {
             }
             (_, "press" | "activate") => {
                 return match id.split_once('-') {
-                    Some(("do" | "menu", name)) => self.act(name, seat),
+                    Some(("do" | "page" | "menu", name)) => self.act(name, seat),
                     _ => self.act_on_row(id),
                 };
             }

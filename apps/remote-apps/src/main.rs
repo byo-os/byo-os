@@ -661,7 +661,7 @@ impl App {
                     return self.act_on_running("reopen", at);
                 }
                 return match id.split_once('-') {
-                    Some(("do" | "menu", name)) => self.act(name, seat),
+                    Some(("do" | "page" | "menu", name)) => self.act(name, seat),
                     _ => false,
                 };
             }

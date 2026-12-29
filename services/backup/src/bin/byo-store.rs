@@ -177,6 +177,12 @@ fn talk(shelf: &Shelf, counts: &Counts, mut stream: UnixStream) -> io::Result<()
             counts.remove(&who.device);
         }
     }
+    let is_done = !counts.contains_key(&who.device);
+    drop(counts);
+    // Nobody should read that there are no backups just after the first one.
+    if is_done {
+        report(shelf);
+    }
     result
 }
 

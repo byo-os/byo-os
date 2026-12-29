@@ -9,7 +9,7 @@ use sha2::{Digest as _, Sha256};
 use super::http::{Range, read_request};
 use super::names::{Kind, Name, Place};
 use super::serve::serve;
-use super::shelf::{Begun, DAYS, Days, No, Shelf, Who};
+use super::shelf::{Begun, DAYS, Days, No, Shelf, Who, usable};
 use crate::testing::Folder;
 
 const DAY: u64 = 86400;
@@ -282,6 +282,10 @@ fn limits() {
     shelf.greet(&who).unwrap();
     assert!(matches!(put(&shelf, &who, Kind::Data, b"a"), Err(No::Full)));
     put(&shelf, &who, Kind::Locks, b"a").unwrap();
+    // What is offered on a disk is what fits on it.
+    let space = (5_000_000_000, 40_000_000_000);
+    assert_eq!(usable(space), 1_000_000_000);
+    assert_eq!(usable((5_000_000_000, 1_000_000_000_000)), 0);
     // Nobody can have a million folders.
     for i in 0..40 {
         let _ = shelf.greet(&Who {

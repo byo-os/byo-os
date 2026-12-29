@@ -366,13 +366,13 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                 page,
                 |page| {
                     if place.is_running() {
-                        button("do-stop", "Stop", "", "sm", page);
+                        button("page-stop", "Stop", "", "sm", page);
                     } else if place.is_read_only() {
                         button("do-restore-all", "Restore All Files…", "", "sm", page);
                     } else if place.is_metered {
                         button("do-start-metered", "Back Up Anyway", "", "sm", page);
                     } else {
-                        button("do-start", "Back Up Now", "primary", "sm", page);
+                        button("page-start", "Back Up Now", "primary", "sm", page);
                     }
                 },
             );
@@ -390,7 +390,7 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
             if place.count > 0 {
                 let note = "See your files as they were, and restore them.";
                 form::row("head-history", "Earlier versions", note, page, |page| {
-                    button("do-show", "Show Files", "", "sm", page);
+                    button("page-show", "Show Files", "", "sm", page);
                 });
             }
         });
@@ -584,6 +584,9 @@ fn adding(app: &App) -> Vec<Part> {
                 for device in devices {
                     let space = match app.source(&device.id) {
                         _ if !device.is_online => "Offline".to_owned(),
+                        Some(Source::Found(space)) if space.free < crate::GB => {
+                            "Not enough free space".to_owned()
+                        }
                         Some(Source::Found(space)) => format!("{} available", bytes(space.free)),
                         Some(Source::Failed(why)) => why.clone(),
                         Some(Source::Asked) => "Checking…".to_owned(),

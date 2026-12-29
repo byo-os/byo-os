@@ -375,7 +375,7 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
         Some(_) if keyring.entries.is_empty() && keyring.text.is_empty() => {
             Empty::new("No Passwords")
                 .icon(key)
-                .button("do-new-too", "New Password", "primary")
+                .button("page-new", "New Password", "primary")
                 .button("do-import", "Import Passwords…", "ghost")
         }
         Some(_) => Empty::new("No Password Selected"),

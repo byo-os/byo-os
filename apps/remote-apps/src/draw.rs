@@ -228,7 +228,7 @@ fn content(app: &App) -> Vec<Part> {
     let Some(computer) = app.computer() else {
         let nothing = nothing("No Computers")
             .note("Add a computer to use its apps and files over SSH.")
-            .button("do-add", "Add Computer…", "primary");
+            .button("page-add", "Add Computer…", "primary");
         return vec![nothing.part("nothing")];
     };
     let mut all = vec![head(computer)];

@@ -241,6 +241,11 @@ pub fn space(folder: &Path) -> Option<(u64, u64)> {
     ))
 }
 
+/// How much of what is free on a disk others can fill, as some of it always stays free
+pub fn usable((free, all): (u64, u64)) -> u64 {
+    free.saturating_sub((all / 10).min(MOST_FREE))
+}
+
 impl Shelf {
     pub fn open(folder: &Path, quota: u64, now: u64, free: Free) -> io::Result<Self> {
         byo_kit::folders::keep_private(folder)?;
@@ -479,8 +484,7 @@ impl Shelf {
             let most_files = most_files + if extra > 0 { LEAST_FILES } else { 0 };
             let is_full = used.saturating_add(size) > quota.saturating_add(extra);
             // If nobody knows how much is free, the disk says so itself in the end.
-            let is_disk_full = free
-                .is_some_and(|(free, all)| free.saturating_sub(size) < (all / 10).min(MOST_FREE));
+            let is_disk_full = free.is_some_and(|space| usable(space) < size);
             if is_full || is_disk_full || files >= most_files {
                 return Err(No::Full);
             }

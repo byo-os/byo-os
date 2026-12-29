@@ -813,7 +813,7 @@ impl App {
                 }
             }
             _ => match (id.split_once('-'), kind) {
-                (Some(("do" | "tb" | "menu" | "pop", name)), "press" | "activate") => {
+                (Some(("do" | "page" | "tb" | "menu" | "pop", name)), "press" | "activate") => {
                     return self.act(name, seat);
                 }
                 (Some(("find", _)), "input" | "change") if id == self.field() => {

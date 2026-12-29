@@ -113,6 +113,16 @@ fn why_it_failed() {
     assert!(!test.app.is_adding);
 }
 
+#[test]
+fn a_device_that_is_full() {
+    let mut test = Test::new();
+    test.send(&format!("+{DEVICE}"));
+    test.has(&["?space "]);
+    test.space("quota=0 used=0 free=400000000");
+    let out = test.has(&["Not enough free space"]);
+    assert!(button(&out, "use-device-laptop").contains("disabled"));
+}
+
 /// The button with this ID, as it was drawn last
 #[track_caller]
 fn button<'a>(out: &'a str, id: &str) -> &'a str {

@@ -70,6 +70,53 @@ pub struct Page<I = ()> {
     pub icons: I,
     /// The types and IDs of everything that was put here
     made: Vec<(String, String)>,
+    places: Places,
+}
+
+/// Where everything was put, only while testing
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Places {
+    /// What the next one goes into, and all around that
+    around: Vec<String>,
+    /// The last object, which gets what is in the block after it
+    last: String,
+    /// The type and ID of each, and what it is in
+    all: Vec<(String, String, String)>,
+}
+
+impl Places {
+    fn put(&mut self, kind: &str, id: &str) {
+        self.patch(id);
+        if cfg!(debug_assertions) {
+            let around = self.around.last().cloned().unwrap_or_default();
+            self.all.push((kind.to_owned(), id.to_owned(), around));
+        }
+    }
+
+    fn patch(&mut self, id: &str) {
+        if cfg!(debug_assertions) {
+            id.clone_into(&mut self.last);
+        }
+    }
+
+    /// Those of something that was drawn before, and is put into `place`.
+    fn add(&mut self, other: &Places, place: &str) {
+        for (kind, id, around) in &other.all {
+            let around = if around.is_empty() { place } else { around };
+            self.all.push((kind.clone(), id.clone(), around.to_owned()));
+        }
+    }
+
+    /// An object is only in one place. If two have the same ID, such as a button in the toolbar and one on the page, it moves
+    /// from one to the other, and nobody knows why it is gone.
+    fn check(&self) {
+        let mut seen = std::collections::HashMap::new();
+        for (kind, id, around) in &self.all {
+            let before = seen.insert((kind, id), around);
+            let is_moved = before.is_some_and(|b| b != around);
+            assert!(!is_moved, "{kind} {id} is in {before:?} and {around}");
+        }
+    }
 }
 
 impl<I> Page<I> {
@@ -78,10 +125,14 @@ impl<I> Page<I> {
             commands: Vec::new(),
             icons,
             made: Vec::new(),
+            places: Places::default(),
         }
     }
 
     pub fn send(self, out: &SharedOut) {
+        if cfg!(debug_assertions) {
+            self.places.check();
+        }
         if !self.commands.is_empty() {
             out.lock().send(&self.commands);
         }
@@ -94,12 +145,15 @@ impl<I> Page<I> {
 
     fn inside(&mut self, f: impl FnOnce(&mut Self)) {
         self.commands.extend(b" {");
+        self.places.around.push(self.places.last.clone());
         f(self);
+        self.places.last = self.places.around.pop().unwrap_or_default();
         self.commands.extend(b"\n}");
     }
 
     pub fn put(&mut self, kind: &str, id: &str, props: &[Prop]) {
         self.made.push((kind.to_owned(), id.to_owned()));
+        self.places.put(kind, id);
         self.write(|em| em.upsert(kind, id, props));
     }
 
@@ -117,10 +171,12 @@ impl<I> Page<I> {
     /// What belongs into a slot of the object that this is in
     pub fn slot(&mut self, name: &str, children: impl FnOnce(&mut Self)) {
         self.commands.extend(format!("\n::{name}").bytes());
+        self.places.last = self.places.around.last().cloned().unwrap_or_default();
         self.inside(children);
     }
 
     pub fn patch(&mut self, kind: &str, id: &str, props: &[Prop]) {
+        self.places.patch(id);
         self.write(|em| em.patch(kind, id, props));
     }
 
@@ -147,6 +203,9 @@ impl<I> Page<I> {
     }
 
     pub fn remove(&mut self, kind: &str, id: &str) {
+        self.places
+            .all
+            .retain(|(k, i, _)| (&**k, &**i) != (kind, id));
         self.write(|em| em.destroy(kind, id));
     }
 
@@ -296,6 +355,7 @@ pub struct Part {
     id: String,
     commands: Vec<u8>,
     made: Vec<(String, String)>,
+    places: Places,
 }
 
 impl Part {
@@ -309,6 +369,7 @@ impl Part {
             id,
             commands: page.commands,
             made: page.made,
+            places: page.places,
         }
     }
 
@@ -320,6 +381,8 @@ impl Part {
     pub fn draw(self, page: &mut Page) {
         page.commands.extend(self.commands);
         page.made.extend(self.made);
+        let place = page.places.around.last().cloned().unwrap_or_default();
+        page.places.add(&self.places, &place);
     }
 }
 
@@ -349,7 +412,10 @@ impl Parts {
                 // All are mentioned, for the order.
                 match self.0.contains(part) {
                     true => page.patch(part.kind, &part.id, &[]),
-                    false => page.commands.extend(&part.commands),
+                    false => {
+                        page.commands.extend(&part.commands);
+                        page.places.add(&part.places, place);
+                    }
                 }
             }
         });
@@ -385,6 +451,19 @@ mod tests {
              +view a class=\"w-full min-h-full self-start shrink-0 flex-col\" { \
              +view b class=x { } } }"
         );
+    }
+
+    #[test]
+    #[should_panic(expected = "button do-add is in Some(\"bar\") and page")]
+    fn a_button_is_only_in_one_place() {
+        let button = || Part::new("button", "do-add", |id, page| page.put("button", id, &[]));
+        let mut page: Page = Page::new(());
+        Parts::default().update("bar", vec![button()], &mut page);
+        // Drawn again in the same place
+        Parts::default().update("bar", vec![button()], &mut page);
+        page.places.check();
+        page.patch_with("view", "page", |page| button().draw(page));
+        page.places.check();
     }
 
     #[test]
