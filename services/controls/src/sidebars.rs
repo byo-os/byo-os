@@ -2,7 +2,7 @@
 //! the sidebar is, and close it. If there is only space for one, it slides over the other, and can be swiped
 //! away again (`slide.rs`). See “Navigation” in `CONTROLS.md`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::time::Instant;
 
@@ -1293,6 +1293,7 @@ impl Sidebars {
         let chosen = sources.take_chosen();
         let mut starts = Vec::new();
         if !self.has_phone() && self.sides.values().all(|s| s.tabs.is_none()) {
+            sources.set_alone(out, HashSet::new())?;
             return Ok(starts);
         }
         if self.chosen.is_none() && !self.sides.is_empty() {
@@ -1305,11 +1306,13 @@ impl Sidebars {
             frame(&mut *out, |em| em.upsert("setting", TABS_SETTING, &props))?;
         }
         let mut changed = Vec::new();
+        let mut alone = HashSet::new();
         for (id, side) in &self.sides {
             let name = side.props.get("tabs").map(String::as_str);
             let can = side.is_on_phone() && side.is_narrow();
             let can = can && (name.is_some() || self.may_have_list(id, side));
             let list = sources.list_of(id, name).filter(|_| can);
+            alone.extend(list.map(str::to_owned));
             let entries = list.and_then(|list| sources.entries(list));
             let mut tabs = entries.and_then(|e| Tabs::new(e, self.compact(id, side, menus)));
             match (&mut tabs, &side.tabs) {
@@ -1326,6 +1329,7 @@ impl Sidebars {
                 changed.push((id.clone(), tabs));
             }
         }
+        sources.set_alone(&mut *out, alone)?;
         for (id, tabs) in changed {
             let Some(side) = self.sides.get_mut(&id) else {
                 continue;

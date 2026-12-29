@@ -101,6 +101,16 @@ fn a_sidebar_becomes_tabs() {
 }
 
 #[test]
+fn nothing_is_selected_in_a_list_that_is_a_page() {
+    let (mut t, _) = with_sources("", 4);
+    let out = t.send("?expand 9 app:i1 kind=source-item in=app:l index=1 label=New");
+    has_not(&out, "skin-side-item-selected");
+    // It is next to the list again.
+    let out = t.go_to_phone(false);
+    has(&out, "skin-side-item-selected");
+}
+
+#[test]
 fn only_some_apps_have_tabs() {
     let (mut t, out) = with_sources("", 4);
     has_not(&out, "app_-n-tabs");

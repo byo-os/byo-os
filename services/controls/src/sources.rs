@@ -4,7 +4,7 @@
 //! It works like a `list-view`, but all items exist, so they can be of any height, and say what is in them
 //! instead of drawing it.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 
 use byo::protocol::Prop;
@@ -26,6 +26,8 @@ struct List {
     prefix: String,
     props: HashMap<String, String>,
     selected: Ranges,
+    /// Whether it is a page of its own, so that nothing looks selected
+    is_alone: bool,
     /// Where keys go on from
     current: Option<usize>,
     /// How many the app was last asked for
@@ -167,7 +169,7 @@ impl Item {
             "" => "h-item",
             _ => "min-h-item py-1",
         };
-        let is_selected = list.is_some_and(|l| l.selected.contains(self.index));
+        let is_selected = list.is_some_and(|l| !l.is_alone && l.selected.contains(self.index));
         let selected = match is_selected && !self.is("editing") {
             true => "skin-side-item-selected",
             false => "",
@@ -319,6 +321,7 @@ impl Sources {
             prefix,
             props: HashMap::new(),
             selected: Ranges::default(),
+            is_alone: false,
             current: None,
             asked: 0,
             pressed: None,
@@ -408,6 +411,21 @@ impl Sources {
             }
             Ok(())
         })
+    }
+
+    /// These are a page of their own on a phone, so what is selected in them isn't next to them.
+    pub fn set_alone(&mut self, out: Out, alone: HashSet<String>) -> io::Result<()> {
+        let mut changed = Vec::new();
+        for (id, list) in &mut self.lists {
+            let is_alone = alone.contains(id);
+            if list.is_alone != is_alone {
+                list.is_alone = is_alone;
+                changed.push(id.clone());
+            }
+        }
+        changed
+            .iter()
+            .try_for_each(|id| self.refresh(&mut *out, id))
     }
 
     /// Show what is selected now.
