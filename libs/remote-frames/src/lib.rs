@@ -1,22 +1,33 @@
-//! What both sides of a remote desktop have in common: pictures of a screen that are sent in small parts, what else is
-//! said between the two, and what was copied. See `REMOTE-FRAMES.md`.
+//! Pictures that change, sent to another computer in small parts, so that in the end both have exactly the same. [`feed`] does
+//! that for many of them at once, with videos. The rest is for remote desktops: what else is said between the two, and what
+//! was copied. See `REMOTE-FRAMES.md`.
 //!
 //! Nothing here trusts what comes from the other side.
 
 pub mod bytes;
 pub mod clipboard;
+pub mod codec;
 pub mod decoder;
 pub mod encoder;
+pub mod feed;
+pub mod ffmpeg;
+pub mod lanes;
 pub mod link;
 pub mod memory;
 pub mod messages;
 pub mod rate;
+pub mod wire;
+pub mod yuv;
 
 mod cache;
 mod exact;
+mod flv;
 mod lossy;
 mod moves;
+mod region;
 
+#[cfg(test)]
+mod simulation;
 #[cfg(test)]
 mod tests;
 
@@ -28,7 +39,7 @@ pub const MOST_PIXELS: usize = 36_000_000;
 const LONGEST_SIDE: usize = 16_384;
 
 /// The most that one tile can need before all is compressed
-const LARGEST_TILE: usize = 20_000;
+const LARGEST_TILE: usize = 25_000;
 
 /// A part of a picture, in pixels
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -97,10 +108,25 @@ impl Grid {
         Area::new(x, y, TILE, TILE).within(self.width, self.height)
     }
 
+    /// The tiles that something is in, also if it is only a part of them
+    fn tiles(self, area: Area) -> impl Iterator<Item = usize> + use<> {
+        let columns = area.x / TILE..(area.x + area.width).div_ceil(TILE);
+        let rows = area.y / TILE..(area.y + area.height).div_ceil(TILE);
+        rows.flat_map(move |row| {
+            let first = row * self.columns();
+            columns.clone().map(move |column| first + column)
+        })
+    }
+
     /// How much there can be to decode in a single frame
     fn most_bytes(self) -> usize {
         self.count() * LARGEST_TILE + 65_536
     }
+}
+
+/// Whether the number `a` was given after `b`. They begin again at some point.
+fn is_newer(a: u32, b: u32) -> bool {
+    (a.wrapping_sub(b) as i32) > 0
 }
 
 /// Copy a part of a picture that is `width` wide.

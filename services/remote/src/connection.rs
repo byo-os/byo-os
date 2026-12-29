@@ -5,7 +5,8 @@ use std::io::{BufRead, BufReader, Read, Write};
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStderr, ChildStdin, ChildStdout, Command, Stdio};
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -19,6 +20,9 @@ pub const ASK: &str = "BYO_REMOTE_ASK";
 
 /// How often to see whether it is still there, and how long that takes
 const BEAT: Duration = Duration::from_secs(5);
+
+/// If so many of them weren't answered, people get to know that it isn't responding. It may still come back.
+const MISSED: u64 = 2;
 
 /// More than that, nobody has to say.
 const LONGEST: u64 = 4 * 1024 * 1024;
@@ -36,6 +40,12 @@ pub struct Line {
 
 pub enum Change {
     Up(Line),
+    /// Someone has to confirm this device first, here or there.
+    Asking,
+    /// A linked device has told us its key, and who we are there.
+    Known(String),
+    /// Nothing has come back for a while. With the next [`Change::Latency`], it is there again.
+    Silent,
     /// How long an answer takes, in milliseconds
     Latency(u32),
     Apps(Helper),
@@ -53,8 +63,24 @@ pub enum Helper {
     There(Listed),
 }
 
+/// What makes the command for a linked device, which first has to ask it for its key. It can also tell something.
+pub type Prepare = Box<dyn FnOnce(&dyn Fn(Change)) -> Result<Command, Why> + Send>;
+
+#[derive(Default)]
+struct Slot {
+    child: Option<Child>,
+    /// Nobody wants it any more, so nothing is started.
+    is_over: bool,
+}
+
+type Known = Arc<Mutex<Slot>>;
+
+fn lock(slot: &Mutex<Slot>) -> MutexGuard<'_, Slot> {
+    slot.lock().expect("nobody panics with it")
+}
+
 pub struct Connection {
-    child: Arc<Mutex<Option<Child>>>,
+    slot: Known,
 }
 
 impl Connection {
@@ -63,44 +89,29 @@ impl Connection {
         computer: &Computer,
         control: PathBuf,
         by_hand: bool,
+        prepare: Option<Prepare>,
         tell: impl Fn(Change) + Send + Sync + 'static,
     ) -> Self {
-        let mut command = ssh::master(computer, &control);
-        let how = if by_hand { "hand" } else { "auto" };
-        command
-            .env(ASK, format!("{} {how}", computer.id))
-            .env("SSH_ASKPASS_REQUIRE", "force")
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            // ⌃C in our terminal isn't meant for it.
-            .process_group(0);
-        if let Ok(own) = std::env::current_exe() {
-            command.env("SSH_ASKPASS", own);
-        }
-        // Old versions only ask if there is a screen.
-        if std::env::var_os("DISPLAY").is_none() {
-            command.env("DISPLAY", ":0");
-        }
-        let child = Arc::new(Mutex::new(None));
-        match command.spawn() {
-            Ok(mut new) => {
-                let pipes = (new.stdin.take(), new.stdout.take(), new.stderr.take());
-                *child.lock().expect("nobody panics with it") = Some(new);
-                let address = computer.address.clone();
-                let known = child.clone();
-                thread::spawn(move || follow(pipes, &known, address, control, tell));
+        let slot = Known::default();
+        let (known, address) = (slot.clone(), computer.address.clone());
+        let prepare = prepare.unwrap_or_else(|| {
+            let command = with_questions(ssh::master(computer, &control), &computer.id, by_hand);
+            Box::new(move |_: &dyn Fn(Change)| Ok(command))
+        });
+        thread::spawn(move || {
+            let pipes = prepare(&tell).and_then(|command| spawn(command, &known));
+            match pipes {
+                Ok(pipes) => follow(pipes, &known, address, control, tell),
+                Err(why) => tell(Change::Down(why)),
             }
-            Err(e) => {
-                tracing::error!("can't start ssh: {e}");
-                thread::spawn(move || tell(Change::Down(Why::NoSsh)));
-            }
-        }
-        Self { child }
+        });
+        Self { slot }
     }
 
     pub fn stop(&self) {
-        if let Some(child) = &mut *self.child.lock().expect("nobody panics with it") {
+        let mut slot = lock(&self.slot);
+        slot.is_over = true;
+        if let Some(child) = &mut slot.child {
             let _ = child.kill();
         }
     }
@@ -112,11 +123,47 @@ impl Drop for Connection {
     }
 }
 
+/// `ssh` starts us again if it has a question.
+fn with_questions(mut command: Command, id: &str, by_hand: bool) -> Command {
+    let how = if by_hand { "hand" } else { "auto" };
+    command
+        .env(ASK, format!("{id} {how}"))
+        .env("SSH_ASKPASS_REQUIRE", "force");
+    if let Ok(own) = std::env::current_exe() {
+        command.env("SSH_ASKPASS", own);
+    }
+    // Old versions only ask if there is a screen.
+    if std::env::var_os("DISPLAY").is_none() {
+        command.env("DISPLAY", ":0");
+    }
+    command
+}
+
+fn spawn(mut command: Command, known: &Mutex<Slot>) -> Result<Pipes, Why> {
+    command
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        // ⌃C in our terminal isn't meant for it.
+        .process_group(0);
+    let mut slot = lock(known);
+    if slot.is_over {
+        return Err(Why::Other);
+    }
+    let mut child = command.spawn().map_err(|e| {
+        tracing::error!("can't start ssh: {e}");
+        Why::NoSsh
+    })?;
+    let pipes = (child.stdin.take(), child.stdout.take(), child.stderr.take());
+    slot.child = Some(child);
+    Ok(pipes)
+}
+
 type Pipes = (Option<ChildStdin>, Option<ChildStdout>, Option<ChildStderr>);
 
 fn follow(
     pipes: Pipes,
-    known: &Mutex<Option<Child>>,
+    known: &Mutex<Slot>,
     address: String,
     control: PathBuf,
     tell: impl Fn(Change) + Send + Sync + 'static,
@@ -135,6 +182,9 @@ fn follow(
     });
     let sent = Arc::new(Mutex::new((0u64, Instant::now())));
     let beats = sent.clone();
+    // The number of the last one that has come back
+    let heard = Arc::new(AtomicU64::new(0));
+    let (came, warn) = (heard.clone(), tell.clone());
     thread::spawn(move || {
         // It waits here until there is a connection, and ends with it. If we end, so does that.
         loop {
@@ -143,6 +193,10 @@ fn follow(
                 *last = (last.0 + 1, Instant::now());
                 last.0
             };
+            let last = came.load(Ordering::Relaxed);
+            if last > 0 && number == last + MISSED + 1 {
+                warn(Change::Silent);
+            }
             if writeln!(stdin, "byo {number}")
                 .and_then(|()| stdin.flush())
                 .is_err()
@@ -169,6 +223,7 @@ fn follow(
         else {
             continue;
         };
+        heard.store(number, Ordering::Relaxed);
         if !is_up {
             is_up = true;
             let (tell, address, control) = (tell.clone(), address.clone(), control.clone());
@@ -184,7 +239,7 @@ fn follow(
             tell(Change::Latency(time.try_into().unwrap_or(u32::MAX)));
         }
     }
-    let child = known.lock().expect("nobody panics with it").take();
+    let child = lock(known).child.take();
     if let Some(mut child) = child {
         let _ = child.kill();
         let _ = child.wait();

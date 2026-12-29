@@ -1,11 +1,15 @@
 //! The connection to another computer with BYO/OS. A thread of its own reads what comes, and has the picture ready.
 
-use std::io::BufReader;
+use std::io::{BufReader, Read};
+use std::net::Shutdown;
+use std::os::unix::net::UnixStream;
 use std::process::{Child, Command};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_peers::Error;
+use byo_remote::screens::{Choice, FromHost, FromViewer, is_input};
 use byo_remote_frames::decoder::Decoder;
 use byo_remote_frames::link::Link;
 use byo_remote_frames::memory::Frames;
@@ -20,6 +24,16 @@ use crate::thumb::Thumb;
 const GRACE: Duration = Duration::from_secs(2);
 
 pub enum News {
+    /// To a linked device, where this comes first
+    Open(Box<Ours>),
+    /// People there are asked, before anything else can come.
+    Asking,
+    /// This device has to be confirmed first, here or there.
+    Confirming,
+    /// Where keys and pointers go from now on, or why they can't
+    Control(Result<Link, Error>),
+    /// All that can be shown, and the ID of the one that is
+    Screens(Vec<Choice>, String),
     State(State),
     Shows(Shows),
     Pointer(Pointer),
@@ -63,10 +77,12 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-type Tell = Arc<dyn Fn(News) + Send + Sync>;
+pub type Tell = Arc<dyn Fn(News) + Send + Sync>;
 
 pub struct Ours {
     link: Link,
+    /// Linked devices have a stream of their own for keys and pointers.
+    control: Option<Link>,
     tell: Tell,
     canvas: Shared<Canvas>,
     child: Shared<Child>,
@@ -75,12 +91,7 @@ pub struct Ours {
 
 impl Ours {
     /// `start` is the first message to the other side. `tell` always hears [`News::Gone`] at last, unless this is an error.
-    pub fn start(
-        mut command: Command,
-        start: ToHost,
-        tell: impl Fn(News) + Send + Sync + 'static,
-    ) -> Result<Self, Why> {
-        let tell: Tell = Arc::new(tell);
+    pub fn start(mut command: Command, start: ToHost, tell: Tell) -> Result<Self, Why> {
         let mut child = command.spawn().map_err(|e| {
             tracing::error!("can't start ssh: {e}");
             Why::NoSsh
@@ -93,6 +104,7 @@ impl Ours {
         errors.collect(stderr);
         let own = Self {
             link: Link::new(stdin, || ()),
+            control: None,
             tell: tell.clone(),
             canvas: Arc::default(),
             child: Arc::new(Mutex::new(Some(child))),
@@ -107,12 +119,8 @@ impl Ours {
         };
         std::thread::spawn(move || {
             let mut input = BufReader::with_capacity(1 << 16, stdout);
-            let why = match wait_for_greeting(&mut input) {
-                Ok(()) => {
-                    reader.link.send(&start);
-                    reader.read(&mut input);
-                    None
-                }
+            let why = match reader.run(&mut input, &start) {
+                Ok(()) => None,
                 Err(said) if said.contains(NO_HOST) => Some(Why::NoHost),
                 Err(said) => {
                     if !said.is_empty() {
@@ -130,8 +138,71 @@ impl Ours {
         Ok(own)
     }
 
+    /// The same over a stream, in this thread. It returns when that has ended. `tell` hears [`News::Open`] first.
+    pub fn over(stream: UnixStream, start: ToHost, tell: Tell) {
+        let streams = stream
+            .try_clone()
+            .and_then(|a| Ok((a, stream.try_clone()?)));
+        let (writer, end) = match streams {
+            Ok(streams) => streams,
+            Err(e) => {
+                tracing::error!("can't use the stream: {e}");
+                return tell(News::Gone(Why::Other));
+            }
+        };
+        // Once nothing can be written, reading ends as well.
+        let link = Link::new(writer, move || drop(end.shutdown(Shutdown::Both)));
+        let own = Self {
+            link: link.clone(),
+            control: None,
+            tell: tell.clone(),
+            canvas: Arc::default(),
+            child: Arc::default(),
+            began: Instant::now(),
+        };
+        let mut reader = Reader {
+            link,
+            canvas: own.canvas.clone(),
+            began: own.began,
+            tell,
+        };
+        // If the window is gone, this ends it.
+        (reader.tell)(News::Open(Box::new(own)));
+        let mut input = BufReader::with_capacity(1 << 16, stream);
+        if reader.run(&mut input, &start).is_err() {
+            tracing::warn!("the other device has another version, or was too slow");
+        }
+        reader.link.close();
+        (reader.tell)(News::Gone(Why::Linked(Error::Lost)));
+    }
+
     pub fn send(&self, message: &ToHost) {
-        self.link.send(message);
+        match &self.control {
+            Some(control) if is_input(message) => control.send(message),
+            _ => self.link.send(message),
+        }
+    }
+
+    pub fn choose(&self, screen: &str) {
+        self.link.send(&FromViewer::Choose(screen.to_owned()));
+    }
+
+    /// Send keys and pointers there. Without it, they go nowhere at a linked device.
+    pub fn set_control(&mut self, control: Option<Link>) {
+        if let Some(old) = std::mem::replace(&mut self.control, control) {
+            old.close();
+        }
+    }
+
+    pub fn has_control(&self) -> bool {
+        self.control.is_some()
+    }
+
+    /// Something is still pressed, see [`HOLDING`](byo_remote::screens::HOLDING).
+    pub fn hold(&self) {
+        if let Some(control) = &self.control {
+            control.send(&ToHost::Ping(0));
+        }
     }
 
     pub fn send_clips(&self, clips: Vec<Clip>) {
@@ -174,6 +245,12 @@ impl Ours {
     /// End the connection. What was sent is still written first, if that takes no time.
     pub fn close(&self) {
         self.link.close();
+        if let Some(control) = &self.control {
+            control.close();
+        }
+        if lock(&self.child).is_none() {
+            return;
+        }
         let child = self.child.clone();
         std::thread::spawn(move || {
             std::thread::sleep(Duration::from_millis(500));
@@ -214,10 +291,21 @@ struct Reader {
 }
 
 impl Reader {
-    fn read(&mut self, input: &mut impl std::io::Read) {
+    /// Returns what the other side has said instead if it isn't one of ours.
+    fn run(&mut self, input: &mut impl Read, start: &ToHost) -> Result<(), String> {
+        wait_for_greeting(input)?;
+        self.link.send(start);
+        self.read(input);
+        Ok(())
+    }
+
+    fn read(&mut self, input: &mut impl Read) {
         loop {
-            match ToViewer::receive(input) {
-                Ok(Some(message)) => {
+            match FromHost::receive(input) {
+                Ok(Some(FromHost::Screens { all, shown })) => {
+                    (self.tell)(News::Screens(all, shown));
+                }
+                Ok(Some(FromHost::Usual(message))) => {
                     if let Err(e) = self.message(message) {
                         tracing::error!("what the other computer says makes no sense: {e}");
                         return;
@@ -339,5 +427,40 @@ mod tests {
         reader.read(&mut &data[..]);
         reader.read(&mut &GREETING[..]);
         assert!(news.try_recv().is_err());
+    }
+
+    #[test]
+    fn over_a_stream() {
+        let (near, mut far) = UnixStream::pair().unwrap();
+        let (sender, news) = mpsc::channel();
+        let tell: Tell = Arc::new(move |n| drop(sender.send(n)));
+        let thread = std::thread::spawn(move || Ours::over(near, ToHost::Ping(1), tell));
+        far.write_all(GREETING).unwrap();
+        let Ok(News::Open(mut ours)) = news.recv() else {
+            panic!("it comes first");
+        };
+        assert_eq!(ToHost::receive(&mut far).unwrap(), Some(ToHost::Ping(1)));
+        ours.choose("s2");
+        let chosen = FromViewer::receive(&mut far).unwrap();
+        assert_eq!(chosen, Some(FromViewer::Choose("s2".into())));
+        // Keys go the other way, but what was copied doesn't.
+        let (keys, mut far_keys) = UnixStream::pair().unwrap();
+        ours.set_control(Some(Link::new(keys, || ())));
+        ours.send(&ToHost::Release);
+        ours.send(&ToHost::Ping(2));
+        ours.hold();
+        assert_eq!(ToHost::receive(&mut far).unwrap(), Some(ToHost::Ping(2)));
+        let released = ToHost::receive(&mut far_keys).unwrap();
+        assert_eq!(released, Some(ToHost::Release));
+        assert_eq!(
+            ToHost::receive(&mut far_keys).unwrap(),
+            Some(ToHost::Ping(0))
+        );
+        drop(ours);
+        thread.join().unwrap();
+        assert!(matches!(
+            news.recv(),
+            Ok(News::Gone(Why::Linked(Error::Lost)))
+        ));
     }
 }

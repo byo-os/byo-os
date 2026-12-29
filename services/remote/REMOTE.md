@@ -16,7 +16,9 @@ in Files. The app is Remote Apps (`byo-remote-apps`).
 |---|---|
 | `byo-remote` | The daemon: connections, questions, files, and which apps there are |
 | `byo-remote-run` | One for each app that is open. To the orchestrator, it is the app. It passes on what that says, and [translates](#what-is-where) it |
+| `byo-remote-shell` | Lets [linked devices](#linked-devices) sign in on this computer. Nothing else, so that a mistake elsewhere isn't one here |
 | `byo-remote-helper` | On the other computer. It lists the apps there, and keeps them while the connection is lost |
+| [`byo-buffer-feeds`](../feeds/FEEDS.md) | Around each app on the other computer, if it is there. It sends what is in a `buffer` |
 
 Only the helper has to be installed there. Without it, files and single commands still work. `?install` puts it into `~/.local/bin`, see
 [below](#the-helper).
@@ -28,7 +30,7 @@ and `ssh` does the rest, so keys, agents and jump hosts work as in a terminal.
 
 There is one connection for each, `ssh` with `ControlMaster`, that all else goes through. It runs `cat`, which sends back a line every 5
 seconds. If it is lost, it is made again after 1, 2, 4 … 30 seconds. Servers allow 10 sessions in one connection if `MaxSessions` isn't
-higher: that is about 8 open apps.
+higher: that is about 8 open apps, or 4 that draw into a `buffer`, as those need two.
 
 `ssh` asks through `SSH_ASKPASS`, which is `byo-remote` again. Each question is an `alert` that only people can answer. Passwords aren't kept.
 
@@ -37,6 +39,8 @@ higher: that is about 8 open apps.
 - Only what someone has just started may ask. If a connection is made again by itself and needs a password, it stays lost until someone
   presses Reconnect.
 - Nothing of this computer is forwarded, neither the agent nor ports.
+
+Keep-alives of `ssh` end a connection only after about 45 seconds without an answer. Before that, the flag `silent` says that nothing comes back.
 
 `state` is `off`, `connecting`, `connected`, `lost` or `failed`, and `note` says why, for people. With `trying`, there is or will be another attempt. `helper` is
 `unknown`, `missing`, `old` or `installed`. While it is being installed, `installing` says how far that is, for people.
@@ -48,12 +52,53 @@ higher: that is about 8 open apps.
 | `?remove` | Takes one from the list, with its apps in the launcher |
 | `?apps` | `apps` has a line for each: `kept` or `-`, ID, name, comment and icon, with tabs between, encoded as in a URI |
 | `?refresh` | Have the helper look again |
-| `?launch app=` or `command=` | Opens it |
+| `?launch app=` or `command=` | Opens it, with the files in `paths` of that computer, such as `remote://office/home/ana/a.txt` |
 | `?keep app= to=on` | Has it in the launcher, or with `off` not any more |
 | `?install` | The helper. The answer comes once it is there. If it isn't, it has `error`, `message`, and in `details` what programs have written. If someone has stopped it, the `error` is `cancelled` |
 | `?stop-install` | Ends that |
+| `?add 0 remote:all device=<id>` | A linked device of someone else |
+| `?reach 0 remote:c-laptop` | Exchanges keys with a linked device. The answer has `config` and `host` for `ssh -F <config> <host>`. With the flag `again`, an error could go away by itself |
+| `?ssh-config 0 remote:all to=on` | See [terminals](#in-any-terminal) |
 
 Errors can have a `message` for people. Only programs with the profile `computers` may see and ask all this.
+
+## Linked devices
+
+Devices from [Devices](../devices/CONNECTED.md) that have the service `shell` are there by themselves if they are one's own, with `device` instead of an `address`. Those of
+others are only there if someone adds them. The flag `linked` of `remote all` says whether there are any.
+
+```
+byo-remote ── ssh, ProxyCommand=byo-devices-pipe <device> shell ── byo-devices ══ byo-devices ── byo-remote-shell ── sshd -i
+```
+
+There is no password, no address, and no question about a host key: `byo-devices` has already checked who is at the other end, and both sides tell each other their public
+keys over a stream of it, with the service `shell-keys` (`keys.rs`). `ssh` then accepts only that key (`StrictHostKeyChecking=yes`, with a file for each device), and reads nothing
+of `~/.ssh/config`.
+
+**Confirming.** A device that hasn't been confirmed gets nothing. While someone is asked, here for the passphrase or there, the `note` is “Waiting for confirmation…”, for as long as
+`byo-devices` lets them. If it isn't confirmed, it says so and what to do, and doesn't ask again by itself. The key only goes over a stream with the feature `shell`, so the other
+device neither gets nor saves it before that.
+
+**The giving side** (`shell.rs`) starts one `sshd -i` for each stream, as the person who is logged in:
+
+- It listens nowhere, and has no port. Its config and the file with the one key that counts are in a folder with mode 0700 that goes with the stream. So a key is worth nothing in
+  the network, or for another device.
+- The line of the key has `restrict,pty`, and the config `DisableForwarding`: no ports, no agent and no X11, in neither direction. So `ssh -L` and `-J` don't work with linked devices.
+- If the grant ends, `byo-devices` ends the stream, and `sshd` with all that it has started for it ends within seconds. A key that is still saved can't be used, as nothing gets to
+  an `sshd` without a new grant. Keys of devices that aren't linked any more are deleted within two minutes.
+- `sshd -t` tests the config before the first key is given out. Without `sshd`, the other side hears `no-sshd` and explains what to install.
+- 8 connections for each device, 32 in all. A device of someone else shows a notification while it is signed in.
+
+What others may do can't be limited to certain apps: nearly every app has a dialog that shows all files, so that would only look safe. Whoever may use `shell` can do all that one
+can do oneself.
+
+`peers.rs` is the only file that knows how streams are asked for. `byo-remote-host` and `byo-remote-desktop` use it, too, and `screens.rs` has what those two say to each other.
+
+### In any terminal
+
+`~/.config/byo-os/ssh_config` has a `Host` for each linked device that was connected once. If someone wants that, and only then, one `Include` for it is added at the beginning of
+`~/.ssh/config`, so that `ssh laptop` works in any terminal. The rest of that file stays as it is. A name that is already in there keeps its meaning, and the device is
+`byo-<id>` then. `?ssh-config 0 remote:all to=off` removes the line. The flag `ssh-config` of `remote all` says whether it is there.
 
 ## The helper
 
@@ -96,8 +141,8 @@ An app of another computer is an app like any other: `byo-remote` writes `~/.loc
 `byo-remote-run office org.byo.Notes`. So `byo-apps` knows it, it can stay in the dock, and is found in the launcher if someone has added it there. Its
 icon is copied. If there is no connection when it is started, one is made.
 
-The helper only lists apps that speak our protocol (`X-BYO-Protocol`), and says how many others there are. Those need a screen: Wayland and X11 don't go
-through this.
+The helper lists apps that speak our protocol (`X-BYO-Protocol`). Others need `byo-wayland` and `byo-buffer-feeds` there, which a computer with BYO/OS has: each of them
+gets a `byo-wayland` of its own, whose windows are shown here. Without these, or if an app needs a terminal, the helper only says how many there are.
 
 ## If the connection is lost
 
@@ -127,6 +172,7 @@ memory of one mean nothing on the other, so `byo-remote-run` changes what goes t
 | `setting` | In a domain of its own, `remote.<computer>.…` |
 | `parent`, `@` and so on with an ID of others | Gone |
 | Images (`G`) | Only with the data itself |
+| `buffer` | Has memory of this computer. Only its colors are what the app says, see [`FEEDS.md`](../feeds/FEEDS.md) |
 
 The other way around, places of its computer become its paths, and all other paths are left out. `?paste` always asks for the data
 (`inline`), up to 32 MB. What was copied on this computer has no name for it. So files can be copied within its computer, but a file of this one can't be pasted into or
@@ -136,7 +182,8 @@ dropped on such an app. In Files, that works.
 
 `byo-remote` is a [source](../files/FILES.md#sources) with the scheme `remote`. `remote://office/home/ana` is at the side in Files while there is a
 connection. It uses SFTP, which nearly all SSH servers have, so it works without the helper. Folders that are shown are looked at every 5 seconds. Thumbnails are only
-there if the other computer answers within 50 ms. Nothing that is there is ever written over. Links in folders are left out when they are copied to
+there if the other computer answers within 50 ms. To be fast over long ways, more and more parts of 32 KB are on their way at once (`window.rs`): 1 MB at first, and up to 8 MB
+as long as that makes it faster. Nothing that is there is ever written over. Links in folders are left out when they are copied to
 this computer, as they would lead to something else here.
 
 ## What an app there can't do
@@ -150,7 +197,8 @@ which the app can neither hide nor change, except in the full screen.
 
 ## Not there
 
-- Wayland and X11 apps, video, websites in apps (`web-view`), and whatever else needs shared memory (`buffer`)
+- Only certain apps for devices of others, see [above](#linked-devices)
+- Videos in `media-view` and websites in `web-view`, as the daemons for these are here, and their files there. Their sound isn't sent either
 - Sharing and printing from apps there, and their own fonts
 - “Open With” for apps of other computers. They open files of theirs that are opened from there
 - Saving passwords

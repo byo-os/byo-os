@@ -1,0 +1,23 @@
+[package]
+# `byo-feeds` is the library for feeds of news and podcasts.
+name = "byo-buffer-feeds"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "byo_buffer_feeds"
+
+[[bin]]
+name = "byo-buffer-feeds"
+path = "src/main.rs"
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+byo-remote-frames.workspace = true
+byo-remote-helper = { path = "../remote/helper" }
+libc = "0.2"
+memmap2 = "0.9"
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -28,6 +28,28 @@ const OFTEN: Duration = Duration::from_millis(250);
 /// With answers that take no longer, there are thumbnails.
 const QUICK: u32 = 50;
 
+/// What kind of source it is
+#[derive(Debug, Clone)]
+pub struct Look {
+    pub scheme: &'static str,
+    /// The type of the icons of its computers, and what is said about them
+    pub icon: String,
+    pub note: &'static str,
+    /// Folders are removed there with all that is in them, such as to a trash.
+    pub removes_folders: bool,
+}
+
+impl Default for Look {
+    fn default() -> Self {
+        Self {
+            scheme: place::SCHEME,
+            icon: byo_kit::types::folder_for("remote"),
+            note: "Remote computer",
+            removes_folders: false,
+        }
+    }
+}
+
 /// The files of one computer
 struct Mount {
     name: String,
@@ -37,10 +59,13 @@ struct Mount {
     is_quick: bool,
     version: u64,
     changed: Vec<String>,
+    /// If less is possible than elsewhere
+    can: Option<String>,
 }
 
 pub struct Source {
     out: SharedOut,
+    look: Look,
     mounts: Mutex<BTreeMap<String, Mount>>,
     jobs: Mutex<HashMap<u64, Arc<AtomicBool>>>,
     /// The folders that are shown, and when they were changed
@@ -133,8 +158,13 @@ fn error_of(trouble: &Trouble, name: &str) -> Vec<Prop> {
 
 impl Source {
     pub fn new(out: SharedOut) -> Self {
+        Self::with(out, Look::default())
+    }
+
+    pub fn with(out: SharedOut, look: Look) -> Self {
         Self {
             out,
+            look,
             mounts: Mutex::default(),
             jobs: Mutex::default(),
             shown: Mutex::default(),
@@ -144,11 +174,15 @@ impl Source {
 
     pub fn start(&self) {
         let props = [
-            val("scheme", place::SCHEME),
+            val("scheme", self.look.scheme),
             val("can", "read write make move remove"),
         ];
         self.out
             .batch(|em| em.upsert("file-source", "main", &props));
+    }
+
+    fn split<'a>(&self, place: &'a str) -> Option<(&'a str, &'a str)> {
+        place::split_scheme(self.look.scheme, place)
     }
 
     // -- Computers ----------------------------------------------------------------------
@@ -156,7 +190,9 @@ impl Source {
     /// There is a connection. The files are listed again if there was one before.
     pub fn connect(&self, id: &str, name: &str, home: &str, sftp: Arc<Sftp>, latency: Option<u32>) {
         let mut mounts = lock(&self.mounts);
-        let version = mounts.get(id).map_or(0, |m| m.version) + 1;
+        let before = mounts.get(id);
+        let version = before.map_or(0, |m| m.version) + 1;
+        let can = before.and_then(|m| m.can.clone());
         let mount = Mount {
             name: name.to_owned(),
             home: home.to_owned(),
@@ -164,6 +200,7 @@ impl Source {
             is_quick: latency.is_some_and(|l| l <= QUICK),
             version,
             changed: Vec::new(),
+            can,
         };
         self.show(id, &mount);
         mounts.insert(id.to_owned(), mount);
@@ -177,6 +214,28 @@ impl Source {
             && latency <= QUICK
         {
             mount.is_quick = true;
+            self.show(id, mount);
+        }
+    }
+
+    /// What of `read write make move remove` is possible there
+    pub fn set_can(&self, id: &str, can: &str) {
+        let mut mounts = lock(&self.mounts);
+        if let Some(mount) = mounts.get_mut(id)
+            && mount.can.as_deref() != Some(can)
+        {
+            mount.can = Some(can.to_owned());
+            self.show(id, mount);
+        }
+    }
+
+    /// The other side says that something is different in these folders, or anywhere if there are none.
+    pub fn changed(&self, id: &str, paths: &[String]) {
+        let mut mounts = lock(&self.mounts);
+        if let Some(mount) = mounts.get_mut(id) {
+            let place = |path: &String| place::of_scheme(self.look.scheme, id, path);
+            mount.version += 1;
+            mount.changed = paths.iter().map(place).collect();
             self.show(id, mount);
         }
     }
@@ -201,16 +260,17 @@ impl Source {
     fn show(&self, id: &str, mount: &Mount) {
         let props = |path: &str, name: &str| {
             let mut props = vec![
-                val("place", place::of(id, path)),
+                val("place", place::of_scheme(self.look.scheme, id, path)),
                 val("name", name),
-                val("icon", byo_kit::types::folder_for("remote")),
-                val("note", "Remote computer"),
+                val("icon", self.look.icon.clone()),
+                val("note", self.look.note),
                 val("version", mount.version.to_string()),
             ];
             if !mount.changed.is_empty() {
                 props.push(val("changed", mount.changed.join("\n")));
             }
             props.extend(mount.is_quick.then(|| flag("quick")));
+            props.extend(mount.can.clone().map(|can| val("can", can)));
             props
         };
         let mut home = props(&mount.home, &mount.name);
@@ -226,7 +286,7 @@ impl Source {
 
     /// The connection for a place, and the path there
     fn find(&self, place: &str) -> Result<(Arc<Sftp>, String)> {
-        let (id, path) = place::split(place).ok_or(Trouble::Gone)?;
+        let (id, path) = self.split(place).ok_or(Trouble::Gone)?;
         let path = place::clean(path).ok_or(Trouble::Gone)?;
         let sftp = lock(&self.mounts).get(id).and_then(|m| m.sftp.clone());
         Ok((sftp.ok_or(Trouble::Offline)?, path))
@@ -264,7 +324,7 @@ impl Source {
         let props = result.unwrap_or_else(|trouble| {
             let place = ["place", "to", "places"].iter().find_map(|n| get(props, n));
             let id = place
-                .and_then(|p| place::split(p.lines().next()?))
+                .and_then(|p| self.split(p.lines().next()?))
                 .map_or("", |p| p.0);
             let name = lock(&self.mounts).get(id).map(|m| m.name.clone());
             error_of(&trouble, &name.unwrap_or_else(|| id.to_owned()))
@@ -305,9 +365,9 @@ impl Source {
             "move" => {
                 let to = text("to");
                 let (sftp, folder) = self.find(to)?;
-                let computer = place::split(to).map(|p| p.0);
+                let computer = self.split(to).map(|p| p.0);
                 for (place, name) in with_names(props, "places")? {
-                    if place::split(&place).map(|p| p.0) != computer {
+                    if self.split(&place).map(|p| p.0) != computer {
                         return Err(Trouble::Unsupported);
                     }
                     let (_, from) = self.find(&place)?;
@@ -320,7 +380,10 @@ impl Source {
                     if path == "/" {
                         return Err(Trouble::Unsupported);
                     }
-                    remove(&sftp, &path, 0, job)?;
+                    match self.look.removes_folders {
+                        true => sftp.remove_file(&path)?,
+                        false => remove(&sftp, &path, 0, job)?,
+                    }
                 }
             }
             _ => return Err(Trouble::Unsupported),
@@ -392,7 +455,7 @@ impl Source {
             }
             for place in places {
                 let (sftp, path) = self.find(place)?;
-                let id = place::split(place).map_or("", |p| p.0);
+                let id = self.split(place).map_or("", |p| p.0);
                 let name = place::above(&path).map_or(id, |(_, name)| name);
                 if !is_name(name) {
                     return Err(Trouble::Unsupported);
@@ -442,7 +505,7 @@ impl Source {
                 .and_then(|(sftp, path)| sftp.facts(&path, true));
             let Ok(facts) = facts else { continue };
             if before.is_some_and(|b| b.time != facts.time)
-                && let Some((id, _)) = place::split(&place)
+                && let Some((id, _)) = self.split(&place)
             {
                 changed
                     .entry(id.to_owned())

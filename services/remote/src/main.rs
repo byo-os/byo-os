@@ -4,7 +4,7 @@
 //! for other systems.
 
 use std::os::unix::net::{UnixListener, UnixStream};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
@@ -12,12 +12,16 @@ use std::time::{Duration, Instant};
 use std::{io, thread};
 
 use byo::Command;
-use byo_kit::folders;
 use byo_kit::out::SharedOut;
-use byo_remote::connection::{ASK, Change, Connection};
-use byo_remote::hosts::Store;
-use byo_remote::service::{Connect, Input, Outside, Service};
+use byo_kit::{component, folders};
+use byo_remote::connection::{ASK, Change, Connection, Prepare};
+use byo_remote::hosts::{Computer, Store};
+use byo_remote::keys::{self, Files};
+use byo_remote::peers::Peers;
+use byo_remote::service::{Connect, Input, Links, Outside, Reach, Service};
 use byo_remote::source::Source;
+use byo_remote::ssh::{self, Why};
+use byo_remote::terminals::Terminals;
 use byo_remote::{door, entries, making};
 
 /// How often to look whether something has changed in the folders that are shown
@@ -39,6 +43,11 @@ fn main() -> ExitCode {
     let source = Arc::new(Source::new(out.clone()));
     source.start();
     listen(&sender);
+    let ways = Ways {
+        peers: Peers::new(out.clone()),
+        files: Files::new(folders::state().join("byo-os/remote")),
+        pipe: pipe_program(),
+    };
     {
         let source = source.clone();
         thread::spawn(move || {
@@ -50,8 +59,10 @@ fn main() -> ExitCode {
     }
     {
         let (sender, source, out) = (sender.clone(), source.clone(), out.clone());
+        let peers = ways.peers.clone();
         thread::spawn(move || {
-            byo_kit::input::read(|commands| {
+            byo_kit::input::read(|mut commands| {
+                commands.retain(|c| !peers.hear(c));
                 let rest = files(&source, &out, commands);
                 let _ = sender.send(Input::Commands(rest));
             });
@@ -61,8 +72,15 @@ fn main() -> ExitCode {
     let home = folders::home();
     let store = Store::open(folders::config().join("byo-os/remote.toml"));
     let entries = entries::Entries::new(folders::data());
+    let links = Links {
+        reach: reacher(sender.clone(), ways.clone()),
+        pipe: ways.pipe.clone(),
+        files: ways.files.clone(),
+        terminals: Terminals::new(&home, &folders::config()),
+    };
     let outside = Outside {
-        connect: connector(sender.clone()),
+        links,
+        connect: connector(sender.clone(), ways),
         run: Box::new(move |id, line, task| {
             let sender = sender.clone();
             thread::spawn(move || {
@@ -84,8 +102,52 @@ fn main() -> ExitCode {
     }
 }
 
+/// How linked devices are reached
+#[derive(Clone)]
+struct Ways {
+    peers: Peers,
+    files: Files,
+    pipe: PathBuf,
+}
+
+impl Ways {
+    /// What has to happen before `ssh` can connect to a device
+    fn prepare(&self, device: &str, control: &Path) -> Prepare {
+        let (ways, device, control) = (self.clone(), device.to_owned(), control.to_owned());
+        Box::new(move |tell: &dyn Fn(Change)| {
+            let user = keys::meet(&ways.peers, &ways.files, &device, &|| tell(Change::Asking))?;
+            let options = ssh::linked(&device, &user, &ways.pipe, &ways.files);
+            let options = options.ok_or(Why::Other)?;
+            tell(Change::Known(user));
+            Ok(ssh::master_linked(&options, &device, &control))
+        })
+    }
+}
+
+/// The program that comes with `byo-devices`, next to ours
+fn pipe_program() -> PathBuf {
+    const NAME: &str = "byo-devices-pipe";
+    let own = std::env::current_exe().ok();
+    let next = own.map(|own| own.with_file_name(NAME));
+    let next = next.filter(|p| component::is_program(p));
+    next.or_else(|| component::program(NAME))
+        .unwrap_or_else(|| NAME.into())
+}
+
+fn reacher(sender: Sender<Input>, ways: Ways) -> Reach {
+    Box::new(move |computer: &Computer, seq| {
+        let (sender, ways, id) = (sender.clone(), ways.clone(), computer.id.clone());
+        let device = computer.device.clone().unwrap_or_default();
+        thread::spawn(move || {
+            let asking = || drop(sender.send(Input::Asking(id.clone())));
+            let result = keys::meet(&ways.peers, &ways.files, &device, &asking);
+            let _ = sender.send(Input::Reached(id, seq, result));
+        });
+    })
+}
+
 /// Each attempt has a socket of its own, as the one before may still be there.
-fn connector(sender: Sender<Input>) -> Connect {
+fn connector(sender: Sender<Input>, ways: Ways) -> Connect {
     let folder = door::folder();
     Box::new(move |computer, number, by_hand| {
         let control = match &folder {
@@ -99,7 +161,9 @@ fn connector(sender: Sender<Input>) -> Connect {
         let tell = move |change: Change| {
             let _ = sender.send(Input::Change(id.clone(), number, change));
         };
-        Some(Connection::start(computer, control, by_hand, tell))
+        let device = computer.device.as_deref();
+        let prepare = device.map(|device| ways.prepare(device, &control));
+        Some(Connection::start(computer, control, by_hand, prepare, tell))
     })
 }
 

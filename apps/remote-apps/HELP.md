@@ -7,6 +7,14 @@ Use the apps and files of other computers over SSH.
 
 Press ⌘N, and enter the address, such as `ana@office.example.com`. Computers in your SSH configuration are in the list already.
 
+## Use your own devices
+
+Devices that you’ve linked in Devices are in the list by themselves, without an address or password. Choose *Connect*. The first time, you may have to confirm this device there, or enter the passphrase for remote access. The other device also needs an SSH server: install *OpenSSH Server* in Settings > Components there.
+
+To use a device of someone else who has allowed it, press ⌘N, and choose *Add* next to it.
+
+To use commands such as `ssh laptop` in any terminal, choose *Computer > Use Linked Devices in Terminals*. This adds one line to `~/.ssh/config`. Choose it again to remove that line.
+
 ## Open files and apps
 
 - Press ⇧⌘F to show the files of the computer in Files.
@@ -21,4 +29,4 @@ If it can’t be installed, *More Info* shows what went wrong. After an update o
 
 ## If the connection is lost
 
-Remote Apps connects again by itself. With the helper, apps keep running in the meantime.
+Short losses change nothing. If a computer doesn’t respond for longer, Remote Apps says so, and connects again by itself. A linked device that sleeps is connected again when it wakes up. With the helper, apps keep running in the meantime.

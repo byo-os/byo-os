@@ -11,8 +11,10 @@ use byo_kit::props::get;
 use crate::{entries, place};
 
 /// Props with a path, or several with one per line
-const PATHS: [&str; 9] = [
+const PATHS: [&str; 10] = [
     "path",
+    // The name of shared memory
+    "shm",
     "paths",
     "folder",
     "file",
@@ -565,6 +567,7 @@ mod tests {
             &out("+buffer b path=\"/proc/1/fd/3\" width=4"),
             "+buffer b width=4",
         );
+        same(&out("+buffer b shm=\"/x\" feed=1"), "+buffer b feed=1");
         same(
             &out("+app-window w title=a path=\"/etc/passwd\""),
             "+app-window w title=a",

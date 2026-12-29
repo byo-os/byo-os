@@ -6,6 +6,7 @@
 //! byo-remote-helper app <token> <client> <id> …      start an app, and connect it to stdin and stdout
 //! byo-remote-helper run <token> <client> <command>   the same with a command
 //! byo-remote-helper join <token>                     connect to it again
+//! byo-remote-helper feeds <token>                    connect to what its buffers show
 //! byo-remote-helper stop <token>                     end it
 //! byo-remote-helper --version                        whether it runs here, and speaks the same as the other end
 //! ```
@@ -13,10 +14,17 @@
 //! Arguments are as [`byo_remote_helper::encode`] writes them.
 
 use std::io;
+use std::os::unix::process::CommandExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use byo_remote_helper::{ANSWER, VERSION, apps, decode, keeper};
+use byo_remote_helper::{ANSWER, VERSION, apps, decode, is_token, keeper};
+
+/// Has the pictures of apps for another computer. It isn't a part of this program, as it can't have dependencies. Without it, apps
+/// that draw by themselves have empty windows.
+const FEEDS: &str = "byo-buffer-feeds";
+/// Shows apps for Wayland and X11 to us.
+const WAYLAND: &str = "byo-wayland";
 
 fn main() -> ExitCode {
     let words: Vec<String> = std::env::args().skip(1).map(|w| decode(&w)).collect();
@@ -34,6 +42,10 @@ fn main() -> ExitCode {
         ["app", token, client, id, ref items @ ..] => start(token, client, id, items),
         ["run", token, client, command] => start(token, client, "", &[command]),
         ["join", token] => keeper::join(token),
+        // This only returns if it doesn't work.
+        ["feeds", token] if is_token(token) => {
+            Err(Command::new(FEEDS).args(["join", token]).exec())
+        }
         ["stop", token] => keeper::stop(token),
         ["--version"] => {
             println!("byo-remote-helper {VERSION}");
@@ -70,14 +82,44 @@ fn use_own_folder() {
     }
 }
 
+/// All apps, and which of them can be shown
+fn find_apps(folders: &[PathBuf]) -> Vec<apps::App> {
+    let mut all = apps::find(folders);
+    if apps::has_program(FEEDS) && apps::has_program(WAYLAND) {
+        apps::allow_others(&mut all);
+    }
+    all
+}
+
+/// The same command, with the program around it that sends what its buffers show, if there is one
+fn with_feeds(token: &str, command: Command, is_native: bool) -> Command {
+    if !apps::has_program(FEEDS) {
+        return command;
+    }
+    let mut around = Command::new(FEEDS);
+    around.args(["far", token]);
+    if !is_native {
+        around.arg("--wayland");
+    }
+    around.arg("--").arg(command.get_program());
+    around.args(command.get_args());
+    if let Some(folder) = command.get_current_dir() {
+        around.current_dir(folder);
+    }
+    around
+}
+
 fn tell_apps() {
     let folders = apps::data_folders();
-    let all = apps::find(&folders);
+    let all = find_apps(&folders);
     println!("{ANSWER}");
     println!("version\t{VERSION}");
     let shown = all.iter().filter(|a| !a.is_hidden);
-    println!("others\t{}", shown.clone().filter(|a| !a.is_native).count());
-    for app in shown.filter(|a| a.is_native) {
+    println!(
+        "others\t{}",
+        shown.clone().filter(|a| !a.is_possible).count()
+    );
+    for app in shown.filter(|a| a.is_possible) {
         let icon = apps::icon_file(&app.icon, &folders);
         println!("{}", app.line(icon.as_deref()));
     }
@@ -86,7 +128,7 @@ fn tell_apps() {
 
 fn tell_opener(path: &Path) {
     let folders = apps::data_folders();
-    let all = apps::find(&folders);
+    let all = find_apps(&folders);
     println!("{ANSWER}");
     if let Some(app) = apps::opener(path, &all, &folders) {
         let icon = apps::icon_file(&app.icon, &folders);
@@ -112,13 +154,14 @@ fn keep(token: &str, client: &str, id: &str, items: &[&str]) -> io::Result<()> {
             let shell = std::env::var_os("SHELL").unwrap_or_else(|| "/bin/sh".into());
             let mut command = Command::new(shell);
             command.arg("-c").arg(line);
-            command
+            with_feeds(token, command, true)
         }
         _ => {
-            let all = apps::find(&apps::data_folders());
+            let all = find_apps(&apps::data_folders());
             let items: Vec<String> = items.iter().map(|i| (*i).to_owned()).collect();
-            let app = all.iter().find(|a| a.id == id && a.is_native);
-            let command = app.and_then(|a| a.command(&items));
+            let app = all.iter().find(|a| a.id == id && a.is_possible);
+            let command =
+                app.and_then(|a| Some(with_feeds(token, a.command(&items)?, a.is_native)));
             command.ok_or_else(|| io::Error::other("there is no such app"))?
         }
     };

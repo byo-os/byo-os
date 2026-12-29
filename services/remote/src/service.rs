@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::objects::text;
+use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -18,11 +18,14 @@ use byo_remote_helper::{encode, is_token};
 
 use crate::connection::{Change, Connection, Helper, Line, pause};
 use crate::entries::{self, App, Entries};
-use crate::hosts::{self, Added, Computer, Store};
+use crate::hosts::{self, Added, Computer, Device, Store};
 use crate::install::{Agreed, Outcome};
+use crate::keys::{Files, SHELL, host_of};
+use crate::peers::device_of;
 use crate::source::Source;
 use crate::ssh::{self, Prompt, Why};
 use crate::tasks::{Done, Task};
+use crate::terminals::{self, Terminals};
 use crate::work::{Ask, Step, Stop};
 use crate::{door, place};
 
@@ -61,11 +64,26 @@ pub enum Input {
     Came(usize, Door),
     Said(usize, Vec<String>),
     Left(usize),
+    /// A linked device has told us its key and who we are there, or why not. The number is that of the request.
+    Reached(String, u64, Result<String, Why>),
+    /// Someone has to confirm this device before that.
+    Asking(String),
     End,
 }
 
 pub type Connect = Box<dyn Fn(&Computer, u64, bool) -> Option<Connection>>;
 pub type Run = Box<dyn Fn(String, Line, Task)>;
+pub type Reach = Box<dyn Fn(&Computer, u64)>;
+
+/// What is only for linked devices
+pub struct Links {
+    /// Only ask for the key, without connecting. The answer is an [`Input::Reached`].
+    pub reach: Reach,
+    /// The program that leads to a device
+    pub pipe: PathBuf,
+    pub files: Files,
+    pub terminals: Terminals,
+}
 
 /// What can't be done in tests
 pub struct Outside {
@@ -73,6 +91,7 @@ pub struct Outside {
     pub connect: Connect,
     pub run: Run,
     pub home: PathBuf,
+    pub links: Links,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -98,6 +117,10 @@ struct Host {
     note: String,
     tries: u32,
     next_try: Option<Instant>,
+    /// It is a linked device that isn't there. Once it is, there is another attempt.
+    is_waiting: bool,
+    /// Nothing has come from it for a while.
+    is_silent: bool,
     /// Apps that are still to be ended there
     stops: Vec<String>,
     /// What others were told last
@@ -183,8 +206,11 @@ pub struct Service {
     installs: BTreeMap<String, Installing>,
     failures: BTreeMap<String, (String, String)>,
     opening: Vec<Opening>,
-    /// What `byo-apps` knows
+    /// What `byo-apps` and `byo-devices` know
     tree: ObjectTree,
+    /// Those of `byo-devices` that could be here
+    devices: Vec<Device>,
+    said: Vec<Prop>,
     next: u64,
     attempts: u64,
     looked: Instant,
@@ -214,7 +240,7 @@ impl Service {
         outside: Outside,
     ) -> Self {
         out.batch(|em| {
-            em.observe("application")?;
+            em.observe_many(&["application", "linked-device"])?;
             em.upsert("remote", "all", &[] as &[Prop])
         });
         let mut new = Self {
@@ -232,6 +258,8 @@ impl Service {
             failures: BTreeMap::new(),
             opening: Vec::new(),
             tree: ObjectTree::new(),
+            devices: Vec::new(),
+            said: Vec::new(),
             next: 0,
             attempts: 0,
             looked: Instant::now(),
@@ -253,6 +281,8 @@ impl Service {
             Input::Came(number, door) => drop(self.doors.insert(number, door)),
             Input::Said(number, words) => self.said(number, &words),
             Input::Left(number) => self.left(number, now),
+            Input::Reached(id, seq, result) => self.reached(&id, seq, result),
+            Input::Asking(id) => self.asking(&id, true),
             Input::End => {}
         }
     }
@@ -298,7 +328,7 @@ impl Service {
             return;
         }
         self.has_no_config = config.is_empty();
-        let all = hosts::all(&self.store.added, &config);
+        let all = self.store.all(&config, &self.devices);
         let is_same =
             |a: &Computer, b: &Computer| (&a.id, &a.address, a.port) == (&b.id, &b.address, b.port);
         let is_gone = |h: &Host| !all.iter().any(|c| is_same(c, &h.computer));
@@ -310,6 +340,7 @@ impl Service {
             self.hosts.remove(&id);
             self.page(|page| page.remove("remote-computer", &object_of(&id)));
         }
+        self.write_terminals(&all, &config);
         for computer in all {
             let id = computer.id.clone();
             match self.hosts.get_mut(&id) {
@@ -327,6 +358,8 @@ impl Service {
                         note: String::new(),
                         tries: 0,
                         next_try: None,
+                        is_waiting: false,
+                        is_silent: false,
                         stops: Vec::new(),
                         said: Vec::new(),
                     };
@@ -335,6 +368,79 @@ impl Service {
             }
             self.show(&id);
         }
+    }
+
+    /// Have what `ssh` in a terminal needs to know about linked devices.
+    fn write_terminals(&mut self, all: &[Computer], config: &[String]) {
+        let links = &self.outside.links;
+        let has_linked = all.iter().any(|c| c.device.is_some());
+        if has_linked || links.terminals.file().exists() {
+            let text = terminals::hosts(all, &self.store, config, &links.pipe, &links.files);
+            if let Err(e) = links.terminals.write(&text) {
+                tracing::error!("can't write {}: {e}", links.terminals.file().display());
+            }
+        }
+        let mut props = Vec::new();
+        props.extend(has_linked.then(|| flag("linked")));
+        props.extend(links.terminals.is_on().then(|| flag("ssh-config")));
+        if props != self.said {
+            self.out.batch(|em| em.upsert("remote", "all", &props));
+            self.said = props;
+        }
+    }
+
+    /// Take over what `byo-devices` knows.
+    fn look_at_devices(&mut self) {
+        let mut devices = Vec::new();
+        let mut online = Vec::new();
+        for object in self.tree.objects_of_type("linked-device") {
+            let Some(id) = device_of(&object.id) else {
+                continue;
+            };
+            let is_known = self.store.known.iter().any(|k| k.device == id);
+            let mut services = text(object, "services").split([',', ' ', '\n']);
+            // One that we know may not say so while it is away.
+            if is(object, "this") || !(is_known || services.any(|s| s == SHELL)) {
+                continue;
+            }
+            let name = byo_kit::out::clean(text(object, "name"), 60).replace('\n', " ");
+            devices.push(Device {
+                id: id.to_owned(),
+                name,
+                is_own: is(object, "own"),
+            });
+            if text(object, "state") == "online" {
+                online.push(id.to_owned());
+            }
+        }
+        devices.sort_by(|a, b| a.id.cmp(&b.id));
+        if devices != self.devices {
+            self.devices = devices;
+            self.look();
+        }
+        let is_back = |h: &&Host| {
+            let device = h.computer.device.as_ref();
+            h.is_waiting && device.is_some_and(|d| online.contains(d))
+        };
+        let back = self.hosts.values().filter(is_back);
+        let back: Vec<String> = back.map(|h| h.computer.id.clone()).collect();
+        for id in back {
+            self.connect(&id, false);
+        }
+    }
+
+    /// Whether we know that a linked device can't be reached now
+    fn is_away(&self, id: &str) -> bool {
+        let device = self
+            .hosts
+            .get(id)
+            .and_then(|h| h.computer.device.as_deref());
+        let Some(device) = device else {
+            return false;
+        };
+        let all = self.tree.objects_of_type("linked-device").into_iter();
+        let mut its = all.filter(|o| device_of(&o.id) == Some(device));
+        its.all(|o| text(o, "state") != "online")
     }
 
     /// Tell others how it is with a computer, if that is new.
@@ -356,19 +462,23 @@ impl Service {
         let mut props = vec![
             val("computer", id),
             val("name", &*host.computer.name),
-            val("address", &*host.computer.address),
             val("state", state),
         ];
+        match &host.computer.device {
+            Some(device) => props.push(val("device", &**device)),
+            None => props.push(val("address", &*host.computer.address)),
+        }
         props.extend(host.computer.port.map(|p| val("port", p.to_string())));
         props.extend(host.computer.is_added.then(|| flag("added")));
         let is_trying = host.state != State::Connected
-            && (host.connection.is_some() || host.next_try.is_some());
+            && (host.connection.is_some() || host.next_try.is_some() || host.is_waiting);
         props.extend(is_trying.then(|| flag("trying")));
         if !host.note.is_empty() {
             props.push(val("note", &*host.note));
         }
         if host.state == State::Connected {
             props.extend(host.latency.map(|l| val("latency", l.to_string())));
+            props.extend(host.is_silent.then(|| flag("silent")));
             props.push(val(
                 "home",
                 place::of(id, host.line.as_ref().map_or("/", |l| &l.home)),
@@ -409,9 +519,19 @@ impl Service {
             return;
         };
         let is_enough = host.connection.is_some() && (host.by_hand || !by_hand);
-        if host.state == State::Connected || is_enough {
+        let is_there = host.state == State::Connected || is_enough;
+        // Whoever sees that nothing comes any more doesn't have to wait until `ssh` gives up.
+        if is_there && !(by_hand && host.is_silent) {
             return;
         }
+        if host.state == State::Connected {
+            host.state = State::Lost;
+            host.line = None;
+            host.latency = None;
+            self.source.lose(id);
+        }
+        host.is_silent = false;
+        host.is_waiting = false;
         host.attempt = self.attempts;
         host.by_hand = by_hand;
         host.next_try = None;
@@ -434,6 +554,8 @@ impl Service {
         host.attempt = 0;
         host.state = State::Off;
         host.next_try = None;
+        host.is_waiting = false;
+        host.is_silent = false;
         host.line = None;
         host.latency = None;
         host.note.clear();
@@ -442,6 +564,7 @@ impl Service {
     }
 
     fn change(&mut self, id: &str, attempt: u64, change: Change, now: Instant) {
+        let is_away = self.is_away(id);
         let Some(host) = self.hosts.get_mut(id).filter(|h| h.attempt == attempt) else {
             return;
         };
@@ -450,6 +573,7 @@ impl Service {
                 host.state = State::Connected;
                 host.tries = 0;
                 host.latency = None;
+                host.is_silent = false;
                 host.note.clear();
                 host.line = Some(line.clone());
                 if let Some(sftp) = &line.sftp {
@@ -467,12 +591,30 @@ impl Service {
                     }
                 }
             }
+            Change::Asking => host.note = CONFIRMING.into(),
+            Change::Known(user) => {
+                host.note.clear();
+                let device = host.computer.device.clone();
+                return self.set_user(device.as_deref(), &user);
+            }
+            Change::Silent => {
+                if host.state != State::Connected {
+                    return;
+                }
+                host.is_silent = true;
+                host.note = Why::Silent.text(&host.computer.name, &host.computer.address);
+            }
             Change::Latency(new) => {
                 self.source.set_latency(id, new);
+                let was_silent = std::mem::take(&mut host.is_silent);
+                if was_silent {
+                    host.note.clear();
+                }
                 // Small changes tell nobody anything.
-                let is_new = host
-                    .latency
-                    .is_none_or(|old| old.abs_diff(new) > 5 + old / 4);
+                let is_new = was_silent
+                    || host
+                        .latency
+                        .is_none_or(|old| old.abs_diff(new) > 5 + old / 4);
                 if !is_new {
                     return;
                 }
@@ -485,11 +627,15 @@ impl Service {
                 host.attempt = 0;
                 host.line = None;
                 host.latency = None;
+                host.is_silent = false;
                 let name = &host.computer.name;
                 host.note = match (was_there, why) {
                     // Nobody is asked for a password without having done anything.
                     (true, Why::Rejected | Why::NotTrusted) if !host.by_hand => {
                         "Reconnect to sign in again.".into()
+                    }
+                    _ if was_there && why.can_pass() && is_away => {
+                        format!("Waiting for “{name}” to be online")
                     }
                     _ if was_there && why.can_pass() => String::new(),
                     _ => why.text(name, &host.computer.address),
@@ -499,7 +645,10 @@ impl Service {
                 } else {
                     State::Failed
                 };
-                if was_there && why.can_pass() {
+                if was_there && why.can_pass() && is_away {
+                    host.is_waiting = true;
+                    host.tries = 0;
+                } else if was_there && why.can_pass() {
                     host.next_try = Some(now + pause(host.tries));
                     host.tries += 1;
                 }
@@ -522,6 +671,56 @@ impl Service {
             }
         }
         self.show(id);
+    }
+
+    /// Who we are on a linked device
+    fn set_user(&mut self, device: Option<&str>, user: &str) {
+        let Some(device) = device else {
+            return;
+        };
+        if let Err(e) = self.store.set_user(device, user) {
+            tracing::error!("can't save the list of computers: {e}");
+        }
+        self.look();
+    }
+
+    /// Whether someone is asked, without a connection that would say so itself
+    fn asking(&mut self, id: &str, is_asking: bool) {
+        let Some(host) = self.hosts.get_mut(id).filter(|h| h.connection.is_none()) else {
+            return;
+        };
+        if is_asking {
+            host.note = CONFIRMING.into();
+        } else if host.note == CONFIRMING {
+            host.note.clear();
+        }
+        self.show(id);
+    }
+
+    fn reached(&mut self, id: &str, seq: u64, result: Result<String, Why>) {
+        self.asking(id, false);
+        let Some(computer) = self.hosts.get(id).map(|h| h.computer.clone()) else {
+            return self
+                .out
+                .batch(|em| em.response("reach", seq, &[val("error", "gone")]));
+        };
+        let answer = match (result, &computer.device) {
+            (Ok(user), Some(device)) => {
+                self.set_user(Some(device), &user);
+                let file = self.outside.links.terminals.file();
+                vec![
+                    val("config", file.to_string_lossy()),
+                    val("host", host_of(device)),
+                ]
+            }
+            (Ok(_), None) => vec![val("error", "unsupported")],
+            (Err(why), _) => {
+                let mut props = failed(&why.text(&computer.name, &computer.address));
+                props.extend(why.can_pass().then(|| flag("again")));
+                props
+            }
+        };
+        self.out.batch(|em| em.response("reach", seq, &answer));
     }
 
     fn done(&mut self, id: &str, done: Done, now: Instant) {
@@ -963,6 +1162,7 @@ impl Service {
             }
             other @ (Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. }) => {
                 self.tree.apply(&[other], str::to_owned, |_, _| ());
+                self.look_at_devices();
                 self.open_known();
             }
             _ => {}
@@ -981,7 +1181,9 @@ impl Service {
         let error = |word: &str| Some(vec![val("error", word)]);
         if target == "all" {
             return match kind {
+                "add" if get(props, "device").is_some() => Some(self.add_device(props)),
                 "add" => Some(self.add(props)),
+                "ssh-config" => Some(self.set_terminals(get(props, "to") != Some("off"))),
                 _ => error("unhandled"),
             };
         }
@@ -998,7 +1200,16 @@ impl Service {
                     return error("unsupported");
                 }
                 let computer = host.computer.clone();
-                if let Err(e) = self.store.remove(&computer) {
+                let device = computer.device.as_ref();
+                let device = device.and_then(|id| self.devices.iter().find(|d| d.id == *id));
+                let removed = match device {
+                    Some(device) => {
+                        self.outside.links.files.forget(&device.id);
+                        self.store.set_added(device, &[], false)
+                    }
+                    None => self.store.remove(&computer),
+                };
+                if let Err(e) = removed {
                     return Some(failed(&format!(
                         "The list of computers couldn’t be saved: {e}"
                     )));
@@ -1013,8 +1224,18 @@ impl Service {
             "refresh" => {
                 self.run(&id, Task::Apps);
             }
+            "reach" if self.hosts[&id].computer.device.is_some() => {
+                (self.outside.links.reach)(&self.hosts[&id].computer, seq);
+                return None;
+            }
             "launch" => match self.wanted(&id, props) {
-                Some(app) => self.open(&id, &app, Vec::new(), now),
+                Some(app) => {
+                    // Only files of that computer mean something to it.
+                    let is_there = |p: &&str| place::split(p).is_some_and(|(of, _)| of == id);
+                    let paths = get(props, "paths").unwrap_or_default().lines();
+                    let paths = paths.filter(is_there).map(str::to_owned).collect();
+                    self.open(&id, &app, paths, now);
+                }
                 None => return error("gone"),
             },
             "keep" => {
@@ -1039,6 +1260,34 @@ impl Service {
             _ => return error("unhandled"),
         }
         Some(Vec::new())
+    }
+
+    /// Have the device of someone else here, who has allowed that. One's own are here anyway.
+    fn add_device(&mut self, props: &[Prop]) -> Vec<Prop> {
+        let device = get(props, "device").and_then(device_of);
+        let device = device.and_then(|id| self.devices.iter().find(|d| d.id == id));
+        let Some(device) = device.cloned() else {
+            return vec![val("error", "gone")];
+        };
+        let config = hosts::of_config(&self.outside.home);
+        if !device.is_own
+            && let Err(e) = self.store.set_added(&device, &config, true)
+        {
+            return failed(&format!("The list of computers couldn’t be saved: {e}"));
+        }
+        self.look();
+        let mut hosts = self.hosts.values().map(|h| &h.computer);
+        let id = hosts.find(|c| c.device.as_ref() == Some(&device.id));
+        id.map_or_else(Vec::new, |c| vec![val("computer", &*c.id)])
+    }
+
+    /// Have `~/.ssh/config` include the file with linked devices, or no longer.
+    fn set_terminals(&mut self, is_on: bool) -> Vec<Prop> {
+        if let Err(e) = self.outside.links.terminals.set(is_on) {
+            return failed(&format!("~/.ssh/config couldn’t be changed: {e}"));
+        }
+        self.look();
+        Vec::new()
     }
 
     fn add(&mut self, props: &[Prop]) -> Vec<Prop> {
@@ -1110,7 +1359,8 @@ impl Service {
             val("name", name),
             val("state", state),
         ];
-        let is_trying = host.is_some_and(|h| h.connection.is_some() || h.next_try.is_some());
+        let is_trying =
+            host.is_some_and(|h| h.connection.is_some() || h.next_try.is_some() || h.is_waiting);
         props.extend((is_trying && session.state == Shown::Lost).then(|| flag("trying")));
         props.extend(session.can_wait.then(|| flag("can-wait")));
         if session.said != props {
@@ -1442,6 +1692,9 @@ impl Session {
     }
 }
 
+/// The note while someone has to confirm this device
+const CONFIRMING: &str = "Waiting for confirmation…";
+
 fn failed(why: &str) -> Vec<Prop> {
     vec![val("error", "failed"), val("message", why)]
 }
@@ -1527,6 +1780,12 @@ mod tests {
                 }),
                 run: Box::new(move |_, _, task| ran.borrow_mut().push(task)),
                 home: home.clone(),
+                links: Links {
+                    reach: Box::new(|_, _| ()),
+                    pipe: "/usr/bin/byo-devices-pipe".into(),
+                    files: Files::new(home.join("state")),
+                    terminals: Terminals::new(&home, &home.join(".config")),
+                },
             };
             let source = Arc::new(Source::new(out.clone()));
             let store = Store::open(home.join("remote.toml"));
@@ -1655,6 +1914,126 @@ mod tests {
         assert_eq!(test.attempts.borrow().len(), 3);
         test.send("?disconnect 3 remote:c-office");
         test.has(&["state=off"]);
+    }
+
+    /// Tell the service how it is with a connection that isn't to `office`.
+    fn tell(test: &mut Test, id: &str, change: Change) {
+        let attempt = test.attempts.borrow().last().unwrap().0;
+        test.service
+            .hear(Input::Change(id.into(), attempt, change), test.now);
+    }
+
+    fn line() -> Line {
+        Line {
+            address: "byo-d1".into(),
+            control: "/run/c1".into(),
+            home: "/home/ana".into(),
+            sftp: None,
+        }
+    }
+
+    const LAPTOP: &str =
+        "+linked-device devices:d1 name=Laptop own state=online services=\"send,shell\"";
+
+    #[test]
+    fn linked_devices_are_there_by_themselves() {
+        let mut test = Test::new("linked");
+        test.send("+linked-device devices:d0 name=This own this state=online services=shell");
+        test.send("+linked-device devices:d2 name=Ben state=online services=shell");
+        test.send("+linked-device devices:d3 name=TV own state=online services=play");
+        assert_eq!((test.take)(), "");
+        test.send(LAPTOP);
+        let out = test.has(&[
+            "+remote-computer c-laptop",
+            "device=d1",
+            "+remote all linked",
+        ]);
+        assert!(!out.contains("address"), "{out}");
+        test.send("?connect 2 remote:c-laptop");
+        tell(&mut test, "laptop", Change::Asking);
+        test.has(&["Waiting for confirmation…"]);
+        tell(&mut test, "laptop", Change::Known("ana".into()));
+        tell(&mut test, "laptop", Change::Up(line()));
+        test.has(&["state=connected"]);
+        // It goes to sleep. There is no attempt until it is back.
+        test.send("@linked-device devices:d1 state=asleep");
+        tell(&mut test, "laptop", Change::Down(Why::Other));
+        test.has(&["state=lost", " trying", "Waiting for “Laptop” to be online"]);
+        test.later(1000);
+        assert_eq!(test.attempts.borrow().len(), 1);
+        test.send("@linked-device devices:d1 state=online");
+        assert_eq!(*test.attempts.borrow(), [(1, true), (2, false)]);
+        test.send("-linked-device devices:d1");
+        test.has(&["-remote-computer c-laptop"]);
+        // Those of others only if someone wants that
+        test.send("?add 3 remote:all device=devices:d2");
+        test.has(&["+remote-computer c-ben", ".add 3 computer=ben"]);
+        test.send("?remove 4 remote:c-ben");
+        test.has(&["-remote-computer c-ben"]);
+        test.send("?add 5 remote:all device=nobody");
+        test.has(&[".add 5 error=gone"]);
+    }
+
+    #[test]
+    fn a_device_that_has_not_confirmed_this_one() {
+        let mut test = Test::new("unconfirmed");
+        test.send(LAPTOP);
+        test.send("?connect 2 remote:c-laptop");
+        tell(&mut test, "laptop", Change::Down(Why::Unconfirmed(false)));
+        test.has(&["state=failed", "“Laptop” hasn’t confirmed this device."]);
+        // People aren't asked again unless someone here wants that.
+        test.later(1000);
+        assert_eq!(test.attempts.borrow().len(), 1);
+    }
+
+    #[test]
+    fn the_key_of_a_device_for_a_terminal() {
+        let mut test = Test::new("reach");
+        test.send(LAPTOP);
+        test.send("?reach 2 remote:c-laptop");
+        test.send("?reach 3 remote:c-office");
+        let out = test.has(&[".reach 3 error=unhandled"]);
+        assert!(!out.contains(".reach 2"), "{out}");
+        let files = Files::new(test.home.join("state"));
+        files.trust("d1", &crate::keys::tests::key(1)).unwrap();
+        let reached = Input::Reached("laptop".into(), 2, Ok("ana".into()));
+        test.service.hear(reached, test.now);
+        test.has(&[".reach 2 config=", "ssh_config\" host=byo-d1"]);
+        let file = test.home.join(".config/byo-os/ssh_config");
+        let text = std::fs::read_to_string(file).unwrap();
+        assert!(
+            text.contains("Host laptop byo-d1") && text.contains("User ana"),
+            "{text}"
+        );
+        assert!(!test.home.join(".ssh/config").exists());
+        test.send("?ssh-config 4 remote:all to=on");
+        test.has(&["ssh-config", ".ssh-config 4"]);
+        assert!(test.home.join(".ssh/config").exists());
+        test.service.hear(Input::Asking("laptop".into()), test.now);
+        test.has(&["note=\"Waiting for confirmation…\""]);
+        let denied = Input::Reached("laptop".into(), 5, Err(Why::Denied));
+        test.service.hear(denied, test.now);
+        test.has(&[".reach 5 error=failed", "doesn’t allow this"]);
+    }
+
+    #[test]
+    fn a_connection_that_is_silent() {
+        let mut test = Test::new("silent");
+        test.send("?connect 2 remote:c-office");
+        test.up();
+        (test.take)();
+        test.change(Change::Silent);
+        test.has(&["state=connected", " silent", "“Office” isn’t responding"]);
+        test.change(Change::Latency(9));
+        let out = test.has(&["latency=9"]);
+        assert!(
+            !out.contains("silent") && !out.contains("responding"),
+            "{out}"
+        );
+        test.change(Change::Silent);
+        test.send("?connect 3 remote:c-office");
+        test.has(&["state=lost"]);
+        assert_eq!(*test.attempts.borrow(), [(1, true), (2, true)]);
     }
 
     #[test]

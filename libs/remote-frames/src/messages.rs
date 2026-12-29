@@ -5,7 +5,7 @@ use std::io::{self, Read, Write};
 use crate::bytes::{Broken, Put, Reader};
 
 /// What the other computer writes first. Shells may have written something before that, which isn't for us.
-pub const GREETING: &[u8] = b"\nBYO-REMOTE-DESKTOP 1\n";
+pub const GREETING: &[u8] = b"\nBYO-REMOTE-DESKTOP 2\n";
 
 /// So much may come before it.
 const MOST_BEFORE: usize = 256 * 1024;
@@ -551,6 +551,11 @@ pub fn greet(out: &mut impl Write) -> io::Result<()> {
 
 /// Wait until the other side has said that it is one of ours. Returns what else it has said instead if it isn't.
 pub fn wait_for_greeting(input: &mut impl Read) -> Result<(), String> {
+    wait_for(input, GREETING)
+}
+
+/// The same for something else that begins with a line of its own
+pub fn wait_for(input: &mut impl Read, greeting: &[u8]) -> Result<(), String> {
     let mut before = Vec::new();
     let mut byte = [0];
     while before.len() < MOST_BEFORE {
@@ -560,7 +565,7 @@ pub fn wait_for_greeting(input: &mut impl Read) -> Result<(), String> {
             Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
             Err(_) => break,
         }
-        if before.ends_with(GREETING) {
+        if before.ends_with(greeting) {
             return Ok(());
         }
     }

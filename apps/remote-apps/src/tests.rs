@@ -197,6 +197,33 @@ fn commands_and_removing() {
 }
 
 #[test]
+fn linked_devices() {
+    let mut test = Test::new();
+    test.send("+linked-device devices:d2 name=\"Ben’s PC\" services=\"send,shell\"");
+    test.send("+linked-device devices:d1 name=Laptop own services=shell");
+    test.send("@remote remote:all linked");
+    test.send(
+        "+remote-computer remote:c-laptop computer=laptop name=Laptop device=d1 state=connected latency=3 silent",
+    );
+    test.has(&["Linked device", "Not responding", "label=Reconnect"]);
+    test.send("!press 0 do-connect");
+    test.has(&["?connect ", " remote:c-laptop"]);
+    // Nothing in the configuration of SSH changes before someone agrees.
+    test.send("!activate 0 menu-terminals");
+    let out = test.has(&["Use linked devices in terminals?"]);
+    assert!(!out.contains("?ssh-config"), "{out}");
+    test.send("!press 1 ask button=on");
+    test.has(&["?ssh-config ", " remote:all to=on"]);
+    test.send("@remote remote:all ssh-config");
+    test.send("!activate 1 menu-terminals");
+    test.has(&["?ssh-config ", " remote:all to=off"]);
+    test.send("!press 2 do-add");
+    test.has(&["Devices of other people", "Ben’s PC", "add-device-0"]);
+    test.send("!press 3 add-device-0");
+    test.has(&["?add ", " remote:all device=devices:d2"]);
+}
+
+#[test]
 fn closing_ends_it() {
     let mut test = Test::new();
     assert!(!test.send("!close 0 w"));

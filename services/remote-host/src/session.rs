@@ -164,7 +164,8 @@ fn adapt(base: &str, programs: &Path, own: &Path) -> Result<String, String> {
         let command = command.unwrap_or_default().to_owned();
         let (name, new) = program(&command, programs);
         match name {
-            "byo-remote-host" => return false,
+            // Only the desktop is what other devices know as this computer.
+            "byo-remote-host" | "byo-remote-shell" | "byo-devices" => return false,
             // There can be another one to try something out.
             "byo-compositor" if has_compositor => return false,
             "byo-compositor" => {

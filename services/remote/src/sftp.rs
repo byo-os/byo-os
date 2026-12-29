@@ -5,6 +5,9 @@ use std::collections::HashMap;
 use std::io::{self, Read, Write};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
+use std::time::Instant;
+
+use crate::window::{PART, Window};
 
 const INIT: u8 = 1;
 const VERSION: u8 = 2;
@@ -33,10 +36,6 @@ const FOR_NEW: u32 = 2 | 8 | 32;
 
 /// No answer is longer than that. If one is, something else is talking, such as a script of the shell there.
 const LONGEST: usize = 1024 * 1024;
-
-/// How much is read or written with one request, and how many of those can be on their way
-const PART: usize = 32 * 1024;
-const AHEAD: usize = 32;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Trouble {
@@ -368,17 +367,16 @@ impl Sftp {
         tell: &mut dyn FnMut(u64) -> bool,
     ) -> Result {
         let mut parts = std::collections::VecDeque::new();
-        let (mut next, mut ahead) = (0, 2);
+        let (mut next, mut window, start) = (0, Window::default(), Instant::now());
         loop {
             // Asking for more before the first part is there is what makes it fast. Most files are small, though.
-            while parts.len() < ahead {
+            while parts.len() < window.size() {
                 parts.push_back((next, self.ask_part(handle, next, PART)?));
                 next += PART as u64;
             }
             let Some((at, answer)) = parts.pop_front() else {
                 return Ok(());
             };
-            ahead = (ahead * 2).min(AHEAD);
             let mut answer: Receiver<Packet> = answer;
             let mut done = 0;
             // The other side can also give less than what was asked for.
@@ -403,6 +401,7 @@ impl Sftp {
                     answer = self.ask_part(handle, at + done as u64, PART - done)?;
                 }
             }
+            window.answered(start.elapsed());
         }
     }
 
@@ -434,6 +433,7 @@ impl Sftp {
         tell: &mut dyn FnMut(u64) -> bool,
     ) -> Result {
         let mut parts: std::collections::VecDeque<Receiver<Packet>> = Default::default();
+        let (mut window, start) = (Window::default(), Instant::now());
         let mut at = 0u64;
         let mut buffer = vec![0; PART];
         loop {
@@ -451,9 +451,10 @@ impl Sftp {
                     return Err(Trouble::Cancelled);
                 }
             }
-            while parts.len() >= AHEAD || (count == 0 && !parts.is_empty()) {
+            while parts.len() >= window.size() || (count == 0 && !parts.is_empty()) {
                 let answer = parts.pop_front().and_then(|p| p.recv().ok());
                 done(&answer.ok_or(Trouble::Offline)?)?;
+                window.answered(start.elapsed());
             }
             if count == 0 {
                 return Ok(());

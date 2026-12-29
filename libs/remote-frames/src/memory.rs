@@ -123,6 +123,7 @@ pub struct Frames {
     frame: u64,
     /// What has changed since the last frame that was shown
     changed: Vec<Area>,
+    has_alpha: bool,
 }
 
 impl Frames {
@@ -149,7 +150,24 @@ impl Frames {
             canvases: [canvas()?, canvas()?],
             frame: 0,
             changed: vec![all],
+            has_alpha: false,
         })
+    }
+
+    /// Whether what is below can be seen through it, as [`Encoder::set_alpha`](crate::encoder::Encoder::set_alpha) says
+    pub fn set_alpha(&mut self, has_alpha: bool) {
+        self.has_alpha = has_alpha;
+    }
+
+    /// Number the frames from here on, if they come after others of the same `buffer`. So nobody takes the `.release` of an
+    /// older one for one of these.
+    pub fn start_after(&mut self, frame: u64) {
+        self.frame = frame;
+    }
+
+    /// The last frame that was shown
+    pub fn last(&self) -> u64 {
+        self.frame
     }
 
     /// Something in `pixels` is new. Returns the props of the `buffer`, unless the compositor still reads all that there is.
@@ -169,12 +187,17 @@ impl Frames {
                 let from = &pixels[start..start + area.width];
                 let to = &mut canvas.memory[start * 4..(start + area.width) * 4];
                 for (to, from) in to.as_chunks_mut::<4>().0.iter_mut().zip(from) {
-                    *to = (from | 0xff00_0000).to_le_bytes();
+                    // Opaque is 0 there, and 255 here.
+                    *to = (from ^ 0xff00_0000).to_le_bytes();
                 }
             }
         }
         self.frame += 1;
         canvas.frame = Some(self.frame);
+        let format = match self.has_alpha {
+            true => "argb8888",
+            false => "xrgb8888",
+        };
         let damage = std::mem::take(&mut self.changed);
         let damage = damage
             .iter()
@@ -184,7 +207,7 @@ impl Frames {
             val("width", self.width.to_string()),
             val("height", self.height.to_string()),
             val("stride", (self.width * 4).to_string()),
-            val("format", "xrgb8888"),
+            val("format", format),
             val("frame", self.frame.to_string()),
             val("damage", damage.collect::<Vec<_>>().join(" ")),
         ])
@@ -254,6 +277,16 @@ mod tests {
         assert_eq!((back.pixels()[0], back.pixels()[20]), (7, 12));
         assert!(!frames.released(&[val("frame", "3")]));
         assert!(frames.show(&pixels, &[]).is_none());
+    }
+
+    #[test]
+    fn transparent_ones() {
+        let mut frames = Frames::new(2, 1).unwrap();
+        frames.set_alpha(true);
+        let shown = frames.show(&[0xff00_0000, 0x0000_00ff], &[]).unwrap();
+        assert_eq!(get(&shown, "format"), Some("argb8888"));
+        let back = Picture::open(&shown).unwrap();
+        assert_eq!(back.pixels()[..8], [0, 0, 0, 0, 255, 0, 0, 255]);
     }
 
     #[test]

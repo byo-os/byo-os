@@ -6,6 +6,9 @@ use std::path::Path;
 use std::process::{ChildStderr, Command, Stdio};
 use std::sync::{Arc, Mutex};
 
+use byo_peers::Error;
+use byo_remote::peers::text_of;
+
 use crate::ask;
 use crate::computers::Computer;
 
@@ -15,8 +18,19 @@ const PATHS: &str = "$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:/opt
 /// What the script writes if there is no BYO/OS
 pub const NO_HOST: &str = "byo-remote-host-is-missing";
 
-fn ssh(port: Option<u16>) -> Command {
+/// A linked device: the file of `byo-remote` that says how to get there, and its name in that
+#[derive(Debug, Clone, PartialEq)]
+pub struct Linked {
+    pub config: String,
+    pub host: String,
+}
+
+fn ssh(port: Option<u16>, linked: Option<&Linked>) -> Command {
     let mut command = Command::new("ssh");
+    if let Some(linked) = linked {
+        // Its key came over the connection of the two devices, so there is nothing to ask. Any other one is wrong.
+        command.args(["-F", &linked.config, "-o", "StrictHostKeyChecking=yes"]);
+    }
     for option in [
         // It ends with us. Others that are in the background would keep its pipes open.
         "ControlMaster=no",
@@ -43,7 +57,7 @@ fn ssh(port: Option<u16>) -> Command {
 }
 
 /// Run the host side there.
-pub fn host(computer: &Computer) -> Command {
+pub fn host(computer: &Computer, linked: Option<&Linked>) -> Command {
     let script = match computer.command.as_str() {
         "" => format!(
             "exec sh -c 'PATH=\"{PATHS}\"; export PATH; \
@@ -52,15 +66,16 @@ pub fn host(computer: &Computer) -> Command {
         ),
         own => own.to_owned(),
     };
-    let mut command = ssh(computer.port);
-    command.args(["--", &computer.address, &script]);
+    let mut command = ssh(computer.port, linked);
+    let address = linked.map_or(&computer.address, |l| &l.host);
+    command.args(["--", address, &script]);
     command
 }
 
 /// The VNC server there, as if it was at this computer
 pub fn tunnel(computer: &Computer) -> Command {
     let to = format!("localhost:{}", computer.port.unwrap_or(crate::vnc::PORT));
-    let mut command = ssh(None);
+    let mut command = ssh(None, None);
     command.args(["-W", &to, "--", &computer.address]);
     command
 }
@@ -181,6 +196,10 @@ pub enum Why {
     Rejected,
     /// What a VNC server says, or is
     Vnc(String),
+    /// A linked device
+    Linked(Error),
+    /// What `byo-remote` says about one, and whether it could work by itself later
+    Said(String, bool),
     Other,
 }
 
@@ -209,10 +228,14 @@ impl Why {
 
     /// It could work by itself later.
     pub fn can_pass(&self) -> bool {
-        matches!(
-            self,
-            Self::Unknown | Self::Refused | Self::Silent | Self::Unreachable | Self::Other
-        )
+        match self {
+            Self::Linked(e) => e.can_pass(),
+            Self::Said(_, can_pass) => *can_pass,
+            _ => matches!(
+                self,
+                Self::Unknown | Self::Refused | Self::Silent | Self::Unreachable | Self::Other
+            ),
+        }
     }
 
     /// For people. `name` is what they call the computer.
@@ -237,7 +260,8 @@ impl Why {
             ),
             Self::NotTrusted => format!("The identity of “{name}” wasn’t confirmed"),
             Self::Rejected => format!("“{name}” rejected the user name, password or key"),
-            Self::Vnc(why) => why.clone(),
+            Self::Vnc(why) | Self::Said(why, _) => why.clone(),
+            Self::Linked(e) => text_of(e, name),
             Self::Other => format!("Can’t connect to “{name}”"),
         }
     }
@@ -260,7 +284,7 @@ mod tests {
             port: Some(2222),
             ..Computer::default()
         };
-        let all = words(&host(&computer));
+        let all = words(&host(&computer, None));
         assert!(all.contains("-o StrictHostKeyChecking=ask"), "{all}");
         assert!(
             all.contains(" -p 2222 -- ana@office exec sh -c 'PATH="),
@@ -268,7 +292,19 @@ mod tests {
         );
         assert!(all.ends_with("exec byo-remote-host'"), "{all}");
         computer.command = "/opt/x/byo-remote-host".into();
-        assert!(words(&host(&computer)).ends_with(" -- ana@office /opt/x/byo-remote-host"));
+        assert!(words(&host(&computer, None)).ends_with(" -- ana@office /opt/x/byo-remote-host"));
+        // A linked device has all it needs in a file.
+        let linked = Linked {
+            config: "/c/ssh_config".into(),
+            host: "byo-d1".into(),
+        };
+        let own = Computer::default();
+        let all = words(&host(&own, Some(&linked)));
+        assert!(
+            all.starts_with("-F /c/ssh_config -o StrictHostKeyChecking=yes -o"),
+            "{all}"
+        );
+        assert!(all.contains(" -x -- byo-d1 exec sh"), "{all}");
         // The port is that of the VNC server then.
         computer.kind = Kind::Vnc;
         let all = words(&tunnel(&computer));

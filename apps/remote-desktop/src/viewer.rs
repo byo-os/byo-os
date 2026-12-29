@@ -1,16 +1,22 @@
 //! A window with the screen of another computer. It connects, shows what comes, and sends what people do there.
 
+use std::collections::BTreeSet;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::mpsc::Sender;
 use std::time::{Duration, Instant};
 
 use byo::mime::{self, TEXT};
 use byo::{Command, Prop};
-use byo_kit::alert::Answer;
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
-use byo_kit::page::{Page, Parts};
+use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
+use byo_peers::Error;
+use byo_remote::peers::{Peers, text_of};
+use byo_remote::screens::{Choice, HOLDING, new_token};
 use byo_remote_frames::clipboard::{Clips, Say};
+use byo_remote_frames::link::Link;
 use byo_remote_frames::messages::{self, Pointer, Size, State, ToHost, held};
 use byo_rfb::Event;
 
@@ -22,7 +28,7 @@ use crate::pointers::Pointers;
 use crate::ssh::{self, Prompt, Why};
 use crate::thumb::Thumb;
 use crate::vnc::{self, Vnc};
-use crate::{Input, draw};
+use crate::{APP, Input, draw, linked};
 
 /// While someone changes the size of the window, the other screen waits for them.
 const SETTLED: Duration = Duration::from_millis(250);
@@ -35,12 +41,23 @@ const SILENT: Duration = Duration::from_secs(6);
 /// In the full screen, the toolbar goes once the pointer is that far below it.
 const BAR: f64 = 90.0;
 
+/// If another device shows its screen here, the toolbar says so for that long at first.
+const SAYING: Duration = Duration::from_secs(6);
+
+/// How long to wait for the full screen, so that the other device makes its screen the right size at once
+const FILLING: Duration = Duration::from_secs(1);
+
+/// How long to wait for a device whose screen was here. That one tries for a minute.
+const RETURNING: Duration = Duration::from_secs(75);
+
 /// Text that is longer isn't pasted there.
 const MOST_TEXT: u64 = 1 << 20;
 
 /// What the windows need of the app
 pub struct Env {
     pub out: SharedOut,
+    /// Linked devices
+    pub peers: Peers,
     pub sender: Sender<Input>,
     /// Where `ssh` asks for passwords
     pub folder: PathBuf,
@@ -56,6 +73,23 @@ pub enum News {
     Vnc(vnc::News),
     /// From `ssh`
     Asks(Question),
+}
+
+/// How to get to the other computer
+#[derive(Debug, Clone, PartialEq)]
+pub enum Way {
+    /// With the address that people have entered
+    Address,
+    /// SSH to a linked device, for a session there. This is its `remote-computer`, which knows how.
+    Shell(String),
+    /// The screen of a linked device
+    Linked { device: String, is_own: bool },
+    /// A linked device wants to have its screen shown here. It is one that was made for this if `is_extra`.
+    Here {
+        device: String,
+        path: PathBuf,
+        is_extra: bool,
+    },
 }
 
 enum Line {
@@ -84,6 +118,8 @@ enum Asked {
     Vnc,
     /// Whether to end the session
     End,
+    /// Only something to read
+    Note,
 }
 
 /// The text of a clipboard, which is all that VNC has
@@ -102,6 +138,9 @@ struct Text {
 pub struct Viewer {
     pub n: u32,
     pub computer: Computer,
+    pub way: Way,
+    /// The number of a `?reach`
+    reaching: Option<u64>,
     line: Line,
     /// What comes from a connection before this one is too late.
     epoch: u32,
@@ -114,6 +153,20 @@ pub struct Viewer {
     /// The other side lets us do something.
     is_allowed: bool,
     pub view_only: bool,
+    /// What the stream for keys and pointers has to say, so that it belongs to that of the screen
+    token: String,
+    /// It was asked whether we may do something there, and whether someone wanted that just now.
+    asks_control: Option<bool>,
+    /// The screens there, and the one that is shown
+    pub screens: Vec<Choice>,
+    pub screen: String,
+    /// What is pressed now, and when to say next that it still is
+    held: BTreeSet<String>,
+    hold: Option<Instant>,
+    /// Until when the toolbar is there in the full screen without a pointer
+    says: Option<Instant>,
+    /// There is no reason for this window any more.
+    pub is_over: bool,
     pub mode: Mode,
     /// A VNC server can change its size.
     can_resize: bool,
@@ -151,7 +204,7 @@ pub struct Drawn {
 }
 
 impl Viewer {
-    pub fn new(n: u32, computer: Computer, env: &Env) -> Self {
+    pub fn new(n: u32, computer: Computer, way: Way, env: &Env) -> Self {
         let sender = env.sender.clone();
         let asks = move |question| {
             let _ = sender.send(Input::News(n, 0, News::Asks(question)));
@@ -159,14 +212,16 @@ impl Viewer {
         if let Err(e) = ask::listen(&env.folder.join(n.to_string()), asks) {
             tracing::error!("nobody can be asked for a password: {e}");
         }
-        let mode = match computer.kind {
-            Kind::Session => Mode::Match,
+        let mode = match (computer.kind, &way) {
+            (Kind::Session, _) | (_, Way::Here { is_extra: true, .. }) => Mode::Match,
             _ => Mode::Fit,
         };
         Self {
             n,
             view_only: computer.view_only,
             computer,
+            way,
+            reaching: None,
             line: Line::None,
             epoch: 0,
             phase: Phase::New,
@@ -175,6 +230,14 @@ impl Viewer {
             tries: 0,
             retry: None,
             is_allowed: false,
+            token: String::new(),
+            asks_control: None,
+            screens: Vec::new(),
+            screen: String::new(),
+            held: BTreeSet::new(),
+            hold: None,
+            says: None,
+            is_over: false,
             mode,
             can_resize: false,
             is_full: false,
@@ -223,6 +286,9 @@ impl Viewer {
 
     /// Whether the other side can be made as large as the window
     pub fn can_match(&self) -> bool {
+        if let Way::Here { is_extra, .. } = self.way {
+            return is_extra;
+        }
         match self.computer.kind {
             Kind::Session => true,
             Kind::Share => false,
@@ -235,9 +301,24 @@ impl Viewer {
         self.is_shown() && self.is_allowed && !self.view_only
     }
 
-    /// People there have said that we may only look.
+    /// We may only look, and there is nobody to ask for more.
     pub fn is_locked(&self) -> bool {
-        self.is_shown() && !self.is_allowed
+        self.is_shown() && !self.is_allowed && !matches!(self.way, Way::Linked { .. })
+    }
+
+    pub fn is_view_only(&self) -> bool {
+        self.view_only || (self.is_shown() && !self.is_allowed)
+    }
+
+    /// Whether another device wants to have its screen here
+    pub fn is_here(&self) -> bool {
+        matches!(self.way, Way::Here { .. })
+    }
+
+    /// Whether the other device could be asked for control
+    pub fn can_ask(&self) -> bool {
+        let is_linked = matches!(self.way, Way::Linked { .. });
+        is_linked && self.is_shown() && !self.is_allowed && self.asks_control.is_none()
     }
 
     pub fn has_toolbar(&self) -> bool {
@@ -248,6 +329,12 @@ impl Viewer {
     pub fn status(&self) -> String {
         if !self.is_shown() {
             return String::new();
+        }
+        match &self.way {
+            Way::Here { is_extra: true, .. } => return "Uses this device as a display".to_owned(),
+            Way::Here { .. } => return "Shows its screen here".to_owned(),
+            _ if self.asks_control.is_some() => return "Requesting control…".to_owned(),
+            _ => {}
         }
         let is_silent = self.heard.is_some_and(|h| h.elapsed() > SILENT);
         let time = match self.latency {
@@ -305,12 +392,42 @@ impl Viewer {
             vnc::start(self.computer.clone(), door, tell);
             return self.draw(env);
         }
-        let tell = move |news| {
+        let tell: ours::Tell = Arc::new(move |news| {
             let _ = sender.send(Input::News(n, epoch, News::Ours(news)));
-        };
+        });
+        if let Way::Shell(computer) = &self.way {
+            // The keys are exchanged anew each time, and people may be asked for that.
+            let seq = u64::from(n) << 32 | u64::from(epoch);
+            self.reaching = Some(seq);
+            let nothing: [Prop; 0] = [];
+            env.out
+                .batch(|em| em.request("reach", seq, computer, &nothing));
+            return self.draw(env);
+        }
+        let start = self.start(env);
+        match &self.way {
+            Way::Linked { device, .. } => {
+                match new_token() {
+                    Ok(token) => self.token = token,
+                    Err(e) => {
+                        tracing::error!("there are no random numbers: {e}");
+                        return self.gone(Why::Other, env);
+                    }
+                }
+                let token = self.token.clone();
+                linked::look(env.peers.clone(), device.clone(), token, start, tell);
+            }
+            Way::Here { path, .. } => linked::here(path.clone(), start, tell),
+            _ => self.log_in(None, start, tell, env),
+        }
+        self.draw(env);
+    }
+
+    /// What the other side has to know first
+    fn start(&mut self, env: &Env) -> ToHost {
         let size = self.size();
         self.wished = Some(size);
-        let start = ToHost::Start {
+        ToHost::Start {
             kind: match self.computer.kind {
                 Kind::Share => messages::Kind::Share,
                 _ => messages::Kind::Session,
@@ -319,14 +436,85 @@ impl Viewer {
             size,
             // If a session has ended, nobody wants an empty one instead without knowing.
             may_start: !self.was_shown,
-        };
-        let mut command = ssh::host(&self.computer);
-        ssh::prepare(&mut command, &door);
+        }
+    }
+
+    fn log_in(&mut self, linked: Option<&ssh::Linked>, start: ToHost, tell: ours::Tell, env: &Env) {
+        let mut command = ssh::host(&self.computer, linked);
+        ssh::prepare(&mut command, &env.folder.join(self.n.to_string()));
         match Ours::start(command, start, tell) {
             Ok(line) => self.line = Line::Ours(line),
             Err(why) => self.gone(why, env),
         }
+    }
+
+    /// The answer to `?reach`. Returns whether it was for this.
+    pub fn reached(&mut self, seq: u64, props: &[Prop], env: &Env) -> bool {
+        if self.reaching != Some(seq) {
+            return false;
+        }
+        self.reaching = None;
+        if let (Some(config), Some(host)) = (get(props, "config"), get(props, "host")) {
+            let linked = ssh::Linked {
+                config: config.to_owned(),
+                host: host.to_owned(),
+            };
+            let (n, epoch, sender) = (self.n, self.epoch, env.sender.clone());
+            let tell: ours::Tell = Arc::new(move |news| {
+                let _ = sender.send(Input::News(n, epoch, News::Ours(news)));
+            });
+            let start = self.start(env);
+            self.log_in(Some(&linked), start, tell, env);
+            self.draw(env);
+            return true;
+        }
+        let name = self.computer.title();
+        let why = match get(props, "message") {
+            Some(why) => cut(why, 400),
+            None => format!("Can’t connect to “{name}”"),
+        };
+        self.gone(Why::Said(why, has(props, "again")), env);
+        true
+    }
+
+    /// `byo-remote` says how it is with the `remote-computer`, such as that people are asked.
+    pub fn noted(&mut self, note: &str, env: &Env) {
+        let is_first = matches!(self.phase, Phase::Waiting(_));
+        if self.reaching.is_some() && is_first && !note.is_empty() {
+            self.phase = Phase::Waiting(note.to_owned());
+            self.draw(env);
+        }
+    }
+
+    /// Ask whether we may do something there, too. `is_wanted` if someone wants that just now, and so has to know why not.
+    fn ask_control(&mut self, is_wanted: bool, env: &Env) {
+        let Way::Linked { device, .. } = &self.way else {
+            return;
+        };
+        if !self.can_ask() {
+            return;
+        }
+        let (n, epoch, sender) = (self.n, self.epoch, env.sender.clone());
+        let tell: ours::Tell = Arc::new(move |news| {
+            let _ = sender.send(Input::News(n, epoch, News::Ours(news)));
+        });
+        linked::control(env.peers.clone(), device.clone(), self.token.clone(), tell);
+        self.asks_control = Some(is_wanted);
         self.draw(env);
+    }
+
+    /// A device can be reached again.
+    pub fn is_back(&mut self, device: &str) {
+        let is_it = matches!(&self.way, Way::Linked { device: own, .. } if own == device);
+        if is_it && self.retry.is_some() {
+            self.retry = Some(Instant::now());
+        }
+    }
+
+    /// A screen that was here comes again, after the connection was lost.
+    pub fn come_back(&mut self, way: Way, env: &Env) {
+        self.way = way;
+        self.connect(env);
     }
 
     /// Nothing that comes from the connection now counts any more.
@@ -335,6 +523,10 @@ impl Viewer {
         self.keep_thumb();
         self.line = Line::None;
         self.is_allowed = false;
+        self.asks_control = None;
+        self.reaching = None;
+        self.held.clear();
+        self.hold = None;
         self.can_resize = false;
         (self.retry, self.beat, self.heard, self.latency) = (None, None, None, None);
         (self.resize, self.wished) = (None, None);
@@ -360,6 +552,10 @@ impl Viewer {
     /// The window is gone. Returns what it looked like last.
     pub fn finish(&mut self, env: &Env) -> Option<Thumb> {
         self.release();
+        if let (Way::Here { .. }, Line::Ours(line)) = (&self.way, &self.line) {
+            // Otherwise, the other device tries to have it here again.
+            line.send(&ToHost::End);
+        }
         self.end_line(env);
         if let Some((id, _)) = self.text.copied.take() {
             self.page(env, |page| page.remove("clipboard", &id));
@@ -386,6 +582,14 @@ impl Viewer {
         if let Phase::Stopped(..) = self.phase {
             return self.end_line(env);
         }
+        if self.is_here() {
+            self.end_line(env);
+            // The other device comes again if it can.
+            self.is_over = !self.was_shown;
+            self.phase = Phase::Lost(format!("The connection to “{name}” was lost"));
+            self.retry = Some(Instant::now() + RETURNING);
+            return self.draw(env);
+        }
         if !(self.was_shown && why.can_pass()) {
             let text = why.text(&name, self.computer.kind == Kind::Vnc);
             return self.stop(text, "Try Again", env);
@@ -399,7 +603,7 @@ impl Viewer {
 
     /// When there is something to do next
     pub fn wait(&self) -> Option<Instant> {
-        [self.retry, self.resize, self.beat]
+        [self.retry, self.resize, self.beat, self.hold, self.says]
             .into_iter()
             .flatten()
             .min()
@@ -409,10 +613,26 @@ impl Viewer {
     pub fn tick(&mut self, now: Instant, env: &Env) {
         let is_due = |time: &mut Option<Instant>| time.take_if(|t| *t <= now).is_some();
         if is_due(&mut self.retry) {
-            self.connect(env);
+            match self.is_here() {
+                true => self.is_over = true,
+                false => self.connect(env),
+            }
         }
         if is_due(&mut self.resize) {
-            self.wish_size();
+            match self.phase {
+                Phase::New => self.connect(env),
+                _ => self.wish_size(),
+            }
+        }
+        if is_due(&mut self.hold)
+            && let Line::Ours(line) = &self.line
+        {
+            line.hold();
+            self.hold = (!self.held.is_empty()).then(|| now + Duration::from_millis(HOLDING));
+        }
+        if is_due(&mut self.says) && self.is_full {
+            self.has_bar = false;
+            self.draw(env);
         }
         if is_due(&mut self.beat) {
             if let Line::Ours(line) = &self.line {
@@ -429,7 +649,7 @@ impl Viewer {
             return;
         }
         match &self.line {
-            Line::Ours(line) if self.computer.kind == Kind::Session => {
+            Line::Ours(line) if self.can_match() => {
                 line.send(&ToHost::Resize(size));
             }
             Line::Vnc(line) if self.can_resize => {
@@ -454,6 +674,19 @@ impl Viewer {
 
     fn ours(&mut self, news: ours::News, env: &Env) {
         match news {
+            ours::News::Open(line) => self.line = Line::Ours(*line),
+            ours::News::Asking => self.state(State::Asking, env),
+            ours::News::Confirming => {
+                if !matches!(self.phase, Phase::Lost(_)) {
+                    self.phase = Phase::Waiting("Waiting for confirmation…".to_owned());
+                    self.draw(env);
+                }
+            }
+            ours::News::Control(control) => self.controls(control, env),
+            ours::News::Screens(all, shown) => {
+                (self.screens, self.screen) = (all, shown);
+                self.draw(env);
+            }
             ours::News::State(state) => self.state(state, env),
             ours::News::Shows(shows) => self.show_ours(&shows, env),
             ours::News::Pointer(pointer) => self.pointer(&pointer, env),
@@ -486,7 +719,15 @@ impl Viewer {
             }
             State::Ready | State::ReadyToLook => {
                 self.is_allowed = state == State::Ready;
-                return self.begin(env);
+                return match self.is_shown() {
+                    true => self.change_control(env),
+                    false => self.begin(env),
+                };
+            }
+            // Whoever has shown it here has ended that.
+            _ if self.is_here() => {
+                self.is_over = true;
+                return;
             }
             State::Denied => (format!("“{name}” declined the request"), "Try Again"),
             State::NoDesktop => (
@@ -536,6 +777,57 @@ impl Viewer {
         self.draw(env);
         let (id, seat) = (self.id("screen"), self.seat.clone());
         self.page(env, |page| page.focus(&id, &seat));
+        // On devices of others, people may be asked for that, so it has to be wanted.
+        if matches!(self.way, Way::Linked { is_own: true, .. }) && !self.view_only {
+            self.ask_control(false, env);
+        }
+    }
+
+    /// The other side lets us do something now, or doesn't any more.
+    fn change_control(&mut self, env: &Env) {
+        if !self.is_allowed {
+            self.held.clear();
+            self.hold = None;
+            if let Line::Ours(line) = &mut self.line {
+                line.set_control(None);
+            }
+        } else if self.has_focus {
+            self.offer(env);
+        }
+        self.draw_pointer(env);
+        self.draw(env);
+    }
+
+    /// The answer to the question whether we may do something. If so, the other side says [`State::Ready`] as well.
+    fn controls(&mut self, control: Result<Link, Error>, env: &Env) {
+        let is_wanted = self.asks_control.take() == Some(true);
+        match control {
+            Ok(control) => match &mut self.line {
+                Line::Ours(line) => line.set_control(Some(control)),
+                _ => control.close(),
+            },
+            Err(e) => {
+                tracing::info!("this screen can only be viewed: {e}");
+                if is_wanted {
+                    self.tell_why(&e, env);
+                }
+            }
+        }
+        self.draw(env);
+    }
+
+    fn tell_why(&mut self, why: &Error, env: &Env) {
+        self.end_question(env);
+        self.asked = Some(Asked::Note);
+        let text = text_of(why, self.computer.title());
+        let (id, window) = (self.id("ask"), self.id("w"));
+        self.page(env, |page| {
+            Alert::new("You can only view this screen")
+                .text(&text)
+                .with("app-id", APP)
+                .parent(&window)
+                .put(&id, page);
+        });
     }
 
     fn vnc(&mut self, news: vnc::News, env: &Env) {
@@ -721,7 +1013,7 @@ impl Viewer {
         let id = self.id("ask");
         self.page(env, |page| page.remove("alert", &id));
         if answer.button == "cancel" {
-            if !matches!(asked, Asked::End) {
+            if !matches!(asked, Asked::End | Asked::Note) {
                 self.stop("The connection was canceled".to_owned(), "Connect", env);
             }
             return;
@@ -737,6 +1029,7 @@ impl Viewer {
                     line.client().sign_in(answer.text);
                 }
             }
+            Asked::Note => {}
             Asked::End => {
                 if let Line::Ours(line) = &self.line {
                     line.send(&ToHost::End);
@@ -877,7 +1170,23 @@ impl Viewer {
 
     // -- What people do -------------------------------------------------------
 
+    /// A linked device lets go of everything unless it hears again and again that it is still pressed.
+    fn hold(&mut self, what: String, is_down: bool) {
+        let has_control = matches!(&self.line, Line::Ours(line) if line.has_control());
+        match is_down && has_control {
+            true => self.held.insert(what),
+            false => self.held.remove(&what),
+        };
+        if self.held.is_empty() {
+            self.hold = None;
+        } else if self.hold.is_none() {
+            self.hold = Some(Instant::now() + Duration::from_millis(HOLDING));
+        }
+    }
+
     fn release(&mut self) {
+        self.held.clear();
+        self.hold = None;
         match &mut self.line {
             Line::Ours(line) => line.send(&ToHost::Release),
             Line::Vnc(line) => line.release(),
@@ -909,11 +1218,22 @@ impl Viewer {
                 let is_full = self.is_full;
                 self.page(env, |page| page.toggle_full(&window, is_full));
             }
+            "control" | "view-only" if self.can_ask() => {
+                self.view_only = false;
+                self.ask_control(true, env);
+            }
             "view-only" => {
                 self.release();
                 self.view_only = !self.view_only;
                 self.draw_pointer(env);
                 self.draw(env);
+            }
+            name if name.starts_with("screen-") => {
+                let at = name["screen-".len()..].parse::<usize>().ok();
+                let choice = at.and_then(|at| self.screens.get(at));
+                if let (Some(choice), Line::Ours(line)) = (choice, &self.line) {
+                    line.choose(&choice.id);
+                }
             }
             "end-session" if self.is_shown() && self.computer.kind == Kind::Session => {
                 self.end_question(env);
@@ -940,6 +1260,11 @@ impl Viewer {
                 let is_full = get(props, "mode") == Some("fullscreen");
                 if std::mem::replace(&mut self.is_full, is_full) != is_full {
                     self.has_bar = !is_full;
+                    if is_full && self.is_here() {
+                        // Whose screen it is has to be clear, and how to end it, also without a pointer.
+                        self.has_bar = true;
+                        self.says = Some(Instant::now() + SAYING);
+                    }
                     self.draw(env);
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -967,6 +1292,12 @@ impl Viewer {
                     self.fetch(env);
                 }
             }
+            ("screen", "keydown") if self.is_here() && get(props, "key") == Some("Escape") => {
+                if self.is_full {
+                    let id = self.id("w");
+                    self.page(env, |page| page.toggle_full(&id, true));
+                }
+            }
             ("screen", "keydown" | "keyup") => return self.key(kind == "keydown", props),
             ("screen", "textinput") => return self.typed(get(props, "text").unwrap_or_default()),
             ("screen", _) => return self.pointer_event(kind, props, env),
@@ -981,6 +1312,10 @@ impl Viewer {
         let scale = number(props, "scale").unwrap_or(1.0) as f32;
         self.scale = if scale > 0.0 { scale } else { 1.0 };
         if self.phase == Phase::New {
+            if self.is_here() && !self.is_full {
+                self.resize = Some(Instant::now() + FILLING);
+                return;
+            }
             return self.connect(env);
         }
         self.resize = Some(Instant::now() + SETTLED);
@@ -995,6 +1330,7 @@ impl Viewer {
         }
         let text = |name| get(props, name).unwrap_or_default().to_owned();
         let (key, code) = (text("key"), text("code"));
+        self.hold(code.clone(), is_down);
         match &self.line {
             Line::Ours(line) => {
                 let held = held::NAMES.iter().filter(|(_, name)| has(props, name));
@@ -1040,6 +1376,13 @@ impl Viewer {
         let held = held::NAMES.iter().filter(|(_, name)| has(props, name));
         let held = held.fold(0_u8, |all, (bit, _)| all | *bit);
         let by = |name| number(props, name).unwrap_or(0.0);
+        match kind {
+            "pointerdown" | "pointerup" => {
+                self.hold(format!("button {button}"), kind == "pointerdown")
+            }
+            "pointercancel" => self.held.clear(),
+            _ => {}
+        }
         match &mut self.line {
             Line::Ours(line) => {
                 if let Some((x, y)) = there.filter(|_| kind != "scroll") {

@@ -21,7 +21,7 @@ use byo_kit::props::{get, number};
 const APP: &str = "org.byo.RemoteApps";
 const SERVICE: &str = "remote:all";
 /// What we look at of others
-const TYPES: [&str; 3] = ["remote", "remote-computer", "remote-app"];
+const TYPES: [&str; 4] = ["remote", "remote-computer", "remote-app", "linked-device"];
 
 /// A computer, as `byo-remote` describes it
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -30,6 +30,8 @@ struct Computer {
     id: String,
     name: String,
     address: String,
+    /// The linked device that it is, which has no address
+    device: String,
     state: String,
     note: String,
     helper: String,
@@ -41,7 +43,16 @@ struct Computer {
     others: usize,
     is_added: bool,
     is_trying: bool,
+    /// Nothing has come from it for a while.
+    is_silent: bool,
     has_files: bool,
+}
+
+/// The device of someone else, which can be added
+#[derive(Debug, Clone, PartialEq)]
+struct Device {
+    object: String,
+    name: String,
 }
 
 /// An app that could be opened
@@ -84,6 +95,8 @@ enum Question {
     Command(String),
     /// The helper couldn't be installed. What was written about it
     Failed(String),
+    /// Whether `ssh` in a terminal should know linked devices
+    Terminals,
     Note,
 }
 
@@ -96,7 +109,12 @@ struct App {
     is_choosing: bool,
     tree: ObjectTree,
     is_there: bool,
+    /// There are linked devices, and terminals know them.
+    is_linked: bool,
+    has_terminals: bool,
     computers: Vec<Computer>,
+    /// Those that could be added
+    devices: Vec<Device>,
     running: Vec<Running>,
     /// The ID of the one that is shown
     shown: Option<String>,
@@ -142,7 +160,8 @@ fn read_apps(props: &[Prop]) -> Vec<Entry> {
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["remote", "remote-computer", "remote-app", "opener"])?;
+            em.observe_many(&TYPES)?;
+            em.observe("opener")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         Self {
@@ -153,7 +172,10 @@ impl App {
             is_choosing: false,
             tree: ObjectTree::new(),
             is_there: false,
+            is_linked: false,
+            has_terminals: false,
             computers: Vec::new(),
+            devices: Vec::new(),
             running: Vec::new(),
             shown: None,
             apps: HashMap::new(),
@@ -232,13 +254,17 @@ impl App {
 
     /// Look at what `byo-remote` says.
     fn learn(&mut self) {
-        self.is_there = !self.tree.objects_of_type("remote").is_empty();
+        let remote = self.tree.objects_of_type("remote").first().copied();
+        self.is_there = remote.is_some();
+        self.is_linked = remote.is_some_and(|r| is(r, "linked"));
+        self.has_terminals = remote.is_some_and(|r| is(r, "ssh-config"));
         let computers = self.tree.objects_of_type("remote-computer").into_iter();
         let computers = computers.map(|c| Computer {
             object: c.id.clone(),
             id: text(c, "computer").to_owned(),
             name: text(c, "name").to_owned(),
             address: text(c, "address").to_owned(),
+            device: text(c, "device").to_owned(),
             state: text(c, "state").to_owned(),
             note: text(c, "note").to_owned(),
             helper: text(c, "helper").to_owned(),
@@ -248,11 +274,25 @@ impl App {
             others: text(c, "others").parse().unwrap_or(0),
             is_added: is(c, "added"),
             is_trying: is(c, "trying"),
+            is_silent: is(c, "silent"),
             has_files: is(c, "files"),
         });
         let old = std::mem::take(&mut self.computers);
         self.computers = computers.collect();
         self.computers.sort_by_key(|c| c.name.to_lowercase());
+        let devices = self.tree.objects_of_type("linked-device").into_iter();
+        let devices = devices.filter(|d| {
+            let id = d.id.rsplit(':').next().unwrap_or_default();
+            let mut services = text(d, "services").split([',', ' ', '\n']);
+            let is_here = self.computers.iter().any(|c| c.device == id);
+            !is(d, "own") && !is(d, "this") && !is_here && services.any(|s| s == "shell")
+        });
+        let devices = devices.map(|d| Device {
+            object: d.id.clone(),
+            name: text(d, "name").to_owned(),
+        });
+        self.devices = devices.collect();
+        self.devices.sort_by_key(|d| d.name.to_lowercase());
         let running = self.tree.objects_of_type("remote-app").into_iter();
         let running = running.map(|r| Running {
             object: r.id.clone(),
@@ -395,6 +435,7 @@ impl App {
                 self.installing.push(id);
                 self.draw();
             }
+            (Some(Question::Terminals), "on") => self.set_terminals("on"),
             (Some(Question::Failed(details)), "more") => {
                 self.end_log();
                 self.has_log = true;
@@ -416,6 +457,11 @@ impl App {
         }
     }
 
+    fn set_terminals(&mut self, to: &str) {
+        let asked = Asked::Other("Can’t change your SSH configuration");
+        self.ask(SERVICE, "ssh-config", &[val("to", to)], asked);
+    }
+
     fn end_log(&mut self) {
         if std::mem::take(&mut self.has_log) {
             self.page(|page| page.remove("app-window", "log"));
@@ -428,7 +474,8 @@ impl App {
         if self.adding.is_none() {
             self.adding = Some(String::new());
             self.fields.clear();
-            self.page(draw::adding);
+            let devices = self.devices.clone();
+            self.page(|page| draw::adding(&devices, page));
         }
         self.page(|page| page.focus("add-address", seat));
     }
@@ -496,6 +543,13 @@ impl App {
                             them running while the connection is lost. If there is none for its system yet, it is built first.";
                 let alert = alert.text(text).button("install", "Install").cancel();
                 self.question(Question::Install(id), alert);
+            }
+            "terminals" if self.has_terminals => self.set_terminals("off"),
+            "terminals" => {
+                let text = "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. \
+                            Devices are included once you’ve connected to them here.";
+                let alert = Alert::new("Use linked devices in terminals?").text(text);
+                self.question(Question::Terminals, alert.button("on", "Add").cancel());
             }
             "stop-install" => {
                 self.ask_of(&id, "stop-install", &[], Asked::Other("Can’t stop it"));
@@ -608,6 +662,14 @@ impl App {
                 }
                 if let Some(at) = index_of(id, "quit-") {
                     return self.act_on_running("end", at);
+                }
+                if let Some(at) = index_of(id, "add-device-") {
+                    let Some(device) = self.devices.get(at) else {
+                        return false;
+                    };
+                    let device = val("device", &*device.object);
+                    self.ask(SERVICE, "add", &[device], Asked::Added);
+                    return true;
                 }
                 if let Some(at) = index_of(id, "again-") {
                     return self.act_on_running("reopen", at);

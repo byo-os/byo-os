@@ -4,7 +4,11 @@
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+use byo_peers::Error;
+
 use crate::hosts::Computer;
+use crate::keys::{Files, SHELL, host_of};
+use crate::peers::unconfirmed;
 
 /// Where people often put programs that a shell without a terminal doesn't find. We put the helper into the first one, and it
 /// has to count more than an older one elsewhere.
@@ -70,8 +74,10 @@ pub fn master(computer: &Computer, control: &Path) -> Command {
         "StrictHostKeyChecking=ask",
         "NumberOfPasswordPrompts=3",
         "ConnectTimeout=20",
+        // Short losses, such as a change of the network, are no reason to end everything. That it doesn't answer is shown
+        // much earlier.
         "ServerAliveInterval=5",
-        "ServerAliveCountMax=3",
+        "ServerAliveCountMax=9",
         "ForwardAgent=no",
         "ForwardX11=no",
         "ClearAllForwardings=yes",
@@ -84,6 +90,73 @@ pub fn master(computer: &Computer, control: &Path) -> Command {
         command.args(["-p", &port.to_string()]);
     }
     command.args(["--", &computer.address, "exec cat"]);
+    command
+}
+
+/// For the shell that `ssh` runs a `ProxyCommand` with, which also has its own meaning for `%`
+fn for_proxy(path: &Path) -> Option<String> {
+    let path = path.to_str().filter(|p| !p.contains(char::is_control))?;
+    Some(quoted(&path.replace('%', "%%")))
+}
+
+/// A path in an option, which can have several of them with spaces between
+pub fn for_option(path: &Path) -> Option<String> {
+    let path = path.to_str()?;
+    let is_odd = |c: char| c.is_control() || "\"\\".contains(c);
+    (!path.contains(is_odd)).then(|| format!("\"{}\"", path.replace('%', "%%")))
+}
+
+/// All that `ssh` has to know about a linked device: how it gets there, and that only the key counts that the device itself
+/// has told us. These are also what is in the file for terminals.
+pub fn linked(
+    device: &str,
+    user: &str,
+    pipe: &Path,
+    files: &Files,
+) -> Option<Vec<(&'static str, String)>> {
+    let host = host_of(device);
+    let plain = |text: &str| text.to_owned();
+    Some(vec![
+        ("HostName", host.clone()),
+        ("HostKeyAlias", host),
+        ("User", plain(user)),
+        (
+            "ProxyCommand",
+            format!("{} {device} {SHELL}", for_proxy(pipe)?),
+        ),
+        (
+            "UserKnownHostsFile",
+            for_option(&files.known_hosts(device))?,
+        ),
+        ("GlobalKnownHostsFile", plain("none")),
+        ("StrictHostKeyChecking", plain("yes")),
+        ("IdentityFile", for_option(&files.key())?),
+        ("IdentitiesOnly", plain("yes")),
+        ("PreferredAuthentications", plain("publickey")),
+        // The way there survives short losses by itself.
+        ("ServerAliveInterval", plain("15")),
+        ("ServerAliveCountMax", plain("8")),
+    ])
+}
+
+/// The connection to a linked device, as [`master`]. Nothing of `~/.ssh/config` counts for it, and it never asks anything.
+pub fn master_linked(options: &[(&str, String)], device: &str, control: &Path) -> Command {
+    let mut command = Command::new("ssh");
+    command.args(["-F", "none"]);
+    for (name, value) in options {
+        command.args(["-o", &format!("{name}={value}")]);
+    }
+    for option in [
+        "BatchMode=yes",
+        "ControlMaster=yes",
+        "ControlPersist=no",
+        "ConnectTimeout=30",
+        "EscapeChar=none",
+    ] {
+        command.args(["-o", option]);
+    }
+    command.args(["-T", "-a", "-x", "-S"]).arg(control);
+    command.args(["--", &host_of(device), "exec cat"]);
     command
 }
 
@@ -195,7 +268,40 @@ pub enum Why {
     /// Someone has said that it isn't the right one.
     NotTrusted,
     Rejected,
+    /// A linked device is offline or asleep. We hear when it is back.
+    Away,
+    /// Someone doesn't allow it there.
+    Denied,
+    Unanswered,
+    /// It doesn't know yet that this device is really ours. The passphrase for remote access would do if this is true.
+    Unconfirmed(bool),
+    Locked,
+    /// It is a linked device without this service.
+    NoService,
+    /// It has no SSH server.
+    NoServer,
+    /// Its SSH server doesn't work.
+    Broken,
+    /// Devices aren't set up on this computer.
+    NotLinked,
     Other,
+}
+
+impl From<&Error> for Why {
+    fn from(error: &Error) -> Self {
+        if let Some(has_passphrase) = unconfirmed(error) {
+            return Self::Unconfirmed(has_passphrase);
+        }
+        match error {
+            Error::Denied | Error::NotAllowed => Self::Denied,
+            Error::Unanswered => Self::Unanswered,
+            Error::Unknown => Self::NoService,
+            Error::Locked => Self::Locked,
+            Error::Offline | Error::Asleep => Self::Away,
+            Error::NotReady => Self::NotLinked,
+            _ => Self::Other,
+        }
+    }
 }
 
 impl Why {
@@ -225,7 +331,13 @@ impl Why {
     pub fn can_pass(self) -> bool {
         matches!(
             self,
-            Self::Unknown | Self::Refused | Self::Silent | Self::Unreachable | Self::Other
+            Self::Unknown
+                | Self::Refused
+                | Self::Silent
+                | Self::Unreachable
+                | Self::Away
+                | Self::NotLinked
+                | Self::Other
         )
     }
 
@@ -247,6 +359,25 @@ impl Why {
             ),
             Self::NotTrusted => format!("The identity of “{name}” wasn’t confirmed"),
             Self::Rejected => format!("“{name}” rejected the user name, password or key"),
+            Self::Away => format!("“{name}” is offline or asleep"),
+            Self::Denied => format!(
+                "“{name}” doesn’t allow this. You can change that there, in Devices, with “Terminal, Apps and Files”."
+            ),
+            Self::Unanswered => format!("Nobody answered on “{name}”"),
+            Self::Unconfirmed(true) => format!(
+                "“{name}” hasn’t confirmed this device. Try again and enter the passphrase for remote access, or confirm \
+                 this device in Devices on “{name}”."
+            ),
+            Self::Unconfirmed(false) => format!(
+                "“{name}” hasn’t confirmed this device. Confirm it in Devices on “{name}”, then try again."
+            ),
+            Self::Locked => format!("“{name}” is locked"),
+            Self::NoService => format!("Remote Apps isn’t available on “{name}”"),
+            Self::NoServer => format!(
+                "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+            ),
+            Self::Broken => format!("The SSH server of “{name}” can’t start"),
+            Self::NotLinked => "Devices aren’t available on this computer at the moment".into(),
             Self::Other => format!("Can’t connect to “{name}”"),
         }
     }
@@ -270,6 +401,7 @@ mod tests {
             address: "ana@office".into(),
             port: Some(2222),
             is_added: true,
+            device: None,
         };
         let control = PathBuf::from("/run/c1");
         let all = words(&master(&computer, &control)).join(" ");
@@ -287,6 +419,25 @@ mod tests {
             );
             assert!(all.contains(" -- office "), "{all}");
         }
+    }
+
+    #[test]
+    fn a_linked_device_needs_no_question() {
+        let files = Files::new("/home/ana/50% \u{fc}/remote".into());
+        let options = linked("abc", "ana", Path::new("/opt/it's/pipe"), &files).unwrap();
+        let all = words(&master_linked(&options, "abc", Path::new("/run/c2"))).join(" ");
+        for one in [
+            "-F none -o HostName=byo-abc -o HostKeyAlias=byo-abc -o User=ana",
+            r"-o ProxyCommand='/opt/it'\''s/pipe' abc shell -o",
+            "-o UserKnownHostsFile=\"/home/ana/50%% ü/remote/known-abc\" -o GlobalKnownHostsFile=none",
+            "-o StrictHostKeyChecking=yes",
+            "-o BatchMode=yes",
+        ] {
+            assert!(all.contains(one), "no {one} in {all}");
+        }
+        assert!(all.ends_with("-S /run/c2 -- byo-abc exec cat"), "{all}");
+        assert!(linked("abc", "ana", Path::new("/a\nb"), &files).is_none());
+        assert!(linked("abc", "ana", Path::new("/a"), &Files::new("/a\"b".into())).is_none());
     }
 
     #[test]

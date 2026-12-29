@@ -2,8 +2,10 @@
 
 mod ask;
 mod computers;
+mod devices;
 mod draw;
 mod fit;
+mod linked;
 mod ours;
 mod pointers;
 mod settings;
@@ -26,15 +28,23 @@ use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_remote::peers::Peers;
 
 use crate::computers::{Computer, Computers, Kind};
+use crate::devices::{Device, Devices};
 use crate::thumb::Thumb;
-use crate::viewer::{Env, News, Viewer};
+use crate::viewer::{Env, News, Viewer, Way};
 
 pub const APP: &str = "org.byo.RemoteDesktop";
 
 /// More windows at once can only be a mistake.
 const MOST_WINDOWS: usize = 20;
+
+/// What `byo-remote-host` starts us with if another device shows its screen here
+const INCOMING: &str = "byo-remote-desktop:incoming";
+
+/// How long to wait for that screen without a window
+const COMING: Duration = Duration::from_secs(10);
 
 pub enum Input {
     Commands(Vec<Command>),
@@ -60,6 +70,14 @@ pub struct App {
     settings: Settings,
     folder: PathBuf,
     computers: Computers,
+    devices: Devices,
+    /// Those that can be reached now
+    online: Vec<String>,
+    /// The devices that requests to show our screen are about, by number
+    asked: BTreeMap<u64, String>,
+    last_asked: u64,
+    /// Until when to wait for a screen that another device shows here
+    coming: Option<Instant>,
     images: HashMap<String, Image>,
     windows: BTreeMap<u32, Viewer>,
     /// The number of the last window
@@ -90,6 +108,7 @@ impl App {
     fn new(env: Env, folder: PathBuf) -> Self {
         env.out.batch(|em| {
             em.observe("clipboard")?;
+            em.observe_many(&devices::TYPES)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Remote Desktop", &settings::CARDS);
@@ -107,6 +126,11 @@ impl App {
             settings,
             folder,
             computers,
+            devices: Devices::default(),
+            online: Vec::new(),
+            asked: BTreeMap::new(),
+            last_asked: 0,
+            coming: None,
             images: HashMap::new(),
             windows: BTreeMap::new(),
             last: 0,
@@ -133,8 +157,38 @@ impl App {
         page.send(&self.env.out);
     }
 
-    fn computer(&self) -> Option<&Computer> {
-        self.computers.get(self.chosen.as_deref()?)
+    /// What is in the list: the computers that people have added, and then their devices
+    fn listed(&self) -> Vec<Computer> {
+        let devices = self.devices.all();
+        let devices = devices.iter().map(Device::computer);
+        self.computers.all.iter().cloned().chain(devices).collect()
+    }
+
+    /// The one that is selected
+    fn computer(&self) -> Option<Computer> {
+        let id = self.chosen.as_deref()?;
+        let device = || Some(self.devices.of_card(id)?.computer());
+        self.computers.get(id).cloned().or_else(device)
+    }
+
+    /// The same if it is a linked device
+    fn device(&self) -> Option<Device> {
+        self.devices.of_card(self.chosen.as_deref()?)
+    }
+
+    /// Whether something from the menu makes sense with what is selected
+    fn can_with(&self, device: Option<&Device>, name: &str) -> bool {
+        match (name, device) {
+            ("session", device) => device.is_some_and(|d| d.shell.is_some()),
+            ("mirror", Some(d)) => d.is_mirror || self.can_show_on(d),
+            ("extend", Some(d)) => d.is_extra || self.can_show_on(d),
+            ("mirror" | "extend", None) => false,
+            _ => true,
+        }
+    }
+
+    fn can_show_on(&self, device: &Device) -> bool {
+        device.has_display && device.is_online() && self.devices.host().is_some()
     }
 
     /// Whether there is a window with its screen
@@ -270,7 +324,91 @@ impl App {
 
     // -- Screens --------------------------------------------------------------
 
-    fn connect(&mut self, computer: Computer) {
+    /// The selected one
+    fn connect_chosen(&mut self) {
+        let Some(computer) = self.computer() else {
+            return;
+        };
+        let way = match self.device() {
+            None => Way::Address,
+            Some(device) if device.has_screen => Way::Linked {
+                device: device.id,
+                is_own: device.is_own,
+            },
+            Some(_) => return,
+        };
+        self.connect(computer, way);
+    }
+
+    /// A desktop of one's own on the selected device
+    fn open_session(&mut self) {
+        let Some((device, shell)) = self.device().and_then(|d| Some((d.computer(), d.shell?)))
+        else {
+            return;
+        };
+        let session = Computer {
+            // It has a window of its own, next to that with the screen.
+            id: format!("session-{}", device.id),
+            kind: Kind::Session,
+            ..device
+        };
+        self.connect(session, Way::Shell(shell));
+    }
+
+    /// Show a screen of this computer on the selected device, or stop that.
+    fn show_there(&mut self, is_extra: bool) {
+        let Some((device, host)) = self.device().zip(self.devices.host()) else {
+            return;
+        };
+        let is_on = if is_extra {
+            device.is_extra
+        } else {
+            device.is_mirror
+        };
+        if !is_on && !self.can_show_on(&device) {
+            return;
+        }
+        let mode = if is_extra { "extend" } else { "mirror" };
+        let mut props = vec![val("to", device.id)];
+        props.extend((!is_on).then(|| val("mode", mode)));
+        let kind = if is_on { "hide" } else { "show" };
+        self.last_asked += 1;
+        let seq = self.last_asked;
+        self.env.out.batch(|em| em.request(kind, seq, host, &props));
+        self.asked.insert(seq, device.name);
+    }
+
+    /// Another device wants to have its screen here.
+    fn come(&mut self, id: &str) {
+        let Some(new) = self.devices.incoming(id) else {
+            return;
+        };
+        self.coming = None;
+        let way = Way::Here {
+            device: new.device.clone(),
+            path: new.path,
+            is_extra: new.is_extra,
+        };
+        let is_it =
+            |w: &&mut Viewer| matches!(&w.way, Way::Here { device, .. } if *device == new.device);
+        if let Some(window) = self.windows.values_mut().find(is_it) {
+            return window.come_back(way, &self.env);
+        }
+        let computer = Computer {
+            id: format!("from-{}", new.device),
+            name: match new.name.trim() {
+                "" => "Another device".to_owned(),
+                name => name.to_owned(),
+            },
+            kind: Kind::Share,
+            ..Computer::default()
+        };
+        self.connect(computer, way);
+        let window = format!("w{}", self.last);
+        self.page(|page| page.toggle_full(&window, false));
+    }
+
+    fn connect(&mut self, computer: Computer, way: Way) {
         let known = self
             .windows
             .iter()
@@ -285,7 +423,7 @@ impl App {
             return self.draw();
         }
         self.last += 1;
-        let mut viewer = Viewer::new(self.last, computer, &self.env);
+        let mut viewer = Viewer::new(self.last, computer, way, &self.env);
         self.page(|page| draw::screen(&viewer, page));
         viewer.draw(&self.env);
         // It connects once it knows how large it is.
@@ -303,7 +441,8 @@ impl App {
         });
         let id = viewer.computer.id.as_str();
         // It may have been removed from the list in the meantime.
-        let is_wanted = self.settings.is("screens") && self.computers.get(id).is_some();
+        let is_wanted = self.settings.is("screens")
+            && (self.computers.get(id).is_some() || self.devices.of_card(id).is_some());
         if let Some(thumb) = last.filter(|_| is_wanted) {
             if let Err(e) = thumb.save(&thumb::path(&self.folder, id)) {
                 tracing::warn!("can't save what the screen looked like: {e}");
@@ -327,7 +466,9 @@ impl App {
         };
         let was_shown = viewer.is_shown();
         viewer.news(epoch, news, &self.env);
-        if viewer.is_shown() != was_shown {
+        if viewer.is_over {
+            self.close_screen(n);
+        } else if viewer.is_shown() != was_shown {
             self.draw();
         }
     }
@@ -336,8 +477,13 @@ impl App {
 
     /// Something from the menu or a button of the first window. Returns whether there was something to do.
     fn act(&mut self, name: &str, seat: &str) -> bool {
-        let one = self.computer().cloned();
-        match (name, one) {
+        let device = self.device();
+        if !self.can_with(device.as_ref(), name) {
+            return false;
+        }
+        // Devices are there by themselves.
+        let saved = self.computer().filter(|_| device.is_none());
+        match (name, saved) {
             ("add", _) => self.show_draft(Computer::default()),
             ("settings", _) => self.settings.show(seat, &self.env.out),
             ("close", _) => self.close(),
@@ -345,7 +491,10 @@ impl App {
                 self.problem.clear();
                 self.draw();
             }
-            ("open", Some(one)) => self.connect(one),
+            ("open", _) if self.chosen.is_some() => self.connect_chosen(),
+            ("session", _) => self.open_session(),
+            ("mirror", _) => self.show_there(false),
+            ("extend", _) => self.show_there(true),
             ("edit", Some(one)) => self.show_draft(one),
             ("duplicate", Some(one)) => {
                 let copy = Computer {
@@ -375,7 +524,8 @@ impl App {
         match key {
             "clipboard" => self.env.has_clipboard = self.settings.is("clipboard"),
             "screens" if !self.settings.is("screens") => {
-                let all: Vec<_> = self.computers.all.iter().map(|c| c.id.clone()).collect();
+                // Also of devices that aren't there now
+                let all: Vec<_> = self.images.keys().cloned().collect();
                 all.iter().for_each(|id| self.forget_image(id));
                 self.draw();
             }
@@ -451,6 +601,8 @@ impl App {
         match (id, kind) {
             (_, "ping") => {}
             ("main", "activate") => self.open(),
+            // Whatever comes is an object that we hear about anyway.
+            ("main", "open") => {}
             ("main", "action") => {
                 self.open();
                 return self.act("settings", seat);
@@ -467,13 +619,42 @@ impl App {
             }
             ("grid", "select") => {
                 let at = get(props, "selected").and_then(|s| s.trim().parse::<usize>().ok());
-                self.chosen = at.and_then(|i| Some(self.computers.all.get(i)?.id.clone()));
+                self.chosen = at.and_then(|i| Some(self.listed().get(i)?.id.clone()));
                 self.draw();
             }
             ("grid", "open") => return self.act("open", seat),
             ("around", "pointerdown") => {
                 if self.computer().is_none() || !context::is_wanted(props, "item-") {
                     return false;
+                }
+                if let Some(device) = self.device() {
+                    let can = |name| self.can_with(Some(&device), name);
+                    let label = |is_on, stop, start| if is_on { stop } else { start };
+                    let items = [
+                        ("open", "Connect", device.has_screen),
+                        ("session", "Open Separate Session", can("session")),
+                        ("-", "", true),
+                        (
+                            "mirror",
+                            label(
+                                device.is_mirror,
+                                "Stop Showing My Screen There",
+                                "Show My Screen There",
+                            ),
+                            can("mirror"),
+                        ),
+                        (
+                            "extend",
+                            label(
+                                device.is_extra,
+                                "Stop Using as Second Display",
+                                "Use as Second Display",
+                            ),
+                            can("extend"),
+                        ),
+                    ];
+                    self.page(|page| context::open("popup", props, &items, page));
+                    return true;
                 }
                 let items = [
                     ("open", "Connect", true),
@@ -532,7 +713,54 @@ impl App {
         is_handled
     }
 
+    /// Something about linked devices is new.
+    fn devices_changed(&mut self, command: &Command) {
+        if let Command::Upsert { kind, id, .. } = command
+            && kind == "incoming-screen"
+        {
+            self.come(id);
+        }
+        let all = self.devices.all();
+        let online = all.into_iter().filter(Device::is_online).map(|d| d.id);
+        let online: Vec<String> = online.collect();
+        for viewer in self.windows.values_mut() {
+            for device in online.iter().filter(|d| !self.online.contains(d)) {
+                viewer.is_back(device);
+            }
+            if let Way::Shell(shell) = &viewer.way {
+                let note = self.devices.note(shell);
+                viewer.noted(&note, &self.env);
+            }
+        }
+        self.online = online;
+        self.draw();
+    }
+
+    /// An answer. Those about clipboards are for the windows.
+    fn answered(&mut self, kind: &str, seq: u64, props: &[Prop]) {
+        match kind {
+            "reach" => {
+                let mut windows = self.windows.values_mut();
+                windows.any(|w| w.reached(seq, props, &self.env));
+            }
+            "show" | "hide" => {
+                let Some(name) = self.asked.remove(&seq) else {
+                    return;
+                };
+                if get(props, "error").is_some() {
+                    let name = byo_kit::page::cut(&name, 60);
+                    self.problem = format!("This screen can’t be shown on “{name}”.");
+                    self.draw();
+                }
+            }
+            _ => {}
+        }
+    }
+
     fn command(&mut self, command: &Command) {
+        if self.devices.hear(command) {
+            return self.devices_changed(command);
+        }
         let mut is_ours = false;
         for viewer in self.windows.values_mut() {
             is_ours |= viewer.command(command, &self.env);
@@ -550,6 +778,9 @@ impl App {
                     .out
                     .batch(|em| em.ack(kind.as_str(), *seq, &answer));
             }
+            Command::Response {
+                kind, seq, props, ..
+            } => self.answered(kind.as_str(), *seq, props),
             Command::Request { kind, seq, .. } if !is_ours => {
                 let answer = [val("error", "unhandled")];
                 self.env
@@ -575,7 +806,8 @@ impl App {
 
     /// When there is something to do next
     fn wait(&self, now: Instant) -> Duration {
-        let next = self.windows.values().filter_map(Viewer::wait).min();
+        let next = self.windows.values().filter_map(Viewer::wait);
+        let next = next.chain(self.coming).min();
         next.map_or(Duration::from_secs(3600), |t| {
             t.saturating_duration_since(now)
         })
@@ -585,6 +817,12 @@ impl App {
         let now = Instant::now();
         for viewer in self.windows.values_mut() {
             viewer.tick(now, &self.env);
+        }
+        let over = self.windows.values().filter(|w| w.is_over).map(|w| w.n);
+        let over: Vec<u32> = over.collect();
+        over.into_iter().for_each(|n| self.close_screen(n));
+        if self.coming.take_if(|t| *t <= now).is_some() {
+            self.end_if_idle();
         }
     }
 
@@ -638,8 +876,11 @@ fn own_name() -> String {
 
 fn run() -> io::Result<()> {
     let (sender, inputs) = mpsc::channel();
+    let out = SharedOut::new(io::stdout());
+    let peers = Peers::new(out.clone());
     let env = Env {
-        out: SharedOut::new(io::stdout()),
+        out,
+        peers: peers.clone(),
         sender: sender.clone(),
         folder: ask::folder()?,
         client: std::env::var("BYO_CLIENT").unwrap_or_else(|_| "remote-desktop".to_owned()),
@@ -647,11 +888,16 @@ fn run() -> io::Result<()> {
         has_clipboard: true,
     };
     let folder = env.folder.clone();
-    read(sender);
+    read(sender, peers);
     let mut app = App::new(env, computers::folder());
-    app.open();
-    if std::env::args().nth(1).as_deref() == Some("--settings") {
-        app.act("settings", "");
+    match std::env::args().nth(1).as_deref() {
+        // Nobody here has asked for the list.
+        Some(INCOMING) => app.coming = Some(Instant::now() + COMING),
+        Some("--settings") => {
+            app.open();
+            app.act("settings", "");
+        }
+        _ => app.open(),
     }
     while !app.is_over {
         match inputs.recv_timeout(app.wait(Instant::now())) {
@@ -664,9 +910,13 @@ fn run() -> io::Result<()> {
     std::fs::remove_dir_all(folder)
 }
 
-fn read(sender: Sender<Input>) {
+fn read(sender: Sender<Input>, peers: Peers) {
     std::thread::spawn(move || {
-        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        byo_kit::input::read(|mut commands| {
+            // Threads wait for these.
+            commands.retain(|c| !peers.hear(c));
+            let _ = sender.send(Input::Commands(commands));
+        });
         let _ = sender.send(Input::Gone);
     });
 }

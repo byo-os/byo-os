@@ -21,11 +21,38 @@ pub struct Added {
     pub port: Option<u16>,
 }
 
+/// What we remember of a linked device, see `services/devices/CONNECTED.md`
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Known {
+    /// That of the computer, which also stays the same if the device has another name
+    pub id: String,
+    pub device: String,
+    /// The name to sign in with there, once it has told us
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub user: String,
+    /// It belongs to someone else, and was added here by hand.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub added: bool,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Saved {
     computer: Vec<Added>,
+    device: Vec<Known>,
 }
+
+/// A linked device that could be a computer here
+#[derive(Debug, Clone, PartialEq)]
+pub struct Device {
+    pub id: String,
+    pub name: String,
+    pub is_own: bool,
+}
+
+/// Nobody has more devices than that. The oldest ones are forgotten.
+const MOST_DEVICES: usize = 200;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Computer {
@@ -36,6 +63,8 @@ pub struct Computer {
     pub port: Option<u16>,
     /// Someone has added it here, so it can be removed here.
     pub is_added: bool,
+    /// The ID of the linked device that it is, which needs no address, password or question about its key
+    pub device: Option<String>,
 }
 
 /// Whether `ssh` can have it as the name of a computer, with or without that of a person. It must not be taken for
@@ -71,15 +100,17 @@ pub fn is_id(text: &str) -> bool {
         && text.bytes().all(is_fine)
 }
 
-fn free_id(first: &str, all: &[Computer]) -> String {
+fn free_id(first: &str, all: &[Computer], known: &[Known]) -> String {
     let others = (2..).map(|n| format!("{first}-{n}"));
     let mut ids = std::iter::once(first.to_owned()).chain(others);
-    let id = ids.find(|id| all.iter().all(|c| c.id != *id));
-    id.unwrap_or_default()
+    let is_free =
+        |id: &String| all.iter().all(|c| c.id != *id) && known.iter().all(|k| k.id != *id);
+    ids.find(is_free).unwrap_or_default()
 }
 
-/// All of them, each with an ID of its own. Those that were added come first.
-pub fn all(added: &[Added], config: &[String]) -> Vec<Computer> {
+/// All of them, each with an ID of its own. Those that were added come first. The IDs of linked devices are kept for them,
+/// also while they aren't there.
+fn all(added: &[Added], config: &[String], known: &[Known]) -> Vec<Computer> {
     let mut all: Vec<Computer> = Vec::new();
     let of_config = config.iter().map(|name| ("", &**name, &**name, None));
     let of_config = of_config.map(|c| (c, false));
@@ -96,11 +127,12 @@ pub fn all(added: &[Added], config: &[String]) -> Vec<Computer> {
             false => id_of(name),
         };
         all.push(Computer {
-            id: free_id(&first, &all),
+            id: free_id(&first, &all, known),
             name: name.to_owned(),
             address: address.to_owned(),
             port,
             is_added,
+            device: None,
         });
     }
     all
@@ -132,6 +164,10 @@ fn read_config(path: &Path, home: &Path, depth: usize, names: &mut Vec<String>) 
         } else if key.eq_ignore_ascii_case("include") && depth < DEEPEST {
             for word in words {
                 for path in included(word, home) {
+                    // Those in there are linked devices, which are known already.
+                    if path.ends_with(crate::terminals::FILE) {
+                        continue;
+                    }
                     read_config(&path, home, depth + 1, names);
                 }
             }
@@ -165,6 +201,7 @@ fn included(word: &str, home: &Path) -> Vec<PathBuf> {
 pub struct Store {
     path: PathBuf,
     pub added: Vec<Added>,
+    pub known: Vec<Known>,
 }
 
 impl Store {
@@ -184,19 +221,109 @@ impl Store {
             Err(_) => Saved::default(),
         };
         let mut added = saved.computer;
+        let mut known = saved.device;
+        known.retain(|k| {
+            let is_user = k.user.is_empty() || crate::keys::is_user(&k.user);
+            is_id(&k.id) && crate::peers::is_device(&k.device) && is_user
+        });
         // Those of older versions don't have one.
-        for computer in all(&added, &[]) {
+        for computer in all(&added, &[], &known) {
             let is_it = |a: &&mut Added| (&a.address, a.port) == (&computer.address, computer.port);
             if let Some(one) = added.iter_mut().find(is_it) {
                 one.id = computer.id;
             }
         }
-        Self { path, added }
+        Self { path, added, known }
+    }
+
+    /// All computers. A device that is new gets an ID, which is saved.
+    pub fn all(&mut self, config: &[String], devices: &[Device]) -> Vec<Computer> {
+        let mut all = all(&self.added, config, &self.known);
+        let mut is_new = false;
+        for device in devices {
+            let known = self.known.iter().find(|k| k.device == device.id);
+            if !device.is_own && known.is_none_or(|k| !k.added) {
+                continue;
+            }
+            let id = match known {
+                Some(known) => known.id.clone(),
+                None => {
+                    let id = free_id(&id_of(&device.name), &all, &self.known);
+                    let known = Known {
+                        id: id.clone(),
+                        device: device.id.clone(),
+                        ..Known::default()
+                    };
+                    self.remember(known);
+                    is_new = true;
+                    id
+                }
+            };
+            // Only if someone has changed the file by hand
+            if all.iter().any(|c| c.id == id) {
+                continue;
+            }
+            all.push(Computer {
+                id,
+                name: device.name.clone(),
+                address: crate::keys::host_of(&device.id),
+                port: None,
+                is_added: !device.is_own,
+                device: Some(device.id.clone()),
+            });
+        }
+        if is_new && let Err(e) = self.save() {
+            tracing::error!("can't save the list of computers: {e}");
+        }
+        all
+    }
+
+    fn remember(&mut self, known: Known) {
+        self.known.push(known);
+        let over = self.known.len().saturating_sub(MOST_DEVICES);
+        self.known.drain(..over);
+    }
+
+    pub fn user_of(&self, device: &str) -> Option<&str> {
+        let known = self.known.iter().find(|k| k.device == device)?;
+        (!known.user.is_empty()).then_some(&*known.user)
+    }
+
+    /// The device has told us who we are there.
+    pub fn set_user(&mut self, device: &str, user: &str) -> io::Result<()> {
+        match self.known.iter_mut().find(|k| k.device == device) {
+            Some(known) if known.user != user => user.clone_into(&mut known.user),
+            _ => return Ok(()),
+        }
+        self.save()
+    }
+
+    /// Have the device of someone else here, or no longer.
+    pub fn set_added(
+        &mut self,
+        device: &Device,
+        config: &[String],
+        is_added: bool,
+    ) -> io::Result<()> {
+        match self.known.iter_mut().find(|k| k.device == device.id) {
+            Some(known) => known.added = is_added,
+            None => {
+                let all = all(&self.added, config, &self.known);
+                let known = Known {
+                    id: free_id(&id_of(&device.name), &all, &self.known),
+                    device: device.id.clone(),
+                    user: String::new(),
+                    added: is_added,
+                };
+                self.remember(known);
+            }
+        }
+        self.save()
     }
 
     /// `config` has the others. None of them changes its ID because of this one.
     pub fn add(&mut self, mut new: Added, config: &[String]) -> io::Result<()> {
-        let known = all(&self.added, config);
+        let known = all(&self.added, config, &self.known);
         let same = known
             .iter()
             .find(|c| c.address == new.address && c.port == new.port);
@@ -206,7 +333,7 @@ impl Store {
                     true => &new.address,
                     false => &new.name,
                 };
-                free_id(&id_of(name), &known)
+                free_id(&id_of(name), &known, &self.known)
             },
             |c| c.id.clone(),
         );
@@ -225,6 +352,7 @@ impl Store {
     fn save(&self) -> io::Result<()> {
         let saved = Saved {
             computer: self.added.clone(),
+            device: self.known.clone(),
         };
         let content = toml::to_string(&saved).map_err(io::Error::other)?;
         byo_kit::files::store(&self.path, content)
@@ -278,7 +406,7 @@ mod tests {
             added("Evil", "-oX"),
         ];
         let config = ["b-ro".to_owned(), "nas".into(), "10.0.0.1".into()];
-        let all = all(&own, &config);
+        let all = all(&own, &config, &[]);
         let ids: Vec<_> = all.iter().map(|c| (&*c.id, &*c.name, c.is_added)).collect();
         assert_eq!(
             ids,
@@ -305,12 +433,12 @@ mod tests {
         store.add(added("NAS", "two"), &config).unwrap();
         store.add(added("Office", "three"), &config).unwrap();
         let ids = |store: &Store| -> Vec<String> {
-            let all = all(&store.added, &config).into_iter();
+            let all = all(&store.added, &config, &[]).into_iter();
             all.map(|c| format!("{}={}", c.id, c.address)).collect()
         };
         let all_ids = ["nas=one", "nas-2=two", "office-2=three", "office=office"];
         assert_eq!(ids(&store), all_ids);
-        let first = all(&store.added, &config).remove(0);
+        let first = all(&store.added, &config, &[]).remove(0);
         store.remove(&first).unwrap();
         assert_eq!(ids(&Store::open(path.clone())), all_ids[1..]);
         // What someone has written there isn't lost because of a mistake.
@@ -318,6 +446,49 @@ mod tests {
         assert!(Store::open(path.clone()).added.is_empty());
         let kept = std::fs::read_to_string(folder.join("remote.toml.broken")).unwrap();
         assert_eq!(kept, "oops");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn linked_devices_keep_their_ids() {
+        let folder = std::env::temp_dir().join(format!("byo-remote-linked-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        let path = folder.join("remote.toml");
+        let device = |id: &str, name: &str, is_own| Device {
+            id: id.into(),
+            name: name.into(),
+            is_own,
+        };
+        let mut store = Store::open(path.clone());
+        let laptop = device("d1", "Laptop", true);
+        let theirs = device("d2", "Ben’s PC", false);
+        let ids = |all: Vec<Computer>| -> Vec<String> {
+            let one = |c: Computer| format!("{}={}", c.id, c.address);
+            all.into_iter().map(one).collect()
+        };
+        let both = [laptop.clone(), theirs.clone()];
+        assert_eq!(ids(store.all(&[], &both)), ["laptop=byo-d1"]);
+        // One with the same name that comes later doesn't take its place, also while the device isn't there.
+        let config = ["laptop".to_owned()];
+        assert_eq!(ids(store.all(&config, &[])), ["laptop-2=laptop"]);
+        let mut store = Store::open(path);
+        let renamed = device("d1", "Old Laptop", true);
+        assert_eq!(
+            ids(store.all(&config, &[renamed])),
+            ["laptop-2=laptop", "laptop=byo-d1"]
+        );
+        store.set_added(&theirs, &config, true).unwrap();
+        assert_eq!(
+            ids(store.all(&[], &both)),
+            ["laptop=byo-d1", "ben-s-pc=byo-d2"]
+        );
+        store.set_user("d1", "ana").unwrap();
+        assert_eq!(
+            (store.user_of("d1"), store.user_of("d2")),
+            (Some("ana"), None)
+        );
+        store.set_added(&theirs, &config, false).unwrap();
+        assert_eq!(store.all(&[], &both).len(), 1);
         std::fs::remove_dir_all(folder).unwrap();
     }
 
@@ -331,11 +502,13 @@ mod tests {
         };
         write(
             "config",
-            "Include more.d/*.conf\nInclude config\n# Host no\nHost *\n  User ana\n\
+            "Include more.d/*.conf\nInclude config\nInclude \"../byo-os/ssh_config\"\n# Host no\nHost *\n  User ana\n\
              host=nas \"media\" !not *.x\n\tHostName 10.0.0.2\nMatch host other\n",
         );
         write("more.d/a.conf", "Host office\nHost nas\n");
         write("more.d/b.txt", "Host wrong\n");
+        std::fs::create_dir_all(home.join("byo-os")).unwrap();
+        std::fs::write(home.join("byo-os/ssh_config"), "Host laptop\n").unwrap();
         assert_eq!(of_config(&home), ["office", "nas", "media"]);
         std::fs::remove_dir_all(home).unwrap();
     }
@@ -356,7 +529,7 @@ mod tests {
         // It keeps its ID with another name.
         let work = with_id("office", added("Work", "office"));
         assert_eq!(store.added, [with_id("nas", added("NAS", "nas")), work]);
-        let all = all(&store.added, &[]);
+        let all = all(&store.added, &[], &[]);
         store.remove(&all[0]).unwrap();
         assert_eq!(store.added.len(), 1);
         std::fs::remove_dir_all(folder).unwrap();

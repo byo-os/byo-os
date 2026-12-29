@@ -21,8 +21,6 @@ pub enum Step {
     Viewer(Option<Link>),
     /// The viewer shows this frame.
     Shown(u32),
-    /// There are no pictures any more, until there are others.
-    Clear,
 }
 
 pub fn start(out: SharedOut) -> Sender<Step> {
@@ -110,10 +108,6 @@ impl Stream {
                 if let Some((_, rate)) = &mut self.viewer {
                     rate.arrived(frame, now);
                 }
-            }
-            Step::Clear => {
-                self.encoder = None;
-                self.told = None;
             }
         }
     }

@@ -6,12 +6,21 @@ pub const SCHEME: &str = "remote";
 
 /// The place of a full path of a computer
 pub fn of(computer: &str, path: &str) -> String {
-    format!("{SCHEME}://{computer}{}", path.trim_end_matches('/'))
+    of_scheme(SCHEME, computer, path)
+}
+
+/// The same for other sources, such as folders that connected devices share
+pub fn of_scheme(scheme: &str, computer: &str, path: &str) -> String {
+    format!("{scheme}://{computer}{}", path.trim_end_matches('/'))
 }
 
 /// The computer and the path there
 pub fn split(place: &str) -> Option<(&str, &str)> {
-    let rest = place.strip_prefix(SCHEME)?.strip_prefix("://")?;
+    split_scheme(SCHEME, place)
+}
+
+pub fn split_scheme<'a>(scheme: &str, place: &'a str) -> Option<(&'a str, &'a str)> {
+    let rest = place.strip_prefix(scheme)?.strip_prefix("://")?;
     let (computer, path) = match rest.find('/') {
         Some(at) => rest.split_at(at),
         None => (rest, "/"),

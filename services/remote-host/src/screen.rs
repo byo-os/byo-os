@@ -4,48 +4,79 @@
 use std::collections::BTreeMap;
 
 use byo::Prop;
-use byo::screens::Screen;
+use byo::screens::{Screen, Screens};
 use byo_kit::out::{flag, val};
-use byo_kit::page::Page;
+use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
 use byo_remote_frames::messages::{Pointer, Size, ToHost, held};
 
-const VIRTUAL: &str = "remote";
-const COPY: &str = "copy";
-const KEYS: &str = "keys";
+/// The screen of a session
+pub const SESSION: &str = "remote";
 
 /// More keys at once can only be a mistake.
 const MOST_KEYS: usize = 32;
 
-pub fn is_ours(id: &str) -> bool {
-    matches!(id, VIRTUAL | COPY)
+/// Pictures of a screen that people here see, for the viewer with this number
+pub fn copy_id(number: u64) -> String {
+    format!("copy-{number}")
 }
 
-fn size(size: Size) -> [Prop; 4] {
+/// One more screen, which another device shows
+pub fn extra_id(number: u64) -> String {
+    format!("extra-{number}")
+}
+
+pub fn is_ours(id: &str) -> bool {
+    id == SESSION || id.starts_with("copy-") || id.starts_with("extra-")
+}
+
+fn is_copy(id: &str) -> bool {
+    id.starts_with("copy-")
+}
+
+fn size(name: &str, size: Size) -> [Prop; 4] {
     [
-        val("name", "Remote"),
+        val("name", name),
         val("width", size.width.to_string()),
         val("height", size.height.to_string()),
         val("scale", size.scale.to_string()),
     ]
 }
 
-/// A screen of our own
-pub fn make(of: Size, page: &mut Page) {
-    page.put("virtual-screen", VIRTUAL, &size(of));
+/// A screen of our own. If the other side doesn't draw the pointer itself, it is in the pictures.
+pub fn make(id: &str, name: &str, of: Size, has_pointer: bool, page: &mut Page) {
+    let mut props = size(name, of).to_vec();
+    flag_if(&mut props, "pointer", has_pointer);
+    page.put("virtual-screen", id, &props);
 }
 
-pub fn resize(to: Size, page: &mut Page) {
-    page.patch("virtual-screen", VIRTUAL, &size(to));
+pub fn resize(id: &str, name: &str, to: Size, page: &mut Page) {
+    page.patch("virtual-screen", id, &size(name, to));
 }
 
-/// The pictures of one that people here see. The pointer isn't in them, as the other computer shows its own.
-pub fn copy(of: &str, page: &mut Page) {
-    page.put("screen-copy", COPY, &[val("of", of)]);
+/// The pictures of one that people here see
+pub fn copy(id: &str, of: &str, has_pointer: bool, page: &mut Page) {
+    let mut props = vec![val("of", of)];
+    flag_if(&mut props, "pointer", has_pointer);
+    page.put("screen-copy", id, &props);
 }
 
-pub fn end_copy(page: &mut Page) {
-    page.remove("screen-copy", COPY);
+pub fn end(id: &str, page: &mut Page) {
+    let kind = if is_copy(id) {
+        "screen-copy"
+    } else {
+        "virtual-screen"
+    };
+    page.remove(kind, id);
+}
+
+/// The screen that the pictures of one of these show. `copied` is what a copy is of.
+pub fn shown<'a>(screens: &'a Screens, id: &str, copied: Option<&str>) -> Option<&'a Screen> {
+    if is_copy(id) {
+        return screens.get(copied?);
+    }
+    let is_it = |of: &String| of.rsplit(':').next() == Some(id);
+    screens.iter().find(|s| s.of.as_ref().is_some_and(is_it))
 }
 
 pub enum Heard {
@@ -75,6 +106,8 @@ pub fn event(kind: &str, props: &[Prop]) -> Heard {
 pub struct Hands {
     /// What the pointer looks like
     pub pointer: Pointer,
+    /// The `keyboard` for its keys
+    keyboard: String,
     /// The compositor's own, which can be told what to do
     mouse: String,
     /// Where the screen is on the plane that has all of them
@@ -85,10 +118,12 @@ pub struct Hands {
     buttons: Vec<&'static str>,
 }
 
-impl Default for Hands {
-    fn default() -> Self {
+impl Hands {
+    /// Everyone who is connected has their own, with this number.
+    pub fn new(number: u64) -> Self {
         Self {
             pointer: Pointer::Name("default".into()),
+            keyboard: format!("keys{number}"),
             mouse: "compositor:pointer".into(),
             corner: (0.0, 0.0),
             size: (f64::MAX, f64::MAX),
@@ -96,9 +131,12 @@ impl Default for Hands {
             buttons: Vec::new(),
         }
     }
-}
 
-impl Hands {
+    /// Whether something is pressed
+    pub fn is_holding(&self) -> bool {
+        !self.keys.is_empty() || !self.buttons.is_empty()
+    }
+
     /// The screen that they are on
     pub fn on(&mut self, screen: &Screen) {
         self.corner = (screen.place.x, screen.place.y);
@@ -109,18 +147,22 @@ impl Hands {
     }
 
     pub fn start(&self, page: &mut Page) {
-        page.put("keyboard", KEYS, &[]);
+        page.put("keyboard", &self.keyboard, &[]);
     }
 
     /// Nobody has a finger on anything any more.
     pub fn stop(&mut self, page: &mut Page) {
         self.release(page);
-        page.remove("keyboard", KEYS);
+        page.remove("keyboard", &self.keyboard);
     }
 
-    fn release(&mut self, page: &mut Page) {
+    pub fn release(&mut self, page: &mut Page) {
         for (code, key) in std::mem::take(&mut self.keys) {
-            page.message("keyup", KEYS, &[val("key", key), val("code", code)]);
+            page.message(
+                "keyup",
+                &self.keyboard,
+                &[val("key", key), val("code", code)],
+            );
         }
         for button in std::mem::take(&mut self.buttons) {
             page.message("release", &self.mouse, &[val("button", button)]);
@@ -154,18 +196,22 @@ impl Hands {
                 }
                 if !is_down {
                     self.keys.remove(code);
-                    return page.message("keyup", KEYS, &props);
+                    return page.message("keyup", &self.keyboard, &props);
                 }
                 if self.keys.len() < MOST_KEYS {
                     self.keys.insert(code.clone(), key.clone());
                 }
-                page.message("keydown", KEYS, &props);
+                page.message("keydown", &self.keyboard, &props);
             }
             ToHost::Text(text) => {
                 // Something that a key inserts, even if there is none for it
                 let key = val("key", "Unidentified");
-                page.message("keydown", KEYS, &[key.clone(), val("text", text.as_str())]);
-                page.message("keyup", KEYS, &[key]);
+                page.message(
+                    "keydown",
+                    &self.keyboard,
+                    &[key.clone(), val("text", text.as_str())],
+                );
+                page.message("keyup", &self.keyboard, &[key]);
             }
             ToHost::Point { x, y } => {
                 // Not onto another screen, which the other computer doesn't see
@@ -232,7 +278,7 @@ mod tests {
 
     #[test]
     fn pointers_stay_on_their_screen() {
-        let mut hands = Hands::default();
+        let mut hands = Hands::new(1);
         hands.on(&Screen {
             id: "gpu:s2".into(),
             place: Place::new(-1000.0, 20.0, 1000.0, 700.0),
@@ -253,10 +299,10 @@ mod tests {
 
     #[test]
     fn what_is_held_is_let_go() {
-        let mut hands = Hands::default();
+        let mut hands = Hands::new(1);
         let out = does(&mut hands, key("a", true));
         assert!(
-            out.contains(".keydown keys key=a code=KeyA mod-ctrl"),
+            out.contains(".keydown keys1 key=a code=KeyA mod-ctrl"),
             "{out}"
         );
         does(
@@ -268,7 +314,7 @@ mod tests {
             },
         );
         let out = does(&mut hands, ToHost::Release);
-        assert!(out.contains(".keyup keys key=a code=KeyA"), "{out}");
+        assert!(out.contains(".keyup keys1 key=a code=KeyA"), "{out}");
         assert!(out.contains("button=right"), "{out}");
         assert_eq!(does(&mut hands, ToHost::Release), "");
     }

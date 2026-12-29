@@ -8,6 +8,15 @@
 | Shared screen | The screen that people there see. Someone there has to allow it each time | The same, and someone has to be logged in to BYO/OS |
 | VNC | The screen of a Mac or of anything else with a VNC server | A VNC server, and an SSH server unless that is turned off |
 
+[Linked devices](../../services/devices/CONNECTED.md) that share their screen, or can show one, are in the list by themselves:
+
+| | |
+|---|---|
+| Connect | The screen that people see there. `byo-devices` asks them if they want that. One's own devices are controlled at once, others only after Request Control |
+| Open Separate Session | Over [SSH without a password](../../services/remote/REMOTE.md#linked-devices) |
+| Show My Screen There | The other device shows a copy of this screen |
+| Use as Second Display | The other device is one more screen of this computer |
+
 ## Trying it
 
 On a computer with an SSH server and BYO/OS, also the same one:
@@ -35,12 +44,20 @@ byo-remote-desktop ── ssh ana@office byo-remote-host ── socket ── by
   we show that as an `alert`. Passwords aren't saved.
 - What goes over it is in [`REMOTE-FRAMES.md`](../../libs/remote-frames/REMOTE-FRAMES.md). The other side is in
   [`REMOTE-HOST.md`](../../services/remote-host/REMOTE-HOST.md).
+- For linked devices, the same goes over a stream of `byo-devices` instead of `ssh` (`linked.rs`), with a second one for keys and pointers. `screens.rs` of `byo-remote` has what is
+  only for that. Both sides need the same version of BYO/OS.
+- A device that hasn't confirmed this one has someone asked. Until then it says “Waiting for confirmation…”. If nobody confirms, it says what to do, and doesn't try
+  again by itself, so nobody is asked again and again.
+- “Show My Screen There” is a request to the [`screen-host`](../../services/remote-host/REMOTE-HOST.md#linked-devices) of this computer. On the other one, that makes an `incoming-screen`
+  and opens `byo-remote-desktop:incoming`. The screen fills the display there, with the name and Stop in the toolbar for the first seconds, and at the upper edge. Escape leaves the
+  full screen. After a loss, the window waits 75 seconds for it.
 - VNC is done by [`byo-rfb`](../../libs/rfb/RFB.md), over `ssh -W localhost:5900`, or directly. Then nothing is encrypted.
 
 | File | |
 |---|---|
 | `main.rs` | the list of computers, and all windows |
 | `viewer.rs` | one window with a screen |
+| `devices.rs`, `linked.rs` | what is known about linked devices, and streams to them |
 | `ours.rs`, `vnc.rs` | the two kinds of connections |
 | `ssh.rs`, `ask.rs` | `ssh`, its questions, and why it didn't work |
 | `fit.rs` | where the other screen is in the window |
@@ -49,6 +66,7 @@ byo-remote-desktop ── ssh ana@office byo-remote-host ── socket ── by
 
 ## Using it
 
+- If the other computer has several screens, the menu Screen chooses one. Several windows on different computers can look at the same one.
 - **Match Window Size** gives the other screen the size of the window. That is possible for sessions, and some VNC servers. **Zoom to Fit**
   shows all of it, and **Actual Size** moves it with the pointer if it is larger than the window.
 - While the screen has the focus, all keys go there. Only what the desktop here takes for itself doesn't arrive, such as the keys for
@@ -80,7 +98,7 @@ Settings are in the domain `remote-desktop`: `clipboard`, `screens` (the small p
 ## What it can't do
 
 - **Sound** stays on the other computer.
-- Files can't be copied from one to the other. [Files](../../services/remote/REMOTE.md) does that.
-- Only the main screen of several is shown.
+- Files can't be copied or dragged from one to the other. [Files](../../services/remote/REMOTE.md) does that.
+- Several screens at once in one window. One of them can be chosen.
 - Pinching and fingers aren't sent, only the pointer, its buttons, scrolling and keys.
 - VNC servers that need an Apple ID, a user name or their own encryption.

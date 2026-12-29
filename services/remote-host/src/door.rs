@@ -59,7 +59,7 @@ fn pass_on(stream: UnixStream, start: &ToHost) -> io::Result<()> {
 }
 
 /// Without waiting for more, unlike `io::copy`, which may keep something
-fn copy(from: &mut impl Read, to: &mut impl Write) -> io::Result<()> {
+pub fn copy(from: &mut impl Read, to: &mut impl Write) -> io::Result<()> {
     let mut buffer = vec![0; 1 << 16];
     loop {
         match from.read(&mut buffer) {

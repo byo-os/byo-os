@@ -15,8 +15,11 @@ pub struct App {
     pub comment: String,
     /// The name of its icon
     pub icon: String,
-    /// It speaks our protocol, so it can be shown on another computer.
+    /// It speaks our protocol.
     pub is_native: bool,
+    /// It can be shown on another computer.
+    pub is_possible: bool,
+    needs_terminal: bool,
     pub is_hidden: bool,
     types: Vec<String>,
     command: String,
@@ -129,6 +132,8 @@ impl App {
             comment: local("Comment"),
             icon: get("Icon"),
             is_native: is("X-BYO-Protocol"),
+            is_possible: is("X-BYO-Protocol"),
+            needs_terminal: is("Terminal"),
             is_hidden: is("NoDisplay"),
             types: list(&get("MimeType")).map(str::to_owned).collect(),
             command: get("Exec"),
@@ -180,6 +185,19 @@ fn languages() -> Vec<String> {
     languages.extend(first.split_once('_').map(|(start, _)| start.to_owned()));
     languages.retain(|l| !matches!(&**l, "" | "C" | "POSIX"));
     languages
+}
+
+/// Whether there is such a program in one of the folders for them
+pub fn has_program(name: &str) -> bool {
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    std::env::split_paths(&path).any(|folder| folder.join(name).is_file())
+}
+
+/// Apps for Wayland and X11 can be shown, too, if there is what they need.
+pub fn allow_others(apps: &mut [App]) {
+    for app in apps {
+        app.is_possible |= !app.needs_terminal;
+    }
 }
 
 /// All apps in these folders. If two have the same name, the first one counts.
@@ -283,15 +301,20 @@ fn chosen(kind: &str, folders: &[PathBuf]) -> Vec<String> {
 pub fn opener<'a>(path: &Path, apps: &'a [App], folders: &[PathBuf]) -> Option<&'a App> {
     let kind = type_of(path, folders)?;
     let native = || apps.iter().filter(|a| a.is_native);
+    let possible = || apps.iter().filter(|a| a.is_possible);
     let chosen = chosen(&kind, folders).into_iter().find_map(|name| {
         let id = name.strip_suffix(".desktop").unwrap_or(&name).to_owned();
-        native().find(|a| a.id == id)
+        possible().find(|a| a.id == id)
     });
     // All that is text can be opened as such.
     let group = kind.split_once('/').map_or("", |(group, _)| group);
     let general = if group == "text" { "text/plain" } else { "" };
     let takes = |wanted: &str| native().find(|a| a.types.iter().any(|t| t == wanted));
-    chosen.or_else(|| takes(&kind)).or_else(|| takes(general))
+    let other = || possible().find(|a| !a.is_hidden && a.types.contains(&kind));
+    chosen
+        .or_else(|| takes(&kind))
+        .or_else(|| takes(general))
+        .or_else(other)
 }
 
 #[cfg(test)]
@@ -359,7 +382,7 @@ mod tests {
             "[Default Applications]\ntext/markdown=c.desktop;b.desktop;\n",
         );
         let folders = [own.0.clone(), all.0.clone()];
-        let apps = find(&folders);
+        let mut apps = find(&folders);
         let ids: Vec<_> = apps.iter().map(|a| &*a.id).collect();
         assert_eq!(ids, ["b", "a"]);
         let icon = icon_file("org.byo.Notes", &folders).unwrap();
@@ -373,5 +396,14 @@ mod tests {
         assert_eq!(opens("/x/a.md"), Some("b"));
         assert_eq!(opens("/x/a.rs"), Some("b"));
         assert_eq!(opens("/x/a.gz"), None);
+        // Others only count if they can be shown, and don't need a terminal.
+        apps[0].is_native = false;
+        apps[0].is_possible = false;
+        apps[1].needs_terminal = true;
+        allow_others(&mut apps);
+        assert_eq!((apps[0].is_possible, apps[1].is_possible), (true, true));
+        apps[1].is_possible = false;
+        allow_others(&mut apps);
+        assert!(!apps[1].is_possible);
     }
 }

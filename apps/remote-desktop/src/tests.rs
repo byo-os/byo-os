@@ -33,6 +33,7 @@ fn test() -> Test<impl Fn() -> String> {
     let folder = std::env::temp_dir().join(name);
     std::fs::create_dir_all(&folder).unwrap();
     let env = Env {
+        peers: Peers::new(out.clone()),
         out,
         sender,
         folder: folder.clone(),
@@ -217,4 +218,161 @@ fn names_with_numbers() {
     assert_eq!(split("screen12"), Some(("screen", 12, "")));
     assert_eq!(split("do3-end-session"), Some(("do", 3, "end-session")));
     assert_eq!(split("do-add"), None);
+}
+
+const DEVICES: &str =
+    "+linked-device devices:tv name=TV own state=online services=\"screen display shell\"
+    +linked-device devices:ben name=Ben state=online services=screen
+    +remote-computer remote:c-tv device=tv state=off
+    +screen-host remote-host:host mirrored=\"\" extended=\"\"";
+
+impl<F: Fn() -> String> Test<F> {
+    /// The window with the screen of a device, as if it was connecting
+    fn views(&mut self, index: usize) {
+        self.hears(DEVICES);
+        self.hears(&format!("!select 0 grid selected={index}"));
+        let out = self.hears("!press 0 do-open");
+        assert!(out.contains("+app-window w1"), "{out}");
+        let viewer = self.app.windows.get_mut(&1).unwrap();
+        viewer.phase = Phase::Waiting("Connecting…".into());
+    }
+}
+
+#[test]
+fn devices_are_in_the_list() {
+    let mut t = test();
+    t.hears(DEVICES);
+    let out = t.hears("!range 0 grid first=0 last=1");
+    assert!(
+        out.contains("item-device-tv") && out.contains("item-device-ben"),
+        "{out}"
+    );
+    assert!(out.contains("Linked device"), "{out}");
+    // Nobody has added them, so nobody can change them.
+    t.hears("!select 0 grid selected=0");
+    let out = t.hears("!press 0 do-edit !activate 0 menu-remove");
+    assert!(
+        !out.contains("+app-window") && !out.contains("+alert"),
+        "{out}"
+    );
+    let out = t.hears("!activate 1 menu-mirror");
+    assert!(
+        out.contains("?show 1 remote-host:host to=tv mode=mirror"),
+        "{out}"
+    );
+    let out = t.hears(".show 1 error=no-device");
+    assert!(out.contains("can’t be shown on “TV”"), "{out}");
+    t.hears("@screen-host remote-host:host extended=tv");
+    let out = t.hears("!activate 2 menu-extend");
+    assert!(out.contains("?hide 2 remote-host:host to=tv"), "{out}");
+    assert!(!out.contains("mode="), "{out}");
+}
+
+#[test]
+fn a_device_that_has_to_confirm_this_one() {
+    let mut t = test();
+    t.views(0);
+    let out = t.news(ours::News::Confirming);
+    assert!(out.contains("Waiting for confirmation…"), "{out}");
+    let why = Why::Linked(byo_peers::Error::Failed("unconfirmed".into()));
+    let out = t.news(ours::News::Gone(why));
+    assert!(out.contains("“TV” hasn’t confirmed this device."), "{out}");
+    assert!(out.contains("Try Again"), "{out}");
+    // People aren't asked again and again.
+    assert!(t.app.windows[&1].wait().is_none());
+}
+
+#[test]
+fn control_is_asked_for() {
+    let mut t = test();
+    t.views(1);
+    // At someone else's, it has to be wanted.
+    let out = t.news(ours::News::State(State::ReadyToLook));
+    assert!(
+        out.contains("View only") && !out.contains("Requesting"),
+        "{out}"
+    );
+    let out = t.hears("!activate 0 menu1-control");
+    assert!(out.contains("Requesting control…"), "{out}");
+    let out = t.news(ours::News::Control(Err(byo_peers::Error::Denied)));
+    assert!(out.contains("You can only view this screen"), "{out}");
+    assert!(out.contains("doesn’t allow this"), "{out}");
+    t.hears("!press 0 ask1 button=ok");
+    assert!(t.app.windows[&1].is_shown());
+    t.news(ours::News::State(State::Ready));
+    assert!(t.app.windows[&1].can_act());
+    t.news(ours::News::State(State::ReadyToLook));
+    assert!(!t.app.windows[&1].can_act() && t.app.windows[&1].is_shown());
+
+    let all = ["One", "Two"].map(|name| byo_remote::screens::Choice {
+        id: name.to_lowercase(),
+        name: name.into(),
+    });
+    let out = t.news(ours::News::Screens(all.into(), "two".into()));
+    assert!(
+        out.contains("+menu-item menu1-screen-1 label=Two type=radio checked"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_session_on_a_device() {
+    let mut t = test();
+    t.hears(DEVICES);
+    t.hears("!select 0 grid selected=0 !activate 0 menu-session");
+    let out = t.hears("!resize 0 screen1 width=800 height=600 scale=1");
+    assert!(
+        out.contains("?reach ") && out.contains(" remote:c-tv"),
+        "{out}"
+    );
+    let out = t.hears("@remote-computer remote:c-tv note=\"Waiting for confirmation…\"");
+    assert!(out.contains("Waiting for confirmation…"), "{out}");
+    let viewer = t.app.windows.get_mut(&1).unwrap();
+    let props = [val("error", "failed"), val("message", "It is locked")];
+    assert!(!viewer.reached(7, &props, &t.app.env));
+    let seq = 1_u64 << 32 | 1;
+    let out = t.hears(&format!(
+        ".reach {seq} error=failed message=\"It is locked\""
+    ));
+    assert!(
+        out.contains("It is locked") && out.contains("Try Again"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_screen_from_another_device() {
+    let mut t = test();
+    t.hears("!close 0 w");
+    t.app.is_over = false;
+    let screen =
+        "+incoming-screen remote-host:in-1 name=TV device=tv mode=mirror path=\"/nowhere/in-1\"";
+    let out = t.hears(screen);
+    assert!(
+        out.contains("+app-window w1") && out.contains(".fullscreen w1"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+button do1-close name=close label=Stop"),
+        "{out}"
+    );
+    t.hears("!configure 0 w1 mode=fullscreen width=800 height=600");
+    let viewer = t.app.windows.get_mut(&1).unwrap();
+    viewer.phase = Phase::Waiting("Connecting…".into());
+    let out = t.news(ours::News::State(State::ReadyToLook));
+    assert!(out.contains("Shows its screen here"), "{out}");
+    let out = t.hears("!keydown 0 screen1 key=Escape code=Escape");
+    assert!(out.contains(".unfullscreen w1"), "{out}");
+    // It is lost, and comes again in the same window.
+    let out = t.news(ours::News::Gone(Why::Linked(byo_peers::Error::Lost)));
+    assert!(out.contains("Waiting for it to reconnect…"), "{out}");
+    assert!(!out.contains("Reconnect Now"), "{out}");
+    let out = t.hears(&screen.replace("in-1", "in-2"));
+    assert!(!out.contains("+app-window"), "{out}");
+    assert_eq!(t.app.windows.len(), 1);
+    // Whoever shows it has had enough.
+    let viewer = t.app.windows.get_mut(&1).unwrap();
+    viewer.is_over = true;
+    t.app.tick();
+    assert!(t.app.windows.is_empty() && t.app.is_over);
 }

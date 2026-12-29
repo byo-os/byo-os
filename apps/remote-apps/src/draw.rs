@@ -6,7 +6,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{form, split};
 
-use super::{APP, App, Computer, Entry, Running};
+use super::{APP, App, Computer, Device, Entry, Running};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
@@ -35,6 +35,8 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("refresh", "Refresh Apps", "Ctrl+R"),
             LINE,
             ("install", "Install Helper…", ""),
+            LINE,
+            ("terminals", "Use Linked Devices in Terminals", ""),
         ],
     ),
     (
@@ -51,6 +53,9 @@ const RUN: &str = "sf:terminal fd:system-run";
 const FILES: &str = "sf:folder fd:folder-remote";
 const COMPUTER: &str = "sf:network fd:network-server";
 const LOST: &str = "sf:exclamationmark.triangle fd:dialog-warning";
+/// So many devices of others fit into the sheet.
+const MOST_DEVICES: usize = 4;
+
 const UNKNOWN: &str = "sf:app fd:application-x-executable";
 
 /// What the window got last, so that only what is different is sent
@@ -203,6 +208,7 @@ fn side(i: usize, computer: &Computer) -> Part {
 /// How it is with a computer, in a word or two
 pub fn state_of(computer: &Computer) -> &'static str {
     match &*computer.state {
+        "connected" if computer.is_silent => "Not responding",
         "connected" => "Connected",
         "connecting" => "Connecting…",
         "lost" if computer.is_trying => "Reconnecting…",
@@ -246,7 +252,11 @@ fn nothing(title: &str) -> Empty {
 
 fn head(computer: &Computer) -> Part {
     let mut state = state_of(computer).to_owned();
-    if let Some(latency) = computer.latency {
+    let address = match computer.device.is_empty() {
+        true => &*computer.address,
+        false => "Linked device",
+    };
+    if let Some(latency) = computer.latency.filter(|_| !computer.is_silent) {
         state.push_str(&format!(", {latency} ms"));
     }
     Part::new("form-group", "head", |id, page| {
@@ -255,15 +265,15 @@ fn head(computer: &Computer) -> Part {
                 "head-name",
                 COMPUTER,
                 &computer.name,
-                &computer.address,
+                address,
                 page,
                 |page| {
                     page.text("head-state", &state, "text-sm text-fg-muted shrink-0");
                     if is_connected(computer) || is_busy(computer) {
                         button("do-disconnect", "Disconnect", "", "sm", page);
                     }
-                    if !is_connected(computer) && computer.state != "connecting" {
-                        let label = if computer.state == "lost" {
+                    if can_connect(computer) {
+                        let label = if computer.state == "lost" || computer.is_silent {
                             "Reconnect"
                         } else {
                             "Connect"
@@ -280,6 +290,13 @@ fn head(computer: &Computer) -> Part {
             }
         });
     })
+}
+
+fn can_connect(computer: &Computer) -> bool {
+    match &*computer.state {
+        "connected" => computer.is_silent,
+        state => state != "connecting",
+    }
 }
 
 /// The helper is on its way there.
@@ -389,13 +406,18 @@ fn apps(computer: &Computer, entries: &[Entry]) -> Part {
 
 // -- Adding a computer ---------------------------------------------------------------------------
 
-pub fn adding(page: &mut Page) {
+/// `devices` are those of others that would let us in.
+pub fn adding(devices: &[Device], page: &mut Page) {
+    let more = match devices.len() {
+        0 => 0,
+        count => 60 + 48 * count.min(MOST_DEVICES),
+    };
     let window = [
         val("title", "Add Computer"),
         val("app-id", APP),
         val("parent", "w"),
         val("width", "440"),
-        val("height", "308"),
+        val("height", (308 + more).to_string()),
         flag("fixed"),
         flag("sheet"),
         flag("modal"),
@@ -409,6 +431,16 @@ pub fn adding(page: &mut Page) {
                 field("name", "Name", "Optional", page);
                 field("port", "Port", "Default", page);
             });
+            if !devices.is_empty() {
+                form::card("add-devices", "Devices of other people", page, |page| {
+                    for (i, device) in devices.iter().take(MOST_DEVICES).enumerate() {
+                        let row = format!("add-device-row-{i}");
+                        form::row(&row, &device.name, "", page, |page| {
+                            button(&format!("add-device-{i}"), "Add", "", "sm", page);
+                        });
+                    }
+                });
+            }
             page.view("add-notes", "w-full flex-1 min-h-0 flex-col", |_| ());
             page.view(
                 "add-row",
@@ -488,7 +520,8 @@ pub fn can(app: &App, name: &str) -> bool {
     match name {
         "add" => app.is_there,
         "remove" => is(&|c| c.is_added),
-        "connect" => is(&|c| !is_connected(c) && c.state != "connecting"),
+        "connect" => is(&can_connect),
+        "terminals" => app.is_linked || app.has_terminals,
         "disconnect" => is(&|c| is_connected(c) || is_busy(c)),
         "run" => computer.is_some(),
         "refresh" => is(&is_connected),
@@ -515,6 +548,10 @@ fn titles(app: &App) -> Vec<Part> {
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     props.extend(byo_kit::bar::standard(title, name));
+                    if *name == "terminals" {
+                        props.push(val("type", "checkbox"));
+                        flag_if(&mut props, "checked", app.has_terminals);
+                    }
                     flag_if(&mut props, "disabled", !can(app, name));
                     page.put("menu-item", &format!("menu-{name}"), &props);
                 }

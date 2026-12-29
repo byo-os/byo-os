@@ -8,13 +8,14 @@ use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin};
 use std::sync::mpsc::channel;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::scanner::{Handler, Scanner};
 use byo::{Command, kitty_gfx};
+use byo_buffer_feeds::feeds::Feeds;
 use byo_kit::opening;
 use byo_remote_helper::link::{Frame, Frames, Link};
 use byo_remote_helper::{HELLO, HELLO_START, new_token};
@@ -60,6 +61,10 @@ struct Runner {
     child: Mutex<Option<Child>>,
     /// The app runs there, so it is only joined again.
     has_started: Mutex<bool>,
+    /// The address and the socket of the connection that everything goes through
+    place: Mutex<Option<(String, PathBuf)>>,
+    /// What its buffers show
+    feeds: OnceLock<Feeds>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -129,7 +134,12 @@ pub fn main() -> std::process::ExitCode {
         door: Mutex::new(None),
         child: Mutex::new(None),
         has_started: Mutex::new(false),
+        place: Mutex::new(None),
+        feeds: OnceLock::new(),
     });
+    let (says, opens) = (runner.clone(), runner.clone());
+    let feeds = Feeds::new(move |c| says.say(c), move || opens.connect_feeds());
+    let _ = runner.feeds.set(feeds);
     runner.run()
 }
 
@@ -288,6 +298,10 @@ impl Runner {
     fn pass_on(&self, commands: Vec<Command>) {
         opening::hear(&commands);
         let commands = lock(&self.translator).to_app(commands);
+        let commands = match self.feeds.get() {
+            Some(feeds) => feeds.to_app(commands),
+            None => commands,
+        };
         let is_there = match &self.way {
             Way::Link(link) => link.is_connected(),
             Way::Plain(stdin) => lock(stdin).is_some(),
@@ -350,8 +364,17 @@ impl Runner {
 
     // -- The app --------------------------------------------------------------------------
 
+    /// Another way to the app, for the pictures that it shows
+    fn connect_feeds(&self) -> io::Result<Child> {
+        let is_there = matches!(&self.way, Way::Link(link) if link.is_connected());
+        let place = lock(&self.place).clone().filter(|_| is_there);
+        let (address, control) = place.ok_or(io::ErrorKind::NotConnected)?;
+        ssh::run(&address, &control, &ssh::helper(&["feeds", &self.token])).spawn()
+    }
+
     /// Run the app over a connection that is there, or go on with it, until that ends.
     fn connect(&self, address: &str, control: &Path) -> End {
+        *lock(&self.place) = Some((address.to_owned(), control.to_owned()));
         let has_started = *lock(&self.has_started);
         let line = match &self.what {
             _ if has_started && matches!(self.way, Way::Plain(_)) => {
@@ -449,6 +472,9 @@ impl Runner {
                     Ok(Some(Frame::Hello(_))) => {
                         *lock(&self.has_started) = true;
                         self.tell_door(&["up"]);
+                        if let Some(feeds) = self.feeds.get() {
+                            feeds.retry();
+                        }
                     }
                     Ok(Some(Frame::Data(data))) => {
                         reader.feed(&data);
@@ -528,7 +554,10 @@ impl Handler for Speaker<'_> {
             return;
         };
         let said = lock(&runner.translator).from_app(commands);
-        runner.say(&said.on);
+        match runner.feeds.get() {
+            Some(feeds) => feeds.from_app(said.on),
+            None => runner.say(&said.on),
+        }
         runner.send(&said.back);
         for wish in said.wishes {
             match wish {

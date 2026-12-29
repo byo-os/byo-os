@@ -15,10 +15,39 @@ someone who comes over SSH.
 ## Sharing a screen
 
 - Nothing is sent before someone has said yes to an `alert`, which only people can answer (`only-people`). They can also only let the other one
-  look. Without an answer within a minute, it is a no. Only one computer can be connected.
-- As long as someone looks, there is a notification, an icon in the menu bar with Stop Sharing, and the sign for everything that sees the screen.
+  look. Without an answer within a minute, it is a no. This is for those who come over SSH. For linked devices, `byo-devices` asks.
+- Up to 8 can look at once. Each has pictures, a pointer, pressed keys and a clipboard of its own, so none has to wait for another one.
+- Each can choose which screen it sees, if there are several (`FromHost::Screens` and `FromViewer::Choose` in `screens.rs` of `byo-remote`).
+- As long as someone looks, there is a notification, an icon in the menu bar that can stop each of them, and the sign for everything that sees the screen.
 - `byo-settings write remote-desktop share never` declines all requests.
 - The other computer has the same pointer and the same focus as people there, so both see what happens.
+
+## Linked devices
+
+`links.rs` offers two services to [linked devices](../devices/CONNECTED.md):
+
+| Service | Feature | |
+|---|---|---|
+| `screen` | `screen` | Look at a screen of this computer. The same protocol as over SSH |
+| `screen` | `control` | Only keys and pointers, of the class `input`, so they don't wait for pictures. `token` in the arguments says which of the first kind it belongs to, and it has to be from the same device |
+| `display` | `play` | Another device shows its screen here |
+
+So someone can take back control, and the other one still sees the screen. While something is pressed, `Ping` has to come on that stream every 150 ms. After 500 ms without anything, all
+is released, so no key stays pressed if the connection is lost.
+
+**The other direction** starts here. The daemon makes `screen-host host`, with the devices that it is shown on in `mirrored` and `extended`:
+
+- `?show 0 remote-host:host to=<device> mode=mirror screen=<id>` shows a screen there, the main one without `screen`. `mode=extend` makes a `virtual-screen` with the size
+  and scale of the other device first.
+- `?hide 0 remote-host:host to=<device>` ends that, as do Stop here and there.
+
+If the connection is lost, it tries again for a minute. The additional screen stays that long, so windows don't jump. If the other device never was there, someone hears at once why
+(`shows.rs`). Signs with Stop are in `signs.rs`.
+
+If another device wants to show its screen here, the daemon makes an `incoming-screen` with `name`, `device`, `mode` and the `path` of a socket that takes one connection, and has
+Remote Desktop opened, which does the rest.
+
+A session (see below) has none of this, nor `byo-devices` or `byo-remote-shell`, which only run once.
 
 ## Sessions
 

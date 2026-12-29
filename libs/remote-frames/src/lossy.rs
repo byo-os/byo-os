@@ -4,6 +4,7 @@
 use std::sync::LazyLock;
 
 use crate::bytes::{Broken, Put, Reader};
+use crate::exact;
 
 /// How coarse it can be. The lowest is hardly different from the original.
 pub const FINEST: u8 = 1;
@@ -284,6 +285,35 @@ pub fn read(reader: &mut Reader, width: usize, height: usize) -> Result<Vec<u32>
     Ok((0..width * height).map(pixel).collect())
 }
 
+/// With the transparency after it, if there is some, which is exact. Returns whether there is.
+pub fn write_all(pixels: &[u32], width: usize, coarseness: u8, out: &mut Vec<u8>) -> bool {
+    write(&exact::colors(pixels), width, coarseness, out);
+    let has_alpha = exact::has_alpha(pixels);
+    if has_alpha {
+        exact::write_alpha(pixels, width, out);
+    }
+    has_alpha
+}
+
+pub fn read_all(
+    reader: &mut Reader,
+    has_alpha: bool,
+    width: usize,
+    height: usize,
+) -> Result<Vec<u32>, Broken> {
+    let mut pixels = read(reader, width, height)?;
+    if has_alpha {
+        exact::read_alpha(reader, width, &mut pixels)?;
+        for pixel in &mut pixels {
+            // Colors are multiplied with how opaque they are, so more than that would shine.
+            let [b, g, r, a] = pixel.to_le_bytes();
+            let most = 255 - a;
+            *pixel = u32::from_le_bytes([b.min(most), g.min(most), r.min(most), a]);
+        }
+    }
+    Ok(pixels)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -326,6 +356,26 @@ mod tests {
                 sizes.push(data.len());
             }
             assert!(sizes[0] >= sizes[2]);
+        }
+    }
+
+    #[test]
+    fn transparent_photos() {
+        let fade = |(i, p): (usize, u32)| {
+            let alpha = (i % 64) as u32 * 4;
+            let [b, g, r, _] = p
+                .to_le_bytes()
+                .map(|c| (u32::from(c) * (255 - alpha) / 255) as u8);
+            u32::from_le_bytes([b, g, r, alpha as u8])
+        };
+        let pixels: Vec<u32> = photo(64, 64).into_iter().enumerate().map(fade).collect();
+        let mut data = Vec::new();
+        assert!(write_all(&pixels, 64, 8, &mut data));
+        let back = read_all(&mut Reader::new(&data), true, 64, 64).unwrap();
+        for (a, b) in pixels.iter().zip(&back) {
+            assert_eq!(a >> 24, b >> 24);
+            let most = 255 - b.to_le_bytes()[3];
+            assert!(b.to_le_bytes()[..3].iter().all(|c| *c <= most));
         }
     }
 

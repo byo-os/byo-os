@@ -16,11 +16,19 @@ path = "src/main.rs"
 name = "byo-remote-run"
 path = "src/bin/run.rs"
 
+[[bin]]
+name = "byo-remote-shell"
+path = "src/bin/shell.rs"
+
 [dependencies]
 base64 = "0.22"
 byo.workspace = true
+byo-buffer-feeds.workspace = true
 byo-kit.workspace = true
+byo-peers = { path = "../../libs/peers" }
+byo-remote-frames.workspace = true
 byo-remote-helper = { path = "helper" }
+rustix = { version = "1", features = ["event"] }
 serde.workspace = true
 toml.workspace = true
 tracing.workspace = true

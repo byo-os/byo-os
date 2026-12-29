@@ -218,6 +218,65 @@ fn memory_that_is_too_small() {
     assert!(Decoder::new(16_000, 16_000).is_err());
 }
 
+#[test]
+fn transparent_windows() {
+    let mut encoder = Encoder::new(130, 70).unwrap();
+    encoder.set_alpha(true);
+    let mut decoder = Decoder::new(130, 70).unwrap();
+    decoder.set_alpha(true);
+    let mut now = 0;
+    for step in 0..6_usize {
+        // A shadow around a photo, and round corners
+        let pixel = |i: usize| {
+            let (x, y) = (i % 130, i / 130);
+            let edge = x.min(129 - x).min(y).min(69 - y);
+            let alpha = if edge < 10 { edge as u32 * 25 } else { 255 };
+            let color = photo(x + step * 9, y);
+            let part = |shift: u32| ((color >> shift & 255) * alpha / 255) << shift;
+            alpha << 24 | part(16) | part(8) | part(0)
+        };
+        let pixels: Vec<u32> = (0..130 * 70).map(pixel).collect();
+        let bytes: Vec<u8> = pixels.iter().flat_map(|p| p.to_le_bytes()).collect();
+        encoder.update(&bytes, 130 * 4, &[Area::new(0, 0, 130, 70)], now);
+        for wait in [0, 1000] {
+            now += wait;
+            let wanted = Wanted {
+                coarseness: 6,
+                bytes: 1 << 20,
+                now,
+            };
+            while let Some(frame) = encoder.next(wanted) {
+                decoder.decode(&frame).unwrap();
+            }
+            // How transparent it is, is exact from the start.
+            let there = decoder.pixels().iter().map(|p| p ^ 0xff00_0000);
+            assert!(there.zip(&pixels).all(|(a, b)| a >> 24 == b >> 24));
+        }
+        let there = decoder.pixels().iter().map(|p| p ^ 0xff00_0000);
+        assert!(there.eq(pixels.iter().copied()));
+    }
+}
+
+#[test]
+fn each_part_has_its_turn() {
+    let mut screen = Screen::new();
+    let wanted = Wanted {
+        coarseness: 6,
+        bytes: 1000,
+        now: 0,
+    };
+    let mut is_there = [false; 5];
+    for step in 0..60 {
+        // There is never enough space for all, and all is new each time.
+        screen.draw(ALL, |x, y| photo(x + step * 7, y) | 0x10000);
+        let frame = screen.encoder.next(wanted).unwrap();
+        for area in screen.decoder.decode(&frame).unwrap().areas {
+            is_there[area.y / 64] = true;
+        }
+    }
+    assert_eq!(is_there, [true; 5]);
+}
+
 /// Nothing that comes may be a crash, or take forever. Damaged data that is still compressed right would rarely get far, so this
 /// damages it before that.
 #[test]

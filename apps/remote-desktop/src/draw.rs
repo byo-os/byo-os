@@ -34,6 +34,10 @@ pub static MENUS: [(&str, &[Item]); 2] = [
         "Computer",
         &[
             ("open", "Connect", "Ctrl+O"),
+            ("session", "Open Separate Session", ""),
+            LINE,
+            ("mirror", "Show My Screen There", ""),
+            ("extend", "Use as Second Display", ""),
             LINE,
             ("edit", "Edit…", "Ctrl+I"),
             ("duplicate", "Duplicate", "Ctrl+D"),
@@ -49,6 +53,8 @@ static SCREEN_MENUS: [(&str, &[Item]); 2] = [
         &[
             ("connect", "Reconnect", ""),
             ("close", "Disconnect", ""),
+            LINE,
+            ("control", "Request Control", ""),
             LINE,
             ("end-session", "End Session…", ""),
         ],
@@ -111,20 +117,20 @@ pub fn window(page: &mut Page) {
 }
 
 pub fn all(app: &mut App, page: &mut Page) {
-    let has_one = app.computer().is_some();
+    // A linked device is there by itself, so there is nothing to change.
+    let all = app.listed();
+    let device = app.device();
+    let is_saved = app.computer().is_some() && device.is_none();
+    let can_open = is_saved || device.as_ref().is_some_and(|d| d.has_screen);
     app.drawn
         .bar
-        .update_in("toolbar", "bar", bar(has_one), page);
+        .update_in("toolbar", "bar", bar(can_open, is_saved), page);
     let problems = problem(app);
     app.drawn.problems.update("problems", problems, page);
 
-    let count = app.computers.all.len();
+    let count = all.len();
     let chosen = app.chosen.as_deref();
-    let at = app
-        .computers
-        .all
-        .iter()
-        .position(|c| Some(&*c.id) == chosen);
+    let at = all.iter().position(|c| Some(&*c.id) == chosen);
     let props = vec![
         val("count", count.to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
@@ -135,18 +141,18 @@ pub fn all(app: &mut App, page: &mut Page) {
     }
     let (first, end) = app.range;
     let items = (first.min(count)..end.min(count)).map(|i| {
-        let computer = &app.computers.all[i];
+        let computer = &all[i];
+        let note = match app.devices.of_card(&computer.id) {
+            _ if app.is_open_now(&computer.id) => "Connected".to_owned(),
+            Some(device) => device.status().to_owned(),
+            None if computer.name.is_empty() => computer.kind.label().to_owned(),
+            None => format!("{} · {}", computer.kind.label(), computer.address),
+        };
         let image = app
             .images
             .get(&computer.id)
             .map(|i| i.prop("background-image"));
-        card(
-            i,
-            computer,
-            image,
-            at == Some(i),
-            app.is_open_now(&computer.id),
-        )
+        card(i, computer, image, at == Some(i), &note)
     });
     let items = items.collect();
     app.drawn.items.update_in("grid-view", "grid", items, page);
@@ -155,10 +161,16 @@ pub fn all(app: &mut App, page: &mut Page) {
 
     let label = |_: &str, usual: &'static str| usual;
     let is_possible = |name: &str| match name {
-        "open" | "edit" | "duplicate" | "remove" => has_one,
-        _ => true,
+        "open" => can_open,
+        "edit" | "duplicate" | "remove" => is_saved,
+        name => app.can_with(device.as_ref(), name),
     };
-    let menus = menus(&MENUS, "menu-", label, is_possible, |_| None);
+    let check = |name: &str| match name {
+        "mirror" => Some(("checkbox", device.as_ref().is_some_and(|d| d.is_mirror))),
+        "extend" => Some(("checkbox", device.as_ref().is_some_and(|d| d.is_extra))),
+        _ => None,
+    };
+    let menus = menus(&MENUS, "menu-", label, is_possible, check);
     app.drawn.menus.update_in("menu", "menu-bar", menus, page);
 }
 
@@ -168,7 +180,7 @@ fn space() -> Part {
     })
 }
 
-fn bar(has_one: bool) -> Vec<Part> {
+fn bar(can_open: bool, is_saved: bool) -> Vec<Part> {
     let button = |name: &str, icon: &str, label: &str, can: bool| {
         let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
         flag_if(&mut props, "disabled", !can);
@@ -190,10 +202,10 @@ fn bar(has_one: bool) -> Vec<Part> {
             "open",
             "sf:play.fill fd:media-playback-start",
             "Connect",
-            has_one,
+            can_open,
         ),
-        button("edit", "sf:pencil fd:document-edit", "Edit…", has_one),
-        button("remove", "sf:trash fd:edit-delete", "Remove…", has_one),
+        button("edit", "sf:pencil fd:document-edit", "Edit…", is_saved),
+        button("remove", "sf:trash fd:edit-delete", "Remove…", is_saved),
         button("add", "sf:plus fd:list-add", "Add Computer…", true),
     ]
 }
@@ -242,7 +254,7 @@ fn card(
     computer: &Computer,
     image: Option<Prop>,
     is_chosen: bool,
-    is_open: bool,
+    note: &str,
 ) -> Part {
     let id = format!("item-{}", computer.id);
     Part::new("list-item", id, |id, page| {
@@ -267,13 +279,8 @@ fn card(
             };
             let class = name("text-sm skin-list-label");
             page.text(&format!("{id}-name"), &cut(computer.title(), 60), &class);
-            let note = match is_open {
-                true => "Connected".to_owned(),
-                false if computer.name.is_empty() => computer.kind.label().to_owned(),
-                false => format!("{} · {}", computer.kind.label(), computer.address),
-            };
             let class = name("text-xs skin-list-detail-label");
-            page.text(&format!("{id}-note"), &cut(&note, 60), &class);
+            page.text(&format!("{id}-note"), &cut(note, 60), &class);
         });
     })
 }
@@ -504,13 +511,15 @@ pub fn viewer(viewer: &mut Viewer, page: &mut Page) {
     let parts = cover(viewer);
     viewer.drawn.cover.update(&format!("cover{n}"), parts, page);
 
-    let is_full = viewer.is_full;
+    let (is_full, is_here) = (viewer.is_full, viewer.is_here());
     let label = |name: &str, usual: &'static str| match name {
         "full" if is_full => "Exit Full Screen",
+        "close" if is_here => "Stop",
         _ => usual,
     };
     let is_possible = |name: &str| match name {
-        "connect" => matches!(viewer.phase, Phase::Lost(_) | Phase::Stopped(..)),
+        "connect" => !is_here && matches!(viewer.phase, Phase::Lost(_) | Phase::Stopped(..)),
+        "control" => viewer.can_ask(),
         "end-session" => viewer.is_shown() && viewer.computer.kind == Kind::Session,
         "match" => viewer.can_match(),
         "view-only" => !viewer.is_locked(),
@@ -520,20 +529,41 @@ pub fn viewer(viewer: &mut Viewer, page: &mut Page) {
         "match" => Some(("radio", viewer.mode == Mode::Match)),
         "fit" => Some(("radio", viewer.mode == Mode::Fit)),
         "actual" => Some(("radio", viewer.mode == Mode::Actual)),
-        "view-only" => Some(("checkbox", viewer.view_only || viewer.is_locked())),
+        "view-only" => Some(("checkbox", viewer.is_view_only())),
         _ => None,
     };
-    let parts = menus(
+    let mut parts = menus(
         &SCREEN_MENUS,
         &format!("menu{n}-"),
         label,
         is_possible,
         check,
     );
+    if viewer.screens.len() > 1 {
+        parts.push(screens(viewer));
+    }
     viewer
         .drawn
         .menus
         .update_in("menu", &format!("menus{n}"), parts, page);
+}
+
+/// Which one to show
+fn screens(viewer: &Viewer) -> Part {
+    let n = viewer.n;
+    Part::new("menu-item", format!("menu{n}-of-Screen"), |id, page| {
+        page.put_with("menu-item", id, &[val("label", "Screen")], |page| {
+            for (i, screen) in viewer.screens.iter().enumerate() {
+                let name = match screen.name.trim() {
+                    "" => format!("Screen {}", i + 1),
+                    name => cut(name, 60),
+                };
+                let mut props = vec![val("label", name), val("type", "radio")];
+                flag_if(&mut props, "checked", screen.id == viewer.screen);
+                page.put("menu-item", &format!("menu{n}-screen-{i}"), &props);
+            }
+        });
+    })
 }
 
 fn screen_bar(viewer: &Viewer) -> Vec<Part> {
@@ -609,6 +639,14 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
             "Enter Full Screen",
         ),
     };
+    if viewer.is_here() {
+        // There is nothing to choose here, but it has to be easy to end.
+        let stop = Part::new("button", format!("do{n}-close"), |_, page| {
+            let props = [val("name", "close"), val("label", "Stop"), flag("always")];
+            page.put("button", &format!("do{n}-close"), &props);
+        });
+        return vec![title, single("full", icon, label), stop];
+    }
     vec![
         title,
         sizes,
@@ -627,6 +665,9 @@ fn cover(viewer: &Viewer) -> Vec<Part> {
     let (title, note, button) = match &viewer.phase {
         Phase::New | Phase::Shown => return Vec::new(),
         Phase::Waiting(what) => (what.as_str(), "", None),
+        Phase::Lost(why) if viewer.is_here() => {
+            (why.as_str(), "Waiting for it to reconnect…", None)
+        }
         Phase::Lost(why) => (why.as_str(), "Reconnecting…", Some("Reconnect Now")),
         Phase::Stopped(why, button) => (why.as_str(), "", Some(*button)),
     };
