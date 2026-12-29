@@ -32,7 +32,14 @@ const FAMILIES: [(&str, &[&str]); 5] = [
             "redmond-glass",
         ],
     ),
-    ("Cupertino", &["cupertino-vintage", "cupertino-classic"]),
+    (
+        "Cupertino",
+        &[
+            "cupertino-vintage",
+            "cupertino-classic",
+            "cupertino-pinstripe",
+        ],
+    ),
     // Several companies have made desktops there.
     (
         "Mountain View",

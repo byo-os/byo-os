@@ -61,7 +61,7 @@ const STRUCTURE: [(&str, &[&str]); 37] = [
     (
         "window-signs",
         &[
-            "dots", "squares", "flat", "boxes", "arrows", "blocks", "strip", "wedges",
+            "dots", "squares", "flat", "boxes", "arrows", "blocks", "strip", "wedges", "beads",
         ],
     ),
     ("window-frame-corners", &["plain", "notches", "arms"]),
@@ -1782,7 +1782,7 @@ pub fn renamed(id: &str) -> Option<&'static str> {
 mod tests {
     use super::*;
 
-    const OURS: [(&str, &str); 13] = [
+    const OURS: [(&str, &str); 14] = [
         (
             "redmond-classic",
             include_str!("../../../assets/themes/redmond-classic.toml"),
@@ -1806,6 +1806,10 @@ mod tests {
         (
             "cupertino-vintage",
             include_str!("../../../assets/themes/cupertino-vintage.toml"),
+        ),
+        (
+            "cupertino-pinstripe",
+            include_str!("../../../assets/themes/cupertino-pinstripe.toml"),
         ),
         (
             "mountain-view-classic",

@@ -1,0 +1,459 @@
+# In the manner of the Mac in the first years of this century: pinstripes, buttons like drops of gel, and three beads for
+# windows. See THEMES.md for what is in a theme. Colors and sizes are those of pictures of Mac OS X 10.0 and 10.3, in
+# pixels. The stripes are halfway between both, as they got fainter with each version.
+
+name = "Cupertino Pinstripe"
+
+[appearance]
+file-icon-size = 48
+desktop-look = "picture"
+titlebars = "always"
+window-buttons = "left"
+window-title = "center"
+window-signs = "beads"
+titlebar-height = 22
+window-button-width = 14
+window-button-height = 14
+# Larger windows aren't better: the green one makes them as large as what is in them.
+window-zoom = "fit"
+sheet-look = "sheet"
+app-accents = "off"
+menu-bar = "global"
+menu-bar-height = 24
+panel-look = "bar"
+panel-logo = "dark"
+dock-look = "dock"
+scroll-bars = "always"
+search-sign = "left"
+overscroll = "off"
+scroll-arrows = "together"
+menu-look = "plain"
+menu-signs = "always"
+group-look = "card"
+switch-look = "radio"
+tab-look = "pill"
+select-look = "menu"
+stepper-look = "stacked"
+
+[palette.light]
+backdrop = "#3c6ea8"
+surface = "#efefef"
+raised = "#f8f8f8"
+field = "#ffffff"
+tooltip = "#ffffcc"
+on-tooltip = "#000000"
+titlebar = "#e0e0e0"
+titlebar-end = "#e0e0e0"
+titlebar-inactive = "#f0f0f0"
+titlebar-inactive-end = "#f0f0f0"
+on-titlebar = "#000000"
+on-titlebar-inactive = "#707070"
+
+control = "#ececec"
+control-hover = "#f4f4f4"
+control-pressed = "#c4c4c4"
+control-line = "#777777"
+control-hover-line = "#606060"
+hover = "#e0e4ea"
+line = "#b0b0b0"
+line-faint = "#cccccc"
+line-strong = "#8c8c8c"
+fg = "#000000"
+fg-muted = "#444444"
+fg-faint = "#6c6c6c"
+
+accent = "#0860cc"
+accent-hover = "#64a8f2"
+accent-pressed = "#1c2894"
+# The lower end of the gel
+accent-light = "#bbffff"
+selected = "#b4d5ff"
+selected-inactive = "#d0d0d0"
+highlight = "#b4d5ff"
+on-accent = "#ffffff"
+danger = "#b42018"
+danger-hover = "#b42018"
+danger-pressed = "#8c140c"
+on-danger = "#ffffff"
+success = "#1c6c1c"
+warning = "#784800"
+
+edge-light = "#ffffff"
+edge-lighter = "#f6f6f6"
+edge-dark = "#b8b8b8"
+edge-darker = "#747474"
+
+corners = "round"
+control-radius = 5
+check-radius = 3
+item-radius = 0
+menu-radius = 0
+card-radius = 5
+window-radius = 8
+control-size = 20
+control-sm-size = 18
+control-lg-size = 26
+control-xl-size = 32
+check-size = 14
+caret-size = 1
+item-size = 22
+track-size = 6
+control-padding = 14
+field-padding = 5
+item-padding = 8
+menu-padding = 4
+group-padding = 6
+control-sm-padding = 10
+control-lg-padding = 18
+control-xl-padding = 22
+toolbar-padding = 6
+tool-padding = 5
+sidebar-padding = 2
+side-item-padding = 6
+list-padding = 2
+tab-padding = 10
+card-padding = 10
+page-padding = 18
+dialog-padding = 20
+status-padding = 6
+stack-padding = 5
+document-tab-padding = 8
+switcher-padding = 8
+switcher-item-padding = 4
+shortcut-padding = 16
+tool-back-padding = 1
+toolbar-size = 35
+toolbar-md-size = 33
+toolbar-sm-size = 31
+tool-size = 23
+tool-wide-size = 27
+document-bar-size = 30
+document-tab-size = 24
+list-header-size = 22
+font = "Lucida Grande, Go, DejaVu Sans"
+monospace-font = "DejaVu Sans Mono, Liberation Mono"
+font-size = 13
+
+# There were two, blue and gray. The others are for those who had a computer in the color of a fruit.
+[accents]
+blueberry = { name = "Blueberry", shown = "accent-hover" }
+graphite = { name = "Graphite", shown = "accent-hover", accent = "#5c6878", accent-hover = "#94a0b0", accent-pressed = "#3c4450", accent-light = "#e8f0f8", selected = "#ccd4de", highlight = "#ccd4de" }
+grape = { name = "Grape", shown = "accent-hover", accent = "#7440c0", accent-hover = "#b088ec", accent-pressed = "#48208c", accent-light = "#f0e0ff", selected = "#dcc8f8", highlight = "#dcc8f8" }
+strawberry = { name = "Strawberry", shown = "accent-hover", accent = "#c83060", accent-hover = "#f080a0", accent-pressed = "#8c1840", accent-light = "#ffe4ec", selected = "#f8c4d4", highlight = "#f8c4d4" }
+tangerine = { name = "Tangerine", shown = "accent-hover", accent = "#c86400", accent-hover = "#f8a048", accent-pressed = "#8c4400", accent-light = "#fff4c0", selected = "#ffdcac", highlight = "#ffdcac" }
+lime = { name = "Lime", shown = "accent-hover", accent = "#3c8c20", accent-hover = "#84cc58", accent-pressed = "#205c10", accent-light = "#f0ffc8", selected = "#ccecb0", highlight = "#ccecb0" }
+
+# The stripes go with them.
+[colors]
+standard = { name = "Standard" }
+pearl = { name = "Pearl", face = "#e4e8f0", desktop = "#5c6c84" }
+ivory = { name = "Ivory", face = "#f0eadc", desktop = "#8c7c5c" }
+seafoam = { name = "Seafoam", face = "#e0eee6", desktop = "#3c8478" }
+blossom = { name = "Blossom", face = "#f2e4e9", desktop = "#945c74" }
+
+[skins]
+# Buttons
+button = "rounded-full border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+button-hover = "border-control-hover-line"
+button-pressed = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+button-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4] shadow-none"
+button-focus = "ring-[3px] ring-accent-hover/70"
+button-primary = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+button-primary-pressed = "bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+button-primary-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4] shadow-none"
+button-danger-pressed = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+button-danger-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4] shadow-none"
+canvas = "bg-[#c0c0c0]"
+card-button = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+card-button-label = "text-fg"
+button-ghost = "rounded-full border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+button-ghost-hover = "border-control-hover-line"
+button-ghost-pressed = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+button-ghost-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4] shadow-none"
+button-label = "text-fg"
+button-label-disabled = "text-fg-faint"
+button-primary-label = "text-fg"
+button-primary-label-disabled = "text-fg-faint"
+button-danger-label = "text-danger"
+button-danger-label-disabled = "text-fg-faint"
+button-ghost-label = "text-fg"
+button-ghost-label-disabled = "text-fg-faint"
+button-sign = "bg-fg"
+button-sign-disabled = "bg-fg-faint"
+focus-ring = "ring-[3px] ring-accent-hover/70"
+
+# In toolbars
+bubble = "rounded-control bg-none bg-transparent inside-fg-normal"
+bubble-solid = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+bubble-disabled = "bg-none bg-transparent"
+bubble-solid-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4]"
+bubble-accent = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+bubble-quiet = "border-transparent bg-none bg-transparent shadow-none"
+bubble-raised = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+bubble-back = "rounded-control"
+bubble-pressed = "bg-black/30"
+bubble-selected = "bg-black/12 bg-[linear-gradient(to_bottom,#00000030_0px,#00000000_4px)]"
+bubble-toned-hover = "bg-white/30"
+bubble-toned-pressed = "bg-black/20"
+bubble-label = "text-fg"
+bubble-label-disabled = "text-fg-faint"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-danger"
+tile = "bg-control"
+tile-on = "bg-accent"
+tile-box = "bg-control"
+group = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+group-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4]"
+group-solid-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4]"
+group-item = "rounded-none"
+group-line = "bg-[#00000040]"
+toolbar = "border-b border-line-strong"
+toolbar-shade = "bg-transparent"
+toolbar-label = "bg-transparent"
+
+# Fields and choices
+field = "rounded-none border border-[#b8b8b8] border-t-[#777777] border-b-[#d0d0d0] bg-field bg-[linear-gradient(to_bottom,#00000038_0px,#0000000e_1px,#00000000_3px)] inside-fg-normal"
+document = "bg-field inside-fg-on-field"
+field-focus = "ring-[3px] ring-accent-hover/70"
+field-disabled = "bg-[#f0f0f0] border-[#c4c4c4]"
+field-inline = "bg-field border border-fg inside-fg-normal"
+field-bubble = "rounded-none px-field border border-[#b8b8b8] border-t-[#777777] border-b-[#d0d0d0] bg-field bg-[linear-gradient(to_bottom,#00000038_0px,#0000000e_1px,#00000000_3px)] inside-fg-normal"
+field-bubble-focus = "ring-[3px] ring-accent-hover/70"
+well = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+well-active = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+well-disabled = "opacity-60"
+well-bubble-active = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+font-well = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+font-well-hover = "border-control-hover-line"
+font-well-active = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+font-well-disabled = "opacity-60"
+control-label = "text-fg"
+control-label-disabled = "text-fg-faint"
+control-disabled = "opacity-60"
+checkbox = "rounded-[3px] rounded-always border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c]"
+checkbox-hover = "border-control-hover-line"
+checkbox-on = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+checkbox-on-hover = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+checkbox-disabled = "opacity-50"
+checkbox-sign = "w-[6px] h-[11px] border-r-2 border-b-2 border-black rotate-45 -mt-[5px] -mr-[2px]"
+checkbox-mixed = "w-[7px] h-[2px] bg-black"
+radio = "rounded-full border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[radial-gradient(circle_at_50%_60%,#0000_55%,#00000024_100%),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c]"
+radio-hover = "border-control-hover-line"
+radio-on = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[radial-gradient(circle_at_50%_60%,accent/0_45%,accent/60_100%),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+radio-on-hover = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[radial-gradient(circle_at_50%_60%,accent/0_45%,accent/60_100%),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+radio-sign = "w-[5px] h-[5px] rounded-full bg-black"
+switch = "rounded-full border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+switch-on = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+switch-knob = "rounded-full border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)]"
+switch-button = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+switch-button-on = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+switch-button-pressed = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+switch-led = "rounded-full border border-control-line bg-[#f3f3ef]"
+switch-led-on = "border-accent-pressed bg-accent-light"
+select = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+select-hover = "border-control-hover-line"
+select-button = "w-[20px] h-auto self-stretch -mr-[5px] gap-[3px] rounded-r-[4px] border-l border-accent/70 bg-[linear-gradient(to_left,accent/70_0px,accent/20_3px,accent/0_6px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+select-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4] shadow-none"
+select-bubble = "pl-field pr-[4px] border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+select-bubble-hover = "border-control-hover-line"
+select-focus = "ring-[3px] ring-accent-hover/70"
+select-label = "text-fg"
+select-sign = "w-[7px] h-[4px] bg-[conic-gradient(from_318.8deg_at_50%_100%,black_0%_22.9%,#0000_23%_100%)]"
+select-sign-disabled = "opacity-50"
+row-sign = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+row-sign-open = "w-[7px] h-[4px] bg-[conic-gradient(from_311.4deg_at_50%_100%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+stepper = "rounded-[5px] border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+stepper-disabled = "bg-none bg-[#f0f0f0] border-[#b4b4b4]"
+stepper-sign = "bg-fg"
+stepper-sign-disabled = "bg-fg-faint"
+stepper-value = "bg-field"
+stepper-side = "w-[15px] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)]"
+slider-track = "h-[5px] my-[6px] rounded-full bg-[linear-gradient(to_bottom,#565656_0%,#767676_25%,#a6a6a6_65%,#b4b4b4_100%)] shadow-[0px_1px_0px_#ffffffa0]"
+slider-fill = "bg-transparent"
+slider-fill-hover = "bg-transparent"
+slider-knob = "w-[15px] h-[15px] -ml-[7px] -mt-[6px] rounded-full border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[radial-gradient(circle_at_50%_60%,accent/0_45%,accent/60_100%),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)] shadow-[0px_1px_2px_#00000070]"
+progress-track = "h-[14px] rounded-none border border-[#909090] border-t-[#606060] bg-[linear-gradient(to_bottom,#d0d0d0_0%,#f8f8f8_40%,#e4e4e4_60%,#ffffff_100%)]"
+progress-fill = "rounded-none bg-[repeating-linear-gradient(to_right,#ffffff00_0px,#ffffff48_8px,#ffffff00_16px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+progress-fill-error = "bg-linear-to-b from-[#f7a8a0] to-[#d7392a]"
+progress-fill-paused = "bg-linear-to-b from-[#e8e8e4] to-[#a8a8a0]"
+
+# One of several
+segmented = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+segmented-item = "rounded-none"
+segmented-selected = "bg-[linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+segmented-label = "text-fg"
+segmented-label-hover = "text-fg"
+segmented-label-selected = "text-fg"
+tab-bar = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+tab = "rounded-none"
+tab-selected = "bg-[linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+tab-label = "text-fg"
+tab-label-hover = "text-fg"
+tab-label-selected = "text-fg"
+document-tab-bar = "bg-transparent"
+document-tab-bar-side = "border-r border-line"
+document-tab = "rounded-none border-r border-line bg-[linear-gradient(to_bottom,#d8d8d8_0%,#c8c8c8_100%)]"
+document-tab-hover = "bg-[linear-gradient(to_bottom,#e4e4e4_0%,#d4d4d4_100%)]"
+document-tab-selected = "bg-none bg-raised"
+document-tab-button = "rounded-control border border-transparent"
+document-tab-button-hover = "bg-black/10"
+document-tab-sign = "rounded-control"
+document-tab-sign-hover = "bg-black/20"
+document-tab-dragged = "rounded-none border border-line-strong bg-raised"
+
+# Groups of settings
+form-group = "rounded-[5px] border border-[#0000001e] bg-white/20 px-[14px] py-[8px]"
+form-group-title = "text-fg font-bold"
+form-group-note = "text-fg-muted"
+form-row = "py-[4px] gap-[12px] min-h-[28px]"
+form-row-held = "bg-raised rounded-control ring-1 ring-line"
+form-grip = "bg-fg-faint"
+form-separator = "bg-transparent"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+
+# Lists, and what is around others
+picture = "p-px border border-[#909090]"
+picture-chosen = "p-0 border-2 border-accent"
+list = "bg-field border border-[#b4b4b4] border-t-[#8c8c8c]"
+list-header = "bg-[linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] border-b border-line"
+list-header-cell-selected = "bg-[linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+list-header-line = "bg-line"
+list-selected = "bg-accent bg-[linear-gradient(to_bottom,accent-hover/20_0px,accent-hover/20_1px,accent-hover/60_1px,accent-hover/0_100%)] inside-fg-on-accent"
+list-selected-inactive = "bg-selected-inactive inside-fg-normal"
+list-label = "text-fg"
+list-label-selected = "text-on-accent"
+list-detail-label = "text-fg-muted"
+list-detail-label-selected = "text-on-accent"
+source-list = "bg-field border border-[#b4b4b4] border-t-[#8c8c8c]"
+side-item = "rounded-none"
+side-item-selected = "bg-accent bg-[linear-gradient(to_bottom,accent-hover/20_0px,accent-hover/20_1px,accent-hover/60_1px,accent-hover/0_100%)] inside-fg-on-accent"
+status-bar = "bg-transparent"
+status-field = "bg-transparent"
+tooltip = "bg-tooltip shadow-[0px_1px_3px_#00000060] inside-fg-on-tooltip"
+list-item = "rounded-none border border-transparent"
+grid-item = "rounded-[6px]"
+card = "rounded-card border border-[#0000001e] bg-white/20 inside-fg-normal"
+group-box = "rounded-card border border-[#0000001e] bg-white/20 inside-fg-normal"
+separator = "bg-line-faint"
+alert = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)]"
+sheet = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-t-0 border-[#00000040]"
+popover = "rounded-[5px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+floating = "rounded-[5px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+floating-list = "rounded-[5px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+prompt = "rounded-[5px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+
+# Menus
+menu = "py-menu rounded-none bg-white/90 bg-[repeating-linear-gradient(to_bottom,#ffffff00_0px_1px,#0000000c_1px_2px,#00000012_2px_3px,#0000000a_3px_4px)] border border-[#00000024] shadow-[0px_6px_14px_#00000070] inside-fg-normal"
+menu-plain = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)]"
+menu-item = "rounded-none"
+menu-item-active = "bg-accent bg-[linear-gradient(to_bottom,accent-hover/20_0px,accent-hover/20_1px,accent-hover/60_1px,accent-hover/0_100%)] inside-fg-on-accent"
+menu-item-plain = "bg-accent"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-danger"
+menu-item-label-disabled = "text-fg-faint"
+menu-item-label-active = "text-on-accent"
+menu-item-keys = "text-fg-muted"
+menu-item-keys-disabled = "text-fg-faint"
+menu-item-keys-active = "text-on-accent"
+menu-arrow = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
+menu-arrow-active = "w-[4px] h-[7px] bg-[conic-gradient(from_228.8deg_at_100%_50%,transparent_0%,on-accent_1.5%,on-accent_21.4%,transparent_22.9%_100%)]"
+menu-separator = "h-px my-[5px] bg-line"
+menu-bar = "bg-raised bg-[linear-gradient(to_bottom,#ffffff80_0%,#00000000_40%,#00000014_100%),repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border-b border-[#a0a0a0] shadow-[0px_1px_4px_#00000080]"
+menu-bar-item = "rounded-none"
+menu-bar-item-active = "bg-accent bg-[linear-gradient(to_bottom,accent-hover/20_0px,accent-hover/20_1px,accent-hover/60_1px,accent-hover/0_100%)] inside-fg-on-accent"
+menu-bar-label = "text-fg"
+
+dock = "p-1.5 rounded-none border border-white/70 bg-white/40 bg-[repeating-linear-gradient(to_bottom,#ffffff40_0px_1px,#ffffff10_1px_3px,#ffffff28_3px_4px)] backdrop-blur-[12px]"
+taskbar = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border-t border-[#8c8c8c]"
+taskbar-button = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+taskbar-button-pressed = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+taskbar-button-attention = "bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+start-button = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+start-button-pressed = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+launcher = "rounded-[8px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-lg"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
+launcher-item-selected = "bg-accent bg-[linear-gradient(to_bottom,accent-hover/20_0px,accent-hover/20_1px,accent-hover/60_1px,accent-hover/0_100%)] inside-fg-on-accent"
+
+# Windows
+window = "bg-surface"
+window-content = "bg-surface bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)]"
+titlebar = "border-b border-[#b0b0b0] bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)]"
+titlebar-active = "border-[#8c8c8c] bg-[linear-gradient(to_bottom,#ffffff_0px,#f0f0f0_1px,#e7e7e7_3px,#e4e4e4_32%,#cacaca_100%)]"
+titlebar-text = "text-sm font-normal text-on-titlebar-inactive"
+titlebar-text-active = "text-on-titlebar"
+window-menu-bar = "bg-transparent border-b border-line"
+window-button = "rounded-full rounded-always bg-[radial-gradient(60%_13%_at_50%_0%,#606060_0%,#606060d0_55%,#60606000_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#80808000_50%,#80808078_74%,#808080_92%),linear-gradient(to_bottom,#c8c8c8_0%,#c8c8c8_38%,#e4e4e4_66%,#ffffff_92%)] shadow-[0px_1px_2px_#000000b0]"
+window-button-inactive = "bg-[radial-gradient(60%_13%_at_50%_0%,#606060_0%,#606060d0_55%,#60606000_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#80808000_50%,#80808078_74%,#808080_92%),linear-gradient(to_bottom,#c8c8c8_0%,#c8c8c8_38%,#e4e4e4_66%,#ffffff_92%)] shadow-[0px_1px_2px_#00000060]"
+window-sign = "bg-black/70"
+window-sign-inactive = "bg-black/70"
+switcher = "rounded-[8px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-lg"
+switcher-item = "rounded-[6px]"
+switcher-item-active = "bg-black/20"
+switcher-text = "text-xs text-fg"
+switcher-text-active = "text-fg"
+snap = "bg-accent/20 border border-accent"
+snap-picker = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+snap-tile = "bg-control border border-control-line"
+snap-tile-chosen = "bg-accent"
+snap-tile-other = "bg-selected"
+shelf = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000040] shadow-md"
+shelf-over = "bg-selected-inactive border-accent"
+shelf-slot = "bg-control border border-line"
+
+# Scroll bars
+scroll-track = "rounded-full rounded-always mt-[6px] mb-[4px] border-y border-[#5c5c5c] bg-[linear-gradient(to_bottom,#00000058_0px,#0000001c_4px,#00000000_9px),linear-gradient(to_top,#00000048_0px,#00000000_6px),linear-gradient(to_right,#c0c0c0_0%,#dbdbdb_25%,#f1f1f1_55%,#fcfcfc_82%,#efefef_100%)]"
+scroll-track-idle = "rounded-full rounded-always mt-[6px] mb-[4px] border-y border-[#5c5c5c] bg-[linear-gradient(to_bottom,#00000058_0px,#0000001c_4px,#00000000_9px),linear-gradient(to_top,#00000048_0px,#00000000_6px),linear-gradient(to_right,#c0c0c0_0%,#dbdbdb_25%,#f1f1f1_55%,#fcfcfc_82%,#efefef_100%)]"
+scroll-thumb = "rounded-full rounded-always mx-px border border-accent-pressed border-r-[#5c5c5c] bg-anchored bg-[repeating-linear-gradient(to_bottom,#ffffff00_0px,#ffffff30_9px,#ffffff00_16px),linear-gradient(to_bottom,accent-pressed/90_0px,accent/80_3px,accent/0_8px),linear-gradient(to_top,accent-pressed/90_0px,accent/80_3px,accent/0_8px),linear-gradient(to_right,#ffffff10_0%,#ffffff32_14%,#ffffff24_38%,#ffffff00_40%,#ffffff00_100%),linear-gradient(to_right,accent/0_38%,accent/75_41%,accent/0_60%),linear-gradient(to_right,accent-hover_0%,accent-hover_50%,accent-light_125%)] shadow-[0px_1px_1px_#00000060]"
+scroll-thumb-hidden = "bg-none bg-transparent border-transparent edge-none"
+scroll-button = "border-t border-[#b0b0b0] bg-[linear-gradient(to_right,#d2d2d2_0%,#f2f2f2_9%,#f8f8f8_38%,#e1e1e1_46%,#f0f0f0_68%,#fdfdfd_88%,#efefef_100%)]"
+scroll-button-pressed = "bg-[linear-gradient(to_right,#989898_0%,#c8c8c8_100%)]"
+scroll-button-disabled = "opacity-60"
+scroll-corner = "bg-raised"
+scroll-sign = "rotate-0 translate-x-0 translate-y-0"
+scroll-sign-up = "w-[7px] h-[6px] bg-[conic-gradient(from_149.7deg_at_50%_0%,#434343_0%_16.8%,#0000_16.9%_100%)]"
+scroll-sign-down = "w-[7px] h-[6px] bg-[conic-gradient(from_329.7deg_at_50%_100%,#434343_0%_16.8%,#0000_16.9%_100%)]"
+scroll-sign-left = "w-[6px] h-[7px] bg-[conic-gradient(from_59.7deg_at_0%_50%,#434343_0%_16.8%,#0000_16.9%_100%)]"
+scroll-sign-right = "w-[6px] h-[7px] bg-[conic-gradient(from_239.7deg_at_100%_50%,#434343_0%_16.8%,#0000_16.9%_100%)]"
+scroll-sign-disabled = "opacity-50"
+
+# The keyboard on the screen
+keyboard = "bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border-t border-line-strong inside-fg-normal"
+keyboard-key = "rounded-control border border-[#acacac] border-t-[#989898] border-b-[#6a6a6a] bg-[linear-gradient(to_right,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_left,#00000014_0px,#00000006_3px,#00000000_7px),linear-gradient(to_bottom,#eaeaea_0%,#eeeeee_12%,#ebebeb_42%,#e2e2e2_43%,#ececec_60%,#f9f9f9_82%,#ffffff_100%)] shadow-[0px_1px_1px_#00000040,0px_2px_3px_#0000002c] inside-fg-normal"
+keyboard-key-pressed = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+keyboard-key-special = "bg-[linear-gradient(to_bottom,#c8c8c8_0%,#bcbcbc_14%,#b4b4b4_42%,#a6a6a6_42%,#b8b8b8_58%,#dcdcdc_95%)]"
+keyboard-key-primary = "border border-accent/80 border-t-accent-pressed/80 border-b-[#4c6078] bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffffae_0%,#ffffff4a_10%,#ffffff33_22%,#ffffff26_44%,#ffffff00_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_44%,accent-light_100%)]"
+keyboard-key-primary-pressed = "bg-[linear-gradient(to_right,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_left,accent/60_0px,accent/20_3px,accent/0_7px),linear-gradient(to_bottom,#ffffff60_0%,#ffffff20_12%,#ffffff0c_44%,#0000001c_44%,#ffffff00_100%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_60%,accent-light_100%)]"
+keyboard-preview = "rounded-[5px] bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-line shadow-md inside-fg-normal"
+group-first = "rounded-l-[4px]"
+group-last = "rounded-r-[4px]"
+group-only = "rounded-[4px]"
+field-search = "rounded-full border border-[#a4a4a4] border-t-[#707070] border-b-[#c4c4c4]"
+field-search-focus = "ring-[3px] ring-accent-hover/70"
+select-sign-up = "w-[7px] h-[4px] bg-[conic-gradient(from_138.8deg_at_50%_0%,black_0%_22.9%,#0000_23%_100%)]"
+slider-knob-ticks = "w-[13px] h-[11px] -ml-[6px] -mt-[3px] rounded-t-[3px] rounded-b-none border-b-0 shadow-none"
+slider-grip-ticks = "w-[9px] h-[9px] mt-[5px] rotate-45 border-r border-b border-[#4c6078] bg-[linear-gradient(to_bottom_right,accent-light/0_0%,accent-light/0_49%,accent-light_50%,#e8ffff_100%)] shadow-[1px_1px_1px_#00000040]"
+slider-ticks = "h-[4px] mt-[3px] px-[2px]"
+slider-tick = "w-px h-full bg-[#707070]"
+segmented-first = "rounded-l-[4px]"
+segmented-last = "rounded-r-[4px]"
+tab-first = "rounded-l-[4px]"
+tab-last = "rounded-r-[4px]"
+grid-selected = "bg-none bg-black/12 inside-fg-normal"
+floating-panel = "rounded-t-[5px] rounded-b-none bg-raised bg-[repeating-linear-gradient(to_bottom,#f8f8f8_0px_1px,#ededed_1px_2px,#e9e9e9_2px_3px,#efefef_3px_4px)] border border-[#00000030] shadow-[0px_4px_12px_#00000080] inside-fg-normal"
+window-button-close = "bg-[radial-gradient(60%_13%_at_50%_0%,#120404_0%,#120404d0_55%,#12040400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#68070700_50%,#68070778_74%,#680707_92%),linear-gradient(to_bottom,#c44c40_0%,#c44c40_38%,#f8877c_66%,#fdbcaf_92%)]"
+window-button-close-inactive = "bg-[radial-gradient(60%_13%_at_50%_0%,#606060_0%,#606060d0_55%,#60606000_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#80808000_50%,#80808078_74%,#808080_92%),linear-gradient(to_bottom,#c8c8c8_0%,#c8c8c8_38%,#e4e4e4_66%,#ffffff_92%)]"
+window-button-close-pressed = "bg-[radial-gradient(60%_13%_at_50%_0%,#120404_0%,#120404d0_55%,#12040400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#68070700_50%,#68070778_74%,#680707_92%),linear-gradient(to_bottom,#680707_0%,#680707_38%,#c44c40_66%,#f8877c_92%)]"
+window-button-minimize = "bg-[radial-gradient(60%_13%_at_50%_0%,#180804_0%,#180804d0_55%,#18080400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#6c2c0800_50%,#6c2c0878_74%,#6c2c08_92%),linear-gradient(to_bottom,#e08c18_0%,#e08c18_38%,#fcc848_66%,#ffff98_92%)]"
+window-button-minimize-inactive = "bg-[radial-gradient(60%_13%_at_50%_0%,#606060_0%,#606060d0_55%,#60606000_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#80808000_50%,#80808078_74%,#808080_92%),linear-gradient(to_bottom,#c8c8c8_0%,#c8c8c8_38%,#e4e4e4_66%,#ffffff_92%)]"
+window-button-minimize-pressed = "bg-[radial-gradient(60%_13%_at_50%_0%,#180804_0%,#180804d0_55%,#18080400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#6c2c0800_50%,#6c2c0878_74%,#6c2c08_92%),linear-gradient(to_bottom,#6c2c08_0%,#6c2c08_38%,#e08c18_66%,#fcc848_92%)]"
+window-button-maximize = "bg-[radial-gradient(60%_13%_at_50%_0%,#041004_0%,#041004d0_55%,#04100400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#10401000_50%,#10401078_74%,#104010_92%),linear-gradient(to_bottom,#4c9c20_0%,#4c9c20_38%,#98dc60_66%,#d8ffa8_92%)]"
+window-button-maximize-inactive = "bg-[radial-gradient(60%_13%_at_50%_0%,#606060_0%,#606060d0_55%,#60606000_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#80808000_50%,#80808078_74%,#808080_92%),linear-gradient(to_bottom,#c8c8c8_0%,#c8c8c8_38%,#e4e4e4_66%,#ffffff_92%)]"
+window-button-maximize-pressed = "bg-[radial-gradient(60%_13%_at_50%_0%,#041004_0%,#041004d0_55%,#04100400_100%),radial-gradient(31%_17%_at_50%_20%,#ffffffd0_0%,#ffffffa8_55%,#ffffff00_100%),radial-gradient(50%_62%_at_50%_61%,#10401000_50%,#10401078_74%,#104010_92%),linear-gradient(to_bottom,#104010_0%,#104010_38%,#4c9c20_66%,#98dc60_92%)]"
+scroll-bar = "border-l border-[#b8b8b8] bg-[linear-gradient(to_right,#d2d2d2_0%,#f2f2f2_9%,#f8f8f8_38%,#e1e1e1_46%,#f0f0f0_68%,#fdfdfd_88%,#efefef_100%)]"
+scroll-bar-horizontal = "border-l-0 border-t bg-[linear-gradient(to_bottom,#d2d2d2_0%,#f2f2f2_9%,#f8f8f8_38%,#e1e1e1_46%,#f0f0f0_68%,#fdfdfd_88%,#efefef_100%)]"
+scroll-track-horizontal = "mt-0 mb-0 ml-[6px] mr-[4px] border-y-0 border-x bg-[linear-gradient(to_right,#00000058_0px,#0000001c_4px,#00000000_9px),linear-gradient(to_left,#00000048_0px,#00000000_6px),linear-gradient(to_bottom,#c0c0c0_0%,#dbdbdb_25%,#f1f1f1_55%,#fcfcfc_82%,#efefef_100%)]"
+scroll-thumb-horizontal = "mx-0 my-px border-r-accent-pressed border-b-[#5c5c5c] bg-anchored bg-[repeating-linear-gradient(to_right,#ffffff00_0px,#ffffff30_9px,#ffffff00_16px),linear-gradient(to_right,accent-pressed/90_0px,accent/80_3px,accent/0_8px),linear-gradient(to_left,accent-pressed/90_0px,accent/80_3px,accent/0_8px),linear-gradient(to_bottom,#ffffff10_0%,#ffffff32_14%,#ffffff24_38%,#ffffff00_40%,#ffffff00_100%),linear-gradient(to_bottom,accent/0_38%,accent/75_41%,accent/0_60%),linear-gradient(to_bottom,accent-hover_0%,accent-hover_50%,accent-light_125%)]"

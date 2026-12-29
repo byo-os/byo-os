@@ -1,0 +1,18 @@
+# The font of the theme “Cupertino Pinstripe”, at one commit. It is by those who made the one that the originals had. Without it, text there
+# has another font.
+name = "Go Fonts"
+to = "have the font that Cupertino Pinstripe was made for"
+from = "go.dev/blog/go-fonts"
+license = "BSD 3-Clause"
+kind = "font"
+used-by = ["Cupertino Pinstripe theme"]
+
+[download]
+to = "fonts/go"
+files = [
+  { url = "https://raw.githubusercontent.com/golang/image/eae7e8f60254a10df19f06d97f8ea61e95408f32/font/gofont/ttfs/Go-Regular.ttf", sha256 = "197d9f3703b4c00af609178876a8d73e396f64fe438b2c871778566632374be3", bytes = 148672, name = "Go-Regular.ttf" },
+  { url = "https://raw.githubusercontent.com/golang/image/eae7e8f60254a10df19f06d97f8ea61e95408f32/font/gofont/ttfs/Go-Bold.ttf", sha256 = "c18494baa7ea35b8dbfac3861787d360b9c0ab91232562371a09e6fbf09aaa40", bytes = 151748, name = "Go-Bold.ttf" },
+  { url = "https://raw.githubusercontent.com/golang/image/eae7e8f60254a10df19f06d97f8ea61e95408f32/font/gofont/ttfs/Go-Italic.ttf", sha256 = "6efef00d080c8fe68bbe2bf08526294c83d52d7b90b16f938953025c0868cc57", bytes = 157164, name = "Go-Italic.ttf" },
+  { url = "https://raw.githubusercontent.com/golang/image/eae7e8f60254a10df19f06d97f8ea61e95408f32/font/gofont/ttfs/Go-Bold-Italic.ttf", sha256 = "d6c33857c7ea7d740a8e1d81d37261782f698e9c17a2c9bf3bb0abbaf99e3c90", bytes = 159480, name = "Go-Bold-Italic.ttf" },
+  { url = "https://raw.githubusercontent.com/golang/image/eae7e8f60254a10df19f06d97f8ea61e95408f32/font/gofont/ttfs/README", sha256 = "dc588a7ba9130043b67c2380cc03cc6644ed3557f6d5e8589b96acba1c64e343", bytes = 1913, name = "LICENSE" },
+]

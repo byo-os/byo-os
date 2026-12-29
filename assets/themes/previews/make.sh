@@ -75,6 +75,10 @@ ln -s "$root/assets/themes" "$work/data/byo-os/themes"
 [ ! -d "$root/assets/nudge/themes" ] || ln -s "$root/assets/nudge/themes" "$work/data/byo-os/theme-images"
 
 unset WAYLAND_DISPLAY WAYLAND_SOCKET XDG_SESSION_TYPE BYO_SESSION
+# Fonts that themes were made for, if they are installed
+fonts=${XDG_DATA_HOME:-$HOME/.local/share}/byo/fonts
+mkdir -p "$work/data/byo"
+[ -d "$fonts" ] && ln -s "$fonts" "$work/data/byo/fonts"
 export HOME=$work/home XDG_DATA_HOME=$work/data XDG_CACHE_HOME=$work/cache XDG_RUNTIME_DIR=$work/run
 export XDG_CONFIG_HOME=$work/config XDG_DATA_DIRS=/usr/local/share:/usr/share XDG_CURRENT_DESKTOP=BYO
 # None of the person's own programs should be asked for anything.

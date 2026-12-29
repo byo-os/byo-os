@@ -21,6 +21,7 @@ const FILES: &[(&str, &str)] = files![
     "ffmpeg",
     "firewalld",
     "git",
+    "go-fonts",
     "input-dictionaries",
     "jujutsu",
     "ladybird",

@@ -22,7 +22,7 @@ to get it: `byo_kit::component`.
 | Dictionaries for spelling | the text daemon. [`byo-preferences`](../system/compositor/INPUT.md#spelling) offers them | downloads, one for each language |
 | libarchive | [`byo-archives`](archives/ARCHIVES.md) for RAR and CAB | macOS and most Linux systems have it. It only says that it is missing |
 | firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
-| Fonts of themes, such as Roboto for “Paper” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
+| Fonts of themes, such as Roboto for “Paper” and Go for “Cupertino Pinstripe” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
 | Xwayland | `byo-wayland` on Linux, for X11 apps | a package |
 | Coding agents | [`byo-agents`](../apps/agents/AGENTS-APP.md) | they have a list of their own, which people can add to |
 
