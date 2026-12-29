@@ -48,11 +48,19 @@ impl View {
         }
         let known = sources.mount(here);
         let changes = known.is_some().then(|| sources.can(here, "write"));
-        let mount = match known {
+        let mut mount = match known {
             Some(mount) => mount,
             None => Mount::plain(place::root_of(here)?),
         };
-        Some(Banner { mount, changes })
+        // The path says already that this is on another computer, and there is nothing to extract.
+        if self.settings.is_browser && place::local_of(&mount.place).is_none() {
+            mount.note.clear();
+        }
+        let banner = Banner { mount, changes };
+        let is_needed = place::local_of(&banner.mount.place).is_some()
+            || !self.settings.is_browser
+            || !banner.text().is_empty();
+        is_needed.then_some(banner)
     }
 
     pub(crate) fn banner_now(&self, page: &Page) -> Option<Banner> {

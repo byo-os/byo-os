@@ -178,8 +178,14 @@ impl View {
                 }
                 let home = home();
                 let mut all = place::trail(self.here());
-                // What home is in says nothing.
-                if let Some(at) = all.iter().position(|p| *p == home) {
+                // What home is in says nothing, here and on other computers.
+                let known = |p: &PathBuf| {
+                    let mut places = self.places.iter();
+                    places.find(|k| k.path == *p && k.about != About::Heading)
+                };
+                let is_home =
+                    |p: &PathBuf| *p == home || (!place::is_local(p) && known(p).is_some());
+                if let Some(at) = all.iter().position(is_home) {
                     all.truncate(at + 1);
                 }
                 let trash = crate::ops::trash_files();
@@ -189,7 +195,9 @@ impl View {
                 // The last few matter most.
                 let most = if self.is_narrow() { 1 } else { 5 };
                 for (i, path) in all.iter().enumerate().take(most).rev() {
-                    let name = shorten(&name_of(path), 24);
+                    let start = known(path).filter(|_| !place::is_local(path));
+                    let name = start.map_or_else(|| name_of(path), |known| known.label.clone());
+                    let name = shorten(&name, 24);
                     let outside = all.get(i + 1);
                     let is_mount =
                         !place::is_local(path) && outside.is_none_or(|p| place::is_local(p));
@@ -207,13 +215,16 @@ impl View {
                     props.extend((i == 0).then(|| flag("draggable")));
                     page.put_with("view", &id(&format!("trail{i}")), &props, |page| {
                         if is_mount {
-                            // One sees where the archive begins.
-                            let icon = page.icons.of_mount(path);
+                            // One sees where the archive or the other computer begins.
+                            let icon = match start {
+                                Some(place) => place.icon(),
+                                None => page.icons.of_mount(path),
+                            };
                             let id = id(&format!("trail{i}-icon"));
                             page.named(&id, &icon, SMALL, "pointer-events-none");
                         } else if i == 0 {
                             // It stands for the folder, and can be dragged.
-                            let icon = match self.places.iter().find(|p| p.path == *path) {
+                            let icon = match known(path) {
                                 Some(place) => place.icon(),
                                 None => "mime:inode/directory".to_owned(),
                             };
