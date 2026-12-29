@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Backups
+GenericName=Backup
+Comment=Back up your files, and restore earlier versions
+Keywords=backup;restore;history;version;snapshot;recovery;disk;restic;
+Icon=org.byo.Backups
+Exec=byo-backup-browser
+Categories=System;Archiving;Utility;
+StartupWMClass=org.byo.Backups
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
