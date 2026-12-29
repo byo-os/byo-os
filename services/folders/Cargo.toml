@@ -1,0 +1,29 @@
+[package]
+name = "byo-folders"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "byo_folders"
+
+[[bin]]
+name = "byo-folders"
+path = "src/main.rs"
+
+[dependencies]
+byo.workspace = true
+byo-kit = { workspace = true, features = ["watch"] }
+byo-peers = { path = "../../libs/peers" }
+byo-remote = { path = "../remote" }
+byo-transfer = { path = "../transfer" }
+cap-std = "4"
+getrandom = "0.4"
+jiff = "0.2"
+quick-xml = "0.38"
+rustix = { version = "1", features = ["fs", "process"] }
+serde.workspace = true
+serde_json = "1"
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
