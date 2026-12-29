@@ -21,14 +21,20 @@ pub struct Line {
 }
 
 impl Line {
-    pub fn viewer(number: u64, name: &str, has_hands: bool) -> Self {
+    /// `is_admin`: they may also press what others need the password for.
+    pub fn viewer(number: u64, name: &str, has_hands: bool, is_admin: bool) -> Self {
         let name = cut(name, 60);
+        let is_admin = has_hands && is_admin;
         Self {
             id: format!("v-{number}"),
-            title: "Screen sharing started",
-            what: match has_hands {
-                true => format!("“{name}” can view and control this screen"),
-                false => format!("“{name}” can view this screen"),
+            title: match is_admin {
+                true => "Administrator access started",
+                false => "Screen sharing started",
+            },
+            what: match (has_hands, is_admin) {
+                (_, true) => format!("“{name}” has administrator access"),
+                (true, _) => format!("“{name}” can view and control this screen"),
+                (false, _) => format!("“{name}” can view this screen"),
             },
             stop: format!("Disconnect “{name}”"),
         }
@@ -160,7 +166,7 @@ mod tests {
     #[test]
     fn each_can_be_stopped() {
         let mut signs = Signs::default();
-        let one = Line::viewer(3, "Ana", false);
+        let one = Line::viewer(3, "Ana", false, true);
         let out = drawn(|page| signs.show(vec![one.clone()], page));
         assert!(out.contains("+tray-item sign") && out.contains("+notification note-v-3"));
         assert_eq!(drawn(|page| signs.show(vec![one.clone()], page)), "");

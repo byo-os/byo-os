@@ -2,7 +2,7 @@
 //! look at once, each at the screen that they want. It also has other devices show a screen of this one, and opens our app for those
 //! that want that here.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io;
 use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
@@ -133,6 +133,8 @@ struct Agent {
     call: Caller,
     /// The names of linked devices
     devices: BTreeMap<String, String>,
+    /// Objects that say that whoever controls this computer from elsewhere has administrator access
+    elevations: BTreeSet<String>,
     folder: PathBuf,
     arrivals: BTreeMap<u64, Linked>,
     signs: Signs,
@@ -222,6 +224,7 @@ impl Agent {
             shows: Shows::default(),
             call,
             devices: BTreeMap::new(),
+            elevations: BTreeSet::new(),
             folder,
             arrivals: BTreeMap::new(),
             signs: Signs::default(),
@@ -239,7 +242,9 @@ impl Agent {
                 agent.page(|page| screen::make(SESSION, "Remote", size, false, page));
             }
             Kind::Share => {
-                agent.out.batch(|em| em.observe_many(&["linked-device"]));
+                agent
+                    .out
+                    .batch(|em| em.observe_many(&["linked-device", "elevation"]));
                 let allow = [
                     val("domain", "remote-desktop"),
                     val("key", "share"),
@@ -960,10 +965,16 @@ impl Agent {
         if self.kind == Kind::Session {
             return;
         }
+        let is_admin = !self.elevations.is_empty();
         let mut lines = Vec::new();
         for (number, viewer) in &self.viewers {
             if !matches!(viewer.door, Door::There(_)) {
-                lines.push(signs::Line::viewer(*number, &viewer.name, viewer.has_hands));
+                lines.push(signs::Line::viewer(
+                    *number,
+                    &viewer.name,
+                    viewer.has_hands,
+                    is_admin,
+                ));
             }
         }
         for (device, stage) in self.shows.stages() {
@@ -1031,6 +1042,16 @@ impl Agent {
                 if let Some(device) = device_of(id).filter(|_| !is_this) {
                     let name = name_from(get(props, "name").unwrap_or_default());
                     self.devices.insert(device.to_owned(), name);
+                }
+            }
+            Command::Upsert { kind, id, .. } if kind == "elevation" => {
+                if self.elevations.insert(id.to_string()) {
+                    self.show_signs();
+                }
+            }
+            Command::Destroy { kind, id } if kind == "elevation" => {
+                if self.elevations.remove(id.as_ref()) {
+                    self.show_signs();
                 }
             }
             Command::Patch { kind, id, props } if kind == "linked-device" => {
@@ -1450,6 +1471,13 @@ mod tests {
         );
         assert!(!out.contains("of=gpu:s1 pointer"), "{out}");
         assert_eq!(state(&mut one), Some(State::Ready));
+
+        // Everyone here sees that they may do more, as long as that is so.
+        let out = t.hears("+elevation devices:e1 seat=remote until=99");
+        assert!(out.contains("“Laptop” has administrator access"), "{out}");
+        assert!(out.contains("Administrator access started"), "{out}");
+        let out = t.hears("-elevation devices:e1");
+        assert!(out.contains("“Laptop” can view and control"), "{out}");
         let down = ToHost::Button {
             button: 0,
             is_down: true,

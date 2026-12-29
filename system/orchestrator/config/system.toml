@@ -112,7 +112,7 @@ name = "remote-host"
 command = "cargo run -p byo-remote-host --"
 args = ["--share"]
 profile = ["screens", "input", "peers"]
-rules = ["allow make screen-host,incoming-screen"]
+rules = ["allow make screen-host,incoming-screen", "allow observe elevation"]
 
 # Other devices as a trackpad, one keyboard and pointer for several of them, and sound that plays there
 [[process]]

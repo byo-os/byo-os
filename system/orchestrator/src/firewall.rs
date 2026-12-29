@@ -1031,6 +1031,11 @@ mod tests {
             "linked-device",
             "linked-person",
             "link-invite",
+            "link-manager",
+            "help-session",
+            "elevation",
+            "screen-host",
+            "incoming-screen",
             "conversation",
             "transfer",
         ] {
@@ -1062,7 +1067,17 @@ mod tests {
         assert!(links.may("p", Ask, "lock", "lock", "compositor"));
         assert!(links.may("p", Ask, "locker", "note", "lock"));
         assert!(links.may("p", Make, "task", "", ""));
+        // Nobody else can say that someone from elsewhere may do what only people here may.
+        assert!(links.may("p", Make, "elevation", "", ""));
+        let host = ["screens", "input", "peers"].map(str::to_owned);
+        let own = ["allow observe elevation".to_owned()];
+        let host = firewall
+            .access("remote-host", &own, &Profiles::Several(host.into()))
+            .unwrap();
+        assert!(host.may("p", Observe, "elevation", "", "devices"));
+        assert!(!host.may("p", Make, "elevation", "", ""));
         let center = access("app-byo-device-center");
+        assert!(!center.may("p", Make, "elevation", "", ""));
         assert!(center.may("p", Ask, "link", "grant", "devices"));
         assert!(!center.may("p", Observe, "conversation", "", "messages"));
     }

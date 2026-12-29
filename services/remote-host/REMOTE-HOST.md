@@ -18,7 +18,7 @@ someone who comes over SSH.
   look. Without an answer within a minute, it is a no. This is for those who come over SSH. For linked devices, `byo-devices` asks.
 - Up to 8 can look at once. Each has pictures, a pointer, pressed keys and a clipboard of its own, so none has to wait for another one.
 - Each can choose which screen it sees, if there are several (`FromHost::Screens` and `FromViewer::Choose` in `screens.rs` of `byo-remote`).
-- As long as someone looks, there is a notification, an icon in the menu bar that can stop each of them, and the sign for everything that sees the screen.
+- As long as someone looks, there is a notification, an icon in the menu bar that can stop each of them, and the sign for everything that sees the screen. With administrator access (an `elevation` of `byo-devices`), it says so instead, with another notification.
 - `byo-settings write remote-desktop share never` declines all requests.
 - The other computer has the same pointer and the same focus as people there, so both see what happens.
 
