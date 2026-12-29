@@ -26,6 +26,7 @@ cargo build --workspace    # build all crates
 ```
 libs/byo              core protocol library (scanner, emitter, types)
 libs/runtime          portable single-app runtime and optional flex layout
+platforms/gtk         optional GTK4 host for the same Tally application
 platforms/web         browser backend and standalone WebAssembly counter
 system/compositor     Bevy/wgpu GPU renderer
 system/orchestrator   process manager + APC router
@@ -51,6 +52,13 @@ versions don't fit together, and windows look broken then. `./build.sh --helpers
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
+
+### One app per screen
+
+After building, run `./run.sh --web byo-calculator` to have the main app fill the
+BYO screen. Dialogs stay separate. See [screen modes](services/DEVICES.md) for
+the per-display setting. The same Tally example also runs on [GTK4](platforms/gtk)
+and in a [browser](platforms/web) without starting the desktop.
 
 ### On a Mac
 

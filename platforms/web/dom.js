@@ -1,5 +1,5 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
-function renderer(root, press) {
+function renderer(root, press, closeDialog) {
     const elements = new Map();
     const tags = new Map([
         ["app-window", "section"], ["text", "span"], ["button", "button"],
@@ -8,8 +8,9 @@ function renderer(root, press) {
 
     function update({ id, kind, props, handle }) {
         let el = elements.get(id);
-        if (el?.dataset.kind !== kind) {
-            const next = document.createElement(tags.get(kind) ?? "div");
+        const tag = kind === "app-window" && props.parent ? "dialog" : tags.get(kind) ?? "div";
+        if (el?.dataset.kind !== kind || el.localName !== tag) {
+            const next = document.createElement(tag);
             next.dataset.kind = kind;
             next.dataset.id = id;
             el?.replaceWith(next);
@@ -38,12 +39,20 @@ function renderer(root, press) {
             el.textContent = props.content ?? "";
         } else if (kind === "app-window") {
             el.setAttribute("aria-label", props.title ?? "");
+            if (tag === "dialog") {
+                el.oncancel = event => {
+                    event.preventDefault();
+                    closeDialog(handle);
+                };
+            }
         }
     }
 
     return ({nodes, removed}) => {
         for (const id of removed) {
-            elements.get(id)?.remove();
+            const el = elements.get(id);
+            if (el instanceof HTMLDialogElement && el.open) el.close();
+            el?.remove();
             elements.delete(id);
         }
         // A batch is unordered. Allocate everything before linking children.
@@ -64,12 +73,20 @@ function renderer(root, press) {
                 if (el.children[i] !== child) el.insertBefore(child, el.children[i] ?? null);
             });
         }
+        // Mount all the content before letting the browser choose initial focus.
+        for (const {id, props} of nodes) {
+            const el = elements.get(id);
+            if (el instanceof HTMLDialogElement && !el.open) {
+                if ("sheet" in props || "modal" in props) el.showModal();
+                else el.show();
+            }
+        }
     };
 }
 
 async function mount(root, wasm) {
     const decoder = new TextDecoder();
-    const apply = renderer(root, handle => instance.exports.press(handle));
+    const apply = renderer(root, handle => instance.exports.press(handle), handle => instance.exports.close_dialog(handle));
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
             commit(ptr, size) {

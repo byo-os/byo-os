@@ -1,5 +1,5 @@
 //! The browser side of a single BYO application. The host passes the JSON
-//! returned by apply to the DOM renderer and returns numeric button handles.
+//! returned by apply to the DOM renderer and returns numeric control handles.
 use std::collections::HashMap;
 
 use byo::{Command, EventKind, tree::PropValue};
@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 #[derive(Default)]
 pub struct Web {
     runtime: Runtime,
-    buttons: HashMap<String, u32>,
+    handles: HashMap<String, u32>,
     next: u32,
 }
 
@@ -18,19 +18,21 @@ impl Web {
     pub fn apply(&mut self, commands: &[Command]) -> String {
         let delta = self.runtime.apply(commands);
         for id in &delta.removed {
-            self.buttons.remove(id);
+            self.handles.remove(id);
         }
         let mut nodes = Vec::with_capacity(delta.changed.len());
         for id in delta.changed {
             let node = self.runtime.tree().get(&id).unwrap();
             let kind = node.kind.as_type().unwrap_or("view");
-            let handle = if kind == "button" {
-                Some(*self.buttons.entry(id.clone()).or_insert_with(|| {
-                    self.next = self.next.checked_add(1).expect("button handle exhausted");
+            let handle = if kind == "button"
+                || (kind == "app-window" && node.props.contains_key("parent"))
+            {
+                Some(*self.handles.entry(id.clone()).or_insert_with(|| {
+                    self.next = self.next.checked_add(1).expect("control handle exhausted");
                     self.next
                 }))
             } else {
-                self.buttons.remove(&id);
+                self.handles.remove(&id);
                 None
             };
             let props: Value = node
@@ -52,10 +54,24 @@ impl Web {
         json!({"nodes": nodes, "removed": delta.removed}).to_string()
     }
 
+    /// Translate a browser dialog cancellation to the window close request.
+    pub fn close(&mut self, handle: u32) -> Option<Command> {
+        let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
+        let node = self.runtime.tree().get(id)?;
+        if node.kind.as_type() != Some("app-window")
+            || node.props.get("closable") == Some(&PropValue::Str("false".into()))
+        {
+            return None;
+        }
+        self.runtime
+            .event(id, EventKind::Other("close".into()), vec![])
+    }
+
     /// Obsolete or disabled buttons cannot send a press.
     pub fn press(&mut self, handle: u32) -> Option<Command> {
-        let (id, _) = self.buttons.iter().find(|(_, value)| **value == handle)?;
-        if self.runtime.tree().get(id)?.props.contains_key("disabled") {
+        let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
+        let node = self.runtime.tree().get(id)?;
+        if node.kind.as_type() != Some("button") || node.props.contains_key("disabled") {
             return None;
         }
         self.runtime.event(id, EventKind::Press, vec![])
