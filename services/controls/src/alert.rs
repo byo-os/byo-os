@@ -55,6 +55,8 @@ struct Alert {
     shape: Option<Shape>,
     /// How high the screen, or the window behind it, lets it be
     limit: f64,
+    /// How high the buttons are in the window
+    seen: Option<f64>,
     /// How far what is in it is from its edges
     around: f64,
     /// The space between buttons
@@ -441,7 +443,8 @@ impl Alert {
         };
         let main = self.main();
         let is_calm = main == self.cancel() && self.buttons().len() > 1;
-        em.upsert_with("view", &self.part(id), &[class(look)], |em| {
+        let props = [class(look), Prop::val("events", "resize")];
+        em.upsert_with("view", &self.part(id), &props, |em| {
             let buttons = self.order(is_stacked);
             let dangers = buttons.iter().filter(|b| b.is_danger).count();
             // All that isn't dangerous is at the right, and a button that is alone, too.
@@ -597,6 +600,7 @@ impl Alerts {
             row: None,
             shape: None,
             limit: f64::MAX,
+            seen: None,
             around,
             gap,
         });
@@ -641,6 +645,7 @@ impl Alerts {
         (id, part): &(String, String),
         props: &[Prop],
     ) -> io::Result<bool> {
+        let (around, gap) = (self.around.unwrap_or(AROUND), self.gap.unwrap_or(GAP));
         let Some(alert) = self.alerts.get_mut(id) else {
             return Ok(false);
         };
@@ -676,6 +681,19 @@ impl Alerts {
                     frame(out, |em| {
                         em.patch("app-window", &alert.part("window"), &size)
                     })?;
+                }
+            }
+            // The theme has changed. That of the trial can always be another height, such as without the frame of the default button.
+            ("row" | "stack", "resize") if !alert.is_trying => {
+                let new = size().map(|(_, height)| height);
+                let old = std::mem::replace(&mut alert.seen, new);
+                if let (Some(old), Some(new)) = (old, new)
+                    && (old - new).abs() >= 1.0
+                {
+                    (alert.around, alert.gap) = (around, gap);
+                    (alert.column, alert.row) = (None, None);
+                    alert.is_trying = true;
+                    frame(out, |em| alert.draw_trial(em))?;
                 }
             }
             ("window", "configure") => {
@@ -754,6 +772,7 @@ impl Alert {
                 let gone = if old.is_stacked { "stack" } else { "row" };
                 // Those that are the same get new places, and others may not be there any more.
                 em.destroy("view", &self.part(gone))?;
+                self.seen = None;
             }
             self.draw_window(em, shape)?;
             match old {

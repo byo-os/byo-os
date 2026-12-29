@@ -227,6 +227,8 @@ impl Window {
         } else {
             ""
         };
+        // Without a title, the lines at its sides would have a gap.
+        let look = if self.is_over { "hidden" } else { look };
         format!("min-w-0 overflow-hidden{events} {look}")
     }
 
@@ -245,11 +247,16 @@ impl Window {
             let class = format!("flex-1 h-[{height}px] pointer-events-none {margins} {look}");
             Prop::val("class", class)
         };
+        let (mr, ml) = if self.is_over {
+            ("", "")
+        } else {
+            ("mr-1", "ml-1")
+        };
         let mut stripes = Vec::new();
         if !self.look.title_left {
-            stripes.push(("lineleft", class(format!("ml-[-{left}px] mr-1"))));
+            stripes.push(("lineleft", class(format!("ml-[-{left}px] {mr}"))));
         }
-        stripes.push(("lineright", class(format!("ml-1 mr-[-{right}px]"))));
+        stripes.push(("lineright", class(format!("{ml} mr-[-{right}px]"))));
         stripes
     }
 
@@ -284,6 +291,7 @@ impl Window {
         let is_there = self.look.has_title_sign()
             && !self.is_dialog
             && !self.is_sheet()
+            && !self.is_over
             && self.buttons.as_ref().is_none_or(|names| !names.is_empty());
         let look = match self.looks_active() {
             true => "skin-titlebar-menu-sign skin-titlebar-menu-sign-active",

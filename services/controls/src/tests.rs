@@ -2322,6 +2322,21 @@ fn alerts_are_as_large_as_what_is_in_them() {
 }
 
 #[test]
+fn alerts_with_buttons_of_another_theme() {
+    let mut t = Test::new();
+    t.alert("", (260, 60), 200);
+    let row = |height| format!("!resize {height} app_-ask-al-row width=300 height={height}");
+    // The default button can have a frame, which nobody needs to be told.
+    has_not(&t.send(&row(34)), "-al-try");
+    has(&t.send(&row(40)), "+view app_-ask-al-try ");
+    t.send("!resize 3 app_-ask-al-try-column width=260 height=70");
+    let out = t.send("!resize 4 app_-ask-al-try-row width=200 height=40");
+    has(&out, "height=166");
+    has(&out, "-view app_-ask-al-row");
+    has_not(&t.send(&row(41)), "-al-try");
+}
+
+#[test]
 fn services_ask_above_apps() {
     let window = |id: &str, props: &str| {
         let mut t = Test::new();
