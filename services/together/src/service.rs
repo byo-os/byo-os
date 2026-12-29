@@ -11,7 +11,6 @@ use byo_peers::Error;
 use crate::clipboard::Clipboard;
 use crate::continuing::Continuing;
 use crate::cx::{Cx, Done, Feature, Link};
-use crate::giving::{Giving, Told};
 use crate::links::Links;
 use crate::notifications::{Notifications, Remembered};
 use crate::players::Players;
@@ -69,7 +68,6 @@ pub enum Input {
 #[derive(Debug, Default)]
 pub struct Saved {
     pub notifications: Remembered,
-    pub giving: Told,
     pub settings: Stored,
     pub printed: Printed,
     /// Files from other devices, by their names
@@ -84,7 +82,6 @@ pub struct Service {
     pub presence: Presence,
     pub clipboard: Clipboard,
     pub notifications: Notifications,
-    giving: Giving,
     pub players: Players,
     pub continuing: Continuing,
     pub settings: Settings,
@@ -117,7 +114,6 @@ impl Service {
             presence: Presence::default(),
             clipboard: Clipboard::default(),
             notifications: Notifications::new(saved.notifications),
-            giving: Giving::new(saved.giving),
             players: Players::default(),
             continuing: Continuing::default(),
             settings,
@@ -169,7 +165,6 @@ impl Service {
         self.presence.tick(cx);
         self.clipboard.tick(cx);
         self.notifications.tick(&self.presence, cx);
-        self.giving.tick(cx);
         self.continuing.tick(cx);
         self.settings.tick(cx);
         self.settings.save(cx);
@@ -239,7 +234,6 @@ impl Service {
     fn answer(&mut self, seq: u64, props: &[Prop]) {
         let cx = &mut self.cx;
         let _ = self.links.answer(seq, props, cx)
-            || self.giving.answer(seq, props, cx)
             || self.presence.answer(seq, props, cx)
             || self.settings.answer(seq, props, cx)
             || self.clipboard.answer(seq, props, cx)
@@ -270,8 +264,7 @@ impl Service {
             }
             return true;
         }
-        let result = self.settings.event(kind, &id, cx);
-        let result = result.or_else(|| self.giving.event(kind, &id, cx));
+        let result = self.settings.event(&id, cx);
         let result = result.or_else(|| self.notifications.event(kind, &id, props, cx));
         let result = result.or_else(|| self.players.event(kind, &id, props, cx));
         let result = result.or_else(|| self.continuing.event(kind, &id, props, cx));
@@ -291,16 +284,12 @@ impl Service {
         let Some((_, feature)) = CHOICES.iter().find(|(k, _)| *k == key) else {
             return;
         };
-        let was_on = cx.choices.has(*feature);
         let is_on = match feature {
             // Whatever isn't clear means no.
             Feature::Notifications => value == "true" && !has(props, "unset"),
             _ => value != "false" || has(props, "unset"),
         };
         cx.choices.set(*feature, is_on);
-        if *feature == Feature::Notifications {
-            self.giving.chosen(was_on, cx);
-        }
         self.clipboard.chosen(cx);
         self.notifications.refresh(&self.presence, cx);
     }

@@ -83,7 +83,6 @@ impl Disk {
         let names = self.shelf.names().into_iter();
         Ok(Saved {
             notifications: load(&self.state.join("notifications.json")),
-            giving: load(&self.state.join("giving.json")),
             settings: load(&self.state.join("settings.json")),
             printed: load(&self.state.join("printed.json")),
             files: names.filter_map(|n| path(&n).map(|p| (n, p))).collect(),

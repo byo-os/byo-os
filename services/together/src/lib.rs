@@ -6,7 +6,6 @@ pub mod clipboard;
 pub mod continuing;
 pub mod cx;
 pub mod disk;
-pub mod giving;
 pub mod links;
 pub mod lp;
 pub mod notifications;

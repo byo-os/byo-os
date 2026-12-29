@@ -180,6 +180,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `reach`      | Controls other devices, is controlled by them, and has sound go there, see [`REACH.md`](../../services/reach/REACH.md). Needs `input`, too |
 | `trackpad`   | Is the trackpad and keyboard of another device, with a `remote-control`           |
 | `reach-settings`| Says which devices are next to the screens, and where sound goes               |
+| `shared-settings` | Says [whose settings](../../services/together/TOGETHER.md#settings-and-themes) are used on this device as well. Only for Settings |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
 | `weather`    | Shows the weather, and changes for which places                                  |

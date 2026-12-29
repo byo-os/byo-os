@@ -118,8 +118,9 @@ impl Choices {
 /// With which devices settings are the same
 #[derive(Debug, Clone, PartialEq, Default)]
 pub enum Partners {
-    /// Also before someone has chosen anything, so that a question that was answered on one device goes away on the others
+    /// The settings are only for this device. Others can still ask for them.
     #[default]
+    Nobody,
     Everyone,
     /// While its settings are fetched for the first time
     Only(Device),
@@ -404,6 +405,7 @@ impl Cx {
         let (is_partner, is_chosen) = match &self.partners {
             // Someone has just chosen the settings of that device, so it may ask about that.
             Partners::Only(partner) if feature == Feature::Settings => (partner == device, true),
+            Partners::Nobody if feature == Feature::Settings => (false, false),
             _ => (true, false),
         };
         let is_granted = is_chosen || peer.granted.contains(&feature);

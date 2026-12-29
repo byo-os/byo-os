@@ -1,3 +1,4 @@
+use byo_kit::out::val;
 use byo_kit::props::get;
 
 use super::World;
@@ -15,6 +16,11 @@ fn joined(world: &mut World, device: &str, from: &str) {
     assert!(is_done(world), "{device} has joined");
 }
 
+/// As the page in Settings does it
+fn choose(world: &mut World, device: &str, from: &str) {
+    world.ask(device, "use", "settings", &[val("from", from)]);
+}
+
 fn files(world: &World, device: &str) -> values::Values {
     values::read(&world.text(device, "files")).expect("it is a file")
 }
@@ -26,56 +32,19 @@ fn nothing_happens_before_someone_has_chosen() {
     world.write("b", "files", "columns = 60\n");
     world.run(100_000);
     assert_eq!(world.text("b", "files"), "columns = 60\n");
-    let shown = world.devices["b"].shown("notification");
-    assert_eq!(shown.len(), 1);
-    let labels = world.devices["b"].shown("action");
-    let labels: Vec<&str> = labels.iter().map(|(_, a)| a.text("label")).collect();
-    assert_eq!(
-        labels,
-        ["Use Settings from A", "Keep Settings of This Computer"]
-    );
-    assert_eq!(world.devices["a"].shown("notification").len(), 1);
-    world.event("b", "activate", "join-keep", &[]);
-    world.run(1000);
-    // One answer is enough for both, also after a restart.
-    world.restart("a");
-    world.run(100_000);
     for device in ["a", "b"] {
-        assert!(
-            world.devices[device].shown("notification").is_empty(),
-            "{device}"
-        );
+        assert!(world.devices[device].shown("notification").is_empty());
     }
-    assert_eq!(world.text("a", "files"), "columns = 40\n");
-    assert_eq!(world.text("b", "files"), "columns = 60\n");
 }
 
 #[test]
-fn an_answer_is_only_for_those_that_were_there() {
-    let mut world = World::new(&["a", "b", "c"]);
-    world.say("a", "-linked-device devices:c");
-    world.run(1000);
-    world.event("a", "activate", "join-keep", &[]);
-    world.run(1000);
-    world.say(
-        "a",
-        "+linked-device devices:c name=C kind=laptop state=online own granted=settings",
-    );
-    world.run(10_000);
-    assert!(world.devices["b"].shown("notification").is_empty());
-    assert_eq!(world.devices["c"].shown("notification").len(), 1);
-}
-
-#[test]
-fn a_button_is_enough() {
+fn one_choice_is_enough() {
     let mut world = World::new(&["a", "b"]);
     world.write("a", "files", "# Mine\ncolumns = 40\n");
     world.write("b", "files", "# Yours\ncolumns = 60 # large\ninfo = true\n");
     world.run(1000);
-    assert_eq!(world.devices["a"].shown("notification").len(), 1);
-    world.event("b", "activate", "join-0", &[]);
+    choose(&mut world, "b", "a");
     world.run(20_000);
-    assert!(world.devices["a"].shown("notification").is_empty());
     // Comments are of the person who has written them, and what a doesn't have is gone.
     assert_eq!(world.text("b", "files"), "# Yours\ncolumns = 40 # large\n");
     assert_eq!(world.devices["b"].disk.backups, 1);
@@ -87,6 +56,11 @@ fn a_button_is_enough() {
     world.write("a", "files", "# Mine\n");
     world.run(5000);
     assert_eq!(world.text("b", "files"), "");
+    // Only for one of them again
+    choose(&mut world, "b", "");
+    world.write("a", "files", "columns = 30\n");
+    world.run(60_000);
+    assert_eq!(world.text("b", "files"), "");
 }
 
 #[test]
@@ -96,7 +70,7 @@ fn nothing_is_changed_without_a_backup() {
     world.write("b", "files", "columns = 60\n");
     world.device("b").disk.cannot_back_up = true;
     world.run(1000);
-    world.event("b", "activate", "join-0", &[]);
+    choose(&mut world, "b", "a");
     world.run(20_000);
     assert_eq!(world.text("b", "files"), "columns = 60\n");
     assert!(!world.devices["b"].service.settings.is_joined());
@@ -118,8 +92,8 @@ fn both_can_choose_each_other() {
     world.write("a", "files", "columns = 40\n");
     world.write("b", "files", "columns = 60\n");
     world.run(1000);
-    world.event("a", "activate", "join-0", &[]);
-    world.event("b", "activate", "join-0", &[]);
+    choose(&mut world, "a", "b");
+    choose(&mut world, "b", "a");
     world.run(60_000);
     assert!(world.devices["a"].service.settings.is_joined());
     assert!(world.devices["b"].service.settings.is_joined());

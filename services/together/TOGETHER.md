@@ -18,7 +18,7 @@ only open what is in `granted` of its `linked-device`: what this device may do t
 about first. Without `granted`, nothing is opened. This is the same for all features, and for the printers of a family. If a grant is given later, the stream is opened then,
 and if it is taken away, it is closed.
 
-The only exception is *Use Settings from “Laptop”*. Someone has chosen that, so that device may ask about it.
+The only exception is taking over the settings of another device. Someone has chosen that, so that device may ask about it.
 
 ## Settings
 
@@ -75,9 +75,8 @@ They stay on their device until someone turns on *Show notifications on my other
 
 - The switch. While it is off, nothing leaves the device: its `byo-devices` reads the same setting, refuses the feature `notifications` to everyone whatever the grants say,
   and ends the streams that are open. The others then remove what they have shown. `gives` in `device-use` says that it is on.
-- The grant `notifications` of `byo-devices` for each device, which is *Ask the first time* at first. We can't change grants, as whoever may do that could also allow a terminal. When someone
-  turns the switch on, we look with `?grants` which own devices don't always have it, and open the page of that device in Devices. If there are several, a notification has a button for each.
-  For a device that is linked while it is on, the same notification comes once (`giving.json` has those that were mentioned).
+- The grant `notifications` of `byo-devices` for each device, which is *Ask the first time* at first. We can't change grants, as whoever may do that could also allow a terminal. So Settings has a
+  list of the devices below the switch, and changes them there. Nobody is told that they could choose something.
 
 Turning the switch off doesn't change the grants, so they count again once it is on. As `device-use` goes over the same streams, a device only knows whether someone
 uses another one if the switch is on there, too. Otherwise, its own notifications also pop up while someone uses the other one.
@@ -146,7 +145,8 @@ one (`Device`). What isn't listed stays here. That is also so for everything abo
 folders and hardware. A test compares the list with that of `byo-config-editor`.
 
 ```
-+shared-settings settings state=alone|joining|joined protocol=1 epoch=… changed=42 [kept="<IDs of devices>"] [status=…] [problem=…]
++shared-settings settings state=alone|joining|joined protocol=1 epoch=… changed=42 [status=…] [problem=…]
+?use 0 together:settings from=<device>|""                               → done, or error=off|unknown
 ?changes 0 together:settings after=17 epoch=… from=<device> [joining]  → epoch= upto= clock= values=<JSON> [more], or error=wait|off
 ?part 1 together:settings name=<hash>.jpg at=0                         → size= data=, or error=unknown|off
 ```
@@ -155,10 +155,9 @@ folders and hardware. A test compares the list with that of `byo-config-editor`.
   and `problem` says whose clock is wrong.
 - Removing a setting is a change as well.
 - They are written with `?edit` of `byo-settings` and what was there before (`was`), so a change of someone at the same moment isn't lost.
-- A device that joins others that have settings already takes theirs. If someone has set something up here, they are asked first. What was here before is in
-  `~/.local/state/byo-os/together/backups` for 30 days.
-- Two new devices both ask whose settings should count, and one answer is enough. After *Use Settings from “Laptop”*, the laptop hears of it with `joining`. After *Keep Settings of This Computer*,
-  `kept` has the devices that were there, and those don't ask any more. One that is added later asks again. So there is a stream for this also before anybody has chosen anything, but no values go over it.
+- Each device has settings of its own until someone chooses another one in Settings (*Shared Between My Devices*). That asks for `?use`, for which one needs the profile `shared-settings`.
+  This device then takes what is there, and the other one hears of it with `joining`. What was here before is in `~/.local/state/byo-os/together/backups` for 30 days.
+  With an empty `from`, they are only for this device again. Nobody is asked about any of this.
 - Themes and the pictures of the desktop go along by the hash of what is in them, up to 64 MB each. Those above 5 MB wait for a network that isn't metered.
 - Of fonts, only the names are the same. One that isn't installed is shown as another, as always.
 - If a key changes more than 5 times in a minute, two programs may be fighting over it. It is left alone for an hour then.
@@ -181,7 +180,7 @@ taken, up to 200 MB, and only the options above are passed to `lp`. Jobs that st
 
 ## Files
 
-In `~/.local/state/byo-os/together`, only for this user: `settings.json`, `notifications.json`, `giving.json`, `printed.json`, `print/` with jobs of others until they are printed, and `backups/`.
+In `~/.local/state/byo-os/together`, only for this user: `settings.json`, `notifications.json`, `printed.json`, `print/` with jobs of others until they are printed, and `backups/`.
 Pictures from other devices are in `~/.local/share/byo-os/together/files`, and themes with all others in `~/.local/share/byo-os/themes`.
 
 ## How it is made

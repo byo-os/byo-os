@@ -305,6 +305,13 @@ rules = [
   "allow ask     versions?*",
 ]
 
+# Says whose settings are used on this device as well, see services/together/TOGETHER.md. Only for Settings
+[profile.shared-settings]
+rules = [
+  "allow observe shared-settings",
+  "allow ask     shared-settings?use",
+]
+
 # Has another picture from the web shown, see services/wallpapers/WALLPAPERS.md
 [profile.wallpapers]
 rules = ["allow ask wallpapers?*"]
@@ -860,7 +867,7 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings"]
+profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings"]
 
 # What other devices make here. Without a profile for its feature, one of them can do nothing at all.
 [[match]]

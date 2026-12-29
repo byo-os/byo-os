@@ -38,13 +38,9 @@ const RETRY: u64 = 2000;
 const LATER: u64 = 300_000;
 /// How often to look at themes and at what can be forgotten
 const LOOK: u64 = 600_000;
-/// The other device gets to ask first, if it is the new one.
-const POLITE: u64 = 600_000;
 
 /// If a setting goes back that often within a minute, something here and another device don't agree.
 const FLIPS: usize = 5;
-/// How many devices are told that a question was answered
-const MOST_KEPT: usize = 100;
 const MINUTE: u64 = 60_000;
 const HOUR: u64 = 3_600_000;
 
@@ -83,10 +79,6 @@ pub struct Stored {
     mode: Mode,
     /// Whose settings we take over
     from: Device,
-    /// Someone has answered the question.
-    is_answered: bool,
-    /// The devices that there were when someone chose to keep the settings here. They don't have to ask any more.
-    kept: BTreeSet<Device>,
     /// Our numbers of changes only make sense together with this one.
     epoch: String,
     clock: Clock,
@@ -164,8 +156,6 @@ pub struct Settings {
     flips: HashMap<(String, String), Flips>,
     looked: Option<u64>,
     are_themes_known: bool,
-    alone_since: Option<u64>,
-    question: Option<Vec<Device>>,
     message: Option<(String, u64)>,
     clocks: BTreeMap<Device, i64>,
     shown: Vec<Prop>,
@@ -218,7 +208,8 @@ impl Settings {
     pub fn partners(&self) -> Partners {
         match self.stored.mode {
             Mode::Joining(_) => Partners::Only(self.stored.from.clone()),
-            Mode::Alone | Mode::Joined => Partners::Everyone,
+            Mode::Alone => Partners::Nobody,
+            Mode::Joined => Partners::Everyone,
         }
     }
 
@@ -753,8 +744,24 @@ impl Settings {
     // -- What other devices ask ---------------------------------------------------
 
     pub fn request(&mut self, kind: &str, seq: u64, id: &str, props: &[Prop], cx: &mut Cx) -> bool {
-        if id != "settings" || !matches!(kind, "changes" | "part") {
+        if id != "settings" || !matches!(kind, "changes" | "part" | "use") {
             return false;
+        }
+        if kind == "use" {
+            let answer = match get(props, "from") {
+                None => val("error", "invalid"),
+                _ if !cx.choices.has(Feature::Settings) => val("error", "off"),
+                Some("") => {
+                    self.keep_own(cx);
+                    flag("done")
+                }
+                Some(device) if self.use_from(device.trim_start_matches("devices:"), cx) => {
+                    flag("done")
+                }
+                Some(_) => val("error", "unknown"),
+            };
+            cx.answer(kind, seq, &[answer]);
+            return true;
         }
         let at = |name| number(props, name).map_or(0, |n| n.max(0.0) as u64);
         if !cx.choices.has(Feature::Settings) {
@@ -835,8 +842,6 @@ impl Settings {
     fn join(&mut self, cx: &mut Cx) {
         self.stored.mode = Mode::Joined;
         self.stored.from.clear();
-        self.stored.is_answered = true;
-        self.stored.kept.clear();
         self.stored.seen.clear();
         self.is_changed = true;
         self.fetching.clear();
@@ -1089,8 +1094,6 @@ impl Settings {
         }
         self.stored.mode = Mode::Joining(Stage::Fetching);
         device.clone_into(&mut self.stored.from);
-        self.stored.is_answered = true;
-        self.stored.kept.clear();
         self.stored.registers = Registers::default();
         self.stored.seen.clear();
         self.stored.progress.clear();
@@ -1108,7 +1111,6 @@ impl Settings {
     pub fn keep_own(&mut self, cx: &mut Cx) {
         self.stored.mode = Mode::Alone;
         self.stored.from.clear();
-        self.stored.is_answered = true;
         // The connections stay, but nothing is fetched any more.
         self.fetching.clear();
         self.checked.clear();
@@ -1168,110 +1170,15 @@ impl Settings {
         self.stored.from.clear();
         self.is_changed = true;
         self.all_dirty();
-        let text = "Changes apply to all your devices from now on. The settings from before are kept for 30 days.";
-        self.tell("Settings are synchronized", text, cx);
     }
 
-    /// Whether someone has answered on another device that the settings stay apart. Only those that were there then are
-    /// meant, as a new device has a question of its own.
-    fn is_answered_there(&self, cx: &Cx) -> bool {
-        cx.open(Feature::Settings).iter().any(|device| {
-            let far = cx.far(device, Feature::Settings);
-            let shared = far.and_then(|f| f.get("together:settings"));
-            shared.is_some_and(|s| {
-                s.text("kept")
-                    .split(' ')
-                    .any(|d| !d.is_empty() && d == cx.me)
-            })
-        })
-    }
-
-    /// Ask someone whose settings should count, unless it is clear.
-    fn ask(&mut self, cx: &mut Cx) {
-        if self.stored.mode == Mode::Alone && !self.stored.is_answered && self.is_answered_there(cx)
-        {
-            self.stored.is_answered = true;
-            self.is_changed = true;
-        }
-        let is_open = self.stored.mode == Mode::Alone
-            && !self.stored.is_answered
-            && cx.choices.has(Feature::Settings);
-        let others = cx.devices.iter();
-        let others = others.filter(|(_, d)| d.is_own && !d.is_shared && d.is_online);
-        let others: Vec<Device> = others.map(|(id, _)| id.clone()).take(3).collect();
-        if !is_open || others.is_empty() {
-            self.alone_since = None;
-            if self.question.take().is_some() {
-                cx.here.remove("notification", "join");
-            }
-            return;
-        }
-        let since = *self.alone_since.get_or_insert(cx.now);
-        // A device with settings of its own is probably not the new one, so the other one asks first.
-        let mut own = cx.objects.of("settings-domain").into_iter();
-        let is_used = own.any(|(_, d)| d.text("name") == "appearance" && d.has("own"));
-        let from = since + if is_used { POLITE } else { 0 };
-        if from > cx.now {
-            return cx.wake_at(from);
-        }
-        if self.question.as_ref() == Some(&others) {
-            return;
-        }
-        let props = [
-            val("app", "Devices"),
-            val("icon", "sf:gearshape.2 fd:preferences-system"),
-            val("summary", "Use the same settings on your devices?"),
-            val(
-                "body",
-                "Themes, colors and other settings can be the same on all of them. A copy of the settings of this computer is kept for 30 days.",
-            ),
-            val("timeout", "0"),
-        ];
-        let buttons: Vec<(String, String)> = others
-            .iter()
-            .enumerate()
-            .map(|(i, d)| {
-                (
-                    format!("join-{i}"),
-                    format!("Use Settings from {}", cx.name(d)),
-                )
-            })
-            .chain([(
-                "join-keep".to_owned(),
-                "Keep Settings of This Computer".to_owned(),
-            )])
-            .collect();
-        cx.here.put_with("notification", "join", &props, |page| {
-            for (id, label) in &buttons {
-                page.put("action", id, &[val("label", label.as_str())]);
-            }
-        });
-        self.question = Some(others);
-    }
-
-    /// `None` if it isn't about a notification of ours.
-    pub fn event(&mut self, kind: &str, id: &str, cx: &mut Cx) -> Option<bool> {
+    /// `None` if it isn't about a message of ours.
+    pub fn event(&mut self, id: &str, cx: &mut Cx) -> Option<bool> {
         if self.message.as_ref().is_some_and(|(m, _)| m == id) {
             self.untell(cx);
             return Some(true);
         }
-        let choice = id.strip_prefix("join")?;
-        let devices = self.question.clone()?;
-        match (kind, choice.strip_prefix('-')) {
-            // Whoever dismisses it is asked again when the devices are others, or after a restart.
-            ("close", None) => cx.here.remove("notification", "join"),
-            ("activate", Some("keep")) => {
-                let own = cx.devices.iter().filter(|(_, d)| d.is_own && !d.is_shared);
-                self.stored.kept = own.map(|(id, _)| id.clone()).take(MOST_KEPT).collect();
-                self.keep_own(cx);
-            }
-            ("activate", Some(number)) => {
-                let device = devices.get(number.parse::<usize>().ok()?)?;
-                return Some(self.use_from(device, cx));
-            }
-            _ => return Some(false),
-        }
-        Some(true)
+        None
     }
 
     fn tell(&mut self, title: &str, text: &str, cx: &mut Cx) {
@@ -1328,10 +1235,6 @@ impl Settings {
             props.push(val("protocol", PROTOCOL));
             props.push(val("epoch", self.stored.epoch.as_str()));
             props.push(val("changed", self.stored.registers.last().to_string()));
-            if !self.stored.kept.is_empty() {
-                let kept: Vec<&str> = self.stored.kept.iter().map(String::as_str).collect();
-                props.push(val("kept", kept.join(" ")));
-            }
             if state == "joining" {
                 let from = cx.name(&self.stored.from);
                 let status = match cx.is_open(&self.stored.from, Feature::Settings) {
@@ -1423,7 +1326,6 @@ impl Settings {
                 cx.work.push(Work::Tidy(kept));
             }
         }
-        self.ask(cx);
         self.go_on(cx);
     }
 

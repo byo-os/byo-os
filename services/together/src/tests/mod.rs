@@ -3,7 +3,6 @@
 
 mod clipboard;
 mod continuing;
-mod giving;
 mod notifications;
 mod players;
 mod printers;
@@ -200,8 +199,6 @@ pub struct Device {
     /// What the service has answered programs here
     pub answers: BTreeMap<u64, Vec<Prop>>,
     pub may_sleep: bool,
-    /// Which devices `byo-devices` says may always see the notifications of this one
-    pub allowed: Vec<String>,
     /// How far its clock is ahead, in milliseconds
     pub clock: i64,
     wake: u64,
@@ -290,7 +287,6 @@ impl Device {
             requests: Vec::new(),
             answers: BTreeMap::new(),
             may_sleep: false,
-            allowed: Vec::new(),
             clock: id.len() as i64 - 1,
             wake: 0,
             asked: HashMap::new(),
@@ -562,13 +558,6 @@ impl World {
         let value = |name| get(props, name).unwrap_or_default().to_owned();
         match (kind, target) {
             ("pass", _) => return Some(vec![val("socket", "/x")]),
-            ("grants", "devices:link") => {
-                let to = value("to");
-                let is_allowed = device.allowed.iter().any(|d| to == format!("device:{d}"));
-                let answer = if is_allowed { "always" } else { "once" };
-                let grants = format!(r#"[{{"feature":"notifications","answer":"{answer}"}}]"#);
-                return Some(vec![val("grants", grants)]);
-            }
             // Nobody touches anything, and nobody goes away.
             ("idle" | "active", _) => return None,
             ("read", "settings:all") => {
@@ -701,7 +690,6 @@ impl World {
         let files = files.filter_map(|p| Some((p.strip_prefix("/files/")?.to_owned(), p.clone())));
         let saved = Saved {
             notifications: load(&old.disk, "notifications.json"),
-            giving: load(&old.disk, "giving.json"),
             settings: load(&old.disk, "settings.json"),
             printed: load(&old.disk, "printed.json"),
             files: files.collect(),
@@ -853,32 +841,32 @@ fn short(id: &str) -> &str {
 fn streams_come_back() {
     let mut world = World::new(&["a", "b"]);
     let count = |world: &World| world.streams.len();
-    // All but notifications, as someone would be asked about these
-    assert_eq!(count(&world), 2 * (Feature::ALL.len() - 1));
+    // All but notifications, as someone would be asked about these, and settings, as nobody has chosen to share them
+    assert_eq!(count(&world), 2 * (Feature::ALL.len() - 2));
     assert!(
         world
             .streams
             .iter()
-            .all(|s| s.link.1 != Feature::Notifications)
+            .all(|s| !matches!(s.link.1, Feature::Notifications | Feature::Settings))
     );
     world.cut("a", "b");
     assert_eq!(count(&world), 0);
     world.run(5000);
-    assert_eq!(count(&world), 10);
+    assert_eq!(count(&world), 8);
     world.set_online("b", false);
     world.run(60_000);
     assert_eq!(count(&world), 0);
     world.set_online("b", true);
     world.run(100);
-    assert_eq!(count(&world), 10);
+    assert_eq!(count(&world), 8);
     world.choose("a", "players", "false");
     world.run(100);
-    assert_eq!(count(&world), 9);
+    assert_eq!(count(&world), 7);
     // Someone has lost the other one, which may be with somebody else now.
     world.say("a", "@linked-device devices:b lost=waiting");
     world.run(100_000);
     assert!(world.streams.iter().all(|s| s.from != "a"));
     world.say("a", "@linked-device devices:b ~lost");
     world.run(100);
-    assert_eq!(count(&world), 9);
+    assert_eq!(count(&world), 7);
 }

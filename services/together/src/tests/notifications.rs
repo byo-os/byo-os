@@ -9,7 +9,6 @@ fn say(world: &mut World, device: &str, text: &str) {
 
 fn summaries(world: &World, device: &str) -> Vec<String> {
     let shown = world.devices[device].shown("notification").into_iter();
-    // The question about settings is one, too.
     let shown = shown.filter(|(_, o)| o.has("from-device"));
     let mut all: Vec<String> = shown.map(|(_, o)| o.text("summary").to_owned()).collect();
     all.sort();
@@ -42,7 +41,6 @@ fn shown_once_and_dismissed_everywhere() {
     say(&mut world, "a", text);
     for device in ["b", "c"] {
         assert_eq!(summaries(&world, device), ["Hi"]);
-        // The question about settings has some, too.
         let id = format!("together:{}", first(&world, device));
         let mut actions = world.devices[device].shown("action");
         actions.retain(|(_, a)| a.parent.as_ref() == Some(&id));
