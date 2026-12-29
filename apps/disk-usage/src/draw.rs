@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::form;
 use byo_kit::formats;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::{device, split, titles, types};
@@ -451,10 +452,6 @@ pub fn row(app: &App, state: &State, index: usize) -> Option<Part> {
     let Row { id, depth } = *app.rows.get(index)?;
     let tree = &state.tree;
     let (measure, is_selected) = (app.measure(), app.chosen == Some(id));
-    let selected = |class: &str| match is_selected {
-        true => format!("{class} {class}-selected"),
-        false => class.to_owned(),
-    };
     let sums = tree.sums(id);
     let size = sums.size(measure);
     let part = match tree.parent(id) {
@@ -463,7 +460,7 @@ pub fn row(app: &App, state: &State, index: usize) -> Option<Part> {
     };
     let is_faint = app.only.is_some_and(|kind| !tree.has_kind(id, kind));
     let faint = if is_faint { "opacity-40" } else { "" };
-    let detail = selected("skin-list-detail-label");
+    let detail = lists::detail(is_selected);
     let place = [val("index", index.to_string())];
     Some(Part::new(
         "list-item",
@@ -494,7 +491,7 @@ pub fn row(app: &App, state: &State, index: usize) -> Option<Part> {
                         ];
                         page.put("icon", &format!("{row}-i"), &icon);
                         let class =
-                            format!("text-sm truncate min-w-0 {}", selected("skin-list-label"));
+                            format!("text-sm truncate min-w-0 {}", lists::label(is_selected));
                         page.text(&format!("{row}-n"), &app.title_of(tree, id), &class);
                         let text = note(tree, id);
                         if !text.is_empty() {

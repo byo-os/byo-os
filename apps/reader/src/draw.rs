@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::activity::Activity;
 use byo_kit::empty::Empty;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{share, split};
@@ -683,11 +684,7 @@ fn row(app: &App, i: usize, key: &Key) -> Option<Part> {
         &article.title
     };
     let time = words::when(article.time, app.now, &app.zone);
-    let [main, detail] =
-        ["skin-list-label", "skin-list-detail-label"].map(|class| match is_selected {
-            true => format!("{class} {class}-selected"),
-            false => class.to_owned(),
-        });
+    let [main, detail] = [lists::label(is_selected), lists::detail(is_selected)];
     Some(Part::new(
         "list-item",
         format!("article-{i}"),

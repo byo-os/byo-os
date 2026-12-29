@@ -1311,7 +1311,7 @@ impl App {
     /// Something from the menu or the toolbar. Returns whether there was something to do.
     fn act(&mut self, name: &str, seat: &str) -> bool {
         match name {
-            "new" | "new-too" | "new-here" => self.new_session(None),
+            "new" | "new-bar" | "new-too" | "new-here" => self.new_session(None),
             "here" => {
                 let Some(chat) = self.chat() else {
                     return false;

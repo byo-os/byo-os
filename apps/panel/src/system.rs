@@ -354,8 +354,7 @@ impl<W: std::io::Write> Panel<W> {
             };
             let (note, color) = match program.is_hanging {
                 true => (" (not responding)", "text-danger"),
-                false if Some(i) == chosen => ("", "skin-list-label skin-list-label-selected"),
-                false => ("", "skin-list-label"),
+                false => ("", byo_kit::lists::label(Some(i) == chosen)),
             };
             let label = quote(&format!("{}{note}", program.name));
             let icon = crate::draw::any_icon(&format!("app{i}-i"), &program.icon, 20, "shrink-0");

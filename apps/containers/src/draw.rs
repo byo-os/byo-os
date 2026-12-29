@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
 use byo_kit::formats;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::split::{self, Panes};
@@ -716,15 +717,11 @@ fn users(containers: &[&Container]) -> String {
 }
 
 fn label_class(is_main: bool, is_chosen: bool) -> String {
-    let name = if is_main {
-        "skin-list-label"
-    } else {
-        "skin-list-detail-label"
+    let look = match is_main {
+        true => lists::label(is_chosen),
+        false => lists::detail(is_chosen),
     };
-    match is_chosen {
-        true => format!("text-sm truncate {name} {name}-selected"),
-        false => format!("text-sm truncate {name}"),
-    }
+    format!("text-sm truncate {look}")
 }
 
 /// Slots, what is in them, and whether that is what it is called

@@ -5,6 +5,7 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::formats;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, share, split, titles};
@@ -739,20 +740,16 @@ fn card(app: &App, group: &Group, i: usize, id: String) -> Part {
             if let Some(cover) = cover {
                 thumbnail(app, &photos[cover], id, sizes(app).cover, page);
             }
-            let class = |usual: &str| match is_selected {
-                true => format!(
-                    "{usual} {}-selected",
-                    usual.rsplit(' ').next().unwrap_or(usual)
-                ),
-                false => usual.to_owned(),
-            };
             page.view(
                 &format!("{id}-words"),
                 "w-full flex-col px-2 pt-1.5",
                 |page| {
-                    let look = class("w-full text-sm font-medium truncate skin-list-label");
+                    let look = format!(
+                        "w-full text-sm font-medium truncate {}",
+                        lists::label(is_selected)
+                    );
                     page.text(&format!("{id}-name"), &name, &look);
-                    let look = class("w-full text-xs truncate skin-list-detail-label");
+                    let look = format!("w-full text-xs truncate {}", lists::detail(is_selected));
                     page.text(&format!("{id}-detail"), &detail, &look);
                 },
             );

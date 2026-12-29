@@ -21,6 +21,7 @@ pub const NARROW: f64 = 680.0;
 
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
+const NEW: &str = "sf:square.and.pencil fd:document-new";
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 5] = [
     (
@@ -200,7 +201,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Agents");
+                let new = ["do-new-bar", NEW, "New Session"];
+                split::phone_bar_and(page, "w", "Agents", new);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
@@ -330,11 +332,7 @@ fn bar(app: &App) -> Vec<Part> {
             "Earlier Sessions",
         ));
     }
-    all.push(icon(
-        "new",
-        "sf:square.and.pencil fd:document-new",
-        "New Session",
-    ));
+    all.push(icon("new", NEW, "New Session"));
     all
 }
 
@@ -353,7 +351,10 @@ fn side(app: &App) -> Vec<Part> {
     let mut all = vec![split::search_row(find)];
     // The toolbar isn't there then.
     if app.is_narrow() {
-        all.push(button("do-new-too", "New Session", "default", false));
+        let props = [val("label", "New Session"), val("class", "phone:hidden")];
+        all.push(Part::new("button", "do-new-too", |id, page| {
+            page.put("button", id, &props);
+        }));
     }
     all
 }

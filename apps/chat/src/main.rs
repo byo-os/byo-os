@@ -1175,7 +1175,7 @@ impl App {
         let seat = get(props, "seat").unwrap_or_default();
         self.is_dirty = true;
         match name {
-            "new" | "new-too" | "new-here" => {
+            "new" | "new-bar" | "new-too" | "new-here" => {
                 self.shared.clear();
                 self.open_sheet(Sheet::New {
                     query: String::new(),

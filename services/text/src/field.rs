@@ -926,6 +926,8 @@ impl Field {
             return "flex items-center w-full h-full overflow-x-scroll".into();
         }
         let around = match prop(&self.props, "variant") {
+            // One that grows with what is in it is in a box with other things. Others fill a window.
+            Some("plain") if self.has_flag("grow") => "px-1 py-1.5",
             Some("plain") => "px-4 py-3",
             _ => "px-field py-1.5",
         };

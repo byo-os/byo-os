@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use byo_feeds::Item;
 use byo_feeds::transcript::Line;
 use byo_kit::empty::Empty;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{form, formats};
@@ -298,16 +299,11 @@ pub fn row(app: &App, pane: &Pane, i: usize) -> Part {
 
 /// The class of a text in a list, which can be dark if it is selected
 fn label(look: &str, is_detail: bool, is_selected: bool) -> String {
-    let skin = if is_detail {
-        "skin-list-detail-label"
-    } else {
-        "skin-list-label"
+    let skin = match is_detail {
+        true => lists::detail(is_selected),
+        false => lists::label(is_selected),
     };
-    let more = match is_selected {
-        true => format!(" {skin}-selected"),
-        false => String::new(),
-    };
-    format!("{look} {skin}{more} truncate max-w-full")
+    format!("{look} {skin} truncate max-w-full")
 }
 
 /// A cover with a name in a grid

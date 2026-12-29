@@ -8,6 +8,7 @@ use byo_kit::dates::moment;
 use byo_kit::diff::{Diff, Kind};
 use byo_kit::empty::Empty;
 use byo_kit::formats::capital;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::plain;
@@ -203,23 +204,15 @@ fn item(index: usize, item: &Item, is_chosen: bool, now: &Zoned) -> Part {
         }
         Item::Change(change) => (title(&change.path), describe(change)),
     };
-    let class = |text: &str, name: &str| {
-        let selected = if is_chosen {
-            format!(" {name}-selected")
-        } else {
-            String::new()
-        };
-        format!("{text} w-full truncate {name}{selected}")
-    };
     Part::new("list-item", format!("item-{index}"), |id, page| {
         let props = [
             val("index", index.to_string()),
             val("class", "w-full h-full flex-col justify-center px-2"),
         ];
         page.put_with("list-item", id, &props, |page| {
-            let of_title = class("text-sm", "skin-list-label");
+            let of_title = format!("text-sm w-full truncate {}", lists::label(is_chosen));
             page.text(&format!("{id}-title"), &title, &of_title);
-            let of_note = class("text-xs", "skin-list-detail-label");
+            let of_note = format!("text-xs w-full truncate {}", lists::detail(is_chosen));
             page.text(&format!("{id}-note"), &note, &of_note);
         });
     })

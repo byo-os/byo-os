@@ -4,6 +4,7 @@
 use std::sync::Arc;
 
 use byo::Prop;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
@@ -90,14 +91,6 @@ pub struct Chooser {
     is_new: bool,
     /// The categories are somewhere else, such as next to the buttons of a window.
     pub has_bar: bool,
-}
-
-/// The color of the text of something in a list
-fn label_skins(is_selected: bool) -> &'static str {
-    match is_selected {
-        true => "skin-list-label skin-list-label-selected",
-        false => "skin-list-label",
-    }
 }
 
 impl Chooser {
@@ -332,7 +325,7 @@ impl Chooser {
                 let props = [val("index", i.to_string()), val("class", class)];
                 page.put_with("list-item", &id, &props, |page| {
                     let mut props = vec![val("content", label(family, &self.limits))];
-                    let skins = label_skins(at == Some(i));
+                    let skins = lists::label(at == Some(i));
                     let class = format!("w-full text-sm leading-tight truncate {skins}");
                     match is_readable {
                         true => put_family(&mut props, &class, family, &self.limits),
@@ -362,7 +355,7 @@ impl Chooser {
                 let class = "w-full h-full flex-row items-center justify-end px-2";
                 let props = [val("index", i.to_string()), val("class", class)];
                 page.put_with("list-item", &id, &props, |page| {
-                    let class = format!("text-sm {}", label_skins(selected == Some(i)));
+                    let class = format!("text-sm {}", lists::label(selected == Some(i)));
                     page.text(&format!("{id}-text"), &size.to_string(), &class);
                 });
             }

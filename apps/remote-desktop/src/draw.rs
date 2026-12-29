@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::empty::Empty;
 use byo_kit::form;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{BUTTONS, Page, Part, Sheet, cut, flag_if, middle};
 
@@ -273,13 +274,9 @@ fn card(
                     page.put("icon", &format!("{id}-icon"), &icon);
                 }
             });
-            let name = |class: &str| match is_chosen {
-                true => format!("{class} {}-selected truncate max-w-full", class.rsplit(' ').next().unwrap_or("")),
-                false => format!("{class} truncate max-w-full"),
-            };
-            let class = name("text-sm skin-list-label");
+            let class = format!("text-sm truncate max-w-full {}", lists::label(is_chosen));
             page.text(&format!("{id}-name"), &cut(computer.title(), 60), &class);
-            let class = name("text-xs skin-list-detail-label");
+            let class = format!("text-xs truncate max-w-full {}", lists::detail(is_chosen));
             page.text(&format!("{id}-note"), &cut(note, 60), &class);
         });
     })

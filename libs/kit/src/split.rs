@@ -153,6 +153,25 @@ pub fn with_toggle(mut bar: Vec<Part>, panes: Panes) -> Vec<Part> {
 /// window has no title there. `window` is the ID of the window. It is the first thing in the sidebar, and what follows
 /// needs the space of the status bar only on others, with `desktop:h-safe-top` or so.
 pub fn phone_bar<I>(page: &mut Page<I>, window: &str, title: &str) {
+    phone_bar_with(page, window, title, |_| ());
+}
+
+/// The same with a button at its end, for what people do most there, such as beginning something new. Elsewhere, that is
+/// in the toolbar, or below the field to search in if there is only space for the sidebar, with `phone:hidden`.
+pub fn phone_bar_and<I>(page: &mut Page<I>, window: &str, title: &str, button: [&str; 3]) {
+    phone_bar_with(page, window, title, |page| {
+        let [id, icon, label] = button;
+        let props = [val("name", id), val("label", label), val("icon", icon)];
+        page.put("button", id, &props);
+    });
+}
+
+fn phone_bar_with<I>(
+    page: &mut Page<I>,
+    window: &str,
+    title: &str,
+    more: impl FnOnce(&mut Page<I>),
+) {
     let class = "desktop:hidden w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
     let bar = [val("window", window), val("class", class)];
     page.put_with("toolbar", "side-bar", &bar, |page| {
@@ -161,6 +180,7 @@ pub fn phone_bar<I>(page: &mut Page<I>, window: &str, title: &str) {
             let class = "w-full px-2 text-base font-semibold text-fg truncate";
             page.text("side-name", title, class);
         });
+        more(page);
     });
 }
 
@@ -237,6 +257,15 @@ mod tests {
             out.contains("safe-top") && out.contains("content=Help"),
             "{out}"
         );
+    }
+
+    #[test]
+    fn a_phone_has_a_button_next_to_the_title() {
+        let mut page = Page::new(());
+        phone_bar_and(&mut page, "w", "Chat", ["do-new", "sf:plus", "New"]);
+        let out = String::from_utf8(page.commands).unwrap();
+        let (_, after) = out.split_once("content=Chat").unwrap();
+        assert!(after.contains("+button do-new"), "{out}");
     }
 
     #[test]

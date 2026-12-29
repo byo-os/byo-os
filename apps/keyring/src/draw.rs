@@ -20,6 +20,7 @@ pub const NARROW: f64 = 620.0;
 type Item = (&'static str, &'static str, &'static str);
 /// Only that is shared.
 pub const SHARE: &str = "Share Website…";
+const NEW: &str = "sf:plus fd:list-add";
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
@@ -87,7 +88,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Passwords");
+                let new = ["do-new-bar", NEW, "New Password"];
+                split::phone_bar_and(page, "w", "Passwords", new);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
@@ -207,12 +209,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
         "Lock",
         is_locked,
     ));
-    all.push(icon(
-        "new",
-        "sf:plus fd:list-add",
-        "New Password",
-        is_locked,
-    ));
+    all.push(icon("new", NEW, "New Password", is_locked));
     all
 }
 
@@ -254,7 +251,10 @@ fn side(keyring: &Keyring) -> Vec<Part> {
         all.insert(1, vaults(keyring));
     }
     if keyring.is_narrow() {
-        all.push(button("new-too", "New Password", "default", false));
+        let props = [val("label", "New Password"), val("class", "phone:hidden")];
+        all.push(Part::new("button", "do-new-too", |id, page| {
+            page.put("button", id, &props);
+        }));
     }
     all
 }

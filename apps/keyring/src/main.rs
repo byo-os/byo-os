@@ -665,8 +665,8 @@ impl Keyring {
     fn act(&mut self, name: &str, seat: &str) -> bool {
         let parent = val("parent", format!("{}:w", self.client));
         match name {
-            "new" | "new-too" | "edit" | "delete" | "close" if self.is_changing() => {}
-            "new" | "new-too" => self.add(),
+            "new" | "new-bar" | "new-too" | "edit" | "delete" | "close" if self.is_changing() => {}
+            "new" | "new-bar" | "new-too" => self.add(),
             "edit" => self.edit(),
             "save" => self.save(),
             "cancel" => {

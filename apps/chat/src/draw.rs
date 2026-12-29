@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::floating::{self, Floating};
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::number;
@@ -19,6 +20,7 @@ use crate::{APP, App, Row, Sheet};
 /// Narrower windows have either the list or a conversation.
 pub const NARROW: f64 = 680.0;
 /// Closer than this to the first message, older ones are loaded.
+const NEW: &str = "sf:square.and.pencil fd:document-new";
 const NEAR: f64 = 600.0;
 /// So long after older ones are there, it is because of them if the conversation gets higher.
 const SETTLED: Duration = Duration::from_millis(500);
@@ -183,7 +185,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Chat");
+                let new = ["do-new-bar", NEW, "New Conversation"];
+                split::phone_bar_and(page, "w", "Chat", new);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let around = [
                     val("class", "w-full flex-1 min-h-0 flex-col"),
@@ -302,7 +305,7 @@ fn small_button(id: &str, label: &str, icon: &str, page: &mut Page) {
 /// A circle with the first letters of someone's name
 fn face(id: &str, name: &str, is_group: bool, size: u32, page: &mut Page) {
     let class = format!(
-        "w-[{size}px] h-[{size}px] shrink-0 rounded-full bg-control flex-row items-center justify-center overflow-clip"
+        "w-[{size}px] h-[{size}px] shrink-0 rounded-full bg-control inside-fg-normal flex-row items-center justify-center overflow-clip"
     );
     page.view(id, &class, |page| {
         let letters = model::initials(name);
@@ -352,11 +355,7 @@ fn bar(app: &App) -> Vec<Part> {
             "Details",
         ));
     }
-    all.push(icon(
-        "new",
-        "sf:square.and.pencil fd:document-new",
-        "New Conversation",
-    ));
+    all.push(icon("new", NEW, "New Conversation"));
     all
 }
 
@@ -375,7 +374,10 @@ fn side(app: &App) -> Vec<Part> {
     let mut all = vec![split::search_row(find)];
     // The toolbar isn't there then.
     if app.is_narrow() {
-        let props = [val("label", "New Conversation…")];
+        let props = [
+            val("label", "New Conversation…"),
+            val("class", "phone:hidden"),
+        ];
         all.push(Part::new("button", "do-new-too", |id, page| {
             page.put("button", id, &props);
         }));
@@ -429,14 +431,13 @@ fn list(app: &mut App, page: &mut Page) {
     }
 }
 
-const NAME: &str = "flex-1 min-w-0 text-sm skin-list-label skin-list-label-selected truncate";
-const DETAIL: &str = "text-xs skin-list-detail-label skin-list-detail-label-selected";
+const NAME: &str = "flex-1 min-w-0 text-sm truncate";
 
 /// A name with a time next to it, and what is below that
 fn two_lines(
     id: &str,
     (name, time): (&str, &str),
-    is_new: bool,
+    (is_new, is_selected): (bool, bool),
     page: &mut Page,
     below: impl FnOnce(&mut Page),
 ) {
@@ -453,8 +454,16 @@ fn two_lines(
                     } else {
                         "font-medium"
                     };
-                    page.text(&format!("{id}-name"), name, &format!("{NAME} {weight}"));
-                    page.text(&format!("{id}-time"), time, &format!("{DETAIL} shrink-0"));
+                    page.text(
+                        &format!("{id}-name"),
+                        name,
+                        &format!("{NAME} {weight} {}", lists::label(is_selected)),
+                    );
+                    page.text(
+                        &format!("{id}-time"),
+                        time,
+                        &format!("text-xs shrink-0 {}", lists::detail(is_selected)),
+                    );
                 },
             );
             page.view(
@@ -476,8 +485,13 @@ fn talk_row(id: &str, one: &Conversation, app: &App, page: &mut Page) {
         _ => one.preview(),
     };
     let time = app.clock.short(one.time);
-    two_lines(id, (&one.title, &time), one.unread > 0, page, |page| {
-        let class = format!("flex-1 min-w-0 truncate {DETAIL}");
+    let is_selected = app.current.as_ref() == Some(&one.id);
+    let look = (one.unread > 0, is_selected);
+    two_lines(id, (&one.title, &time), look, page, |page| {
+        let class = format!(
+            "flex-1 min-w-0 truncate text-xs {}",
+            lists::detail(is_selected)
+        );
         // Without anything below it, the name is in the middle.
         if !note.is_empty() || one.is_muted || one.is_pinned || one.unread > 0 {
             page.text(&format!("{id}-note"), &note, &class);
@@ -521,13 +535,13 @@ fn talk_row(id: &str, one: &Conversation, app: &App, page: &mut Page) {
 
 fn found_row(id: &str, found: &Message, clock: &Clock, page: &mut Page) {
     let time = clock.short(found.time);
-    two_lines(id, (&found.title, &time), false, page, |page| {
+    two_lines(id, (&found.title, &time), (false, false), page, |page| {
         let by = if found.own { "You" } else { &found.name };
         let note = format!("{by}: {}", found.text.replace('\n', " "));
         page.text(
             &format!("{id}-note"),
             &note,
-            &format!("w-full truncate {DETAIL}"),
+            &format!("w-full truncate text-xs {}", lists::detail(false)),
         );
     });
 }
@@ -809,7 +823,7 @@ fn below(key: &str, message: &Message, look: &Look, page: &mut Page) {
         &format!("text-xs px-1 {color}"),
     );
     if has_failed && !message.reason.is_empty() {
-        let class = "text-xs px-1 text-fg-muted break-words";
+        let class = "text-right text-xs px-1 text-fg-muted break-words";
         page.text(&format!("why-{key}"), &message.reason, class);
     }
 }
@@ -988,32 +1002,36 @@ fn composer(app: &App) -> Vec<Part> {
         ),
         val("default-value", &*draft.first),
         val("events", "input"),
-        val("class", "w-full max-h-48"),
+        val("class", "flex-1 min-w-0 max-h-48"),
     ];
     let id = format!("say-{}-{}", draft.round, one.id);
-    all.push(Part::new("text-field", id, |id, page| {
-        page.put("text-field", id, &field)
-    }));
     let is_editing = draft.editing.is_some();
     let is_empty = draft.text.trim().is_empty() && draft.files.is_empty();
-    all.push(Part::new("view", "options", |id, page| {
-        page.view(id, "w-full flex-row items-center gap-2", |page| {
+    // The buttons stay at the bottom if there are several lines.
+    let place = "shrink-0 h-8 phone:h-[34px] flex-row items-center";
+    all.push(Part::new("view", "line", move |line, page| {
+        page.view(line, "w-full flex-row items-end gap-2", |page| {
             if !is_editing {
-                small_button(
-                    "do-attach",
-                    "Attach Files",
-                    "sf:paperclip fd:mail-attachment",
-                    page,
-                );
+                let props = [
+                    val("label", "Attach Files"),
+                    val("icon", "sf:paperclip fd:mail-attachment"),
+                    val("variant", "bubble"),
+                    val("size", "sm"),
+                ];
+                page.view("attach-at", place, |page| {
+                    page.put("button", "do-attach", &props);
+                });
             }
-            page.view("options-space", "flex-1 min-w-0", |_| ());
+            page.put("text-field", &id, &field);
             let mut send = vec![
                 val("label", if is_editing { "Save" } else { "Send" }),
                 val("size", "sm"),
                 val("variant", "primary"),
             ];
             flag_if(&mut send, "disabled", is_empty);
-            page.put("button", "do-send", &send);
+            page.view("send-at", place, |page| {
+                page.put("button", "do-send", &send)
+            });
         });
     }));
     all
@@ -1179,7 +1197,11 @@ fn new_sheet(app: &App, title: &'static str, chosen: Option<&str>) -> Vec<Part> 
                     let props = [val("index", i.to_string()), val("class", class)];
                     page.put_with("list-item", &id, &props, |page| {
                         face(&format!("{id}-face"), &one.title, one.is_group, 30, page);
-                        page.text(&format!("{id}-name"), &one.title, NAME);
+                        page.text(
+                            &format!("{id}-name"),
+                            &one.title,
+                            &format!("{NAME} {}", lists::label(false)),
+                        );
                     });
                 }
             });

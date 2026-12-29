@@ -1,6 +1,7 @@
 //! What it looks like.
 
 use byo::Prop;
+use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
@@ -976,16 +977,9 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 }
                 let class = "flex-col flex-1 min-w-0 overflow-clip";
                 page.view(&format!("{id}-texts"), class, |page| {
-                    let (name_skins, more_skins) = match is_current {
-                        true => (
-                            "skin-list-label skin-list-label-selected",
-                            "skin-list-detail-label skin-list-detail-label-selected",
-                        ),
-                        false => ("skin-list-label", "skin-list-detail-label"),
-                    };
-                    let class = format!("text-sm whitespace-nowrap {name_skins}");
+                    let class = format!("text-sm whitespace-nowrap {}", lists::label(is_current));
                     page.text(&format!("{id}-name"), &cut(&name, 60), &class);
-                    let class = format!("text-xs whitespace-nowrap {more_skins}");
+                    let class = format!("text-xs whitespace-nowrap {}", lists::detail(is_current));
                     page.text(&format!("{id}-more"), &cut(&more, 80), &class);
                 });
             });
