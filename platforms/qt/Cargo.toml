@@ -8,7 +8,7 @@ license.workspace = true
 harness = false
 
 [features]
-qt = ["byo-runtime/bridge"]
+qt = ["byo-runtime/bridge", "byo-runtime/links"]
 
 [dependencies]
 byo.workspace = true

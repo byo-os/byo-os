@@ -1,4 +1,4 @@
-//! A small field guide shared by the GTK and browser hosts.
+//! A small field guide shared by GTK, Qt Quick and the browser.
 use byo::{Command, Prop, byo_vec, parser::parse};
 
 #[derive(Default)]

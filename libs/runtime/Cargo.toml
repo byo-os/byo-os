@@ -8,9 +8,12 @@ license.workspace = true
 default = []
 bridge = ["dep:serde_json"]
 layout = ["dep:taffy"]
+links = ["dep:form_urlencoded", "dep:percent-encoding"]
 
 [dependencies]
 byo.workspace = true
+form_urlencoded = { version = "1", optional = true }
+percent-encoding = { version = "2", optional = true }
 serde_json = { version = "1", optional = true }
 taffy = { version = "0.14", optional = true, default-features = false, features = ["std", "taffy_tree", "flexbox"] }
 

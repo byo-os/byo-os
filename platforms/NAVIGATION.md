@@ -64,6 +64,28 @@ rendered by the app. Treat all incoming routes as untrusted. Return the
 canonical route and selection together in response to `!byo.navigate`.
 The trail guide maps unknown paths to the index. Try `#/ridge?tips=gear`.
 
+## Opening a link on desktop
+
+Pass the same destination to either native Trail Guide. Quote it so the
+shell leaves query parameters intact. Add `--web` to open fullscreen.
+
+```sh
+cargo run -p byo-qt --features qt --example trails-qt -- '--route=/ridge?tips=gear'
+cargo run -p byo-gtk --features gtk --example trails-gtk -- '--route=#/ridge?tips=gear'
+```
+
+Enable the runtime's `links` feature and use `links::launch` to prepare
+the initial batch. This gives the app a chance to canonicalize aliases
+before the first frame. For a running app use `Runtime::link_events` and
+apply the replies together. The primary request comes first, followed by
+changed secondary views in name order. Missing query keys reset their
+views to `/`. The first value for each key wins. Unknown keys, disabled
+views and private views receive no request.
+
+These helpers take an app-relative path or fragment. The embedding host
+is responsible for OS link registration, checking the scheme and origin
+of a full URL and extracting its local destination.
+
 ## Choosing a history operation
 
 ```byo

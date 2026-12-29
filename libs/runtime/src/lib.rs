@@ -13,6 +13,8 @@ use byo::{Command, EventKind, Prop};
 pub mod bridge;
 #[cfg(feature = "layout")]
 pub mod layout;
+#[cfg(feature = "links")]
+pub mod links;
 pub mod navigation;
 pub mod routes;
 
