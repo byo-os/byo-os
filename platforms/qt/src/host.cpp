@@ -1,27 +1,19 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
-#include <cstdint>
-
-// The returned JSON belongs to Rust until the next call. Copy it immediately.
-using Dispatch = const char *(*)(void *, uint32_t, uint32_t, const char *, size_t);
-
-using Drag = uint32_t (*)(double, double, double);
+#include "../../native/byo.h"
 
 class Host final : public QObject {
     Q_OBJECT
-    void *context;
-    Dispatch dispatch;
-    Drag drag;
+    ByoApp *context;
 public:
-    Host(void *context, Dispatch dispatch, Drag drag)
-        : context(context), dispatch(dispatch), drag(drag) {}
+    explicit Host(ByoApp *context) : context(context) {}
     Q_INVOKABLE uint backDrag(double width, double dx, double dy) const {
-        return drag(width, dx, dy);
+        return byo_native_drag(width, dx, dy);
     }
     Q_INVOKABLE QString control(uint handle, uint action, const QString &value) {
         const auto bytes = value.toUtf8();
-        const auto json = dispatch(context, handle, action, bytes.constData(), bytes.size());
+        const auto json = byo_native_control(context, handle, action, bytes.constData(), bytes.size());
         if (!json) {
             QCoreApplication::exit(1);
             return {};
@@ -30,13 +22,14 @@ public:
     }
 };
 
-extern "C" int byo_qt_run(void *context, Dispatch dispatch, Drag drag, const char *source,
-                          const char *first, bool fullscreen) {
+extern "C" int byo_qt_run(ByoApp *context, const char *source, bool fullscreen) {
+    const auto first = byo_native_batch(context);
+    if (!first) return 1;
     int argc = 1;
     char program[] = "byo";
     char *argv[] = {program, nullptr};
     QGuiApplication app(argc, argv);
-    Host host(context, dispatch, drag);
+    Host host(context);
     QQmlApplicationEngine engine;
     auto *root = engine.rootContext();
     root->setContextProperty("byoHost", &host);

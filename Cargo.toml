@@ -79,6 +79,7 @@ members = [
     "platforms/web",
     "platforms/gtk",
     "platforms/qt",
+    "platforms/native",
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",

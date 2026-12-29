@@ -26,6 +26,7 @@ cargo build --workspace    # build all crates
 ```
 libs/byo              core protocol library (scanner, emitter, types)
 libs/runtime          portable single-app runtime and optional flex layout
+platforms/native      C interface for embedding a Rust app
 platforms/gtk         optional GTK4 host
 platforms/qt          optional Qt Quick host
 platforms/web         browser host and standalone WebAssembly examples
@@ -76,7 +77,7 @@ python3 platforms/web/build.py trails
 The native Linux archives include the [runtime](libs/runtime), three
 executables, toolkit instructions and checksums. They dynamically link to
 the system toolkit. The HTML file includes its own WebAssembly and works
-offline.
+offline. To embed an app in another UI toolkit, see the [C interface](platforms/native).
 
 ### On a Mac
 

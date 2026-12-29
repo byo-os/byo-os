@@ -114,6 +114,11 @@ impl Bridge {
         self.runtime.routes.restore(&self.runtime.tree, saved)
     }
 
+    #[cfg(feature = "links")]
+    pub fn link_events(&mut self, link: &str) -> Result<Vec<Command>, String> {
+        self.runtime.link_events(link)
+    }
+
     pub fn control(&mut self, handle: u32, action: Action) -> Option<Command> {
         let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
         self.runtime.control(id, action)

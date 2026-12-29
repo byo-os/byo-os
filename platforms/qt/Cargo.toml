@@ -8,10 +8,11 @@ license.workspace = true
 harness = false
 
 [features]
-qt = ["byo-runtime/bridge", "byo-runtime/links"]
+qt = ["dep:byo-native", "byo-runtime/links"]
 
 [dependencies]
 byo.workspace = true
+byo-native = { path = "../native", optional = true }
 byo-runtime = { path = "../../libs/runtime" }
 
 [dev-dependencies]

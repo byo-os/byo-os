@@ -16,6 +16,7 @@ fn main() {
         return;
     }
     println!("cargo:rerun-if-changed=src/host.cpp");
+    println!("cargo:rerun-if-changed=../native/byo.h");
     for key in [
         "CXX",
         "QT_MOC",
