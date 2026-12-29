@@ -1,0 +1,27 @@
+[package]
+name = "byo-link"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+argon2 = { version = "0.6", default-features = false, features = ["alloc", "zeroize"] }
+base64 = "0.22"
+bip39 = { version = "2", features = ["zeroize"] }
+blake3 = "1.8"
+chacha20poly1305 = { version = "0.11", features = ["zeroize"] }
+ed25519-dalek = "3"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+hkdf = "0.13"
+ml-dsa = { version = "0.1.3", features = ["zeroize"] }
+ml-kem = { version = "0.3.8", features = ["zeroize"] }
+serde.workspace = true
+serde_json = "1"
+sha2 = "0.11"
+sha3 = "0.12"
+slh-dsa = { version = "0.2", features = ["zeroize"] }
+spake2 = "0.4"
+toml_edit = "0.22"
+unicode-normalization = "0.1"
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+zeroize = "1"
