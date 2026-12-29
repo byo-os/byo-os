@@ -248,6 +248,27 @@ impl Place {
         Self::find(name.trim_matches('/'))
     }
 
+    /// Use public settings pages in links. Account subpages can contain
+    /// personal names or device addresses and stay in the private stack.
+    pub fn route(&self) -> String {
+        let root = self.root().name;
+        let name = if account::has(self.page) {
+            self.page.to_owned()
+        } else {
+            self.name()
+        };
+        if name == root {
+            format!("/{root}")
+        } else {
+            format!("/{root}/{name}")
+        }
+    }
+
+    pub fn from_route(path: &str) -> Option<Self> {
+        let place = Self::find(path.rsplit('/').next()?)?;
+        (place.route() == path).then_some(place)
+    }
+
     /// Also the end of IDs
     pub fn name(&self) -> String {
         if account::has(self.page) && !self.of.is_empty() {

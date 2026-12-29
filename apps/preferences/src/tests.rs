@@ -1814,3 +1814,24 @@ fn tiles_behind_icons_of_apps() {
     let out = t.send("!change 4 app-icon-shape value=none");
     has(&out, "-form-row icon-back-r-row");
 }
+
+#[test]
+fn public_settings_routes_round_trip_across_resize() {
+    let mut t = Test::with_settings();
+    let out = t.send("!byo.navigate 0 nav route=\"/general/clipboard\"");
+    assert_eq!(t.0.entered.name(), "clipboard");
+    has(&out, "route=\"/general/clipboard\"");
+    let out = t.send("!resize 1 body width=400 height=600");
+    has(&out, "route=\"/general/clipboard\"");
+    has(&out, "@navigation-view nav panes=content");
+    let out = t.send("!back 2 steps-general");
+    has(&out, "route=\"/general\"");
+    let out = t.send("!byo.navigate 3 nav route=\"/bogus/clipboard\"");
+    has(&out, "@navigation-view nav panes=sidebar");
+    has(&out, "route=\"/\"");
+    assert!(
+        !Place::someone(account::FAMILY, "person:private".to_owned())
+            .route()
+            .contains("private")
+    );
+}

@@ -298,7 +298,9 @@ impl App {
                 let nav = [
                     val("toolbar", "bar-top"),
                     val("panes", "both"),
-                    val("name", APP),
+                    val("name", "primary"),
+                    val("app-id", APP),
+                    val("route", "/"),
                     val("sidebar-width", "220"),
                     val("class", "w-full h-full"),
                 ];
@@ -473,7 +475,16 @@ impl App {
         }
         let mut page = Page::new(());
         let title = self.title_of(&place);
-        let nav = [val("title", &*title), val("toolbar", "bar-top")];
+        let route = if self.is_in_page {
+            place.route()
+        } else {
+            "/".to_owned()
+        };
+        let nav = [
+            val("title", &*title),
+            val("toolbar", "bar-top"),
+            val("route", route),
+        ];
         page.patch("navigation-view", "nav", &nav);
         split::show_in(&mut page, "nav", self.panes());
         self.draw_steps(&place, &title, &mut page);
@@ -522,6 +533,11 @@ impl App {
         let root = place.root();
         let is_inside = place.parent().is_some();
         let steps = format!("steps-{}", root.name);
+        let detail = if is_inside {
+            place.name()
+        } else {
+            "/".to_owned()
+        };
         let (content, inner) = (
             format!("content-{}", root.name),
             format!("inner-{}", root.name),
@@ -541,6 +557,10 @@ impl App {
                     val("sidebar-title", root.shown_title()),
                     val("title", title),
                     val("panes", if is_inside { "content" } else { "sidebar" }),
+                    val("name", "detail"),
+                    val("app-id", APP),
+                    val("route", detail.clone()),
+                    flag("private"),
                     val("class", "w-full h-full"),
                 ];
                 page.put_with("navigation-view", &steps, &props, |page| {
@@ -566,6 +586,7 @@ impl App {
             self.inner.update(&inner, vec![part], page);
             page.patch("navigation-view", &steps, &[val("title", title)]);
         }
+        page.patch("navigation-view", &steps, &[val("route", detail)]);
         split::show_in(page, &steps, Panes::of(!is_inside, is_inside));
     }
 
@@ -1076,6 +1097,16 @@ impl App {
             ("fire", "marked-time") => {
                 if std::mem::take(&mut self.is_marked) {
                     self.out.batch(|em| em.destroy("view", "marked"));
+                }
+            }
+            ("byo.navigate", "nav") => {
+                let place = get(props, "route").and_then(Place::from_route);
+                if let Some(place) = place.filter(|place| self.has_place(place)) {
+                    self.go_to_place(place);
+                } else {
+                    self.is_in_page = false;
+                    self.forward = None;
+                    self.draw();
                 }
             }
             ("back", "nav") => {
