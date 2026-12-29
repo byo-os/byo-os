@@ -849,6 +849,12 @@ impl Field {
     fn root_class(&self) -> String {
         let has_focus = !self.seats.is_empty();
         let focus = if has_focus { "skin-field-focus" } else { "" };
+        // Themes can have others for searching, on top of the usual ones.
+        let search = match (self.is_search(), has_focus) {
+            (false, _) => "",
+            (true, false) => "skin-field-search",
+            (true, true) => "skin-field-search skin-field-search-focus",
+        };
         let faint = match self.is_disabled() {
             true => "skin-field-disabled",
             false => "",
@@ -879,13 +885,13 @@ impl Field {
             };
             // A theme where these aren't round has another space at the sides.
             return format!(
-                "relative flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {faint} {} {class}",
+                "relative flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {search} {faint} {} {class}",
                 self.space()
             );
         }
         let space = self.space();
         format!(
-            "relative flex items-center w-full h-control px-field {space} skin-field {focus} {faint} {class}"
+            "relative flex items-center w-full h-control px-field {space} skin-field {focus} {search} {faint} {class}"
         )
     }
 

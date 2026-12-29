@@ -593,7 +593,15 @@ impl List {
         } else {
             "w-full skin-list-item"
         };
-        let class = format!("absolute overflow-hidden {corners} {look} {}", item.class);
+        // Themes can have something else for icons than for rows.
+        let icon = match self.is_grid() && !look.is_empty() {
+            true => "skin-grid-selected",
+            false => "",
+        };
+        let class = format!(
+            "absolute overflow-hidden {corners} {look} {icon} {}",
+            item.class
+        );
         props.push(Prop::val("class", class.trim().to_owned()));
         if self.is_grid() {
             // What is left over goes between them.

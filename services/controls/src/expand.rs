@@ -355,8 +355,16 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     let ticks = slider_ticks(state);
     let mark = state.slider_mark_pct();
     // What is around it is its outline, so that it can have any shape.
-    let face = "absolute left-px right-px top-px bottom-px flex flex-row items-start \
-                justify-center skin-slider-face";
+    let pointed = |part: &str| match ticks > 0 {
+        true => format!("skin-slider-{part} skin-slider-{part}-ticks"),
+        false => format!("skin-slider-{part}"),
+    };
+    let face = format!(
+        "absolute left-px right-px top-px bottom-px flex flex-row items-start justify-center {}",
+        pointed("face")
+    );
+    let knob = format!("absolute pointer-events-none {}", pointed("knob"));
+    let grip = format!("shrink-0 {}", pointed("grip"));
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -394,11 +402,11 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                             left={format!("{mark:.1}%")}
                     }
                     +view {format!("{id}-knob")}
-                        class="absolute pointer-events-none skin-slider-knob"
+                        class={knob}
                         left={format!("{pct:.1}%")}
                     {
                         +view {format!("{id}-face")} class={face} {
-                            +view {format!("{id}-grip")} class="shrink-0 skin-slider-grip"
+                            +view {format!("{id}-grip")} class={grip}
                         }
                     }
                 }
@@ -818,7 +826,7 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let duration = if is_classic { 100 } else { 300 };
     let skins = scrollbar_thumb_skins(state, style);
     // What is only a line has to know which way it goes.
-    let (track, skins) = match is_on_knob(state) && !is_vertical {
+    let (track, skins) = match is_classic && !is_vertical {
         true => (
             format!("{track} skin-scroll-track-horizontal"),
             format!("{skins} skin-scroll-thumb-horizontal"),
@@ -830,8 +838,14 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         true => " flex items-center justify-center",
         false => "",
     };
+    // Behind the track and the buttons, which can leave some of it free at their ends
+    let back = match (is_classic, is_vertical) {
+        (false, _) => "",
+        (true, true) => " skin-scroll-bar",
+        (true, false) => " skin-scroll-bar skin-scroll-bar-horizontal",
+    };
     BarClasses {
-        root: format!("{place} {full}{row} pointer-events-none{away}"),
+        root: format!("{place} {full}{row} pointer-events-none{back}{away}"),
         track,
         thumb: format!(
             "absolute {thumb_size}{inside} transition-colors duration-{duration} {skins}"
