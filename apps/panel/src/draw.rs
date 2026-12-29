@@ -419,13 +419,19 @@ pub fn tray_picture(object: &Object, number: u32, faint: &str, look: &Look) -> S
                 look.text
             )
         }
-        // One with a name looks as people want icons to look.
-        icon if !icon.starts_with('$') => format!(
-            "+icon icon-{number} name={} size=20 class=\"{faint}\"",
+        icon => any_icon(&format!("icon-{number}"), icon, 20, faint),
+    }
+}
+
+/// An icon that others say. One with a name looks as people want icons to look, and others are pictures.
+pub fn any_icon(id: &str, icon: &str, size: u32, class: &str) -> String {
+    match icon.is_empty() || icon.starts_with('$') {
+        false => format!(
+            "+icon {id} name={} size={size} class=\"{class}\"",
             quote(icon)
         ),
-        icon => format!(
-            "+view icon-{number} background-image={} class=\"w-5 h-5 {faint}\"",
+        true => format!(
+            "+view {id} background-image={} class=\"w-[{size}px] h-[{size}px] {class}\"",
             quote(icon)
         ),
     }
@@ -455,11 +461,13 @@ pub fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look:
     // What it is about says more than which program it is from.
     let picture = ["image", "icon"].map(|n| text(object, n));
     if let Some(picture) = picture.iter().find(|p| !p.is_empty()) {
-        let _ = writeln!(
-            inside,
-            "+view picture-{number} background-image={} class=\"w-10 h-10 rounded flex-none\"",
-            quote(picture)
+        let picture = any_icon(
+            &format!("picture-{number}"),
+            picture,
+            40,
+            "rounded flex-none",
         );
+        let _ = writeln!(inside, "{picture}");
     }
     let mut column = String::new();
     let mut line = |name: &str, content: &str, class: &str| {

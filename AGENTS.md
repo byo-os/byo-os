@@ -1079,7 +1079,8 @@ See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 
 Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
 `byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. People choose those of apps and files
-(`mime:`, `app:`) and symbols (`sf:`) separately. Symbols can have the color of the text around them, so on a dark color of your own they need `class="text-white"`. See
+(`mime:`, `app:`) and symbols (`sf:`) separately. The `icon` of an `application` is such a name (`app:…`), never a picture, as
+people can have all apps on tiles of one shape: draw it with `Page::any_icon`. Symbols can have the color of the text around them, so on a dark color of your own they need `class="text-white"`. See
 [`services/icons/ICONS.md`](services/icons/ICONS.md).
 
 ### Fonts

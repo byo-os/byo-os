@@ -85,7 +85,7 @@ profile = ["screens", "input"]
 [[process]]
 name = "icons"
 command = "byo-icons"
-rules = ["allow claim icon"]
+rules = ["allow claim icon", "allow observe app-icon"]
 
 # Pictures of what is in files
 [[process]]
@@ -223,6 +223,7 @@ rules = [
 name = "apps"
 command = "byo-apps"
 profile = "launcher"
+rules = ["allow make app-icon"]
 
 # Finds files, by their names and by what is in them
 [[process]]

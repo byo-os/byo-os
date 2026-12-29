@@ -151,7 +151,7 @@ impl Asker {
         Question {
             number: shown.number,
             name: byo_kit::out::clean(name, 200),
-            picture: picture.filter(|p| p.starts_with('$')),
+            picture: picture.filter(|p| !p.is_empty()),
             icon: text(of, "icon"),
             question,
             note: text(of, "note"),

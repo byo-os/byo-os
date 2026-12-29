@@ -58,16 +58,62 @@ fn without_an_icon_there_is_what_is_inside() {
 fn apps_have_the_icon_that_they_say() {
     let (out, written) = test_out();
     let mut icons = Icons::new(out);
-    say(&mut icons, "?expand 0 a:x kind=icon name=app:gimp size=32");
-    assert!(written().contains("::_ {"));
-    say(&mut icons, "+application apps:gimp icon='$img(apps:4)'");
-    let told = written();
-    assert!(
-        told.contains("-view i1-in") && told.contains("$img(apps:4)"),
-        "{told}"
+    say(
+        &mut icons,
+        "+app-icon apps:app-icon-org_a for=org_a name=org.byo.Notes background='#112233'",
     );
-    say(&mut icons, "-icon a:x -application apps:gimp");
-    assert_eq!(written(), "");
+    let draw = |icons: &mut Icons| {
+        let mut count = 0;
+        while let Some(job) = icons.apps.jobs.take() {
+            let picture = Picture {
+                width: 1,
+                height: 1,
+                rgba: vec![255; 4],
+            };
+            icons.loaded(&job, Some(picture));
+            count += 1;
+        }
+        count
+    };
+    // Its space is there before the picture is, and no other name counts.
+    say(
+        &mut icons,
+        "?expand 0 dock:a kind=icon name='app:org_a sf:app.fill' size=20",
+    );
+    let out = written();
+    assert!(out.contains("+view i1 width=20 height=20") && !out.contains("$img"));
+    // The small one, and that which every app has
+    assert_eq!(draw(&mut icons), 2);
+    let out = written();
+    assert!(
+        out.contains("+view i1-in") && out.contains("$img(1)"),
+        "{out}"
+    );
+    // For a larger one, there is the small one until it is drawn.
+    say(
+        &mut icons,
+        "?expand 1 dock:b kind=icon name=app:org_a size=64",
+    );
+    assert!(written().contains("$img(2)"));
+    assert_eq!(draw(&mut icons), 1);
+    assert!(written().contains("$img(3)"));
+    // All sizes get tiles, and the old pictures stay until then.
+    say(&mut icons, "+appearance s:look app-icon-shape=circle");
+    assert!(!written().contains("a=d"));
+    assert_eq!(draw(&mut icons), 3);
+    assert!(written().contains("a=d"));
+    say(&mut icons, "@appearance s:look app-icon-shape=circle");
+    assert_eq!(draw(&mut icons), 0);
+    // It goes with the setting.
+    say(&mut icons, "@appearance s:look ~app-icon-shape");
+    assert_eq!(draw(&mut icons), 3);
+    written();
+    say(&mut icons, "-app-icon apps:app-icon-org_a");
+    say(
+        &mut icons,
+        "?expand 2 dock:c kind=icon name=app:org_a size=20",
+    );
+    assert!(written().contains("::_ {"));
 }
 
 #[test]
@@ -143,10 +189,10 @@ fn others_can_ask_what_there_is() {
     assert!(written().contains("+icons all version=1 theme="));
     icons.tell();
     assert_eq!(written(), "", "nothing is new");
-    say(&mut icons, "+application apps:gimp icon='$img(apps:4)'");
+    say(&mut icons, "+app-icon apps:app-icon-gimp name=gimp");
     icons.tell();
     assert!(written().contains("version=2"));
-    say(&mut icons, "@application apps:gimp icon='$img(apps:5)'");
+    say(&mut icons, "+app-icon apps:app-icon-gimp name=other");
     icons.tell();
     assert_eq!(written(), "", "it is the same app");
 

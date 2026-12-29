@@ -175,9 +175,8 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
         props.extend(moved.iter().cloned());
         page.put_with("view", id, &props, |page| {
             if let Some(icon) = icon.filter(|icon| !icon.is_empty()) {
-                let class = "absolute right-[-4px] bottom-[-4px] w-5 h-5 pointer-events-none";
-                let props = [val("class", class), val("background-image", icon)];
-                page.put("view", &format!("{id}-icon"), &props);
+                let class = "absolute right-[-4px] bottom-[-4px] pointer-events-none";
+                page.any_icon(&format!("{id}-icon"), icon, 20.0, class);
             }
         });
     })
@@ -197,8 +196,7 @@ fn line(id: &str, how: How, is_bare: bool) -> Part {
 
 pub fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
     if let Some(icon) = object.map(|o| text(o, "icon")).filter(|i| !i.is_empty()) {
-        let props = [val("class", class), val("background-image", icon)];
-        return page.put("view", id, &props);
+        return page.any_icon(id, icon, width(class), class);
     }
     // Something that isn't installed, such as a program that someone is working on
     page.view(id, class, |page| {

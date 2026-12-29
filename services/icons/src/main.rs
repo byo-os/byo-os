@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::fs::File;
 use std::io::{self, Write};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
 use byo::protocol::RequestKind;
@@ -12,9 +13,12 @@ use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
+mod apps;
 mod list;
+mod tiles;
 mod tint;
 
+use apps::Apps;
 use tint::Tint;
 
 /// So many pictures stay in memory that nobody shows now.
@@ -23,7 +27,7 @@ const SPARE: usize = 200;
 /// Names after that aren't looked for.
 const MOST_NAMES: usize = 16;
 
-const OBSERVED: [&str; 2] = ["appearance", "application"];
+const OBSERVED: [&str; 2] = ["appearance", apps::KIND];
 
 /// The object that others ask about what there is
 const ALL: &str = "all";
@@ -58,6 +62,8 @@ struct Shown {
     size: u32,
     has_accent: bool,
     themes: Themes,
+    /// Another shape of the tile of an app
+    shape: Option<String>,
     class: String,
     is_hidden: bool,
 }
@@ -70,13 +76,14 @@ enum Found {
         key: Key,
     },
     Text(String),
+    /// It is there, but still has to be drawn.
+    Later,
 }
 
 struct Icons {
     out: SharedOut,
     known: HashMap<Key, Known>,
-    /// The icons of apps, by the names of their objects
-    apps: HashMap<String, String>,
+    apps: Apps,
     /// What the accent color changes, if there is one
     accent: Option<Tint>,
     /// It doesn't, as someone wants that.
@@ -117,7 +124,7 @@ impl Icons {
         Self {
             out,
             known: HashMap::new(),
-            apps: HashMap::new(),
+            apps: Apps::default(),
             accent: None,
             has_own_colors: false,
             tint: None,
@@ -154,25 +161,39 @@ impl Icons {
             Command::Event { kind, seq, .. } => self
                 .out
                 .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "false")])),
-            Command::Upsert { kind, id, props } if kind == "application" => {
-                self.app(&id, get(&props, "icon"));
+            Command::Upsert { kind, id, props } if kind == apps::KIND => {
+                let is_new = self.apps.put(&id, &props);
+                self.version += u64::from(is_new);
             }
-            Command::Patch { kind, id, props } if kind == "application" => {
-                if let Some(icon) = get(&props, "icon") {
-                    self.app(&id, Some(icon));
-                }
+            Command::Destroy { kind, id } if kind == apps::KIND => {
+                let gone = self.apps.remove(&id);
+                self.version += 1;
+                self.draw_apps(&gone.0);
+                gone.1.into_iter().for_each(|i| self.out.lock().forget(i));
             }
-            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
-                if kind == "appearance" =>
-            {
-                if icons::follow(&props) {
+            Command::Upsert {
+                ref kind,
+                ref props,
+                ..
+            }
+            | Command::Patch {
+                ref kind,
+                ref props,
+                ..
+            } if kind == "appearance" => {
+                let is_patch = matches!(command, Command::Patch { .. });
+                let has_themes = icons::follow(props);
+                if has_themes {
                     self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
-                if let Some(accent) = get(&props, "accent") {
+                if self.apps.follow(props, is_patch) || has_themes {
+                    self.apps.load_again();
+                }
+                if let Some(accent) = get(props, "accent") {
                     self.accent = Tint::new(accent);
                 }
-                if let Some(colors) = get(&props, "icon-colors") {
+                if let Some(colors) = get(props, "icon-colors") {
                     self.has_own_colors = colors == "own";
                 }
                 let tint = self.accent.filter(|_| !self.has_own_colors);
@@ -184,7 +205,6 @@ impl Icons {
                     );
                 }
             }
-            Command::Destroy { kind, id } if kind == "application" => self.app(&id, None),
             Command::Destroy { id, .. } => {
                 self.shown.remove(id.as_ref());
             }
@@ -192,17 +212,18 @@ impl Icons {
         }
     }
 
-    fn app(&mut self, id: &str, icon: Option<&str>) {
-        let name = id.split_once(':').map_or(id, |(_, local)| local);
-        let old = match icon {
-            Some(icon) => self.apps.insert(name.to_owned(), icon.to_owned()),
-            None => self.apps.remove(name),
-        };
-        if old.as_deref() != icon {
-            self.version += u64::from(old.is_none() || icon.is_none());
-            let name = format!("app:{name}");
-            self.draw_again(|shown| shown.names.contains(&name));
-        }
+    /// The icon of an app is drawn.
+    fn loaded(&mut self, job: &apps::Job, picture: Option<Picture>) {
+        let image = |p: Picture| self.out.lock().upload(&p);
+        let old = self.apps.loaded(job, picture.map(image));
+        self.draw_apps(&job.app);
+        // Nobody shows it any more.
+        old.into_iter().for_each(|i| self.out.lock().forget(i));
+    }
+
+    fn draw_apps(&mut self, app: &str) {
+        let name = format!("app:{app}");
+        self.draw_again(|shown| shown.names.contains(&name));
     }
 
     /// Say that there are other icons, once for all that has changed.
@@ -229,7 +250,7 @@ impl Icons {
         };
         let (out, tint) = (self.out.clone(), self.tint);
         let mut apps: Vec<String> = match get(&props, "set") {
-            Some("app") => self.apps.keys().cloned().collect(),
+            Some("app") => self.apps.names(),
             _ => Vec::new(),
         };
         apps.sort();
@@ -258,6 +279,7 @@ impl Icons {
             size: size.unwrap_or(16u32).clamp(8, 512),
             has_accent: has(props, "accent"),
             themes: ["icon-theme", "symbol-theme"].map(|n| get(props, n).map(str::to_owned)),
+            shape: get(props, "app-icon-shape").map(str::to_owned),
             class: get(props, "class").unwrap_or_default().to_owned(),
             is_hidden: has(props, "hidden"),
         };
@@ -330,6 +352,7 @@ impl Icons {
                     let class = format!("text-[{size:.0}px] leading-none");
                     page.text(&format!("{id}-text"), &text, &class);
                 }),
+                Some(Found::Later) => page.view(&id, class, |_| ()),
                 // What whoever wants the icon has put there
                 None => page.view(&id, class, |page| {
                     page.write(|em| {
@@ -360,17 +383,18 @@ impl Icons {
                 return Some(Found::Text(emoji.to_owned()));
             }
             if let Some(app) = name.strip_prefix("app:") {
-                match self.apps.get(app) {
-                    Some(icon) => {
-                        let image = val("background-image", &**icon);
-                        return Some(Found::Picture {
-                            image,
-                            is_shape: false,
-                            key: (name.clone(), size, false, Themes::default()),
-                        });
-                    }
-                    None => continue,
+                if !self.apps.has(app) {
+                    continue;
                 }
+                let Some(image) = self.apps.picture(app, size, &shown.themes[0], &shown.shape)
+                else {
+                    return Some(Found::Later);
+                };
+                return Some(Found::Picture {
+                    image: image.prop("background-image"),
+                    is_shape: false,
+                    key: (name.clone(), size, false, Themes::default()),
+                });
             }
             let mut all = name.clone();
             if name.starts_with("mime:") {
@@ -522,15 +546,34 @@ fn names_joined(first: &str, others: &[String]) -> String {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let mut icons = Icons::new(SharedOut::new(io::stdout()));
+    let icons = Icons::new(SharedOut::new(io::stdout()));
     icons.out.batch(|em| {
         em.claim_many(&["icon"])?;
         em.observe_many(&OBSERVED)
     });
-    icons.tell();
-    byo_kit::input::read(|commands| {
-        commands.into_iter().for_each(|c| icons.command(c));
+    let jobs = icons.apps.jobs.clone();
+    let icons = Arc::new(Mutex::new(icons));
+    let lock = |icons: &Mutex<Icons>, f: &mut dyn FnMut(&mut Icons)| {
+        let mut icons = icons.lock().unwrap_or_else(PoisonError::into_inner);
+        f(&mut icons);
         icons.tell();
+    };
+    lock(&icons, &mut |_| ());
+    // Drawing hundreds of them takes a while, and everyone else needs theirs, too.
+    let drawn = icons.clone();
+    std::thread::spawn(move || {
+        loop {
+            let job = jobs.next();
+            let mut picture = job.draw();
+            lock(&drawn, &mut |icons| icons.loaded(&job, picture.take()));
+        }
+    });
+    byo_kit::input::read(|commands| {
+        let mut commands = Some(commands);
+        lock(&icons, &mut |icons| {
+            let commands = commands.take().into_iter().flatten();
+            commands.for_each(|c| icons.command(c));
+        });
     });
 }
 

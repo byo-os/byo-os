@@ -565,13 +565,7 @@ impl Sheet {
     }
 
     fn icon(&self, id: &str, name: &str, size: u32, page: &mut Page) {
-        if name.starts_with('$') {
-            let class = format!("w-[{size}px] h-[{size}px] shrink-0");
-            let props = [val("class", class), val("background-image", name)];
-            return page.put("view", id, &props);
-        }
-        let props = [val("name", name), val("size", size.to_string())];
-        page.put("icon", id, &props);
+        page.any_icon(id, name, f64::from(size), "");
     }
 
     fn look(&self, key: &str) -> &'static str {

@@ -1,6 +1,5 @@
 use std::io::Write;
 use std::path::Path;
-use std::sync::mpsc;
 
 use byo::parser::parse;
 
@@ -188,19 +187,17 @@ impl Written {
 #[test]
 fn starting_apps() {
     let written = Written::default();
-    let (inputs, received) = mpsc::channel();
-    let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
-    let b = app("org.a.B", "Name=B\nExec=b %f\nMimeType=x-scheme-handler/x\nIcon=/no\nActions=n\n[Desktop Action n]\nExec=b -n").unwrap();
+    let mut apps = Apps::new(SharedOut::new(written.clone()));
+    let b = app("org.a.B", "Name=B\nExec=b %f\nMimeType=x-scheme-handler/x\nIcon=/no\nX-BYO-Icon-Background=#112233\nActions=n\n[Desktop Action n]\nExec=b -n").unwrap();
     let found = BTreeMap::from([(object_id(&b.id), b)]);
     apps.show(found.clone());
     let out = written.take();
     assert!(out.contains("+application org_a_B name=B"), "{out}");
     assert!(out.contains("+action org_a_B_n"), "{out}");
-    let Ok(Input::Icon(id, name, picture)) = received.recv() else {
-        panic!("no icon");
-    };
-    apps.add_icon(&id, &name, picture);
-    assert!(written.take().contains("@application org_a_B icon=$img(1)"));
+    assert!(out.contains("icon=app:org_a_B"), "{out}");
+    // Only `byo-icons` gets that.
+    let own = "+app-icon app-icon-org_a_B for=org_a_B name=\"/no\" background=\"#112233\"";
+    assert!(out.contains(own), "{out}");
     // Nothing has changed.
     apps.show(found);
     assert!(!written.take().contains("application"));
@@ -238,8 +235,7 @@ fn entries_that_send_a_message() {
     let entry = |message: &str| app("w", &format!("Name=W\nX-BYO-Window-Manager={message}"));
     assert!(entry("").is_none() && entry("x y").is_none() && entry("Close").is_none());
     let written = Written::default();
-    let (inputs, _icons) = mpsc::channel();
-    let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
+    let mut apps = Apps::new(SharedOut::new(written.clone()));
     apps.show(BTreeMap::from([(
         "w".to_owned(),
         entry("show-windows").unwrap(),
@@ -265,14 +261,12 @@ struct Test {
     apps: Apps,
     written: Written,
     now: Instant,
-    _icons: mpsc::Receiver<Input>,
 }
 
 impl Test {
     fn new() -> Self {
         let written = Written::default();
-        let (inputs, icons) = mpsc::channel();
-        let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
+        let mut apps = Apps::new(SharedOut::new(written.clone()));
         let actions = "Actions=new;about;\n[Desktop Action new]\nExec=x new\n\
                        [Desktop Action about]\nExec=x about";
         let all = [
@@ -292,7 +286,6 @@ impl Test {
             apps,
             written,
             now: Instant::now(),
-            _icons: icons,
         }
     }
 

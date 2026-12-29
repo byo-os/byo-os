@@ -347,10 +347,6 @@ impl<W: std::io::Write> Panel<W> {
         }
         let _ = write!(out, "@view force-list {{");
         for (i, program) in new.iter().enumerate() {
-            let icon = match program.icon.is_empty() {
-                true => String::new(),
-                false => format!("background-image={}", quote(&program.icon)),
-            };
             let back = if Some(i) == chosen {
                 "skin-list-selected"
             } else {
@@ -362,11 +358,12 @@ impl<W: std::io::Write> Panel<W> {
                 false => ("", "skin-list-label"),
             };
             let label = quote(&format!("{}{note}", program.name));
+            let icon = crate::draw::any_icon(&format!("app{i}-i"), &program.icon, 20, "shrink-0");
             let _ = writeln!(
                 out,
                 "+view app{i} events=\"click, dblclick\"
                     class=\"w-full h-8 shrink-0 px-2 rounded-concentric-item flex flex-row items-center gap-2 {back}\" {{
-                    +view app{i}-i {icon} class=\"w-5 h-5 shrink-0\"
+                    {icon}
                     +text app{i}-t content={label} class=\"text-sm whitespace-nowrap {color}\"
                 }}"
             );

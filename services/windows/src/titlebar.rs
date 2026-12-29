@@ -253,25 +253,30 @@ impl Window {
         stripes
     }
 
-    /// The icon of the app. The one of a file is there instead of it, if there is a file.
-    fn app_icon(&self) -> Option<Vec<Prop>> {
+    /// The type and the props of the icon of the app. The one of a file is there instead of it, if there is a file.
+    fn app_icon(&self) -> Option<(&'static str, Vec<Prop>)> {
         if !self.look.has_icons() || !self.shown_path().is_empty() || self.is_dialog {
             return None;
         }
-        let shown = if self.app_icon.is_some() {
-            ""
-        } else {
-            "hidden"
+        let (size, sides) = match self.look.signs {
+            Signs::Flat => ("20", "w-5 h-5 mr-2"),
+            _ => ("16", "w-4 h-4 mr-1.5"),
         };
-        let size = match self.look.signs {
-            Signs::Flat => "w-5 h-5 mr-2",
-            _ => "w-4 h-4 mr-1.5",
+        let class = |shown| {
+            let class = format!("{sides} shrink-0 pointer-events-none {shown}");
+            Prop::val("class", class.trim_end().to_owned())
         };
-        let class = format!("{size} shrink-0 pointer-events-none {shown}");
-        let mut props = vec![Prop::val("class", class)];
-        let icon = self.app_icon.iter();
-        props.extend(icon.map(|icon| Prop::val("background-image", icon.clone())));
-        Some(props)
+        Some(match self.app_icon.clone() {
+            None => ("view", vec![class("hidden")]),
+            // That of a window whose app isn't known
+            Some(icon) if icon.starts_with('$') => {
+                ("view", vec![class(""), Prop::val("background-image", icon)])
+            }
+            Some(name) => {
+                let props = [Prop::val("name", name), Prop::val("size", size)];
+                ("icon", [class("")].into_iter().chain(props).collect())
+            }
+        })
     }
 
     /// The sign after the title, if there is one
@@ -376,8 +381,8 @@ impl Window {
         let title_id = part("title");
         // It isn't below the buttons if there is little space.
         let clip = part("clip");
-        if let Some(icon) = self.app_icon() {
-            em.upsert("view", &part("appicon"), &icon)?;
+        if let Some((kind, icon)) = self.app_icon() {
+            em.upsert(kind, &part("appicon"), &icon)?;
         }
         if !self.shown_path().is_empty() {
             let props = [
@@ -446,7 +451,8 @@ impl Window {
             em.patch("view", &part("menusign"), &[sign])?;
         }
         match self.app_icon() {
-            Some(icon) => em.patch("view", &part("appicon"), &icon),
+            // It stays where it is, also if it is of another type now.
+            Some((kind, icon)) => em.upsert(kind, &part("appicon"), &icon),
             None => Ok(()),
         }
     }

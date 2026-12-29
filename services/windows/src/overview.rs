@@ -623,9 +623,7 @@ impl Daemon {
             page.put_with("view", &id, &props, |page| {
                 if let Some(icon) = self.icon_of(w) {
                     let side = area.size.w.min(area.size.h).min(26.0) * 0.8;
-                    let class = format!("w-[{side:.0}px] h-[{side:.0}px]");
-                    let props = [val("class", class), val("background-image", icon)];
-                    page.put("view", &format!("{id}-icon"), &props);
+                    page.any_icon(&format!("{id}-icon"), &icon, side.round(), "");
                 }
             });
         }
@@ -883,11 +881,7 @@ fn title(id: &str, window: &Window, icon: Option<String>, place: Area, page: &mu
                      skin-overview-title";
         page.view(&format!("{id}-pill"), class, |page| {
             if let Some(icon) = icon {
-                let props = [
-                    val("class", "w-4 h-4 shrink-0"),
-                    val("background-image", icon),
-                ];
-                page.put("view", &format!("{id}-icon"), &props);
+                page.any_icon(&format!("{id}-icon"), &icon, 16.0, "");
             }
             page.text(
                 &format!("{id}-t"),

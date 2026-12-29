@@ -14,6 +14,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 | `class` | for the view around it, such as `opacity-50`. `text-white` is the color of [symbols in one color](#symbols-in-one-color) |
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `icon-theme`, `symbol-theme` | other [themes](#themes) for this one, to show what they look like |
+| `app-icon-shape` | another [shape](#shapes) for this one |
 | `hidden` | |
 
 ## Names
@@ -43,6 +44,36 @@ The same name means different things in different sets, so there are prefixes:
 The symbols are those of Nudge: only the names are those of Apple, the drawings are original. They are in
 `symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`. `assets/nudge/fetch.sh` gets them. Instead of a size,
 the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG files in their own colors.
+
+## Apps
+
+`app:org_byo_Notes` is the icon of the `application` object with that name, which also has it as its `icon`. That is always a name, and never a
+picture: an app could be on a [tile](#shapes), so whoever wants its icon makes an `icon` object. In Rust, `Page::any_icon` takes both names and pictures
+like `$img(…)`, which windows have if their app isn't known.
+
+What these are drawn from is in `app-icon` objects of `byo-apps`. Only `byo-icons` may observe them, and only `byo-apps` may make them (`firewall.toml`):
+
+```
++app-icon app-icon-org_byo_Browser for=org_byo_Browser name=web-browser own="emoji:here+🕸" background=#0b3b66
+```
+
+`name` is that from the file of the app, `own` counts more if it is there, and `background` is for tiles. They are drawn by a thread of its own, once for each size that
+is needed. Until then, there is only the space, or another size.
+
+### Shapes
+
+Phones have all icons in the same shape. People can have that, too, which is in the `appearance`:
+
+| Prop | Values |
+|---|---|
+| `app-icon-shape` | `none`, `rounded`, `squircle` or `circle` |
+| `app-icon-background` | `auto`, or a color such as `#ffffff` |
+| `app-icon-shading` | `on`, or `off` for flat ones. With it, there is light from above, a shadow below the icon, and a thin edge |
+
+- With `auto`, the background is `X-BYO-Icon-Background` from the `.desktop` file of the app, if it says one. Otherwise it is found (`tiles.rs`): a pale one in the main
+  color of the icon if that can be seen well on it, or else a strong or dark one. Yellow and orange icons get the blue of the sky, as these would be brown.
+- An icon that is a tile already, with one color all around, only gets the other shape. Its own color goes up to the edges, whatever people have chosen.
+- Files, folders and symbols never have tiles, nor do windows whose app isn't known.
 
 ## Themes
 

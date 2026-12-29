@@ -246,10 +246,12 @@ impl Daemon {
                         if self.is_beside_desk(w) {
                             app_icon(&icon_id, icon, 64, PHONE_SIGN, page);
                         } else {
-                            let look = if icon.is_some() { "" } else { "rounded-2xl bg-control" };
-                            let mut props = vec![val("class", format!("w-16 h-16 {look}"))];
-                            props.extend(icon.map(|icon| val("background-image", icon)));
-                            page.put("view", &icon_id, &props);
+                            match icon {
+                                Some(icon) => page.any_icon(&icon_id, &icon, 64.0, ""),
+                                None => {
+                                    page.view(&icon_id, "w-16 h-16 rounded-2xl bg-control", |_| ());
+                                }
+                            }
                         }
                         let class = format!("whitespace-nowrap skin-switcher-text {strong}");
                         let clip = "max-w-full overflow-hidden";

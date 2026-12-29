@@ -84,7 +84,7 @@ profile = ["screens", "input"]
 [[process]]
 name = "icons"
 command = "cargo run -p byo-icons"
-rules = ["allow claim icon"]
+rules = ["allow claim icon", "allow observe app-icon"]
 
 [[process]]
 name = "preview"
@@ -227,6 +227,7 @@ rules = [
 name = "apps"
 command = "cargo run -p byo-apps"
 profile = "launcher"
+rules = ["allow make app-icon"]
 
 # Finds files, by their names and by what is in them
 [[process]]

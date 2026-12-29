@@ -155,13 +155,7 @@ fn rules(number: u32, of: &Change, page: &mut Page) {
 fn picture(of: &Question, page: &mut Page) {
     let id = format!("icon-{}", of.number);
     match of.picture {
-        Some(picture) => {
-            let props = [
-                val("class", "w-16 h-16 shrink-0"),
-                val("background-image", picture),
-            ];
-            page.put("view", &id, &props);
-        }
+        Some(picture) => page.any_icon(&id, picture, 64.0, ""),
         None => {
             let props = [val("name", of.icon), val("size", "48")];
             page.put("icon", &id, &props);

@@ -220,6 +220,19 @@ impl<I> Page<I> {
         }
     }
 
+    /// An icon that others say, which is names for an `icon`, or a picture such as `$img(…)`
+    pub fn any_icon(&mut self, id: &str, icon: &str, size: f64, class: &str) {
+        if icon.starts_with('$') {
+            let class = format!("w-[{size}px] h-[{size}px] shrink-0 {class}");
+            let props = [val("class", class), val("background-image", icon)];
+            return self.put("view", id, &props);
+        }
+        let size = size.round().to_string();
+        let mut props = vec![val("name", icon), val("size", size)];
+        props.extend((!class.is_empty()).then(|| val("class", class)));
+        self.put("icon", id, &props);
+    }
+
     /// Something that does something if it is pressed.
     pub fn press(&mut self, id: &str, class: &str, children: impl FnOnce(&mut Self)) {
         let props = [

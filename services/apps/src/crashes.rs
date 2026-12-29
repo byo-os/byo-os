@@ -190,7 +190,7 @@ impl Apps {
             val("timeout", "0"),
             flag("default"),
         ];
-        props.extend(shown.icon.as_ref().map(|i| i.prop("icon")));
+        props.push(val("icon", format!("app:{app}")));
         let can_report = self.report_of(id, app).is_some();
         self.out.batch(|em| {
             em.upsert_with("notification", id, &props, |em| {

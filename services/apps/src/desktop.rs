@@ -16,6 +16,8 @@ pub struct App {
     pub icon: String,
     /// What to use instead if it is there, like the `name` of an `icon` object
     pub own_icon: String,
+    /// The color of the tile that it is on, if people want tiles
+    pub icon_background: String,
     /// The accent color of its windows, as `#rrggbb`, or nothing
     pub accent: String,
     pub keywords: String,
@@ -183,6 +185,9 @@ impl App {
             comment: local(main, "Comment"),
             icon: local(main, "Icon"),
             own_icon: get(main, "X-BYO-Icon"),
+            icon_background: Some(get(main, "X-BYO-Icon-Background"))
+                .filter(|c| is_color(c))
+                .unwrap_or_default(),
             accent: Some(get(main, "X-BYO-Accent"))
                 .filter(|c| is_color(c))
                 .unwrap_or_default(),

@@ -16,8 +16,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::protocol::Command;
 use byo::tree::ObjectTree;
-use byo_kit::icons::{self, Picture};
-use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
 use byo_kit::types::{self, FOLDER};
 use byo_kit::watch::Watch;
@@ -25,9 +24,6 @@ use byo_kit::watch::Watch;
 use defaults::Defaults;
 use desktop::App;
 use running::{Handover, Leaving, Started, Told, Wish};
-
-/// How large icons are, in pixels.
-const ICON: u32 = 96;
 
 /// Installing something changes many files.
 const QUIET: Duration = Duration::from_millis(500);
@@ -56,7 +52,6 @@ enum Input {
     Commands(Vec<Command>),
     /// Some files may have changed.
     Changed,
-    Icon(String, String, Option<Picture>),
     End,
 }
 
@@ -71,13 +66,11 @@ struct Waiting {
 
 struct Shown {
     app: App,
-    icon: Option<Image>,
     told: Told,
 }
 
 struct Apps {
     out: SharedOut,
-    inputs: Sender<Input>,
     /// By the IDs of their objects
     shown: BTreeMap<String, Shown>,
     defaults: Defaults,
@@ -117,7 +110,20 @@ fn object_id(app: &str) -> String {
     }
 }
 
-fn props_of(app: &App) -> Vec<Prop> {
+/// The object with what its icon is drawn from, which only `byo-icons` gets
+fn icon_id(id: &str) -> String {
+    format!("app-icon-{id}")
+}
+
+fn icon_of(id: &str, app: &App) -> Vec<Prop> {
+    let mut props = vec![val("for", id), val("name", app.icon.as_str())];
+    let more = [("own", &app.own_icon), ("background", &app.icon_background)];
+    let more = more.into_iter().filter(|(_, value)| !value.is_empty());
+    props.extend(more.map(|(name, value)| val(name, value.as_str())));
+    props
+}
+
+fn props_of(id: &str, app: &App) -> Vec<Prop> {
     let window = app.window_id().to_owned();
     let texts = [
         ("name", &app.name),
@@ -129,6 +135,8 @@ fn props_of(app: &App) -> Vec<Prop> {
         ("shares", &app.shares.join(" ")),
         ("app-id", &window),
         ("accent", &app.accent),
+        // A name for an `icon`, as only those look as people want them.
+        ("icon", &format!("app:{id}")),
     ];
     let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
     let mut props: Vec<Prop> = texts.map(|(key, text)| val(key, text.as_str())).collect();
@@ -175,10 +183,9 @@ fn default_files() -> Vec<PathBuf> {
 }
 
 impl Apps {
-    fn new(out: SharedOut, inputs: Sender<Input>) -> Self {
+    fn new(out: SharedOut) -> Self {
         Self {
             out,
-            inputs,
             shown: BTreeMap::new(),
             defaults: Defaults::default(),
             waiting: HashMap::new(),
@@ -221,9 +228,7 @@ impl Apps {
 
     /// Change the objects to those for `found`.
     fn show(&mut self, found: BTreeMap<String, App>) {
-        let mut icons = Vec::new();
         let mut old = std::mem::take(&mut self.shown);
-        let mut unused = Vec::new();
         self.out.batch(|em| {
             for (id, app) in found {
                 let shown = match old.remove(&id) {
@@ -234,21 +239,11 @@ impl Apps {
                             |a: &&desktop::Action| app.actions.iter().any(|n| n.id == a.id);
                         let old = shown.iter().flat_map(|s| &s.app.actions);
                         let gone: Vec<_> = old.filter(|a| !is_there(a)).map(name).collect();
-                        let mut icon = shown.and_then(|s| {
-                            if s.app.icon == app.icon && s.app.own_icon == app.own_icon {
-                                return s.icon;
-                            }
-                            unused.extend(s.icon);
-                            None
-                        });
-                        let mut props = props_of(&app);
-                        match &icon {
-                            Some(icon) => props.push(icon.prop("icon")),
-                            None => {
-                                icons.push((id.clone(), app.icon.clone(), app.own_icon.clone()))
-                            }
+                        let icon = icon_of(&id, &app);
+                        if shown.is_none_or(|s| icon_of(&id, &s.app) != icon) {
+                            em.upsert("app-icon", &icon_id(&id), &icon)?;
                         }
-                        em.upsert("application", &id, &props)?;
+                        em.upsert("application", &id, &props_of(&id, &app))?;
                         for action in &gone {
                             em.destroy("action", action)?;
                         }
@@ -266,7 +261,6 @@ impl Apps {
                         })?;
                         Shown {
                             app,
-                            icon: icon.take(),
                             // Those flags are gone now.
                             told: Told::default(),
                         }
@@ -276,61 +270,16 @@ impl Apps {
             }
             for id in old.keys() {
                 em.destroy("application", id)?;
+                em.destroy("app-icon", &icon_id(id))?;
             }
             Ok(())
         });
-        unused.extend(old.into_values().filter_map(|s| s.icon));
-        for icon in unused {
-            self.out.lock().forget(icon);
-        }
-        self.load_icons(icons);
-    }
-
-    /// This takes longer than everything else.
-    fn load_icons(&self, icons: Vec<(String, String, String)>) {
-        let sender = self.inputs.clone();
-        std::thread::spawn(move || {
-            for (id, name, own) in icons {
-                let names = [name.as_str(), "application-x-executable"];
-                let names = names.iter().filter(|n| !n.is_empty());
-                // An emoji of ours doesn't look like the icons of another theme that has one for it.
-                let is_known = own.starts_with("emoji:") && icons::has_own(&name);
-                let own = own.as_str();
-                let picture = (!is_known)
-                    .then(|| icons::by_name(own, ICON))
-                    .flatten()
-                    .or_else(|| names.filter_map(|n| icons::load(n, None, ICON)).next())
-                    .map(|p| p.shrink(ICON));
-                let _ = sender.send(Input::Icon(id, name, picture));
-            }
-        });
-    }
-
-    fn add_icon(&mut self, id: &str, name: &str, picture: Option<Picture>) {
-        let picture = picture.unwrap_or_else(|| {
-            icons::of_file(&["application-x-executable".to_owned()], ICON).shrink(ICON)
-        });
-        // It may have changed in the meantime.
-        let Some(shown) = self.shown.get_mut(id).filter(|s| s.app.icon == name) else {
-            return;
-        };
-        let icon = self.out.lock().upload(&picture);
-        self.out
-            .batch(|em| em.patch("application", id, &[icon.prop("icon")]));
-        if let Some(old) = shown.icon.replace(icon) {
-            self.out.lock().forget(old);
-        }
     }
 
     fn commands(&mut self, commands: Vec<Command>, now: Instant) {
         let mut objects = Vec::new();
         for command in commands {
             match &command {
-                Command::Upsert { kind, .. } | Command::Patch { kind, .. }
-                    if kind == "appearance" =>
-                {
-                    self.command(command, now);
-                }
                 Command::Upsert { .. }
                 | Command::Patch { .. }
                 | Command::Destroy { .. }
@@ -363,16 +312,6 @@ impl Apps {
                     Ok(Some(props)) => self.answer(kind, seq, &props),
                     Ok(None) => {}
                     Err(e) => self.answer(kind, seq, &[val("error", e)]),
-                }
-            }
-            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
-                if kind == "appearance" =>
-            {
-                if icons::follow(&props) {
-                    let all = self.shown.iter();
-                    let all =
-                        all.map(|(id, s)| (id.clone(), s.app.icon.clone(), s.app.own_icon.clone()));
-                    self.load_icons(all.collect());
                 }
             }
             Command::Response {
@@ -734,10 +673,9 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
     let _watcher = watch(sender.clone());
-    let mut apps = Apps::new(SharedOut::new(io::stdout()), sender.clone());
+    let mut apps = Apps::new(SharedOut::new(io::stdout()));
     apps.out.batch(|em| {
         em.observe_many(&[
-            "appearance",
             "window-info",
             "window-manager",
             "screen",
@@ -764,7 +702,6 @@ fn main() {
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => apps.commands(commands, Instant::now()),
             Ok(Input::Changed) => read_at = Some(Instant::now() + QUIET),
-            Ok(Input::Icon(id, name, picture)) => apps.add_icon(&id, &name, picture),
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
             Err(RecvTimeoutError::Timeout) => {
                 let now = Instant::now();

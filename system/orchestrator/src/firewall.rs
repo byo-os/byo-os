@@ -882,6 +882,28 @@ mod tests {
     }
 
     #[test]
+    fn icons_of_apps_are_only_from_one_place() {
+        let firewall = firewall("");
+        let may = |a: &Access, action| a.may("p", action, "app-icon", "", "apps");
+        let app = firewall.access("app-x", &[], &Profiles::None).unwrap();
+        assert!(!may(&app, Action::Observe) && !may(&app, Action::Make));
+        let ours = include_str!("../config/system.toml");
+        let boot = include_str!("../../boot/system.toml");
+        for config in [ours, boot] {
+            let config: toml::Table = toml::from_str(config).unwrap();
+            for process in config["process"].as_array().unwrap() {
+                let name = process["name"].as_str().unwrap();
+                let rules = process.get("rules").and_then(|r| r.as_array());
+                let rules = rules.into_iter().flatten();
+                let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
+                let access = firewall.access(name, &rules, &Profiles::None).unwrap();
+                assert_eq!(may(&access, Action::Observe), name == "icons", "{name}");
+                assert_eq!(may(&access, Action::Make), name == "apps", "{name}");
+            }
+        }
+    }
+
+    #[test]
     fn nobody_works_in_what_others_have_open() {
         let firewall = firewall("");
         let app = firewall.access("app-x", &[], &Profiles::None).unwrap();

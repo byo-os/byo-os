@@ -1484,11 +1484,7 @@ impl Daemon {
             ];
             page.put_with("view", id, &props, |page| {
                 if let Some(icon) = icon {
-                    let props = [
-                        val("class", "w-6 h-6 shrink-0"),
-                        val("background-image", icon),
-                    ];
-                    page.put("view", &format!("{id}-icon"), &props);
+                    page.any_icon(&format!("{id}-icon"), &icon, 24.0, "");
                 }
                 let class = "whitespace-nowrap font-medium skin-overview-title-text";
                 page.text(&format!("{id}-t"), &name, class);
@@ -1548,9 +1544,10 @@ pub fn app_icon(id: &str, icon: Option<String>, size: u32, sign: &str, page: &mu
         "rounded-2xl bg-control"
     };
     let class = format!("relative shrink-0 pointer-events-none w-[{size}px] h-[{size}px] {look}");
-    let mut props = vec![val("class", class)];
-    props.extend(icon.map(|icon| val("background-image", icon)));
-    page.put_with("view", id, &props, |page| {
+    page.view(id, &class, |page| {
+        if let Some(icon) = icon {
+            page.any_icon(&format!("{id}-own"), &icon, f64::from(size), "");
+        }
         let class = format!("absolute right-[-7px] bottom-[-3px] w-[{small}px] h-[{small}px]");
         let props = [
             val("name", sign),

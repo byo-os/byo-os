@@ -5,7 +5,7 @@ desktops: `*.desktop` in the `applications` folders of `XDG_DATA_HOME` and `XDG_
 something is installed, the objects change.
 
 ```
-+application org_gnome_Calculator name="Calculator" icon="$img(4)" categories="GNOME Utility"
++application org_gnome_Calculator name="Calculator" icon=app:org_gnome_Calculator categories="GNOME Utility"
   app-id=org.gnome.Calculator {
   +action org_gnome_Calculator_new name=new label="New window"
 }
@@ -14,7 +14,7 @@ something is installed, the objects change.
 | Prop           | Meaning                                                                  |
 |----------------|--------------------------------------------------------------------------|
 | `name`, `generic-name`, `comment` | For people, in their language: "Firefox", "Web browser" and "Browse the web" |
-| `icon`         | It comes a little later than the object                                   |
+| `icon`         | A name for an [`icon`](../icons/ICONS.md#apps) object. It is never a picture |
 | `keywords`, `categories` | To find it, with spaces between them                            |
 | `types`        | The MIME types that it can open, and `x-scheme-handler/https` for links  |
 | `app-id`       | What its [windows](../windows/WINDOWS.md) have as theirs                 |
@@ -229,6 +229,7 @@ chosen it.
 [`ICONS.md`](../icons/ICONS.md), such as `sf:globe.fill`, or
 `emoji:🌎+🕸` for an emoji of Nudge around another. `emoji:here` is the globe with the time zone of
 the computer. An emoji isn't used if people have chosen an icon theme that has the `Icon` itself.
+`X-BYO-Icon-Background=#0b3b66` is the color behind it if people have icons on [tiles](../icons/ICONS.md#shapes).
 
 ### Entries that send a message
 

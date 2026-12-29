@@ -31,6 +31,9 @@ rules = [
   "deny  observe @shown,ime",
   "deny  observe network,bluetooth-device,calendar,reminder-list,address-book",
   "deny  observe @decisions",
+  # What icons are drawn from. Whoever wants one uses `+icon name="app:…"`, so that it looks as people have chosen.
+  "deny  make    app-icon",
+  "deny  observe app-icon",
   # They change how everything looks, also what asks for permissions and passwords.
   "deny  make    skin,palette,desktop-theme,display-settings,screen-settings",
   # Whoever turns the screen of a phone turns all that is on it. Apps say what they want in their windows.
