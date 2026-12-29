@@ -1101,8 +1101,9 @@ impl<O: Outside> Service<O> {
                     .ok_or_else(gone)?
                     .to_owned();
             }
-            let is_same = |p: &&Place| (&p.device, &p.of) == (&place.device, &place.of);
-            if let Some(there) = self.config.places.iter().find(is_same) {
+            // One that doesn't work can be set up again, such as after the storage was gone for a while.
+            let there = self.same_device(&place);
+            if let Some(there) = there.filter(|p| !self.is_broken(&p.id)) {
                 return Err(failed(
                     "exists",
                     &format!("Backups already go to “{}”.", there.name),
@@ -1135,6 +1136,18 @@ impl<O: Outside> Service<O> {
         Ok(())
     }
 
+    fn same_device(&self, place: &Place) -> Option<&Place> {
+        let is_same = |p: &&Place| (&p.device, &p.of) == (&place.device, &place.of);
+        let mut places = self.config.places.iter();
+        places.find(is_same).filter(|p| !p.device.is_empty())
+    }
+
+    /// The last backup to it has failed, and that won't pass by itself.
+    fn is_broken(&self, id: &str) -> bool {
+        let memory = self.state.places.get(id);
+        memory.is_some_and(|m| !m.trouble.is_empty())
+    }
+
     fn set_up(&mut self, seq: u64, mut place: Place, result: Result<(String, Password), Problem>) {
         self.setting_up.remove(&seq);
         let (repository, password) = match result {
@@ -1144,15 +1157,29 @@ impl<O: Outside> Service<O> {
                 return self.answer("add", seq, &props);
             }
         };
-        let places = &self.config.places;
-        if let Some(there) = places
-            .iter()
-            .find(|p| p.repository == repository && p.read_only == place.read_only)
-        {
+        let there = |p: &&Place| p.repository == repository && p.read_only == place.read_only;
+        if let Some(there) = self.config.places.iter().find(there) {
+            let id = there.id.clone();
+            if self.is_broken(&id) {
+                // The same backups as before are still there.
+                self.memory(&id).trouble.clear();
+                self.answer("add", seq, &[val("place", &*id)]);
+                let asked = Asked {
+                    is_now: true,
+                    on_metered: false,
+                };
+                self.asked.insert(id, asked);
+                return;
+            }
             let text = format!("Backups already go to “{}”.", there.name);
             return self.answer("add", seq, &failed("exists", &text));
         }
+        // What was there before is gone, or this one couldn't have been made.
+        if let Some(id) = self.same_device(&place).map(|p| p.id.clone()) {
+            self.remove(&id);
+        }
         // Another one can have been added meanwhile.
+        let places = &self.config.places;
         place.id = free_id(&place.name, places.iter().map(|p| p.id.as_str()));
         place.repository = repository;
         if place.read_only

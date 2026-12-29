@@ -419,7 +419,9 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                     }
                 });
             }
-            if let Some(first) = place.first {
+            // The first one is made in two parts, which nobody needs to know.
+            let has_history = |first: &i64| place.last.is_some_and(|last| last - first >= 3600);
+            if let Some(first) = place.first.filter(has_history) {
                 fact("fact-first", "Oldest backup", &time_alone(first), page);
                 fact("fact-count", "Backups", &place.count.to_string(), page);
             }
@@ -577,7 +579,15 @@ fn adding(app: &App) -> Vec<Part> {
         });
     }));
     // Others have to offer something first.
-    let is_shown = |d: &&Device| d.can_store() && (d.is_own || app.has_space(d));
+    // One with backups already isn't offered again, unless they fail.
+    let works = |p: &Place| !p.is_read_only() && p.state != "failed";
+    let is_used = |d: &Device| {
+        app.model
+            .places
+            .iter()
+            .any(|p| p.device == d.id && works(p))
+    };
+    let is_shown = |d: &&Device| d.can_store() && (d.is_own || app.has_space(d)) && !is_used(d);
     let devices: Vec<&Device> = app.model.devices.iter().filter(is_shown).collect();
     if !devices.is_empty() {
         all.push(Part::new("form-group", "devices", |id, page| {
@@ -803,6 +813,8 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
             let note = match (offer.is_away, offer.message.is_empty()) {
                 (true, _) => format!("“{}” isn’t connected.", offer.folder),
                 (_, false) => offer.message.clone(),
+                // Our own folder for that is nothing that anyone has chosen.
+                _ if offer.folder.contains("/byo-os/backup-stores/") => String::new(),
                 _ => offer.folder.clone(),
             };
             let used = formats::part(offer.used, offer.quota);

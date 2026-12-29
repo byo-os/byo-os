@@ -341,6 +341,24 @@ fn other_devices() {
     assert_eq!((&*place.person, place.every()), ("ben", DAY));
     test.say("?add 4 backup:backups device=ben");
     assert!((test.take)().contains(".add 4 error=exists"));
+    // Ben has no storage for others any more, and then again.
+    let work = test.say(&format!(".start backup:backups place={}", place.id));
+    test.finish(work, Err(Problem::Link(byo_peers::Error::Denied)));
+    assert!((test.take)().contains("doesn’t offer storage"));
+    let work = test.add("device=ben");
+    assert!(has_backup(&work));
+    // The backups were deleted there.
+    test.finish(work, Err(Problem::Other));
+    let work = test.add("device=ben name=New");
+    test.finish(work, Ok(()));
+    let names: Vec<_> = test
+        .service
+        .config
+        .places
+        .iter()
+        .map(|p| &*p.name)
+        .collect();
+    assert_eq!(names[1..], ["New"]);
     // Another name, and gone for a while
     test.say("@linked-device devices:ben name=Box state=offline");
     assert!((test.take)().contains("name=Box"));

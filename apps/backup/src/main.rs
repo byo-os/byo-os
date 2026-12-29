@@ -1074,7 +1074,12 @@ impl App {
             return true;
         }
         if let Some(offer) = offer("withdraw-") {
-            let alert = Alert::new(&format!("Stop offering storage to “{}”?", offer.name));
+            let is_own = offer.to == "own";
+            let title = match is_own {
+                true => "Stop storing backups of your devices?".to_owned(),
+                false => format!("Stop offering storage to “{}”?", offer.name),
+            };
+            let alert = Alert::new(&title);
             let text = "All of their backups on this computer are permanently deleted.";
             let alert = alert.text(text).danger("stop", "Delete Backups").cancel();
             self.question(Question::Withdraw(offer.id.clone()), alert);
