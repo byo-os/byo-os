@@ -942,10 +942,10 @@ impl Share {
                 sheet.find(found);
                 self.update(number);
             }
-            Ask::Taken(name) => {
+            Ask::Taken(title) => {
                 if let Some(error) = get(props, "error") {
                     let why = get(props, "text").unwrap_or(error);
-                    self.failed(&format!("Couldn’t share with “{name}”"), why);
+                    self.failed(&title, why);
                 }
             }
         }

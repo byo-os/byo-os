@@ -585,7 +585,7 @@ impl Sheet {
                 let (label, picture) = match item {
                     Item::Target(target) => (target.name.as_str(), target.icon.as_str()),
                     Item::Person(person) => (person.name.as_str(), "sf:person.crop.circle"),
-                    _ => ("Contacts…", "sf:person.badge.plus fd:contact-new"),
+                    _ => ("Contacts…", "sf:person.badge.plus fd:list-add-user fd:contact-new"),
                 };
                 let class = format!(
                     "w-[{CELL}px] h-[{CELLS}px] shrink-0 flex-col items-center justify-center gap-1 px-0.5 rounded-xl {}",

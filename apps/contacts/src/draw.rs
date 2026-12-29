@@ -391,7 +391,11 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
             search_field(contacts, "w-36 shrink-0").draw(page);
         });
     });
-    let new = button("new", "sf:person.badge.plus fd:contact-new", "New Contact");
+    let new = button(
+        "new",
+        "sf:person.badge.plus fd:list-add-user fd:contact-new",
+        "New Contact",
+    );
     let edit = button("edit", "sf:square.and.pencil fd:document-edit", "Edit");
     let write = button("write", "sf:envelope fd:mail-message-new", "Send Email");
     let delete = button("delete", "sf:trash fd:edit-delete", "Delete");

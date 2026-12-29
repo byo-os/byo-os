@@ -179,7 +179,7 @@ impl Share {
 
     fn hand(&mut self, target: &Target, kind: &str, to: &str, mut props: Vec<Prop>, seat: &str) {
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        self.ask(kind, to, &props, Ask::Taken(target.name.clone()));
+        self.ask(kind, to, &props, Ask::Taken(couldnt(target)));
     }
 
     fn mail(&mut self, target: &Target, given: &Given, to: &str, seat: &str) {
@@ -210,9 +210,9 @@ impl Share {
                     val("command", command),
                     flag("foreign"),
                 ];
-                self.ask("start", SESSION, &props, Ask::Taken(target.name.clone()));
+                self.ask("start", SESSION, &props, Ask::Taken(couldnt(target)));
             }
-            Err(e) => self.failed(&format!("Couldn’t share with “{}”", target.name), &e),
+            Err(e) => self.failed(&couldnt(target), &e),
         }
     }
 
@@ -500,4 +500,15 @@ fn stash(text: &str) -> io::Result<std::fs::File> {
     let mut stash = Stash::new()?;
     stash.write_all(text.as_bytes())?;
     stash.into_file()
+}
+
+/// What a notification says if that fails
+fn couldnt(target: &Target) -> String {
+    match target.id.starts_with("do:") {
+        true => format!(
+            "“{}” couldn’t be completed",
+            target.name.trim_end_matches('…')
+        ),
+        false => format!("Couldn’t share with “{}”", target.name),
+    }
 }
