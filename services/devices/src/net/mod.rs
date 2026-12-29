@@ -153,6 +153,8 @@ pub struct Asked {
     pub is_visit: bool,
     /// Whether they are in the same network
     pub is_local: bool,
+    /// The [`Event::Up`] that its connection had, if it is one that stays
+    pub binding: Option<[u8; 32]>,
     pub held: Held,
 }
 
@@ -489,11 +491,12 @@ impl Net {
         self.inner.door.expect()
     }
 
-    /// Open a stream that we handle ourselves to a device that is connected.
-    pub fn talk(&self, to: TransportId, header: Header) -> (u64, Held) {
+    /// Open a stream that we handle ourselves to a device that is connected, but only in the connection with this binding, as there
+    /// can already be another one.
+    pub fn talk(&self, to: TransportId, binding: [u8; 32], header: Header) -> (u64, Held) {
         let (stream, held, verdicts) = self.inner.held();
         let inner = self.inner.clone();
-        self.spawn(outgoing::talk(inner, stream, to, header, verdicts));
+        self.spawn(outgoing::talk(inner, stream, to, binding, header, verdicts));
         (stream, held)
     }
 

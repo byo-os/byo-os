@@ -716,7 +716,12 @@ mod tests {
         kept.remote.when = When::Month;
         store.set_kept(&kept).unwrap();
         drop(store);
-        let store = Store::open(&folder, &folder).unwrap().unwrap();
+        // A program that another test starts has all open files for a moment, with their locks.
+        let store = (0..200).find_map(|_| {
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            Store::open(&folder, &folder).unwrap()
+        });
+        let store = store.unwrap();
         let again = store.load().unwrap();
         assert_eq!(again.keys.id(), first.keys.id());
         assert!(again.kept.is_paused);

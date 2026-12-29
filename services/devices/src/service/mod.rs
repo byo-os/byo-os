@@ -101,6 +101,8 @@ struct Line {
     route: Option<Route>,
     /// The stream in which the devices themselves talk
     talk: Option<u64>,
+    /// When to open it again, as it has ended although they are still connected
+    again: Option<Instant>,
     /// What we have sent last there, so that both don't go on telling each other the same
     sent: BTreeMap<AccountId, Heads>,
     /// The same for groups
@@ -331,6 +333,7 @@ impl Service {
             self.dirty.network = true;
             self.dirty.shown = true;
         }
+        self.tick_talks();
         self.tick_invites();
         self.tick_questions();
         self.tick_remote();

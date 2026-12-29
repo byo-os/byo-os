@@ -149,10 +149,12 @@ pub(super) async fn talk(
     inner: Arc<Inner>,
     stream: u64,
     to: TransportId,
+    binding: [u8; 32],
     header: Header,
     mut verdicts: mpsc::UnboundedReceiver<Verdict>,
 ) {
     let link = slots::find(&inner, &to).and_then(|s| s.link());
+    let link = link.filter(|l| l.binding == binding);
     let result = match link {
         Some(link) => begin(&inner, stream, &link.connection, &header, &mut verdicts).await,
         None => Err(Error::Offline),

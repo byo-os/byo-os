@@ -1,6 +1,6 @@
 //! Whole devices on this computer that connect with each other, without a server or a network.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::net::{Ipv4Addr, SocketAddr, UdpSocket};
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, channel};
@@ -166,12 +166,16 @@ impl Drop for Node {
     }
 }
 
-/// A port that is free now, and most likely stays so
+/// A port that is free now, and that no other test here gets, as it is only used a moment later
 fn port() -> SocketAddr {
-    UdpSocket::bind("127.0.0.1:0")
-        .unwrap()
-        .local_addr()
-        .unwrap()
+    static GIVEN: Mutex<BTreeSet<u16>> = Mutex::new(BTreeSet::new());
+    loop {
+        let address = UdpSocket::bind("127.0.0.1:0").unwrap().local_addr();
+        let address = address.unwrap();
+        if GIVEN.lock().unwrap().insert(address.port()) {
+            return address;
+        }
+    }
 }
 
 impl Node {
@@ -1817,6 +1821,31 @@ fn a_device_without_power_comes_back() {
     serve(&mut two, "test", &["clipboard"]);
     use_it(&mut one, &mut two);
     use_it(&mut two, &mut one);
+}
+
+#[test]
+fn they_talk_again() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    let peer = two.key();
+    let connection = one.service.lines[&peer].binding;
+    // The stream ends, but not the connection. The one that has begun it notices, and begins another one.
+    let (first, second) = match one.key() < peer {
+        true => (&mut one, &mut two),
+        false => (&mut two, &mut one),
+    };
+    let talk = second.service.lines[&first.key()].talk.unwrap();
+    second.service.streams.remove(&talk);
+    until(&mut [first, second], "one of them hears of it", |n| {
+        !n[0].sees(n[1])
+    });
+    until(&mut [&mut one, &mut two], "they talk again", |n| {
+        n[0].sees(n[1]) && n[1].sees(n[0])
+    });
+    let is_new = |n: &Node, other: &Node| n.service.lines[&other.key()].talk != Some(talk);
+    assert!(is_new(&one, &two) && is_new(&two, &one));
+    assert_eq!(one.service.lines[&peer].binding, connection);
 }
 
 /// Whether what someone says to all on this computer arrives here, as some containers have no multicast

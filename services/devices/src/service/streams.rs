@@ -22,6 +22,8 @@ pub(super) const OBJECTS: &str = "objects";
 /// How long a program can take to use the word that it got
 const TOKEN: Duration = Duration::from_secs(300);
 const MOST_TOKENS: usize = 1000;
+/// How long to wait before devices that are connected try to talk again
+const AGAIN: Duration = Duration::from_secs(2);
 /// How long to wait for a device at most
 const REACH: Duration = Duration::from_secs(120);
 /// How long after the last stream of a feature another one can begin without a question
@@ -184,19 +186,39 @@ impl Service {
             binding,
             route: None,
             talk: None,
+            again: None,
             sent: Default::default(),
             groups: Default::default(),
             answered: Default::default(),
             answered_groups: Default::default(),
         };
         self.lines.insert(peer, line);
-        // One of both begins, so that there is only one of these streams.
-        if self.keys.transport.id() < peer {
-            let (stream, held) = self.outside.net.talk(peer, Header::new(None, ACCOUNT));
-            let what = What::Account;
-            self.streams.insert(stream, Stream { peer, held, what });
-        }
+        self.begin_talk(peer);
         self.dirty.shown = true;
+    }
+
+    /// One of both begins, so that there is only one of these streams.
+    fn begin_talk(&mut self, peer: TransportId) {
+        let is_ours = self.keys.transport.id() < peer;
+        let Some(line) = self.lines.get_mut(&peer).filter(|_| is_ours) else {
+            return;
+        };
+        line.again = None;
+        let header = Header::new(None, ACCOUNT);
+        let (stream, held) = self.outside.net.talk(peer, line.binding, header);
+        let what = What::Account;
+        self.streams.insert(stream, Stream { peer, held, what });
+    }
+
+    pub(super) fn tick_talks(&mut self) {
+        let time = Instant::now();
+        let due = self.lines.iter();
+        let due = due.filter(|(_, l)| l.again.is_some_and(|a| a <= time));
+        let due: Vec<TransportId> = due.map(|(peer, _)| *peer).collect();
+        for peer in due {
+            self.drop_talk(&peer);
+            self.begin_talk(peer);
+        }
     }
 
     pub(super) fn down(&mut self, peer: TransportId, is_asleep: bool) {
@@ -227,6 +249,7 @@ impl Service {
             pairing,
             is_visit,
             is_local,
+            binding,
             held,
         } = asked;
         if is_visit {
@@ -236,6 +259,10 @@ impl Service {
             return self.asked_to_pair(stream, peer, &header, held);
         }
         if header.service == ACCOUNT {
+            // In a connection that has been replaced
+            if self.lines.get(&peer).map(|l| l.binding) != binding {
+                return held.say(Verdict::No(Refusal::Busy));
+            }
             held.say(Verdict::Talk);
             let what = What::Account;
             self.streams.insert(stream, Stream { peer, held, what });
@@ -626,11 +653,14 @@ impl Service {
         };
         match there.what {
             What::Account => {
-                if let Some(line) = self.lines.get_mut(&there.peer)
-                    && line.talk == Some(stream)
-                {
-                    line.talk = None;
-                    self.lost_talk(&there.peer);
+                if let Some(line) = self.lines.get_mut(&there.peer) {
+                    if self.keys.transport.id() < there.peer {
+                        line.again = Some(Instant::now() + AGAIN);
+                    }
+                    if line.talk == Some(stream) {
+                        line.talk = None;
+                        self.lost_talk(&there.peer);
+                    }
                 }
             }
             What::Pair(invite) => self.pair_ended(invite, why),

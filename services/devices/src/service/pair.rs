@@ -585,13 +585,14 @@ impl Service {
             return self.fail("invite", seq, "unknown");
         };
         let is_theirs = |key: &TransportId| self.who_is(key).is_some_and(|w| w.person == account);
-        let Some(to) = self.lines.keys().copied().find(is_theirs) else {
+        let line = self.lines.iter().find(|(key, _)| is_theirs(key));
+        let Some((to, binding)) = line.map(|(key, line)| (*key, line.binding)) else {
             return self.fail("invite", seq, "offline");
         };
         let mut invite = Invite::new(Purpose::Person, "compare");
         invite.person = Some(account);
         let number = self.add_invite(invite);
-        let (stream, held) = self.outside.net.talk(to, header("person", "near"));
+        let (stream, held) = self.outside.net.talk(to, binding, header("person", "near"));
         self.pair_stream(number, stream, to, held);
         self.respond_invite("invite", seq, number);
     }

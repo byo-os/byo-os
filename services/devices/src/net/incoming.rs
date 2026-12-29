@@ -315,6 +315,7 @@ pub(super) async fn stream(
         header,
         pairing,
         is_visit: connection.alpn() == NEAR,
+        binding: link.map(|l| l.binding),
         is_local: pump::route(connection).is_some_and(|r| r.way == Way::Local),
         held,
     }));

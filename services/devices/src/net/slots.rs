@@ -34,6 +34,8 @@ const SOON: usize = 2;
 /// A connection where both have shown who they are
 pub(super) struct Link {
     pub connection: Connection,
+    /// Only this connection has it.
+    pub binding: [u8; 32],
     number: u64,
     /// Whether we have made it
     is_ours: bool,
@@ -339,22 +341,20 @@ fn after_refusal(slot: &Slot, tries: usize, why: Option<&ConnectionError>) -> us
 }
 
 fn lost(inner: &Inner, slot: &Slot, link: &Link, why: &ConnectionError) {
-    let mut was_there = false;
     slot.link.send_if_modified(|now| {
-        was_there = now.as_ref().is_some_and(|n| n.number == link.number);
-        if was_there {
-            *now = None;
+        if now.as_ref().is_none_or(|n| n.number != link.number) {
+            return false;
         }
-        was_there
-    });
-    if was_there {
+        *now = None;
         let is_asleep = tries_after(why) == ASLEEP;
         slot.is_asleep.store(is_asleep, Ordering::Relaxed);
+        // While nobody can change it, so that these events are in the order in which it happened.
         inner.tell(Event::Down {
             peer: slot.key,
             is_asleep,
         });
-    }
+        true
+    });
 }
 
 /// Use a connection, unless there is a better one. Both have to have shown who they are.
@@ -370,6 +370,7 @@ pub(super) fn settle(
     };
     let link = Arc::new(Link {
         connection,
+        binding,
         number: inner.number(),
         is_ours,
         since: Instant::now(),
@@ -384,6 +385,12 @@ pub(super) fn settle(
             return false;
         }
         worse = now.replace(link.clone());
+        slot.is_asleep.store(false, Ordering::Relaxed);
+        // See `lost`.
+        inner.tell(Event::Up {
+            peer: slot.key,
+            binding,
+        });
         true
     });
     let is_used = worse.as_ref().is_none_or(|w| w.number != link.number);
@@ -392,11 +399,6 @@ pub(super) fn settle(
     }
     tracing::debug!(peer = %slot.key, is_ours, is_used, "connected");
     if is_used {
-        slot.is_asleep.store(false, Ordering::Relaxed);
-        inner.tell(Event::Up {
-            peer: slot.key,
-            binding,
-        });
         incoming::serve(inner, slot.key, link);
     }
 }
