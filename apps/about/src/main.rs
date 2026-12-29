@@ -28,8 +28,8 @@ impl App {
             val("title", "About This Computer"),
             val("app-id", APP),
             val("width", "380"),
-            val("height", "340"),
             flag("fixed"),
+            flag("fit-height"),
         ];
         let mut page = Page::new(());
         page.put_with("app-window", "w", &window, |page| {
@@ -108,32 +108,36 @@ fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
         flag("autofocus"),
     ];
     page.put_with("view", "body", &props, |page| {
-        if let Some(logo) = logo {
-            let class = "w-[186px] h-[80px] rounded-lg shrink-0";
-            page.put(
-                "view",
-                "logo",
-                &[val("class", class), logo.prop("background-image")],
-            );
-        }
-        page.view("gap", "h-2 shrink-0", |_| ());
-        page.text("name", "BYO/OS", "text-xl font-bold text-fg");
-        page.text("version", VERSION, "text-xs text-fg-muted");
-        page.view("gap2", "h-3 shrink-0", |_| ());
-        for (i, (name, fact)) in facts.iter().enumerate() {
-            let row = "w-full flex flex-row gap-3 shrink-0";
-            page.view(&format!("fact{i}"), row, |page| {
-                page.view(
-                    &format!("fact{i}-l"),
-                    "w-[88px] shrink-0 flex justify-end",
-                    |page| {
-                        page.text(&format!("fact{i}-n"), name, "text-xs font-semibold text-fg");
-                    },
+        let outside = "w-full flex-1 min-h-0";
+        let inside = "flex-col items-center gap-1";
+        page.scroll_fit("all", outside, inside, |page| {
+            if let Some(logo) = logo {
+                let class = "w-[186px] h-[80px] rounded-lg shrink-0";
+                page.put(
+                    "view",
+                    "logo",
+                    &[val("class", class), logo.prop("background-image")],
                 );
-                let class = "flex-1 min-w-0 text-xs text-fg-muted";
-                page.text(&format!("fact{i}-v"), fact, class);
-            });
-        }
+            }
+            page.view("gap", "h-2 shrink-0", |_| ());
+            page.text("name", "BYO/OS", "text-xl font-bold text-fg");
+            page.text("version", VERSION, "text-xs text-fg-muted");
+            page.view("gap2", "h-3 shrink-0", |_| ());
+            for (i, (name, fact)) in facts.iter().enumerate() {
+                let row = "w-full flex flex-row gap-3 shrink-0";
+                page.view(&format!("fact{i}"), row, |page| {
+                    page.view(
+                        &format!("fact{i}-l"),
+                        "w-[88px] shrink-0 flex justify-end",
+                        |page| {
+                            page.text(&format!("fact{i}-n"), name, "text-xs font-semibold text-fg");
+                        },
+                    );
+                    let class = "flex-1 min-w-0 text-xs text-fg-muted";
+                    page.text(&format!("fact{i}-v"), fact, class);
+                });
+            }
+        });
         page.view("gap3", "h-3 shrink-0", |_| ());
         let props = [val("label", "More Info…"), val("size", "sm")];
         page.put("button", "more", &props);

@@ -371,16 +371,17 @@ impl View {
         let id = |part: &str| format!("{}-say{part}", self.prefix);
         let root = place::root_of(&question.place).unwrap_or(question.place.clone());
         let title = format!("Unlock “{}”", shorten(&crate::view::name_of(&root), 40));
-        let height = 134 + 40 * fields.len();
         let mut window = vec![
             val("title", &*title),
             flag("sheet"),
             flag("modal"),
             flag("unlisted"),
             val("width", "408"),
-            val("height", height.to_string()),
+            flag("fit-height"),
         ];
         let parent = self.settings.window.as_deref();
+        // Without one, it is a window of its own, and only a fixed one is as high as what is in it.
+        byo_kit::page::flag_if(&mut window, "fixed", parent.is_none());
         window.extend(parent.map(|p| val("parent", p)));
         let body = [
             val(
@@ -394,22 +395,26 @@ impl View {
                 let icon = page.icons.of_mount(&root);
                 page.named(&id("-icon"), &icon, 48, "");
                 page.view(&id("-form"), "flex-1 min-w-0 flex-col gap-2", |page| {
-                    let class = "w-full text-base font-semibold text-fg break-words";
-                    page.text(&id("-title"), &title, class);
-                    let class = "w-full text-sm text-fg-muted break-words";
-                    page.text(&id("-text"), &question.text, class);
-                    for (i, (name, label)) in fields.iter().enumerate() {
-                        let mut props = vec![
-                            val("placeholder", *label),
-                            val("events", "input,change"),
-                            val("spelling", "off"),
-                            val("class", "w-full shrink-0"),
-                        ];
-                        byo_kit::page::flag_if(&mut props, "autofocus", i == 0);
-                        props.extend((*name == "password").then(|| val("purpose", "password")));
-                        page.put("text-field", &id(&format!("-{name}")), &props);
-                    }
-                    page.view(&id("-space"), "flex-1", |_| ());
+                    // What has the focus isn't cut off.
+                    let outside = "flex-1 min-h-0 -mx-1 -my-1";
+                    let inside = "flex-col gap-2 px-1 py-1";
+                    page.scroll_fit(&id("-all"), outside, inside, |page| {
+                        let class = "w-full text-base font-semibold text-fg break-words";
+                        page.text(&id("-title"), &title, class);
+                        let class = "w-full text-sm text-fg-muted break-words";
+                        page.text(&id("-text"), &question.text, class);
+                        for (i, (name, label)) in fields.iter().enumerate() {
+                            let mut props = vec![
+                                val("placeholder", *label),
+                                val("events", "input,change"),
+                                val("spelling", "off"),
+                                val("class", "w-full shrink-0"),
+                            ];
+                            byo_kit::page::flag_if(&mut props, "autofocus", i == 0);
+                            props.extend((*name == "password").then(|| val("purpose", "password")));
+                            page.put("text-field", &id(&format!("-{name}")), &props);
+                        }
+                    });
                     let class = "w-full shrink-0 flex-row justify-end gap-buttons";
                     page.view(&id("-buttons"), class, |page| {
                         for (name, label, variant) in

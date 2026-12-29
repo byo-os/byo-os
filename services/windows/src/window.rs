@@ -240,8 +240,10 @@ pub struct Window {
     pub wants_fit: bool,
     /// How high that is, once the compositor has said so
     pub fit: Option<f64>,
-    /// Until then, it is new, and nobody should see the height change.
+    /// Until then, it is new, and nobody sees it.
     pub settles: Option<Instant>,
+    /// How high its content is laid out meanwhile: as high as it can get, so nothing needs a scroll bar yet
+    pub tall: Option<f64>,
     /// The size that the app wanted, as long as the theme decides what becomes of that
     pub usual: Option<Size>,
     /// What it has become
@@ -424,6 +426,7 @@ impl Window {
             wants_fit: false,
             fit: None,
             settles: None,
+            tall: None,
             usual: None,
             followed: None,
             pushed: None,
@@ -1026,7 +1029,12 @@ impl Window {
         } else {
             ""
         };
-        format!("absolute {shown} {} {look}{cut}", self.rounded())
+        // It comes out as soon as it is known how high it is.
+        let waits = match self.is_sheet() && self.settles.is_some() {
+            true => " emerge-0",
+            false => "",
+        };
+        format!("absolute {shown} {} {look}{cut}{waits}", self.rounded())
     }
 
     /// It has a frame around it, instead of a shadow and lines.
@@ -1298,7 +1306,8 @@ impl Window {
     /// What a sheet comes out of is above it, and casts a shadow.
     fn shade_props(&self) -> [Prop; 3] {
         let moves = self.growing("opacity 350ms ease-in-out", &["width"]);
-        let shadow = match self.has_frame() {
+        // While it waits, nothing of it is out yet.
+        let shadow = match self.has_frame() || self.settles.is_some() {
             true => "none",
             false => "0 1px 5px rgba(0,0,0,0.35)",
         };
@@ -1377,7 +1386,8 @@ impl Window {
             return Ok(());
         }
         // We have chosen the height, and not the app, so nothing else draws it.
-        let size = [length("width", self.size.w), length("height", self.size.h)];
+        let height = self.content_height();
+        let size = [length("width", self.size.w), length("height", height)];
         em.patch("view", &format!("{}-content", self.prefix), &size)
     }
 
@@ -1600,7 +1610,7 @@ impl Window {
             true => vec![
                 length("top", 0.0),
                 length("width", self.size.w),
-                length("height", self.size.h),
+                length("height", self.content_height()),
             ],
             false => vec![length("top", bar)],
         };

@@ -1125,6 +1125,7 @@ fn keys_for_tiles() {
         ));
         t.window("a").mode.name()
     };
+    t.send("+key-bindings settings:keys style=mac");
     assert_eq!(press(&mut t, "ArrowLeft", "ArrowLeft"), "left");
     assert_eq!(press(&mut t, "ArrowUp", "ArrowUp"), "top-left");
     assert_eq!(press(&mut t, "ArrowRight", "ArrowRight"), "top-right");
@@ -1132,6 +1133,11 @@ fn keys_for_tiles() {
     assert_eq!(press(&mut t, "g", "KeyG"), "right-third");
     assert_eq!(press(&mut t, "Enter", "Enter"), "maximized");
     assert_eq!(press(&mut t, "ArrowDown", "ArrowDown"), "floating");
+    // Without a Command key, these are for menus of apps, such as Ctrl+Alt+F for full screen.
+    t.send("+key-bindings settings:keys style=pc");
+    assert_eq!(press(&mut t, "f", "KeyF"), "floating");
+    t.send("!keydown 0 app_-a-root key=f code=KeyF mod-meta mod-alt seat=c:s");
+    assert_eq!(t.window("a").mode.name(), "center-third");
     has(
         &t.send(".tile app:a to=left-two-thirds"),
         "mode=left-two-thirds",

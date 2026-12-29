@@ -34,6 +34,8 @@ To choose what the button does, open “Maximize button” in [Appearance](byo-s
 | ⌃⌥C | Center |
 | ⌃⌥⌫ | The previous size |
 
+If your shortcuts use Ctrl instead of ⌘, press Alt and Super for these instead of ⌃⌥.
+
 ## Use the icon of a file in the title
 
 The title of a window about a file or folder has its icon.

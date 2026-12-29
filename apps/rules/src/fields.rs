@@ -363,7 +363,7 @@ impl Form {
 }
 
 /// Cancel, and what the form is for. It is at the bottom.
-pub fn foot(ok: &'static str) -> Part {
+fn foot(ok: &'static str) -> Part {
     Part::new("view", "sheet-foot", |id, page| {
         let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons pt-3";
         page.view(id, class, |page| {
@@ -381,7 +381,7 @@ pub fn window(title: &str, page: &mut Page) {
         val("title", title),
         val("parent", "w"),
         val("width", "528"),
-        val("height", "488"),
+        flag("fit-height"),
         flag("sheet"),
         flag("modal"),
     ];
@@ -393,12 +393,19 @@ pub fn window(title: &str, page: &mut Page) {
             val("events", "keydown"),
             flag("focusable"),
         ];
-        page.put_with("view", "sheet-body", &body, |page| {
-            let class = "w-full flex-1 min-h-0";
-            page.scroll("sheet-rows", class, "flex-col gap-3", |_| ());
-            page.view("sheet-bottom", "w-full shrink-0 flex-col", |_| ());
+        page.put("view", "sheet-body", &body);
+    });
+}
+
+/// What is in it: the rows, and below them the buttons, which don't scroll. `ok` is what the form is for.
+pub fn body(rows: Vec<Part>, ok: &'static str) -> Vec<Part> {
+    let rows = Part::new("scroll-view", "sheet-rows-scroll", |_, page| {
+        let class = "w-full flex-1 min-h-0";
+        page.scroll_fit("sheet-rows", class, "flex-col gap-3", |page| {
+            rows.into_iter().for_each(|row| row.draw(page));
         });
     });
+    vec![rows, foot(ok)]
 }
 
 #[cfg(test)]

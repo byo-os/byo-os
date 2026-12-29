@@ -333,8 +333,13 @@ impl App {
         self.holds = None;
         self.draft = self.saved.custom;
         self.sheet = Some(sheet);
-        self.page(|page| draw::open(self, sheet, page));
-        self.draw_sizes();
+        // All at once, as the window is as high as what is in it.
+        let mut page = Page::new(());
+        draw::open(self, sheet, &mut page);
+        if sheet == Sheet::Custom {
+            draw::custom(self, &mut page);
+        }
+        page.send(&self.out);
         self.draw();
     }
 

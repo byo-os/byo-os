@@ -6,7 +6,7 @@
 
 use byo::Prop;
 
-use crate::out::{flag, val};
+use crate::out::val;
 use crate::page::{self, Page};
 use crate::props::get;
 
@@ -17,7 +17,7 @@ const YES: &str = "consent-yes";
 const NO: &str = "consent-no";
 const MORE: &str = "consent-more";
 
-const WIDTH: usize = 440;
+const WIDTH: u32 = 440;
 
 pub struct Question<'a> {
     pub app: &'a str,
@@ -59,36 +59,28 @@ impl Question<'_> {
     }
 
     pub fn draw<I>(&self, page: &mut Page<I>) {
-        let window = [
-            val("title", self.title),
-            val("app-id", self.app),
-            val("parent", "w"),
-            val("width", WIDTH.to_string()),
-            val("height", self.height().to_string()),
-            flag("fixed"),
-            flag("sheet"),
-            flag("modal"),
-        ];
-        let body = [
-            val("class", page::SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
+        let sheet = page::Sheet {
+            id: SHEET,
+            is_fixed: true,
             // Another program can't answer for them.
-            flag("only-people"),
-        ];
-        page.put_with("app-window", SHEET, &window, |page| {
-            page.put_with("view", BODY, &body, |page| {
-                page.text("consent-title", self.title, page::SHEET_TITLE);
+            only_people: true,
+            ..page::Sheet::new(self.app, self.title, WIDTH)
+        };
+        sheet.window(page, |page| {
+            page.text("consent-title", self.title, page::SHEET_TITLE);
+            page.middle("consent-middle", |page| {
                 page.text("consent-text", self.text, "text-sm text-fg w-full");
                 let class = "text-xs text-fg-muted w-full";
                 let once = "You’re only asked once. You can change this in Settings.";
                 page.text("consent-once", once, class);
-                if self.shows_more {
-                    page.text("consent-all", self.more, class);
-                }
-                page.view("consent-space", "flex-1", |_| ());
-                self.buttons(page);
+                // It stays there, as what isn't mentioned when it is drawn again would.
+                let (more, class) = match self.shows_more {
+                    true => (self.more, class),
+                    false => ("", "hidden"),
+                };
+                page.text("consent-all", more, class);
             });
+            self.buttons(page);
         });
     }
 
@@ -106,16 +98,6 @@ impl Question<'_> {
             let props = [val("label", self.yes), val("variant", "primary")];
             page.put("button", YES, &props);
         });
-    }
-
-    fn height(&self) -> usize {
-        // About as many letters fit into a line.
-        let lines = |text: &str, most: usize| text.chars().count().div_ceil(most);
-        let more = match self.shows_more {
-            true => 8 + 16 * lines(self.more, 58),
-            false => 0,
-        };
-        148 + 20 * lines(self.text, 52) + more
     }
 }
 
@@ -138,9 +120,7 @@ mod tests {
         let text = String::from_utf8(page.commands).unwrap();
         assert!(text.contains("only-people"), "{text}");
         assert!(!text.contains("Later searches"), "{text}");
-        let low = question.height();
         question.shows_more = true;
-        assert!(question.height() > low);
         let mut page = Page::new(());
         question.draw(&mut page);
         let text = String::from_utf8(page.commands).unwrap();

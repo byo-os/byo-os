@@ -70,7 +70,6 @@ pub struct Places {
     bottom: Parts,
     titles: Parts,
     pub sheet: Parts,
-    pub foot: Parts,
 }
 
 pub fn window(page: &mut Page) {
@@ -132,15 +131,13 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.titles.update_in("menu", "bar", parts, page);
     if let Some(form) = &app.form {
         let rows = rule_form(app, form);
-        app.parts.sheet.update("sheet-rows", rows, page);
         let ok = if form.at.is_some() { "Save" } else { "Add" };
-        let foot = vec![crate::fields::foot(ok)];
-        app.parts.foot.update("sheet-bottom", foot, page);
+        let parts = crate::fields::body(rows, ok);
+        app.parts.sheet.update("sheet-body", parts, page);
     } else if let Some(add) = &app.network.add {
         let rows = network_draw::form(app, add);
-        app.parts.sheet.update("sheet-rows", rows, page);
-        let foot = vec![crate::fields::foot("Allow")];
-        app.parts.foot.update("sheet-bottom", foot, page);
+        let parts = crate::fields::body(rows, "Allow");
+        app.parts.sheet.update("sheet-body", parts, page);
     }
 }
 

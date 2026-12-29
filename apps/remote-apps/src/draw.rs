@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::linked::Device;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::page::{Page, Part, Parts, Sheet, flag_if};
 use byo_kit::{form, split};
 
 use super::{APP, App, Computer, Entry, Running};
@@ -409,50 +409,34 @@ fn apps(computer: &Computer, entries: &[Entry]) -> Part {
 
 /// `devices` are those of others that would let us in.
 pub fn adding(devices: &[Device], page: &mut Page) {
-    let more = match devices.len() {
-        0 => 0,
-        count => 60 + 48 * count.min(MOST_DEVICES),
+    let sheet = Sheet {
+        id: "add",
+        is_fixed: true,
+        ..Sheet::new(APP, "Add Computer", 440)
     };
-    let window = [
-        val("title", "Add Computer"),
-        val("app-id", APP),
-        val("parent", "w"),
-        val("width", "440"),
-        val("height", (308 + more).to_string()),
-        flag("fixed"),
-        flag("sheet"),
-        flag("modal"),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "add", &window, |page| {
-        page.put_with("view", "add-body", &body, |page| {
-            page.text("add-title", "Add Computer", byo_kit::page::SHEET_TITLE);
-            page.put_with("form-group", "add-form", &[], |page| {
-                field("address", "Address", "ana@office.example.com", page);
-                field("name", "Name", "Optional", page);
-                field("port", "Port", "Default", page);
-            });
-            if !devices.is_empty() {
-                form::card("add-devices", "Devices of other people", page, |page| {
-                    for (i, device) in devices.iter().take(MOST_DEVICES).enumerate() {
-                        let row = format!("add-device-row-{i}");
-                        form::row(&row, &device.name, "", page, |page| {
-                            button(&format!("add-device-{i}"), "Add", "", "sm", page);
-                        });
-                    }
-                });
-            }
-            page.view("add-notes", "w-full flex-1 min-h-0 flex-col", |_| ());
-            page.view(
-                "add-row",
-                "w-full shrink-0 flex-row items-center justify-end gap-buttons",
-                |page| {
-                    page.put("button", "add-no", &[val("label", "Cancel")]);
-                    let props = [val("label", "Add"), val("variant", "primary")];
-                    page.put("button", "add-yes", &props);
-                },
-            );
+    let content = |page: &mut Page| {
+        page.put_with("form-group", "add-form", &[], |page| {
+            field("address", "Address", "ana@office.example.com", page);
+            field("name", "Name", "Optional", page);
+            field("port", "Port", "Default", page);
         });
+        if !devices.is_empty() {
+            form::card("add-devices", "Devices of other people", page, |page| {
+                for (i, device) in devices.iter().take(MOST_DEVICES).enumerate() {
+                    let row = format!("add-device-row-{i}");
+                    form::row(&row, &device.name, "", page, |page| {
+                        button(&format!("add-device-{i}"), "Add", "", "sm", page);
+                    });
+                }
+            });
+        }
+        // Nothing is in it until something went wrong, so it has no gap of its own.
+        page.view("add-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
+    };
+    sheet.draw(page, content, |page| {
+        page.put("button", "add-no", &[val("label", "Cancel")]);
+        let props = [val("label", "Add"), val("variant", "primary")];
+        page.put("button", "add-yes", &props);
     });
 }
 
@@ -472,8 +456,12 @@ fn field(name: &str, label: &str, placeholder: &str, page: &mut Page) {
 /// Why it couldn't be added
 pub fn adding_note(app: &App, page: &mut Page) {
     let note = app.adding.as_deref().unwrap_or_default();
+    let class = match note.is_empty() {
+        true => "hidden",
+        false => "text-sm text-danger w-full pt-3",
+    };
     page.patch_with("view", "add-notes", |page| {
-        page.text("add-note", note, "text-sm text-danger w-full");
+        page.text("add-note", note, class);
     });
 }
 
@@ -485,7 +473,7 @@ pub fn log(details: &str, page: &mut Page) {
         val("app-id", APP),
         val("parent", "w"),
         val("width", "560"),
-        val("height", "400"),
+        flag("fit-height"),
         flag("sheet"),
         flag("modal"),
     ];
@@ -494,8 +482,8 @@ pub fn log(details: &str, page: &mut Page) {
         page.put_with("view", "log-body", &body, |page| {
             let class = byo_kit::page::SHEET_TITLE;
             page.text("log-title", "Installing the Helper", class);
-            let outside = "w-full flex-1 min-h-0 bg-raised rounded border border-line-faint";
-            page.scroll("log-lines", outside, "flex-col p-2", |page| {
+            let outside = "w-full flex-1 min-h-[120px] bg-raised rounded border border-line-faint";
+            page.scroll_fit("log-lines", outside, "flex-col p-2", |page| {
                 // It has several lines, so it can't be a `text` of the page, which has none.
                 let text = [
                     val("content", details),

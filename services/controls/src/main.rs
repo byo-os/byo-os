@@ -960,7 +960,7 @@ impl StdinHandler {
             let view = self.daemon.resolve(&format!("{prefix}-viewport"));
             let view = view.map(str::to_owned);
             ack_only(&mut self.stdout, "fire", seq)?;
-            return view.map_or(Ok(()), |view| self.take_bars_away(&view));
+            return view.map_or(Ok(()), |view| self.settle_bars(&view));
         }
         // Timer IDs follow the convention: {scrollbar_prefix}-fade
         let scrollbar_prefix = match id.strip_suffix("-fade") {

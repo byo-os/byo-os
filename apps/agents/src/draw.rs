@@ -5,7 +5,7 @@ use std::collections::{BTreeSet, HashMap};
 use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::out::{Image, flag, val};
-use byo_kit::page::{Page, Part, Parts, flag_if};
+use byo_kit::page::{Page, Part, Parts, flag_if, middle};
 use byo_kit::props::number;
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
@@ -736,14 +736,15 @@ fn sheet(app: &mut App, page: &mut Page) {
     let Some(sheet) = &app.sheet else {
         return;
     };
-    let (title, size, focus) = match sheet {
-        Sheet::New { .. } => ("New Session", (460, 360), "new-folder"),
-        Sheet::SignIn { .. } => ("Sign In", (460, 420), "sheet-body"),
-        Sheet::Terminal { .. } => ("Sign In", (720, 520), "term-login"),
-        Sheet::Add { .. } => ("Add Agent", (460, 420), "add-name"),
-        Sheet::Registry { .. } => ("Add from Registry", (520, 540), "reg-find"),
-        Sheet::Agents => ("Agents", (460, 460), "sheet-body"),
-        Sheet::Address(_) => ("Open Link", (460, 260), "sheet-body"),
+    // Those without a height are as high as what is in them.
+    let (title, width, height, focus) = match sheet {
+        Sheet::New { .. } => ("New Session", 460, None, "new-folder"),
+        Sheet::SignIn { .. } => ("Sign In", 460, None, "sheet-body"),
+        Sheet::Terminal { .. } => ("Sign In", 720, Some(520), "term-login"),
+        Sheet::Add { .. } => ("Add Agent", 460, None, "add-name"),
+        Sheet::Registry { .. } => ("Add from Registry", 520, Some(540), "reg-find"),
+        Sheet::Agents => ("Agents", 460, None, "sheet-body"),
+        Sheet::Address(_) => ("Open Link", 460, None, "sheet-body"),
     };
     let is_first = app.view.has_sheet.is_none();
     if is_first {
@@ -753,8 +754,11 @@ fn sheet(app: &mut App, page: &mut Page) {
             val("parent", "w"),
             flag("sheet"),
             flag("modal"),
-            val("width", size.0.to_string()),
-            val("height", size.1.to_string()),
+            val("width", width.to_string()),
+            match height {
+                Some(height) => val("height", height.to_string()),
+                None => flag("fit-height"),
+            },
         ];
         page.put_with("app-window", "sheet", &window, |page| {
             let body = byo_kit::page::sheet("keydown");
@@ -885,14 +889,13 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str, has_info: bool) 
             }
         }
     }
-    all.push(space());
     let yes = if way.is_some() { "primary" } else { "" };
-    all.push(buttons(&[
+    let buttons = buttons(&[
         ("add", "Add Agent…", "ghost"),
         ("no", "Cancel", "default"),
         ("yes", "Start", yes),
-    ]));
-    all
+    ]);
+    vec![middle("sheet-middle", all), buttons]
 }
 
 fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<Part> {
@@ -925,8 +928,8 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
                 "This agent doesn’t say how to sign in. Run it once in a terminal to sign in.";
             all.push(text("sheet-none", note, NOTE));
         }
-        all.push(Part::new("scroll-view", "ways-scroll", |_, page| {
-            page.scroll("ways", SCROLLED, "flex-col gap-3 px-dialog", |page| {
+        all.push(Part::new("view", "ways", |id, page| {
+            page.view(id, "w-full shrink-0 flex-col gap-3", |page| {
                 for (i, method) in methods.iter().enumerate() {
                     way_to_sign_in(i, method, page);
                 }
@@ -934,9 +937,8 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
         }));
     }
     all.extend(error_text(error));
-    all.push(space());
-    all.push(buttons(&[("no", "Cancel", "default")]));
-    all
+    let buttons = buttons(&[("no", "Cancel", "default")]);
+    vec![middle("sheet-middle", all), buttons]
 }
 
 fn way_to_sign_in(i: usize, method: &crate::news::Method, page: &mut Page) {
@@ -1020,13 +1022,12 @@ fn add_sheet(error: &str) -> Vec<Part> {
         ),
     ];
     all.extend(error_text(error));
-    all.push(space());
-    all.push(buttons(&[
+    let buttons = buttons(&[
         ("registry", "From Registry…", "ghost"),
         ("no", "Cancel", "default"),
         ("yes", "Add", "primary"),
-    ]));
-    all
+    ]);
+    vec![middle("sheet-middle", all), buttons]
 }
 
 /// Those that fit to what someone looks for
@@ -1111,7 +1112,7 @@ const SCROLLED: &str = "flex-1 min-h-0 -mx-dialog";
 
 fn agents_sheet(app: &App) -> Vec<Part> {
     let list = Part::new("scroll-view", "agents-scroll", |_, page| {
-        page.scroll("agents", SCROLLED, "flex-col gap-3 px-dialog", |page| {
+        page.scroll_fit("agents", SCROLLED, "flex-col gap-3 px-dialog", |page| {
             for (i, agent) in app.agents.iter().enumerate() {
                 let id = format!("agent-{i}");
                 let class = "w-full shrink-0 flex-row items-center gap-3";
@@ -1164,7 +1165,7 @@ fn address_sheet(address: &str) -> Vec<Part> {
         false => "This link was written by the agent. It isn’t a website, so you can only copy it:",
     };
     let all = Part::new("scroll-view", "address-scroll", |_, page| {
-        page.scroll("address", SCROLLED, "flex-col px-dialog", |page| {
+        page.scroll_fit("address", SCROLLED, "flex-col px-dialog", |page| {
             let props = [val("content", words::reveal(address)), val("class", MONO)];
             page.put("text", "address-text", &props);
         });

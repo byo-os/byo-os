@@ -411,41 +411,6 @@ fn menus(app: &App) -> Vec<Part> {
 
 // Sheets
 
-fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mut Page)) {
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", size.0.to_string()),
-        val("height", size.1.to_string()),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        let body = [
-            class(byo_kit::page::SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
-        page.put_with("view", "sheet-body", &body, |page| {
-            let look = byo_kit::page::SHEET_TITLE;
-            page.text("sheet-title", title, look);
-            inside(page);
-        });
-    });
-    page.focus("sheet-body", "");
-}
-
-fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
-    let look = "w-full shrink-0 flex-row justify-end gap-buttons";
-    page.view("sheet-buttons", look, |page| {
-        for (name, label, variant) in all {
-            let props = [val("label", *label), val("variant", *variant)];
-            page.put("button", &format!("sheet-{name}"), &props);
-        }
-    });
-}
-
 pub fn open(app: &App, sheet: Sheet, page: &mut Page) {
     match sheet {
         Sheet::Again => again(app, page),
@@ -578,14 +543,16 @@ const HELP: [&str; 6] = [
 ];
 
 fn help(page: &mut Page) {
-    sheet("How to Play", (480, 440), page, |page| {
-        let look = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-        page.view("help-text", look, |page| {
-            for (i, line) in HELP.iter().enumerate() {
-                let look = "text-sm text-fg w-full break-words shrink-0";
-                page.text(&format!("help-{i}"), line, look);
-            }
-        });
-        buttons(&[("no", "Done", "primary")], page);
+    let content = |page: &mut Page| {
+        for (i, line) in HELP.iter().enumerate() {
+            let look = "text-sm text-fg w-full break-words shrink-0";
+            page.text(&format!("help-{i}"), line, look);
+        }
+    };
+    let sheet = byo_kit::page::Sheet::new(APP, "How to Play", 480);
+    sheet.draw(page, content, |page| {
+        let done = [val("label", "Done"), val("variant", "primary")];
+        page.put("button", "sheet-no", &done);
     });
+    page.focus("sheet-body", "");
 }

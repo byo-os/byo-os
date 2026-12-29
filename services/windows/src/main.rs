@@ -800,6 +800,12 @@ impl Daemon {
                 self.see_whether_inside(id, size);
             }
         }
+        self.lay_out_tall(id);
+        let window = self.windows.get_mut(id).expect("just added");
+        if window.waits_for_fit() && size.is_some_and(|size| size.w == window.size.w) {
+            // The app doesn't have to know a height that is only there until the right one is known.
+            (size, window.limit) = (None, None);
+        }
         if was_restored {
             // Those that come back get into their old order.
             let windows = &self.windows;
@@ -1702,14 +1708,19 @@ impl Daemon {
                 return Ok(true);
             }
         }
-        let for_arrows = meta || (ctrl && alt);
+        // Menus of apps have shortcuts with these, too, but those are ⌥⌘ on a Mac and Ctrl+Alt elsewhere.
+        let for_tiles = match self.keys {
+            KeyStyle::Mac => ctrl && alt && !meta,
+            _ => meta && alt && !ctrl,
+        };
+        let for_arrows = meta || for_tiles;
         match key {
             "F4" if alt => self.emit("close", id, &[])?,
             _ if for_arrows && key.starts_with("Arrow") => {
                 let mode = self.windows.get(id).map(|w| w.mode).unwrap_or_default();
                 self.set_mode(id, towards(mode, key))?;
             }
-            _ if ctrl && alt && !meta => {
+            _ if for_tiles => {
                 let Some(mode) = by_key(prop(props, "code").unwrap_or_default()) else {
                     return Ok(false);
                 };

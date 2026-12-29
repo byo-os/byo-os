@@ -5,7 +5,7 @@ use byo_kit::alert::Alert;
 use byo_kit::empty::Empty;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::page::{BUTTONS, Page, Part, Sheet, cut, flag_if, middle};
 
 use crate::computers::{Computer, Kind};
 use crate::fit::Mode;
@@ -325,20 +325,8 @@ pub fn sheet(draft: &Draft, page: &mut Page) {
     } else {
         "Edit Computer"
     };
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "480"),
-        val("height", "470"),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put_with("view", "sheet-body", &body, |page| {
-            page.text("sheet-title", title, byo_kit::page::SHEET_TITLE);
-        });
+    Sheet::new(APP, title, 480).window(page, |page| {
+        page.text("sheet-title", title, byo_kit::page::SHEET_TITLE);
     });
 }
 
@@ -408,9 +396,8 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
             page.text(id, &draft.problem, "text-sm text-danger w-full shrink-0");
         }));
     }
-    all.push(Part::new("view", "sheet-buttons", |id, page| {
-        let class = "w-full shrink-0 flex-row justify-end gap-buttons mt-auto";
-        page.view(id, class, |page| {
+    let buttons = Part::new("view", "sheet-buttons", |id, page| {
+        page.view(id, BUTTONS, |page| {
             page.put("button", "sheet-cancel", &[val("label", "Cancel")]);
             let label = if computer.id.is_empty() {
                 "Add"
@@ -420,8 +407,8 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
             let props = [val("label", label), val("variant", "primary")];
             page.put("button", "sheet-save", &props);
         });
-    }));
-    all
+    });
+    vec![middle("sheet-middle", all), buttons]
 }
 
 pub fn remove(name: &str, page: &mut Page) {

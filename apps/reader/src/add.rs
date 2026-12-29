@@ -48,8 +48,8 @@ impl Adding {
             val("app-id", APP),
             val("parent", "w"),
             val("width", "440"),
-            val("height", "480"),
             flag("fixed"),
+            flag("fit-height"),
             flag("sheet"),
             flag("modal"),
         ];
@@ -79,7 +79,7 @@ impl Adding {
                 page.text("add-note", note, &format!("text-xs w-full {class}"));
                 let class = "flex-1 min-h-0 -mx-dialog";
                 let inside = "flex-col px-dialog pt-1";
-                page.scroll("add-list", class, inside, |page| self.rows(page));
+                page.scroll_fit("add-list", class, inside, |page| self.rows(page));
                 page.view(
                     "add-row",
                     "w-full shrink-0 flex-row items-center justify-end gap-buttons",

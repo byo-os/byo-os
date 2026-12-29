@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::device;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::page::{Page, Part, Sheet, flag_if};
 
 use crate::perf::cores_item;
 use crate::power::describe_watts;
@@ -480,23 +480,6 @@ pub fn status(manager: &Manager) -> String {
     parts.join("  ·  ")
 }
 
-/// A dialog that hangs below the toolbar
-fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mut Page)) {
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", size.0.to_string()),
-        val("height", size.1.to_string()),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        let body = byo_kit::page::sheet("keydown");
-        page.put_with("view", "sheet-body", &body, inside);
-    });
-}
-
 /// Ask before something ends.
 pub fn ask(names: &[String], force: bool, has_system: bool, page: &mut Page) {
     let what = match names {
@@ -557,12 +540,8 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         ("Command", describe_command(&details.command)),
         ("Working folder", details.folder.clone()),
     ];
-    sheet(&details.name, (520, 440), page, |page| {
-        let class = byo_kit::page::SHEET_TITLE;
-        page.text("sheet-title", &details.name, class);
-        // It goes over the padding of the sheet, so that its bar is at the edge.
-        let class = "flex-1 min-h-0 -mx-dialog";
-        page.scroll("sheet-rows", class, "flex-col gap-2 px-dialog", |page| {
+    let content = |page: &mut Page| {
+        page.view("sheet-rows", "w-full shrink-0 flex-col gap-2", |page| {
             for (i, (label, value)) in rows.iter().filter(|(_, v)| !v.is_empty()).enumerate() {
                 let id = format!("fact-{i}");
                 page.view(&id, "w-full shrink-0 flex-row gap-3", |page| {
@@ -573,11 +552,10 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
                 });
             }
         });
-        let class = "w-full shrink-0 flex-row justify-end";
-        page.view("sheet-buttons", class, |page| {
-            let props = [val("label", "Done"), val("variant", "primary")];
-            page.put("button", "sheet-done", &props);
-        });
+    };
+    Sheet::new(APP, &details.name, 520).draw(page, content, |page| {
+        let props = [val("label", "Done"), val("variant", "primary")];
+        page.put("button", "sheet-done", &props);
     });
 }
 

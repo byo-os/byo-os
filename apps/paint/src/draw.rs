@@ -3,7 +3,7 @@
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::page::{BUTTONS, Page, Part, Sheet, flag_if, middle};
 use byo_kit::share;
 
 use crate::board::Writing;
@@ -190,11 +190,11 @@ pub fn all(n: u64, window: &mut Window, common: &Common, page: &mut Page) {
         .colors
         .update(&format!("colors{n}"), parts, page);
     if window.sizing.is_some() {
-        let parts = sheet_rows(window);
+        let parts = sheet_parts(window);
         window
             .shown
             .sheet
-            .update(&format!("size{n}-rows"), parts, page);
+            .update(&format!("size{n}-body"), parts, page);
     }
     paper(n, window, common.tools, page);
 }
@@ -939,36 +939,41 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
 
 /// The sheet for another size
 pub fn sheet(n: u64, sizing: &Sizing, page: &mut Page) {
-    let (title, action, height) = match sizing.is_canvas {
-        true => ("Canvas Size", "Change", 210),
-        false => ("Resize Image", "Resize", 250),
+    let title = match sizing.is_canvas {
+        true => "Canvas Size",
+        false => "Resize Image",
     };
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", format!("w{n}")),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "300"),
-        val("height", height.to_string()),
-    ];
-    page.put_with("app-window", &format!("size{n}"), &window, |page| {
-        let body = [val("class", byo_kit::page::SHEET), val("events", "keydown")];
-        page.put_with("view", &format!("size{n}-body"), &body, |page| {
-            let class = byo_kit::page::SHEET_TITLE;
-            page.text(&format!("size{n}-title"), title, class);
-            let class = "w-full flex-1 min-h-0 flex-col gap-3";
-            page.view(&format!("size{n}-rows"), class, |_| ());
-            let class = "w-full shrink-0 flex-row justify-end gap-buttons";
-            page.view(&format!("size{n}-buttons"), class, |page| {
-                let no = [val("label", "Cancel")];
-                page.put("button", &format!("size{n}-no"), &no);
-                let yes = [val("label", action), val("variant", "primary")];
-                page.put("button", &format!("size{n}-yes"), &yes);
-            });
+    let (id, parent) = (format!("size{n}"), format!("w{n}"));
+    let sheet = Sheet {
+        id: &id,
+        parent: &parent,
+        ..Sheet::new(APP, title, 300)
+    };
+    sheet.window(page, |page| {
+        page.text(&format!("{id}-title"), title, byo_kit::page::SHEET_TITLE);
+    });
+    page.focus(&format!("{id}-width"), "");
+}
+
+/// What is below its title
+fn sheet_parts(window: &Window) -> Vec<Part> {
+    let n = window.number;
+    let action = match window.sizing.as_ref().is_some_and(|s| s.is_canvas) {
+        true => "Change",
+        false => "Resize",
+    };
+    let buttons = Part::new("view", format!("size{n}-buttons"), |id, page| {
+        page.view(id, BUTTONS, |page| {
+            let no = [val("label", "Cancel")];
+            page.put("button", &format!("size{n}-no"), &no);
+            let yes = [val("label", action), val("variant", "primary")];
+            page.put("button", &format!("size{n}-yes"), &yes);
         });
     });
-    page.focus(&format!("size{n}-width"), "");
+    vec![
+        middle(&format!("size{n}-rows"), sheet_rows(window)),
+        buttons,
+    ]
 }
 
 fn sheet_rows(window: &Window) -> Vec<Part> {

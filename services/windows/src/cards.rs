@@ -1205,6 +1205,14 @@ impl Daemon {
         let mut shift = base.follow(from, frame);
         shift.y += on.y() * base.scale;
         shift.is_direct |= on.held.is_some();
+        if window.settles.is_some() {
+            // It isn't seen before it is known how high it is.
+            shift.is_direct = true;
+            match on.place.is_middle {
+                true => (shift.opacity, shift.scale) = (0.0, 0.95 * shift.scale),
+                false => shift.y += on.place.height() * base.scale,
+            }
+        }
         shift.is_lifted = false;
         let (a, b) = (from.center(), frame.center());
         let speed = base.speed.map(|speed| Speed {

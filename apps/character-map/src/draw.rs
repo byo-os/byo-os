@@ -121,7 +121,7 @@ fn sheet(page: &mut Page) {
         val("title", "Info"),
         val("parent", "w"),
         val("width", "360"),
-        val("height", "600"),
+        flag("fit-height"),
         flag("sheet"),
     ];
     page.put_with("app-window", "details", &window, |page| {
@@ -131,8 +131,8 @@ fn sheet(page: &mut Page) {
             flag("focusable"),
         ];
         page.put_with("view", "details-body", &body, |page| {
-            let inside = "flex-col gap-3 px-4 pt-2 pb-4";
-            page.scroll("about", "w-full flex-1 min-h-0", inside, |_| ());
+            let inside = "flex-col gap-3 px-4 pt-2 pb-safe-offset-4";
+            page.scroll_fit("about", "w-full flex-1 min-h-0", inside, |_| ());
         });
     });
 }

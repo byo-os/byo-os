@@ -53,9 +53,6 @@ const ROWS: [(&str, &[&str]); 11] = [
 
 const SHEET: &str = "colors-sheet";
 
-/// How large the sheet is, if there is so much space
-const SIZE: (&str, &str) = ("420", "600");
-
 type Colors = Vec<String>;
 
 /// One of those that people can choose
@@ -430,8 +427,8 @@ fn sheet(draft: &Draft, page: &mut Page) {
         val("parent", "settings"),
         flag("sheet"),
         flag("modal"),
-        val("width", SIZE.0),
-        val("height", SIZE.1),
+        val("width", "420"),
+        flag("fit-height"),
     ];
     page.put_with("app-window", SHEET, &window, |page| {
         let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content \
@@ -446,7 +443,7 @@ fn sheet(draft: &Draft, page: &mut Page) {
             page.view("colors-top", "w-full shrink-0 flex flex-col", |page| {
                 large(&draft.colors, page);
             });
-            page.scroll(
+            page.scroll_fit(
                 "colors-rows",
                 "w-full flex-1 min-h-0",
                 "flex flex-col",

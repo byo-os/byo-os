@@ -121,8 +121,8 @@ impl Dialog {
             val("title", &*title),
             val("app-id", "org.byo.Passwords"),
             val("width", "380"),
-            val("height", self.height().to_string()),
             flag("fixed"),
+            flag("fit-height"),
             flag("modal"),
         ];
         if let Some(parent) = &self.parent {
@@ -144,27 +144,33 @@ impl Dialog {
                 ];
                 page.put("icon", "ask-icon", &icon);
                 page.view("ask-main", "flex-1 min-w-0 flex-col gap-2", |page| {
-                    page.text("ask-title", &title, "text-base font-semibold text-fg");
-                    page.text("ask-note", &note, "text-sm text-fg-muted");
-                    for (i, (field, name)) in self.fields().iter().enumerate() {
-                        let mut props = vec![
-                            val("purpose", "password"),
-                            val("placeholder", *name),
-                            val("class", "w-full"),
-                            val("events", "input,change"),
-                        ];
-                        flag_if(&mut props, "autofocus", i == 0 && !self.is_shown);
-                        flag_if(&mut props, "disabled", self.is_busy);
-                        page.put("text-field", &format!("ask-{field}"), &props);
-                    }
-                    page.view("ask-error-box", "w-full min-h-5", |page| {
-                        let (text, class) = match self.is_busy {
-                            true => ("One moment…", "text-sm text-fg-muted"),
-                            false => (&*self.error, "text-sm text-danger"),
-                        };
-                        page.text("ask-error", text, class);
+                    // What has the focus isn't cut off.
+                    let outside = "flex-1 min-h-0 -mx-1 -my-1";
+                    let inside = "flex-col gap-2 px-1 py-1";
+                    page.scroll_fit("ask-all", outside, inside, |page| {
+                        page.text("ask-title", &title, "text-base font-semibold text-fg");
+                        page.text("ask-note", &note, "text-sm text-fg-muted");
+                        for (i, (field, name)) in self.fields().iter().enumerate() {
+                            let mut props = vec![
+                                val("purpose", "password"),
+                                val("placeholder", *name),
+                                val("class", "w-full"),
+                                val("events", "input,change"),
+                            ];
+                            flag_if(&mut props, "autofocus", i == 0 && !self.is_shown);
+                            flag_if(&mut props, "disabled", self.is_busy);
+                            page.put("text-field", &format!("ask-{field}"), &props);
+                        }
+                        page.view("ask-error-box", "w-full min-h-5", |page| {
+                            let (text, class) = match self.is_busy {
+                                true => ("One moment…", "text-sm text-fg-muted"),
+                                false => (&*self.error, "text-sm text-danger"),
+                            };
+                            page.text("ask-error", text, class);
+                        });
                     });
-                    page.view("ask-row", "flex-row justify-end gap-buttons", |page| {
+                    let class = "shrink-0 flex-row justify-end gap-buttons";
+                    page.view("ask-row", class, |page| {
                         let button = |label: &str, variant: &str| -> Vec<Prop> {
                             vec![val("label", label), val("variant", variant)]
                         };
@@ -177,16 +183,5 @@ impl Dialog {
             });
         });
         self.is_shown = true;
-    }
-
-    fn height(&self) -> u32 {
-        let note = if self.kind == Kind::Create { 56 } else { 36 };
-        // Some need two lines.
-        let error = if self.error.chars().count() > 42 {
-            20
-        } else {
-            0
-        };
-        110 + note + error + 40 * self.fields().len() as u32
     }
 }

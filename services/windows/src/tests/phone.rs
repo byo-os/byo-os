@@ -213,12 +213,21 @@ fn dialogs_come_from_below() {
 fn sheets_as_high_as_what_is_in_them() {
     let mut t = phone();
     t.open("a", OVERLAY);
+    t.later(1000);
     let props = "width=390 height=200 parent=a sheet modal fit-height";
-    has(&t.open("b", props), "events=\"pointerdown,scroll,fit\"");
+    let out = t.open("b", props);
+    has(&out, "events=\"pointerdown,scroll,fit\"");
+    // It is below the screen, and the app doesn't hear how high it is there.
+    has_no(&out, "sheet device=phone width=");
     let place = |t: &Test, name: &str| t.window(name).phone.as_ref().expect("on a phone").place;
+    assert_eq!(place(&t, "b").content.size.h, place(&t, "b").most.h);
+    assert_eq!(t.window("b").shift.y, place(&t, "b").height());
     let out = t.send("!fit 0 app_-b-content width=390 height=300.0");
     has(&out, "sheet device=phone width=390 height=300");
     assert_eq!(place(&t, "b").frame.at.y, 504.0);
+    assert_eq!(t.window("b").shift.y, place(&t, "b").height());
+    t.later(100);
+    assert_eq!(t.window("b").shift.y, 0.0);
     // Whatever the app says
     t.open("b", &props.replace("200", "250"));
     assert_eq!(place(&t, "b").frame.at.y, 504.0);

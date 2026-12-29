@@ -8,7 +8,7 @@ use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::page::{BUTTONS, Page, Part, cut, flag_if, middle};
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
 
@@ -638,24 +638,12 @@ fn chosen_part(plan: &Plan, part: &Piece) -> Part {
 // -- Sheets and questions ------------------------------------------------------
 
 pub fn sheet(kind: &Kind, page: &mut Page) {
-    let (title, height) = match kind {
-        Kind::Erase { volume: None, .. } => ("Erase Disk", "300"),
-        Kind::Erase { .. } => ("Erase Volume", "260"),
-        Kind::Add { .. } => ("Add Partition", "290"),
+    let title = match kind {
+        Kind::Erase { volume: None, .. } => "Erase Disk",
+        Kind::Erase { .. } => "Erase Volume",
+        Kind::Add { .. } => "Add Partition",
     };
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "460"),
-        val("height", height),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put("view", "sheet-body", &body);
-    });
+    byo_kit::page::Sheet::new(APP, title, 460).window(page, |_| ());
 }
 
 /// Which file systems someone can choose
@@ -694,7 +682,7 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     };
-    let mut all = vec![text("sheet-title", &title, byo_kit::page::SHEET_TITLE)];
+    let mut all = Vec::new();
     let formats = formats(app, &sheet.kind, sheet.scheme);
     all.push(Part::new("form-group", "sheet-form", |id, page| {
         form::card(id, "", page, |page| {
@@ -725,24 +713,26 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
             }
         });
     }));
-    let class = "text-xs text-danger w-full flex-1";
-    all.push(text("sheet-problem", &sheet.problem, class));
+    if !sheet.problem.is_empty() {
+        let class = "text-xs text-danger w-full shrink-0";
+        all.push(text("sheet-problem", &sheet.problem, class));
+    }
     // Another question comes after this one.
     let yes = match &sheet.kind {
         Kind::Erase { .. } => "Continue",
         Kind::Add { .. } => "Add",
     };
-    all.push(Part::new("view", "sheet-buttons", |id, page| {
-        page.view(
-            id,
-            "w-full shrink-0 flex-row justify-end gap-buttons",
-            |page| {
-                button("sheet-cancel", "Cancel", "default", true, page);
-                button("sheet-yes", yes, "primary", true, page);
-            },
-        );
-    }));
-    all
+    let buttons = Part::new("view", "sheet-buttons", |id, page| {
+        page.view(id, BUTTONS, |page| {
+            button("sheet-cancel", "Cancel", "default", true, page);
+            button("sheet-yes", yes, "primary", true, page);
+        });
+    });
+    vec![
+        text("sheet-title", &title, byo_kit::page::SHEET_TITLE),
+        middle("sheet-middle", all),
+        buttons,
+    ]
 }
 
 /// Ask something. `problem` is what was wrong with the last answer.

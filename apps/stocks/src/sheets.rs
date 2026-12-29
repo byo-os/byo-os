@@ -4,7 +4,7 @@
 //! source by itself. The answer is only for the computer that was named in the question.
 
 use byo_kit::consent::{self, Question};
-use byo_kit::out::{flag, val};
+use byo_kit::out::val;
 use byo_kit::page::{self, Page};
 
 use super::APP;
@@ -22,8 +22,6 @@ pub const REMOVE: &str = "ask-remove";
 
 /// Where people get a key
 pub const KEYS: &str = "https://www.alphavantage.co/support/#api-key";
-
-const WIDTH: usize = 440;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Sheet {
@@ -111,52 +109,36 @@ impl Sheet {
 }
 
 fn draw_key(page: &mut Page, has_one: bool, note: &str) {
-    let height = 236 + if note.is_empty() { 0 } else { 24 };
-    let window = [
-        val("title", KEY_TITLE),
-        val("app-id", APP),
-        val("parent", "w"),
-        val("width", WIDTH.to_string()),
-        val("height", height.to_string()),
-        flag("fixed"),
-        flag("sheet"),
-        flag("modal"),
-    ];
-    let body = [
-        val("class", page::SHEET),
-        val("events", "keydown"),
-        flag("focusable"),
-    ];
-    page.put_with("app-window", SHEET, &window, |page| {
-        page.put_with("view", BODY, &body, |page| {
-            page.text("ask-title", KEY_TITLE, page::SHEET_TITLE);
-            page.text("ask-text", KEY_TEXT, "text-sm text-fg w-full");
-            let field = [
-                val("placeholder", "Key"),
-                val("aria-label", "Alpha Vantage key"),
-                val("purpose", "password"),
-                val("events", "input,change"),
-                val("class", "w-full"),
-            ];
-            page.put("text-field", FIELD, &field);
-            if !note.is_empty() {
-                page.text("ask-note", note, "text-xs text-danger w-full");
-            }
-            page.text("ask-where", KEY_NOTE, "text-xs text-fg-muted w-full");
-            page.view("ask-space", "flex-1", |_| ());
-            let class = "w-full shrink-0 flex-row items-center gap-buttons";
-            page.view("ask-row", class, |page| {
-                if has_one {
-                    page.put("button", REMOVE, &[val("label", "Remove Key")]);
-                }
-                let get = [val("label", "Get Free Key"), val("variant", "ghost")];
-                page.put("button", GET, &get);
-                page.view("ask-between", "flex-1", |_| ());
-                page.put("button", NO, &[val("label", "Cancel")]);
-                let save = [val("label", "Save"), val("variant", "primary")];
-                page.put("button", YES, &save);
-            });
-        });
+    let sheet = page::Sheet {
+        id: SHEET,
+        is_fixed: true,
+        ..page::Sheet::new(APP, KEY_TITLE, 440)
+    };
+    let content = |page: &mut Page| {
+        page.text("ask-text", KEY_TEXT, "text-sm text-fg w-full");
+        let field = [
+            val("placeholder", "Key"),
+            val("aria-label", "Alpha Vantage key"),
+            val("purpose", "password"),
+            val("events", "input,change"),
+            val("class", "w-full"),
+        ];
+        page.put("text-field", FIELD, &field);
+        if !note.is_empty() {
+            page.text("ask-note", note, "text-xs text-danger w-full");
+        }
+        page.text("ask-where", KEY_NOTE, "text-xs text-fg-muted w-full");
+    };
+    sheet.draw(page, content, |page| {
+        if has_one {
+            page.put("button", REMOVE, &[val("label", "Remove Key")]);
+        }
+        let get = [val("label", "Get Free Key"), val("variant", "ghost")];
+        page.put("button", GET, &get);
+        page.view("ask-between", "flex-1", |_| ());
+        page.put("button", NO, &[val("label", "Cancel")]);
+        let save = [val("label", "Save"), val("variant", "primary")];
+        page.put("button", YES, &save);
     });
 }
 

@@ -76,7 +76,7 @@ or the content has changed:
 ```
 +app-window ask parent=w sheet modal fixed fit-height width=360 height=140 {
   +view ask-body class="w-full h-full flex-col" {
-    +scroll-view ask-all class="flex-1 min-h-0" { … }
+    +scroll-view ask-all fits class="flex-1 min-h-0" { … }
     +view ask-buttons class="w-full shrink-0 flex-row justify-end" { … }
   }
 }
@@ -86,11 +86,12 @@ or the content has changed:
   nobody knows how high the content is, so `height` counts, or the last height that was known.
 - What fills the space that there is, with `h-full` or `flex-1`, only counts as high as what is in it. Give a list or a picture that should
   be larger a height of its own, such as `min-h-[200px]`.
-- `height` is only what it begins with, and can be left out. Once the height is known, whatever the app says is ignored. The width is always
+- The `scroll-view` has the flag `fits`, so that a bar doesn't come for a moment when there is more in it. In Rust, use `byo_kit::page::Sheet`.
+- `height` is only for when nothing says how high it should be, and can be left out. Once the height is known, whatever the app says is ignored. The width is always
   up to the app.
 - `!configure` says the size, as always, but the app doesn't have to answer.
-- A new sheet gets its height while the first pixels of it come out. All others can't be seen until it is known, for 100 ms at most, and then
-  open as always. Later, they [grow or shrink](#sheets) as if the app had changed `height`.
+- A new window can't be seen until its height is known, for 250 ms at most, and then opens as always. Until then, its content is laid out as
+  high as it could get, so that no scroll bars are there for a moment. `!configure` doesn't say so. Later, they [grow or shrink](#sheets) as if the app had changed `height`.
 - People choose the size of windows without `fixed`, so the flag does nothing for them. The exception are sheets, whatever the theme makes of
   them. Those can't be resized then.
 
@@ -793,6 +794,7 @@ There are no spaces, no minimized windows, tiles, corners of the screen or menu 
 | Super+D               | Show the desktop, and back. Escape goes back, too |
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half. Two after each other are for a quarter |
+| Alt+Super and letters | The other places, with the letters from the table below. Ctrl+Alt is for menus of apps |
 | Ctrl+Super+F          | Full screen, and back to the size before that |
 | Super and dragging    | Move the window, wherever it is grabbed. It stays behind others |
 
@@ -810,7 +812,7 @@ If the `key-bindings` object has `style=mac`, which it does by default (see
 | ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |
 | ⌃⌘F                   | Full screen, and back                 |
 | ⌃⌥ and arrows         | Maximize, restore, left and right half. Two after each other are for a quarter |
-| ⌃⌥ and U, I, J, K     | Quarters. All of these with ⌃⌥ work in either style |
+| ⌃⌥ and U, I, J, K     | Quarters                              |
 | ⌃⌥ and D, F, G        | Thirds                                |
 | ⌃⌥ and E, T           | Two thirds, at the left or right      |
 | ⌃⌥C, ⌃⌥↩, ⌃⌥⌫         | Center, maximize, restore             |

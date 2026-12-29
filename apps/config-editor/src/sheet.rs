@@ -2,7 +2,7 @@
 
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::page::{BUTTONS, Page, Part, flag_if, middle};
 use toml_edit::Value;
 
 use crate::domain::{Path, show_path};
@@ -149,16 +149,6 @@ impl Sheet {
         }
     }
 
-    pub fn height(&self) -> u32 {
-        let has_lines = self.field.as_ref().is_some_and(|f| f.shape.has_lines());
-        let lines = if has_lines { 90 } else { 0 };
-        match self.about {
-            About::NewKey(_) => 258 + lines,
-            About::Edit(_) => 288 + lines,
-            _ => 218,
-        }
-    }
-
     /// A question with one field at most. If something is wrong with that, it is put again.
     fn alert(&self, page: &mut Page) {
         let (title, text, ok) = self.words(false);
@@ -181,7 +171,7 @@ impl Sheet {
             val("title", self.title()),
             val("parent", "w"),
             val("width", self.width()),
-            val("height", self.height().to_string()),
+            flag("fit-height"),
             flag("sheet"),
             flag("modal"),
         ];
@@ -195,9 +185,10 @@ impl Sheet {
     pub fn rows(&self, domains: &Domains) -> Vec<Part> {
         let is_there = self.is_there(domains);
         let (title, text, ok) = self.words(is_there);
-        let mut all = vec![Part::new("text", "sheet-title", |id, page| {
+        let head = Part::new("text", "sheet-title", |id, page| {
             page.text(id, &title, byo_kit::page::SHEET_TITLE);
-        })];
+        });
+        let mut all = Vec::new();
         if !text.is_empty() {
             all.push(Part::new("text", "sheet-text", |id, page| {
                 page.text(id, &text, "text-sm text-fg-muted");
@@ -233,9 +224,8 @@ impl Sheet {
             true => vec![("ok", ok, "danger"), cancel, ("add", "Add", "primary")],
             false => vec![cancel, ("ok", ok, "primary")],
         };
-        all.push(Part::new("view", "sheet-foot", |id, page| {
-            let class = "w-full mt-auto flex-row items-center justify-end gap-buttons";
-            page.view(id, class, |page| {
+        let foot = Part::new("view", "sheet-foot", |id, page| {
+            page.view(id, BUTTONS, |page| {
                 for (name, label, variant) in &buttons {
                     let props = [val("label", *label), val("variant", *variant)];
                     page.put("button", &format!("do-{name}"), &props);
@@ -245,8 +235,8 @@ impl Sheet {
                     }
                 }
             });
-        }));
-        all
+        });
+        vec![head, middle("sheet-middle", all), foot]
     }
 
     /// The title, a text below it, and what the button says

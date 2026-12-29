@@ -7,7 +7,7 @@ use byo_kit::empty::Empty;
 use byo_kit::formats::{self, bytes, count};
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
+use byo_kit::page::{Page, Part, Parts, Sent, Sheet, flag_if};
 use byo_kit::{form, split};
 use jiff::{Timestamp, Zoned};
 
@@ -908,38 +908,21 @@ fn time_line(look: &Look) -> Vec<Part> {
 
 // -- Sheets ------------------------------------------------------------------------------------------
 
-/// A sheet that is as high as what is in it. The buttons stay where they are if that has to scroll.
 fn sheet(
-    id: &'static str,
+    id: &str,
     title: &str,
     page: &mut Page,
     content: impl FnOnce(&mut Page),
     buttons: impl FnOnce(&mut Page),
 ) {
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        val("width", "440"),
-        val("height", "320"),
-        flag("fixed"),
-        flag("fit-height"),
-        flag("sheet"),
-        flag("modal"),
-    ];
-    let mut body = byo_kit::page::sheet("keydown").to_vec();
-    body.push(flag("only-people"));
-    page.put_with("app-window", id, &window, |page| {
-        page.put_with("view", &format!("{id}-body"), &body, |page| {
-            page.text(&format!("{id}-title"), title, byo_kit::page::SHEET_TITLE);
-            let (outside, inside) = ("flex-1 min-h-0 -mx-dialog", "flex-col gap-3 px-dialog");
-            page.scroll(&format!("{id}-all"), outside, inside, content);
-            page.view(&format!("{id}-buttons"), BUTTONS, buttons);
-        });
-    });
+    let sheet = Sheet {
+        id,
+        is_fixed: true,
+        only_people: true,
+        ..Sheet::new(APP, title, 440)
+    };
+    sheet.draw(page, content, buttons);
 }
-
-const BUTTONS: &str = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
 
 /// Before the first backup to another device
 pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {

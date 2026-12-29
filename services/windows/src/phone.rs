@@ -405,9 +405,11 @@ impl Window {
             };
         }
         // What was measured has the safe area in it already.
-        let wants = self
-            .own_height()
-            .unwrap_or_else(|| on.natural.h + if fills { space.covered() } else { 0.0 });
+        let wants = match self.own_height() {
+            Some(fit) => fit,
+            None if self.waits_for_fit() => f64::INFINITY,
+            None => on.natural.h + if fills { space.covered() } else { 0.0 },
+        };
         let (high, half) = match self.has_detents {
             true => {
                 let half = (all.h / 2.0 - head - foot).round().clamp(1.0, most.h);
@@ -741,6 +743,7 @@ impl Window {
     pub fn settle(&mut self) {
         (self.growth, self.limit, self.morph, self.pace) = (None, None, None, None);
         (self.arrival, self.gone_at, self.comes_at) = (None, None, None);
+        (self.settles, self.tall) = (None, None);
         (self.dragged, self.dropped, self.flashes) = (None, None, None);
         (self.is_grabbed, self.resizing, self.is_torn) = (false, false, false);
         (self.in_dock, self.dock_at, self.follows) = (false, None, false);
@@ -886,10 +889,10 @@ impl Daemon {
             return Ok(());
         };
         let place = on.place;
-        let is_answered = place.asks.is_none_or(|size| size == window.size);
-        let asks = place
-            .asks
-            .filter(|size| !is_answered && on.told != Some(*size));
+        // It doesn't have to know a height that is only there until the right one is known.
+        let wanted = place.asks.filter(|_| !window.waits_for_fit());
+        let is_answered = wanted.is_none_or(|size| size == window.size);
+        let asks = wanted.filter(|size| !is_answered && on.told != Some(*size));
         let number = |name, v: f64| val(name, format!("{v}"));
         let mut props = vec![
             number("max-width", place.most.w),
@@ -915,7 +918,7 @@ impl Daemon {
         }
         if let Some(on) = window.phone.as_mut() {
             on.heard.clone_from(&props);
-            on.told = place.asks;
+            on.told = wanted;
         }
         if let Some(Size { w, h }) = asks {
             props.extend([number("width", w.max(1.0)), number("height", h.max(1.0))]);
@@ -945,7 +948,18 @@ impl Daemon {
         }
         self.read_icon(id);
         self.bars.is_old = true;
+        if is_new && !was_restored && self.host_of(id).is_some() {
+            self.expect_fit(id, Instant::now());
+        }
         self.find_place(id);
+        let window = self.windows.get_mut(id).expect("just added");
+        if window
+            .phone
+            .as_ref()
+            .is_some_and(|on| on.place.kind == Kind::Page)
+        {
+            window.settles = None;
+        }
         self.sync_pages();
         if is_new && !was_restored {
             self.open_page(id, Instant::now());

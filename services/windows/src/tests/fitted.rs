@@ -61,6 +61,30 @@ fn sheets_are_as_high_as_what_is_in_them() {
 }
 
 #[test]
+fn nothing_scrolls_before_the_height_is_known() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    // What is in it has all of the space that there could be, and nobody sees that.
+    let out = t.open("b", SHEET);
+    has(&out, "+view app_-b-content top=0 width=300 height=664 ");
+    has(&out, "emerge-0\"");
+    has_no(&out, " width=300 height=664 x=");
+    assert_eq!(height(&t, "b"), 200.0);
+    let out = fit(&mut t, "b", 200.0);
+    has(&out, "@view app_-b-content width=300 height=200");
+    has_no(&out, "emerge-0");
+
+    // Nothing in this one scrolls, so its height is what the app says. Only now, it hears that this is too much.
+    let much = "width=300 height=900 parent=a sheet fit-height";
+    has_no(&t.open("c", much), " width=300 height=664 x=");
+    let out = t.later(300);
+    has(&out, "@view app_-c-content width=300 height=900");
+    has(&out, "width=300 height=664 x=250");
+    has_no(&out, "emerge-0");
+    assert!(t.window("c").settles.is_none());
+}
+
+#[test]
 fn no_higher_than_the_screen() {
     let mut t = Test::new();
     t.open("a", "width=600 height=400 x=100 y=136");
@@ -96,7 +120,7 @@ fn dialogs_appear_with_their_height() {
     // Nobody waits for long if nothing says how high it should be.
     t.open("c", SHEET);
     assert_eq!(t.window("c").shift.opacity, 0.0);
-    t.later(150);
+    t.later(300);
     assert_eq!(t.window("c").shift.opacity, 1.0);
     assert_eq!(height(&t, "c"), 200.0);
 }

@@ -108,6 +108,8 @@ the `overflow-` class:
 - To have padding around what is in a window, give it to the `scroll-view`, and not to a view around it, so that the bars are at the
   edge of the window. If other things next to it need the padding, too, it can go over that:
   `class="flex-1 min-h-0 -mx-dialog px-dialog"` in a view with `p-dialog`.
+- `fits` says that the [window is as high as its content](../windows/WINDOWS.md#windows-as-high-as-their-content), and this is what scrolls
+  in it. If there is more in it, a bar that takes space waits for a moment, as the window probably gets higher.
 - How far one can scroll over the ends is up to `overscroll` in the `appearance` object.
 - `scrollbar` is `modern`, `classic`, or `none` for no bars. Leave it out, so that the theme decides.
 

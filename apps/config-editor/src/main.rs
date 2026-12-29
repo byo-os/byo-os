@@ -528,9 +528,7 @@ impl App {
         };
         sheet.field = Some(field);
         sheet.mistake = None;
-        let height = [val("height", sheet.height().to_string())];
         let focus = sheet.focus();
-        self.page(|page| page.patch("app-window", "sheet", &height));
         self.save_draft();
         self.draw();
         if focus != "sheet-name" {

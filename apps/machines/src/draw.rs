@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::out::{clean, flag, val};
-use byo_kit::page::{Page, Part, flag_if, shorten};
+use byo_kit::page::{Page, Part, flag_if, middle, shorten};
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
 use byo_kit::{context as popup, form};
@@ -728,19 +728,7 @@ const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 /// The one for a new machine
 pub fn sheet(page: &mut Page) {
-    let window = [
-        val("title", "New Machine"),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "540"),
-        val("height", "580"),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put("view", "sheet-body", &body);
-    });
+    byo_kit::page::Sheet::new(APP, "New Machine", 540).window(page, |_| ());
 }
 
 /// Names, labels, whether they are the usual answer, and whether they can be pressed
@@ -790,7 +778,7 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
     all.push(text("new-note", note, NOTE));
     let archs = app.found.as_ref().map(|f| f.archs()).unwrap_or_default();
     all.push(Part::new("scroll-view", "new-scroll", |_, page| {
-        page.scroll("new", "flex-1 min-h-0", "flex-col", |page| {
+        page.scroll_fit("new", "flex-1 min-h-0", "flex-col", |page| {
             form::card("new-card", "", page, |page| {
                 if draft.kind != Kind::Empty {
                     let file = draft.file.as_deref();
@@ -853,18 +841,16 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
 
 fn creating(draft: &Draft, percent: f64) -> Vec<Part> {
     let name = clean(&draft.machine.name, 80);
+    let bar = Part::new("progress-bar", "creating-bar", |id, page| {
+        let mut props = vec![val("class", "w-full shrink-0")];
+        if draft.kind == Kind::Disk {
+            props.extend([val("value", format!("{percent:.0}")), val("max", "100")]);
+        }
+        page.put("progress-bar", id, &props);
+    });
     vec![
         text("sheet-title", &format!("Creating “{name}”…"), TITLE),
-        Part::new("progress-bar", "creating-bar", |id, page| {
-            let mut props = vec![val("class", "w-full shrink-0")];
-            if draft.kind == Kind::Disk {
-                props.extend([val("value", format!("{percent:.0}")), val("max", "100")]);
-            }
-            page.put("progress-bar", id, &props);
-        }),
-        Part::new("view", "creating-space", |id, page| {
-            page.view(id, "w-full flex-1", |_| ());
-        }),
+        middle("creating", vec![bar]),
         buttons(&[("cancel", "Cancel", false, true)]),
     ]
 }

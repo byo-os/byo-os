@@ -252,6 +252,24 @@ fn bars_go_away_if_all_fits() {
     has(&t.send(bar), "skin-scroll-bar\"");
 }
 
+/// Its window probably gets higher in a moment.
+#[test]
+fn bars_wait_in_windows_as_high_as_their_content() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look scroll-bars=always");
+    t.send("?expand 0 app:s kind=scroll-view fits");
+    let size = "!resize 0 app_-s-viewport width=100 content-width=100 content-height=200";
+    let out = t.send(&format!("{size} height=100"));
+    has(&out, "+timer app_-s-bars delay=150");
+    has_not(&out, "mr-4");
+    // It did.
+    t.send(&format!("{size} height=200"));
+    has_not(&t.send("!fire 0 app_-s-bars"), "mr-4");
+    // It can't.
+    has(&t.send(&format!("{size} height=150")), "+timer app_-s-bars");
+    has(&t.send("!fire 0 app_-s-bars"), "mr-4");
+}
+
 #[test]
 fn two_bars_leave_the_corner_free() {
     let mut t = Test::new();

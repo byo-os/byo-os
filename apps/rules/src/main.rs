@@ -603,7 +603,6 @@ impl App {
         if self.network.add.take().is_some() || has_form {
             self.page(|page| page.remove("app-window", "sheet"));
             self.parts.sheet.clear();
-            self.parts.foot.clear();
         }
     }
 

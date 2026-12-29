@@ -1735,18 +1735,7 @@ impl App {
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("sheet", "close") => return self.sheet_button("no", seat),
-            ("sheet", "configure") => {
-                let most = number(props, "max-height").unwrap_or(f64::MAX);
-                let (width, height) = draw::SHEET;
-                // On a phone, it is as wide as the screen.
-                let screen = number(props, "width").filter(|_| byo_kit::device::says_phone(props));
-                let width = screen.unwrap_or(width);
-                let size = [
-                    val("width", width.to_string()),
-                    val("height", height.min(most).to_string()),
-                ];
-                self.page(|page| page.patch("app-window", "sheet", &size));
-            }
+            ("sheet", "configure") => self.page(|page| page.resize(id, props)),
             ("unsaved", "press") => return self.sheet_button(Answer::of(props).button, seat),
             ("sheet-body", "keydown") => {
                 return match get(props, "key") {

@@ -5,8 +5,8 @@ use byo_kit::alert::Alert;
 use byo_kit::device;
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::formats;
-use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::out::val;
+use byo_kit::page::{Page, Part, cut, flag_if, middle};
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
 use byo_kit::titles;
@@ -451,7 +451,12 @@ fn stage(app: &App) -> Vec<Part> {
                 "do-want-none",
                 &wanted(details),
             ));
-            all.push(list_of("files", details.files.len(), FILE));
+            all.push(list_of(
+                "files",
+                details.files.len(),
+                FILE,
+                "flex-1 min-h-0",
+            ));
         }
         Tab::Peers => all.push(peers(details)),
         Tab::Trackers => all.push(trackers(details)),
@@ -484,9 +489,9 @@ fn choice(id: &str, all: &str, none: &str, what: &str) -> Part {
     })
 }
 
-fn list_of(id: &str, count: usize, height: u32) -> Part {
+fn list_of(id: &str, count: usize, height: u32, space: &str) -> Part {
     Part::new("list-view", id, |id, page| {
-        let class = "w-full flex-1 min-h-0 rounded-card border border-line-faint";
+        let class = format!("w-full {space} rounded-card border border-line-faint");
         let props = [
             val("count", count.to_string()),
             val("item-height", height.to_string()),
@@ -714,19 +719,7 @@ fn peer_row(index: usize, details: &Details) -> Part {
 
 /// The one that asks about something new
 pub fn sheet(page: &mut Page) {
-    let window = [
-        val("title", "Add Torrent"),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "540"),
-        val("height", "520"),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put("view", "sheet-body", &body);
-    });
+    byo_kit::page::Sheet::new(APP, "Add Torrent", 540).window(page, |_| ());
 }
 
 const TITLE: &str = byo_kit::page::SHEET_TITLE;
@@ -803,18 +796,16 @@ fn ask(app: &App) -> Vec<Part> {
     if matches!(new.source, Source::Magnet(_)) {
         let note = "The size and file list are only available once other peers have sent them. \
                     You can then choose files. Others can see your IP address while you download or share.";
-        all.push(text(
-            "ask-note",
-            note,
-            "text-sm text-fg-muted w-full flex-1",
-        ));
+        all.push(middle("ask-about", vec![text("ask-note", note, NOTE)]));
     } else {
         let files = new.files.iter().enumerate();
         let files = files.filter(|(i, _)| !ask.unwanted.contains(i));
         let bytes = files.fold(0_u64, |b, (_, (_, size))| b.saturating_add(*size));
         let what = count_of(count - ask.unwanted.len(), count, bytes);
         all.push(choice("ask-choice", "sheet-all", "sheet-none", &what));
-        all.push(list_of("ask-files", count, FILE));
+        // The sheet is as high as that, but not all of the screen for a long list.
+        let space = "flex-1 min-h-[96px] max-h-[320px]";
+        all.push(list_of("ask-files", count, FILE, space));
         let note = "Others can see your IP address while you download or share.";
         all.push(text(
             "ask-note",

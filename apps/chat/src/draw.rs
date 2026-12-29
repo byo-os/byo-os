@@ -1086,10 +1086,13 @@ fn sheet(app: &mut App, page: &mut Page) {
     let Some(sheet) = &app.sheet else {
         return;
     };
-    let (title, size, focus) = match sheet {
-        Sheet::New { .. } if app.shared.is_empty() => ("New Conversation", (400, 460), "new-find"),
-        Sheet::New { .. } => ("Send To", (400, 460), "new-find"),
-        Sheet::Details(_) => ("Details", (440, 520), "sheet-body"),
+    // Without a height, it is as high as what is in it.
+    let (title, width, height, focus) = match sheet {
+        Sheet::New { .. } if app.shared.is_empty() => {
+            ("New Conversation", 400, Some(460), "new-find")
+        }
+        Sheet::New { .. } => ("Send To", 400, Some(460), "new-find"),
+        Sheet::Details(_) => ("Details", 440, None, "sheet-body"),
     };
     let is_first = !app.view.has_sheet;
     if is_first {
@@ -1099,8 +1102,11 @@ fn sheet(app: &mut App, page: &mut Page) {
             val("parent", "w"),
             flag("sheet"),
             flag("modal"),
-            val("width", size.0.to_string()),
-            val("height", size.1.to_string()),
+            val("width", width.to_string()),
+            match height {
+                Some(height) => val("height", height.to_string()),
+                None => flag("fit-height"),
+            },
         ];
         page.put_with("app-window", "sheet", &window, |page| {
             page.put("view", "sheet-body", &byo_kit::page::sheet("keydown"));
@@ -1204,7 +1210,7 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
         });
     });
     let body = Part::new("scroll-view", "about-more-scroll", |_, page| {
-        page.scroll(
+        page.scroll_fit(
             "about-more",
             "w-full flex-1 min-h-0",
             "flex-col gap-4",

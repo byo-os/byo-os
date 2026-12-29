@@ -392,52 +392,37 @@ fn menus(app: &App) -> Vec<Part> {
 
 // Sheets
 
-fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mut Page)) {
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", size.0.to_string()),
-        val("height", size.1.to_string()),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        let body = [
-            class(byo_kit::page::SHEET),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
-        page.put_with("view", "sheet-body", &body, |page| {
-            let look = byo_kit::page::SHEET_TITLE;
-            page.text("sheet-title", title, look);
-            inside(page);
-        });
-    });
+fn sheet(
+    title: &str,
+    width: u32,
+    all: &[(&str, &str, &str)],
+    page: &mut Page,
+    inside: impl FnOnce(&mut Page),
+) {
+    let sheet = byo_kit::page::Sheet::new(APP, title, width);
+    sheet.draw(page, inside, |page| buttons(all, page));
     page.focus("sheet-body", "");
 }
 
 fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
-    let look = "w-full shrink-0 flex-row justify-end gap-buttons";
-    page.view("sheet-buttons", look, |page| {
-        for (name, label, variant) in all {
-            let props = [val("label", *label), val("variant", *variant)];
-            page.put("button", &format!("sheet-{name}"), &props);
-            // Nobody should hit it instead of another one.
-            if *variant == "danger" {
-                page.view("sheet-space", "flex-1", |_| ());
-            }
+    for (name, label, variant) in all {
+        let props = [val("label", *label), val("variant", *variant)];
+        page.put("button", &format!("sheet-{name}"), &props);
+        // Nobody should hit it instead of another one.
+        if *variant == "danger" {
+            page.view("sheet-space", "flex-1", |_| ());
         }
-    });
+    }
 }
 
 pub fn open(app: &App, which: Sheet, page: &mut Page) {
     match which {
-        Sheet::Custom => sheet("Custom Field", (290, 250), page, |page| {
-            page.view("sizes", "w-full flex-1 min-h-0 flex-col gap-2", |_| ());
+        Sheet::Custom => {
             let all = [("no", "Cancel", "default"), ("yes", "OK", "primary")];
-            buttons(&all, page);
-        }),
+            sheet("Custom Field", 290, &all, page, |page| {
+                page.view("sizes", "w-full shrink-0 flex-col gap-2", |_| ());
+            });
+        }
         Sheet::Name(level) => {
             let text = format!(
                 "{}: {} seconds. Enter your name.",
@@ -488,8 +473,9 @@ pub fn custom(app: &mut App, page: &mut Page) {
 }
 
 fn best(app: &App, page: &mut Page) {
-    sheet("Best Times", (380, 220), page, |page| {
-        page.view("times", "w-full flex-1 min-h-0 flex-col gap-2", |page| {
+    let all = [("reset", "Reset", "danger"), ("no", "Done", "primary")];
+    sheet("Best Times", 380, &all, page, |page| {
+        page.view("times", "w-full shrink-0 flex-col gap-2", |page| {
             for (level, best) in Level::TIMED.iter().zip(&app.saved.best) {
                 let id = format!("time-of-{}", level.name());
                 page.view(&id, "w-full flex-row gap-3", |page| {
@@ -504,8 +490,6 @@ fn best(app: &App, page: &mut Page) {
                 });
             }
         });
-        let all = [("reset", "Reset", "danger"), ("no", "Done", "primary")];
-        buttons(&all, page);
     });
 }
 
@@ -525,14 +509,11 @@ const HELP: [&str; 6] = [
 ];
 
 fn help(page: &mut Page) {
-    sheet("How to Play", (460, 420), page, |page| {
-        let look = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
-        page.view("help-text", look, |page| {
-            for (i, line) in HELP.iter().enumerate() {
-                let look = "text-sm text-fg w-full break-words shrink-0";
-                page.text(&format!("help-{i}"), line, look);
-            }
-        });
-        buttons(&[("no", "Done", "primary")], page);
+    let all = [("no", "Done", "primary")];
+    sheet("How to Play", 460, &all, page, |page| {
+        for (i, line) in HELP.iter().enumerate() {
+            let look = "text-sm text-fg w-full break-words shrink-0";
+            page.text(&format!("help-{i}"), line, look);
+        }
     });
 }

@@ -167,8 +167,9 @@ pub fn emit_scrollbar_patches_and_timers<W: io::Write>(
 pub fn measure_bars(state: &mut ControlState, content: (f64, f64), view: (f64, f64)) -> Step {
     let axes = state.scroll_axes();
     let takes_space = expand::bar_style(&state.props, "scrollbar") == "classic";
+    let fits = state.props.contains_key("fits");
     match &mut state.kind_state {
-        KindState::ScrollView { fit, .. } => fit.measure(content, view, axes, takes_space),
+        KindState::ScrollView { fit, .. } => fit.measure(content, view, axes, takes_space, fits),
         _ => Step::Nothing,
     }
 }
@@ -189,6 +190,10 @@ pub fn emit_step<W: io::Write>(
         Step::Wait => {
             let timer = format!("{}-bars", state.id_prefix);
             byo_write!(em, +timer {timer.as_str()} delay=500)
+        }
+        Step::Hold => {
+            let timer = format!("{}-bars", state.id_prefix);
+            byo_write!(em, +timer {timer.as_str()} delay=150)
         }
     }
 }
@@ -670,13 +675,14 @@ impl StdinHandler {
         })
     }
 
-    /// Everything in a scroll-view has fit for a while.
-    pub fn take_bars_away(&mut self, view: &str) -> io::Result<()> {
+    /// Everything in a scroll-view has fit for a while, or its window hasn't got any higher.
+    pub fn settle_bars(&mut self, view: &str) -> io::Result<()> {
         let Some(state) = self.daemon.get_mut(view) else {
             return Ok(());
         };
+        let axes = state.scroll_axes();
         let is_other = match &mut state.kind_state {
-            KindState::ScrollView { fit, .. } => fit.settle(),
+            KindState::ScrollView { fit, .. } => fit.settle(axes),
             _ => false,
         };
         if !is_other {

@@ -44,8 +44,7 @@ pub struct Sheet {
     old: Option<BTreeMap<String, String>>,
     error: String,
     is_busy: bool,
-    rows: Parts,
-    foot: Parts,
+    parts: Parts,
 }
 
 /// What a request was for
@@ -409,8 +408,12 @@ impl Hardware {
         });
         let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-buttons";
         let foot = part("sheet-buttons", class, &|page| self.draw_foot(page));
-        self.sheet.rows.update("sheet-rows", vec![rows], page);
-        self.sheet.foot.update("sheet-foot", vec![foot], page);
+        // Both at once, as the window is as high as what is in it.
+        let rows = Part::new("scroll-view", "sheet-rows-scroll", |_, page| {
+            let class = "w-full flex-1 min-h-0";
+            page.scroll_fit("sheet-rows", class, "flex-col", |page| rows.draw(page));
+        });
+        (self.sheet.parts).update("sheet-body", vec![rows, foot], page);
     }
 
     pub fn close_sheet(&mut self, page: &mut Page) {
@@ -419,7 +422,14 @@ impl Hardware {
         }
     }
 
-    fn open_sheet(&mut self, about: About, title: &str, size: (&str, &str), out: &SharedOut) {
+    /// Without a height, it is as high as what is in it.
+    fn open_sheet(
+        &mut self,
+        about: About,
+        title: &str,
+        (width, height): (&str, Option<&str>),
+        out: &SharedOut,
+    ) {
         let mut page = Page::new(());
         if self.sheet.about.is_some() {
             self.close_sheet(&mut page);
@@ -430,8 +440,8 @@ impl Hardware {
             val("parent", "settings"),
             flag("sheet"),
             flag("modal"),
-            val("width", size.0),
-            val("height", size.1),
+            val("width", width),
+            height.map_or(flag("fit-height"), |height| val("height", height)),
         ];
         page.put_with("app-window", SHEET, &window, |page| {
             let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content \
@@ -445,13 +455,6 @@ impl Hardware {
             page.put_with("view", "sheet-body", &body, |page| {
                 let class = byo_kit::page::SHEET_TITLE;
                 page.text("sheet-title", title, class);
-                page.scroll(
-                    "sheet-rows",
-                    "w-full flex-1 min-h-0",
-                    "flex flex-col",
-                    |_| (),
-                );
-                page.view("sheet-foot", "w-full shrink-0 flex flex-col", |_| ());
             });
         });
         page.send(out);
@@ -465,12 +468,12 @@ impl Hardware {
         };
         let name = text(object, "name").to_owned();
         if object.kind.as_type() == Some("bluetooth-device") {
-            self.open_sheet(About::Device(target), &name, ("420", "420"), out);
+            self.open_sheet(About::Device(target), &name, ("420", None), out);
             return self.sheet.put("name", &name);
         }
         let can = is(object, "configurable") && self.can("configure");
         let has_settings = can && text(object, "kind") != "vpn";
-        self.open_sheet(About::Network(target.clone()), &name, ("440", "600"), out);
+        self.open_sheet(About::Network(target.clone()), &name, ("440", None), out);
         if has_settings {
             let number = self.number();
             out.batch(|em| em.request("settings", number, &target, &[] as &[Prop]));
@@ -493,18 +496,18 @@ impl Hardware {
         } else {
             "wpa2"
         };
-        self.open_sheet(About::Join(target), &title, ("440", "460"), out);
+        self.open_sheet(About::Join(target), &title, ("440", None), out);
         self.sheet.put("security", security);
         self.sheet.put("method", "peap");
         self.sheet.put("verify", "true");
     }
 
     pub fn open_zones(&mut self, out: &SharedOut) {
-        self.open_sheet(About::Zone, "Time Zone", ("420", "460"), out);
+        self.open_sheet(About::Zone, "Time Zone", ("420", Some("460")), out);
     }
 
     pub fn open_time(&mut self, out: &SharedOut) {
-        self.open_sheet(About::Time, "Set Date and Time", ("380", "260"), out);
+        self.open_sheet(About::Time, "Set Date and Time", ("380", None), out);
         let now = self
             .zone()
             .map(|zone| jiff::Timestamp::now().to_zoned(zone));

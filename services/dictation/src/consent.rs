@@ -4,14 +4,14 @@
 use byo::Prop;
 use byo_kit::address::Address;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE, flag_if};
+use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE, flag_if, middle};
 use byo_kit::props::get;
 
 use crate::online::{is_key, is_model};
 
 pub const WINDOW: &str = "online";
 const APP: &str = "byo-dictation";
-const SIZE: (&str, &str) = ("460", "420");
+const WIDTH: &str = "460";
 
 /// What someone has typed
 #[derive(Debug, Clone, PartialEq)]
@@ -144,9 +144,9 @@ impl Form {
         let mut window = vec![
             val("title", "Online Dictation"),
             val("app-id", APP),
-            val("width", SIZE.0),
-            val("height", SIZE.1),
+            val("width", WIDTH),
             flag("fixed"),
+            flag("fit-height"),
         ];
         let seat = self.seat.as_deref().filter(|s| !s.is_empty());
         window.extend(seat.map(|s| val("seat", s)));
@@ -201,9 +201,6 @@ impl Form {
                 }
             });
         });
-        let space = Part::new("view", "online-space", |id, page| {
-            page.view(id, "flex-1", |_| ());
-        });
         let foot = Part::new("view", "online-foot", |id, page| {
             page.view(
                 id,
@@ -224,7 +221,8 @@ impl Form {
                 },
             );
         });
-        parts.update("online-body", vec![head, fields, note, space, foot], page);
+        let all = middle("online-middle", vec![head, fields, note]);
+        parts.update("online-body", vec![all, foot], page);
     }
 }
 

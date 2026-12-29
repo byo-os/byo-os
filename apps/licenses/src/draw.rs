@@ -962,9 +962,9 @@ pub fn about_window(page: &mut Page) {
         val("title", "About"),
         val("app-id", APP),
         val("width", "320"),
-        val("height", "350"),
         val("buttons", "close"),
         flag("fixed"),
+        flag("fit-height"),
         // It belongs to another app, so it isn't a window of this one in the dock.
         flag("unlisted"),
     ];
@@ -1014,9 +1014,10 @@ pub fn about(app: &mut App, page: &mut Page) {
             ];
             page.put("icon", id, &props);
         }),
-        Part::new("view", "about-texts", |id, page| {
-            let class = "w-full flex-1 min-h-0 flex-col items-center gap-1 pt-3 overflow-clip";
-            page.view(id, class, |page| {
+        Part::new("scroll-view", "about-texts-scroll", |_, page| {
+            let outside = "w-full flex-1 min-h-0";
+            let inside = "flex-col items-center gap-1 pt-3";
+            page.scroll_fit("about-texts", outside, inside, |page| {
                 let class = "text-xl font-bold text-fg text-center w-full truncate";
                 page.text("about-name", &name, class);
                 if let Some(version) = &version {

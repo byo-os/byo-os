@@ -47,6 +47,82 @@ pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-conte
 pub const SHEET_TITLE: &str =
     "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
 
+/// The row of buttons at the end of a sheet
+pub const BUTTONS: &str = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
+
+/// A sheet that is as high as what is in it, so nobody has to know how high that is. See “Windows as high as their
+/// content” in `services/windows/WINDOWS.md`. If there isn't enough space, the middle scrolls, and the heading and the buttons stay.
+#[derive(Debug, Clone, Copy)]
+pub struct Sheet<'a> {
+    /// The window. What this draws has it at the start of its IDs, such as `{id}-body` and `{id}-title`.
+    pub id: &'a str,
+    pub title: &'a str,
+    /// The `app-id`, if it needs one
+    pub app: &'a str,
+    pub parent: &'a str,
+    pub width: u32,
+    /// If a phone isn't wide enough, all of it is drawn smaller there, instead of being laid out again.
+    pub is_fixed: bool,
+    /// No other program may press anything in it.
+    pub only_people: bool,
+}
+
+impl<'a> Sheet<'a> {
+    /// A sheet `sheet` of the window `w`
+    pub fn new(app: &'a str, title: &'a str, width: u32) -> Self {
+        Self {
+            id: "sheet",
+            title,
+            app,
+            parent: "w",
+            width,
+            is_fixed: false,
+            only_people: false,
+        }
+    }
+
+    /// Only the window, with a view `{id}-body` that fills it. One part in that has to scroll, such as `middle`.
+    pub fn window<I>(&self, page: &mut Page<I>, inside: impl FnOnce(&mut Page<I>)) {
+        let mut window = vec![val("title", self.title)];
+        window.extend((!self.app.is_empty()).then(|| val("app-id", self.app)));
+        window.extend([
+            val("parent", self.parent),
+            val("width", self.width.to_string()),
+        ]);
+        flag_if(&mut window, "fixed", self.is_fixed);
+        window.extend(["fit-height", "sheet", "modal"].map(flag));
+        let mut body = sheet("keydown").to_vec();
+        flag_if(&mut body, "only-people", self.only_people);
+        page.put_with("app-window", self.id, &window, |page| {
+            page.put_with("view", &format!("{}-body", self.id), &body, inside);
+        });
+    }
+
+    /// All of it: the title, what scrolls, and a row of buttons.
+    pub fn draw<I>(
+        &self,
+        page: &mut Page<I>,
+        content: impl FnOnce(&mut Page<I>),
+        buttons: impl FnOnce(&mut Page<I>),
+    ) {
+        let id = |part: &str| format!("{}-{part}", self.id);
+        self.window(page, |page| {
+            page.text(&id("title"), self.title, SHEET_TITLE);
+            page.middle(&id("middle"), content);
+            page.view(&id("buttons"), BUTTONS, buttons);
+        });
+    }
+}
+
+/// The same as `Page::middle` for sheets that are drawn in parts
+pub fn middle(id: &str, parts: Vec<Part>) -> Part {
+    Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
+        page.middle(id, |page| {
+            parts.into_iter().for_each(|part| part.draw(page))
+        });
+    })
+}
+
 use crate::out::{SharedOut, flag, val};
 use crate::props::get;
 
@@ -238,6 +314,28 @@ impl<I> Page<I> {
         self.put_with("scroll-view", &format!("{id}-scroll"), &props, |page| {
             page.view(id, &scrolled(inside), children);
         });
+    }
+
+    /// The same for the part that scrolls in a window with `fit-height`. It is as high as there is space, so `outside`
+    /// needs `flex-1`.
+    pub fn scroll_fit(
+        &mut self,
+        id: &str,
+        outside: &str,
+        inside: &str,
+        children: impl FnOnce(&mut Self),
+    ) {
+        let props = [val("class", outside), val("events", "none"), flag("fits")];
+        self.put_with("scroll-view", &format!("{id}-scroll"), &props, |page| {
+            page.view(id, &scrolled(inside), children);
+        });
+    }
+
+    /// What scrolls in a sheet, between the heading and the buttons, if there isn't enough space for all of it. It goes over
+    /// the padding of the sheet, so that its bar is at the edge, and what has the focus isn't cut off.
+    pub fn middle(&mut self, id: &str, children: impl FnOnce(&mut Self)) {
+        let outside = "flex-1 min-h-0 -mx-dialog -my-1";
+        self.scroll_fit(id, outside, "flex-col gap-3 px-dialog py-1", children);
     }
 
     /// Give other classes to what `scroll` has made.
@@ -451,6 +549,41 @@ mod tests {
              +view a class=\"w-full min-h-full self-start shrink-0 flex-col\" { \
              +view b class=x { } } }"
         );
+    }
+
+    #[test]
+    fn sheets_have_no_height() {
+        let sheet = Sheet {
+            only_people: true,
+            ..Sheet::new("org.byo.Notes", "Export", 400)
+        };
+        let mut page = Page::new(());
+        let button = |page: &mut Page| page.put("button", "sheet-no", &[]);
+        sheet.draw(&mut page, |page| page.text("a", "b", "c"), button);
+        let out = String::from_utf8(page.commands).unwrap();
+        assert!(out.contains("width=400 fit-height sheet modal"), "{out}");
+        assert!(out.contains("+view sheet-body ") && out.contains("only-people"));
+        assert!(!out.contains(" height="), "{out}");
+        // Only the middle scrolls.
+        let at = |part: &str| out.find(part).expect(part);
+        assert!(at("+text sheet-title") < at("+scroll-view sheet-middle-scroll"));
+        assert!(at("events=none fits {") < at("+text a"));
+        assert!(at("+text a") < at("+view sheet-buttons"));
+
+        // The same in parts
+        let text = |id: &str| Part::new("text", id, |id, page| page.text(id, "b", "c"));
+        let mut parts = Parts::default();
+        let mut page: Page = Page::new(());
+        parts.update(
+            "sheet-body",
+            vec![middle("m", vec![text("a"), text("b")])],
+            &mut page,
+        );
+        let mut page: Page = Page::new(());
+        parts.update("sheet-body", vec![middle("m", vec![text("b")])], &mut page);
+        let out = String::from_utf8(page.commands).unwrap();
+        assert!(out.trim().starts_with("-text a"), "{out}");
+        assert!(out.contains("+scroll-view m-scroll"), "{out}");
     }
 
     #[test]

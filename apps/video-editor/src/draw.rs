@@ -131,13 +131,11 @@ pub struct Drawn {
     rail: Parts,
     menus: Parts,
     sheet: Parts,
-    buttons: Parts,
 }
 
 impl Drawn {
     pub fn forget_sheet(&mut self) {
         self.sheet.clear();
-        self.buttons.clear();
     }
 }
 
@@ -342,9 +340,14 @@ pub fn all(app: &mut App, page: &mut Page) {
     lower(app, &mut drawn, page);
     match app.sheet {
         Some(Sheet::Export) => {
-            drawn.sheet.update("sheet-rows", export_rows(app), page);
-            let buttons = export_buttons(app);
-            drawn.buttons.update("sheet-buttons", buttons, page);
+            let buttons = Part::new("view", "sheet-buttons", |id, page| {
+                page.view(id, byo_kit::page::BUTTONS, |page| {
+                    let buttons = export_buttons(app).into_iter();
+                    buttons.for_each(|button| button.draw(page));
+                });
+            });
+            let rows = byo_kit::page::middle("sheet-rows", export_rows(app));
+            drawn.sheet.update("sheet-body", vec![rows, buttons], page);
         }
         Some(Sheet::Unsaved) | None => {}
     }
@@ -1559,30 +1562,10 @@ fn sound_piece(app: &App) -> Option<Part> {
 
 // -- Sheets ------------------------------------------------------------------------------------------
 
-/// The size of the one for the export
-pub const SHEET: (f64, f64) = (460.0, 560.0);
-
+/// The one for the export
 pub fn sheet(page: &mut Page) {
-    let window = [
-        val("title", "Export"),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", SHEET.0.to_string()),
-        val("height", SHEET.1.to_string()),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        let body = byo_kit::page::sheet("keydown");
-        page.put_with("view", "sheet-body", &body, |page| {
-            let class = byo_kit::page::SHEET_TITLE;
-            page.text("sheet-title", "Export", class);
-            // It goes over the padding around it, so that its bar is at the edge.
-            let class = "flex-1 min-h-0 -mx-dialog";
-            page.scroll("sheet-rows", class, "flex-col gap-3 px-dialog", |_| ());
-            let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
-            page.view("sheet-buttons", class, |_| ());
-        });
+    byo_kit::page::Sheet::new(APP, "Export", 460).window(page, |page| {
+        page.text("sheet-title", "Export", byo_kit::page::SHEET_TITLE);
     });
 }
 

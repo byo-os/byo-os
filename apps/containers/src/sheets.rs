@@ -6,7 +6,7 @@ use byo_kit::alert::Alert;
 use byo_kit::form as rows;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::page::{Page, Part, cut, flag_if, middle};
 
 use crate::backend::{Backend, Result};
 use crate::compose::Up;
@@ -196,8 +196,8 @@ pub fn delete(backend: &dyn Backend, wanted: &Found) -> String {
 
 pub fn open(app: &App, sheet: &Sheet, page: &mut Page) {
     match sheet {
-        Sheet::Run(_) => window("Run Image", 660, page),
-        Sheet::Clean(_) => window("Clean Up", 460, page),
+        Sheet::Run(_) => window("Run Image", page),
+        Sheet::Clean(_) => window("Clean Up", page),
         Sheet::Pull => pull("").put("ask", page),
         Sheet::NewVolume => volume("").put("ask", page),
         Sheet::NewNetwork => network("").put("ask", page),
@@ -356,20 +356,8 @@ fn ask_up(up: &Up) -> Alert {
 
 // -- The larger ones ---------------------------------------------------------------
 
-fn window(title: &str, height: u32, page: &mut Page) {
-    let window = [
-        val("title", title),
-        val("app-id", APP),
-        val("parent", "w"),
-        flag("sheet"),
-        flag("modal"),
-        val("width", "540"),
-        val("height", height.to_string()),
-    ];
-    let body = byo_kit::page::sheet("keydown");
-    page.put_with("app-window", "sheet", &window, |page| {
-        page.put("view", "sheet-body", &body);
-    });
+fn window(title: &str, page: &mut Page) {
+    byo_kit::page::Sheet::new(APP, title, 540).window(page, |_| ());
 }
 
 /// Names, labels, looks, and whether they can be pressed. A dangerous one is at the other end.
@@ -420,7 +408,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
     let mut all = vec![text("sheet-title", "Run Image", TITLE)];
     all.push(Part::new("scroll-view", "run-form-scroll", |_, page| {
         let outside = "w-full flex-1 min-h-0";
-        page.scroll("run-form", outside, "flex-col", |page| {
+        page.scroll_fit("run-form", outside, "flex-col", |page| {
             rows::card("run-what", "", page, |page| {
                 rows::row("run-image", "Image", "", page, |page| {
                     one("image", &form.image, "nginx:latest", page);
@@ -479,16 +467,16 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
 }
 
 pub fn clean(clean: &Clean) -> Vec<Part> {
-    let mut all = vec![text("sheet-title", "Clean Up", TITLE)];
-    let space = |note: &str| text("sheet-note", note, "text-sm text-fg-muted w-full flex-1");
-    match clean {
+    let mut all = Vec::new();
+    let note = |note: &str| text("sheet-note", note, NOTE);
+    let buttons = match clean {
         Clean::Looks(_) => {
-            all.push(space("Looking for unused items…"));
-            all.push(buttons(&[("cancel", "Cancel", "default", true)]));
+            all.push(note("Looking for unused items…"));
+            buttons(&[("cancel", "Cancel", "default", true)])
         }
         Clean::Works => {
-            all.push(space("Deleting…"));
-            all.push(buttons(&[("cancel", "Close", "default", true)]));
+            all.push(note("Deleting…"));
+            buttons(&[("cancel", "Close", "default", true)])
         }
         Clean::Done(words) => {
             let lines = words.lines().enumerate();
@@ -496,35 +484,35 @@ pub fn clean(clean: &Clean) -> Vec<Part> {
                 let line = cut(&shown(line), 600);
                 text(&format!("sheet-line-{i}"), &line, NOTE)
             }));
-            all.push(space(""));
-            all.push(buttons(&[("cancel", "Done", "primary", true)]));
+            buttons(&[("cancel", "Done", "primary", true)])
         }
         Clean::Found(found, _) if found.is_empty() => {
-            all.push(space("There are no unused items."));
-            all.push(buttons(&[("cancel", "Done", "primary", true)]));
+            all.push(note("There are no unused items."));
+            buttons(&[("cancel", "Done", "primary", true)])
         }
         Clean::Found(found, wanted) => {
-            all.push(text("sheet-note", FOREVER, NOTE));
-            all.push(Part::new("scroll-view", "heaps-scroll", |_, page| {
-                let outside = "w-full flex-1 min-h-0";
-                page.scroll("heaps", outside, "flex-col", |page| {
-                    rows::card("heaps-card", "", page, |page| {
-                        for (heap, name, label, _) in HEAPS {
-                            if let Some(all) = found.get(&heap) {
-                                heap_row(name, label, all, wanted.contains(&heap), page);
-                            }
+            all.push(note(FOREVER));
+            all.push(Part::new("form-group", "heaps-card", |id, page| {
+                rows::card(id, "", page, |page| {
+                    for (heap, name, label, _) in HEAPS {
+                        if let Some(all) = found.get(&heap) {
+                            heap_row(name, label, all, wanted.contains(&heap), page);
                         }
-                    });
+                    }
                 });
             }));
             let is_any = !clean.wanted().is_empty();
-            all.push(buttons(&[
+            buttons(&[
                 ("clean", "Delete", "danger", is_any),
                 ("cancel", "Cancel", "default", true),
-            ]));
+            ])
         }
-    }
-    all
+    };
+    vec![
+        text("sheet-title", "Clean Up", TITLE),
+        middle("sheet-middle", all),
+        buttons,
+    ]
 }
 
 fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut Page) {

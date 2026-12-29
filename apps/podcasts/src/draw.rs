@@ -669,8 +669,8 @@ pub fn sheet(page: &mut Page) {
         val("app-id", APP),
         val("parent", "w"),
         val("width", "380"),
-        val("height", "600"),
         flag("fixed"),
+        flag("fit-height"),
         flag("sheet"),
     ];
     let body = [
@@ -687,10 +687,10 @@ pub fn sheet(page: &mut Page) {
 fn content_of_sheet(app: &App, now: &Now) -> Part {
     let ((path, version), icon) = picture(app, now);
     Part::new("view", "now-all", |id, page| {
-        page.view(
-            id,
-            "w-full flex-1 min-h-0 flex-col items-center gap-4",
-            |page| {
+        page.view(id, "w-full flex-1 min-h-0 flex-col gap-4", |page| {
+            let outside = "flex-1 min-h-0 -mx-dialog -my-1";
+            let inside = "flex-col items-center gap-4 px-dialog py-1";
+            page.scroll_fit("now-main", outside, inside, |page| {
                 pages::cover("now-cover", (path, &*version), 256, icon, page);
                 page.view("now-names", "w-full flex-col items-center gap-1", |page| {
                     let class = "text-lg font-semibold text-fg text-center truncate max-w-full";
@@ -721,17 +721,16 @@ fn content_of_sheet(app: &App, now: &Now) -> Part {
                 page.view("now-choices", "flex-row items-center gap-buttons", |page| {
                     choices(app, "now", page);
                 });
-                page.view("now-space", "flex-1", |_| ());
-                page.view(
-                    "now-end",
-                    "w-full shrink-0 flex-row items-center gap-buttons",
-                    |page| {
-                        page.put("button", "now-now", &[val("label", "Show Details")]);
-                        page.view("now-between", "flex-1", |_| ());
-                        page.put("button", "now-hide", &[val("label", "Done")]);
-                    },
-                );
-            },
-        );
+            });
+            page.view(
+                "now-end",
+                "w-full shrink-0 flex-row items-center gap-buttons",
+                |page| {
+                    page.put("button", "now-now", &[val("label", "Show Details")]);
+                    page.view("now-between", "flex-1", |_| ());
+                    page.put("button", "now-hide", &[val("label", "Done")]);
+                },
+            );
+        });
     })
 }

@@ -502,7 +502,7 @@ impl Daemon {
             let pace = w.pace.map(|(_, until)| until);
             let room = w.room.next();
             [
-                w.gone_at, w.comes_at, morph, growth, arrival, flash, pace, room,
+                w.gone_at, w.comes_at, w.settles, morph, growth, arrival, flash, pace, room,
             ]
         });
         let others = [
@@ -528,8 +528,11 @@ impl Daemon {
             return Ok(());
         }
         let is_due = |at: Option<Instant>| at.is_some_and(|at| at <= now);
-        let mut changed = Vec::new();
+        let (mut changed, mut settled) = (Vec::new(), Vec::new());
         for (id, window) in &mut self.windows {
+            if is_due(window.settles) {
+                settled.push(id.clone());
+            }
             if is_due(window.comes_at) {
                 window.comes_at = None;
             }
@@ -554,6 +557,9 @@ impl Daemon {
         }
         for id in changed {
             self.write_position(&id)?;
+        }
+        for id in settled {
+            self.stop_waiting(&id)?;
         }
         if is_due(self.back_fades) {
             self.back_fades = None;

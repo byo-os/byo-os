@@ -348,8 +348,6 @@ type Button = (&'static str, &'static str, &'static str, bool);
 /// What a sheet looks like now
 struct Look {
     title: String,
-    /// What it begins with, until it is known how high all is
-    height: u32,
     parts: Vec<Part>,
     /// Alone at the left
     left: Option<Button>,
@@ -383,11 +381,9 @@ impl Drawn {
             return;
         };
         let look = look(app, sheet);
-        let has_symbol = symbol(app, sheet).is_some();
         if !self.is_there {
             self.is_there = true;
-            let height = look.height + if has_symbol { 48 } else { 0 };
-            open(app, &look.title, height, page);
+            open(app, &look.title, page);
         } else if self.title != look.title {
             page.patch("app-window", "dp-sheet", &[val("title", &*look.title)]);
         }
@@ -408,13 +404,12 @@ impl Drawn {
     }
 }
 
-fn open(app: &Pages, title: &str, height: u32, page: &mut Page) {
+fn open(app: &Pages, title: &str, page: &mut Page) {
     let window = [
         val("title", title),
         val("app-id", app.home.app_id()),
         val("parent", &*app.window),
         val("width", WIDTH.to_string()),
-        val("height", height.to_string()),
         flag("fixed"),
         flag("fit-height"),
         flag("sheet"),
@@ -424,8 +419,7 @@ fn open(app: &Pages, title: &str, height: u32, page: &mut Page) {
     page.put_with("app-window", "dp-sheet", &window, |page| {
         page.put_with("view", "dp-sheet-body", &body, |page| {
             page.view("dp-sheet-head", "w-full shrink-0 flex-col gap-2", |_| ());
-            let outside = "flex-1 min-h-0 -mx-dialog";
-            page.scroll("dp-sheet-all", outside, "flex-col px-dialog", |page| {
+            page.middle("dp-sheet-all", |page| {
                 page.view("dp-sheet-main", "w-full shrink-0 flex-col gap-3", |_| ());
             });
             // No other program may agree to anything here.
@@ -626,7 +620,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = !name.trim().is_empty() && !is_busy;
             Look {
                 title: "Your Name".to_owned(),
-                height: 240,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "Continue", "primary", can)],
@@ -658,7 +651,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             });
             Look {
                 title: "Recover Account".to_owned(),
-                height: 330,
                 parts: vec![own, ways],
                 left: None,
                 right: vec![CANCEL],
@@ -684,7 +676,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = !address.trim().is_empty() && !password.0.is_empty() && !is_busy;
             Look {
                 title: "Sign In".to_owned(),
-                height: 300,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "Sign In", "primary", can)],
@@ -721,7 +712,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             }
             Look {
                 title: "Approve This on Another Device".to_owned(),
-                height: 330,
                 parts,
                 left: Some((
                     "no-devices",
@@ -746,7 +736,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = !typed.trim().is_empty() && !is_busy;
             Look {
                 title: "Check Your Email".to_owned(),
-                height: 270,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "Continue", "primary", can)],
@@ -756,7 +745,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let when = format!("You can use your account from {}.", words::at(*until));
             Look {
                 title: "Recover Account".to_owned(),
-                height: 220,
                 parts: vec![middle(&when), text("dp-wait-why", WHY_WAIT, NOTE)],
                 left: None,
                 right: vec![("cancel", "Done", "primary", true)],
@@ -790,7 +778,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let is_filled = email.contains('@') && !password.0.is_empty() && password == again;
             Look {
                 title: "Email and Password".to_owned(),
-                height: 470,
                 parts,
                 left: None,
                 right: vec![
@@ -814,7 +801,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = crate::paper::read(typed).is_some() && !is_busy;
             Look {
                 title: "Recovery Kit".to_owned(),
-                height: 330,
                 parts,
                 left: Some(("open", "Open File…", "", !is_busy)),
                 right: vec![CANCEL, ("next", "Recover Account", "primary", can)],
@@ -837,7 +823,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             parts.extend(problem(&naming.error));
             Look {
                 title: "Child’s Name".to_owned(),
-                height: 250,
                 parts,
                 left: None,
                 right: vec![
@@ -876,7 +861,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = six_digits(typed).is_some() && !is_busy;
             Look {
                 title: format!("Is This “{name}”?"),
-                height: 340,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "It’s Them", "primary", can)],
@@ -962,7 +946,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let can = (!has_one || !address.trim().is_empty()) && !is_busy;
             Look {
                 title: "Server".to_owned(),
-                height: 340,
                 parts,
                 left: None,
                 right: vec![CANCEL, ("next", "Save", "primary", can)],
@@ -995,7 +978,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             }
             Look {
                 title: "Choose Contact".to_owned(),
-                height: 440,
                 parts,
                 left: None,
                 right: vec![CANCEL],
@@ -1031,7 +1013,6 @@ fn look_of_digits(digits: &str, error: &str) -> Look {
     parts.extend(problem(error));
     Look {
         title: "Trusted Person".to_owned(),
-        height: 340,
         parts,
         left: None,
         right: vec![("cancel", "Close", "", true)],
@@ -1079,7 +1060,6 @@ fn look_of_trust(app: &Pages) -> Look {
     }
     Look {
         title: "Choose a Trusted Person".to_owned(),
-        height: 420,
         parts,
         left: Some(("person", "Add Person…", "", true)),
         right: vec![CANCEL],
@@ -1168,10 +1148,8 @@ fn look_of_member(app: &Pages, joining: &Joining) -> Look {
         }));
     }
     parts.extend(problem(&joining.error));
-    let rows = people.len().min(5) as u32;
     Look {
         title: "Add Member".to_owned(),
-        height: 230 + 26 * rows + if can_help { 70 } else { 0 },
         parts,
         left: None,
         right: vec![CANCEL, ("next", "Continue", "primary", !joining.is_busy)],
@@ -1227,7 +1205,6 @@ fn look_of_help(app: &Pages, help: &Helping) -> Look {
     parts.extend(problem(&help.error));
     Look {
         title: "Get Help".to_owned(),
-        height: 300 + 44 * people.len().min(4) as u32,
         parts,
         left: None,
         right: vec![CANCEL],
@@ -1251,7 +1228,6 @@ fn look_of_code(
     let can = !typed.trim().is_empty() && !is_busy;
     Look {
         title: title.to_owned(),
-        height: 290,
         parts,
         left: None,
         right: vec![CANCEL, ("next", next, "primary", can)],
@@ -1263,7 +1239,6 @@ fn look_of_team_code(code: &str) -> Look {
     let class = "text-2xl font-semibold text-fg text-center w-full py-4";
     Look {
         title: "Setup Code".to_owned(),
-        height: 260,
         parts: vec![
             text("dp-sheet-note", note, TEXT),
             text("dp-team-code", code, class),
@@ -1337,7 +1312,6 @@ fn look_of_allow(app: &Pages, error: &str, is_busy: bool) -> Look {
     parts.extend(problem(error));
     Look {
         title: "Allow Management".to_owned(),
-        height: 420,
         parts,
         left: None,
         right: vec![CANCEL],
@@ -1380,7 +1354,6 @@ fn look_of_replace(app: &Pages, error: &str, is_busy: bool) -> Look {
     parts.extend(problem(error));
     Look {
         title: "Replace a Device".to_owned(),
-        height: 400,
         parts,
         left: None,
         right: vec![CANCEL],
@@ -1404,7 +1377,6 @@ fn look_of_lost(app: &Pages, lost: &Lost) -> Look {
     parts.extend(problem(&lost.error));
     Look {
         title,
-        height: 230,
         parts,
         left: Some((
             "lost-remove",
@@ -1435,7 +1407,6 @@ fn look_of_guest(features: &[&str], is_tomorrow: bool, error: &str, is_busy: boo
     let can = !features.is_empty() && !is_busy;
     Look {
         title: "Guest Pass".to_owned(),
-        height: 400,
         parts,
         left: None,
         right: vec![CANCEL, ("next", "Create", "primary", can)],
@@ -1465,7 +1436,6 @@ fn look_of_pass(app: &Pages, invite: &str) -> Look {
     }
     Look {
         title: "Guest Pass".to_owned(),
-        height: 540,
         parts,
         left: None,
         right: vec![
@@ -1503,11 +1473,6 @@ fn look_of_outcomes(task: &Task, all: &[Outcome]) -> Look {
     });
     Look {
         title: task.title.to_owned(),
-        height: if all.len() > 1 || matches!(task.name, "logs" | "status") {
-            460
-        } else {
-            220
-        },
         parts: parts.collect(),
         left: None,
         right: vec![("cancel", "Close", "primary", true)],
@@ -1593,9 +1558,8 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         true => "Add Person",
         false => "Add Device",
     };
-    let look = |height, parts, right| Look {
+    let look = |parts, right| Look {
         title: title.to_owned(),
-        height,
         parts,
         left: None,
         right,
@@ -1608,14 +1572,14 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         (Some(_), "name") if pair.is_found => return your_name(pair),
         (Some(_), "name") => {
             let parts = vec![middle("Enter your name on the other device.")];
-            return look(200, parts, vec![CANCEL]);
+            return look(parts, vec![CANCEL]);
         }
         // Only the answer to that counts.
         (Some(invite), "compare" | "asks") if invite.is_asked && !invite.is_confirmed => {
             let parts = vec![middle(
                 "Answer the question that this device shows in another window.",
             )];
-            return look(200, parts, vec![CANCEL]);
+            return look(parts, vec![CANCEL]);
         }
         (Some(invite), "compare" | "asks") => return asks(title, invite, pair),
         (Some(invite), "failed") => return failed(title, &why(&invite.error, pair), pair),
@@ -1628,17 +1592,15 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
     }
     if pair.is_check {
         let parts = vec![middle("Waiting for the other device…")];
-        return look(200, parts, vec![CANCEL]);
+        return look(parts, vec![CANCEL]);
     }
     if pair.is_scanning {
         return scan(title, pair);
     }
     let mut parts = vec![text("dp-sheet-note", hint(pair), TEXT)];
-    let mut height = 300;
     let is_waiting = pair.is_joining;
     if pair.has_code() && !is_waiting {
         parts.extend(code(app, invite));
-        height += 60 + app.qr.as_ref().map_or(0, |qr| qr.width as u32);
     }
     let has_field = pair.has_field();
     if has_field {
@@ -1654,7 +1616,6 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
                 flag_if(&mut props, "disabled", is_waiting);
                 page.put("button", id, &props);
             }));
-            height += 36;
         }
     }
     if is_waiting {
@@ -1664,7 +1625,6 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
     // Nothing is said about devices nearby if there are none, as the code works without that.
     if !app.model.nearby.is_empty() {
         parts.push(nearby(app, is_waiting));
-        height += 60 + 48 * app.model.nearby.len().min(3) as u32;
     }
     let can = !pair.typed.trim().is_empty() && !is_waiting;
     let mut right = vec![CANCEL];
@@ -1680,7 +1640,7 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
     };
     Look {
         left,
-        ..look(height, parts, right)
+        ..look(parts, right)
     }
 }
 
@@ -1708,7 +1668,6 @@ fn scan(title: &str, pair: &Pair) -> Look {
     parts.extend(problem(&pair.error));
     Look {
         title: title.to_owned(),
-        height: 440,
         parts,
         left: Some(("type", "Enter Code…", "", true)),
         right: vec![CANCEL],
@@ -1739,7 +1698,6 @@ fn failed(title: &str, why: &str, pair: &Pair) -> Look {
     }
     Look {
         title: title.to_owned(),
-        height: 240,
         parts: vec![middle(why)],
         left: None,
         right,
@@ -1855,7 +1813,6 @@ fn use_pass(pair: &Pair) -> Look {
     parts.extend(problem(&pair.error));
     Look {
         title: "Use this guest pass?".to_owned(),
-        height: 260,
         parts,
         left: None,
         right: vec![CANCEL, ("yes", "Use Pass", "primary", !is_busy)],
@@ -1891,7 +1848,6 @@ fn your_name(pair: &Pair) -> Look {
     let can = !pair.name.trim().is_empty() && !pair.is_busy;
     Look {
         title: "Your Name".to_owned(),
-        height: 270,
         parts,
         left: None,
         right: vec![CANCEL, ("next", "Continue", "primary", can)],
@@ -1933,7 +1889,6 @@ fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
         parts.push(middle(&there(invite, pair)));
         return Look {
             title: title.to_owned(),
-            height: if has_digits { 260 } else { 200 },
             parts,
             left: None,
             right: vec![CANCEL],
@@ -1992,14 +1947,8 @@ fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
         ));
     }
     parts.extend(problem(&pair.error));
-    let rest = match () {
-        () if has_choice => 390,
-        () if is_child => 350,
-        () => 300,
-    };
     Look {
         title: agreement.question,
-        height: rest + if has_digits { 90 } else { 0 },
         parts,
         left: None,
         right: vec![
@@ -2066,7 +2015,6 @@ fn look_of_confirm(
     parts.extend(problem(error));
     Look {
         title: format!("Confirm “{name}”?"),
-        height: 390,
         parts,
         left: None,
         right: vec![CANCEL, ("next", "Confirm", "primary", !is_busy)],

@@ -23,6 +23,8 @@ pub enum Step {
     Changed,
     /// They may not be needed any more, if that is still so in a while.
     Wait,
+    /// One is needed, unless the window gets higher in a moment.
+    Hold,
 }
 
 /// Which bars there are. There are none before anything was measured.
@@ -32,6 +34,8 @@ pub struct Fit {
     pub bars: (bool, bool),
     last: Option<Sizes>,
     is_waiting: bool,
+    /// The window may get higher before that.
+    is_held: bool,
     /// A bar was taken away, and nothing was measured since then.
     is_tried: bool,
     /// That didn't work: without the bar, it doesn't fit, but with it, it does. Text around a picture that
@@ -43,13 +47,14 @@ pub struct Fit {
 
 impl Fit {
     /// Something has another size. `axes` are those that can be scrolled at all, and `takes_space` says whether the
-    /// bars do.
+    /// bars do. With `fits`, the window gets as high as all of it if it can.
     pub fn measure(
         &mut self,
         content: Size,
         view: Size,
         axes: (bool, bool),
         takes_space: bool,
+        fits: bool,
     ) -> Step {
         // It isn't shown.
         if view.0 <= 0.0 || view.1 <= 0.0 {
@@ -71,6 +76,13 @@ impl Fit {
         }
         let was_tried = std::mem::take(&mut self.is_tried);
         let bars = (self.bars.0 || is_over.0, self.bars.1 || is_over.1);
+        if fits && bars != self.bars {
+            self.is_tried = was_tried;
+            return match std::mem::replace(&mut self.is_held, true) {
+                true => Step::Nothing,
+                false => Step::Hold,
+            };
+        }
         if bars != self.bars {
             self.bars = bars;
             self.is_back = was_tried;
@@ -116,8 +128,15 @@ impl Fit {
         (self.bars.0 && fits.0, self.bars.1 && fits.1)
     }
 
-    /// It was waited for long enough. Returns whether that took bars away.
-    pub fn settle(&mut self) -> bool {
+    /// It was waited for long enough. Returns whether other bars are there now.
+    pub fn settle(&mut self, axes: (bool, bool)) -> bool {
+        self.is_waiting = false;
+        if std::mem::take(&mut self.is_held)
+            && let Some(Sizes { content, view }) = self.last
+            && self.measure(content, view, axes, true, false) == Step::Changed
+        {
+            return true;
+        }
         self.is_waiting = false;
         let needless = self.needless();
         if needless == (false, false) || self.stuck_at.is_some() && self.stuck_at == self.last {
@@ -136,7 +155,7 @@ mod tests {
     const DOWN: (bool, bool) = (true, false);
 
     fn high(fit: &mut Fit, content: f64, width: f64) -> Step {
-        fit.measure((content, width), (100.0, width), DOWN, true)
+        fit.measure((content, width), (100.0, width), DOWN, true, false)
     }
 
     #[test]
@@ -151,9 +170,9 @@ mod tests {
         assert_eq!(high(&mut fit, 95.0, 284.0), Step::Wait);
         assert_eq!(high(&mut fit, 98.0, 284.0), Step::Nothing);
         assert_eq!(high(&mut fit, 110.0, 284.0), Step::Nothing);
-        assert!(!fit.settle());
+        assert!(!fit.settle(DOWN));
         assert_eq!(high(&mut fit, 95.0, 284.0), Step::Wait);
-        assert!(fit.settle());
+        assert!(fit.settle(DOWN));
         assert_eq!(fit.bars, (false, false));
         assert_eq!(high(&mut fit, 95.0, 300.0), Step::Nothing);
     }
@@ -163,15 +182,15 @@ mod tests {
         let mut fit = Fit::default();
         assert_eq!(high(&mut fit, 105.0, 300.0), Step::Changed);
         assert_eq!(high(&mut fit, 98.0, 284.0), Step::Wait);
-        assert!(fit.settle());
+        assert!(fit.settle(DOWN));
         // Without the bar, it doesn't fit, so this isn't tried forever.
         assert_eq!(high(&mut fit, 105.0, 300.0), Step::Changed);
         assert_eq!(high(&mut fit, 98.0, 284.0), Step::Nothing);
         assert_eq!(high(&mut fit, 98.0, 284.0), Step::Nothing);
-        assert!(!fit.settle());
+        assert!(!fit.settle(DOWN));
         // Something else may fit.
         assert_eq!(high(&mut fit, 60.0, 284.0), Step::Wait);
-        assert!(fit.settle());
+        assert!(fit.settle(DOWN));
     }
 
     #[test]
@@ -179,24 +198,53 @@ mod tests {
         let mut fit = Fit::default();
         let both = (true, true);
         let view = (300.0, 300.0);
-        assert_eq!(fit.measure((500.0, 295.0), view, both, true), Step::Changed);
+        assert_eq!(
+            fit.measure((500.0, 295.0), view, both, true, false),
+            Step::Changed
+        );
         let view = (300.0, 284.0);
-        assert_eq!(fit.measure((500.0, 295.0), view, both, true), Step::Changed);
+        assert_eq!(
+            fit.measure((500.0, 295.0), view, both, true, false),
+            Step::Changed
+        );
         let view = (284.0, 284.0);
-        assert_eq!(fit.measure((295.0, 295.0), view, both, true), Step::Wait);
-        assert!(fit.settle());
+        assert_eq!(
+            fit.measure((295.0, 295.0), view, both, true, false),
+            Step::Wait
+        );
+        assert!(fit.settle(both));
         assert_eq!(fit.bars, (false, false));
+    }
+
+    #[test]
+    fn bars_wait_for_the_window() {
+        let mut fit = Fit::default();
+        let high = |fit: &mut Fit, content: f64, view: f64| {
+            fit.measure((content, 300.0), (view, 300.0), DOWN, true, true)
+        };
+        assert_eq!(high(&mut fit, 90.0, 90.0), Step::Nothing);
+        assert_eq!(high(&mut fit, 120.0, 90.0), Step::Hold);
+        assert_eq!(high(&mut fit, 125.0, 90.0), Step::Nothing);
+        // It got higher.
+        assert_eq!(high(&mut fit, 125.0, 125.0), Step::Nothing);
+        assert!(!fit.settle(DOWN));
+        assert_eq!(fit.bars, (false, false));
+        // It can't.
+        assert_eq!(high(&mut fit, 500.0, 125.0), Step::Hold);
+        assert!(fit.settle(DOWN));
+        assert_eq!(fit.bars, DOWN);
+        assert!(!fit.settle(DOWN));
     }
 
     #[test]
     fn those_on_top_take_no_space() {
         let mut fit = Fit::default();
-        let step = fit.measure((500.0, 300.0), (100.0, 300.0), DOWN, false);
+        let step = fit.measure((500.0, 300.0), (100.0, 300.0), DOWN, false, false);
         assert_eq!((step, fit.bars), (Step::Nothing, DOWN));
-        let step = fit.measure((50.0, 300.0), (100.0, 300.0), DOWN, false);
+        let step = fit.measure((50.0, 300.0), (100.0, 300.0), DOWN, false, false);
         assert_eq!((step, fit.bars), (Step::Nothing, (false, false)));
         assert_eq!(
-            fit.measure((9.0, 9.0), (0.0, 0.0), DOWN, true),
+            fit.measure((9.0, 9.0), (0.0, 0.0), DOWN, true, false),
             Step::Nothing
         );
     }
