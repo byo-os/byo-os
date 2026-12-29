@@ -78,6 +78,8 @@ const SOON: i64 = 5;
 
 /// What was asked for
 enum Asked {
+    /// How high the sheet has to be
+    Height,
     Created,
     /// The recovery kit, to be printed, or else saved
     Kit {
@@ -521,8 +523,13 @@ impl Pages {
         let new = wanted.and_then(|text| {
             let code = byo_kit::qr::code(&text)?;
             let image = self.out.lock().upload(&code.picture());
-            // Short ones can be small, and leave space for the rest.
-            let width = code.width(if text.len() < 40 { 132 } else { 264 });
+            // Short ones can be small, and there is more in the sheet for pairing than in the others.
+            let most = match &self.sheet {
+                _ if text.len() < 40 => 132,
+                Some(Sheet::Pair(_)) => 200,
+                _ => 264,
+            };
+            let width = code.width(most);
             Some(Qr { text, image, width })
         });
         std::mem::replace(&mut self.qr, new)
