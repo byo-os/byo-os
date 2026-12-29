@@ -3299,6 +3299,32 @@ fn windows_stay_in_the_space_that_they_were_moved_to() {
 }
 
 #[test]
+fn windows_that_wait_for_a_box_get_darker() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=300 x=100 y=136");
+    assert!(
+        !&t.open("b", "width=300 height=200 parent=a sheet modal")
+            .contains("scrim")
+    );
+    // With another theme, while it is open
+    let out = t.send(&format!("+appearance s:look {DIALOG_BOXES}"));
+    has(&out, "@view app_-a-root {");
+    has(&out, "+view app_-a-scrim ");
+    // It is drawn again, so it needs that again, too.
+    has(
+        &t.open("a", "width=640 height=300 x=100 y=136"),
+        "+view app_-a-scrim ",
+    );
+    assert!(!&t.send("@app-window app:b title=B").contains("scrim"));
+    has(&t.send("-app-window app:b"), "-view app_-a-scrim");
+    // Nothing waits for one that isn't modal.
+    assert!(
+        !&t.open("c", "width=300 height=200 parent=a sheet")
+            .contains("scrim")
+    );
+}
+
+#[test]
 fn sheets_fit_on_a_smaller_screen() {
     let mut t = Test::new();
     t.open("a", "width=600 height=300 x=100 y=136");

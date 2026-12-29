@@ -424,7 +424,8 @@ impl Sheet {
             val("height", height.to_string()),
         ]);
         let body = Part::new("view", self.id("frame"), |id, page| {
-            let class = "w-full h-full skin-window-content rounded-concentric overflow-clip";
+            let class =
+                "w-full h-full skin-window-content skin-dialog rounded-concentric overflow-clip";
             page.view(id, class, |page| self.body(page));
         });
         (props, vec![body])

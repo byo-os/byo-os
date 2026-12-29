@@ -29,6 +29,7 @@ mod pushed;
 mod remote;
 mod samples;
 mod screens;
+mod scrims;
 mod signs;
 mod spaces;
 mod swipe;
@@ -232,6 +233,7 @@ struct Daemon {
     proxies: proxy::Proxies,
     panels: panels::Panels,
     /// Those that only look like windows
+    scrims: scrims::Scrims,
     samples: Vec<samples::Sample>,
     /// Files that no window shows yet
     opened: Vec<origin::Opened>,
@@ -345,6 +347,7 @@ impl Daemon {
         self.update_titles()?;
         self.draw_panels()?;
         self.draw_samples()?;
+        self.draw_scrims()?;
         self.tell()
     }
 
@@ -385,6 +388,7 @@ impl Daemon {
             identified: None,
             proxies: proxy::Proxies::default(),
             panels: panels::Panels::default(),
+            scrims: Default::default(),
             samples: Vec::new(),
             opened: Vec::new(),
             snap: Snap::default(),
@@ -682,6 +686,7 @@ impl Daemon {
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
         let is_new = !self.windows.contains_key(id);
+        self.scrims.forget(id);
         let seen = (!is_new).then(|| self.seen(id, Instant::now()));
         if is_new {
             let mut window = match self.saved.remove(id) {

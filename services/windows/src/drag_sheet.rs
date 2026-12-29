@@ -134,7 +134,7 @@ impl Daemon {
         props: &[Prop],
     ) -> io::Result<Option<bool>> {
         let on = self.windows.get(id).and_then(|w| w.phone.as_ref());
-        if !on.is_some_and(OnPhone::is_sheet) {
+        if !on.is_some_and(OnPhone::is_pulled) {
             return Ok(None);
         }
         let is_primary = prop(props, "button").is_none_or(|b| b == "0");

@@ -115,6 +115,9 @@ only gives way a bit. Pulling an `alert` down is its Cancel button. One with sev
 
 With `detents="medium large"`, it opens at half the height, and can be dragged to the full one.
 
+With a theme that has `sheet-look=box`, such as Paper, questions (`fixed` windows with a `heading`, as every `alert` is one) are in the middle of the screen instead, and
+what is behind them only gets darker. Everything larger still comes from below.
+
 All windows with a `parent` are sheets on a phone, also those that are ordinary windows on the desktop, such as Settings.
 
 ## The home screen

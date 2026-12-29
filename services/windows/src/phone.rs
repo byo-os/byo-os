@@ -10,7 +10,7 @@ use byo::protocol::{EventKind, Prop};
 use byo_kit::out::{flag, val};
 
 use crate::cards::View;
-use crate::controls::{Covered, Use};
+use crate::controls::{Covered, Sheets, Use};
 use crate::density::Density;
 use crate::drag_sheet::Glide;
 use crate::menubar::MENUS_BUTTON;
@@ -27,6 +27,9 @@ const ROW: f64 = 44.0;
 const GRIP: f64 = 20.0;
 /// What one sees at least of what is behind the highest sheet, below the status bar
 const LOOKS_OUT: f64 = 10.0;
+/// The least space around a question in the middle of the screen, and how wide it is at most
+const AROUND: f64 = 24.0;
+const DIALOG: f64 = 560.0;
 /// How far a sheet goes on below the screen, so that nothing is there when someone pulls it up a bit
 const BELOW: f64 = 60.0;
 /// A sheet that covers less of the screen, and that nothing waits for, leaves what is behind it as it is.
@@ -108,12 +111,17 @@ pub struct Place {
     /// How large the app should make its content, if it can
     asks: Option<Size>,
     most: Size,
+    /// It is in the middle of the screen instead of at its lower end.
+    pub is_middle: bool,
 }
 
 impl Place {
     /// How much of the screen a sheet takes if all of it can be seen
     pub fn height(&self) -> f64 {
-        self.frame.size.h - BELOW
+        match self.is_middle {
+            true => self.frame.size.h,
+            false => self.frame.size.h - BELOW,
+        }
     }
 }
 
@@ -190,6 +198,11 @@ impl OnPhone {
     pub fn is_sheet(&self) -> bool {
         self.place.kind == Kind::Sheet
     }
+
+    /// It comes from below, and people can pull it back down.
+    pub fn is_pulled(&self) -> bool {
+        self.is_sheet() && !self.place.is_middle
+    }
 }
 
 /// Put something of this size into the middle of `room`, and make it smaller if it doesn't fit.
@@ -228,6 +241,7 @@ impl Window {
     fn place_on_phone(&self, on: &OnPhone, kind: Kind, space: &Space) -> Place {
         match kind {
             Kind::Page => self.as_page(on, space),
+            Kind::Sheet if self.is_middle() => self.as_middle(space),
             Kind::Sheet => self.as_sheet(on, space),
         }
     }
@@ -288,6 +302,50 @@ impl Window {
             asks,
             most: room.size,
             ..page
+        }
+    }
+
+    /// Themes with dialogs in the middle of the screen want questions there on a phone, too. Everything larger comes from
+    /// below, as fingers get there more easily.
+    fn is_middle(&self) -> bool {
+        self.look.sheets == Sheets::Box && self.is_question() && !self.is_flexible()
+    }
+
+    /// A question in the middle of what can be seen, with some space around it
+    fn as_middle(&self, space: &Space) -> Place {
+        let all = space.screen.size;
+        let high = all.h - space.top - space.covered();
+        let most = Size {
+            w: (all.w - space.sides.0 - space.sides.1 - 2.0 * AROUND).clamp(1.0, DIALOG),
+            h: (high - 2.0 * AROUND).max(1.0),
+        };
+        let room = Area {
+            at: Point::default(),
+            size: most,
+        };
+        let (_, scale) = centered(self.size, room);
+        let size = Size {
+            w: (self.size.w * scale).round(),
+            h: (self.size.h * scale).round(),
+        };
+        let (content, _) = centered(self.size, Area { size, ..room });
+        Place {
+            kind: Kind::Sheet,
+            is_middle: true,
+            device: space.device,
+            screen: all.h,
+            frame: Area {
+                at: Point {
+                    x: space.screen.at.x + ((all.w - size.w) / 2.0).round(),
+                    y: space.screen.at.y + space.top + ((high - size.h) / 2.0).round(),
+                },
+                size,
+            },
+            content,
+            scale,
+            asks: (scale < 1.0).then_some(most),
+            most,
+            ..Place::default()
         }
     }
 
@@ -399,7 +457,7 @@ impl Window {
         };
         let mut parts = vec![DIM_PART];
         parts.extend(on.place.row.map(|_| ROW_PART));
-        parts.extend(on.is_sheet().then_some(GRIP_PART));
+        parts.extend(on.is_pulled().then_some(GRIP_PART));
         parts
     }
 
@@ -419,6 +477,7 @@ impl Window {
         let is_sheet = on.is_sheet();
         let is_lifted = is_sheet || self.shift.is_lifted;
         let look = match (is_sheet, is_lifted) {
+            (true, _) if on.place.is_middle => "rounded-window skin-sheet".to_owned(),
             (true, _) => "rounded-t-window skin-sheet".to_owned(),
             (_, true) => format!("rounded-window {}", window_skin(self.active)),
             _ => window_skin(self.active).to_owned(),
@@ -431,12 +490,13 @@ impl Window {
         };
         let shown = if self.is_gone { "hidden" } else { "" };
         let shadow = match (is_sheet, is_lifted) {
+            (true, _) if on.place.is_middle => "0 10px 30px rgba(0,0,0,0.5)",
             (true, _) => "0 -4px 24px rgba(0,0,0,0.25)",
             (_, true) => "0 10px 30px rgba(0,0,0,0.5)",
             _ => "none",
         };
         // Those that are only for a sheet hear what nothing in it does anything with.
-        let events = match (is_sheet, on.hears_scroll) {
+        let events = match (on.is_pulled(), on.hears_scroll) {
             (true, true) => {
                 "pointerdown capture, keydown capture, scroll capture, pointermove, pointerup, lostpointercapture"
             }
@@ -461,7 +521,9 @@ impl Window {
             false => root.push(self.phone_order(on)),
         }
         root.extend(self.shift.props());
-        if is_sheet {
+        if on.place.is_middle {
+            root.extend(["enter", "exit"].map(|name| val(name, "opacity-0 scale-95")));
+        } else if is_sheet {
             let out = format!("translate-y-[{:.1}]", on.place.height());
             root.extend([val("enter", out.clone()), val("exit", out)]);
         } else if let Some(shift) = on.exit {
@@ -484,7 +546,7 @@ impl Window {
         if on.place.scale < 1.0 {
             content.push(val("scale", format!("{:.4}", on.place.scale)));
         }
-        if on.is_sheet() {
+        if on.is_pulled() {
             content.push(val("events", "pointerdown,scroll"));
         }
         content.extend(self.phone_covered(on));
@@ -547,7 +609,7 @@ impl Window {
             if let Some(top) = on.place.row {
                 self.draw_row(em, on, top)?;
             }
-            if on.is_sheet() {
+            if on.is_pulled() {
                 self.draw_grip(em)?;
             }
             let mut dim = self.phone_dim(on).to_vec();
@@ -1044,6 +1106,12 @@ impl Daemon {
         let way = (on.place.height() - on.place.lower).max(1.0);
         let part = 1.0 - (on.y() - on.place.lower) / way;
         (part.clamp(0.0, 1.0), on.held.is_some())
+    }
+
+    /// Whether a question in the middle of the screen is what covers it, which leaves it where it is
+    pub fn waits_behind(&self, id: &str) -> bool {
+        let sheet = self.sheet_on(id).and_then(|w| self.windows.get(w));
+        sheet.is_some_and(|w| w.phone.as_ref().is_some_and(|on| on.place.is_middle))
     }
 
     /// Draw a window where `shift` says, in front of what has covered it this far. Returns whether anything is new.

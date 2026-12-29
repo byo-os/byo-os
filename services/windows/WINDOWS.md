@@ -118,7 +118,7 @@ closed with their own buttons or a key.
   itself (`decorations=none`), it still does.
 - `box`: a frame without a title bar (the skin `window-frame-box`), in the middle of the screen and a bit above that. It can't be moved or resized.
   If it is larger than the screen, it is asked to be smaller, and scrolls until then, or always if it is `fixed`. One that isn't `modal` is a
-  `window` instead, as people need what is behind it, such as when they change a toolbar.
+  `window` instead, as people need what is behind it, such as when they change a toolbar. The skin `window-scrim` can make the window that waits darker.
 
 All of them stay in front of their parent and belong to it: they are minimized with it, and aren't shown on their own in the overview. If the theme changes
 while one is open, only its frame does. What is in it should be fine with all four corners, such as with `rounded-concentric`.

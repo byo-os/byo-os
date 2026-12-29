@@ -387,7 +387,7 @@ pub fn window(title: &str, page: &mut Page) {
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let class =
-            "w-full h-full flex-col p-dialog skin-window-content rounded-concentric overflow-clip";
+            "w-full h-full flex-col p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip";
         let body = [
             val("class", class),
             val("events", "keydown"),

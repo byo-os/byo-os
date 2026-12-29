@@ -41,8 +41,7 @@ pub fn sheet(events: &str) -> [Prop; 3] {
 }
 
 /// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
-pub const SHEET: &str =
-    "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip";
 
 /// The heading of a sheet. If the theme has windows instead, their title says it already, and this isn't there.
 pub const SHEET_TITLE: &str =

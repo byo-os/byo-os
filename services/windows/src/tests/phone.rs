@@ -303,6 +303,33 @@ fn questions_belong_to_what_one_sees_of_an_app() {
 }
 
 #[test]
+fn questions_in_the_middle_of_the_screen() {
+    let mut t = phone();
+    t.send("+appearance s:look device=phone sheet-look=box");
+    t.open("a", OVERLAY);
+    let out = t.open(
+        "q",
+        "width=260 height=150 parent=a sheet modal heading fixed",
+    );
+    has(&out, "rounded-window skin-sheet");
+    has(&out, "enter=\"opacity-0 scale-95\"");
+    has_no(&out, "app_-q-grip");
+    let place = t.window("q").phone.as_ref().unwrap().place;
+    let middle = place.frame.center();
+    assert_eq!((place.frame.size.w, place.frame.size.h), (260.0, 150.0));
+    assert!((middle.x - 195.0).abs() < 1.0 && (300.0..500.0).contains(&middle.y));
+    // What is behind it is darker, but as large as before.
+    t.later(1000);
+    let behind = t.window("a");
+    assert_eq!(behind.shift.scale, 1.0);
+    assert_eq!(t.0.covered_part("app:a").0, 1.0);
+    // Larger things still come from below.
+    t.send("-app-window app:q");
+    let out = t.open("s", "width=300 height=400 parent=a sheet modal");
+    has(&out, "app_-s-grip");
+}
+
+#[test]
 fn going_home_and_back() {
     let mut t = phone();
     assert_eq!(view(&t), View::Home);

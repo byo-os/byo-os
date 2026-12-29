@@ -694,6 +694,10 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window", ""),
     ("window-active", ""),
     ("window-content", "bg-surface"),
+    // On top of that, the content of a dialog about a window
+    ("dialog", ""),
+    // Over a window that waits for a dialog in the middle of the screen
+    ("window-scrim", "hidden"),
     ("window-content-line", ""),
     ("sheet", ""),
     ("titlebar", "bg-titlebar-inactive border-line"),
