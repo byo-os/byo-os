@@ -6,16 +6,13 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-cameras.workspace = true
 # Microphones, and what makes videos
 byo-capture = { path = "../../services/capture" }
+byo-codes.workspace = true
 byo-kit.workspace = true
 # Only to write JPEG
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 jiff = "0.2"
-libc = "0.2"
-memmap2 = "0.9"
-serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true
-# Most cameras send one JPEG after the other. This also gives the brightness and colors in them as they are.
-zune-jpeg = "0.5"

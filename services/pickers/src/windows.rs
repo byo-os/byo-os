@@ -14,6 +14,8 @@ pub struct Windows {
     all: HashMap<String, String>,
     /// The `window-info` that was active last, by app. The one for an empty name is the last one of all.
     active: HashMap<String, String>,
+    /// The `app-id` of the windows of each client
+    apps: HashMap<String, String>,
 }
 
 fn client(id: &str) -> &str {
@@ -29,6 +31,9 @@ impl Windows {
         let Some(window) = self.all.get(info) else {
             return;
         };
+        if let Some(app) = get(props, "app-id") {
+            self.apps.insert(client(window).to_owned(), app.to_owned());
+        }
         // It is there as `~active` too, if that is over.
         let is_active = has(props, "active") && !props.contains(&Prop::remove("active"));
         if is_active && !window.ends_with(PANEL) {
@@ -49,6 +54,11 @@ impl Windows {
         let own = self.active.get(client(object));
         let info = own.or_else(|| self.active.get(""))?;
         self.all.get(info).map(String::as_str)
+    }
+
+    /// What the app that an object is from calls itself
+    pub fn app(&self, object: &str) -> Option<&str> {
+        self.apps.get(client(object)).map(String::as_str)
     }
 
     /// The view that has all of a window
@@ -72,7 +82,10 @@ mod tests {
         windows.heard("w:p-info", &info("pickers:p3-board"));
         assert_eq!(windows.of("a:well"), Some("a:one"));
         assert_eq!(windows.of("c:well"), Some("b:one"));
-        windows.heard("w:a_2-info", &[val("window", "a:two")]);
+        let second = [val("window", "a:two"), val("app-id", "org.a")];
+        windows.heard("w:a_2-info", &second);
+        assert_eq!(windows.app("a:scanner"), Some("org.a"));
+        assert_eq!(windows.app("b:scanner"), None);
         assert_eq!(windows.of("a:well"), Some("a:one"));
         windows.heard("w:a_2-info", &[flag("active")]);
         assert_eq!(windows.of("a:well"), Some("a:two"));

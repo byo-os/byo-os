@@ -2,12 +2,11 @@
 
 use std::path::{Path, PathBuf};
 
+use byo_cameras::frame::Frame;
 use byo_capture::names;
 use image::ExtendedColorType;
 use image::codecs::jpeg::JpegEncoder;
 use jiff::Zoned;
-
-use crate::frame::Frame;
 
 /// One can't see what is lost.
 const QUALITY: u8 = 93;

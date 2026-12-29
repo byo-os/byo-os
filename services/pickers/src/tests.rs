@@ -513,3 +513,123 @@ fn printing() {
     has(&out, "-file-dialog p1-file");
     has(&t.send("!press 2 p1-cancel"), "!close 0 app:p");
 }
+
+mod scanner {
+    use std::sync::Arc;
+
+    use byo_cameras::frame::Frame;
+    use byo_cameras::source::{Backend, Camera, Facing, Feed, Wish};
+
+    use super::*;
+
+    /// Cameras that all see the same code
+    struct Fake(Vec<Camera>);
+
+    struct Still(Frame);
+
+    impl Feed for Still {
+        fn next(&mut self) -> Result<Option<Frame>, String> {
+            std::thread::sleep(Duration::from_millis(5));
+            Ok(Some(self.0.clone()))
+        }
+    }
+
+    impl Backend for Fake {
+        fn name(&self) -> &'static str {
+            "fake"
+        }
+
+        fn list(&self) -> Result<Vec<Camera>, String> {
+            Ok(self.0.clone())
+        }
+
+        fn open(&self, _: &Camera, _: Wish) -> Result<Box<dyn Feed>, String> {
+            let code = qrcode::QrCode::new("https://example.org").unwrap();
+            let (side, dark) = (code.width(), code.to_colors());
+            let mut frame = Frame::plain(480, 320, [220, 128, 128]);
+            for (at, y) in frame.pixels[..480 * 320].iter_mut().enumerate() {
+                let (Some(x), Some(row)) =
+                    ((at % 480).checked_sub(120), (at / 480).checked_sub(60))
+                else {
+                    continue;
+                };
+                let (x, row) = (x / 7, row / 7);
+                if x < side && row < side && dark[row * side + x] == qrcode::Color::Dark {
+                    *y = 20;
+                }
+            }
+            Ok(Box::new(Still(frame)))
+        }
+    }
+
+    fn with(names: &[(&str, Facing)]) -> Test {
+        let cameras = names.iter().map(|(name, facing)| Camera {
+            id: (*name).to_owned(),
+            name: (*name).to_owned(),
+            facing: *facing,
+            turn: 0,
+            device: String::new(),
+        });
+        let mut t = start();
+        let all: Vec<Box<dyn Backend>> = vec![Box::new(Fake(cameras.collect()))];
+        t.pickers.cx.cameras = Arc::new(all);
+        t
+    }
+
+    const BOTH: [(&str, Facing); 2] = [("One", Facing::Front), ("Two", Facing::Back)];
+
+    #[test]
+    fn it_reads_a_code_once() {
+        let mut t = with(&BOTH);
+        t.send("+window-info w:a_1-info window=app:one app-id=org.a active");
+        let mut out = t.send("?expand 0 app:s kind=code-scanner kinds=qr");
+        has(&out, "+view p1-scan");
+        has(&out, "?frame 1 p1-scan");
+        out += &t.until("+button p1-flip");
+        // Nobody has seen it yet.
+        lacks(&out, "camera-use");
+        let out = t.send(".frame 1 time=1 refresh=16666");
+        has(&out, "+camera-use p1-on camera=One app-id=org.a");
+        let mut out = t.until("!found 0 app:s");
+        has(&out, "https://example.org");
+        has(&out, "+buffer p1-pixels");
+        has(&out, "$buf(p1-pixels)");
+        out.clear();
+        for _ in 0..40 {
+            let input = t.inputs.recv_timeout(Duration::from_secs(20)).unwrap();
+            t.pickers.input(input);
+            out += &(t.take)();
+        }
+        lacks(&out, "!found");
+        let out = t.send("!press 0 p1-flip");
+        has(&out, "-camera-use p1-on");
+        has(&out, "camera=Two");
+        let out = t.send("-code-scanner app:s");
+        has(&out, "-camera-use p1-on");
+        has(&out, "-buffer p1-pixels");
+        assert!(t.pickers.items.is_empty());
+    }
+
+    #[test]
+    fn it_is_off_if_nobody_sees_it() {
+        let mut t = with(&BOTH);
+        // On a phone, the one on the back comes first.
+        t.send("?expand 0 app:s kind=code-scanner device=phone");
+        t.until("+button p1-flip");
+        has(&t.send(".frame 1 time=1"), "camera=Two");
+        // The next question isn't answered.
+        t.until("?frame 2 p1-scan");
+        t.until("-camera-use p1-on");
+        has(&t.send(".frame 2 time=1"), "+camera-use p1-on");
+    }
+
+    #[test]
+    fn no_camera() {
+        let mut t = with(&[]);
+        t.send("?expand 0 app:s kind=code-scanner");
+        let out = t.until("!problem 0 app:s");
+        has(&out, "No camera was found.");
+        has(&out, "+text p1-problem-text");
+        lacks(&t.send(".frame 1 time=1"), "camera-use");
+    }
+}

@@ -15,6 +15,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 | `control`       | Typing, clicking and taking the focus in others, and having an `ime`, `keyboard`, `pointer` or `seat` | asks |
 | `calendars`     | `calendar` objects, and requests about events                          | asks |
 | `reminders`     | `reminder-list` objects, and requests about reminders                  | asks |
+| `codes`         | Having a `code-scanner`, which turns on the camera and gives the app the text of codes, but no pictures | asks |
 | `contacts`      | `address-book` objects, and requests about people                      | asks |
 | `mail`          | `mail-account` and `mail-folder` objects, and requests about mail       | asks |
 | `writing-tools` | All requests to `writing-tools`, see [`ASSISTANT.md`](../../services/assistant/ASSISTANT.md) | asks |

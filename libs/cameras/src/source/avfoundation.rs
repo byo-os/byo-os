@@ -4,8 +4,7 @@
 use std::process::Command;
 use std::time::Duration;
 
-use byo_capture::program;
-use byo_kit::programs;
+use byo_kit::{component, programs};
 
 use super::pipe::Pipe;
 use super::{Backend, Camera, Facing, Feed, Wish};
@@ -16,7 +15,7 @@ const SIZES: [(u32, u32); 3] = [(1920, 1080), (1280, 720), (640, 480)];
 pub struct AvFoundation;
 
 fn ffmpeg() -> Option<Command> {
-    let mut command = Command::new(program::find("ffmpeg")?);
+    let mut command = Command::new(component::program("ffmpeg")?);
     command.args(["-hide_banner", "-f", "avfoundation"]);
     Some(command)
 }
@@ -69,7 +68,8 @@ impl Backend for AvFoundation {
         let mut last = String::new();
         // Without a size at the end, whatever it has
         for size in sizes.chain([None]) {
-            let mut command = ffmpeg().ok_or_else(|| program::FFMPEG.hint())?;
+            let mut command =
+                ffmpeg().ok_or_else(|| component::list::component("ffmpeg").hint())?;
             command.args(["-loglevel", "error", "-framerate", "30"]);
             if let Some((width, height)) = size {
                 command.args(["-video_size", &format!("{width}x{height}")]);

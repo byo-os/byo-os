@@ -8,15 +8,14 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
+use byo_cameras::frame::{Frame, Shape};
+use byo_cameras::grab::Shot;
 use byo_capture::encoder::Encoder;
 use byo_capture::mixer::Mixer;
 use byo_capture::mkv::{self, Pixels};
 use byo_capture::sound::{self, Choice, Heard, Stream};
 use byo_capture::videos;
 use byo_kit::folders;
-
-use crate::frame::{Frame, Shape};
-use crate::grab::Shot;
 
 /// How often to look what there is to do
 const TICK: Duration = Duration::from_millis(100);

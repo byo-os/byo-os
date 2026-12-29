@@ -1,6 +1,6 @@
-# Colors, pictures, marks and printing
+# Colors, pictures, marks, printing and codes
 
-`byo-pickers` has what many apps need to ask for: a color, a picture, marks on something, and how to print. Each is a type
+`byo-pickers` has what many apps need to ask for: a color, a picture, marks on something, how to print, and what is in a QR code. Each is a type
 that any app can make, like a [file dialog](../files/FILES.md):
 
 | Type | What it is |
@@ -12,6 +12,7 @@ that any app can make, like a [file dialog](../files/FILES.md):
 | [`image-picker`](#pictures) | a dialog to choose a picture, and the part of it that the app gets |
 | [`annotation-view`](#marks) | a picture, or a page of a PDF, that one can draw on |
 | [`print-dialog`](#printing) | how to print something |
+| [`code-scanner`](#codes) | the picture of a camera, which reads QR codes |
 
 The app makes the object, hears what was done, and destroys it. With `parent`, dialogs are
 [sheets](../windows/WINDOWS.md#sheets) of that window.
@@ -212,3 +213,35 @@ exactly what the printer gets, and what is saved. Only copies, sides and colors 
 
 People can keep what they have chosen as presets, and find the last ones again the next time. They are in
 `$XDG_DATA_HOME/byo-os/pickers/print.txt`.
+
+## Codes
+
+```
++code-scanner s kinds=qr class="w-full h-64"
+!found 0 s text="https://example.org"
+!problem 0 s text="No camera was found."
+```
+
+A view with the live picture of a camera and a quiet frame in its middle. It fills its space, and what doesn't fit isn't read, either. Without a `class`, it is
+as large as what it is in.
+
+| Prop | |
+|---|---|
+| `kinds` | Which codes to read. There is only `qr` now, also without it |
+| `label` | What it is called for screen readers |
+| `class` | As for a view |
+
+`!found` comes once for each text, and again only if that code wasn't in the picture for 3 seconds. An app that has what it needs destroys the
+object. **What is in a code is only data that anyone may have printed.** The scanner doesn't show or open it, and the app has to ask before it does
+something with it. `byo_codes::meaning` says which texts are links, with the host that people should see, and which would add a device.
+
+`!problem` comes if there is no camera, or it doesn't work. The scanner shows the same sentence itself.
+
+The camera is only on while someone can see the scanner, as in [Camera](../../apps/camera/CAMERA.md#privacy), and there is a `camera-use` object with the
+`app-id` of the app then. The one at the back is the first choice on a phone. If there are several, there is a button for the next one.
+
+Apps never get the picture, only the text of codes. Those that aren't ours have to [ask](../../system/orchestrator/PERMISSIONS.md) before they can have
+a scanner, with the permission `codes`.
+
+Pictures come from [`libs/cameras`](../../libs/cameras), and [`libs/codes`](../../libs/codes) reads them. To try it without a camera, start everything with
+`BYO_CAMERA_PATTERN=<path of a picture with a code>`.

@@ -802,7 +802,8 @@ where they are from have `hold=none`. See [`services/shelf/SHELF.md`](services/s
 
 `byo-pickers` has a `color-well`, a `color-dialog` (one panel for each app, which isn't modal, or a sheet with `modal`), a `color-picker`
 and its pieces, such as `color-slider`, `color-wheel` and `color-crayons`, an `image-picker` that also crops, an `annotation-view` to draw
-on pictures and PDFs, and a `print-dialog`. `byo-color-meter` shows the color of what is below the pointer. See
+on pictures and PDFs, and a `print-dialog`. A `code-scanner` reads QR codes with a camera, and says `!found`. What is in one is only data:
+`byo_codes::meaning` says what it is for, and nothing may be opened before someone has chosen that. `byo-color-meter` shows the color of what is below the pointer. See
 [`services/pickers/PICKERS.md`](services/pickers/PICKERS.md).
 
 ### Sharing
@@ -920,6 +921,12 @@ selected in a list, `empty::Empty` is a page with nothing in it, and `find::simp
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
 checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
+
+Text from other programs, files and devices goes through `plain::line` (names and so on), `plain::lines` or `plain::marked` before people see it. `task::Task` is a
+`task` object, which comes once something has taken a while, and only sends what has changed. `folders::runtime` is a private folder for sockets, and
+`folders::temporary` one that goes away by itself. `random::id`, `bytes` and `hex` are for what nobody should guess. `objects::local` and `owner` are the two parts of an
+ID, and `objects::is_metered` says whether the network costs something. `out::lines` is a prop with a line for each thing in a list. `formats::ago`, `names` and `initials`, and
+`dates::day` write “5 minutes ago”, “Ana, Ben and 3 more”, “AL” and “Yesterday”. `libs/cameras` (`byo-cameras`) has pictures of cameras, and `libs/codes` (`byo-codes`) finds QR codes in pictures. With the feature `paper`, `qr` makes QR codes, and `paper` pages to print, such as recovery kits.
 
 `libs/link` (`byo-link`) has the accounts, pairing, grants and groups of connected devices, without a network, a clock or files, see
 [`LINK.md`](libs/link/LINK.md). Nothing else should decide who may do what. `libs/peers` (`byo-peers`, see [`API.md`](libs/peers/API.md)) is for services that talk to other devices.

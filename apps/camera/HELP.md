@@ -1,4 +1,4 @@
-<!-- org.byo.Camera | sf:camera | photo, picture, video, webcam, selfie, timer, record -->
+<!-- org.byo.Camera | sf:camera | photo, picture, video, webcam, selfie, timer, record, QR code, scan -->
 # Camera
 
 Take photos and videos with the camera of your device, or one that is connected to it.
@@ -13,6 +13,15 @@ Press the round button, or the Space bar. Photos are saved in the folder Camera 
 2. Press the red button to start, and again to stop.
 
 The sound comes from the microphone that is chosen in the settings (⌘,).
+
+## Scan a QR code
+
+1. Choose Photo, and hold the camera over the code.
+2. Press the label that appears below the code. A link opens in your browser. Other text can be copied.
+
+The label shows which website a link leads to. Only open links from sources you trust.
+
+A code that adds a device isn’t opened here. Add the device in Settings instead.
 
 ## Use the timer
 

@@ -51,6 +51,11 @@ impl Screen {
         self.released = self.released.max(frame);
     }
 
+    /// Whether there was ever something in it
+    pub fn has_shown(&self) -> bool {
+        self.frame > 0
+    }
+
     /// Put a picture there. Returns the props of the `buffer`, or nothing if there is no memory that nobody reads.
     pub fn show(&mut self, frame: &Frame, is_mirrored: bool) -> io::Result<Option<Vec<Prop>>> {
         let size = (frame.width, frame.height);

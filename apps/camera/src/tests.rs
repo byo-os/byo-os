@@ -1,9 +1,9 @@
 use byo::parser::parse;
+use byo_cameras::frame::Frame;
+use byo_cameras::source::Feed;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::frame::Frame;
-use crate::source::Feed;
 
 /// Gives a gray picture whenever someone wants one
 struct Gray;
@@ -357,4 +357,68 @@ fn the_last_one() {
     }
     assert_eq!(newest(&folder), Some(folder.join("b.mp4")));
     std::fs::remove_dir_all(&folder).unwrap();
+}
+
+/// As if there were a code with this text in the picture
+fn code(t: &mut Test, text: &str) -> String {
+    let code = byo_codes::Code {
+        text: text.to_owned(),
+        corners: [(10.0, 8.0), (20.0, 8.0), (20.0, 18.0), (10.0, 18.0)],
+    };
+    t.app.input(Input::Codes(t.app.run, vec![code]));
+    (t.take)()
+}
+
+#[test]
+fn a_code_with_a_link() {
+    let (mut t, _) = Test::new("link");
+    let out = code(&mut t, "https://user@example.org/path");
+    assert!(out.contains("+view do-code"), "{out}");
+    assert!(out.contains("content=example.org"), "{out}");
+    // It is mirrored, so the label is on the right.
+    assert!(out.contains("left=350 top=190"), "{out}");
+    assert!(!out.contains("?open"), "{out}");
+    let out = t.send("!click 0 do-code seat=c:s");
+    assert!(out.contains("apps:opener url="), "{out}");
+    assert!(out.contains("example.org/path"), "{out}");
+    let seq = t.app.next;
+    let out = t.send(&format!(".open {seq} error=no"));
+    assert!(out.contains("The link couldn’t be opened: no"), "{out}");
+    // It is gone a while after it was there the last time.
+    let run = t.app.run;
+    t.app.now += Duration::from_secs(5);
+    t.app.input(Input::Codes(run, Vec::new()));
+    let out = (t.take)();
+    assert!(out.contains("-view code"), "{out}");
+    // Videos have none.
+    t.send("!change 0 mode value=video");
+    assert!(!code(&mut t, "https://example.org").contains("do-code"));
+}
+
+#[test]
+fn a_code_with_text() {
+    let (mut t, _) = Test::new("text");
+    let out = code(&mut t, "\nHello there\nand more");
+    assert!(out.contains("content=\"Hello there\""), "{out}");
+    let out = t.send("!click 0 do-code seat=c:s");
+    assert!(out.contains("+popup popup at=do-code"), "{out}");
+    // The menu is about this one, whatever the camera sees.
+    assert!(!code(&mut t, "other").contains("content=other"));
+    let out = t.send("!activate 0 pop-copy-code seat=c:s");
+    assert!(out.contains("+clipboard copy1"), "{out}");
+    let out = t.send("?paste 0 copy1 type=text/plain");
+    assert!(out.contains("Hello there\\nand more"), "{out}");
+}
+
+#[test]
+fn a_code_that_adds_a_device() {
+    let (mut t, _) = Test::new("device");
+    for text in ["byo1:SeCrEt", "https://example.org/#byo1:SeCrEt"] {
+        let mut out = code(&mut t, text);
+        assert!(!out.contains("example.org"), "{out}");
+        out += &t.send("!click 0 do-code");
+        assert!(out.contains("apps:byo-preferences"), "{out}");
+        assert!(!out.contains("SeCrEt") && !out.contains("?open"), "{out}");
+    }
+    assert!(t.app.codes.opened.len() == 2);
 }

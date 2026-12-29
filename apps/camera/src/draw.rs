@@ -1,13 +1,14 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_cameras::effects;
+use byo_cameras::frame::Area;
 use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{device, formats};
 
-use super::{APP, App, Mode, effects};
-use crate::frame::Area;
+use super::{APP, App, Mode};
 
 /// How much space the name of a mode has, in the direction that they slide in
 pub const MODE_SIZE: f64 = 80.0;
@@ -365,7 +366,7 @@ fn is_set(app: &App, key: &str, value: &str) -> bool {
 // -- The picture ------------------------------------------------------------------------------
 
 /// Where a picture is in a place that it has to fit into: left, top, width and height
-fn fit((width, height): (f64, f64), area: &Area) -> [f64; 4] {
+pub fn fit((width, height): (f64, f64), area: &Area) -> [f64; 4] {
     let (own_width, own_height) = (area.width as f64, area.height as f64);
     let scale = (width / own_width).min(height / own_height).max(0.0);
     let (new_width, new_height) = (own_width * scale, own_height * scale);
@@ -456,6 +457,7 @@ fn stage(app: &App) -> Vec<Part> {
         all.push(ffmpeg(app));
     } else {
         all.extend(zooms(app));
+        all.extend(app.code_label());
     }
     all.extend(problem(app));
     all
@@ -511,7 +513,7 @@ fn zooms(app: &App) -> Option<Part> {
 }
 
 /// Something that does something once it is released, so that a finger can also swipe over it
-fn click(page: &mut Page, id: &str, class: &str, children: impl FnOnce(&mut Page)) {
+pub fn click(page: &mut Page, id: &str, class: &str, children: impl FnOnce(&mut Page)) {
     let props = [
         val("class", class),
         val("events", "click"),

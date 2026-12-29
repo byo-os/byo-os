@@ -4,6 +4,8 @@
 
 ## Where pictures come from
 
+All of this is in [`libs/cameras`](../../libs/cameras), which the [`code-scanner`](../../services/pickers/PICKERS.md#codes) uses, too.
+
 Each way to get at cameras is a `Backend` in `src/source`, which lists them and opens one. An open one is a `Feed`, which gives one frame after the
 other in a thread of its own. All frames are YUV 4:2:0 (`frame.rs`), whatever the camera sends.
 
@@ -12,7 +14,7 @@ other in a thread of its own. All frames are YUV 4:2:0 (`frame.rs`), whatever th
 | `v4l2` | Linux | the kernel, from `/dev/video*`, with JPEG, YUYV, NV12 or YUV 4:2:0. It uses the largest size that is wanted and has 24 pictures per second |
 | `pipewire` | Linux | cameras that only PipeWire has, such as those of libcamera, with the programs `pw-dump` and `gst-launch-1.0` |
 | `avfoundation` | macOS | `ffmpeg`, which the app offers to install |
-| `pattern` | everywhere | a picture that moves, with `BYO_CAMERA_PATTERN=1`. It is the only one then: `BYO_CAMERA_PATTERN=1 ./run.sh --phone` |
+| `pattern` | everywhere | a picture that moves, with `BYO_CAMERA_PATTERN=1`. It is the only one then: `BYO_CAMERA_PATTERN=1 ./run.sh --phone`. With the path of a PNG or JPEG instead of `1`, the camera sees that picture |
 
 Another one needs its file there, and a line in `source::all`.
 
@@ -28,9 +30,22 @@ Cameras say how they are built in: which side they are on (`Facing`) and how far
   Until a video is done, it is in `~/.local/share/byo-os/camera`. After a crash, what is there is finished at the next start.
 - **Effects**: a table for the brightness and one for each color (`effects.rs`).
 
+- **Codes**: four times per second, in photo mode, what one sees of a frame is searched for QR codes with [`libs/codes`](../../libs/codes) (`code.rs`).
+
 Everything is saved in `~/Pictures/Camera`, where Photos finds it, too.
 
 The light is an LED with `torch` or `flash` in its name, in `/sys/class/leds`, if the user may write to it. It is only used for cameras on the back.
+
+## Codes
+
+A small label below a QR code says what is in it. Nothing happens before someone presses that:
+
+| In the code | Label | When it is pressed |
+|---|---|---|
+| A link (`http`, `https`) | Its host, as a browser would see it | It is opened with `?open` |
+| A pass for guests (`byo-guest1:`) | Open Guest Pass | The same, which opens Devices |
+| A code that adds a device (`byo1:`, `byo-setup1:`), also inside of a link | Add this device in Settings | Settings are opened, without the code. [Links never add devices](../../services/devices/CONNECTED.md#pairing) |
+| Anything else | The first line | A menu to copy the text |
 
 ## Privacy
 

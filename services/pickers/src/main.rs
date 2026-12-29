@@ -1,4 +1,4 @@
-//! Choosing colors and pictures, drawing on pictures and documents, and printing, for all apps. See `PICKERS.md`.
+//! Choosing colors and pictures, drawing on pictures and documents, printing, and reading codes, for all apps. See `PICKERS.md`.
 
 mod annotate;
 mod chooser;
@@ -24,6 +24,7 @@ mod pixels;
 mod print;
 mod printers;
 mod saved;
+mod scan;
 mod sheets;
 mod stamps;
 mod tone;
@@ -45,8 +46,9 @@ use crate::images::ImagePicker;
 use crate::piece::Piece;
 use crate::print::Print;
 use crate::saved::Saved;
+use crate::scan::Scanner;
 
-const TYPES: [&str; 11] = [
+const TYPES: [&str; 12] = [
     "color-well",
     "color-picker",
     "color-dialog",
@@ -58,6 +60,7 @@ const TYPES: [&str; 11] = [
     "image-picker",
     "annotation-view",
     "print-dialog",
+    "code-scanner",
 ];
 
 /// Messages and requests that these take, besides what everyone gets
@@ -115,7 +118,7 @@ impl Pickers {
         self.cx.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.handle_many(&HANDLED)?;
-            em.observe_many(&["capture-tool", "window-info", "shared-printer"])
+            em.observe_many(&["capture-tool", "window-info", "shared-printer", "screen"])
         });
         // Only there to know how large the screen is
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
@@ -138,6 +141,7 @@ impl Pickers {
             "image-picker" => Box::new(ImagePicker::new(number, object)),
             "annotation-view" => Box::new(Annotate::new(number, object)),
             "print-dialog" => Box::new(Print::new(number, object)),
+            "code-scanner" => Box::new(Scanner::new(number, object)),
             _ => return None,
         })
     }
@@ -232,6 +236,10 @@ impl Pickers {
     }
 
     fn command(&mut self, command: Command) {
+        if self.cx.screens.apply(&command) {
+            let Self { cx, items, .. } = self;
+            return items.values_mut().for_each(|i| i.screens_changed(cx));
+        }
         match command {
             Command::Request {
                 kind,
@@ -281,6 +289,8 @@ impl Pickers {
                 let number = self.numbers.get(&*target);
                 if let Some(item) = number.and_then(|n| self.items.get_mut(n)) {
                     item.message(kind.as_str(), &props, &mut self.cx);
+                } else if let Some((item, cx, part)) = self.part(local(&target)) {
+                    item.part_message(kind.as_str(), part, &props, cx);
                 }
             }
             Command::Upsert { kind, props, .. } if kind == "state" => {
@@ -331,6 +341,10 @@ impl Pickers {
                     item.done(done, &mut self.cx);
                 }
             }
+            Input::Cameras => {
+                let Self { cx, items, .. } = self;
+                items.values_mut().for_each(|i| i.cameras_changed(cx));
+            }
             Input::End => {}
         }
         for begin in std::mem::take(&mut self.cx.begun) {
@@ -365,6 +379,8 @@ fn main() {
     let mut pickers = Pickers::new(SharedOut::new(io::stdout()), saved, sender.clone());
     pickers.start();
     std::thread::spawn(pixels::tidy);
+    let changes = sender.clone();
+    byo_cameras::source::watch(move || changes.send(Input::Cameras).is_ok());
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));

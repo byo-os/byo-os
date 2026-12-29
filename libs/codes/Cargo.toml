@@ -1,0 +1,12 @@
+[package]
+name = "byo-codes"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Without its feature for the crate `image`, as we only have numbers
+rqrr = { version = "0.11", default-features = false }
+
+[dev-dependencies]
+qrcode = { version = "0.15", default-features = false }

@@ -59,7 +59,6 @@ pub fn length(width: usize, height: usize) -> usize {
 
 impl Frame {
     /// One color
-    #[cfg(test)]
     pub fn plain(width: usize, height: usize, [y, u, v]: [u8; 3]) -> Self {
         let mut frame = Self::empty(width, height, true);
         let (bright, colors) = frame.pixels.split_at_mut(width * height);
@@ -207,6 +206,33 @@ impl Frame {
                 let from = from.iter().step_by(right);
                 to.iter_mut().zip(from).for_each(|(to, from)| *to = *from);
             }
+        }
+        Some(frame)
+    }
+
+    /// Red, green and blue, as from a file
+    pub fn from_rgb(rgb: &[u8], (width, height): (usize, usize)) -> Option<Self> {
+        if rgb.len() < width * height * 3 {
+            return None;
+        }
+        let mut frame = Self::empty(width, height, true);
+        let (own_width, own_height) = (frame.width, frame.height);
+        let color = |x: usize, y: usize| {
+            let at = (y * width + x) * 3;
+            [rgb[at], rgb[at + 1], rgb[at + 2]].map(f32::from)
+        };
+        let [ys, us, vs] = frame.planes_mut();
+        for (at, to) in ys.iter_mut().enumerate() {
+            let [r, g, b] = color(at % own_width, at / own_width);
+            *to = (0.299 * r + 0.587 * g + 0.114 * b).round() as u8;
+        }
+        let half = own_width / 2;
+        for at in 0..half * (own_height / 2) {
+            let (x, y) = (at % half * 2, at / half * 2);
+            let four = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)].map(|(x, y)| color(x, y));
+            let [r, g, b] = [0, 1, 2].map(|i| four.iter().map(|c| c[i]).sum::<f32>() / 4.0);
+            us[at] = (128.0 - 0.168_736 * r - 0.331_264 * g + 0.5 * b).round() as u8;
+            vs[at] = (128.0 + 0.5 * r - 0.418_688 * g - 0.081_312 * b).round() as u8;
         }
         Some(frame)
     }
@@ -500,6 +526,14 @@ mod tests {
         assert_eq!(rgb(false, [16, 128, 128]), [0; 3]);
         let red = rgb(true, [76, 85, 255]);
         assert!(red[0] > 250 && red[1] < 5 && red[2] < 5, "{red:?}");
+        // There and back
+        let color = [200, 90, 30];
+        let back = Frame::from_rgb(&color.repeat(4), (2, 2)).unwrap().to_rgb();
+        assert!(
+            back.iter().zip(color).all(|(a, b)| a.abs_diff(b) < 3),
+            "{back:?}"
+        );
+        assert!(Frame::from_rgb(&color, (2, 2)).is_none());
         let red = rgb(false, [81, 90, 240]);
         assert!(red[0] > 250 && red[1] < 5 && red[2] < 5, "{red:?}");
     }

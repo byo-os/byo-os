@@ -1,15 +1,11 @@
 //! Takes photos and videos with a camera. See `CAMERA.md`.
 
+mod code;
 mod draw;
-mod effects;
 mod finger;
-mod frame;
-mod grab;
 mod light;
 mod photo;
-mod screen;
 mod settings;
-mod source;
 mod video;
 
 use std::collections::HashMap;
@@ -22,6 +18,11 @@ use std::time::{Duration, Instant};
 
 use byo::screens::Screens;
 use byo::{Command, Prop};
+use byo_cameras::effects::Effect;
+use byo_cameras::frame::{Area, Shape};
+use byo_cameras::grab::{Change, Grab, Report, Shot};
+use byo_cameras::screen::Screen;
+use byo_cameras::source::{self, Backend, Camera, Facing, Wish};
 use byo_capture::{encoder, names, program, sound, videos};
 use byo_kit::component::{self, Installer};
 use byo_kit::out::{SharedOut, val};
@@ -30,13 +31,9 @@ use byo_kit::props::{get, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{device, opening};
 
-use crate::effects::Effect;
+use crate::code::Codes;
 use crate::finger::Swipe;
-use crate::frame::{Area, Shape};
-use crate::grab::{Change, Grab, Report, Shot};
 use crate::light::Light;
-use crate::screen::Screen;
-use crate::source::{Backend, Camera, Facing, Wish};
 use crate::video::{Options, Recorder, Said};
 
 const APP: &str = "org.byo.Camera";
@@ -69,6 +66,8 @@ enum Input {
     /// Videos that a crash had interrupted
     Recovered(Vec<PathBuf>),
     Component(component::News),
+    /// The codes in a picture of the camera that was turned on as the one with this number
+    Codes(u64, Vec<byo_codes::Code>),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -156,6 +155,7 @@ struct App {
     /// Where videos are until they are done
     unfinished: PathBuf,
     problem: String,
+    codes: Codes,
     swipe: Option<Swipe>,
 
     inputs: Vec<sound::Input>,
@@ -216,6 +216,7 @@ impl App {
             last: None,
             unfinished: video::unfinished(),
             problem: String::new(),
+            codes: Codes::default(),
             swipe: None,
             inputs: Vec::new(),
             next: 0,
@@ -318,11 +319,8 @@ impl App {
             let last = self.settings.get("camera");
             is_there(last).then(|| last.to_owned())
         });
-        // On a phone, the one on the back is the good one.
         let is_phone = device::is_phone("w");
-        let mut usual = cameras.iter();
-        let usual = usual.find(|c| is_phone && c.facing == Facing::Back);
-        let usual = usual.or_else(|| cameras.first()).map(|c| c.id.clone());
+        let usual = source::usual(&cameras, is_phone).map(|c| c.id.clone());
         self.cameras = Some(cameras);
         self.trouble = trouble;
         self.choose(chosen.or(usual), is_new);
@@ -367,16 +365,10 @@ impl App {
         let Some(now) = self.camera() else {
             return false;
         };
-        let other = match now.facing {
-            Facing::Front => Some(Facing::Back),
-            Facing::Back => Some(Facing::Front),
-            Facing::Unknown => None,
-        };
         let cameras = self.cameras.as_deref().unwrap_or_default();
-        let at = cameras.iter().position(|c| c.id == now.id).unwrap_or(0);
-        let opposite = cameras.iter().position(|c| Some(c.facing) == other);
-        let next = opposite.unwrap_or((at + 1) % cameras.len());
-        next != at && self.prefer(next)
+        let next = source::other(cameras, now).map(|next| &next.id);
+        let next = next.and_then(|id| cameras.iter().position(|c| c.id == *id));
+        next.is_some_and(|next| self.prefer(next))
     }
 
     /// Whether it should be on
@@ -414,6 +406,7 @@ impl App {
 
     fn turn_off(&mut self) {
         self.pending = None;
+        self.codes.clear();
         let Some(grab) = self.grab.take() else {
             return;
         };
@@ -443,22 +436,9 @@ impl App {
         }
     }
 
-    /// How far to turn its pictures to the left. One that isn't built in doesn't turn with the device.
+    /// How far to turn its pictures to the left
     fn turn(&self) -> u32 {
-        let Some(camera) = self.camera() else {
-            return 0;
-        };
-        let device = self.screens.iter().find(|s| s.is_phone());
-        let orientation = device.and_then(|s| s.orientation.as_deref());
-        // The device was turned to the left by so many quarters, and the world to the right for what is on its back.
-        let quarters = orientation.and_then(|o| byo::screens::quarters(o, false));
-        let quarters = u32::from(quarters.unwrap_or(0));
-        let more = match camera.facing {
-            Facing::Back => quarters,
-            Facing::Front => 4 - quarters,
-            Facing::Unknown => 0,
-        };
-        (camera.turn + more) % 4
+        self.camera().map_or(0, |c| c.turned(&self.screens))
     }
 
     fn update_change(&self) {
@@ -528,6 +508,7 @@ impl App {
             draw::all(self, &mut page);
         }
         page.send(&self.out);
+        self.look_for_codes();
         if self.asked.is_none() {
             self.ask_frame();
         }
@@ -699,6 +680,7 @@ impl App {
             return false;
         }
         self.mode = mode;
+        self.codes.clear();
         true
     }
 
@@ -779,6 +761,8 @@ impl App {
                 self.out
                     .batch(|em| em.request(request, seq, target, &props));
             }
+            "code" => return self.press_code(event),
+            "copy-code" => self.copy_code(seat),
             "hide-problem" => self.problem.clear(),
             "get-component" | "stop-component" | "component-info" | "show-components" => {
                 self.installer.act(name, &self.out);
@@ -925,7 +909,10 @@ impl App {
                 return value.parse().is_ok_and(|at| self.prefer(at));
             }
             ("mode", "change") => return self.act(&format!("mode-{value}"), props),
-            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("popup", "close") => {
+                self.codes.is_offered = false;
+                self.page(|page| page.remove("popup", "popup"));
+            }
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu" | "pop", name)), "press" | "click" | "activate") => {
                     return self.act(name, props);
@@ -937,6 +924,7 @@ impl App {
     }
 
     fn answer(&mut self, kind: &str, seq: u64, props: &[Prop]) {
+        let is_code = self.codes.opened.remove(&seq);
         if kind == "frame" {
             // An error is that of a compositor that has ended, so the next one has to be asked.
             if self.asked.is_some_and(|(asked, _)| asked == seq) {
@@ -944,6 +932,8 @@ impl App {
             }
         } else if let Some(error) = get(props, "error") {
             self.problem = match kind {
+                "open" if is_code => format!("The link couldn’t be opened: {error}"),
+                _ if is_code => format!("Settings couldn’t be opened: {error}"),
                 "open" => format!("The file couldn’t be opened: {error}"),
                 _ => format!("Files couldn’t be opened: {error}"),
             };
@@ -957,8 +947,15 @@ impl App {
             return;
         }
         match command {
-            Command::Request { kind, seq, .. } => {
-                let answer = [val("error", "unhandled")];
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                let answer = self.codes.copied.answer(kind.as_str(), &target, &props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }
@@ -997,6 +994,7 @@ impl App {
             Input::Gone => {}
             Input::Cameras(cameras, trouble) => self.found(cameras, trouble),
             Input::Changed => self.look(),
+            Input::Codes(run, codes) => self.found_codes(run, codes),
             Input::Grab(run, report) => self.report(run, report),
             Input::Inputs(inputs) => {
                 self.inputs = inputs;

@@ -2,9 +2,12 @@
 
 use std::any::Any;
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::Arc;
 use std::sync::mpsc::Sender;
 
+use byo::screens::Screens;
 use byo::{Command, Prop};
+use byo_cameras::source::{self, Backend};
 use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -19,6 +22,8 @@ pub enum Input {
     Commands(Vec<Command>),
     /// What a thread has done for the item with this number
     Done(u64, Box<dyn Any + Send>),
+    /// A camera may have come or gone.
+    Cameras,
     End,
 }
 
@@ -102,6 +107,15 @@ pub trait Item {
     /// Other devices have other printers now.
     fn printers_changed(&mut self, _: &mut Cx) {}
 
+    /// A message to one of its parts
+    fn part_message(&mut self, _kind: &str, _part: &str, _props: &[Prop], _: &mut Cx) {}
+
+    /// A camera may have come or gone.
+    fn cameras_changed(&mut self, _: &mut Cx) {}
+
+    /// Someone may have turned the device.
+    fn screens_changed(&mut self, _: &mut Cx) {}
+
     /// The colors that people have saved are others now.
     fn colors_changed(&mut self, _: &mut Cx) {}
 
@@ -152,6 +166,9 @@ pub struct Cx {
     pub windows: Windows,
     /// Printers of other devices, by the object that `byo-together` has made: their name, with that of the device
     pub shared_printers: BTreeMap<String, String>,
+    /// Where pictures of cameras come from
+    pub cameras: Arc<Vec<Box<dyn Backend>>>,
+    pub screens: Screens,
     requests: u64,
     asked: HashMap<u64, (u64, &'static str)>,
     sequences: HashMap<String, u64>,
@@ -175,6 +192,8 @@ impl Cx {
             have_panels: HashSet::new(),
             windows: Windows::default(),
             shared_printers: BTreeMap::new(),
+            cameras: Arc::new(source::all()),
+            screens: Screens::default(),
             requests: 0,
             asked: HashMap::new(),
             sequences: HashMap::new(),
@@ -229,6 +248,12 @@ impl Cx {
             let done = f(&tell);
             tell(Box::new(done));
         });
+    }
+
+    /// For a thread that says something from time to time. The item gets it.
+    pub fn teller<T: Any + Send>(&self, number: u64) -> impl Fn(T) + Send + 'static + use<T> {
+        let sender = self.sender.clone();
+        move |said| drop(sender.send(Input::Done(number, Box::new(said))))
     }
 
     /// Something gets the panel of its app, which comes up if it isn't there yet.

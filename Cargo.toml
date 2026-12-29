@@ -76,6 +76,8 @@ members = [
     "libs/acp",
     "libs/byo",
     "libs/byo-macros",
+    "libs/cameras",
+    "libs/codes",
     "libs/kit",
     "libs/conversion",
     "libs/feeds",
@@ -140,6 +142,8 @@ license = "MIT OR Apache-2.0"
 [workspace.dependencies]
 byo = { path = "libs/byo" }
 byo-acp = { path = "libs/acp" }
+byo-cameras = { path = "libs/cameras" }
+byo-codes = { path = "libs/codes" }
 byo-kit = { path = "libs/kit" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
@@ -177,8 +181,11 @@ opt-level = 3
 [profile.dev.package.byo-buffer-feeds]
 opt-level = 3
 
-# It changes each picture of a camera.
-[profile.dev.package.byo-camera]
+# They change and search each picture of a camera.
+[profile.dev.package.byo-cameras]
+opt-level = 3
+
+[profile.dev.package.byo-codes]
 opt-level = 3
 
 # It asserts what clients have to do right.

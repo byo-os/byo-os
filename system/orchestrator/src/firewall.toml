@@ -13,7 +13,7 @@ hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlig
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view"
+controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner"
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
@@ -666,6 +666,13 @@ covers = [
   "ask *?@focus",
   "ask @devices?*",
 ]
+
+[permission.codes]
+label = "Scanning codes"
+note = "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+question = "use the camera to scan codes"
+icon = "sf:qrcode fd:view-barcode-qr"
+covers = ["make code-scanner"]
 
 [permission.contacts]
 label = "Contacts"
