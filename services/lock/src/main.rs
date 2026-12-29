@@ -125,6 +125,8 @@ pub struct Screen {
     /// Nothing has to be typed.
     pub is_ready: bool,
     pub message: (String, bool),
+    /// What the owner of a lost device says to whoever finds it, such as a phone number. It stays until it is unlocked.
+    pub note: String,
     /// Each question has a new field.
     pub field: u64,
     /// On a phone, one only sees the clock until someone swipes up.
@@ -221,6 +223,7 @@ impl Screen {
             is_busy: false,
             is_ready: false,
             message: Default::default(),
+            note: String::new(),
             field: 0,
             is_up: false,
             wants_keys: false,
@@ -474,6 +477,7 @@ impl Screen {
     /// It was them.
     fn open(&mut self) {
         (self.is_shown, self.is_ready, self.is_dark) = (false, false, false);
+        self.note.clear();
         (self.talk, self.ask, self.early) = (None, None, None);
         let id = format!("screen-{}", self.number);
         self.page(|page| page.patch("lock", &id, &[flag("open")]));
@@ -1004,6 +1008,13 @@ impl Screen {
                 });
             }
             Command::Message { kind, .. } if kind.as_str() == "lock" => drop(self.lock()),
+            // Only `byo-devices` may say this, as the firewall knows.
+            Command::Message { kind, props, .. } if kind.as_str() == "note" => {
+                self.note = draw::note(get(&props, "text").unwrap_or_default());
+                if self.is_shown {
+                    self.draw();
+                }
+            }
             Command::Request {
                 kind: RequestKind::Other(kind),
                 seq,
@@ -1176,8 +1187,45 @@ fn session_name() -> String {
     std::os::unix::process::parent_id().to_string()
 }
 
+/// For `byo-devices`: the password comes on stdin. 0 is right, 1 is wrong, 2 is that nobody can know.
+fn check_password() -> i32 {
+    use std::io::Read;
+    let mut password = Secret::default();
+    if io::stdin()
+        .take(4096)
+        .read_to_string(&mut password)
+        .is_err()
+    {
+        return 2;
+    }
+    let Some(me) = people::me().filter(|_| pam::is_there()) else {
+        return 2;
+    };
+    let (sender, says) = mpsc::channel();
+    let check = move |asker: &Asker| pam::check(&me.user, asker);
+    let talk = Talk::start(check, move |say| drop(sender.send(say)));
+    let mut password = Some(password);
+    while let Ok(say) = says.recv() {
+        match say {
+            Say::Ask {
+                is_secret: true, ..
+            } => match password.take() {
+                Some(password) => talk.answer(password),
+                None => return 1,
+            },
+            Say::Ask { .. } => return 2,
+            Say::Tell { .. } => {}
+            Say::End(result) => return i32::from(result.is_err()),
+        }
+    }
+    2
+}
+
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    if std::env::args().any(|a| a == "--check") {
+        std::process::exit(check_password());
+    }
     let is_greeter = std::env::args().any(|a| a == "--greeter");
     let out = SharedOut::new(io::stdout());
     let (sender, inputs) = mpsc::channel();

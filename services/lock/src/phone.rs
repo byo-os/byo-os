@@ -4,7 +4,7 @@
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
-use crate::draw::{avatar, end, people};
+use crate::draw::{avatar, end, note_card, people};
 use crate::layouts::{self, LAYOUTS, Layout, large};
 use crate::people::Person;
 use crate::talk::Secret;
@@ -255,7 +255,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             ];
             page.put("view", id, &props);
         });
-        return vec![clock(n, true, &ink), space(n), hint, lift];
+        return vec![clock(screen, n, true, &ink), space(n), hint, lift];
     }
     let mut parts = Vec::new();
     let has_keys = screen.asks_who() || screen.person.is_some() && !screen.is_ready;
@@ -272,7 +272,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
         ));
     }
     if !is_low {
-        parts.push(clock(n, false, &ink));
+        parts.push(clock(screen, n, false, &ink));
     }
     parts.push(match &screen.person {
         Some(person) => Part::new("view", format!("person-{n}"), |id, page| {
@@ -309,7 +309,14 @@ pub fn side(screen: &Screen, id: &str, page: &mut Page) {
     let ink = ink(screen);
     let class = "absolute left-0 top-0 w-full h-full flex-col items-center pointer-events-none";
     page.view(&format!("{id}-in"), class, |page| {
-        time(&format!("{id}-clock"), &format!("{id}-"), true, &ink, page);
+        time(
+            screen,
+            &format!("{id}-clock"),
+            &format!("{id}-"),
+            true,
+            &ink,
+            page,
+        );
         page.view(&format!("{id}-space"), "flex-1", |_| ());
         let class = "w-full pb-8 flex-row justify-center";
         page.view(&format!("{id}-hint"), class, |page| {
@@ -325,14 +332,14 @@ fn space(n: u64) -> Part {
     })
 }
 
-fn clock(n: u64, is_alone: bool, ink: &Ink) -> Part {
+fn clock(screen: &Screen, n: u64, is_alone: bool, ink: &Ink) -> Part {
     Part::new("view", format!("clock-{n}"), |id, page| {
-        time(id, "", is_alone, ink, page);
+        time(screen, id, "", is_alone, ink, page);
     })
 }
 
 /// The IDs of the texts begin with `before`.
-fn time(id: &str, before: &str, is_alone: bool, ink: &Ink, page: &mut Page) {
+fn time(screen: &Screen, id: &str, before: &str, is_alone: bool, ink: &Ink, page: &mut Page) {
     let now = jiff::Zoned::now();
     let show = |format: &str| now.strftime(&byo_kit::formats::shown(format)).to_string();
     let (day, time) = (show("%A, %-d %B"), show("%H:%M"));
@@ -348,6 +355,7 @@ fn time(id: &str, before: &str, is_alone: bool, ink: &Ink, page: &mut Page) {
         page.text(&format!("{before}day"), &day, &class);
         let class = format!("{size} leading-none font-semibold {}", ink.text);
         page.text(&format!("{before}time"), &time, &class);
+        note_card(screen, &format!("{before}note"), page);
     });
 }
 

@@ -152,6 +152,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
                     &time,
                     &format!("text-[96px] leading-none font-semibold {ink}"),
                 );
+                note_card(screen, "note", page);
             },
         );
     });
@@ -171,6 +172,28 @@ pub fn all(screen: &Screen) -> Vec<Part> {
         end(screen, id, class, page)
     });
     vec![clock, space, who, end]
+}
+
+/// Plain text from somewhere else, of a length that leaves space for the rest
+pub fn note(text: &str) -> String {
+    let is_shown = |c: &char| *c == '\n' || !c.is_control();
+    let text: String = text.trim().chars().filter(is_shown).take(500).collect();
+    text.lines().take(8).collect::<Vec<_>>().join("\n")
+}
+
+/// What the owner says to whoever finds it
+pub fn note_card(screen: &Screen, id: &str, page: &mut Page) {
+    if screen.note.is_empty() {
+        return;
+    }
+    let class = "mt-6 mx-6 max-w-[440px] px-5 py-3 rounded-2xl bg-black/50 items-center";
+    page.view(id, class, |page| {
+        page.text(
+            &format!("{id}-text"),
+            &screen.note,
+            "text-base text-white text-center break-words",
+        );
+    });
 }
 
 fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), page: &mut Page) {

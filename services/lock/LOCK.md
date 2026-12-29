@@ -38,6 +38,9 @@ of them were used last. After a minute without use, what was typed is forgotten,
 On a computer, the button “Show Keyboard” at the bottom has the same keys, for who can't use a real one. “Hide Keyboard”, Escape or
 a minute without use leads back.
 
+`.note lock:screen text=…` shows a text on it until it is unlocked, such as how to reach the owner of a lost device. Only `byo-devices` may send it, as an app could ask for passwords there
+otherwise. It is plain text, with up to 500 characters and 8 lines.
+
 ### Why nobody gets around it
 
 - The compositor does the hiding, see [`INPUT.md`](../../system/compositor/INPUT.md#locking-the-screen). While there is a

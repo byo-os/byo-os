@@ -103,6 +103,27 @@ fn only_the_password_opens_it() {
 }
 
 #[test]
+fn a_text_for_whoever_finds_it() {
+    let mut t = Test::new();
+    assert!(
+        !t.send(".note screen text=\"Call 555 01 23\"")
+            .contains("555")
+    );
+    let out = t.send(".lock screen");
+    assert!(out.contains("Call 555 01 23"), "{out}");
+    let long = "a\u{1b}b".repeat(600);
+    let out = t.send(&format!(".note screen text=\"{long}\""));
+    assert!(
+        out.contains(&"ab".repeat(250)) && !out.contains(&"ab".repeat(251)),
+        "{out}"
+    );
+    t.hear();
+    t.answer("right");
+    t.hear();
+    assert!(!t.screen.is_shown && t.screen.note.is_empty());
+}
+
+#[test]
 fn without_a_password_or_with_more_than_one() {
     let mut t = Test::new();
     *t.run.borrow_mut() = |_| Ok(());
