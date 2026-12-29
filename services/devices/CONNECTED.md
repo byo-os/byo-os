@@ -77,7 +77,7 @@ add { device }  remove { device, last }  update { device }  servers { … }  key
 Each has the hashes of those before it, its author and a signature. What comes out only depends on the set of operations, never on when or in
 which order they arrive:
 
-1. The recovery key beats everything.
+1. The recovery key beats everything in the log. But no device gives the recovered one anything before someone has agreed there.
 2. Removing beats whatever the removed device did in the meantime. `last` is its last operation that counts. If two remove each other, both
    are gone, as a thief could have either.
 3. If two change the same thing at once, the lower hash counts.
@@ -98,7 +98,9 @@ Nobody has to write anything down. Setting up an account shows no words and no c
 | Email and password | Chooses a password at the server where the account is. If all devices are lost, signs in with the address and password, and enters a code that comes by email |
 | Recovery kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
 
-Behind the first two is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
+Whichever way someone gets back in, the devices they still have need to be confirmed one by one, see [below](#new-devices-and-the-passphrase).
+
+Behind these is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
 enough, and a single one says nothing (Shamir's scheme). Each person has one, and so does the server if there is one. So one person and the server are enough,
 or two people without a server. The server only gives its piece after 3 days, and tells all devices at once, any of which can refuse. The app of a
 trusted person tells them, too, before it gives anything. Pieces are sealed for their holder, and made anew if someone is removed as a trusted person.
@@ -236,12 +238,22 @@ If a grant changes, open streams that it no longer allows are closed. After two 
 
 Being in the account isn't enough to control other devices. Each device decides by itself which others it has *confirmed*, and tells no server.
 
-- A device that another one of the account has added in person is confirmed for all that is `always`. What is `once`, such as `shell`, `screen`, `control`, `agents` and `search`, needs an answer for
+- **Adding a device always needs another one.** Someone who signs in on a new device, also with the right email and password, gets “Approve this on another device”, which shows the name of the new one
+  and the same six digits. There is no way around that except getting back in, for when no other device is left (“I Don't Have My Other Devices”).
+- A device that was approved like this is confirmed for all that is `always`. What is `once`, such as `shell`, `screen`, `control`, `agents` and `search`, needs an answer for
   this device first, on the one that would be controlled.
-- A device that came in by getting back in (email and password, trusted people, recovery kit) is confirmed for *nothing*, not even the clipboard or old messages, until someone answers on
-  another device, or enters the passphrase. If no other device is left, there is nothing to protect there.
+- **After getting back in, each device has to rejoin in person.** The recovered account begins with the new device alone. All others show “Ana's account was recovered on “New Laptop””, with *Rejoin…*, *Not Now* and *This
+  Wasn't Me*. Until someone has chosen *Rejoin…* on a device itself, it gives the new one nothing: no clipboard, no settings, no old messages, no control. The passphrase doesn't help here, nor does any other
+  device. Those that haven't rejoined go on trusting each other as before.
+- *This Wasn't Me* blocks the new device there, tells the others that are still together, and offers to go on with a new recovery key and password. As a thief could press that on a stolen device, too, it decides
+  nothing for others.
+- People who are linked see “Ana's account was recovered. Check with Ana”. She isn't verified for them anymore, and what they allowed her is `ask` until they have compared the digits again. In shared
+  groups, she stays a member, but isn't an organizer until another one confirms that.
 
-The **passphrase for remote access** is a way to answer from afar. It is optional, offered when someone turns on remote access, and is one for all devices of the account. So even if somebody
+*In person* means at the device: the question is `only-people`, can't be pressed with the pointer or keyboard of someone who is connected from elsewhere, isn't in pictures of the screen for them, and asks for the password (or
+whatever unlocks the screen) of this device. One without a screen has the command `byo-devices confirm`, which only works for whoever may administer it.
+
+The **passphrase for remote access** is a way to answer from afar what is `once`, for devices that were approved. It is optional, offered when someone turns on remote access, and is one for all devices of the account. So even if somebody
 takes over the server and gets a device into the account, they can't log in to a computer, see its screen or type on it.
 
 - It is never sent anywhere, neither to a server nor to the device that asks for it. Both sides only prove to each other that they know it (Argon2id, then SPAKE2, tied to this
