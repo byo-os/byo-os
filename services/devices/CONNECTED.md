@@ -169,7 +169,7 @@ they were invited as, for the same reason as devices of an account. All members 
   count at once.
 - Joining makes contacts of all members. They count as verified by the one who invited, and the app says so: “Verified by Ana”.
 - A group has a key that all members have, as an account does, for what it shares: folders, calendars and lists. A new one is made when someone leaves.
-- A team is the same with the roles `organizer` and `member`.
+- A team is the same with the roles `organizer`, `administrator` (may manage devices that allow it) and `member`.
 
 What members have in common is the *set of people and their roles*. What each lets the others do on their own devices is still their own decision: the table below is what
 applies until someone changes it. Someone can also block a member for themselves, without the group changing. So being in a family never opens a device by itself, and an
@@ -219,6 +219,7 @@ until = 2027-01-15
 | `screen` | See my screen | once | ask | ask | ask |
 | `control` | Pointer and keyboard | once | ask | ask | ask |
 | `app` | Use an app together | always | ask | ask | ask |
+| `manage` | Administrator tasks, see [below](#help-and-management) | never | never | never | never |
 | `shell` | Terminal, apps and all files | once | never | never | never |
 | `agents` | Agents | once | never | never | never |
 | `search` | Search my files | once | never | never | never |
@@ -266,6 +267,35 @@ takes over the server and gets a device into the account, they can't log in to a
 
 What it doesn't protect: backups and folders stored elsewhere are opened by the recovery key, as they would be lost otherwise. “Also require it for backups” changes that, with a clear
 warning that they are lost with the passphrase.
+
+### Help and management
+
+What only people at a device may press (`only-people`: permissions, administrator tasks, questions about safety) can't be pressed from elsewhere, whoever is connected. There are two exceptions, which someone has
+to allow at the device first.
+
+**Help**, while someone is there:
+
+1. Whoever needs help chooses *Get Help…*, and a person or a short code. That gives `screen`, and `control` if they want.
+2. If the helper meets something that needs more, they press *Request Administrator Access*. The person sees “Allow Sam to make administrator changes?”, with *Only This Once*, *For This Session* and *Don't Allow*,
+   and enters the password of the device. The helper never sees or gets that password.
+3. While it lasts, the frame of the screen is colored, and the menu bar says “Sam can make changes”, with *Stop*. It ends with the session, when the screen locks, or after an hour.
+
+**Management**, without anyone there, for one's own servers, a parent's computer or those of a team:
+
+- The feature `manage` is `never` for everyone, also for one's own devices, until it is turned on at the device itself: *Allow Management By…*, a person, a device or the role `administrator` of a group.
+  In a team, someone with that role can also hand out a code to enter when a device is set up.
+- It allows a session with administrator rights, also at the login screen and while the device is locked (the screen then shows only that it is being managed), and a list of tasks without a screen: `status`, `updates`,
+  `restart`, `install`, `setting`, `logs`, `lock` and `command`. `byo-devices manage <device> <task>` does them for scripts and several devices at once.
+- Each session needs the passphrase for remote access, or a security key at the device of the administrator. It is valid for 15 minutes without use.
+- The device shows who manages it, in Devices and on the login screen, and that can be ended there by an administrator of the device.
+
+Every such session is in a log on the device, with who, when, which tasks and commands, and what was pressed. The person can read it, and an administrator from afar can't delete it.
+
+Even then, some things need someone at the device, as they could make access permanent or reach everything else: confirming devices after an account was recovered, who may manage it, the passphrase, the log, and
+showing saved passwords. They are `only-people=here`.
+
+**How it works:** the compositor marks events from elsewhere with `remote`, and the orchestrator holds those back for `only-people`, unless there is an `elevation` object for the pointer and keyboard they come from. Only
+`byo-devices` can make one, and it always has an end. Tasks that need `root` go through polkit with the user of the device, or a helper that only knows these tasks, never through a general way to get `root`.
 
 ### The firewall
 
@@ -354,6 +384,7 @@ Requests to `devices:link`, only for programs with the profile `devices`:
 - `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
 - `?set-passphrase` (the text is asked for by `byo-devices` itself, in a sheet that is `only-people`), `.forget-passphrase`, `?confirm-device device=` on the device that is asked.
   `?pass` can answer `error=unconfirmed`, with `passphrase` if that would help; `byo-devices` then asks for it.
+- `?get-help`, `?request-elevation` and `?elevate request= for=once|session`, `?manage device= task=`, `?allow-management to=`, `?forbid-management to=`, `?management-log`.
 - `?server address=`, `?visible seconds=`, `?pause on=`
 
 ## Networks go away
