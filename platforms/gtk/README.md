@@ -26,6 +26,13 @@ boxes. Use stable widget types and parent-window relationships for each ID.
 Applications must remove their dialogs when the user requests close.
 It requires the GTK runtime libraries on the host.
 
+Run the shared [Calculator](../../apps/calculator/src/portable.rs) with
+`cargo run -p byo-gtk --features gtk --example calculator-gtk`. Append
+`-- --web` for fullscreen. Its toolbar uses a menu button and popover,
+an entry accepts expressions, and Display opens a dialog with a scale and
+check button. Programmer mode uses hexadecimal. The portable UI omits the
+desktop history browser, persistence and clipboard integration.
+
 Run the native interaction test under a display or Xvfb.
 
 ```sh

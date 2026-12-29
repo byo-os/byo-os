@@ -118,3 +118,27 @@ fn reflow_measures_native_leaves_and_keeps_layer_in_layout() {
         assert_eq!(boxes["canvas"].size.height, height - 60.0);
     }
 }
+
+#[test]
+fn controls_validate_actions_and_encode_enter() {
+    use byo_runtime::Action;
+    let mut host = Runtime::default();
+    host.apply(
+        &parse("+text-field name +checkbox opt +button submit disabled +menu-item open").unwrap(),
+    );
+    assert!(host.control("submit", Action::Press).is_none());
+    assert!(
+        host.control("opt", Action::Change("maybe".into()))
+            .is_none()
+    );
+    assert!(host.control("name", Action::Press).is_none());
+    let Some(Command::Event { kind, props, .. }) = host.control("name", Action::Enter("é".into()))
+    else {
+        panic!()
+    };
+    assert_eq!(kind, EventKind::Change);
+    assert_eq!(props, [Prop::val("value", "é"), Prop::flag("entered")]);
+    assert!(
+        matches!(host.control("open", Action::Press), Some(Command::Event {kind, ..}) if kind.as_str()=="activate")
+    );
+}

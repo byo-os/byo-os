@@ -24,6 +24,53 @@ async function checkTree(browser) {
     await page.close();
 }
 
+async function checkCalculator(browser, width) {
+    const page = await browser.newPage({viewport:{width,height:780}});
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await page.context().setOffline(true);
+    const output = path.resolve(process.env.CARGO_TARGET_DIR || "target", "calculator.html");
+    await page.setContent(readFileSync(output, "utf8"));
+    page.setDefaultTimeout(4000);
+    const button = name => page.getByRole("button",{name, exact:true});
+    const field = page.getByRole("textbox");
+    const result = page.locator("[data-id=result]");
+    for (const key of ["6", "×", "7", "="]) await button(key).click();
+    assert.equal(await result.textContent(), "42");
+    await field.fill("1200+34");
+    await field.press("Enter");
+    assert.equal(await result.textContent(), "1,234");
+    assert.equal(await field.inputValue(), "");
+    if (process.env.SCREENSHOTS) await page.screenshot({path: path.join(process.env.SCREENSHOTS, "calculator-" + width + ".png")});
+    await button("Display").click();
+    await page.getByRole("checkbox").uncheck();
+    await page.getByRole("slider").press("ArrowLeft");
+    await button("Done").click();
+    assert.equal(await result.textContent(), "1234");
+    assert.equal(await result.evaluate(el => el.style.fontSize), "44px");
+    const menu = page.locator("summary");
+    await menu.click();
+    await button("Scientific").click();
+    assert.equal(await button("sin").count(), 1);
+    await button("M+").click();
+    await field.fill("sqrt(81)");
+    await button("Calculate").click();
+    assert.equal(await result.textContent(), "9");
+    assert(await button("MR").isEnabled());
+    await menu.click();
+    await button("Programmer").click();
+    assert.equal(await button("sin").count(), 0);
+    await field.fill("F+1");
+    await field.press("Enter");
+    assert.equal(await result.textContent(), "10");
+    await menu.click();
+    await button("Basic").click();
+    assert.equal(await button("XOR").count(), 0);
+    assert.equal(await result.textContent(), "16");
+    assert.deepEqual(errors, []);
+    await page.close();
+}
+
 async function test() {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM});
     try {
@@ -74,6 +121,7 @@ async function test() {
             assert(await button("Reset").isDisabled());
             assert.deepEqual(errors, []);
             await page.close();
+            await checkCalculator(browser, width);
             console.log("Passed at width", width);
         }
     } finally {

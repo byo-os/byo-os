@@ -1,22 +1,26 @@
-"""Build the standalone Tally demo with no external scripts or network requests."""
+"""Build the standalone demo with no external scripts or network requests."""
+import argparse
 import base64
 import os
 from pathlib import Path
 import subprocess
 
+parser = argparse.ArgumentParser()
+parser.add_argument("app", nargs="?", choices=["tally", "calculator"], default="tally")
+app = parser.parse_args().app
 web = Path(__file__).resolve().parent
 workspace = web.parents[1]
 os.chdir(workspace)
 target = Path(os.environ.get("CARGO_TARGET_DIR", "target"))
 subprocess.run([
     "cargo", "build", "--locked", "--release", "-p", "byo-web",
-    "--example", "tally", "--target", "wasm32-unknown-unknown",
+    "--example", app, "--target", "wasm32-unknown-unknown",
 ], check=True)
-wasm = target / "wasm32-unknown-unknown/release/examples/tally.wasm"
-page = (web / "examples/tally.html").read_text()
+wasm = target / f"wasm32-unknown-unknown/release/examples/{app}.wasm"
+page = (web / f"examples/{app}.html").read_text()
 page = page.replace("/* DOM_CSS */", (web / "dom.css").read_text())
 page = page.replace("/* DOM_JS */", (web / "dom.js").read_text())
 page = page.replace("WASM_BASE64", base64.b64encode(wasm.read_bytes()).decode())
-output = target / "tally.html"
+output = target / f"{app}.html"
 output.write_text(page)
 print(output)

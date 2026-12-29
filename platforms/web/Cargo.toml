@@ -8,3 +8,6 @@ license.workspace = true
 byo.workspace = true
 byo-runtime = { path = "../../libs/runtime" }
 serde_json = "1"
+
+[dev-dependencies]
+byo-calculator = { path = "../../apps/calculator", default-features = false }

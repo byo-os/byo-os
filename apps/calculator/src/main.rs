@@ -3,15 +3,9 @@
 //! What is calculated, and how, is in modules that know nothing of windows. This is about what is
 //! pressed, typed, copied and pasted.
 
-mod calculator;
-mod decimal;
+use byo_calculator::{calculator, decimal, expression, format, functions, keys, word};
 mod draw;
-mod expression;
-mod format;
-mod functions;
-mod keys;
 mod saved;
-mod word;
 
 use std::collections::{BTreeMap, HashMap};
 use std::io;

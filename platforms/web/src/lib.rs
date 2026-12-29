@@ -2,8 +2,8 @@
 //! returned by apply to the DOM renderer and returns numeric control handles.
 use std::collections::HashMap;
 
-use byo::{Command, EventKind, tree::PropValue};
-use byo_runtime::Runtime;
+use byo::{Command, tree::PropValue};
+use byo_runtime::{Action, Runtime};
 use serde_json::{Value, json};
 
 #[derive(Default)]
@@ -24,8 +24,10 @@ impl Web {
         for id in delta.changed {
             let node = self.runtime.tree().get(&id).unwrap();
             let kind = node.kind.as_type().unwrap_or("view");
-            let handle = if kind == "button"
-                || (kind == "app-window" && node.props.contains_key("parent"))
+            let handle = if matches!(
+                kind,
+                "button" | "menu-item" | "text-field" | "checkbox" | "slider"
+            ) || (kind == "app-window" && node.props.contains_key("parent"))
             {
                 Some(*self.handles.entry(id.clone()).or_insert_with(|| {
                     self.next = self.next.checked_add(1).expect("control handle exhausted");
@@ -54,27 +56,17 @@ impl Web {
         json!({"nodes": nodes, "removed": delta.removed}).to_string()
     }
 
-    /// Translate a browser dialog cancellation to the window close request.
-    pub fn close(&mut self, handle: u32) -> Option<Command> {
+    pub fn control(&mut self, handle: u32, action: Action) -> Option<Command> {
         let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
-        let node = self.runtime.tree().get(id)?;
-        if node.kind.as_type() != Some("app-window")
-            || node.props.get("closable") == Some(&PropValue::Str("false".into()))
-        {
-            return None;
-        }
-        self.runtime
-            .event(id, EventKind::Other("close".into()), vec![])
+        self.runtime.control(id, action)
     }
 
-    /// Obsolete or disabled buttons cannot send a press.
+    pub fn close(&mut self, handle: u32) -> Option<Command> {
+        self.control(handle, Action::Close)
+    }
+
     pub fn press(&mut self, handle: u32) -> Option<Command> {
-        let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
-        let node = self.runtime.tree().get(id)?;
-        if node.kind.as_type() != Some("button") || node.props.contains_key("disabled") {
-            return None;
-        }
-        self.runtime.event(id, EventKind::Press, vec![])
+        self.control(handle, Action::Press)
     }
 }
 
@@ -91,7 +83,7 @@ pub fn render(batch: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use byo::parser::parse;
+    use byo::{EventKind, parser::parse};
 
     #[test]
     fn handles_survive_patches_but_not_removal() {

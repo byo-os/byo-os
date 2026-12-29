@@ -5,13 +5,13 @@
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 
 use byo::{
-    Command, EventKind,
+    Command,
     tree::{ObjectState, PropValue},
 };
-use byo_runtime::Runtime;
+use byo_runtime::{Action, Runtime};
 use gtk4::{
-    Application, ApplicationWindow, Box as Row, Button, Label, Orientation, Widget, glib,
-    prelude::*,
+    Application, ApplicationWindow, Box as Row, Button, CheckButton, Entry, Label, MenuButton,
+    Orientation, Popover, Scale, Widget, glib, prelude::*,
 };
 
 fn text<'a>(obj: &'a ObjectState, key: &str) -> &'a str {
@@ -68,12 +68,15 @@ impl Host {
             let weak = Rc::downgrade(host);
             let target = id.clone();
             let application = app.downgrade();
-            let emit = move |kind| {
+            let emit = move |action| {
                 let (Some(host), Some(app)) = (weak.upgrade(), application.upgrade()) else {
                     return;
                 };
-                let mut state = host.borrow_mut();
-                let Some(event) = state.runtime.event(&target, kind, vec![]) else {
+                // GTK emits change signals synchronously during property updates.
+                let Ok(mut state) = host.try_borrow_mut() else {
+                    return;
+                };
+                let Some(event) = state.runtime.control(&target, action) else {
                     return;
                 };
                 let commands = (state.update)(event);
@@ -83,9 +86,58 @@ impl Host {
             let make = || -> Widget {
                 match kind {
                     "text" => Label::new(None).upcast(),
-                    "button" => {
+                    "text-field" => {
+                        let field = Entry::new();
+                        let input = emit.clone();
+                        field.connect_changed(move |e| input(Action::Input(e.text().into())));
+                        let enter = emit.clone();
+                        field.connect_activate(move |e| enter(Action::Enter(e.text().into())));
+                        field.connect_has_focus_notify(move |e| {
+                            if !e.has_focus() {
+                                emit(Action::Change(e.text().into()));
+                            }
+                        });
+                        field.upcast()
+                    }
+                    "checkbox" => {
+                        let check = CheckButton::new();
+                        check.connect_toggled(move |c| {
+                            emit(Action::Change(c.is_active().to_string()))
+                        });
+                        check.upcast()
+                    }
+                    "slider" => {
+                        let scale = Scale::with_range(Orientation::Horizontal, 0., 100., 1.);
+                        scale.connect_value_changed(move |s| {
+                            let value = s.value().to_string();
+                            emit(Action::Input(value.clone()));
+                            emit(Action::Change(value));
+                        });
+                        scale.upcast()
+                    }
+                    "menu" => {
+                        let menu = MenuButton::new();
+                        let popup = Popover::new();
+                        popup.set_child(Some(&Row::new(Orientation::Vertical, 2)));
+                        menu.set_popover(Some(&popup));
+                        menu.upcast()
+                    }
+                    "toolbar" => {
+                        let bar = Row::new(Orientation::Horizontal, 0);
+                        bar.add_css_class("toolbar");
+                        bar.upcast()
+                    }
+                    "button" | "menu-item" => {
                         let button = Button::new();
-                        button.connect_clicked(move |_| emit(EventKind::Press));
+                        button.connect_clicked(move |button| {
+                            if let Some(popup) = button
+                                .ancestor(Popover::static_type())
+                                .and_then(|w| w.downcast::<Popover>().ok())
+                            {
+                                popup.popdown();
+                            }
+                            emit(Action::Press);
+                        });
                         button.upcast()
                     }
                     "app-window" => {
@@ -93,7 +145,7 @@ impl Host {
                         let dialog = !text(obj, "parent").is_empty();
                         if dialog {
                             window.connect_close_request(move |_| {
-                                emit(EventKind::Other("close".into()));
+                                emit(Action::Close);
                                 glib::Propagation::Stop
                             });
                         } else if web {
@@ -130,7 +182,12 @@ impl Host {
                     text(obj, "height").parse().unwrap_or(420),
                 );
             }
-            let Some(row) = state.widgets[id].downcast_ref::<Row>() else {
+            let widget = &state.widgets[id];
+            let menu_box = widget
+                .downcast_ref::<MenuButton>()
+                .and_then(|m| m.popover())
+                .and_then(|p| p.child());
+            let Some(row) = menu_box.as_ref().unwrap_or(widget).downcast_ref::<Row>() else {
                 continue;
             };
             let mut last: Option<&Widget> = None;
@@ -171,9 +228,37 @@ fn style(widget: &Widget, obj: &ObjectState) {
     widget.set_size_request(spacing("w-").unwrap_or(-1), spacing("h-").unwrap_or(-1));
     widget.set_visible(!has("hidden"));
     widget.set_sensitive(!obj.props.contains_key("disabled"));
-    widget.set_hexpand(has("flex-1") || has("w-full"));
+    widget.set_hexpand(has("flex-1") || has("w-full") || obj.props.contains_key("flexible"));
     widget.set_vexpand(has("flex-1") || has("h-full"));
-    if let Some(row) = widget.downcast_ref::<Row>() {
+    if let Some(entry) = widget.downcast_ref::<Entry>() {
+        entry.set_placeholder_text(Some(text(obj, "placeholder")));
+        let v = text(obj, "value");
+        if entry.text() != v {
+            entry.set_text(v);
+        }
+    } else if let Some(check) = widget.downcast_ref::<CheckButton>() {
+        check.set_label(Some(text(obj, "label")));
+        check.set_active(
+            obj.props.contains_key("checked") && !matches!(text(obj, "checked"), "false" | "0"),
+        );
+    } else if let Some(scale) = widget.downcast_ref::<Scale>() {
+        let number = |key, fallback| {
+            text(obj, key)
+                .parse::<f64>()
+                .ok()
+                .filter(|v| v.is_finite())
+                .unwrap_or(fallback)
+        };
+        let min = number("min", 0.);
+        let max = number("max", 100.).max(min);
+        let step = number("step", 1.).max(f64::EPSILON);
+        scale.set_range(min, max);
+        scale.set_increments(step, step * 10.);
+        scale.set_value(number("value", min));
+        scale.set_tooltip_text(Some(text(obj, "label")));
+    } else if let Some(menu) = widget.downcast_ref::<MenuButton>() {
+        menu.set_label(text(obj, "label"));
+    } else if let Some(row) = widget.downcast_ref::<Row>() {
         row.set_orientation(if has("flex-col") {
             Orientation::Vertical
         } else {
@@ -191,10 +276,17 @@ fn style(widget: &Widget, obj: &ObjectState) {
         row.set_margin_end(p);
     } else if let Some(label) = widget.downcast_ref::<Label>() {
         label.set_label(text(obj, "content"));
-        label.set_xalign(if has("text-left") { 0.0 } else { 0.5 });
+        label.set_xalign(if has("text-left") {
+            0.0
+        } else if has("text-right") {
+            1.0
+        } else {
+            0.5
+        });
+        label.set_ellipsize(gtk4::pango::EllipsizeMode::Start);
     } else if let Some(button) = widget.downcast_ref::<Button>() {
         button.set_label(text(obj, "label"));
-        if obj.props.contains_key("selected") {
+        if obj.props.contains_key("selected") || obj.props.contains_key("primary") {
             button.add_css_class("suggested-action");
         } else {
             button.remove_css_class("suggested-action");
@@ -220,6 +312,11 @@ fn style(widget: &Widget, obj: &ObjectState) {
                 _ => {}
             }
         }
+        if let Ok(size) = text(obj, "font-size").parse::<i32>() {
+            attrs.insert(gtk4::pango::AttrSize::new_size_absolute(
+                size.clamp(1, 512) * gtk4::pango::SCALE,
+            ));
+        }
         label.set_attributes(Some(&attrs));
     }
 }
@@ -227,7 +324,7 @@ fn style(widget: &Widget, obj: &ObjectState) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use byo::byo_vec;
+    use byo::{EventKind, byo_vec};
 
     #[test]
     #[ignore = "requires a display, e.g. xvfb-run -a cargo test -p byo-gtk --features gtk -- --ignored"]

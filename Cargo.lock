@@ -3182,6 +3182,7 @@ name = "byo-gtk"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-calculator",
  "byo-runtime",
  "gtk4",
 ]
@@ -4191,6 +4192,7 @@ name = "byo-web"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-calculator",
  "byo-runtime",
  "serde_json",
 ]

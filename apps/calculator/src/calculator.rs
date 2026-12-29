@@ -908,6 +908,22 @@ impl Calculator {
         is_name
     }
 
+    /// Replace the draft without losing memory, history or mode settings.
+    pub(crate) fn replace_expression(&mut self, text: &str) -> bool {
+        let Some(tokens) = self.look().read(text) else {
+            return false;
+        };
+        if tokens.is_empty() || tokens.len() > LONGEST {
+            return false;
+        }
+        self.typed.clear();
+        self.bare.clear();
+        self.done = None;
+        self.repeat.clear();
+        self.tokens = tokens;
+        true
+    }
+
     /// Returns whether it was something to calculate.
     pub fn paste(&mut self, text: &str) -> bool {
         let Some(tokens) = self.look().read(text) else {

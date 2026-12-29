@@ -92,3 +92,53 @@ impl Runtime {
         })
     }
 }
+
+/// User actions translated by the native and browser adapters.
+pub enum Action {
+    Press,
+    Close,
+    Input(String),
+    Change(String),
+    Enter(String),
+}
+
+impl Runtime {
+    /// Use the object's semantic kind to decide which BYO event is appropriate.
+    pub fn control(&mut self, id: &str, action: Action) -> Option<Command> {
+        use byo::tree::PropValue;
+        let node = self.tree.get(&id.to_owned())?;
+        let enabled = |key: &str| match node.props.get(key) {
+            Some(PropValue::Str(s)) => !matches!(s.as_str(), "false" | "0"),
+            Some(PropValue::Flag) => true,
+            None => false,
+        };
+        if enabled("disabled") {
+            return None;
+        }
+        let (kind, props) = match (node.kind.as_type()?, action) {
+            ("button", Action::Press) => (EventKind::Press, vec![]),
+            ("menu-item", Action::Press) => (EventKind::from_wire("activate"), vec![]),
+            ("app-window", Action::Close)
+                if node.props.contains_key("parent")
+                    && (!node.props.contains_key("closable") || enabled("closable")) =>
+            {
+                (EventKind::from_wire("close"), vec![])
+            }
+            ("checkbox", Action::Change(v)) if matches!(v.as_str(), "true" | "false") => {
+                (EventKind::Change, vec![Prop::val("checked", v)])
+            }
+            ("slider" | "text-field", Action::Input(v)) => {
+                (EventKind::Input, vec![Prop::val("value", v)])
+            }
+            ("slider" | "text-field", Action::Change(v)) => {
+                (EventKind::Change, vec![Prop::val("value", v)])
+            }
+            ("text-field", Action::Enter(v)) => (
+                EventKind::Change,
+                vec![Prop::val("value", v), Prop::flag("entered")],
+            ),
+            _ => return None,
+        };
+        self.event(id, kind, props)
+    }
+}
