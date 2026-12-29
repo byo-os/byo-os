@@ -89,7 +89,7 @@ People choose icons for two things in the settings, which are in the [`appearanc
 - Symbols that a theme doesn't have are those of Nudge.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
   (`same_icons` in `libs/kit`).
-- `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`.
+- `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`, with apps on flat circles.
 
 ### Symbols in one color
 

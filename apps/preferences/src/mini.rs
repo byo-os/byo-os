@@ -41,8 +41,9 @@ const PANEL_LOGOS: [&str; 2] = [
     include_str!("../../panel/src/logo-light.b64"),
 ];
 
-const FILES: &str = "fd:system-file-manager";
-const NOTES: &str = "fd:org.byo.Notes";
+// Icons of apps can be on tiles, so they are those of our apps, if these are installed.
+const FILES: &str = "app:byo-explorer fd:system-file-manager";
+const NOTES: &str = "app:byo-notes fd:org.byo.Notes";
 /// The accent color of the app behind the other one, if they have their own
 const NOTES_ACCENT: &str = "#b77904";
 const MENUS: [&str; 5] = ["File", "Edit", "View", "Go", "Window"];
@@ -402,11 +403,11 @@ impl Scene<'_> {
                 let apps = [
                     "fd:org.byo.Launcher sf:square.grid.3x3.fill",
                     FILES,
-                    "fd:web-browser",
-                    "fd:org.byo.Mail",
+                    "app:byo-browser fd:web-browser",
+                    "app:byo-mailbox fd:org.byo.Mail",
                     NOTES,
-                    "fd:org.byo.Photos",
-                    "fd:preferences-system",
+                    "app:byo-photos fd:org.byo.Photos",
+                    "app:byo-preferences fd:preferences-system",
                 ];
                 for (i, name) in apps.into_iter().enumerate() {
                     let class = format!(
@@ -435,8 +436,8 @@ impl Scene<'_> {
     fn icons(&self, page: &mut Page) {
         for (i, (name, title)) in [
             ("fd:org.byo.Launcher sf:square.grid.3x3.fill", "All Apps"),
-            ("fd:org.byo.Mail", "Inbox"),
-            ("fd:org.byo.Photos", "Photos"),
+            ("app:byo-mailbox fd:org.byo.Mail", "Inbox"),
+            ("app:byo-photos fd:org.byo.Photos", "Photos"),
         ]
         .into_iter()
         .enumerate()
