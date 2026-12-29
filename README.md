@@ -26,8 +26,9 @@ cargo build --workspace    # build all crates
 ```
 libs/byo              core protocol library (scanner, emitter, types)
 libs/runtime          portable single-app runtime and optional flex layout
-platforms/gtk         optional GTK4 host for the same Tally application
-platforms/web         browser backend and standalone WebAssembly counter
+platforms/gtk         optional GTK4 host
+platforms/qt          optional Qt Quick host
+platforms/web         browser host and standalone WebAssembly examples
 system/compositor     Bevy/wgpu GPU renderer
 system/orchestrator   process manager + APC router
 services/controls     controls daemon (button, slider, checkbox)
@@ -57,8 +58,25 @@ See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
 
 After building, run `./run.sh --web byo-calculator` to have the main app fill the
 BYO screen. Dialogs stay separate. See [screen modes](services/DEVICES.md) for
-the per-display setting. The same Tally example also runs on [GTK4](platforms/gtk)
-and in a [browser](platforms/web) without starting the desktop.
+the per-display setting.
+
+### Standalone apps
+
+Tally, Calculator and [Trail Guide](platforms/NAVIGATION.md) run on
+[GTK4](platforms/gtk), [Qt Quick](platforms/qt) and in a [browser](platforms/web)
+without starting the desktop. Follow the linked toolkit setup first.
+Each command below builds an independent download under `target/`.
+
+```sh
+python3 platforms/bundle.py gtk
+python3 platforms/bundle.py qt
+python3 platforms/web/build.py trails
+```
+
+The native Linux archives include the [runtime](libs/runtime), three
+executables, toolkit instructions and checksums. They dynamically link to
+the system toolkit. The HTML file includes its own WebAssembly and works
+offline.
 
 ### On a Mac
 
