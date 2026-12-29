@@ -236,6 +236,12 @@ pub struct Window {
     pub wants_sheet: bool,
     /// The app says that its size has nothing to do with the theme.
     pub keeps_size: bool,
+    /// It should be as high as what is in it, see `fitted.rs`.
+    pub wants_fit: bool,
+    /// How high that is, once the compositor has said so
+    pub fit: Option<f64>,
+    /// Until then, it is new, and nobody should see the height change.
+    pub settles: Option<Instant>,
     /// The size that the app wanted, as long as the theme decides what becomes of that
     pub usual: Option<Size>,
     /// What it has become
@@ -415,6 +421,9 @@ impl Window {
             is_picture: false,
             wants_sheet: false,
             keeps_size: false,
+            wants_fit: false,
+            fit: None,
+            settles: None,
             usual: None,
             followed: None,
             pushed: None,
@@ -518,6 +527,7 @@ impl Window {
         window.is_restored = window.is_placed;
         let usual = number(saved, "usual-width").zip(number(saved, "usual-height"));
         window.usual = usual.map(|(w, h)| Size { w, h });
+        window.fit = number(saved, "fit");
         window.is_inside = !flag(saved, "outside");
         window.old_bar = number(saved, "bar").filter(|_| window.is_placed);
         let desk = number(saved, "desk-width").zip(number(saved, "desk-height"));
@@ -565,6 +575,8 @@ impl Window {
             props.push(Prop::val("usual-width", format!("{w}")));
             props.push(Prop::val("usual-height", format!("{h}")));
         }
+        let fit = self.own_height();
+        props.extend(fit.map(|h| Prop::val("fit", format!("{h}"))));
         props.extend((!self.is_inside).then(|| Prop::flag("outside")));
         props.extend(self.minimized.then(|| Prop::flag("minimized")));
         let returns = self.returns.as_ref();
@@ -628,6 +640,10 @@ impl Window {
         self.resizable = !flag(props, "fixed");
         self.is_picture = flag(props, "picture");
         self.keeps_size = flag(props, "keep-size");
+        self.wants_fit = flag(props, "fit-height");
+        if !self.wants_fit {
+            self.fit = None;
+        }
         self.modal = flag(props, "modal");
         self.has_heading = flag(props, "heading");
         self.fills = prop(props, "zoom") == Some("fill");
@@ -657,6 +673,10 @@ impl Window {
         };
 
         self.size = size("width", "height");
+        if self.wants_fit && self.size.h == 0.0 {
+            // It isn't known yet, and what has no height isn't measured.
+            self.size.h = self.min.h;
+        }
         self.wanted = None;
         if self.dropped.is_some_and(|d| d.elapsed() > LAST_SIZE) {
             // Now it changes for other reasons.
@@ -685,6 +705,11 @@ impl Window {
             }
         }
         is_moved
+    }
+
+    /// The app has no say in where it is.
+    pub fn is_placed_by_us(&self) -> bool {
+        self.asked.is_none() || self.is_dialog
     }
 
     /// What docks and so on know about it.
@@ -751,7 +776,7 @@ impl Window {
     /// People can drag its edges. What apps make as a sheet can only do that if they say how small it can be.
     pub fn can_resize(&self) -> bool {
         let is_free = !self.is_dialog || (self.has_least && !self.is_box());
-        self.resizable && !self.is_sheet() && is_free
+        self.resizable && !self.is_sheet() && is_free && !self.fits()
     }
 
     /// The look of all windows, as it is for this one
@@ -1347,7 +1372,13 @@ impl Window {
         }
         // The content stays below the title bar until both are drawn again.
         let [class, _, cut] = self.mask_props();
-        em.patch("view", &format!("{}-mask", self.prefix), &[class, cut])
+        em.patch("view", &format!("{}-mask", self.prefix), &[class, cut])?;
+        if !self.fits() {
+            return Ok(());
+        }
+        // We have chosen the height, and not the app, so nothing else draws it.
+        let size = [length("width", self.size.w), length("height", self.size.h)];
+        em.patch("view", &format!("{}-content", self.prefix), &size)
     }
 
     /// Where it goes when it is closed: what it was opened from, or just a bit further away
@@ -1396,12 +1427,13 @@ impl Window {
         )?;
         em.patch("view", &root, &[self.matte()])?;
         em.patch("view", &root, &self.moves())?;
-        if self.is_box() {
+        if self.is_box() || self.fits() {
             let size = self.drawn();
+            let height = size.h + self.bar();
             em.patch(
                 "view",
                 &root,
-                &[length("width", size.w), length("height", size.h)],
+                &[length("width", size.w), length("height", height)],
             )?;
         }
         if let Some(exit) = self.exit() {
@@ -1451,9 +1483,14 @@ impl Window {
         let class = format!("{}{above}{down}", class.trim_end());
         let mut props = vec![Prop::val("class", class)];
         if self.decorations != Decorations::Overlay {
+            props.extend(self.fits().then(|| Prop::val("events", "fit")));
             return props;
         }
-        props.push(Prop::val("events", "pointerdown,click,dblclick"));
+        let events = match self.fits() {
+            true => "pointerdown,click,dblclick,fit",
+            false => "pointerdown,click,dblclick",
+        };
+        props.push(Prop::val("events", events));
         props.extend(self.covered().props());
         props
     }

@@ -31,12 +31,6 @@ impl Pages {
         if is_for_sheet && turn != self.turn {
             return;
         }
-        if matches!(asked, Asked::Height) {
-            let mut drawn = std::mem::take(&mut self.drawn);
-            self.page(|page| drawn.fit(props, page));
-            self.drawn = drawn;
-            return;
-        }
         let mut failed = error_of(props);
         let is_address = matches!(
             &self.sheet,
@@ -47,7 +41,6 @@ impl Pages {
             failed = Some("This address can’t be used. Check it, then try again.".to_owned());
         }
         match asked {
-            Asked::Height => {}
             Asked::Created => match failed {
                 None => return self.open_pair(true, ""),
                 Some(why) => self.complain(why),

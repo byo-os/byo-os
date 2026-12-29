@@ -340,24 +340,17 @@ fn one_sheet_for_all_ways() {
 fn sheets_are_as_high_as_what_is_in_them() {
     let mut test = Test::ready(Home::Devices);
     test.act("add-device");
-    test.event("resize", "sheet-main width=420 height=300");
-    test.answer(
-        "measure",
-        &["dp-sheet-body", " fit"],
-        "width=460 height=381.4",
-    );
-    test.has(&["@app-window dp-sheet height=382"]);
-    // On a low screen, the rest scrolls.
+    let out = test.has(&["+app-window dp-sheet ", "+scroll-view dp-sheet-all-scroll"]);
+    let window = out.lines().find(|l| l.contains("+app-window dp-sheet "));
+    assert!(window.is_some_and(|l| l.contains(" fit-height")), "{out}");
+    // The window daemon does the rest.
     test.event("configure", "sheet max-width=800 max-height=350");
-    test.has(&["@app-window dp-sheet height=350"]);
-    test.event("configure", "sheet max-width=800 max-height=900");
-    test.has(&["@app-window dp-sheet height=382"]);
-    // It stays as it is if nobody knows, and if it is the same.
-    test.event("resize", "sheet-main width=420 height=301");
-    test.answer("measure", &[], "error=unhandled");
-    test.event("resize", "sheet-main width=420 height=300");
-    test.answer("measure", &[], "width=460 height=381.4");
-    test.has_no(&["@app-window dp-sheet height"]);
+    test.has_no(&["@app-window dp-sheet"]);
+    test.event(
+        "configure",
+        "sheet max-width=800 max-height=350 width=460 height=350",
+    );
+    test.has(&["@app-window dp-sheet width=460 height=350"]);
 }
 
 #[test]

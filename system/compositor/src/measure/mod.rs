@@ -5,6 +5,8 @@
 
 mod fit;
 
+pub use fit::FitWatch;
+
 use bevy::prelude::*;
 use bevy::text::ComputedTextBlock;
 use bevy::ui::{CalculatedClip, UiGlobalTransform, UiSystems};
@@ -26,7 +28,11 @@ impl Plugin for MeasurePlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<MeasureRequest>().add_systems(
             PostUpdate,
-            (respond_to_measures, fit::respond)
+            (
+                respond_to_measures,
+                fit::respond,
+                fit::watch.run_if(any_with_component::<FitWatch>),
+            )
                 .chain()
                 .after(UiSystems::PostLayout),
         );

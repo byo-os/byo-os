@@ -20,6 +20,7 @@ other object:
 | `width`, `height`           | Size of the content, without the frame                     |
 | `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
 | `fixed`                     | It can't be resized                                        |
+| `fit-height`                | With `fixed`, or for a sheet: it is [as high as its content](#windows-as-high-as-their-content) |
 | `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
 | `unlisted`                  | A flag: docks don't show it, as it belongs to the desktop itself |
 | `tool`                      | A flag: it has tools for its `parent`, such as a palette. It has a small title bar with only a button to close it, and isn't in the overview, the dock, or the list when people switch windows. Our own apps use a [`floating-panel`](#floating-panels) for that. It counts when the window opens |
@@ -66,6 +67,35 @@ the same batch. So the frame never has another size than what is in it.
 - `active`, `resizing` and `minimized` are flags.
 - `device=phone` and the flag `sheet` are only there on a [phone](#on-a-phone).
 
+### Windows as high as their content
+
+How high the content is depends on the theme, the size of texts and the language, so apps shouldn't guess it for sheets and other
+windows that are `fixed`. With the flag `fit-height`, the window is as high as all that is in it, up to `max-height`, also after that
+or the content has changed:
+
+```
++app-window ask parent=w sheet modal fixed fit-height width=360 height=140 {
+  +view ask-body class="w-full h-full flex-col" {
+    +scroll-view ask-all class="flex-1 min-h-0" { … }
+    +view ask-buttons class="w-full shrink-0 flex-row justify-end" { … }
+  }
+}
+```
+
+- Something in it has to scroll, such as all but the title and the buttons. That is what doesn't fit on a low screen, and without it,
+  nobody knows how high the content is, so `height` counts, or the last height that was known.
+- What fills the space that there is, with `h-full` or `flex-1`, only counts as high as what is in it. Give a list or a picture that should
+  be larger a height of its own, such as `min-h-[200px]`.
+- `height` is only what it begins with, and can be left out. Once the height is known, whatever the app says is ignored. The width is always
+  up to the app.
+- `!configure` says the size, as always, but the app doesn't have to answer.
+- A new sheet gets its height while the first pixels of it come out. All others can't be seen until it is known, for 100 ms at most, and then
+  open as always. Later, they [grow or shrink](#sheets) as if the app had changed `height`.
+- People choose the size of windows without `fixed`, so the flag does nothing for them. The exception are sheets, whatever the theme makes of
+  them. Those can't be resized then.
+
+The content view asks the compositor for [`!fit`](../../system/compositor/INPUT.md), and `fitted.rs` does the rest.
+
 ## Sheets
 
 A dialog that is about one window only can be a sheet of it, with the flag `sheet`. It slides out from below the title bar or
@@ -93,6 +123,8 @@ To change its size, such as for each step of an assistant, patch `width` and `he
 ```
 @app-window ask height=320 { … }
 ```
+
+With [`fit-height`](#windows-as-high-as-their-content), changing what is in it is enough.
 
 The frame goes from the old size to the new one within 200 ms, and stays in the middle below the bar. What is in it has its
 final size at once, and is uncovered or covered from the bottom, so nothing is laid out again on the way, or stretched. The app
@@ -722,7 +754,7 @@ If the phone is on its side, content stays beside a camera (`left` and `right` o
 
 A keyboard never changes the size of a window. The safe area at the bottom is as high as the keyboard or the bar, whichever is higher.
 
-**Sheets** come from below, as wide as the screen and as high as what is in them, up to nearly all of it. The app says how high it wants to be with `height`, as always, and is
+**Sheets** come from below, as wide as the screen and as high as what is in them, up to nearly all of it. The app says how high it wants to be with `height` or `fit-height`, as always, and is
 asked for the width of the screen. All windows with a `parent` are one, also Settings or a color panel, and so is a question (`heading` and `fixed`) without one, if its app has
 another window. All other windows are pages of their own. What is behind a sheet gets smaller and darker, unless the sheet is small and nothing waits for it.
 

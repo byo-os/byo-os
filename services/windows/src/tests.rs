@@ -3251,6 +3251,7 @@ fn screens_show_their_numbers() {
 
 /// Phones next to desktops
 mod devices;
+mod fitted;
 /// Small panels next to something
 mod panels;
 #[test]

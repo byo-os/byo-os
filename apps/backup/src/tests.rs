@@ -457,7 +457,7 @@ fn backups_from_before_the_recovery() {
     test.send("!press 0 read-pc");
     test.has(&["?read-backups ", "devices:link device=pc"]);
     test.send(&source("reading=waiting until=1700000000"));
-    let out = test.has(&["Available on "]);
+    let out = test.has(&["Available from "]);
     assert!(!out.contains("+button read-pc") && !out.contains("?space "));
     test.send(&source("reading=ready"));
     test.has(&["?space ", "device=pc"]);

@@ -2,14 +2,14 @@
 
 use byo::Prop;
 use byo_kit::component::Way;
+use byo_kit::dates;
 use byo_kit::empty::Empty;
 use byo_kit::formats::{self, bytes, count};
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
 use byo_kit::{form, split};
-use jiff::Timestamp;
-use jiff::tz::TimeZone;
+use jiff::{Timestamp, Zoned};
 
 use super::model::{Before, Device, Offer, Place, Recovery};
 use super::{APP, App, Look, OWN, Offering, SetUp, Shown, Source};
@@ -94,13 +94,14 @@ pub struct Drawn {
     is_looking: bool,
 }
 
-/// `3 March 2026 at 14:05`, as people write it there
+/// `today at 14:05`
 pub fn time(seconds: i64) -> String {
-    let time = Timestamp::from_second(seconds).unwrap_or_default();
-    let format = formats::shown("%-d %B %Y at %H:%M");
-    time.to_zoned(TimeZone::system())
-        .strftime(&format)
-        .to_string()
+    dates::moment(seconds, &Zoned::now())
+}
+
+/// The same at the start of a line
+fn time_alone(seconds: i64) -> String {
+    formats::capital(&time(seconds))
 }
 
 pub fn window(page: &mut Page) {
@@ -293,7 +294,7 @@ fn state_of(place: &Place) -> String {
             None => "Backing up…".to_owned(),
         },
         ("failed", _) => "Backup failed".to_owned(),
-        (_, Some(last)) => time(last),
+        (_, Some(last)) => time_alone(last),
         ("read-only", None) => "Not connected".to_owned(),
         (_, None) => "No backup yet".to_owned(),
     }
@@ -397,8 +398,11 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
     }));
     all.push(Part::new("form-group", "facts", |id, page| {
         form::card(id, "", page, |page| {
-            let last = place.last.map_or("None yet".to_owned(), time);
-            fact("fact-last", "Last backup", &last, page);
+            // Otherwise, it is above.
+            if place.is_running() || !place.message.is_empty() {
+                let last = place.last.map_or("None yet".to_owned(), time_alone);
+                fact("fact-last", "Last backup", &last, page);
+            }
             if let (Some(next), false) = (place.next, place.is_running()) {
                 let next = match main.paused_until {
                     Some(until) => format!("Paused until {}", time(until)),
@@ -406,7 +410,7 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                     None if next <= Timestamp::now().as_second() => {
                         "As soon as possible".to_owned()
                     }
-                    None => time(next),
+                    None => time_alone(next),
                 };
                 form::row("fact-next", "Next backup", "", page, |page| {
                     page.text("fact-next-value", &next, SMALL);
@@ -416,7 +420,7 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                 });
             }
             if let Some(first) = place.first {
-                fact("fact-first", "Oldest backup", &time(first), page);
+                fact("fact-first", "Oldest backup", &time_alone(first), page);
                 fact("fact-count", "Backups", &place.count.to_string(), page);
             }
             if place.size > 0 {
@@ -673,7 +677,7 @@ fn from_before(before: &Before, choose: &dyn Fn(&str, &str, bool, &mut Page), pa
             "You can ask to restore the backups there. That takes {}.",
             count(before.days, "day")
         ),
-        "waiting" => format!("Available on {}", time(before.until)),
+        "waiting" => format!("Available from {}", time(before.until)),
         "refused" => "One of your devices has refused this.".to_owned(),
         _ => "Someone has to confirm this computer there first.".to_owned(),
     };
@@ -854,7 +858,7 @@ fn time_line(look: &Look) -> Vec<Part> {
     let count = look.moments.len();
     let now = look.moments.get(look.dragged.unwrap_or(look.at));
     let label = match now {
-        Some((when, _)) => time(*when),
+        Some((when, _)) => time_alone(*when),
         None if look.is_asking => "Looking for earlier versions…".to_owned(),
         None => "No other versions of this folder".to_owned(),
     };
@@ -892,20 +896,22 @@ fn time_line(look: &Look) -> Vec<Part> {
 
 // -- Sheets ------------------------------------------------------------------------------------------
 
+/// A sheet that is as high as what is in it. The buttons stay where they are if that has to scroll.
 fn sheet(
     id: &'static str,
     title: &str,
-    height: u32,
     page: &mut Page,
     content: impl FnOnce(&mut Page),
+    buttons: impl FnOnce(&mut Page),
 ) {
     let window = [
         val("title", title),
         val("app-id", APP),
         val("parent", "w"),
         val("width", "440"),
-        val("height", height.to_string()),
+        val("height", "320"),
         flag("fixed"),
+        flag("fit-height"),
         flag("sheet"),
         flag("modal"),
     ];
@@ -914,7 +920,9 @@ fn sheet(
     page.put_with("app-window", id, &window, |page| {
         page.put_with("view", &format!("{id}-body"), &body, |page| {
             page.text(&format!("{id}-title"), title, byo_kit::page::SHEET_TITLE);
-            content(page);
+            let (outside, inside) = ("flex-1 min-h-0 -mx-dialog", "flex-col gap-3 px-dialog");
+            page.scroll(&format!("{id}-all"), outside, inside, content);
+            page.view(&format!("{id}-buttons"), BUTTONS, buttons);
         });
     });
 }
@@ -926,7 +934,6 @@ pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
     sheet(
         "setup-sheet",
         &format!("Back Up to “{name}”"),
-        300,
         page,
         |page| {
             page.put_with("form-group", "setup-form", &[], |page| {
@@ -937,11 +944,10 @@ pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
                     choose_recovery("setup-recovery", after, page);
                 }
             });
-            page.view("setup-space", "flex-1 min-h-0", |_| ());
-            page.view("setup-buttons", BUTTONS, |page| {
-                button("do-end-setup", "Cancel", "", "", page);
-                button("do-finish-setup", "Back Up", "primary", "", page);
-            });
+        },
+        |page| {
+            button("do-end-setup", "Cancel", "", "", page);
+            button("do-finish-setup", "Back Up", "primary", "", page);
         },
     );
 }
@@ -962,13 +968,13 @@ pub fn password_is_chosen(page: &mut Page) {
 
 /// The password, for people and for a camera. `picture` has the code, and how wide it is.
 pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
-    sheet("kit-sheet", "Backup Key", 480, page, |page| {
+    let content = |page: &mut Page| {
         let note = "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone.";
         page.text("kit-note", note, "text-sm text-fg w-full shrink-0");
         if let Some((picture, side)) = picture {
             page.view(
                 "kit-code",
-                "w-full flex-1 min-h-0 flex-row items-center justify-center",
+                "w-full shrink-0 flex-row items-center justify-center",
                 |page| {
                     let props = [
                         val(
@@ -984,17 +990,17 @@ pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
         }
         let class = "text-sm font-mono text-fg text-center break-words w-full shrink-0";
         page.text("kit-password", password, class);
-        page.view("kit-buttons", BUTTONS, |page| {
-            button("do-print-kit", "Print…", "", "", page);
-            button("do-save-kit", "Save…", "", "", page);
-            button("do-end-kit", "Done", "primary", "", page);
-        });
+    };
+    sheet("kit-sheet", "Backup Key", page, content, |page| {
+        button("do-print-kit", "Print…", "", "", page);
+        button("do-save-kit", "Save…", "", "", page);
+        button("do-end-kit", "Done", "primary", "", page);
     });
 }
 
 /// Offering storage: for whom, how much, and where
 pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
-    sheet("offer-sheet", "Offer Storage", 330, page, |page| {
+    let content = |page: &mut Page| {
         page.put_with("form-group", "offer-form", &[], |page| {
             let line = |(id, name): &(String, String)| format!("{id}={}", name.replace('\n', " "));
             let people: Vec<String> = app.can_get_offers().iter().map(line).collect();
@@ -1021,22 +1027,19 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
                 );
             });
         });
-        page.view(
-            "offer-notes",
-            "w-full flex-1 min-h-0 flex-col gap-1",
-            |_| (),
-        );
-        page.view("offer-buttons", BUTTONS, |page| {
-            button("do-end-offer", "Cancel", "", "", page);
-            button("do-make-offer", "Offer", "primary", "", page);
-        });
+        // Nothing is in it until something went wrong, so it has no gap of its own.
+        page.view("offer-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
+    };
+    sheet("offer-sheet", "Offer Storage", page, content, |page| {
+        button("do-end-offer", "Cancel", "", "", page);
+        button("do-make-offer", "Offer", "primary", "", page);
     });
 }
 
 /// Why it didn't work, below the form
 pub fn offer_note(error: &str, page: &mut Page) {
     page.patch_with("view", "offer-notes", |page| {
-        page.text("offer-note", error, "text-sm text-danger w-full");
+        page.text("offer-note", error, "text-sm text-danger w-full pt-3");
     });
 }
 

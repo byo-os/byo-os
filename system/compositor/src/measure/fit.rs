@@ -3,13 +3,18 @@
 //! Taffy works out such sizes while it does the layout, but doesn't keep them, and what scrolls doesn't
 //! count for them. So the layout of only that part is done once more, with everything that scrolls as
 //! high as what is in it. After that, it gets its styles back, and the next frame does the real one.
+//!
+//! Views with `fit` in their `events` hear of it by themselves, whenever it changes. The trial is only done if something in
+//! them has. It touches nothing that says so, only what Taffy knows, so it can't be the reason for the next one.
 
+use bevy::ecs::entity::EntityHashSet;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
 use bevy::text::{ComputedTextBlock, EmSize, FontCx, RemSize};
 use bevy::ui::experimental::UiChildren;
 use bevy::ui::ui_surface::UiSurface;
 use bevy::ui::{ComputedUiRenderTargetInfo, FixedNode, LayoutContext, OverflowAxis};
+use byo::protocol::Prop;
 
 use super::MeasureRequest;
 use crate::id_map::IdMap;
@@ -17,6 +22,18 @@ use crate::io::StdoutEmitter;
 
 /// Higher than anything can be, in pixels of the screen
 const ENDLESS: u32 = 1 << 20;
+
+/// Smaller changes don't count, in logical pixels.
+const LEAST: f32 = 0.5;
+
+/// Something with `fit` in its `events`
+#[derive(Component, Default)]
+pub struct FitWatch {
+    /// It was looked at once.
+    is_known: bool,
+    /// What it has heard last
+    told: Option<Vec2>,
+}
 
 #[derive(SystemParam)]
 pub struct Trial<'w, 's> {
@@ -57,7 +74,7 @@ impl Trial<'_, '_> {
         let mut own = node.clone();
         let mut found = Found::default();
         self.look(entity, &mut found);
-        if !found.scrolls || size.min_element() <= 0.0 {
+        if !found.scrolls || size.x <= 0.0 {
             return None;
         }
         let width = (size.x + found.hidden_width).ceil();
@@ -179,5 +196,50 @@ pub fn respond(
             }
             None => emitter.frame(|em| byo::byo_write!(em, .measure {seq} error="unknown")),
         }
+    }
+}
+
+/// PostUpdate system: tell views how large they would have to be, at first and whenever that changes.
+#[allow(clippy::type_complexity)]
+pub fn watch(
+    mut watches: Query<(Entity, &mut FitWatch)>,
+    // How much space there is around something changes no size, but its style.
+    changed: Query<Entity, Or<(Changed<ComputedNode>, Changed<Node>, Changed<Children>)>>,
+    mut emptied: RemovedComponents<Children>,
+    ids: Res<IdMap>,
+    mut trial: Trial,
+    emitter: Res<StdoutEmitter>,
+    mut next_seq: Local<u64>,
+) {
+    let new = watches.iter().filter(|(_, watch)| !watch.is_known);
+    let mut due: EntityHashSet = new.map(|(entity, _)| entity).collect();
+    let mut seen = EntityHashSet::default();
+    for entity in changed.iter().chain(emptied.read()) {
+        let mut next = Some(entity);
+        while let Some(part) = next.filter(|part| seen.insert(*part)) {
+            if watches.contains(part) {
+                due.insert(part);
+            }
+            next = trial.children.get_parent(part);
+        }
+    }
+    for entity in due {
+        let size = trial.fit(entity);
+        let (Ok((_, mut watch)), Some(id)) = (watches.get_mut(entity), ids.get_id(entity)) else {
+            continue;
+        };
+        watch.is_known = true;
+        let told = watch.told;
+        let is_other =
+            |size: &Vec2| told.is_none_or(|told| (*size - told).abs().max_element() >= LEAST);
+        let Some(size) = size.filter(is_other) else {
+            continue;
+        };
+        watch.told = Some(size);
+        let props = [("width", size.x), ("height", size.y)];
+        let props = props.map(|(name, v)| Prop::val(name, format!("{v:.1}")));
+        let seq = *next_seq;
+        *next_seq += 1;
+        emitter.frame(|em| em.event("fit", seq, id, &props));
     }
 }

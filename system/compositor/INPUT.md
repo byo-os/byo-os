@@ -470,6 +470,16 @@ layout: `?text-hit` says which character is at a point (`client-x`, `client-y`),
 `.reveal` scrolls until one can be seen. With the flag `fit`, `?measure` answers with the `width` and `height` that an
 object would need to show all that can be scrolled in it, or with an `error` if there is nothing like that.
 
+A view with `fit` in its `events` doesn't have to ask: it gets `!fit` with the same `width` and `height` once it is laid out, and
+again whenever that changes, such as when something in it is added, hidden or gets longer. That is once per frame at most, and
+never if nothing in it scrolls. It doesn't depend on how high the view is, so whoever hears it can make it that high. The window daemon
+does that for [windows as high as their content](../../services/windows/WINDOWS.md#windows-as-high-as-their-content).
+
+```
++view body class="w-full h-full flex-col" events="fit" { … }
+!fit 0 body width=460 height=381.4
+```
+
 ## Focus over focus
 
 An input method can have fields of its own: think of the search field of an emoji

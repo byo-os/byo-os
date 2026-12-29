@@ -4,13 +4,15 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 
 use byo::Prop;
+use byo_kit::dates::moment;
 use byo_kit::diff::{Diff, Kind};
 use byo_kit::empty::Empty;
+use byo_kit::formats::capital;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::plain;
 use byo_kit::split::{self, Panes};
-use jiff::{Timestamp, Zoned};
+use jiff::Zoned;
 
 use crate::look::{Item, Loaded, MOST, Preview};
 use crate::repo::Version;
@@ -42,26 +44,9 @@ pub fn author(version: &Version) -> String {
     }
 }
 
-/// When something was, in few words
-pub fn time(seconds: i64, now: &Zoned) -> String {
-    let time = Timestamp::from_second(seconds).unwrap_or(Timestamp::UNIX_EPOCH);
-    let time = time.to_zoned(now.time_zone().clone());
-    let day = time.date();
-    let format = match () {
-        () if day == now.date() => "today at %H:%M",
-        () if now.date().yesterday().is_ok_and(|y| y == day) => "yesterday at %H:%M",
-        () if day.year() == now.year() => "%-d %b at %H:%M",
-        () => "%-d %b %Y at %H:%M",
-    };
-    time.strftime(&byo_kit::formats::shown(format)).to_string()
-}
-
-/// The same at the start of a line
+/// When something was, at the start of a line
 fn time_alone(seconds: i64, now: &Zoned) -> String {
-    let text = time(seconds, now);
-    let mut letters = text.chars();
-    let first = letters.next().map(|c| c.to_ascii_uppercase());
-    first.into_iter().chain(letters).collect()
+    capital(&moment(seconds, now))
 }
 
 pub fn window_props(path: &Path, title: &str) -> Vec<Prop> {
@@ -483,15 +468,15 @@ mod tests {
 
     #[test]
     fn times() {
-        let now = Timestamp::from_second(1_777_800_000).unwrap();
+        let now = jiff::Timestamp::from_second(1_777_800_000).unwrap();
         let now = now.to_zoned(TimeZone::UTC);
-        assert_eq!(time(1_777_799_940, &now), "today at 09:19");
+        assert_eq!(moment(1_777_799_940, &now), "today at 09:19");
         assert_eq!(
             time_alone(1_777_799_940 - 86_400, &now),
             "Yesterday at 09:19"
         );
-        assert_eq!(time(1_767_225_600, &now), "1 Jan at 00:00");
-        assert_eq!(time(0, &now), "1 Jan 1970 at 00:00");
+        assert_eq!(moment(1_767_225_600, &now), "1 Jan at 00:00");
+        assert_eq!(moment(0, &now), "1 Jan 1970 at 00:00");
     }
 
     #[test]

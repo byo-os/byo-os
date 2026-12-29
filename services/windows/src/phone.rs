@@ -96,8 +96,8 @@ pub struct Place {
     /// All of it, on the screen. A sheet goes on below that.
     pub frame: Area,
     /// Where the content is in it, before it is scaled around its middle
-    content: Area,
-    scale: f64,
+    pub content: Area,
+    pub scale: f64,
     /// Where the row with the title begins, if there is one
     row: Option<f64>,
     /// How much of the frame is left free at the left and right, for a camera
@@ -110,7 +110,7 @@ pub struct Place {
     pub half: f64,
     /// How large the app should make its content, if it can
     asks: Option<Size>,
-    most: Size,
+    pub most: Size,
     /// It is in the middle of the screen instead of at its lower end.
     pub is_middle: bool,
 }
@@ -294,7 +294,7 @@ impl Window {
                 ..page
             };
         }
-        let (content, scale) = centered(self.size, room);
+        let (content, scale) = centered(self.size_within(room.size), room);
         Place {
             content,
             scale,
@@ -323,12 +323,13 @@ impl Window {
             at: Point::default(),
             size: most,
         };
-        let (_, scale) = centered(self.size, room);
+        let own = self.size_within(most);
+        let (_, scale) = centered(own, room);
         let size = Size {
-            w: (self.size.w * scale).round(),
-            h: (self.size.h * scale).round(),
+            w: (own.w * scale).round(),
+            h: (own.h * scale).round(),
         };
-        let (content, _) = centered(self.size, Area { size, ..room });
+        let (content, _) = centered(own, Area { size, ..room });
         Place {
             kind: Kind::Sheet,
             is_middle: true,
@@ -391,9 +392,10 @@ impl Window {
                 at: Point { x: 0.0, y: head },
                 size: Size { w: all.w, h: high },
             };
-            let (_, scale) = centered(self.size, room(most.h));
-            let high = (self.size.h * scale).round();
-            let (content, _) = centered(self.size, room(high));
+            let own = self.size_within(most);
+            let (_, scale) = centered(own, room(most.h));
+            let high = (own.h * scale).round();
+            let (content, _) = centered(own, room(high));
             let is_too_large = self.resizable && scale < 1.0;
             return Place {
                 content,
@@ -402,7 +404,10 @@ impl Window {
                 ..sheet(high, 0.0)
             };
         }
-        let wants = on.natural.h + if fills { space.covered() } else { 0.0 };
+        // What was measured has the safe area in it already.
+        let wants = self
+            .own_height()
+            .unwrap_or_else(|| on.natural.h + if fills { space.covered() } else { 0.0 });
         let (high, half) = match self.has_detents {
             true => {
                 let half = (all.h / 2.0 - head - foot).round().clamp(1.0, most.h);
@@ -546,9 +551,13 @@ impl Window {
         if on.place.scale < 1.0 {
             content.push(val("scale", format!("{:.4}", on.place.scale)));
         }
-        if on.is_pulled() {
-            content.push(val("events", "pointerdown,scroll"));
-        }
+        let events = match (on.is_pulled(), self.fits()) {
+            (true, true) => "pointerdown,scroll,fit",
+            (true, false) => "pointerdown,scroll",
+            (false, true) => "fit",
+            (false, false) => "",
+        };
+        content.extend((!events.is_empty()).then(|| val("events", events)));
         content.extend(self.phone_covered(on));
         (mask, content)
     }
@@ -1163,7 +1172,9 @@ impl Daemon {
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
         let is_known = self.size.w > 0.0 && window.size.w > 0.0;
-        let desk = window.resizable.then_some(window.size);
+        let is_flexible = window.resizable;
+        self.use_fit(id);
+        let window = self.windows.get_mut(id).expect("it is there");
         let size = if window.is_sheet() {
             let size = self.hang(id);
             self.windows.get_mut(id).expect("it is there").limit = size;
@@ -1189,6 +1200,11 @@ impl Daemon {
             window.draw_again(em)
         })?;
         self.save(id)?;
+        let window = &self.windows[id];
+        if window.own_height().is_some() && window.mode == Mode::Floating {
+            return self.tell_fitted(id, size);
+        }
+        let desk = is_flexible.then_some(window.size);
         self.configure(id, size.or(desk))
     }
 

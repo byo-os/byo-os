@@ -11,6 +11,7 @@ mod devices;
 mod dialogs;
 mod drag_sheet;
 mod edges;
+mod fitted;
 mod flights;
 mod fullbar;
 mod grabbing;
@@ -746,6 +747,17 @@ impl Daemon {
             window.is_placed &= !(is_new && is_mixed) || was_restored;
             return self.expand_on_phone(seq, id, old_size, (is_new, was_restored));
         }
+        if window.own_height().is_some() && old_size.h > 0.0 && window.mode == Mode::Floating {
+            // What the app says about that doesn't count any more. A sheet finds out below how much space there is.
+            window.size.h = old_size.h;
+        }
+        if !window.is_sheet() {
+            self.use_fit(id);
+        }
+        if is_new && !was_restored {
+            self.expect_fit(id, Instant::now());
+        }
+        let window = self.windows.get_mut(id).expect("just added");
         let answers_theme = window.answers_theme();
         // Nobody else wanted that, such as someone who drags an edge.
         let is_own_size = !is_new
@@ -816,7 +828,9 @@ impl Daemon {
             self.enter_full(id);
         }
         if !was_placed {
-            self.arrive(id, Instant::now());
+            let now = Instant::now();
+            self.arrive(id, now);
+            self.hide_until_fit(id, now);
         }
         self.read_icon(id);
         self.bars.is_old = true;
@@ -1368,6 +1382,9 @@ impl Daemon {
                 self.fit_all()?;
             }
             return Ok(true);
+        }
+        if kind.as_str() == "fit" {
+            return self.fit_event(part, props);
         }
         if let Some(handled) = self.stage_event(kind, part, props)? {
             return Ok(handled);

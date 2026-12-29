@@ -332,6 +332,7 @@ the protocol extensible.
 **Input events (`!`):**
 - `click`, `keydown`, `keyup`, `pointer`, `scroll`, `pinch`
 - `focus`, `blur`, `resize`
+- `fit` — how large a view would have to be so that nothing in it scrolls
 - `textinput`, `composition` — finished and unfinished text to insert
 - `dragover`, `dragleave`, `drop`, `dragtarget`, `dragend` — dragging something
 

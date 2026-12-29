@@ -156,6 +156,7 @@ impl Daemon {
         if !self.knows_screen() {
             return None;
         }
+        self.use_fit(id);
         let (free, most) = (
             self.free(self.windows[id].space),
             self.most(&self.windows[id]),
@@ -184,6 +185,7 @@ impl Daemon {
         let is_wider = window.size.w > parent.size.w;
         let window = self.windows.get_mut(id)?;
         (window.at, window.is_wider) = (at, is_wider);
+        self.use_fit(id);
         let window = &self.windows[id];
         let mut most = self.most(window);
         // Its buttons are at the lower end, which should be above the dock. If the parent is that far down, people can
@@ -218,15 +220,25 @@ impl Daemon {
                 (window.at, window.limit, window.is_wider, window.follows)
             };
             let before = place(self);
+            let (old, fit) = (self.windows[&sheet].size, self.windows[&sheet].own_height());
             let size = self.hang(&sheet);
+            // One that shows all that is in it keeps its height wherever its window goes, and others get what they can.
+            let is_whole = fit.is_none_or(|fit| old.h >= fit);
+            if let Some(window) = self.windows.get_mut(&sheet).filter(|_| is_whole) {
+                window.size = old;
+            }
             if let Some(window) = self.windows.get_mut(&sheet) {
                 window.follows = glides;
             }
             if let Some(window) = self.windows.get_mut(&sheet).filter(|w| w.limit.is_some()) {
                 window.limit = size;
             }
-            if place(self) != before {
+            let is_other = self.windows[&sheet].size != old;
+            if is_other || place(self) != before {
                 self.write_position(&sheet)?;
+            }
+            if is_other {
+                self.tell_fitted(&sheet, size)?;
             }
         }
         Ok(())
@@ -273,6 +285,7 @@ impl Daemon {
 
     /// Find a place for a new window. Returns the size that it should get if it is too large.
     pub(super) fn place(&mut self, id: &str) -> Option<Size> {
+        self.use_fit(id);
         let new_size = self.fit_theme(id);
         let (free, bar) = (self.free_for(&self.windows[id]), self.windows[id].bar());
         let size = new_size.unwrap_or(self.windows[id].size);

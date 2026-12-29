@@ -1,8 +1,8 @@
 //! Days, and what is in calendars, see `services/calendar/CALENDAR.md`.
 
 use byo::Prop;
-use jiff::ToSpan;
 use jiff::civil::{Date, DateTime, Time, Weekday};
+use jiff::{Timestamp, ToSpan, Zoned};
 
 use crate::props::get;
 
@@ -38,6 +38,21 @@ pub fn day(date: Date, today: Date) -> String {
         _ => "%-d %b %Y",
     };
     date.strftime(&crate::formats::shown(usual)).to_string()
+}
+
+/// A moment in seconds since 1970, as `today at 14:05`, `yesterday at 14:05`, `3 Mar at 14:05` or `3 Mar 2025 at 14:05`.
+/// [`crate::formats::capital`] makes it the start of a line.
+pub fn moment(seconds: i64, now: &Zoned) -> String {
+    let time = Timestamp::from_second(seconds).unwrap_or(Timestamp::UNIX_EPOCH);
+    let time = time.to_zoned(now.time_zone().clone());
+    let format = match days_between(now.date(), time.date()) {
+        -1 => "yesterday at %H:%M",
+        0 => "today at %H:%M",
+        1 => "tomorrow at %H:%M",
+        _ if time.year() == now.year() => "%-d %b at %H:%M",
+        _ => "%-d %b %Y at %H:%M",
+    };
+    time.strftime(&crate::formats::shown(format)).to_string()
 }
 
 /// Minutes since the start of a day

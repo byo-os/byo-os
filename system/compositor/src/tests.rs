@@ -272,6 +272,87 @@ fn measure_says_what_would_fit() {
     );
 }
 
+/// What `!fit` has said about a view since the last time, if it has: the heights
+fn fits(app: &mut App, out: &Output, payload: &str) -> Vec<f64> {
+    send(app, payload);
+    app.update();
+    let events = events_of(&out.take_now(), "fit");
+    let height = |event: &String| {
+        let rest = event.split("height=").nth(1)?;
+        let is_part = |c: char| c.is_ascii_digit() || c == '.';
+        rest.split(|c| !is_part(c)).next()?.parse().ok()
+    };
+    events.iter().filter_map(height).collect()
+}
+
+#[test]
+fn views_hear_how_large_they_should_be() {
+    let (mut app, out) = app_with_output();
+    let app = &mut app;
+    let heights = fits(
+        app,
+        &out,
+        "+view a:w class=\"flex flex-col w-[400px] h-[100px]\" events=\"keydown,fit\" {
+           +view a:head class=\"h-[40px] shrink-0\"
+           +view a:all class=\"flex-1 min-h-0 flex-col overflow-y-scroll\" {
+             +view a:one class=\"h-[100px] shrink-0\" +view a:two class=\"h-[50px] shrink-0\" } }",
+    );
+    assert_eq!(heights, [190.0]);
+    let mut last = |payload: &str| fits(app, &out, payload).last().copied();
+    // Nothing changes, or only something else, or the view gets the height that it wants.
+    assert_eq!(last(""), None);
+    assert_eq!(last("+view a:other class=\"h-[70px]\""), None);
+    assert_eq!(last("@view a:one background-color=red"), None);
+    assert_eq!(
+        last("@view a:w class=\"flex flex-col w-[400px] h-[190px]\""),
+        None
+    );
+    assert_eq!(last("@view a:w events=\"fit,keyup\""), None);
+    // It grows and shrinks, is hidden, and gets more or less.
+    assert_eq!(
+        last("@view a:one class=\"h-[300px] shrink-0\""),
+        Some(390.0)
+    );
+    assert_eq!(last("@view a:one class=\"h-[20px] shrink-0\""), Some(110.0));
+    assert_eq!(
+        last("@view a:two class=\"h-[50px] shrink-0 hidden\""),
+        Some(60.0)
+    );
+    assert_eq!(last("@view a:two class=\"h-[50px] shrink-0\""), Some(110.0));
+    let more = "@view a:all { +view a:three class=\"h-[30px] shrink-0\" }";
+    assert_eq!(last(more), Some(140.0));
+    assert_eq!(last("-view a:three"), Some(110.0));
+    assert_eq!(last("-view a:one -view a:two"), Some(40.0));
+    // Space around it isn't the size of anything.
+    let padded = "@view a:all class=\"flex-1 min-h-0 flex-col overflow-y-scroll pb-[8px]\"";
+    assert_eq!(last(padded), Some(48.0));
+
+    // Nothing in it scrolls, so nobody knows.
+    assert_eq!(last("@view a:all class=\"flex-1 min-h-0 flex-col\""), None);
+    assert_eq!(last("@view a:w ~events"), None);
+    assert_eq!(last(padded), None);
+    assert_eq!(last("@view a:w events=fit"), Some(48.0));
+}
+
+#[test]
+fn views_with_longer_text_should_be_higher() {
+    let (mut app, out) = app_with_output();
+    let app = &mut app;
+    let short = fits(
+        app,
+        &out,
+        "+view a:w class=\"flex flex-col w-[200px] h-[100px]\" events=fit {
+           +view a:all class=\"flex-1 min-h-0 flex-col overflow-y-scroll\" {
+             +text a:t class=\"w-full shrink-0\" content=mm } }",
+    );
+    let words = "mmm ".repeat(60);
+    let long = fits(app, &out, &format!("@text a:t content=\"{words}\""));
+    assert!(long.last() > short.last(), "{short:?} {long:?}");
+    assert!(fits(app, &out, "").is_empty());
+    let again = fits(app, &out, "@text a:t content=mm");
+    assert_eq!(again.last(), short.last());
+}
+
 #[test]
 fn measure_answers_with_the_layout_of_this_frame() {
     let (mut app, output) = app_with_output();

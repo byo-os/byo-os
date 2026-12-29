@@ -284,7 +284,7 @@ impl Window {
             return self.replace(jobs);
         }
         let name = draw::title(&loaded.path);
-        let day = draw::time(version.time, &self.now);
+        let day = byo_kit::dates::moment(version.time, &self.now);
         let title = format!("Replace “{name}” with an earlier version?");
         let ask = match loaded.items.first() {
             Some(Item::Current) => {

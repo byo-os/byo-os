@@ -210,6 +210,37 @@ fn dialogs_come_from_below() {
 }
 
 #[test]
+fn sheets_as_high_as_what_is_in_them() {
+    let mut t = phone();
+    t.open("a", OVERLAY);
+    let props = "width=390 height=200 parent=a sheet modal fit-height";
+    has(&t.open("b", props), "events=\"pointerdown,scroll,fit\"");
+    let place = |t: &Test, name: &str| t.window(name).phone.as_ref().expect("on a phone").place;
+    let out = t.send("!fit 0 app_-b-content width=390 height=300.0");
+    has(&out, "sheet device=phone width=390 height=300");
+    assert_eq!(place(&t, "b").frame.at.y, 504.0);
+    // Whatever the app says
+    t.open("b", &props.replace("200", "250"));
+    assert_eq!(place(&t, "b").frame.at.y, 504.0);
+    t.send("!fit 1 app_-b-content width=390 height=5000.0");
+    assert_eq!(place(&t, "b").content.size.h, place(&t, "b").most.h);
+    let before = place(&t, "b").most.h;
+    t.send("+reserve keys:space bottom=273 keyboard");
+    let now = place(&t, "b");
+    assert!(now.content.size.h == now.most.h && now.most.h < before);
+    t.send("-reserve keys:space");
+
+    // One that can't have the width of the screen is smaller, so there is space for more of it.
+    t.open("c", "width=780 height=200 parent=a sheet fixed fit-height");
+    t.send("!fit 2 app_-c-content width=780 height=400.0");
+    let now = place(&t, "c");
+    assert_eq!((now.scale, now.content.size.h), (0.5, 400.0));
+    t.send("!fit 3 app_-c-content width=780 height=5000.0");
+    let now = place(&t, "c");
+    assert!(now.scale == 0.5 && now.content.size.h * 0.5 <= now.most.h);
+}
+
+#[test]
 fn sheets_are_pulled_down() {
     let mut t = phone();
     t.open("a", OVERLAY);

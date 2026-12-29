@@ -8,7 +8,6 @@ use byo::Prop;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
-use byo_kit::props::number;
 
 use crate::model::{Device, Invite, Person, State};
 use crate::tasks::{Outcome, Task};
@@ -349,6 +348,7 @@ type Button = (&'static str, &'static str, &'static str, bool);
 /// What a sheet looks like now
 struct Look {
     title: String,
+    /// What it begins with, until it is known how high all is
     height: u32,
     parts: Vec<Part>,
     /// Alone at the left
@@ -362,12 +362,6 @@ struct Look {
 pub struct Drawn {
     is_there: bool,
     title: String,
-    /// As `look` has guessed it, until the compositor has said how high all is
-    height: u32,
-    /// How high it would have to be so that nothing scrolls, once that is known
-    wanted: Option<u32>,
-    /// How much space there is for it on the screen
-    most: Option<u32>,
     head: Parts,
     parts: Parts,
     buttons: Parts,
@@ -392,8 +386,8 @@ impl Drawn {
         let has_symbol = symbol(app, sheet).is_some();
         if !self.is_there {
             self.is_there = true;
-            self.height = look.height + if has_symbol { 48 } else { 0 };
-            open(app, &look.title, self.height, page);
+            let height = look.height + if has_symbol { 48 } else { 0 };
+            open(app, &look.title, height, page);
         } else if self.title != look.title {
             page.patch("app-window", "dp-sheet", &[val("title", &*look.title)]);
         }
@@ -412,35 +406,6 @@ impl Drawn {
         let buttons = buttons(look.left, look.right);
         self.buttons.update("dp-sheet-buttons", buttons, page);
     }
-
-    /// The compositor has said how high it has to be so that nothing scrolls.
-    pub fn fit(&mut self, props: &[Prop], page: &mut Page) {
-        let height = number(props, "height").map(|h| h.ceil() as u32);
-        self.wanted = height.filter(|h| *h > 0).or(self.wanted);
-        self.resize(page);
-    }
-
-    /// The window daemon has said how much space there is, and maybe how large it should be.
-    pub fn configure(&mut self, props: &[Prop], page: &mut Page) {
-        let most = number(props, "max-height").filter(|h| *h > 0.0);
-        self.most = most.map(|h| h as u32).or(self.most);
-        if let Some(height) = number(props, "height") {
-            self.height = height as u32;
-            page.resize("dp-sheet", props);
-        }
-        self.resize(page);
-    }
-
-    fn resize(&mut self, page: &mut Page) {
-        let height = self.wanted.unwrap_or(self.height);
-        let height = height.min(self.most.unwrap_or(u32::MAX));
-        if !self.is_there || height == self.height {
-            return;
-        }
-        self.height = height;
-        let props = [val("height", height.to_string())];
-        page.patch("app-window", "dp-sheet", &props);
-    }
 }
 
 fn open(app: &Pages, title: &str, height: u32, page: &mut Page) {
@@ -451,20 +416,17 @@ fn open(app: &Pages, title: &str, height: u32, page: &mut Page) {
         val("width", WIDTH.to_string()),
         val("height", height.to_string()),
         flag("fixed"),
+        flag("fit-height"),
         flag("sheet"),
         flag("modal"),
     ];
     let body = byo_kit::page::sheet("keydown");
     page.put_with("app-window", "dp-sheet", &window, |page| {
         page.put_with("view", "dp-sheet-body", &body, |page| {
-            // The sheet is as high as these say, whatever the theme and the size of texts.
-            let told = |class| [val("class", class), val("events", "resize")];
-            let head = told("w-full shrink-0 flex-col gap-2");
-            page.put_with("view", "dp-sheet-head", &head, |_| ());
+            page.view("dp-sheet-head", "w-full shrink-0 flex-col gap-2", |_| ());
             let outside = "flex-1 min-h-0 -mx-dialog";
             page.scroll("dp-sheet-all", outside, "flex-col px-dialog", |page| {
-                let main = told("w-full shrink-0 flex-col gap-3");
-                page.put_with("view", "dp-sheet-main", &main, |_| ());
+                page.view("dp-sheet-main", "w-full shrink-0 flex-col gap-3", |_| ());
             });
             // No other program may agree to anything here.
             let row = [

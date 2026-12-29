@@ -22,6 +22,7 @@ use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
 use bevy::text::LineHeight;
 use bevy::ui::ScrollPosition;
+use byo::protocol::EventKind;
 
 use crate::buffer::Picture;
 use crate::components::LayerPlane;
@@ -29,6 +30,7 @@ use crate::events::config::EventSubscriptions;
 use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size, parse_variations};
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
+use crate::measure::FitWatch;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::text::{Shade, TextProps};
@@ -1825,8 +1827,15 @@ fn set_picking(
     pointer_events: Option<&ByoPointerEvents>,
 ) {
     let mut entity = commands.entity(entity);
+    let events = events.map(EventSubscriptions::parse);
+    let is_fit = |events: &EventSubscriptions| events.contains(&EventKind::from_wire("fit"));
+    match events.as_ref().is_some_and(is_fit) {
+        // What it has heard still counts.
+        true => entity.insert_if_new(FitWatch::default()),
+        false => entity.remove::<FitWatch>(),
+    };
     match events {
-        Some(events) => entity.insert(EventSubscriptions::parse(events)),
+        Some(events) => entity.insert(events),
         None => entity.remove::<EventSubscriptions>(),
     };
     match pointer_events {

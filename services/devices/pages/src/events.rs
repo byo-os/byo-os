@@ -8,14 +8,7 @@ impl Pages {
         match (id, kind) {
             ("ask", "press") => self.answered(Answer::of(props)),
             ("sheet", "close") => self.close_sheet(),
-            ("sheet", "configure") => {
-                let mut drawn = std::mem::take(&mut self.drawn);
-                self.page(|page| drawn.configure(props, page));
-                self.drawn = drawn;
-            }
-            ("sheet-head" | "sheet-main", "resize") => {
-                self.ask("dp-sheet-body", "measure", &[flag("fit")], Asked::Height);
-            }
+            ("sheet", "configure") => self.page(|page| page.resize("dp-sheet", props)),
             ("sheet-body", "keydown") => match get(props, "key") {
                 Some("Escape") => self.close_sheet(),
                 // Nobody should agree to a new device by accident.

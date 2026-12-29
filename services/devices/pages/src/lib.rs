@@ -78,8 +78,6 @@ const SOON: i64 = 5;
 
 /// What was asked for
 enum Asked {
-    /// How high the sheet has to be
-    Height,
     Created,
     /// The recovery kit, to be printed, or else saved
     Kit {

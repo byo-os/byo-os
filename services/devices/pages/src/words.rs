@@ -1,8 +1,8 @@
 //! How things are said to people.
 
-use byo_kit::formats;
-use jiff::Timestamp;
+use byo_kit::{dates, formats};
 use jiff::tz::TimeZone;
+use jiff::{Timestamp, Zoned};
 
 use crate::model::{Account, Device, State};
 
@@ -88,12 +88,7 @@ pub fn joined(way: &str) -> &'static str {
 
 /// A moment that is still to come
 pub fn at(time: i64) -> String {
-    let Ok(time) = Timestamp::from_second(time) else {
-        return "later".to_owned();
-    };
-    let time = time.to_zoned(TimeZone::system());
-    time.strftime(&formats::shown("%-d %B %Y at %H:%M"))
-        .to_string()
+    dates::moment(time, &Zoned::now())
 }
 
 /// `482915` as `482 915`, which is easier to compare. Anything but digits isn't shown at all.

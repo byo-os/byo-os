@@ -362,7 +362,18 @@ impl Daemon {
         let space = self.windows[id].space;
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
-        if window.is_box() {
+        let fits = window.own_height().is_some() && window.mode == Mode::Floating;
+        if fits && window.is_placed {
+            let old = window.at;
+            if !window.is_sheet() && !window.is_box() {
+                window.keep_reachable(free);
+            }
+            if window.at != old {
+                self.write_position(id)?;
+                self.save(id)?;
+            }
+            self.follow_fit(id, false)?;
+        } else if window.is_box() {
             let size = self.center(id);
             self.write_position(id)?;
             self.configure(id, size)?;
