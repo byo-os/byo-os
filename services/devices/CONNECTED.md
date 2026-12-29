@@ -81,11 +81,32 @@ which order they arrive:
    are gone, as a thief could have either.
 3. If two change the same thing at once, the lower hash counts.
 
-Whoever adds a device has it sign the ID of the account as well, so nobody can claim the key of another one. A removal comes with a new
+A device also signs “I belong to this account” itself when it is added; the signature of the one that adds it isn't enough. Keys are public, so
+otherwise Eve could list the key of Ben's laptop in *her* account. Whatever that laptop then sends would seem to come from Eve, and get what others allow
+her. As Ben's laptop never signed that it belongs to Eve, everybody ignores such an entry. A removal comes with a new
 key of the account, encrypted for the remaining devices.
 
-**Recovery**: 24 words, shown once when the account is made. Whoever has them can add a device and remove all others. Without them and without
-a device, the account is lost. A server can't reset it, as that would be a back door.
+### Getting back in
+
+Nobody has to write anything down. Setting up an account shows no words and no codes, only what is needed for the next step.
+
+| Way | What someone does |
+|---|---|
+| Another device | Nothing. Each device of the account can add a new one and remove a lost one. This is what almost everybody needs |
+| Trusted people | Chooses one or two in Devices. If all devices are lost, a new one shows six digits, which one tells them on the phone or in person, and they enter them |
+| Recovery kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
+
+Behind the first two is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
+enough, and a single one says nothing (Shamir's scheme). Each person has one, and so does the server if there is one. So one person and the server are enough,
+or two people without a server. The server only gives its piece after 3 days, and tells all devices at once, any of which can refuse. The app of a
+trusted person tells them, too, before it gives anything. Pieces are sealed for their holder, and made anew if someone is removed as a trusted person.
+
+Two people who work together, or one and whoever runs the server, could take over an account whose devices are all off. The app says so when someone
+chooses them.
+
+With only one device and none of these, Devices has a hint, “If you lose this device, you can't get back in to your account”, with a button to choose a person. It appears in
+the app and when something would really be lost (the first backup to another device, or the first folder that is only stored elsewhere), not as a
+notification. Whoever can't get back in makes a new account, and loses what is stored encrypted elsewhere, but no files on devices.
 
 Servers only store the log. As devices compare the newest hashes each time they connect, one that holds something back is noticed.
 
@@ -203,12 +224,13 @@ asks for a key of its own.
   `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has).
 - `linked-person <id>`: `name`, `groups`, `contact`, `verified`, `state` (`asked`, `asks`, `accepted`, `blocked`), `address`.
 - `linked-group <id>`: `name`.
-- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `words` (whether they have been saved), `visible` (until when).
+- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` (until when).
 - `link-invite <id>`: while pairing: `purpose` (`device`, `person`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
 
 Requests to `devices:link`, only for programs with the profile `devices`:
 
-- `?create-account name=` → `words`. `?words` after asking for the password.
+- `?create-account name=`. `?recovery-kit` (text of the QR code and words) after asking for the password. `?trust person=`, `.distrust person=`,
+  `?recover` on a new device (→ `digits`), `?help-recover person= digits=` on that of a trusted person.
 - `?invite purpose= way=` → `invite=<id>`. `?join text=|code=|device=` → `invite=<id>`. `?confirm invite=` and `?cancel invite=`.
 - `?remove device=|person=`, `?rename device= name=`, `?block person=`
 - `?group name= id=`, `?put person= groups= contact=`
