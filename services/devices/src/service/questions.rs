@@ -111,7 +111,7 @@ fn wish(feature: Feature) -> &'static str {
         "screen" => "see your screen",
         "control" => "control this device",
         "app" => "use an app together",
-        "shell" => "open a terminal here",
+        "shell" => "use your files, apps and terminal",
         "agents" => "use your agents",
         "search" => "search your files",
         "store" => "store backups here",

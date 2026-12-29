@@ -11,9 +11,8 @@ use crate::keys::{Files, SHELL, host_of};
 use crate::peers::unconfirmed;
 
 /// Where people often put programs that a shell without a terminal doesn't find. We put the helper into the first one, and it
-/// has to count more than an older one elsewhere.
-pub const PATHS: &str =
-    "$HOME/.local/bin:$PATH:$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:/usr/lib/byo-os";
+/// has to count more than an older one elsewhere. Linked devices say in `BYO_PROGRAMS` where theirs are (`shell.rs`).
+pub const PATHS: &str = "$HOME/.local/bin:${BYO_PROGRAMS:+$BYO_PROGRAMS:}$PATH:$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:/usr/lib/byo-os";
 
 /// What the script writes if there is no helper
 pub const NO_HELPER: &str = "byo-remote-no-helper";

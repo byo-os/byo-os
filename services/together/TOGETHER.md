@@ -134,9 +134,10 @@ with `?continue` what it is, and then try, in this order,
    `!continue 0 main …` with the same props. `handled=false` means that it can't
 2. the `url`, with `?open`
 3. the `document`, with the app of the other device in a window here: `?launch 0 remote:c-office app=byo-editor paths="remote://office/home/ana/a.txt"`. So the
-   file itself is changed, and not a copy. That needs a connection of `byo-remote`
+   file itself is changed, and not a copy. That needs a `remote-computer` of
+   `byo-remote`, which connects when it is asked to
 
-An app must take these like any link from the web. If nothing works, a notification says so.
+An app must take these like any link from the web. If nothing works, a notification says so, and whether it is this device or the other one that can’t.
 
 ## Settings and themes
 

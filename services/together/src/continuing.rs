@@ -70,6 +70,8 @@ struct Opening {
     program: String,
     asked: u64,
     until: u64,
+    /// There was no connection for the last way.
+    is_offline: bool,
 }
 
 #[derive(Debug, Default)]
@@ -290,7 +292,7 @@ impl Continuing {
         let program = object.map_or("", |o| o.text("program")).to_owned();
         let asked = cx.ask_there(&device, Feature::Continue, "continue", &there, &[]);
         let (Some(ways), Some(asked)) = (ways, asked) else {
-            self.failed(&device, cx);
+            self.failed(&device, GONE, cx);
             return Some(true);
         };
         self.opening.push(Opening {
@@ -301,6 +303,7 @@ impl Continuing {
             program,
             asked,
             until: cx.now + PATIENCE,
+            is_offline: false,
         });
         cx.wake_at(cx.now + PATIENCE);
         Some(true)
@@ -322,12 +325,13 @@ impl Continuing {
             };
             opening.what = content(&object);
             if is_wrong || opening.what.is_empty() {
-                self.failed(&opening.device, cx);
+                self.failed(&opening.device, GONE, cx);
                 return true;
             }
         } else if !is_wrong {
             return true;
         }
+        opening.is_offline = get(props, "error") == Some("offline");
         self.open(opening, cx);
         true
     }
@@ -364,10 +368,16 @@ impl Continuing {
             self.opening.push(opening);
             return;
         }
-        self.failed(&opening.device, cx);
+        let title = get(&opening.what, "title").filter(|t| !t.is_empty());
+        let why = match title {
+            _ if opening.is_offline => "Its files can’t be reached.".to_owned(),
+            Some(title) => format!("“{}” can’t be opened on this device.", line(title, 60)),
+            None => "It can’t be opened on this device.".to_owned(),
+        };
+        self.failed(&opening.device, &why, cx);
     }
 
-    fn failed(&mut self, device: &str, cx: &mut Cx) {
+    fn failed(&mut self, device: &str, why: &str, cx: &mut Cx) {
         self.clear_problem(cx);
         let id = format!("p{}", cx.number());
         let props = [
@@ -377,10 +387,7 @@ impl Continuing {
                 "summary",
                 format!("Can’t continue from “{}”", cx.name(device)),
             ),
-            val(
-                "body",
-                "The device didn’t respond, or it isn’t open there any more.",
-            ),
+            val("body", why),
             flag("transient"),
         ];
         cx.here.put("notification", &id, &props);
@@ -406,7 +413,7 @@ impl Continuing {
         for opening in late {
             // An app that is slow with answering may still open it.
             if opening.what.is_empty() {
-                self.failed(&opening.device, cx);
+                self.failed(&opening.device, GONE, cx);
             }
         }
         if self.problem.as_ref().is_some_and(|(_, u)| *u <= now) {
@@ -415,9 +422,13 @@ impl Continuing {
     }
 }
 
+/// Why nothing is opened if the other device doesn't say what it is
+const GONE: &str = "The device didn’t respond, or it isn’t open there any more.";
+
 /// The object of the other device in `byo-remote`, and the place of a file there
 fn place(device: &str, path: &str, cx: &Cx) -> Option<(String, String)> {
-    let is_it = |c: &Object| local(c.text("device")) == device && c.text("state") == "connected";
+    // If there is no connection, `?launch` makes one.
+    let is_it = |c: &Object| local(c.text("device")) == device;
     let computers = cx.objects.of("remote-computer");
     let (id, computer) = computers.into_iter().find(|(_, c)| is_it(c))?;
     let name = computer.get("computer")?;

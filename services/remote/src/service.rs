@@ -127,6 +127,13 @@ struct Host {
     said: Vec<Prop>,
 }
 
+/// A request for an app of a computer that hasn't said yet which ones it has
+struct Wish {
+    computer: String,
+    seq: u64,
+    props: Vec<Prop>,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Shown {
     Waiting,
@@ -206,6 +213,8 @@ pub struct Service {
     installs: BTreeMap<String, Installing>,
     failures: BTreeMap<String, (String, String)>,
     opening: Vec<Opening>,
+    /// Apps that nobody knows before there is a connection
+    wishes: Vec<Wish>,
     /// What `byo-apps` and `byo-devices` know
     tree: ObjectTree,
     /// Those of `byo-devices` that could be here
@@ -257,6 +266,7 @@ impl Service {
             installs: BTreeMap::new(),
             failures: BTreeMap::new(),
             opening: Vec::new(),
+            wishes: Vec::new(),
             tree: ObjectTree::new(),
             devices: Vec::new(),
             said: Vec::new(),
@@ -297,6 +307,12 @@ impl Service {
         let due: Vec<String> = due.map(|h| h.computer.id.clone()).collect();
         for id in due {
             self.connect(&id, false);
+        }
+        // Of those that aren't in the list any more
+        let gone = self.wishes.iter().map(|w| w.computer.clone());
+        let gone: Vec<String> = gone.filter(|id| !self.hosts.contains_key(id)).collect();
+        for id in gone {
+            self.grant(&id, now);
         }
         let installs: Vec<String> = self.installs.keys().cloned().collect();
         for id in installs {
@@ -671,6 +687,7 @@ impl Service {
             }
         }
         self.show(id);
+        self.grant(id, now);
     }
 
     /// Who we are on a linked device
@@ -726,7 +743,10 @@ impl Service {
     fn done(&mut self, id: &str, done: Done, now: Instant) {
         match done {
             Done::Nothing => {}
-            Done::Apps(helper) => self.set_helper(id, helper),
+            Done::Apps(helper) => {
+                self.set_helper(id, helper);
+                self.grant(id, now);
+            }
             Done::Installed(outcome) => self.installed(id, outcome),
             Done::Icon(app) => {
                 let all = self.entries.of(id);
@@ -1043,6 +1063,47 @@ impl Service {
         self.open_known();
     }
 
+    /// Returns whether there is such an app.
+    fn launch(&mut self, id: &str, props: &[Prop], now: Instant) -> bool {
+        let Some(app) = self.wanted(id, props) else {
+            return false;
+        };
+        // Only files of that computer mean something to it.
+        let is_there = |p: &&str| place::split(p).is_some_and(|(of, _)| of == id);
+        let paths = get(props, "paths").unwrap_or_default().lines();
+        let paths = paths.filter(is_there).map(str::to_owned).collect();
+        self.open(id, &app, paths, now);
+        true
+    }
+
+    /// Whether it hasn't said yet which apps it has
+    fn is_unknown(&self, id: &str) -> bool {
+        let helper = self.hosts.get(id).map(|h| &h.helper);
+        helper.is_some_and(|h| matches!(h, Helper::Unknown))
+    }
+
+    /// Answer what waited for the apps of a computer, once they are known or there is no connection.
+    fn grant(&mut self, id: &str, now: Instant) {
+        let is_known = !self.is_unknown(id);
+        let is_over = self.hosts.get(id).is_none_or(|h| {
+            matches!(h.state, State::Off | State::Failed) && h.connection.is_none()
+        });
+        if !is_known && !is_over {
+            return;
+        }
+        let wishes: Vec<Wish> = self.wishes.extract_if(.., |w| w.computer == id).collect();
+        for wish in wishes {
+            let error = match self.launch(id, &wish.props, now) {
+                true => None,
+                false if is_known => Some("gone"),
+                false => Some("offline"),
+            };
+            let answer: Vec<Prop> = error.map(|e| val("error", e)).into_iter().collect();
+            self.out
+                .batch(|em| em.response("launch", wish.seq, &answer));
+        }
+    }
+
     fn open_known(&mut self) {
         let known = self.tree.objects_of_type("application").into_iter();
         let known: Vec<(String, String)> = known
@@ -1193,7 +1254,10 @@ impl Service {
         }
         match kind {
             "connect" => self.connect(&id, true),
-            "disconnect" => self.disconnect(&id),
+            "disconnect" => {
+                self.disconnect(&id);
+                self.grant(&id, now);
+            }
             "remove" => {
                 let host = &self.hosts[&id];
                 if !host.computer.is_added {
@@ -1228,16 +1292,17 @@ impl Service {
                 (self.outside.links.reach)(&self.hosts[&id].computer, seq);
                 return None;
             }
-            "launch" => match self.wanted(&id, props) {
-                Some(app) => {
-                    // Only files of that computer mean something to it.
-                    let is_there = |p: &&str| place::split(p).is_some_and(|(of, _)| of == id);
-                    let paths = get(props, "paths").unwrap_or_default().lines();
-                    let paths = paths.filter(is_there).map(str::to_owned).collect();
-                    self.open(&id, &app, paths, now);
-                }
-                None => return error("gone"),
-            },
+            "launch" if self.launch(&id, props, now) => {}
+            "launch" if self.is_unknown(&id) => {
+                self.wishes.push(Wish {
+                    computer: id.clone(),
+                    seq,
+                    props: props.to_vec(),
+                });
+                self.connect(&id, true);
+                return None;
+            }
+            "launch" => return error("gone"),
             "keep" => {
                 let Some(app) = self.wanted(&id, props) else {
                     return error("gone");
@@ -2235,6 +2300,32 @@ mod tests {
         test.has(&[r"kept\tnotes"]);
         test.send("?launch 7 remote:c-office app=nothing");
         test.has(&["error=gone"]);
+    }
+
+    #[test]
+    fn an_app_that_nobody_knows_before_there_is_a_connection() {
+        let mut test = Test::new("wishes");
+        test.send("?launch 1 remote:c-office app=notes paths=remote://office/home/ana/a.md");
+        assert_eq!(*test.attempts.borrow(), [(1, true)]);
+        let out = test.has(&["state=connecting"]);
+        assert!(!out.contains(".launch"), "{out}");
+        test.up();
+        test.send("?launch 2 remote:c-office app=nothing");
+        test.notes();
+        test.has(&[".launch 1\n", ".launch 2 error=gone"]);
+        test.send("+application apps:n app-id=remote.office.notes");
+        test.has(&["?launch ", " apps:n paths=remote://office/home/ana/a.md"]);
+
+        let mut test = Test::new("wishes-failed");
+        test.send("?launch 1 remote:c-office app=notes");
+        test.change(Change::Down(Why::Other));
+        test.has(&[".launch 1 error=offline"]);
+        // Nothing is left of it.
+        test.send("?connect 2 remote:c-office");
+        test.up();
+        test.notes();
+        let out = test.has(&["helper=installed"]);
+        assert!(!out.contains("launch"), "{out}");
     }
 
     #[test]

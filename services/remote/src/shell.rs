@@ -75,6 +75,9 @@ fn sshd() -> Option<PathBuf> {
     component::system_program("sshd").or_else(|| component::program("sshd"))
 }
 
+/// Tells whoever signs in where our programs are. See `ssh.rs`.
+pub const PROGRAMS: &str = "BYO_PROGRAMS";
+
 /// What `sshd` is told. It has to be started with full paths.
 fn config(
     host_key: &Path,
@@ -133,10 +136,18 @@ fn authorized(key: &str) -> String {
 
 /// What programs there need to find those that run in the session
 fn environment() -> Vec<(&'static str, String)> {
-    ["XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"]
-        .into_iter()
-        .filter_map(|name| Some((name, std::env::var(name).ok()?)))
-        .collect()
+    let names = [
+        "XDG_RUNTIME_DIR",
+        "DBUS_SESSION_BUS_ADDRESS",
+        // Which apps there are
+        "XDG_DATA_DIRS",
+    ];
+    let known = names.into_iter();
+    let known = known.filter_map(|name| Some((name, std::env::var(name).ok()?)));
+    // Ours may be in a folder of their own, such as that of someone who has built them.
+    let own = std::env::current_exe().ok();
+    let own = own.and_then(|p| Some(p.parent()?.to_str()?.to_owned()));
+    known.chain(own.map(|p| (PROGRAMS, p))).collect()
 }
 
 fn own_name() -> io::Result<String> {

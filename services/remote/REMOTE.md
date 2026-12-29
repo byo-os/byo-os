@@ -52,7 +52,7 @@ Keep-alives of `ssh` end a connection only after about 45 seconds without an ans
 | `?remove` | Takes one from the list, with its apps in the launcher |
 | `?apps` | `apps` has a line for each: `kept` or `-`, ID, name, comment and icon, with tabs between, encoded as in a URI |
 | `?refresh` | Have the helper look again |
-| `?launch app=` or `command=` | Opens it, with the files in `paths` of that computer, such as `remote://office/home/ana/a.txt` |
+| `?launch app=` or `command=` | Opens it, with the files in `paths` of that computer, such as `remote://office/home/ana/a.txt`. If nobody knows yet which apps there are, it connects first. `gone`, or `offline` if that fails |
 | `?keep app= to=on` | Has it in the launcher, or with `off` not any more |
 | `?install` | The helper. The answer comes once it is there. If it isn't, it has `error`, `message`, and in `details` what programs have written. If someone has stopped it, the `error` is `cancelled` |
 | `?stop-install` | Ends that |
@@ -86,6 +86,7 @@ device neither gets nor saves it before that.
 - The line of the key has `restrict,pty`, and the config `DisableForwarding`: no ports, no agent and no X11, in neither direction. So `ssh -L` and `-J` don't work with linked devices.
 - If the grant ends, `byo-devices` ends the stream, and `sshd` with all that it has started for it ends within seconds. A key that is still saved can't be used, as nothing gets to
   an `sshd` without a new grant. Keys of devices that aren't linked any more are deleted within two minutes.
+- Whoever signs in gets `XDG_RUNTIME_DIR`, the address of D-Bus and `XDG_DATA_DIRS` of the session, and in `BYO_PROGRAMS` the folder with our programs, where the helper is found.
 - `sshd -t` tests the config before the first key is given out. Without `sshd`, the other side hears `no-sshd` and explains what to install.
 - 8 connections for each device, 32 in all. A device of someone else shows a notification while it is signed in.
 
