@@ -1222,7 +1222,7 @@ fn look_of_code(
 ) -> Look {
     let mut parts = vec![
         text("dp-sheet-note", note, TEXT),
-        field(name, "Code", "7421-guitar-orbit", false),
+        field(name, "Code", "742163-guitar-orbit", false),
     ];
     parts.extend(problem(error));
     let can = !typed.trim().is_empty() && !is_busy;
@@ -1536,8 +1536,7 @@ fn hint(pair: &Pair) -> &'static str {
             "An adult of your family opens Settings, chooses Family and Add Member…, and gets a code for this device."
         }
         (None, true, _) => {
-            "The other person goes to Settings > People and Groups on their device, and chooses Add Person. \
-             Enter or scan the code of one device on the other. Only give it to them."
+            "The other person opens Devices, and chooses Add Person. Enter or scan the code of one device on the other. Only give it to them."
         }
         (None, false, true) => {
             "On your other device, open Devices and choose Add Device. Then enter or scan the code of one device on the other."
@@ -1605,7 +1604,7 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
     let has_field = pair.has_field();
     if has_field {
         let label = "Code from the other device";
-        parts.push(field("code", label, "7421-guitar-orbit", false));
+        parts.push(field("code", label, "742163-guitar-orbit", false));
         if app.has_camera.load(Ordering::Relaxed) {
             parts.push(Part::new("button", "dp-sheet-scan", |id, page| {
                 let mut props = vec![
@@ -1619,7 +1618,11 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         }
     }
     if is_waiting {
-        parts.push(text("dp-pair-busy", "Connecting…", NOTE));
+        let busy = match invite.is_some_and(|i| i.is_searching) {
+            true => "Looking for the other device… Both have to be on, and in the same network.",
+            false => "Connecting…",
+        };
+        parts.push(text("dp-pair-busy", busy, NOTE));
     }
     parts.extend(problem(&pair.error));
     // Nothing is said about devices nearby if there are none, as the code works without that.
@@ -1979,7 +1982,7 @@ fn adding(invite: &Invite, pair: &Pair) -> Agreement {
         ),
         true => (
             format!("Connect with “{name}”?"),
-            "They can see when you’re online, and ask to send you files. Everything else is asked first, or isn’t allowed.",
+            "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed.",
             "Don’t Connect",
             "Connect",
         ),

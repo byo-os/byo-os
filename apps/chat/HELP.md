@@ -1,7 +1,7 @@
 <!-- org.byo.Chat | org.byo.Chat | message, messages, conversation, group, family, friends, write, reply, reaction, unread, send, picture, file, delivered, read -->
 # Chat
 
-Write to the people and shared groups that you have in Settings > People and Groups. Messages are encrypted from device to device, so only the people in a conversation can read them.
+Write to the people and shared groups that you have added. Messages are encrypted from device to device, so only the people in a conversation can read them.
 
 ## Start a conversation
 
@@ -9,7 +9,7 @@ Write to the people and shared groups that you have in Settings > People and Gro
 2. Choose a person or a group.
 3. Type a message, and press Return. ⇧Return begins a new line.
 
-If someone isn’t in the list, add them in Settings > People and Groups first. They need Chat as well. For everybody else, use Mail.
+If someone isn’t in the list, choose *Add Person…*. They do the same, and one of you enters the code of the other. For everybody else, use Mail.
 
 ## Send pictures and files
 

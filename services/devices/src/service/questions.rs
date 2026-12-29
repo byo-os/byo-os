@@ -231,9 +231,21 @@ impl Service {
 
     /// The app itself asks about what someone has begun there.
     pub(super) fn is_app_open(&self) -> bool {
-        let apps = self.tree.objects_of_type("app");
-        apps.iter()
-            .any(|a| matches!(a.props.get("app-id"), Some(PropValue::Str(id)) if id == APP || id == SETTINGS))
+        !self.apps.is_empty()
+    }
+
+    pub(super) fn follow_apps(&mut self) {
+        let is_app =
+            |id: &PropValue| matches!(id, PropValue::Str(id) if id == APP || id == SETTINGS);
+        let apps = self.tree.objects_of_type("app").into_iter();
+        let apps = apps
+            .filter(|a| a.props.get("app-id").is_some_and(is_app))
+            .map(|a| a.id.clone())
+            .collect();
+        if apps != self.apps {
+            self.apps = apps;
+            self.leave_invites();
+        }
     }
 
     pub(super) fn is_asked_in_person(&self) -> bool {

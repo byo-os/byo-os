@@ -13,6 +13,11 @@ Below the numbers, choose what the other device can do here without asking. Noth
 
 Only do this with a device that you have in front of you. If someone asks you to enter or send a code, don’t.
 
+## Add a person
+
+Choose *File › Add Person…*. The other person does the same, and one of you enters or scans the code of the other. You can then write to each other in Chat, and
+send files. Everything else is asked first, or isn’t allowed. What each person may do is in [Settings](byo-settings:people).
+
 ## Use another device
 
 Select it. Its page shows what it offers, such as its files, a terminal, or its screen. These open in their own apps. What needs a device that is offline is dimmed.

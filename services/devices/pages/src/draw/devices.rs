@@ -50,6 +50,7 @@ pub(super) fn begin(app: &Pages, account: &Account) -> Part {
         .icon(DEVICES)
         .note(note)
         .button("dp-go-add-device", "Add Device…", "primary")
+        .button("dp-go-add-person", "Add Person…", "")
         .button("dp-go-recover", "Recover Account…", "ghost")
         .part("dp-nothing")
 }

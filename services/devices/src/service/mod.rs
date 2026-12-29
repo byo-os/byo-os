@@ -125,6 +125,8 @@ pub struct Service {
     prekeys: prekeys::Store,
     dirty: Dirty,
     tree: ObjectTree,
+    /// The apps with our pages that are open
+    apps: BTreeSet<String>,
     /// What others see of us
     shown: BTreeMap<String, (&'static str, Vec<Prop>)>,
     /// What we have asked the orchestrator, by the number of the question
@@ -239,6 +241,7 @@ impl Service {
                 ..Dirty::default()
             },
             tree: ObjectTree::new(),
+            apps: BTreeSet::new(),
             shown: BTreeMap::new(),
             pipes: HashMap::new(),
             lines: BTreeMap::new(),
@@ -367,6 +370,7 @@ impl Service {
 
     fn commands(&mut self, commands: Vec<Command>) {
         self.tree.apply(&commands, str::to_owned, |_, _| ());
+        self.follow_apps();
         for command in commands {
             match command {
                 Command::Event {

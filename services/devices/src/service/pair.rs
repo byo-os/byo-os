@@ -1,6 +1,6 @@
 //! Adding devices and people: with a text or code that one side shows, or with numbers that both compare.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::net::SocketAddr;
 use std::time::{Duration, Instant};
 
@@ -18,6 +18,7 @@ use byo_link::pairing::{
 };
 use byo_link::{AccountId, Error, GroupId, TransportId, plain_name};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use zeroize::Zeroizing;
 
 use super::letters::{address_of, find_server, host, trouble};
@@ -45,7 +46,11 @@ const LONGEST: u64 = 600_000;
 const NAMING: u64 = 300_000;
 const CHILD: &str = "child";
 const HELP: &str = "help";
-/// The first four numbers of a short code
+/// In what the other side hears first: which of the codes it is
+const NUMBER: &str = "code";
+/// Of our own that others in the network hear of
+const MOST_CODES: usize = 4;
+/// How many there are for the number that a short code begins with
 const NUMBERS: u32 = 1_000_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -106,6 +111,9 @@ pub(super) struct Invite {
     person: Option<AccountId>,
     /// Someone here has begun it, in the app.
     is_ours: bool,
+    /// Which apps were open then. Once they have all ended, nobody there knows of it any more, even if they come back.
+    apps: BTreeSet<String>,
+    is_left: bool,
     /// The account is made here, if there is none yet. Otherwise, the other side does that.
     is_founding: bool,
     /// Only people here can allow this, either in the app or in an alert of ours.
@@ -130,7 +138,7 @@ pub(super) struct Nearby {
     pub addresses: Vec<SocketAddr>,
     pub name: String,
     pub kind: String,
-    code: Option<u32>,
+    codes: Vec<u32>,
     /// Anyone can send something to it.
     pub is_receiving: bool,
 }
@@ -142,6 +150,9 @@ struct Near {
     k: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     c: Option<u32>,
+    /// More codes that are shown, for other devices
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    o: Vec<u32>,
     /// Whether it takes files from anyone
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     r: bool,
@@ -233,6 +244,8 @@ impl Invite {
             is_shared: false,
             person: None,
             is_ours: true,
+            apps: BTreeSet::new(),
+            is_left: false,
             is_founding: false,
             needs_answer: false,
             is_confirmed: false,
@@ -324,6 +337,12 @@ impl Invite {
             self.state == State::Name && self.is_founding,
         );
         flag_if(&mut props, "asked", is_asked);
+        let is_searching = self.ticket.is_some() && self.number.is_some() && self.stream.is_none();
+        flag_if(
+            &mut props,
+            "searching",
+            is_searching && self.state == State::Waiting,
+        );
         let is_confirmed = self.is_confirmed && matches!(self.state, State::Compare | State::Asks);
         flag_if(&mut props, "confirmed", is_confirmed);
         if self.is_open() {
@@ -336,8 +355,11 @@ impl Invite {
 impl Service {
     // -- Beginning ---------------------------------------------------------------------------------------------
 
-    fn add_invite(&mut self, invite: Invite) -> u64 {
+    fn add_invite(&mut self, mut invite: Invite) -> u64 {
         let number = self.number();
+        if invite.is_ours {
+            invite.apps.clone_from(&self.apps);
+        }
         self.invites.insert(number, invite);
         self.dirty.shown = true;
         self.dirty.network = true;
@@ -683,7 +705,7 @@ impl Service {
         let near = self
             .nearby
             .iter()
-            .find(|(_, n)| n.code == Some(code))
+            .find(|(_, n)| n.codes.contains(&code))
             .map(|(k, _)| *k);
         if let Some(key) = near {
             return self.dial(number, key, None, "code");
@@ -754,7 +776,11 @@ impl Service {
         if to == self.keys.transport.id() {
             return self.fail_invite(number, "self");
         }
-        let header = header(invite.word(), way);
+        let mut header = header(invite.word(), way);
+        // It says which one, but doesn't prove that we know the rest.
+        if let Some(number) = invite.ticket.as_ref().and_then(Ticket::number) {
+            header.args.insert(NUMBER.into(), number.into());
+        }
         let mut places = places.unwrap_or_default();
         if let Some(near) = self.nearby.get(&to) {
             places
@@ -773,14 +799,15 @@ impl Service {
     // -- What is nearby --------------------------------------------------------------------------------------------
 
     pub(super) fn near_text(&self) -> String {
-        let code = self
-            .invites
-            .values()
-            .filter(|i| i.invitation.is_some() && i.is_open());
+        // The newest is the one that someone looks at. An older one can be from an app that has ended since.
+        let shown = self.invites.values().rev();
+        let shown = shown.filter(|i| i.invitation.is_some() && i.is_open());
+        let mut codes = shown.filter_map(|i| i.number).take(MOST_CODES);
         let mut near = Near {
             n: self.own_name(),
             k: self.outside.info.kind.clone(),
-            c: code.filter_map(|i| i.number).next(),
+            c: codes.next(),
+            o: codes.collect(),
             r: self.receiving.is_some(),
         };
         // It has to fit into one string of DNS.
@@ -810,18 +837,23 @@ impl Service {
                     .filter(char::is_ascii_lowercase)
                     .take(20)
                     .collect(),
-                code: about.c,
+                codes: about
+                    .c
+                    .into_iter()
+                    .chain(about.o)
+                    .take(MOST_CODES)
+                    .collect(),
                 is_receiving: about.r,
             },
             None => Nearby {
                 addresses,
                 name: String::new(),
                 kind: String::new(),
-                code: None,
+                codes: Vec::new(),
                 is_receiving: false,
             },
         };
-        let code = nearby.code;
+        let codes = nearby.codes.clone();
         self.nearby.insert(peer, nearby);
         self.dirty.shown = true;
         if self.device(&peer).is_some() {
@@ -832,8 +864,7 @@ impl Service {
             i.is_open()
                 && i.ticket.is_some()
                 && i.stream.is_none()
-                && i.number.is_some()
-                && i.number == code
+                && i.number.is_some_and(|n| codes.contains(&n))
         };
         let waiting = self.invites.iter().find(|(_, i)| waits(i)).map(|(n, _)| *n);
         if let Some(number) = waiting {
@@ -902,8 +933,11 @@ impl Service {
             invite.pairing = Some(Pairing::near_answer(purpose, me, &peer, time)?);
             return Ok(self.add_invite(invite));
         }
+        // Older versions don't say it. Then, it is the newest, as that is the one that someone looks at.
+        let number = header.args.get(NUMBER).and_then(Value::as_u64);
         let fits = |i: &Invite| {
             i.is_open()
+                && number.is_none_or(|n| i.number.map(u64::from) == Some(n))
                 && is_that(i)
                 && i.way == way
                 && i.pairing.as_ref().is_none_or(Pairing::is_over)
@@ -912,6 +946,7 @@ impl Service {
         let (number, invite) = self
             .invites
             .iter_mut()
+            .rev()
             .find(|(_, i)| fits(i))
             .ok_or(Error::Expired)?;
         let invitation = invite.invitation.as_ref().ok_or(Error::Expired)?;
@@ -1106,6 +1141,27 @@ impl Service {
         }
     }
 
+    /// An app has ended, maybe in a crash. A code that nobody sees any more isn't good for anything. What is under way goes on.
+    pub(super) fn leave_invites(&mut self) {
+        let apps = &self.apps;
+        let mut unseen = Vec::new();
+        for (number, invite) in &mut self.invites {
+            if invite.apps.is_empty() || !invite.is_open() || invite.is_for_help() {
+                continue;
+            }
+            invite.apps.retain(|a| apps.contains(a));
+            if invite.apps.is_empty() {
+                invite.is_left = true;
+                if invite.stream.is_none() && invite.signing.is_none() {
+                    unseen.push(*number);
+                }
+            }
+        }
+        for number in unseen {
+            self.cancel_invite(number);
+        }
+    }
+
     /// The app asks about what someone has begun there. Everything else, and what is left if the app ends, is up to us.
     fn ask_about_invite(&mut self, number: u64) {
         let Some(invite) = self.invites.get(&number) else {
@@ -1114,7 +1170,8 @@ impl Service {
         let is_waiting = matches!(invite.state, State::Compare | State::Asks)
             && invite.needs_answer
             && !invite.is_confirmed;
-        let is_in_app = invite.is_ours && !invite.is_for_help() && self.is_app_open();
+        let is_in_app =
+            invite.is_ours && !invite.is_left && !invite.is_for_help() && self.is_app_open();
         if is_waiting && !is_in_app && !self.is_asked_about(number) {
             // Whoever has more rights here from afar can't let someone else in.
             if invite.is_for_help() && self.manage.elevations.iter().next().is_some() {

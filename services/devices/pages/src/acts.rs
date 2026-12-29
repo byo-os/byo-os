@@ -121,8 +121,8 @@ impl Pages {
         }
         let title = self.name_of_place();
         match name {
-            // Everything about people is in the other app. Without an account, that has no page for them yet.
-            "add-person" | "guest" if self.is_elsewhere() => self.turn_to(Place::People),
+            // Everything about people is in the other app, except for adding one, as others open Devices just for that.
+            "guest" if self.is_elsewhere() => self.turn_to(Place::People),
             "get-help" if self.is_elsewhere() => self.turn_to(Place::Management),
             "add-device" => self.open_pair(false, seat),
             "add-person" => {

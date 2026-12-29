@@ -7,7 +7,7 @@ mod draw;
 mod model;
 mod settings;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -165,6 +165,8 @@ struct App {
     drafts: HashMap<String, Draft>,
     /// A conversation to show as soon as it is known
     wished: Option<String>,
+    /// Whom one could write to before someone wanted to add a person. The next one that is new is shown.
+    adds: Option<HashSet<String>>,
     /// Texts and files that others have shared with us, until it is known with whom
     shared: Vec<(String, Vec<PathBuf>)>,
     query: String,
@@ -270,6 +272,7 @@ impl App {
             current: None,
             open: Open::default(),
             drafts: HashMap::new(),
+            adds: None,
             wished: None,
             shared: Vec::new(),
             query: String::new(),
@@ -398,6 +401,12 @@ impl App {
         }
         if let Some(wished) = self.wished.take_if(|w| self.all.iter().any(|c| c.id == *w)) {
             self.choose(Some(wished));
+        }
+        let is_new = |c: &&Conversation, known: &HashSet<_>| !c.is_group && !known.contains(&c.id);
+        let added = self.adds.as_ref();
+        let added = added.and_then(|known| self.all.iter().find(|c| is_new(c, known)));
+        if let Some(added) = added.map(|c| c.id.clone()) {
+            self.choose(Some(added));
         }
         let unread: u64 = self
             .all
@@ -610,6 +619,8 @@ impl App {
     }
 
     fn choose(&mut self, talk: Option<String>) {
+        // Whoever does something else in the meantime isn't interrupted.
+        self.adds = None;
         self.is_dirty = true;
         if self.current != talk {
             self.change(talk);
@@ -993,6 +1004,7 @@ impl App {
     fn add_person(&mut self, event: &[Prop]) {
         let mut props = vec![val("action", "add-person")];
         props.extend(opening::asked_by(event));
+        self.adds = Some(self.all.iter().map(|c| c.id.clone()).collect());
         let problem = Asked::Wish("Devices couldn’t be opened");
         self.ask("launch", "apps:byo-device-center", &props, problem);
     }

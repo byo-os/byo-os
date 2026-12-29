@@ -11,7 +11,7 @@ use byo::Prop;
 use byo_devices_server::answers::Answers;
 use byo_devices_server::host::{self, Host};
 use byo_devices_server::settings::Settings;
-use byo_kit::out::{test_out, val};
+use byo_kit::out::{flag, test_out, val};
 use byo_kit::props::get;
 use byo_kit::web::{Fetch, Reply, Request, Trouble};
 use byo_link::account::Info;
@@ -1403,6 +1403,83 @@ fn allowed_while_it_is_added() {
     let person = val("person", other.person().to_string());
     let seq = one.ask("confirm", &[person, val("allow", "screen")]);
     assert_eq!(one.error("confirm", seq).as_deref(), Some("wrong"));
+}
+
+#[test]
+fn each_code_that_is_open_is_found_nearby() {
+    let (mut one, mut two) = (with_account("Laptop"), with_account("Tablet"));
+    until(&mut [&mut one], "it has an address", |n| {
+        !n[0].service.here.addresses.is_empty()
+    });
+    let props = [val("purpose", "person"), val("way", "code")];
+    let codes: Vec<String> = (0..2)
+        .map(|_| {
+            let seq = one.ask("invite", &props);
+            let answer = one.answer("invite", seq).unwrap();
+            let id = get(&answer, "invite").unwrap().strip_prefix('i').unwrap();
+            let invite = shown_invite(&one, id.parse().unwrap());
+            get(invite, "code").unwrap().to_owned()
+        })
+        .collect();
+    let (addresses, text) = (one.service.here.addresses.clone(), one.service.near_text());
+    let is_searching =
+        |node: &Node, number| shown_invite(node, number).contains(&flag("searching"));
+    // Older versions only know one, which is the newest.
+    let newest = codes[1].split('-').next().unwrap();
+    assert!(text.contains(&format!("\"c\":{newest}")), "{text}");
+    for code in &codes {
+        let seq = two.ask(
+            "join",
+            &[val("purpose", "person"), val("code", code.clone())],
+        );
+        let answer = two.answer("join", seq).unwrap();
+        let id = get(&answer, "invite").unwrap().strip_prefix('i').unwrap();
+        let number = id.parse().unwrap();
+        two.step();
+        assert!(is_searching(&two, number));
+        two.service.near(one.key(), addresses.clone(), Some(&text));
+        two.step();
+        assert!(!is_searching(&two, number));
+        // Neither is taken for the other.
+        until(&mut [&mut one, &mut two], "both are asked", |n| {
+            get(shown_invite(n[1], number), "state") == Some("asks")
+        });
+        let invite = val("invite", format!("i{number}"));
+        two.ask("cancel", &[invite]);
+        two.service.nearby.clear();
+    }
+}
+
+#[test]
+fn an_app_that_comes_back() {
+    let says = |node: &mut Node, text: &str| {
+        let commands = byo::parser::parse(text).unwrap();
+        node.service.hear(Input::Commands(commands));
+        node.step();
+    };
+    let is_pair = |a: &About| matches!(a, About::Pair(_));
+    const APP: &str = "+app devices-app:main app-id=org.byo.Devices";
+    let (mut one, mut two) = (with_account("Laptop"), with_account("Tablet"));
+    says(&mut one, APP);
+    let seq = one.ask("invite", &[val("purpose", "person"), val("way", "code")]);
+    let answer = one.answer("invite", seq).unwrap();
+    let id = get(&answer, "invite").unwrap().strip_prefix('i').unwrap();
+    let unseen = id.parse().unwrap();
+    let both = meet(&mut one, &mut two, "person");
+    until(&mut [&mut one, &mut two], "both are asked", |n| {
+        (0..2).all(|at| get(shown_invite(n[at], both[at]), "state") == Some("asks"))
+    });
+    // Another app has nothing to do with it.
+    says(&mut one, "+app other:main app-id=org.byo.Notes");
+    says(&mut one, "-app other:main");
+    assert_eq!(get(shown_invite(&one, unseen), "state"), Some("waiting"));
+
+    says(&mut one, "-app devices-app:main");
+    says(&mut one, APP);
+    // It doesn't know what it has begun, so that is asked elsewhere, and its code can't be used.
+    assert!(one.question(is_pair).is_some());
+    assert_eq!(get(shown_invite(&one, both[0]), "state"), Some("asks"));
+    assert_eq!(get(shown_invite(&one, unseen), "state"), Some("failed"));
 }
 
 #[test]

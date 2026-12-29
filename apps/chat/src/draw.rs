@@ -478,7 +478,10 @@ fn talk_row(id: &str, one: &Conversation, app: &App, page: &mut Page) {
     let time = app.clock.short(one.time);
     two_lines(id, (&one.title, &time), one.unread > 0, page, |page| {
         let class = format!("flex-1 min-w-0 truncate {DETAIL}");
-        page.text(&format!("{id}-note"), &note, &class);
+        // Without anything below it, the name is in the middle.
+        if !note.is_empty() || one.is_muted || one.is_pinned || one.unread > 0 {
+            page.text(&format!("{id}-note"), &note, &class);
+        }
         let signs = [
             (
                 one.is_muted,

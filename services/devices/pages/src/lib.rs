@@ -358,6 +358,11 @@ impl Pages {
         &self.model
     }
 
+    /// Whether someone is in the middle of something: there is a sheet or a question.
+    pub fn is_busy(&self) -> bool {
+        self.sheet.is_some() || self.question.is_some()
+    }
+
     /// Whether to draw the page again. It is `true` only once for each change. Sheets are drawn by themselves.
     pub fn has_changed(&mut self) -> bool {
         self.catch_up();

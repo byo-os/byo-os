@@ -178,7 +178,7 @@ pub(super) fn person(app: &Pages, person: &Person) -> Vec<Part> {
     let mut all = vec![person_head(app, person)];
     match &*person.state {
         "asks" => {
-            let note = "Accept only if you know who this is. They can then see when you’re online, and ask to send you files.";
+            let note = "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files.";
             all.push(card("dp-request", "", |page| {
                 form::wide_row(
                     "dp-request",

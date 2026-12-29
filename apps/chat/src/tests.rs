@@ -124,6 +124,27 @@ fn nothing_yet() {
 }
 
 #[test]
+fn someone_new() {
+    let eve = "+conversation messages:p-eve title=Eve kind=person person=eve names=Eve unread=0 version=9 empty";
+    let mut t = Test::new();
+    t.send(eve);
+    assert_eq!(t.app.current, None, "nobody has asked for that");
+    t.send("-conversation messages:p-eve");
+    t.send("!press 0 do-add-person");
+    t.send("@conversation messages:p-ben unread=1");
+    assert_eq!(t.app.current, None);
+    has(&t.send(eve), "?messages");
+    assert_eq!(t.app.current.as_deref(), Some("p-eve"));
+
+    // Someone who writes to another person in the meantime goes on with that.
+    let mut t = Test::new();
+    t.send("!press 0 do-add-person");
+    t.send("!select 0 list selected=1");
+    t.send(eve);
+    assert_eq!(t.app.current.as_deref(), Some("p-ana"));
+}
+
+#[test]
 fn without_the_service() {
     let mut t = Test::new();
     has(&t.send("-messages messages:all"), "Not Available");

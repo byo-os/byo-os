@@ -27,6 +27,8 @@ struct App {
     /// What to show or begin once the service has said what there is: an address, or a name with `--`. Until when to wait for that
     wanted: Option<(String, Instant)>,
     is_open: bool,
+    /// The window only came for a sheet that another app wanted, and goes with it.
+    is_only_sheet: bool,
     /// The sidebar is shown, if there is only space for one of both.
     is_choosing: bool,
     is_full: bool,
@@ -41,6 +43,7 @@ impl App {
             drawn: draw::Drawn::default(),
             wanted: None,
             is_open: false,
+            is_only_sheet: false,
             is_choosing: true,
             is_full: false,
             width: 0.0,
@@ -72,6 +75,7 @@ impl App {
             return self.page(|page| page.message("activate", "w", &[]));
         }
         self.is_open = true;
+        self.is_only_sheet = false;
         self.page(draw::window);
         self.pages.open();
         self.draw();
@@ -119,7 +123,8 @@ impl App {
     fn act_first(&mut self, name: &str, seat: &str) {
         // Only these, so that no other program can begin something else
         let is_one = matches!(name, "add-device" | "add-person" | "get-help");
-        let is_elsewhere = self.pages.model().is_ready() && name != "add-device";
+        let is_elsewhere = self.pages.model().is_ready() && name == "get-help";
+        let (was_open, was_only_sheet) = (self.is_open, self.is_only_sheet);
         if !is_one || !is_elsewhere {
             // Sheets need the window.
             self.show();
@@ -127,6 +132,9 @@ impl App {
         if is_one && (!self.pages.act(name, seat) || is_elsewhere && !self.pages.is_leaving()) {
             self.show();
         }
+        // The page has nothing about people, so whoever has added one goes back to where they were.
+        let is_only_sheet = name == "add-person" && (was_only_sheet || !was_open);
+        self.is_only_sheet = is_only_sheet && self.pages.is_busy();
     }
 
     fn open(&mut self, url: &str) {
@@ -267,6 +275,9 @@ impl App {
         }
         if has_changed {
             self.draw();
+        }
+        if self.is_open && self.is_only_sheet && !self.pages.is_busy() {
+            self.close();
         }
         self.stays()
     }

@@ -219,6 +219,8 @@ pub struct Invite {
     pub state: String,
     /// Neither device has an account yet, and it is made here.
     pub is_found: bool,
+    /// There is no server that knows the code, so the other device has to be in the same network.
+    pub is_searching: bool,
     /// The service asks about it in a window of its own.
     pub is_asked: bool,
     /// Someone has agreed here, but not on the other side yet.
@@ -447,6 +449,7 @@ fn invite(object: &Object) -> Invite {
         name: clean(text(object, "name")),
         state: text(object, "state").to_owned(),
         is_found: is_on(object, "found"),
+        is_searching: is_on(object, "searching"),
         is_asked: is_on(object, "asked"),
         is_confirmed: is_on(object, "confirmed"),
         error: text(object, "error").to_owned(),

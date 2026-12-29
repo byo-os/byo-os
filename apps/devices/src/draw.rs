@@ -19,6 +19,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         "File",
         &[
             ("add-device", "Add Device…", "Ctrl+N"),
+            ("add-person", "Add Person…", "Ctrl+Shift+N"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -166,7 +167,7 @@ struct Row {
     place: Option<Place>,
     label: String,
     icon: &'static str,
-    detail: &'static str,
+    detail: String,
     badge: usize,
 }
 
@@ -175,7 +176,7 @@ fn heading(label: &str) -> Row {
         place: None,
         label: label.to_owned(),
         icon: "",
-        detail: "",
+        detail: String::new(),
         badge: 0,
     }
 }
@@ -200,9 +201,9 @@ fn rows(pages: &Pages) -> Vec<Row> {
     let own = own.map(|d| {
         let mut row = entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind));
         if d.is_unconfirmed {
-            (row.icon, row.detail) = (WARNING, "Not confirmed");
+            (row.icon, row.detail) = (WARNING, "Not confirmed".to_owned());
         } else if !d.lost.is_empty() {
-            row.detail = "Lost";
+            row.detail = "Lost".to_owned();
         }
         row
     });
@@ -210,7 +211,13 @@ fn rows(pages: &Pages) -> Vec<Row> {
         let is_of_other = !d.is_own || d.is_shared;
         d.is_guest || is_of_other && !d.is_this && ACTIONS.iter().any(|a| a.is_there(d))
     });
-    let theirs = theirs.map(|d| entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind)));
+    let theirs = theirs.map(|d| {
+        let mut row = entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind));
+        // Whose it is
+        let person = model.person(&d.person);
+        row.detail = person.map_or(String::new(), |p| p.name.clone());
+        row
+    });
     let waiting = pages.waiting(false).into_iter();
     let waiting = waiting.map(|i| entry(Place::Invite(i.id.clone()), name_of(i), DEVICES));
 
@@ -242,7 +249,7 @@ fn side(i: usize, row: &Row) -> Part {
     Part::new("source-item", format!("place-{i}"), |id, page| {
         let mut props = vec![val("index", i.to_string()), val("label", &*row.label)];
         flag_if(&mut props, "heading", row.place.is_none());
-        let more = [("icon", row.icon), ("detail", row.detail)];
+        let more = [("icon", row.icon), ("detail", &*row.detail)];
         let more = more.into_iter().filter(|(_, value)| !value.is_empty());
         props.extend(more.map(|(name, value)| val(name, value)));
         props.extend((row.badge > 0).then(|| val("badge", row.badge.to_string())));

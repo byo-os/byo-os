@@ -93,6 +93,10 @@ fn without_an_account() {
 fn only_devices_are_at_the_side() {
     let mut test = Test::ready();
     let out = test.has(&["My Devices", "Shared with Me", "go-account", "This Device"]);
+    assert!(
+        out.contains("label=Tablet") && out.contains("detail=Bob"),
+        "{out}"
+    );
     // One can do nothing with that of Mia, and people are in Settings.
     for wrong in ["label=Watch", "label=Bob", "Nearby", "Family"] {
         assert!(!out.contains(wrong), "{wrong} in {out}");
@@ -170,19 +174,25 @@ fn old_addresses() {
     assert!(!out.contains("+app-window"), "{out}");
     assert!(!test.answer(&out, "open", ""), "it has nothing left to do");
 
-    let mut test = Test::new(Some("--add-person"));
+    let mut test = Test::new(Some("--get-help"));
     assert!(test.send(DEVICES));
-    let out = test.has(&["?open", "url=byo-settings:people"]);
+    let out = test.has(&["?open", "url=byo-settings:management"]);
     assert!(!out.contains("+app-window"), "{out}");
     // Why that has failed is there until someone has read it.
     assert!(test.answer(&out, "open", "error=unhandled"));
     test.has(&["Can’t open this"]);
     assert!(!test.event("press", "dp-ask button=ok"));
 
-    // Without an account, there is no page for that yet.
+    // What others want is there at once, with an account or without one.
+    let mut test = Test::new(Some("--add-person"));
+    test.send(DEVICES);
+    test.has(&["+app-window w", "Add Person", "+app-window dp-sheet"]);
     let mut test = Test::new(Some("--add-person"));
     test.send("+link-account devices:account state=none");
     test.has(&["+app-window w", "+app-window dp-sheet"]);
+    // The window has only come for that.
+    assert!(!test.event("close", "dp-sheet"));
+    test.has(&["-app-window dp-sheet", "-app-window w"]);
 
     let mut test = Test::new(Some("byo-devices:phone"));
     test.send(DEVICES);

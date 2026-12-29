@@ -105,6 +105,8 @@ already), `asked` (adults were asked, so try again once one has allowed it), `no
 - **What someone has begun in the app** with `?invite` or `?join` is asked about there, with buttons that are `only-people=here`, and `?confirm` is enough, as only the profile `devices` may send it.
 - `byo-devices` asks in an alert of its own if someone else has begun it, if the app isn't running (it has no `app` object with `app-id=org.byo.Devices`), or if it ends before there was an answer.
   Then, the `link-invite` has the flag `asked`, and only the answer to the alert counts, not `?confirm`.
+- It has the flag `searching` after `?join code=` if no server is known that could say whose code it is. The other device then has to appear in the same network, which each says its last few open codes in.
+- If the app ends, even if it comes back at once, the codes that it showed can't be used any more.
 - Once someone has agreed here, it has the flag `confirmed` for as long as the other side hasn't.
 - After pairing nearby, the numbers and the yes are one question: `state=compare` with `digits`, and one `?confirm` with `allow=`, on each side. The alert of `byo-devices` has *Numbers Match* and *Numbers Don't Match*. There is nothing to do after that.
 - Notifications open the page where one can do something about it, such as `byo-settings:recovery`.

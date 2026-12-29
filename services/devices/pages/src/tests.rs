@@ -337,6 +337,25 @@ fn one_sheet_for_all_ways() {
 }
 
 #[test]
+fn a_code_without_a_server() {
+    let mut test = Test::ready(Home::Devices);
+    test.act("add-device");
+    test.codes("device");
+    test.has(&["7421-guitar-orbit"]);
+    test.event("input", "in-code value=1234-one-two");
+    test.press("sheet-next");
+    let out = test.has(&["?join ", "code=1234-one-two"]);
+    let seq = Test::seq(&out, "join");
+    test.send(&format!(
+        "+link-invite devices:i9 purpose=device way=code state=waiting searching .join {seq} invite=i9"
+    ));
+    test.has(&["Looking for the other device…"]);
+    test.send("@link-invite devices:i9 ~searching");
+    let out = test.has(&["Connecting…"]);
+    assert!(!out.contains("Looking for"), "{out}");
+}
+
+#[test]
 fn sheets_are_as_high_as_what_is_in_them() {
     let mut test = Test::ready(Home::Devices);
     test.act("add-device");
@@ -1098,8 +1117,8 @@ fn pages_of_the_other_app() {
     assert!(test.act("account"));
     assert!(test.pages.is_leaving());
     test.answer("open", &["url=byo-settings:account"], "");
-    test.act("add-person");
-    test.answer("open", &["url=byo-settings:people"], "error=no-app");
+    test.act("get-help");
+    test.answer("open", &["url=byo-settings:management"], "error=no-app");
     test.has(&["Can’t open this"]);
     test.event("press", "ask button=ok");
     assert!(!test.pages.is_leaving());
