@@ -1,0 +1,120 @@
+use byo::{Command, EventKind, Prop, emitter::Emitter, parser::parse, tree::PropValue};
+use byo_runtime::{Changes, Frames, Runtime};
+
+#[test]
+fn arbitrary_chunks_recover_after_invalid_payload() {
+    let stream =
+        "log\x1b_B+text a content=\"café\"\x1b\\\x1b_B+view\x1b\\\x1b_B@text a content=ok\x1b\\";
+    for split in 0..=stream.len() {
+        let mut frames = Frames::default();
+        let mut batches = vec![];
+        let (a, b) = stream.as_bytes().split_at(split);
+        for chunk in [a, b] {
+            frames.feed(chunk, |batch| batches.push(batch));
+        }
+        assert_eq!(batches.len(), 3);
+        assert_eq!(
+            batches[0].as_ref().unwrap(),
+            &parse("+text a content=\"café\"").unwrap()
+        );
+        assert!(batches[1].is_err());
+        assert_eq!(
+            batches[2].as_ref().unwrap(),
+            &parse("@text a content=ok").unwrap()
+        );
+    }
+}
+
+#[test]
+fn batches_coalesce_and_preserve_semantic_controls() {
+    let mut host = Runtime::default();
+    let initial = parse("+app-window w { +view body { +button ok label=Go disabled } }").unwrap();
+    assert_eq!(host.apply(&initial).changed.len(), 3);
+    assert_eq!(host.apply(&initial), Changes::default());
+    let changed =
+        host.apply(&parse("@button ok label=Wait ~disabled @button ok label=Done").unwrap());
+    assert_eq!(changed.changed, ["ok"]);
+    let button = host.tree().get(&"ok".into()).unwrap();
+    assert_eq!(button.kind.as_type(), Some("button"));
+    assert_eq!(button.props.len(), 1);
+    assert_eq!(button.props["label"], PropValue::Str("Done".into()));
+    let mut delta = host.apply(&parse("-view body").unwrap());
+    delta.removed.sort();
+    assert_eq!(delta.removed, ["body", "ok"]);
+    assert_eq!(delta.changed, ["w"]);
+    assert!(host.event("ok", EventKind::Press, vec![]).is_none());
+}
+
+#[test]
+fn moving_a_child_updates_both_parents() {
+    let mut host = Runtime::default();
+    host.apply(&parse("+view a { +text label } +view b").unwrap());
+    let mut delta = host.apply(&parse("@view b { +text label }").unwrap());
+    delta.changed.sort();
+    assert_eq!(delta.changed, ["a", "b", "label"]);
+    assert!(delta.removed.is_empty());
+}
+
+#[test]
+fn events_round_trip_over_apc() {
+    let mut host = Runtime::default();
+    host.apply(&parse("+text-field name").unwrap());
+    for seq in 1..=2 {
+        let event = host
+            .event(
+                "name",
+                EventKind::Input,
+                vec![Prop::val("value", "A \"quote\"")],
+            )
+            .unwrap();
+        assert!(matches!(&event, Command::Event {seq: n, ..} if *n == seq));
+        let mut bytes = vec![];
+        Emitter::new(&mut bytes)
+            .frame(|em| em.commands(std::slice::from_ref(&event)))
+            .unwrap();
+        let mut decoded = vec![];
+        Frames::default().feed(&bytes, |result| decoded.extend(result.unwrap()));
+        assert_eq!(decoded, [event]);
+    }
+}
+
+#[cfg(feature = "layout")]
+#[test]
+fn reflow_measures_native_leaves_and_keeps_layer_in_layout() {
+    use byo_runtime::layout::{Size, compute};
+    let mut host = Runtime::default();
+    host.apply(
+        &parse(
+            r#"+app-window w class="flex-col p-2 gap-3" {
+        +button ok
+        +layer canvas class="flex-1"
+    }"#,
+        )
+        .unwrap(),
+    );
+    for height in [200.0, 300.0] {
+        let boxes = compute(
+            host.tree(),
+            "w",
+            Size {
+                width: 240.0,
+                height,
+            },
+            |node, _, _| {
+                if node.id == "ok" {
+                    Size {
+                        width: 80.0,
+                        height: 32.0,
+                    }
+                } else {
+                    Size::ZERO
+                }
+            },
+        )
+        .unwrap();
+        assert_eq!(boxes["ok"].location.x, 8.0);
+        assert_eq!(boxes["ok"].size.height, 32.0);
+        assert_eq!(boxes["canvas"].location.y, 52.0);
+        assert_eq!(boxes["canvas"].size.height, height - 60.0);
+    }
+}

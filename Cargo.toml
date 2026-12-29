@@ -75,6 +75,7 @@ members = [
     "apps/viewer",
     "libs/acp",
     "libs/byo",
+    "libs/runtime",
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",
