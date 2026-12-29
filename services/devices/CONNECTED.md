@@ -95,12 +95,18 @@ Nobody has to write anything down. Setting up an account shows no words and no c
 |---|---|
 | Another device | Nothing. Each device of the account can add a new one and remove a lost one. This is what almost everybody needs |
 | Trusted people | Chooses one or two in Devices. If all devices are lost, a new one shows six digits, which one tells them on the phone or in person, and they enter them |
+| Email and password | Chooses a password at the server where the account is. If all devices are lost, signs in with the address and password, and enters a code that comes by email |
 | Recovery kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
 
 Behind the first two is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
 enough, and a single one says nothing (Shamir's scheme). Each person has one, and so does the server if there is one. So one person and the server are enough,
 or two people without a server. The server only gives its piece after 3 days, and tells all devices at once, any of which can refuse. The app of a
 trusted person tells them, too, before it gives anything. Pieces are sealed for their holder, and made anew if someone is removed as a trusted person.
+
+With **email and password**, both pieces are at the server, one of them encrypted with the password. The device makes a key of it with Argon2id, sends half of that to
+sign in, and keeps the other half, which opens the piece. The server never gets the password, takes 10 tries and then only the other ways. If
+one of the account's devices was there in the last 30 days, it takes a day, and any device can refuse. Otherwise it is immediate. The weakness: whoever runs the server, or
+steals its disk, can try out passwords as fast as their computers allow. So weak ones aren't accepted, and Devices says so when someone chooses this way.
 
 Two people who work together, or one and whoever runs the server, could take over an account whose devices are all off. The app says so when someone
 chooses them.
@@ -327,6 +333,31 @@ What each service has to do by itself, as a connection only survives about 30 s 
 | Terminals, apps | The far side keeps them, as `byo-remote` already does |
 
 What is waiting always says for what: “Waiting for Ana’s laptop”, never just “Waiting”.
+
+## The server
+
+`byo-devices-server` is one program with one file of settings, for a small computer or a rented one. We can run one, and so can anybody else. An account names the servers it uses,
+can have several, and can move to another one without anybody having to be added again.
+
+| Part | What it is for |
+|---|---|
+| Finding a way (what STUN does) | Tells a device under which address others see it, so that two behind routers can connect directly |
+| Relay (what TURN does) | Passes on encrypted packets if there is no direct way. Port 443, so that it works in hotels, too |
+| Addresses | `ana@example.org` leads to an account (WebFinger). First come, first served |
+| Accounts | Keeps the signed logs of accounts and groups, so that a device that was off gets them |
+| Mailbox | Sealed messages for devices that are off, for 30 days, and one-time keys |
+| Meeting point | For short codes |
+| Getting back in | Pieces, waiting times, and email if someone has set that up |
+
+The relay and the way there are those of iroh, which does the work of STUN and TURN with QUIC. A separate TURN server isn't needed.
+
+- **Signing in is done with the keys of a device.** There is no password for daily use, and the server can't add a device to an account, as others check its log themselves.
+- **Who may have an account** is up to whoever runs it: `open`, `invited` (with links that `byo-devices-server invite` makes) or `closed`. The relay can be limited to accounts of this server and
+  whoever they connect to.
+- Limits for each account (storage, traffic of the relay, messages) and for each address someone comes from.
+- Certificates by itself with ACME, everything in one folder with SQLite, `backup`, `check` and `status` as commands, a page with its state only for the local computer, and no logs with addresses of people
+  for longer than a day.
+- Email needs an SMTP server in the settings. Without one, that way back in isn't offered.
 
 ## What a server can see
 
