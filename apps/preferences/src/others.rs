@@ -3,12 +3,13 @@
 use byo_kit::page::Page;
 
 use crate::devices;
+use crate::finding::Index;
 use crate::parts::{button, card, row, select, switch, with_own};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
 
 /// “Files and Search”: `byo-files` and `byo-search`
-pub fn draw_files(settings: &Settings, page: &mut Page) {
+pub fn draw_files(settings: &Settings, index: &Index, page: &mut Page) {
     card("archives", "Archives", page, |page| {
         row("archives-r", "Opening archives", "", page, |page| {
             let options = "extract=Extract\nbrowse=Show contents";
@@ -21,6 +22,24 @@ pub fn draw_files(settings: &Settings, page: &mut Page) {
         row("content-r", "Search file contents", note, page, |page| {
             switch("opt-search-content", settings.is("search-content"), page);
         });
+        let note = "Only while they’re online";
+        row(
+            "search-devices-r",
+            "Search your other devices",
+            note,
+            page,
+            |page| {
+                switch("opt-search-devices", settings.is("search-devices"), page);
+            },
+        );
+        row("search-pause-r", "Pause indexing", "", page, |page| {
+            switch("opt-search-pause", settings.is("search-pause"), page);
+        });
+        if index.is_there() {
+            row("search-index-r", "Index", &index.state(), page, |page| {
+                button("search-rebuild", "Rebuild Index", "", page);
+            });
+        }
     });
 }
 
@@ -116,6 +135,33 @@ pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Pag
         });
     });
     privacy.draw_one("notifications", true, page);
+}
+
+/// “Other Devices”: `byo-together`. What a single device may do is in the app Devices.
+pub fn draw_together(settings: &Settings, page: &mut Page) {
+    let toggle = |key: &str, label: &str, note: &str, page: &mut Page| {
+        let name = format!("together-{key}");
+        row(&format!("{name}-r"), label, note, page, |page| {
+            switch(&format!("opt-{name}"), settings.is(&name), page);
+        });
+    };
+    card("together", "", page, |page| {
+        let note = "Paste what was copied on another device within the last two minutes";
+        toggle("clipboard", "Shared Clipboard", note, page);
+        let note = "Each device has to be allowed in Devices, too";
+        toggle(
+            "notifications",
+            "Show notifications on my other devices",
+            note,
+            page,
+        );
+        toggle("players", "Media controls", "", page);
+        let note = "What you’re doing on another device is at the end of the dock";
+        toggle("continue", "Continue on Other Devices", note, page);
+        let note = "Sizes, displays and folders stay different";
+        toggle("settings", "Settings and themes", note, page);
+        toggle("printers", "Printers", "", page);
+    });
 }
 
 /// “Clipboard”: `byo-clipboard`. The app has the rest.

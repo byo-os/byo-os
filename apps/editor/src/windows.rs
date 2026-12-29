@@ -27,6 +27,7 @@ pub struct Window {
 #[derive(Default)]
 pub struct Shown {
     pub title: Vec<Prop>,
+    pub doing: byo_kit::activity::Activity,
     pub menus: Parts,
 }
 
@@ -192,14 +193,17 @@ impl Editor {
 
     /// What was in a tab is gone, or somewhere else. A window without tabs goes, too.
     fn clear(&mut self, n: u64, from: u64, is_empty: bool) {
+        let mut doing = byo_kit::activity::Activity::default();
         if is_empty {
-            self.windows.remove(&from);
+            let gone = self.windows.remove(&from);
+            doing = gone.map(|w| w.shown.doing).unwrap_or_default();
             if self.windows.is_empty() {
                 self.preferences.close(&self.out);
             }
         }
         self.page(|page| match is_empty {
             true => {
+                doing.end(page);
                 page.remove("menu", &format!("menu{from}"));
                 page.remove("app-window", &format!("w{from}"));
             }

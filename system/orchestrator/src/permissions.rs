@@ -265,7 +265,7 @@ pub struct Permissions {
     pub news: Vec<Command>,
 }
 
-fn now() -> i64 {
+pub fn now() -> i64 {
     let since = SystemTime::now().duration_since(UNIX_EPOCH);
     since.map_or(0, |s| s.as_secs() as i64)
 }

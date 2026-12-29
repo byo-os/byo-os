@@ -1,6 +1,7 @@
 //! What the main window looks like.
 
 use byo::Prop;
+use byo_kit::activity::Activity;
 use byo_kit::alert::Alert;
 use byo_kit::empty::Empty;
 use byo_kit::formats;
@@ -114,6 +115,7 @@ pub const FOR_PLACE: [Item; 2] = [("sync", "Get New Mail", ""), ("empty", "Empty
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
+    pub doing: Activity,
     /// Which of the two lists there is space for
     panes: Option<Panes>,
     sent: byo_kit::page::Sent,
@@ -273,6 +275,15 @@ impl Drawn {
         self.conversation(mail, page);
         self.toast.update("toast-place", toast(mail), page);
         self.titles.update_in("menu", "bar", titles(mail), page);
+        let open = mail.open.as_ref().filter(|o| !o.message_id.is_empty());
+        let doing = open.map(|o| {
+            vec![
+                val("type", super::MESSAGE),
+                val("state", &*o.message_id),
+                val("title", &*o.subject),
+            ]
+        });
+        self.doing.show("w", doing.unwrap_or_default(), page);
     }
 
     fn place_list(&mut self, mail: &Mail, page: &mut Page) {

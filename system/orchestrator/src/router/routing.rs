@@ -207,6 +207,16 @@ impl Router {
         self.send_to(from, WriteMsg::Byo(Arc::new(not_handled)));
     }
 
+    /// Whether somebody here has allowed whoever is at this seat to make changes, though they are at another device
+    fn is_elevated(&self, client: &str, props: &[Prop], target: &QualifiedId) -> bool {
+        let seat = props.iter().find_map(|p| match p {
+            Prop::Value { key, value } if key == "seat" => Some(crate::id::qualify(client, value)),
+            _ => None,
+        });
+        let now = u64::try_from(crate::permissions::now()).unwrap_or(u64::MAX);
+        seat.is_some_and(|seat| self.state.is_open_to(&seat, target, now))
+    }
+
     pub(super) fn handle_event(
         &mut self,
         from: ProcessId,
@@ -266,6 +276,17 @@ impl Router {
         let is_for_people = self.is_only_for_people(from, &qid);
         if is_for_people && !self.renders(from, obj_type.as_deref()) {
             tracing::warn!("'{client}' may not send events to {qid}, which is only for people");
+        }
+        // The compositor draws it, but it was the hand of someone at another device. See “Help and management” in `CONNECTED.md`.
+        let is_remote = props
+            .iter()
+            .any(|p| matches!(p, Prop::Boolean { key } if key == "remote"));
+        if is_remote
+            && self.state.is_only_for_people(&qid)
+            && !self.is_elevated(client, props, &qid)
+        {
+            self.deny_event(from, kind, seq);
+            return;
         }
         if !self.renders(from, obj_type.as_deref())
             && (is_for_people

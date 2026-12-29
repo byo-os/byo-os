@@ -50,7 +50,7 @@ compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people
 
 | Rule                             | About                                                        |
 |----------------------------------|--------------------------------------------------------------|
-| `make ime`                       | Having an object of this type. `on-top` isn't one, but an `order` of 2 000 000 000 or more |
+| `make ime`                       | Having an object of this type. `on-top` isn't one, but an `order` of 2 000 000 000 or more, nor `all-keys`, but that flag of a view, and `always` of a `shortcut` |
 | `claim button`                   | `#claim`. It can answer requests for them then, too          |
 | `handle view?capture`            | `#handle`                                                    |
 | `observe clipboard`              | `#observe`. `G` is the images of everyone                    |
@@ -175,6 +175,11 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `screen-count`| Opens and closes screens that are windows                                       |
 | `previews`   | Shows [what windows of others look like](../compositor/LAYERS.md#pictures-of-views), with `$view(id)`. That counts as `ask view?picture`. It doesn't get to know what is in them |
 | `color-meter`| Gets the few pixels around the pointer, with `capture-tool?pixels`               |
+| `together`   | Makes the clipboard, notifications and so on of [own devices](../../services/together/TOGETHER.md) appear here. Only for `byo-together` |
+| `peer-clipboard`, `peer-notifications`, `peer-media`, `peer-continue`, `peer-settings`, `peer-print` | What `byo-together` of another device may do here, one for each thing that people allow it |
+| `reach`      | Controls other devices, is controlled by them, and has sound go there, see [`REACH.md`](../../services/reach/REACH.md). Needs `input`, too |
+| `trackpad`   | Is the trackpad and keyboard of another device, with a `remote-control`           |
+| `reach-settings`| Says which devices are next to the screens, and where sound goes               |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
 | `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
 | `weather`    | Shows the weather, and changes for which places                                  |
@@ -201,6 +206,17 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `feedback`   | Reads what programs have written, for [reports](../../apps/feedback/FEEDBACK.md) about crashes. Only for `byo-feedback` |
 | `computers`  | Shows the other computers of `byo-remote`, connects to them and opens their apps |
 | `remote`     | [Apps of other computers](#apps-of-other-computers). Only what the profile says  |
+| `device-links` | Is `byo-devices`: which [devices and people](../../services/devices/CONNECTED.md) there are, and what they may do |
+| `devices`    | Shows those, and changes what they may do. Only for `byo-device-center`          |
+| `peers`      | Opens streams to connected devices and takes theirs, with `?pass` and `?serve`   |
+| `peer-nothing` | Nothing at all. Every other device begins with this, before the profile of a feature allows something |
+| `device-mail` | Leaves sealed messages for devices that are off. Only for `byo-messages`       |
+| `chat`       | Shows [messages](../../services/messages/MESSAGES.md) and sends them             |
+| `send`       | Has files, texts and links [sent](../../services/transfer/TRANSFER.md) to devices |
+| `shared-folders` | Shows and changes [shared folders](../../services/folders/FOLDERS.md)        |
+| `backup`, `backups` | Backs up files, and shows and changes [that](../../services/backup/BACKUP.md) |
+| `search`, `search-source`, `search-settings` | Finds [files and what apps have](../../services/search/SEARCH.md), has something that can be found, and says what is |
+| `remote-desktop` | Shows screens of others, and this one on theirs                              |
 | `compositor` | May do everything                                                                |
 
 ### Apps of other computers
@@ -208,7 +224,8 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 Processes that are called `app-remote_…` have the profile `remote`: [`byo-remote-run`](../../services/remote/REMOTE.md), which passes on what an app of
 another computer says. It isn't one of our apps then, whatever program it is. All other profiles add something to `app`. This one denies everything
 first, and then allows what a window needs: views, controls, menus and dialogs, its own clipboard, and views of files, which only show those of its
-own computer. So it can't start programs, open files or websites here, see other windows or apps, claim or handle anything, or share memory.
+own computer. So it can't start programs, open files or websites here, see other windows or apps, or claim or handle anything. It can have a `buffer`, but
+`byo-remote-run` makes its memory, and leaves out whatever the app says about that, see [`FEEDS.md`](../../services/feeds/FEEDS.md).
 
 For some things, it should be as for all other apps, so that people are asked. That is what `usual` is for, a third word next to `allow` and
 `deny`: whatever the rules for everyone say, as if there were none after those.
@@ -278,7 +295,7 @@ What this depends on can't be given away either. A rule of people that says one 
 | Not possible | As one could |
 |---|---|
 | `ask session?decide,rules,change-rules,try-rule,refused` | change rules, or know them |
-| `make on-top,lock`, `make` and `observe` of `@decisions` | cover the question, or make one |
+| `make on-top,lock,all-keys`, `make` and `observe` of `@decisions` | cover the question, or make one |
 | `claim` of types without a dot | draw the buttons in it |
 | `handle` for `session` and `@decisions` | get what is meant for the orchestrator |
 

@@ -16,6 +16,7 @@ use byo_kit::out::{clean, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
+use crate::devices;
 use crate::dialog::End;
 use crate::folder::{Bookmarks, Entry};
 use crate::ops::{self, Control, Done, Job, Progress};
@@ -554,6 +555,11 @@ impl Files {
             Act::DragFolder => self.drag(object, seat, vec![here]),
             Act::ExtractTo(files) => self.ask_where(object, files),
             Act::Share(files) => self.share(object, &files, seat),
+            Act::Send(device, files) => {
+                if let Some(props) = self.icons.devices.wanted(&device, &files) {
+                    self.ask(devices::REQUEST, devices::TO, &props);
+                }
+            }
             Act::Versions(path) => self.icons.versions.open(&path, seat, &self.out),
             Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),

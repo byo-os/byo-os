@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::activity::Activity;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
@@ -134,6 +135,8 @@ pub struct Shown {
     over: Parts,
     menus: Parts,
     title: String,
+    /// Nothing for private windows
+    pub doing: Activity,
     is_full: Option<(bool, bool)>,
     /// What is at the bottom of a phone
     pub foot: Parts,
@@ -397,6 +400,12 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
         );
         shown.title = title;
     }
+    let is_web = tab.url.starts_with("https://") || tab.url.starts_with("http://");
+    let doing = match is_web && !window.is_private && !tab.is_ours() {
+        true => vec![val("url", tab.url.as_str()), val("title", tab.name())],
+        false => Vec::new(),
+    };
+    shown.doing.show(&format!("w-{n}"), doing, page);
     let is_phone = window.is_phone;
     if shown.is_full.replace((window.is_full, is_phone)) != Some((window.is_full, is_phone)) {
         let is_hidden = window.is_full || is_phone;

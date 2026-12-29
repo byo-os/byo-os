@@ -482,7 +482,7 @@ impl Launcher {
         self.dock.clear();
         self.carried = None;
         (self.hovered, self.hovered_stack, self.hovered_mini) = (None, None, None);
-        (self.is_all_hovered, self.is_handoff_hovered) = (false, false);
+        (self.is_all_hovered, self.is_continuing_hovered) = (false, false);
     }
 
     pub fn reserve(&self) {
@@ -809,7 +809,7 @@ impl Launcher {
             }
             slots.push(Slot::App(i));
         }
-        if self.handoff().is_some() {
+        if self.continuing().is_some() {
             slots.extend([Slot::Line, Slot::Other]);
         }
         if !minis.is_empty() || !self.stacks.is_empty() {

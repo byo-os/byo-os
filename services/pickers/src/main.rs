@@ -115,7 +115,7 @@ impl Pickers {
         self.cx.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.handle_many(&HANDLED)?;
-            em.observe_many(&["capture-tool", "window-info"])
+            em.observe_many(&["capture-tool", "window-info", "shared-printer"])
         });
         // Only there to know how large the screen is
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
@@ -162,6 +162,31 @@ impl Pickers {
         cx.out
             .batch(|em| em.expanded_with(seq, |em| em.raw(&commands)));
         item.sent(cx);
+    }
+
+    /// Something was said about a printer of another device. Its ID is one of a line of options, so it can't be just anything.
+    fn shared_printer(&mut self, id: &str, props: Option<&[Prop]>) {
+        let Self { cx, items, .. } = self;
+        let text = |props: &[Prop], name| {
+            let text = get(props, name).unwrap_or_default().chars();
+            text.filter(|c| !c.is_control())
+                .take(80)
+                .collect::<String>()
+        };
+        let old = match props {
+            Some(props) => {
+                let name = text(props, "name");
+                let label = match text(props, "from-device") {
+                    device if device.is_empty() => name,
+                    device => format!("{name} — {device}"),
+                };
+                cx.shared_printers.insert(id.to_owned(), label)
+            }
+            None => cx.shared_printers.remove(id),
+        };
+        if old.as_ref() != cx.shared_printers.get(id) {
+            items.values_mut().for_each(|i| i.printers_changed(cx));
+        }
     }
 
     /// Something is open longer than what can pick colors of the screen has been there.
@@ -274,6 +299,12 @@ impl Pickers {
                     self.cx.eyedropper = None;
                     self.eyedropper();
                 }
+            }
+            Command::Upsert { kind, id, props } if kind == "shared-printer" => {
+                self.shared_printer(&id, Some(&props));
+            }
+            Command::Destroy { kind, id } if kind == "shared-printer" => {
+                self.shared_printer(&id, None);
             }
             Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
                 if kind == "window-info" =>

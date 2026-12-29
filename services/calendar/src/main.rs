@@ -13,6 +13,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::Duration;
 
 use byo::{Command, Prop};
+use byo_kit::findable::{Findable, Item};
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
@@ -57,6 +58,8 @@ struct Calendars {
     /// What others know about the calendars and lists, by their types and IDs
     told: BTreeMap<(&'static str, String), Vec<Prop>>,
     version: u64,
+    /// For `byo-search`
+    findable: [Findable; 2],
     /// Until when reminders have been shown
     reminded: Zoned,
     /// The same for what is to be done, which counts even if nobody was there at the time
@@ -257,7 +260,11 @@ fn describe(at: &Zoned, is_all_day: bool, more: &str, now: &Zoned) -> String {
 
 impl Calendars {
     fn new(out: SharedOut, store: Store, now: Zoned) -> Self {
+        let events = Findable::new(out.clone(), "Calendar", "byo-agenda");
+        let todos =
+            Findable::new(out.clone(), "Reminders", "byo-reminders").called("findable-reminders");
         Self {
+            findable: [events, todos],
             out,
             store,
             told: BTreeMap::new(),
@@ -360,6 +367,51 @@ impl Calendars {
             em.patch("calendars", ALL, &version)
         });
         self.told = new;
+        let events = self.items();
+        let todo = |t: Todo| Item {
+            kind: "reminder",
+            title: t.title,
+            date: t.due.map(|d| d.timestamp().as_second()),
+            text: t.notes,
+            uri: format!("byo-reminders:{}", t.id),
+            key: t.id,
+            people: String::new(),
+        };
+        let todos: Vec<Item> = self
+            .store
+            .todos()
+            .into_iter()
+            .filter(|t| !t.is_done)
+            .map(todo)
+            .collect();
+        self.findable[0].set(events);
+        self.findable[1].set(todos);
+    }
+
+    /// Events, for `byo-search`: of those that repeat, the next one, or else the last
+    fn items(&self) -> Vec<Item> {
+        let now = Zoned::now();
+        let (Ok(from), Ok(to)) = (now.checked_sub(5.years()), now.checked_add(2.years())) else {
+            return Vec::new();
+        };
+        let mut best: BTreeMap<String, Moment> = BTreeMap::new();
+        // They are in order.
+        for moment in self.store.moments(&from, &to) {
+            let key = format!("{}/{}", moment.calendar, moment.id);
+            if best.get(&key).is_none_or(|old| old.end < now) {
+                best.insert(key, moment);
+            }
+        }
+        let item = |(key, m): (String, Moment)| Item {
+            kind: "event",
+            title: m.title.clone(),
+            date: Some(m.start.timestamp().as_second()),
+            text: format!("{}\n{}", m.place, self.store.notes(&m)),
+            uri: format!("byo-calendar:{}", m.start.date()),
+            key,
+            people: String::new(),
+        };
+        best.into_iter().map(item).collect()
     }
 
     /// Take back notifications about what is done by now, or will be at another time.
@@ -635,6 +687,14 @@ impl Calendars {
                 props,
                 ..
             } => {
+                let target = targets.first().map(|t| &**t).unwrap_or_default();
+                if self
+                    .findable
+                    .iter()
+                    .any(|f| f.answer(kind.as_str(), seq, target, &props))
+                {
+                    return;
+                }
                 let is_ours = targets.iter().any(|t| t.rsplit(':').next() == Some(ALL));
                 let answer = match is_ours {
                     true => self.request(kind.as_str(), &props),

@@ -785,7 +785,7 @@ impl Window {
     /// What its title bar says
     pub fn shown_title(&self) -> &str {
         let is_without = self.title.is_empty() || (self.has_heading && !self.app_name.is_empty());
-        match self.is_dialog && is_without {
+        match (self.is_dialog || self.has_heading) && is_without {
             true => &self.app_name,
             false => &self.title,
         }

@@ -153,6 +153,9 @@ impl Mailer {
         if has(props, "unread") {
             all.retain(|(_, m, _)| !m.is(SEEN));
         }
+        if let Some(id) = get(props, "message-id") {
+            all.retain(|(_, m, _)| !id.is_empty() && m.message_id == id);
+        }
         let mut answer = Vec::new();
         if has(props, "threads") {
             // The newest one stands for all. How many there are, and whether someone has read them
@@ -281,6 +284,7 @@ impl Mailer {
         }
         let mut props = vec![
             val("id", &*id),
+            val("message-id", &*mail.message_id),
             val("subject", headers.text("subject", 1000)),
             val("from", from.first().map(Person::show).unwrap_or_default()),
             val("from-name", mail.from.title()),

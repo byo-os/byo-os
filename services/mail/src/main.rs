@@ -32,6 +32,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
+use byo_kit::findable::{Findable, Item};
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::flag_if;
@@ -52,6 +53,10 @@ const UNDOS: usize = 50;
 
 /// Others are told about what comes by itself this often at most.
 const PACE: Duration = Duration::from_millis(300);
+
+/// How often `byo-search` is told what is new, and how many mails it gets at most, the newest
+const FINDABLE: Duration = Duration::from_secs(60);
+const MOST_FINDABLE: usize = 20_000;
 
 /// What has a `task` if it takes longer
 const LONG: Duration = Duration::from_secs(1);
@@ -125,6 +130,10 @@ struct Mailer {
     told: BTreeMap<(&'static str, String), Vec<Prop>>,
     version: u64,
     is_changed: bool,
+    /// For `byo-search`, when it was told, and whether something has changed since then
+    findable: Findable,
+    offered: Option<Instant>,
+    is_new: bool,
     undo: Vec<Step>,
     /// For requests and other things that need a number
     next: u64,
@@ -187,6 +196,9 @@ impl Mailer {
             }
         }
         Self {
+            findable: Findable::new(out.clone(), "Mail", "byo-mailbox"),
+            offered: None,
+            is_new: true,
             out,
             drafts: Drafts::load(root.join("drafts")),
             root,
@@ -324,6 +336,7 @@ impl Mailer {
     /// Something is different. Whoever shows it asks again.
     fn tell(&mut self) {
         self.is_changed = false;
+        self.is_new = true;
         let (new, unread) = self.objects();
         self.version += 1;
         let props = [
@@ -343,6 +356,48 @@ impl Mailer {
         });
         self.told = new;
         self.forget_old_news();
+    }
+
+    /// Tell `byo-search` what there is, from time to time. Returns how long until then.
+    fn offer(&mut self) -> Duration {
+        let wait = self
+            .offered
+            .map_or(Duration::ZERO, |at| FINDABLE.saturating_sub(at.elapsed()));
+        if !self.is_new || !wait.is_zero() {
+            return if self.is_new { wait } else { Duration::MAX };
+        }
+        (self.offered, self.is_new) = (Some(Instant::now()), false);
+        let mut all = Vec::new();
+        for (account, live) in &self.accounts {
+            let is_wanted = |m: &&Mail| {
+                let role = live.mailbox.role_of(m);
+                m.is_shown() && !matches!(role, Role::Junk | Role::Trash | Role::Drafts)
+            };
+            all.extend(live.mailbox.mails().filter(is_wanted).map(|m| (account, m)));
+        }
+        all.sort_by_key(|(_, m)| std::cmp::Reverse(m.date));
+        all.truncate(MOST_FINDABLE);
+        let person = |p: &mime::Person| format!("{} {}", p.name, p.address);
+        let item = |(account, m): (&String, &Mail)| {
+            let key = format!("{account}-{}", m.key);
+            let people: Vec<String> = std::iter::once(&m.from).chain(&m.to).map(person).collect();
+            Item {
+                kind: "mail",
+                title: if m.subject.is_empty() {
+                    "(No Subject)".into()
+                } else {
+                    m.subject.clone()
+                },
+                people: people.join("\n"),
+                date: Some(m.date),
+                text: m.snippet.clone(),
+                uri: format!("byo-mail:message/{key}"),
+                key,
+            }
+        };
+        let items: Vec<Item> = all.into_iter().map(item).collect();
+        self.findable.set(items);
+        Duration::MAX
     }
 
     fn mail(&self, id: &str) -> Option<(&Live, &Mail)> {
@@ -660,6 +715,10 @@ impl Mailer {
                 targets,
                 props,
             } => {
+                let target = targets.first().map(|t| &**t).unwrap_or_default();
+                if self.findable.answer(kind.as_str(), seq, target, &props) {
+                    return;
+                }
                 let asked = Asked {
                     kind: kind.as_str().to_owned(),
                     seq,
@@ -792,6 +851,7 @@ fn main() {
     let (mut clock, mut watch) = (SystemTime::now(), Instant::now());
     loop {
         let mut wait = mailer.tick();
+        wait = wait.min(mailer.offer());
         if mailer.is_changed {
             wait = wait.min(PACE.saturating_sub(told.elapsed()));
         }

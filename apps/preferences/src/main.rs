@@ -10,12 +10,14 @@ mod devices;
 mod dictionaries;
 mod display;
 mod dock;
+mod finding;
 mod hardware;
 mod home;
 mod keys;
 mod looks;
 mod matching;
 mod mini;
+mod neighbors;
 mod networks;
 mod others;
 mod pages;
@@ -47,6 +49,7 @@ use std::sync::mpsc;
 use byo::{Command, Prop};
 use byo_about::Facts;
 use byo_kit::device;
+use byo_kit::findable::Findable;
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
@@ -57,8 +60,10 @@ use components::Components;
 use defaults::Defaults;
 use devices::Devices;
 use dictionaries::Said;
+use finding::Index;
 use hardware::Hardware;
 use matching::Scene;
+use neighbors::Neighbors;
 use pages::{Found, Info, PAGES, Place};
 use privacy::Privacy;
 use programs::Programs;
@@ -117,11 +122,15 @@ fn dictionaries() -> Vec<String> {
 
 struct App {
     out: SharedOut,
+    index: Index,
+    /// Our pages, for `byo-search`
+    findable: Findable,
     look: Domain,
     keys: Domain,
     /// What the compositor says about it
     display: Domain,
     screens: Displays,
+    neighbors: Neighbors,
     devices: Devices,
     /// The pointer was pressed on something that is dragged.
     is_dragged: bool,
@@ -191,9 +200,11 @@ impl App {
             em.observe_many(&wallpapers::OBSERVED)?;
             em.observe_many(&speech::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
+            em.observe(finding::OBSERVED)?;
             em.observe(display::OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(screens::OBSERVED)?;
+            em.observe_many(&neighbors::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         settings.start(&out);
@@ -201,12 +212,17 @@ impl App {
         typing.start(&out);
         let writing = Writing::default();
         writing.start(&out);
+        let mut findable = Findable::new(out.clone(), "Settings", "byo-preferences");
+        findable.set(pages::findable());
         Self {
             out,
+            index: Index::new(),
+            findable,
             look: Domain::default(),
             keys: Domain::default(),
             display: Domain::default(),
             screens: Displays::default(),
+            neighbors: Neighbors::default(),
             devices: Devices::default(),
             is_dragged: false,
             settings,
@@ -616,6 +632,7 @@ impl App {
             "desktop" => desktop::draw(&self.settings, &self.wallpapers, page),
             "display" => {
                 display::draw(&self.display.props, &self.screens, &self.settings, page);
+                self.neighbors.draw(&self.settings, page);
                 self.screens.draw_devices(&self.settings, page);
             }
             home::NAME => home::draw(&self.settings, page),
@@ -658,7 +675,8 @@ impl App {
             }
             "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
             "clipboard" => others::draw_clipboard(&self.settings, page),
-            "files" => others::draw_files(&self.settings, page),
+            "together" => others::draw_together(&self.settings, page),
+            "files" => others::draw_files(&self.settings, &self.index, page),
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
             writing::NAME => self.writing.draw(page),
@@ -891,6 +909,7 @@ impl App {
             || self.components.event(kind, id, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
+            || self.neighbors.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
             || home::event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &mut self.settings, out)
@@ -1063,6 +1082,7 @@ impl App {
                     self.go(name);
                 }
             }
+            ("press", "search-rebuild") => self.index.rebuild(&self.out),
             ("press", "launch-mixer") => self.launch("mixer", props),
             ("press", "launch-disk-usage") => self.launch("disk-usage", props),
             ("press", "launch-disk-utility") => self.launch("disk-utility", props),
@@ -1136,6 +1156,7 @@ impl App {
     fn update(&mut self, commands: Vec<Command>) -> bool {
         let mut has_changed = self.programs.update(&commands);
         has_changed |= byo_kit::formats::is_new(&commands);
+        has_changed |= self.neighbors.update(&commands);
         for command in commands {
             self.devices.update(&command);
             if self.screens.update(&command) {
@@ -1160,6 +1181,27 @@ impl App {
                     if !goes_on {
                         return false;
                     }
+                }
+                Command::Request {
+                    kind,
+                    seq,
+                    targets,
+                    props,
+                } => {
+                    let target = targets.first().map(|t| &**t).unwrap_or_default();
+                    if !self.findable.answer(kind.as_str(), seq, target, &props) {
+                        let answer = [val("error", "unhandled")];
+                        self.out
+                            .batch(|em| em.response(kind.as_str(), seq, &answer));
+                    }
+                }
+                Command::Upsert { ref kind, .. }
+                | Command::Patch { ref kind, .. }
+                | Command::Destroy { ref kind, .. }
+                    if &**kind == finding::OBSERVED =>
+                {
+                    self.index.update(command);
+                    has_changed = true;
                 }
                 Command::Upsert { ref kind, .. }
                 | Command::Patch { ref kind, .. }
@@ -1252,7 +1294,7 @@ impl App {
                         kind @ ("apps" | "set-default") => self.defaults.answer(kind, seq, &props),
                         "decide" => self.privacy.answer(seq, &props),
                         // What was opened, and other wallpapers, are seen without this.
-                        "open" | "next" => {}
+                        "open" | "next" | "arrange" => {}
                         "components" => self.components.answer(seq, &props),
                         _ => self.hardware.answer(seq, &props, &self.out),
                     }

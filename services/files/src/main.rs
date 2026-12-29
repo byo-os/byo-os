@@ -7,6 +7,7 @@
 mod banner;
 mod book;
 mod desk;
+mod devices;
 mod dialog;
 mod edit;
 mod facts;
@@ -171,6 +172,7 @@ impl Files {
             em.observe_many(&OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(LOOK)?;
+            em.observe(devices::KIND)?;
             let archives = [
                 val("domain", "files"),
                 val("key", OPEN_ARCHIVES),
@@ -291,6 +293,7 @@ impl Files {
             Change::Places(places) => self.folders.refresh(&places),
             Change::Facts => {}
         }
+        view::set_names(self.sources.names());
         let at_side = self.sources.at_side();
         self.each_view(|_, view, page| {
             let shown = view.places.iter().filter(|p| !place::is_local(&p.path));
@@ -428,6 +431,7 @@ impl Files {
                 }
                 "measure" => self.place_found(seq, &props),
                 "apps" => self.answer_apps(&props),
+                devices::REQUEST => self.icons.devices.answered(&props, &self.out),
                 kind if sources::REQUESTS.contains(&kind) => self.sources.answered(seq, props),
                 _ => {}
             },
@@ -452,6 +456,15 @@ impl Files {
             Command::Destroy { kind, id } if versions::KINDS.contains(&&*kind) => {
                 let files = self.icons.versions.forget(&kind, &id);
                 self.each_view(|_, view, page| view.redraw_badges(&files, page));
+            }
+            Command::Upsert { kind, id, props } if kind == devices::KIND => {
+                self.icons.devices.observe(&id, &props, false);
+            }
+            Command::Patch { kind, id, props } if kind == devices::KIND => {
+                self.icons.devices.observe(&id, &props, true);
+            }
+            Command::Destroy { kind, id } if kind == devices::KIND => {
+                self.icons.devices.forget(&id);
             }
             Command::Upsert { kind, props, .. } if kind == LOOK => {
                 if view::set_usual_size(&props) {
@@ -558,6 +571,10 @@ impl Files {
             if matches!(kind, "done" | "close") {
                 self.out.batch(|em| em.destroy("share", local));
             }
+            return vec![val("handled", "true")];
+        }
+        if local.starts_with(devices::FAILED) {
+            self.out.batch(|em| em.destroy("alert", local));
             return vec![val("handled", "true")];
         }
         if local == OPEN_ARCHIVES {
@@ -739,7 +756,7 @@ impl Files {
         let mut name = view::name_of(view.here());
         let root = place::root_of(view.here());
         if let Some(root) = root.filter(|r| r != view.here()) {
-            name = format!("{name} – {}", place::name_of(&root));
+            name = format!("{name} – {}", view::name_of(&root));
         }
         if let Some((text, _)) = view.search() {
             name = match text.trim() {

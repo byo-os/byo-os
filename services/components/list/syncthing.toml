@@ -1,0 +1,16 @@
+name = "Syncthing"
+to = "keep shared folders on this device"
+why = "It runs in the background while a folder is synchronized. Folders with other people need version 2.2 or later."
+from = "syncthing.net"
+license = "MPL 2.0"
+used-by = ["Shared Folders"]
+programs = ["syncthing"]
+
+[packages]
+apt = "syncthing"
+dnf = "syncthing"
+pacman = "syncthing"
+zypper = "syncthing"
+apk = "syncthing"
+brew = "syncthing"
+nix = "syncthing"

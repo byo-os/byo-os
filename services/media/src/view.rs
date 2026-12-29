@@ -256,6 +256,8 @@ pub struct View<E> {
     engine: Option<E>,
     /// Some screen shows HDR.
     has_hdr: bool,
+    /// How much earlier sound has to be played, in milliseconds, as it plays at another device
+    lead: f64,
     /// What the video says about its curve and its brightest part
     curve: (String, f64),
     /// How the engine draws
@@ -375,6 +377,7 @@ impl<E: Engine> View<E> {
             make,
             engine: None,
             has_hdr: false,
+            lead: 0.0,
             curve: (String::new(), 0.0),
             light: None,
             moved: Instant::now(),
@@ -493,6 +496,7 @@ impl<E: Engine> View<E> {
             self.put("mute", if p.is_mute { "yes" } else { "no" });
             self.put("speed", &format!("{:.2}", p.speed));
             self.put("loop-file", if p.repeats { "inf" } else { "no" });
+            self.put("audio-delay", &format!("{:.3}", 0.0 - self.lead / 1000.0));
         }
         self.stage = Stage::Loading;
         let resumes = if self.settings.resumes { "yes" } else { "no" };
@@ -693,6 +697,15 @@ impl<E: Engine> View<E> {
         if self.playing.video != video {
             self.resize();
         }
+    }
+
+    /// Sound needs so many milliseconds until one hears it, and the picture doesn't.
+    pub fn set_lead(&mut self, lead: f64) {
+        if lead == self.lead {
+            return;
+        }
+        self.lead = lead;
+        self.put("audio-delay", &format!("{:.3}", 0.0 - lead / 1000.0));
     }
 
     /// Whether some screen shows HDR

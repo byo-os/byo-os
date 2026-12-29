@@ -210,6 +210,14 @@ impl Places {
         pages
     }
 
+    /// The last pages that someone has visited
+    pub fn newest(&self, most: usize) -> Vec<&Visited> {
+        let mut pages: Vec<_> = self.pages.values().collect();
+        pages.sort_by(|a, b| b.time.cmp(&a.time).then_with(|| a.url.cmp(&b.url)));
+        pages.truncate(most);
+        pages
+    }
+
     /// Those that someone probably means, the best first
     pub fn suggest(&self, words: &str, most: usize) -> Vec<Mark> {
         let query = words.trim().to_lowercase();

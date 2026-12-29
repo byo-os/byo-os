@@ -26,6 +26,8 @@ pub struct App {
     pub types: Vec<String>,
     /// What people can share with it. See `SHARE.md`.
     pub shares: Vec<String>,
+    /// What of other devices it can go on with. See `services/together/TOGETHER.md`.
+    pub continues: Vec<String>,
     /// What its windows say as their `app-id`, if it isn't its ID
     pub window_class: String,
     pub actions: Vec<Action>,
@@ -178,6 +180,8 @@ impl App {
         // Only ours know the event for it.
         let shares = Some(get(main, "X-BYO-Share")).filter(|_| is("X-BYO-Protocol"));
         let shares = shares.unwrap_or_default();
+        let continues = Some(get(main, "X-BYO-Continue")).filter(|_| is("X-BYO-Protocol"));
+        let continues = continues.unwrap_or_default();
         Some(Self {
             id: id.to_owned(),
             name: local(main, "Name"),
@@ -195,6 +199,7 @@ impl App {
             categories: list(&get(main, "Categories")).collect::<Vec<_>>().join(" "),
             types: list(&types).map(str::to_owned).collect(),
             shares: list(&shares).map(str::to_owned).collect(),
+            continues: list(&continues).map(str::to_owned).collect(),
             window_class: get(main, "StartupWMClass"),
             actions: actions.collect(),
             is_hidden: is("NoDisplay"),

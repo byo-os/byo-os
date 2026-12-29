@@ -32,7 +32,7 @@ mail in each value.
 
 | Request | |
 |---|---|
-| `?list` | The `ids` of what is in a `folder`, the newest first, or in a `view`: `inbox` (of all accounts), `flagged` or `all`. `text` are words that have to be in the subject, names, addresses or the beginning of the text. `unread` leaves out the others. With `threads`, there is only the newest of each conversation, with `counts` and `unread` (`yes`) |
+| `?list` | The `ids` of what is in a `folder`, the newest first, or in a `view`: `inbox` (of all accounts), `flagged` or `all`. `text` are words that have to be in the subject, names, addresses or the beginning of the text. `unread` leaves out the others. `message-id` only has the mail with that one, which is the same on all devices. With `threads`, there is only the newest of each conversation, with `counts` and `unread` (`yes`) |
 | `?summaries` | What a list shows of these `ids`: `froms`, `addresses`, `tos`, `subjects`, `snippets`, `dates` (seconds since 1970), `marks` (`unread flagged answered forwarded`), `files` (`yes`), `folders` and `roles` |
 | `?thread` | The `ids` of all that belong together with that of an `id`, the oldest first |
 | `?message` | All of one, see below |
@@ -53,7 +53,7 @@ Changes are there at once, and the server is told when it can be reached. If it 
 
 ```
 ?message 0 mail:all id=a1-532
-.message 0 id=a1-532 subject="Tea" from="Bo Lund <bo@example.org>" from-name="Bo Lund" from-address="bo@example.org"
+.message 0 id=a1-532 message-id=7f3a@example.org subject="Tea" from="Bo Lund <bo@example.org>" from-name="Bo Lund" from-address="bo@example.org"
   to="Ana <ana@example.org>" cc="" reply-to="" date=1798110000 marks=unread folder=a1-f1 role=inbox text="At 5?"
   warnings="" files="cake.jpg" kinds="image/jpeg" sizes=81920 inline="" risky=""
 ```

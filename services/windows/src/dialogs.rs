@@ -59,7 +59,10 @@ impl Daemon {
     /// Find the icon of the app of a window, if there is one in the title bar, and its name for dialogs.
     pub(super) fn read_icon(&mut self, id: &str) {
         let icon = self.look.has_icons().then(|| self.icon_of(id)).flatten();
-        let is_dialog = self.windows.get(id).is_some_and(|w| w.is_dialog);
+        let is_dialog = self
+            .windows
+            .get(id)
+            .is_some_and(|w| w.is_dialog || w.has_heading);
         let parent = self.windows.get(id).and_then(|w| w.parent.as_deref());
         let app = || self.app_of(id).or_else(|| self.app_of(parent?));
         let name = is_dialog.then(|| match app() {

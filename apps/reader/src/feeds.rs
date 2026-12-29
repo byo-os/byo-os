@@ -423,6 +423,17 @@ impl Store {
 
     // -- Articles ----------------------------------------------------------------------
 
+    /// The article with this address, if one of the feeds has it
+    pub fn with_url(&self, url: &str) -> Option<Key> {
+        self.articles.iter().find_map(|(feed, all)| {
+            let found = all.iter().find(|a| a.url == url)?;
+            Some(Key {
+                feed: feed.clone(),
+                id: found.id.clone(),
+            })
+        })
+    }
+
     pub fn get(&self, key: &Key) -> Option<&Article> {
         self.articles
             .get(&key.feed)?

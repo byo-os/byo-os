@@ -24,6 +24,11 @@ fn has(out: &str, part: &str) {
     assert!(out.contains(part), "no {part:?} in {out}");
 }
 
+#[track_caller]
+fn lacks(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part:?} in {out}");
+}
+
 const COPY: &str =
     "+clipboard app:c seat=s types=\"image/png,TEXT,text/plain,image/x-png,TARGETS\"";
 
@@ -86,7 +91,7 @@ fn everything_is_taken_from_who_leaves() {
         "?paste 3 app:a type=model/stl inline",
     );
     let out = t.send(".paste 3 data=AAEC");
-    has(&out, "+clipboard kept4 types=text/uri-list seat=s {");
+    has(&out, "+clipboard kept4 types=text/uri-list seat=s again {");
     has(
         &out,
         "+clipboard-item kept4-1 types=model/stl name=\"a b.glb\"",
@@ -136,4 +141,54 @@ fn who_leaves_doesnt_always_answer() {
     t.send(".paste 0 text=hi");
     has(&t.send("@clipboard app:c leaving"), "type=image/png");
     has(&t.send("-clipboard app:c"), "types=text/plain");
+}
+
+const FAR: &str = "+clipboard together:c1 seat=s remote from=Phone types=text/plain";
+
+#[test]
+fn what_was_copied_here_is_back_after_another_device() {
+    let mut t = Test::new();
+    t.send(COPY);
+    t.0.keep(9);
+    // The first two are the text, and the picture.
+    lacks(&t.send(".paste 0 text=hi"), ".keep");
+    has(&t.send(".paste 1 data=\"aGk=\""), ".keep 9");
+    lacks(&t.send(FAR), "?paste");
+    // Its app sees that it isn't the last one any more.
+    assert_eq!(t.send("-clipboard app:c"), "");
+    // A newer one of the phone takes the place.
+    t.send("+clipboard together:c2 seat=s remote from=Phone types=text/plain");
+    assert_eq!(t.send("-clipboard together:c1"), "");
+    let out = t.send("-clipboard together:c2");
+    has(
+        &out,
+        "+clipboard kept2 types=\"image/png,text/plain\" seat=s again",
+    );
+    has(
+        &t.send("?paste 7 clipboard:kept2 type=text/plain"),
+        "text=hi",
+    );
+
+    // The same for what we have ourselves
+    has(&t.send(FAR), "-clipboard kept2");
+    has(&t.send("-clipboard together:c1"), "+clipboard kept3 ");
+}
+
+#[test]
+fn something_new_is_newer_than_what_was_set_aside() {
+    let mut t = Test::new();
+    t.send(COPY);
+    t.send(".paste 0 text=hi");
+    t.send(FAR);
+    t.send("+clipboard b:c seat=s types=text/plain");
+    lacks(&t.send("-clipboard together:c1"), "+clipboard");
+}
+
+#[test]
+fn nothing_has_to_be_kept() {
+    let mut t = Test::new();
+    t.0.keep(4);
+    has(&(t.1)(), ".keep 4");
+    assert_eq!(t.send(FAR), "");
+    assert_eq!(t.send("-clipboard together:c1"), "");
 }

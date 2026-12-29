@@ -372,6 +372,17 @@ impl Sources {
         self.state().mount(place)
     }
 
+    /// What the places are called that have a name of their own
+    pub fn names(&self) -> HashMap<PathBuf, String> {
+        let state = self.state();
+        let all = state.of_kind("file-mount");
+        all.filter_map(|(_, props)| Mount::parse(props))
+            // The home folder on a computer still has its own name in the path.
+            .filter(|m| place::root_of(&m.place).as_ref() == Some(&m.place))
+            .map(|m| (m.place, m.name))
+            .collect()
+    }
+
     /// Those that people always want to get to
     pub fn at_side(&self) -> Vec<Mount> {
         let state = self.state();

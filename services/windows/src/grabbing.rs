@@ -176,8 +176,9 @@ impl Daemon {
             return Ok(());
         };
         let snaps = !was_resizing && window.resizable && !window.is_dialog && has_moved;
+        // What was shown goes away in any case, also if it is back where it was.
+        let mode = self.end_snap(seat)?;
         if snaps {
-            let mode = self.end_snap(seat)?;
             let seen = self.seen(&id, Instant::now());
             let window = self.windows.get_mut(&id).expect("it is there");
             if let Some(mode) = mode {

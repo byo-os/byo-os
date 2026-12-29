@@ -58,6 +58,9 @@ const ON_TOP: i64 = 2_000_000_000;
 /// What the rules call that
 const ON_TOP_RULE: &str = "on-top";
 
+/// What the rules call taking keys that are for everyone, or keeping one's own from that
+const ALL_KEYS_RULE: &str = "all-keys";
+
 /// What the types of objects begin with that their owners may not have
 const NOT_ALLOWED: &str = "not-allowed.";
 
@@ -459,6 +462,7 @@ impl Router {
             let (kind, may) = match cmd {
                 Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } => {
                     self.keep_below(from, props);
+                    self.keep_keys(from, kind, props);
                     let verdict = self.check(from, Action::Make, kind, "", "", None);
                     (kind, verdict == Verdict::Yes)
                 }
@@ -763,6 +767,17 @@ impl Router {
             if !self.may(from, Action::Make, ON_TOP_RULE, "", "") {
                 *value = new.into();
             }
+        }
+    }
+
+    /// Only some may have all keys, or a shortcut that even those don't get.
+    fn keep_keys(&self, from: ProcessId, kind: &str, props: &mut Vec<Prop>) {
+        let is_it = |p: &Prop| {
+            !matches!(p, Prop::Remove { .. })
+                && (p.key() == "all-keys" || (kind == "shortcut" && p.key() == "always"))
+        };
+        if props.iter().any(is_it) && !self.may(from, Action::Make, ALL_KEYS_RULE, "", "") {
+            props.retain(|p| !is_it(p));
         }
     }
 
@@ -1332,8 +1347,9 @@ impl Router {
             {
                 *kind = format!("{NOT_ALLOWED}{kind}").into();
             }
-            if let Command::Upsert { props, .. } | Command::Patch { props, .. } = cmd {
+            if let Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } = cmd {
                 self.keep_below(from, props);
+                self.keep_keys(from, kind, props);
                 self.localize_references(from, props, &expand.images);
             }
         }

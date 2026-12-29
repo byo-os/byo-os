@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::activity::{self, Activity};
 use byo_kit::alert::Alert;
 use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
@@ -124,6 +125,7 @@ pub struct Drawn {
     notes: Parts,
     paper: Parts,
     titles: Parts,
+    pub doing: Activity,
 }
 
 pub fn window(page: &mut Page) {
@@ -256,6 +258,16 @@ impl Drawn {
         self.note_list(notes, page);
         self.paper.update("paper", paper(notes), page);
         self.titles.update_in("menu", "bar", titles(notes), page);
+        let doing = path.map(|path| {
+            let mut doing = activity::document(path);
+            // Where the folder with all notes is can be different, but not what is in it.
+            if let Ok(inside) = path.strip_prefix(notes.store.root()) {
+                doing.push(val("type", super::NOTE));
+                doing.push(val("state", inside.to_string_lossy()));
+            }
+            doing
+        });
+        self.doing.show("w", doing.unwrap_or_default(), page);
     }
 
     fn folder_list(&mut self, notes: &Notes, page: &mut Page) {

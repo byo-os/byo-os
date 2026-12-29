@@ -1,6 +1,7 @@
 //! What the main window looks like: feeds at the side, the articles of one, and one article, or the shelf with books.
 
 use byo::Prop;
+use byo_kit::activity::Activity;
 use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
@@ -86,6 +87,7 @@ const ROW: usize = 84;
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
 pub struct Drawn {
+    pub doing: Activity,
     sent: byo_kit::page::Sent,
     bar: Parts,
     places: Parts,
@@ -438,6 +440,16 @@ impl Drawn {
             false => self.feeds(app, page),
         }
         self.titles.update_in("menu", "bar", titles(app), page);
+        let article = app.shown.as_ref().and_then(|k| app.store.get(k));
+        let article = article.filter(|a| !is_books && !a.url.is_empty());
+        let doing = article.map(|a| {
+            vec![
+                val("type", super::ARTICLE),
+                val("url", &*a.url),
+                val("title", &*a.title),
+            ]
+        });
+        self.doing.show("w", doing.unwrap_or_default(), page);
     }
 
     fn feeds(&mut self, app: &mut App, page: &mut Page) {

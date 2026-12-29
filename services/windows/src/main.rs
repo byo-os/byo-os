@@ -1446,7 +1446,7 @@ impl Daemon {
                 .is_some_and(|(p, _)| p == self.windows[&id].prefix);
             if part == "root" {
                 if !is_ours && is_at_top && is_primary && !is_full {
-                    self.grab(&id, seat, None, None)?;
+                    self.grab(&id, seat, None, Some(point(props)))?;
                 }
                 return Ok(!is_ours);
             }

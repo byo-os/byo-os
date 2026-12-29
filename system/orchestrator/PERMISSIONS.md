@@ -106,6 +106,10 @@ An object with this flag, and all that is in it or drawn for it, is only for the
 render it: nobody else can send events, requests or messages there (except for `?measure`), or put something into
 it, also with the permission `control` or the profile `input`. The page in Settings has it, too.
 
+Events with the flag `remote`, from the hands of someone at another device, don't get there either, unless somebody here has allowed that person to make changes: there is
+`+elevation <id> seat=<their seat, such as remote:ana> until=<seconds since 1970>`, and it isn't over. Only `byo-devices` makes these. What has `only-people=here`, such as who may do that at all, is never for them.
+See [Help and management](../../services/devices/CONNECTED.md#help-and-management).
+
 ## In Settings
 
 `permission` objects say which there are, `permission-choice` objects what was decided:

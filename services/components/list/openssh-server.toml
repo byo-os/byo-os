@@ -1,0 +1,16 @@
+name = "OpenSSH Server"
+to = "let linked devices sign in"
+why = "Remote Apps on your other devices uses it. Some systems also start it for the network when it’s installed."
+from = "openssh.com"
+license = "BSD"
+used-by = ["Remote Apps", "Remote Desktop"]
+# Others may sign in with it.
+keep = true
+programs = ["sshd"]
+
+[packages]
+apt = "openssh-server"
+dnf = "openssh-server"
+pacman = "openssh"
+zypper = "openssh-server"
+apk = "openssh-server"

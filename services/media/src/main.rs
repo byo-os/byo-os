@@ -15,7 +15,9 @@ use std::time::Duration;
 
 use byo::protocol::RequestKind;
 use byo::screens::Screens;
+use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
@@ -79,6 +81,9 @@ struct Media<E> {
     /// The numbers of the next events, by their kind
     sequences: HashMap<&'static str, u64>,
     screens: Screens,
+    /// Where sound goes, for how long that takes
+    outputs: ObjectTree,
+    lead: f64,
 }
 
 /// The number of a view, and which part of it an ID is: `m3-seek`
@@ -98,13 +103,15 @@ impl<E: Engine> Media<E> {
             next: 0,
             sequences: HashMap::new(),
             screens: Screens::default(),
+            outputs: ObjectTree::new(),
+            lead: 0.0,
         }
     }
 
     fn start(&self) {
         self.out.batch(|em| {
             em.claim("media-view")?;
-            em.observe("screen")?;
+            em.observe_many(&["screen", "sound-link", "audio-device"])?;
             let messages = MESSAGES.map(|name| format!("media-view?{name}"));
             em.handle_many(&messages.each_ref().map(String::as_str))
         });
@@ -118,7 +125,30 @@ impl<E: Engine> Media<E> {
         self.screens.iter().any(|s| s.is_hdr)
     }
 
+    /// If sound plays at another device now, it takes as long as its `sound-link` says.
+    fn find_lead(&self) -> f64 {
+        let outputs = self.outputs.objects_of_type("audio-device");
+        let mut chosen = outputs
+            .iter()
+            .filter(|d| is(d, "chosen") && text(d, "direction") != "input");
+        let links = self.outputs.objects_of_type("sound-link");
+        let mut links = links
+            .iter()
+            .filter(|l| is(l, "ours") && text(l, "kind") == "play");
+        let name = chosen.next().map(|d| text(d, "name")).unwrap_or_default();
+        let link = links.find(|l| !name.is_empty() && text(l, "name") == name);
+        link.and_then(|l| text(l, "latency").parse().ok())
+            .unwrap_or(0.0)
+    }
+
     fn command(&mut self, command: Command) {
+        self.outputs
+            .apply(std::slice::from_ref(&command), str::to_owned, |_, _| ());
+        let lead = self.find_lead();
+        if lead != self.lead {
+            self.lead = lead;
+            self.views.values_mut().for_each(|v| v.set_lead(lead));
+        }
         if self.screens.apply(&command) {
             let has_hdr = self.has_hdr();
             self.views.values_mut().for_each(|v| v.set_hdr(has_hdr));
@@ -206,6 +236,7 @@ impl<E: Engine> Media<E> {
             self.numbers.insert(self.next, id.clone());
             let mut view = View::new(self.next, settings, self.make.clone());
             view.set_hdr(self.has_hdr());
+            view.set_lead(self.lead);
             self.views.insert(id.clone(), view);
         }
         let Some(view) = self.views.get_mut(&id) else {

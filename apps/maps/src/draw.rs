@@ -287,6 +287,11 @@ pub fn all(maps: &mut Maps, page: &mut Page) {
     list(maps, &rows, page);
     let menus = menus(maps);
     maps.titles.update_in("menu", "bar", menus, page);
+    let doing = maps.chosen.as_ref().map(|spot| {
+        let link = spot.place.link(maps.mover.camera.zoom);
+        vec![val("url", link), val("title", &*spot.name)]
+    });
+    maps.doing.show("w", doing.unwrap_or_default(), page);
 }
 
 fn icon_button(name: &str, icon: &str, label: &str, is_disabled: bool) -> Part {

@@ -155,7 +155,7 @@ pub fn fits(pattern: &str, name: &str) -> bool {
 /// themselves, or cover or read the question about them.
 fn is_beyond_people(action: Action, what: &str, part: &str) -> bool {
     match action {
-        Action::Make => matches!(what, "on-top" | "lock") || DECISIONS.contains(&what),
+        Action::Make => matches!(what, "on-top" | "lock" | "all-keys") || DECISIONS.contains(&what),
         Action::Observe => DECISIONS.contains(&what),
         // Those who draw a button can press it.
         Action::Claim => !what.contains('.'),
@@ -965,6 +965,109 @@ mod tests {
     }
 
     #[test]
+    fn what_other_devices_may_do() {
+        use Action::*;
+        let firewall = firewall("");
+        let access = |name: &str| firewall.access(name, &[], &Profiles::None).unwrap();
+        let all = [
+            (Make, "view", ""),
+            (Make, "app-window", ""),
+            (Make, "keyboard", ""),
+            (Make, "notification", ""),
+            (Claim, "org.x.Map", ""),
+            (Observe, "view", ""),
+            (Observe, "clipboard", ""),
+            (Observe, "linked-device", ""),
+            (Observe, "conversation", ""),
+            (Tap, "view", "keydown"),
+            (Event, "view", "click"),
+            (Event, "menu-item", "activate"),
+            (Ask, "clipboard", "paste"),
+            (Ask, "view", "screenshot"),
+            (Ask, "application", "launch"),
+            (Ask, "opener", "open"),
+            (Ask, "vaults", "entries"),
+            (Ask, "link", "grant"),
+            (Ask, "link", "pass"),
+            (Ask, "locker", "note"),
+            (Start, "foot", ""),
+            (End, "app-x", ""),
+            (Set, "PATH", ""),
+        ];
+        // Each is only for one thing. One that nobody has thought of can do nothing.
+        for name in [
+            "clipboard",
+            "notifications",
+            "media",
+            "continue",
+            "settings",
+            "print",
+            "new",
+        ] {
+            let peer = access(&format!("app-peer-{name}_d1"));
+            for (action, what, part) in all {
+                assert!(
+                    !peer.may("p", action, what, part, "x"),
+                    "{name}: {action:?} {what} {part}"
+                );
+            }
+        }
+        let clipboard = access("app-peer-clipboard_d1");
+        assert!(clipboard.may("p", Ask, "shared-clipboard", "paste", "together"));
+        assert!(!clipboard.may("p", Observe, "notification", "", "x"));
+        let notes = access("app-peer-notifications_d1");
+        assert!(notes.may("p", Observe, "notification", "", "x"));
+        assert!(!notes.may("p", Ask, "shared-clipboard", "paste", "together"));
+    }
+
+    #[test]
+    fn few_know_about_other_devices() {
+        use Action::*;
+        let firewall = firewall("");
+        let access = |name: &str| firewall.access(name, &[], &Profiles::None).unwrap();
+        let app = access("app-x");
+        for what in [
+            "link-account",
+            "linked-device",
+            "linked-person",
+            "link-invite",
+            "conversation",
+            "transfer",
+        ] {
+            assert!(!app.may("p", Observe, what, "", "x"), "{what}");
+            assert!(!app.may("p", Make, what, "", ""), "{what}");
+        }
+        for (what, part) in [
+            ("link", "invite"),
+            ("link", "grant"),
+            ("link", "pass"),
+            ("link", "seal"),
+            ("messages", "send"),
+            ("transfers", "send"),
+            ("folders", "share"),
+            ("backup", "restore"),
+            ("locker", "note"),
+        ] {
+            assert!(!app.may("p", Ask, what, part, "x"), "{what}?{part}");
+        }
+        // Chat gets messages, but can't let anyone in.
+        let chat = access("app-byo-chat");
+        assert!(chat.may("p", Observe, "conversation", "", "messages"));
+        assert!(chat.may("p", Ask, "messages", "send", "messages"));
+        assert!(!chat.may("p", Ask, "link", "grant", "devices"));
+        // Whoever helps gets the screen of the other device in Remote Desktop.
+        let links = Profiles::One("device-links".into());
+        let links = firewall.access("devices", &[], &links).unwrap();
+        assert!(links.may("p", Ask, "application", "launch", "apps"));
+        assert!(links.may("p", Ask, "lock", "lock", "compositor"));
+        assert!(links.may("p", Ask, "locker", "note", "lock"));
+        assert!(links.may("p", Make, "task", "", ""));
+        let center = access("app-byo-device-center");
+        assert!(center.may("p", Ask, "link", "grant", "devices"));
+        assert!(!center.may("p", Observe, "conversation", "", "messages"));
+    }
+
+    #[test]
     fn apps_of_other_computers() {
         use Action::*;
         let firewall = firewall("");
@@ -978,7 +1081,6 @@ mod tests {
             (Claim, "org.x.Map", ""),
             (Handle, "org.x.Map", "text"),
             (Tap, "view", "scroll"),
-            (Make, "buffer", ""),
             (Make, "font", ""),
             (Make, "web-view", ""),
             (Make, "media-view", ""),
@@ -1026,6 +1128,7 @@ mod tests {
             (Make, "text-field", ""),
             (Make, "menu-item", ""),
             (Make, "file-view", ""),
+            (Make, "buffer", ""),
             (Make, "org.x.Map", ""),
             (Observe, "appearance", ""),
         ] {

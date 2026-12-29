@@ -33,6 +33,8 @@ const DESKTOPS: [&str; 2] = ["BYO", "X-BYO"];
 
 /// What `!share` can have
 const SHARED: [&str; 5] = ["text", "url", "paths", "title", "to"];
+/// The same for `!continue`
+const CONTINUED: [&str; 4] = ["type", "state", "url", "title"];
 
 /// The window class of ours
 const OWN_TERMINAL: &str = "org.byo.Terminal";
@@ -133,6 +135,7 @@ fn props_of(id: &str, app: &App) -> Vec<Prop> {
         ("categories", &app.categories),
         ("types", &app.types.join(" ")),
         ("shares", &app.shares.join(" ")),
+        ("continues", &app.continues.join(" ")),
         ("app-id", &window),
         ("accent", &app.accent),
         // A name for an `icon`, as only those look as people want them.
@@ -380,10 +383,14 @@ impl Apps {
                 self.wish(wish(target.to_owned(), get(props, "action"), items), now)?;
                 Ok(None)
             }
-            // Only `byo-share` may ask for that, once someone has chosen the app.
-            "share" => {
+            // Only `byo-share` and `byo-together` may ask for that, once someone has chosen the app.
+            "share" | "continue" => {
                 let mut wish = wish(target.to_owned(), None, Vec::new());
-                let shared = props.iter().filter(|p| SHARED.contains(&p.key()));
+                let known: &[&str] = match kind {
+                    "share" => &SHARED,
+                    _ => &CONTINUED,
+                };
+                let shared = props.iter().filter(|p| known.contains(&p.key()));
                 wish.share = shared.cloned().collect();
                 if wish.share.is_empty() {
                     return Err("invalid".into());

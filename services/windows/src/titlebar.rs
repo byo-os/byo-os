@@ -210,8 +210,8 @@ impl Window {
 
     fn title_class(&self) -> &'static str {
         match self.looks_active() {
-            true => "whitespace-nowrap skin-titlebar-text skin-titlebar-text-active",
-            false => "whitespace-nowrap skin-titlebar-text",
+            true => "truncate skin-titlebar-text skin-titlebar-text-active",
+            false => "truncate skin-titlebar-text",
         }
     }
 
@@ -486,7 +486,7 @@ impl Window {
                 &part("fullclip"),
                 &[Prop::val("class", class)],
                 |em| {
-                    let class = "whitespace-nowrap skin-titlebar-text skin-titlebar-text-active";
+                    let class = "truncate skin-titlebar-text skin-titlebar-text-active";
                     let title = [
                         Prop::val("content", self.title.clone()),
                         Prop::val("class", class),

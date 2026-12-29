@@ -107,7 +107,10 @@ fn a_video() {
         done.contains("set resume-playback yes") && done.contains("set start none"),
         "{done}"
     );
-    assert!(done.ends_with("set pause no; loadfile /v/My film.mkv replace"));
+    assert!(
+        done.ends_with("set pause no; loadfile /v/My film.mkv replace"),
+        "{done}"
+    );
 
     t.send("!resize 0 media:m1-root width=800 height=600");
     t.says(&[("pause", "no"), ("dwidth", "1600"), ("dheight", "900")]);

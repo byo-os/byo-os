@@ -246,7 +246,9 @@ impl Print {
     fn choose_printer(&mut self, name: Option<String>, cx: &Cx) {
         self.printer = name;
         self.abilities = Abilities::default();
-        if let Some(name) = self.printer.clone() {
+        // What one of another device can do is only known there.
+        let name = self.printer.clone();
+        if let Some(name) = name.filter(|n| !cx.shared_printers.contains_key(n)) {
             cx.work(self.number, move |_| {
                 let abilities = printers::abilities(&name);
                 Knows(name, abilities)
@@ -278,7 +280,7 @@ impl Print {
     fn draw(&mut self, cx: &Cx) -> (Vec<Prop>, Vec<Part>) {
         self.pictures.begin();
         let preview = self.draw_preview(cx);
-        let form = self.draw_form();
+        let form = self.draw_form(cx);
         let foot = self.draw_foot();
         let way = match self.is_narrow() {
             true => "flex-col",
@@ -380,11 +382,12 @@ impl Print {
         })
     }
 
-    fn draw_form(&self) -> Part {
+    fn draw_form(&self, cx: &Cx) -> Part {
         let part = |name: &str| self.id(name);
         let settings = &self.settings;
         let printers = self.printers.as_deref().unwrap_or_default();
         let has_printer = self.printer.is_some();
+        let shared = cx.shared_printers.clone();
         let row = |page: &mut Page, name: &str, label: &str, f: &dyn Fn(&mut Page)| {
             let id = part(&format!("row-{name}"));
             page.view(&id, "w-full flex-row items-center gap-3", |page| {
@@ -419,10 +422,15 @@ impl Print {
                                 format!("{}={label}", p.name)
                             });
                             let mut options: Vec<String> = names.collect();
+                            let others = shared.iter();
+                            options
+                                .extend(others.map(|(id, l)| format!("{id}={}", clean_label(l))));
                             options.push(":pdf=Save as PDF".into());
                             let value = self.printer.as_deref().unwrap_or(":pdf");
                             select(page, "printer", &options.join("\n"), value);
-                            if self.printers.as_ref().is_some_and(Vec::is_empty) {
+                            if shared.is_empty()
+                                && self.printers.as_ref().is_some_and(Vec::is_empty)
+                            {
                                 let class = "text-xs text-fg-muted";
                                 page.text(&part("no-printer"), "No printers found", class);
                             }
@@ -588,6 +596,9 @@ impl Print {
             return;
         }
         match self.printer.clone() {
+            Some(printer) if cx.shared_printers.contains_key(&printer) => {
+                self.begin(Where::Shared(printer), cx);
+            }
             Some(printer) => self.begin(Where::Printer(printer), cx),
             None => self.ask_for_file(cx),
         }
@@ -621,7 +632,7 @@ impl Print {
         }
         self.presets.store();
         let place = match &to {
-            Where::Printer(name) => val("printer", &**name),
+            Where::Printer(name) | Where::Shared(name) => val("printer", &**name),
             Where::File(path) => val("path", path.to_string_lossy()),
         };
         let copies = val("copies", self.settings.copies.to_string());
@@ -878,6 +889,19 @@ impl Item for Print {
         }
     }
 
+    fn printers_changed(&mut self, cx: &mut Cx) {
+        let is_known = |p: &String| {
+            let own = self.printers.as_deref().unwrap_or_default();
+            cx.shared_printers.contains_key(p) || own.iter().any(|o| o.name == *p)
+        };
+        // Its device isn't there any more.
+        if self.printers.is_some() && self.printer.as_ref().is_some_and(|p| !is_known(p)) {
+            let own = self.printers.as_ref().and_then(|own| own.first());
+            self.choose_printer(own.map(|p| p.name.clone()), cx);
+        }
+        self.redraw(cx);
+    }
+
     fn end(&mut self, cx: &mut Cx) {
         if self.is_choosing_file {
             cx.page(|page| page.remove("file-dialog", &self.id("file")));
@@ -890,6 +914,8 @@ impl Item for Print {
 
 enum Where {
     Printer(String),
+    /// One of another device, by its object. `byo-together` sends the document there.
+    Shared(String),
     File(PathBuf),
 }
 
@@ -907,6 +933,8 @@ enum Said {
     Sheet(usize),
     /// The printer has it now.
     Sent,
+    /// The document is in this file, for the printer of another device.
+    Ready(PathBuf),
 }
 
 struct Ended(Result<(), String>);
@@ -940,6 +968,10 @@ pub struct Job {
     is_printed: bool,
     count: usize,
     wish: Option<Wish>,
+    /// The request for a printer of another device, without where the document is
+    shared: Vec<Prop>,
+    /// The document, until `byo-together` has opened it
+    ready: Option<PathBuf>,
     control: Arc<Control>,
     started: Instant,
     is_shown: bool,
@@ -956,11 +988,16 @@ fn write(wish: &Wish, control: &Control, tell: &dyn Fn(Said)) -> Result<(), Stri
             return byo_kit::files::write(path, &data)
                 .map_err(|e| format!("The file can’t be saved: {e}"));
         }
-        Where::Printer(printer) => printer,
+        Where::Printer(printer) => Some(printer),
+        Where::Shared(_) => None,
     };
     let file = pixels::temporary("pdf");
     byo_kit::files::store(&file, &data)
         .map_err(|e| format!("The print job can’t be prepared: {e}"))?;
+    let Some(printer) = printer else {
+        tell(Said::Ready(file));
+        return Ok(());
+    };
     // The printing system makes a copy of it.
     let job = printers::print(&file, &wish.settings, printer, &wish.title);
     let _ = std::fs::remove_file(&file);
@@ -979,14 +1016,40 @@ fn write(wish: &Wish, control: &Control, tell: &dyn Fn(Said)) -> Result<(), Stri
     Ok(())
 }
 
+/// What `byo-together` gets, see `services/together/TOGETHER.md`
+fn shared(printer: &str, wish: &Wish) -> Vec<Prop> {
+    let settings = &wish.settings;
+    let sides = match settings.sides {
+        Sides::One => "one",
+        Sides::Long => "long",
+        Sides::Short => "short",
+    };
+    let mut props = vec![
+        val("printer", printer),
+        val("title", &*wish.title),
+        val("copies", settings.copies.to_string()),
+        val("sides", sides),
+        val("paper", &*settings.paper),
+    ];
+    flag_if(&mut props, "gray", !settings.has_color);
+    flag_if(&mut props, "collated", settings.is_collated);
+    props
+}
+
 impl Job {
     fn new(number: u64, wish: Wish) -> Self {
+        let shared = match &wish.to {
+            Where::Shared(printer) => shared(printer, &wish),
+            _ => Vec::new(),
+        };
         Self {
             number,
             title: shorten(&wish.title, 60),
-            is_printed: matches!(wish.to, Where::Printer(_)),
+            is_printed: !matches!(wish.to, Where::File(_)),
             count: wish.sheets.len(),
             wish: Some(wish),
+            shared,
+            ready: None,
             control: Arc::default(),
             started: Instant::now(),
             is_shown: false,
@@ -1013,7 +1076,15 @@ impl Job {
         cx.page(|page| page.put("task", &self.id(), &props));
     }
 
+    /// Whoever has opened it has it.
+    fn tidy(&mut self) {
+        if let Some(file) = self.ready.take() {
+            let _ = std::fs::remove_file(file);
+        }
+    }
+
     fn finish(&mut self, cx: &Cx) {
+        self.tidy();
         if self.is_shown {
             cx.page(|page| page.remove("task", &self.id()));
         }
@@ -1052,13 +1123,43 @@ impl Item for Job {
         Answer::Yes
     }
 
+    /// `byo-together` has the document now, or doesn't want it. It shows how far that is.
+    fn answered(&mut self, _: &str, props: &[Prop], cx: &mut Cx) {
+        self.tidy();
+        match get(props, "error") {
+            _ if self.is_over => {}
+            Some(error) => {
+                let status = match error {
+                    "unhandled" => "Printers of other devices can’t be used now",
+                    error => error,
+                };
+                self.show(vec![val("state", "failed"), val("status", status)], cx);
+            }
+            None => self.finish(cx),
+        }
+    }
+
     fn done(&mut self, done: Box<dyn Any + Send>, cx: &mut Cx) {
         if self.is_over {
+            // Someone has canceled it just before.
+            if let Ok(said) = done.downcast::<Said>()
+                && let Said::Ready(file) = *said
+            {
+                self.ready = Some(file);
+                self.tidy();
+            }
             return;
         }
         let done = match done.downcast::<Said>() {
             Ok(said) => {
                 let more = match *said {
+                    Said::Ready(file) => {
+                        let mut props = std::mem::take(&mut self.shared);
+                        props.push(val("path", file.to_string_lossy()));
+                        self.ready = Some(file);
+                        let for_whom = (self.number, "print");
+                        return cx.ask("print", "together:together", &props, for_whom);
+                    }
                     Said::Sheet(done) => vec![
                         val("done", done.to_string()),
                         val("total", self.count.to_string()),
@@ -1078,6 +1179,8 @@ impl Item for Job {
             return;
         };
         match ended.0 {
+            // The other device comes next.
+            Ok(()) if self.ready.is_some() => {}
             Err(error) => self.show(vec![val("state", "failed"), val("status", error)], cx),
             Ok(()) if self.is_shown && self.started.elapsed() > LONG => {
                 self.show(vec![val("state", "done")], cx);
@@ -1090,7 +1193,9 @@ impl Item for Job {
         self.is_over
     }
 
-    fn end(&mut self, _: &mut Cx) {}
+    fn end(&mut self, _: &mut Cx) {
+        self.tidy();
+    }
 }
 
 #[cfg(test)]

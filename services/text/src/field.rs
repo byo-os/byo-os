@@ -510,7 +510,7 @@ impl Field {
     /// Where in the content the character `index` of a part is.
     pub fn position(&self, part: &str, index: usize) -> Option<usize> {
         let (_, name) = part.rsplit_once('-')?;
-        let number = name.strip_prefix('t')?.parse().ok()?;
+        let number = name.strip_prefix('t')?.parse::<u64>().ok()?;
         let paragraph = self.paragraphs.iter().find(|p| p.number == number)?;
         let mut before = 0;
         for (at, len) in &paragraph.composed {

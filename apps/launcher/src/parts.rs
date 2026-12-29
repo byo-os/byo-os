@@ -296,26 +296,26 @@ mod tests {
     fn the_app_on_the_phone_is_in_the_dock() {
         for is_phone_main in [true, false] {
             let (mut t, out) = docked(is_phone_main);
-            has_not(&out, "slot-handoff");
+            has_not(&out, "slot-continuing");
             let out = t.send(NOTES);
-            has(&out, "+view slot-handoff ");
-            has(&out, "+view handoff-line ");
-            has(&out, "+icon handoff-phone name=\"sf:iphone fd:phone\"");
-            has_not(&out, "on-p__handoff");
+            has(&out, "+view slot-continuing ");
+            has(&out, "+view continuing-line ");
+            has(&out, "+icon continuing-phone name=\"sf:iphone fd:phone\"");
+            has_not(&out, "on-p__continuing");
             // It isn't one of those that run here.
             assert_eq!(t.dock(), ["a", "b"]);
             assert!(t.all.first.items().iter().all(|i| i.windows.is_empty()));
-            let out = t.send("!pointerenter 0 handoff");
+            let out = t.send("!pointerenter 0 continuing");
             has(&out, "content=\"Alpha — From Phone\"");
-            let out = t.send("!click 0 handoff button=0 seat=c:s");
+            let out = t.send("!click 0 continuing button=0 seat=c:s");
             has(&out, ".to-screen x:1 to=c:d seat=c:s");
             // Now it is here.
             let out = t.send("@window-info w:1 screen=c:d ~device");
-            has(&out, "-view slot-handoff");
+            has(&out, "-view slot-continuing");
             assert_eq!(t.all.first.items()[0].windows, ["w:1"]);
             // On the home screen of the phone, nothing is in front.
             let out = t.send("@window-info w:1 screen=c:p device=phone ~front");
-            has_not(&out, "+view slot-handoff");
+            has_not(&out, "+view slot-continuing");
         }
     }
 
@@ -328,7 +328,7 @@ mod tests {
              +window-info w:2 window=x:2 parent=x:1 app-id=alpha order=4 screen=c:p front",
         );
         has(
-            &t.send("!click 0 handoff button=0"),
+            &t.send("!click 0 continuing button=0"),
             ".to-screen x:1 to=c:d",
         );
     }
@@ -339,19 +339,43 @@ mod tests {
         t.send(NOTES);
         let out = t.send("!change 0 dock-style value=taskbar");
         has(&out, "+view tasks ");
-        has(&out, "+view handoff ");
-        let out = t.send("!pointerenter 0 handoff");
+        has(&out, "+view continuing ");
+        let out = t.send("!pointerenter 0 continuing");
         has(&out, "Alpha — From Phone");
         has(
-            &t.send("!click 0 handoff button=0"),
+            &t.send("!click 0 continuing button=0"),
             ".to-screen x:1 to=c:d",
         );
-        t.send("!pointerleave 0 handoff");
+        t.send("!pointerleave 0 continuing");
 
         let out = t.send("!change 0 dock-style value=icons");
-        has(&out, "+view icon-handoff");
-        let out = t.send("!dblclick 0 icon-handoff button=0 seat=c:s");
+        has(&out, "+view icon-continuing");
+        let out = t.send("!dblclick 0 icon-continuing button=0 seat=c:s");
         has(&out, ".to-screen x:1 to=c:d seat=c:s");
+    }
+
+    #[test]
+    fn another_computer_can_have_something_too() {
+        let mut t = Test {
+            all: Launchers::new(Vec::new(), None),
+        };
+        t.all.start();
+        t.send(
+            "+screen c:a x=0 y=0 width=1000 height=800 scale=1 main
+             +application apps:a name=Alpha app-id=alpha
+             !change 0 dock-apps value=a",
+        );
+        let out = t.send(
+            "+continue-item g:o1 from-device=\"Ana’s Laptop\" from-kind=laptop app=Maps
+                app-id=org.byo.Maps icon=\"app:byo-maps\"",
+        );
+        has(&out, "+view slot-continuing ");
+        has(&out, "sf:laptopcomputer");
+        let out = t.send("!pointerenter 0 continuing");
+        has(&out, "Maps — From Ana’s Laptop");
+        let out = t.send("!click 0 continuing button=0 seat=c:s");
+        has(&out, "!activate 0 g:o1 seat=c:s");
+        has(&t.send("-continue-item g:o1"), "-view slot-continuing");
     }
 
     #[test]
@@ -367,7 +391,7 @@ mod tests {
              !change 0 dock-apps value=a",
         );
         let out = t.send("+window-info w:1 window=x:1 app-id=alpha order=1 screen=c:b front");
-        has_not(&out, "handoff");
+        has_not(&out, "continuing");
         assert!(t.all.others.is_empty());
         let a = t.all.first.number("a");
         t.send("-window-info w:1");

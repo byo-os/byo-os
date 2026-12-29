@@ -3,7 +3,7 @@ to = "read and create videos"
 why = "It only runs when needed."
 from = "ffmpeg.org"
 license = "LGPL or GPL, depending on how it was built"
-used-by = ["Video Editor", "Screenshot", "Audio Recorder", "Camera"]
+used-by = ["Video Editor", "Screenshot", "Audio Recorder", "Camera", "Search"]
 programs = ["ffmpeg"]
 
 [packages]

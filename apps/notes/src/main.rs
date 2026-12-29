@@ -36,6 +36,9 @@ use store::{DELETED, LARGEST, Saved, Store};
 
 const APP: &str = "org.byo.Notes";
 
+/// What others can go on with here: a note, by where it is in the folder with all of them. Also in our `.desktop` file
+const NOTE: &str = "org.byo.Notes.note";
+
 /// How long to wait until someone types on
 const PAUSE: Duration = Duration::from_secs(1);
 
@@ -1319,7 +1322,9 @@ impl Notes {
         }
         self.settings.close(&self.out);
         self.is_open = false;
+        let mut doing = std::mem::take(&mut self.drawn.doing);
         self.page(|page| {
+            doing.end(page);
             page.remove("menu", "bar");
             page.remove("app-window", "w");
         });
@@ -1352,6 +1357,18 @@ impl Notes {
                 self.import(&paths, &self.folder());
             }
             ("main", "share") => return self.receive(props),
+            ("main", "continue") => {
+                let path = self
+                    .store
+                    .root()
+                    .join(get(props, "state").unwrap_or_default());
+                // Only one that we know, wherever that leads. If the notes aren't the same here, there may be another way.
+                if self.store.note(&path).is_none() {
+                    return false;
+                }
+                self.show();
+                return self.choose(path);
+            }
             ("main", "quit") => return self.close(),
             ("main", "action") if get(props, "name") == Some("settings") => {
                 self.show_settings(seat);

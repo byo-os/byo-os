@@ -1148,6 +1148,64 @@ fn dropping_on_a_tab() {
 }
 
 #[test]
+fn sending_to_a_device() {
+    let mut t = Test::new("sending");
+    t.open("file-view", "editable multiple");
+    t.send("!select 0 files:v1-p1 selected=2");
+    let menu = "!pointerdown 0 files:v1-root button=2 client-x=5 client-y=6 target=files:v1-p1-r2";
+    let out = t.send(menu);
+    assert!(
+        out.contains("v1-do-share") && !out.contains("Send to Device"),
+        "{out}"
+    );
+    t.send(
+        "+linked-device devices:me name=Laptop own this +linked-device devices:tab name=Tablet own
+         +linked-device devices:anas name=Phone person=ana +linked-device evil:x name=Evil own",
+    );
+    let out = t.send(menu);
+    assert!(
+        out.contains("+menu-item v1-do-send-tab label=Tablet"),
+        "{out}"
+    );
+    assert!(
+        !out.contains("Phone") && !out.contains("Laptop") && !out.contains("Evil"),
+        "{out}"
+    );
+    let out = t.send("!activate 0 files:v1-do-send-tab seat=c:s");
+    assert!(
+        out.contains(" transfer:files to=device:tab paths="),
+        "{out}"
+    );
+    let seq = out
+        .split("?send ")
+        .nth(1)
+        .unwrap()
+        .split(' ')
+        .next()
+        .unwrap()
+        .to_owned();
+    for wrong in ["anas", "me", "x"] {
+        let out = t.send(&format!("!activate 0 files:v1-do-send-{wrong}"));
+        assert!(!out.contains("?send "), "{wrong}: {out}");
+    }
+    assert!(
+        !t.send(&format!(".send {seq} transfer=transfer:out-1"))
+            .contains("+alert")
+    );
+    let out = t.send(&format!(
+        ".send {seq} error=files text=\"These are too many files.\""
+    ));
+    assert!(
+        out.contains("+alert unsent1") && out.contains("too many"),
+        "{out}"
+    );
+    assert!(
+        t.send("!press 0 files:unsent1 button=ok")
+            .contains("-alert unsent1")
+    );
+}
+
+#[test]
 fn sharing() {
     let mut t = Test::new("sharing");
     t.open("file-view", "editable multiple window=w");

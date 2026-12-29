@@ -367,8 +367,10 @@ impl Alert {
         if !self.can_be_left() {
             window.push(Prop::val("closable", "false"));
         }
-        if self.is("only-people") {
-            window.push(Prop::flag("only-people"));
+        match self.get("only-people") {
+            "here" => window.push(Prop::val("only-people", "here")),
+            _ if self.is("only-people") => window.push(Prop::flag("only-people")),
+            _ => {}
         }
         em.upsert_with("app-window", &self.part("window"), &window, |em| {
             let look = format!(

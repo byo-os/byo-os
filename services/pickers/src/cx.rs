@@ -1,7 +1,7 @@
 //! What everything in this program shares, and how what someone asks for is drawn.
 
 use std::any::Any;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::mpsc::Sender;
 
 use byo::{Command, Prop};
@@ -99,6 +99,9 @@ pub trait Item {
     /// What a thread of [`Cx::work`] has said
     fn done(&mut self, _: Box<dyn Any + Send>, _: &mut Cx) {}
 
+    /// Other devices have other printers now.
+    fn printers_changed(&mut self, _: &mut Cx) {}
+
     /// The colors that people have saved are others now.
     fn colors_changed(&mut self, _: &mut Cx) {}
 
@@ -147,6 +150,8 @@ pub struct Cx {
     /// The apps that have one, also if it is about to close
     pub have_panels: HashSet<String>,
     pub windows: Windows,
+    /// Printers of other devices, by the object that `byo-together` has made: their name, with that of the device
+    pub shared_printers: BTreeMap<String, String>,
     requests: u64,
     asked: HashMap<u64, (u64, &'static str)>,
     sequences: HashMap<String, u64>,
@@ -169,6 +174,7 @@ impl Cx {
             have_new_owners: false,
             have_panels: HashSet::new(),
             windows: Windows::default(),
+            shared_printers: BTreeMap::new(),
             requests: 0,
             asked: HashMap::new(),
             sequences: HashMap::new(),

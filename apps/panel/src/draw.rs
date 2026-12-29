@@ -375,14 +375,19 @@ pub fn player(object: &Object, number: u32, look: &Look) -> Part {
         "" => text(object, "app"),
         title => title,
     };
+    let mut named = match text(object, "artist") {
+        "" => title.to_owned(),
+        artist => format!("{artist} – {title}"),
+    };
+    let device = text(object, "from-device");
+    if !device.is_empty() {
+        let _ = write!(named, " — {device}");
+    }
     let _ = writeln!(
         inside,
         "+view raise-{number} events=click class=\"overflow-hidden max-w-[320px]\" {{
             +text title-{number} content={} class=\"text-sm whitespace-nowrap {}\" }}",
-        quote(&match text(object, "artist") {
-            "" => title.to_owned(),
-            artist => format!("{artist} – {title}"),
-        }),
+        quote(&named),
         look.text
     );
     let is_playing = text(object, "status") == "playing";
@@ -479,11 +484,11 @@ pub fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look:
             );
         }
     };
-    line(
-        "app",
-        text(object, "app"),
-        &format!("text-xs {}", look.faint),
-    );
+    let app = match text(object, "from-device") {
+        "" => text(object, "app").to_owned(),
+        device => format!("{} — {device}", text(object, "app")),
+    };
+    line("app", &app, &format!("text-xs {}", look.faint));
     line(
         "summary",
         text(object, "summary"),

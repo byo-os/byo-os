@@ -245,7 +245,8 @@ impl Service {
     /// Someone has copied something.
     fn copied(&mut self, id: &str, props: &[Prop]) {
         let owner = id.split_once(':').map_or("", |(owner, _)| owner);
-        if owner == self.client || has(props, "primary") {
+        // What other devices have copied is in their own history, and gone here after two minutes.
+        if owner == self.client || has(props, "primary") || has(props, "remote") {
             return;
         }
         let types = types_of(props);
@@ -1036,6 +1037,9 @@ impl Service {
                 props,
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                if kind.as_str() == "keep" && local(&target) == HISTORY {
+                    return self.keeper.keep(seq);
+                }
                 let answer = self.request(kind.as_str(), &target, &props);
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));

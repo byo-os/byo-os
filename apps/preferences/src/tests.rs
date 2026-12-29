@@ -839,8 +839,11 @@ fn all_pages() {
             row: Some(row),
             label: label.to_owned(),
         };
-        if row == "screens-main-r" {
-            assert!(!t.0.is_there(&found), "there is only one");
+        if ["screens-main-r", "neighbors-r", "search-index-r"].contains(&row) {
+            assert!(
+                !t.0.is_there(&found),
+                "there is one screen, no other device and no index"
+            );
             continue;
         }
         // Some of the desktop are only there for images from the web, and others only for those of someone's own.

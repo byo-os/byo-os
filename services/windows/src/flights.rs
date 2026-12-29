@@ -212,7 +212,7 @@ impl Daemon {
                     if body == Body::Outlines {
                         return Ok(());
                     }
-                    let class = "whitespace-nowrap skin-titlebar-text skin-titlebar-text-active";
+                    let class = "truncate skin-titlebar-text skin-titlebar-text-active";
                     let text = [val("content", title.as_str()), val("class", class)];
                     em.upsert("text", &format!("{part}-title"), &text)
                 })?;

@@ -283,6 +283,7 @@ struct Maps {
     /// What the list and the views around the map were told last
     list: Option<(usize, Option<usize>)>,
     look: Option<draw::Shape>,
+    doing: byo_kit::activity::Activity,
     settings: Settings,
     bar: Parts,
     top: Parts,
@@ -406,6 +407,7 @@ impl Maps {
             range: (0, 0),
             list: None,
             look: None,
+            doing: Default::default(),
             settings,
             bar: Parts::default(),
             top: Parts::default(),

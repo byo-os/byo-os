@@ -852,19 +852,23 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 36] = [
+const APPS: [(&str, &str); 40] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.Camera", "camera-photo"),
     ("org.byo.CharacterMap", "accessories-character-map"),
+    ("org.byo.Chat", "internet-chat"),
     ("org.byo.Clipboard", "edit-paste"),
     ("org.byo.ColorMeter", "applications-graphics"),
     // Of the panel with colors
     ("org.byo.ColorPicker", "applications-graphics"),
     ("org.byo.ConfigEditor", "preferences-other"),
+    ("org.byo.Trackpad", "input-touchpad"),
     ("org.byo.Contacts", "x-office-address-book"),
     ("org.byo.Containers", "package-x-generic"),
     ("org.byo.DeviceInfo", "computer"),
+    ("org.byo.Backups", "document-open-recent"),
+    ("org.byo.Devices", "computer-laptop"),
     ("org.byo.Dictionary", "accessories-dictionary"),
     ("org.byo.DiskUtility", "drive-harddisk"),
     ("org.byo.Feedback", "tools-report-bug"),

@@ -33,6 +33,9 @@ use setup::Setup;
 use words::{Line, Link};
 
 const APP: &str = "org.byo.Mail";
+
+/// What others can go on with here: a message, by its `Message-ID`. Also in our `.desktop` file
+const MESSAGE: &str = "org.byo.Mail.message";
 const FILES: &str = "text/uri-list";
 /// Mails that are dragged to a folder. Only this app understands it.
 const MAILS: &str = "application/x-byo-mail";
@@ -114,6 +117,8 @@ struct Attached {
 #[derive(Debug, Clone, Default, PartialEq)]
 struct Open {
     id: String,
+    /// What it is called on all devices
+    message_id: String,
     /// Counts them, so that each has a page of its own
     number: u64,
     is_there: bool,
@@ -164,6 +169,8 @@ enum Wish {
     Open(String),
     /// Send what another app shares
     Share(Vec<Prop>),
+    /// Show the message with this `Message-ID`, which was open on another device
+    Continue(String),
 }
 
 struct Drag {
@@ -174,6 +181,8 @@ struct Drag {
 /// What was asked for
 enum Asked {
     List,
+    /// The message that was open on another device
+    Continue,
     Summaries,
     Drafts,
     Thread(String),
@@ -400,8 +409,9 @@ impl Mail {
         self.end_sheet();
         self.is_open = false;
         self.close_settings();
-        self.drawn = draw::Drawn::default();
+        let mut drawn = std::mem::take(&mut self.drawn);
         self.page(|page| {
+            drawn.doing.end(page);
             page.remove("menu", "bar");
             page.remove("app-window", "w");
         });
@@ -697,6 +707,7 @@ impl Mail {
             match wish {
                 Wish::Open(url) => self.open_url(&url),
                 Wish::Share(props) => self.receive(&props),
+                Wish::Continue(id) => self.go_on_with(id),
             }
         }
         let drafts = self.kept.iter().filter_map(|p| get(p, "draft"));
@@ -714,6 +725,13 @@ impl Mail {
                 self.finds = Finds::Server;
                 self.show_ids(props);
             }
+            Asked::Continue => match words::split(props, "ids").into_iter().next() {
+                Some(id) => self.open_message(id),
+                None => self.tell(
+                    "The message isn’t here yet",
+                    "Mail on this device may not have received it, or doesn’t have the account.",
+                ),
+            },
             Asked::Summaries => self.lines.extend(Line::read_all(props)),
             Asked::Drafts => {
                 self.drafts = Line::read_all(props);
@@ -977,6 +995,7 @@ impl Mail {
         let is_odd = warnings.iter().any(|w| w != "other-reply");
         *open = Open {
             id: open.id.clone(),
+            message_id: text("message-id"),
             number: open.number,
             is_there: true,
             subject: text("subject"),
@@ -1557,6 +1576,21 @@ impl Mail {
         true
     }
 
+    fn open_message(&mut self, id: String) {
+        self.show();
+        self.go(Place::Inbox);
+        self.step = Step::Mail;
+        self.choose(vec![id]);
+    }
+
+    fn go_on_with(&mut self, id: String) {
+        if self.service.is_none() {
+            return self.wishes.push(Wish::Continue(id));
+        }
+        let props = [val("view", "all"), val("message-id", id)];
+        self.ask("list", &props, Asked::Continue);
+    }
+
     /// Open something of ours, or a `mailto:` link.
     fn open_url(&mut self, url: &str) {
         if self.service.is_none() {
@@ -1566,12 +1600,7 @@ impl Mail {
             return self.write(&mail);
         }
         match words::read_own(url) {
-            Some(("message", id)) => {
-                self.show();
-                self.go(Place::Inbox);
-                self.step = Step::Mail;
-                self.choose(vec![id.to_owned()]);
-            }
+            Some(("message", id)) => self.open_message(id.to_owned()),
             Some((how @ ("reply" | "reply-all" | "forward"), id)) => {
                 self.ask(
                     "begin",
@@ -1614,6 +1643,10 @@ impl Mail {
                 None => self.show(),
             },
             ("main", "share") => self.receive(props),
+            ("main", "continue") => match get(props, "state") {
+                Some(id) if get(props, "type") == Some(MESSAGE) => self.go_on_with(id.to_owned()),
+                _ => return false,
+            },
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("main", "quit") => {
                 self.close_composers();

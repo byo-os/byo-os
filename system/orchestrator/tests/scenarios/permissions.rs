@@ -329,6 +329,71 @@ async fn apps_cant_answer() {
 }
 
 #[tokio::test]
+async fn others_need_an_elevation() {
+    let mut desk = setup().await;
+    let question = "+view q only-people { +view allow } +view w only-people=here { +view manage }";
+    send_byo(&mut desk.router, ASKER, question).await;
+    drain(&mut desk.asker);
+    let press = |object: &str, more: &str| format!("!click 0 permissions:{object} {more}");
+    let (devices, _rx) = mock_process(10, "devices");
+    desk.router.add_process(devices);
+    let there = "remote seat=remote:ana";
+    // `None` if there is no `elevation`
+    let tries = [
+        (None, "allow", there, false),
+        (None, "allow", "seat=remote:ana", true),
+        (
+            Some("seat=remote:ana until=99999999999"),
+            "allow",
+            there,
+            true,
+        ),
+        (
+            Some("seat=remote:ana until=99999999999"),
+            "manage",
+            there,
+            false,
+        ),
+        (
+            Some("seat=remote:ana until=99999999999"),
+            "manage",
+            "seat=remote:ana",
+            true,
+        ),
+        (
+            Some("seat=remote:ana until=99999999999"),
+            "allow",
+            "remote seat=remote:ben",
+            false,
+        ),
+        (
+            Some("seat=remote:ana until=99999999999"),
+            "allow",
+            "remote",
+            false,
+        ),
+        (Some("seat=remote:ana until=1000"), "allow", there, false),
+        (Some("seat=remote:ana"), "allow", there, false),
+    ];
+    for (elevation, object, more, is_there) in tries {
+        let made = match elevation {
+            Some(props) => format!("+elevation e {props}"),
+            None => "-elevation e".to_owned(),
+        };
+        send_byo(&mut desk.router, ProcessId(10), &made).await;
+        send_byo(&mut desk.router, ProcessId(1), &press(object, more)).await;
+        let got = drain(&mut desk.asker).contains("!click");
+        assert_eq!(got, is_there, "{elevation:?} {object} {more}");
+    }
+    // Apps can't make one.
+    desk.notes("+elevation e seat=remote:ana until=99999999999")
+        .await;
+    send_byo(&mut desk.router, ProcessId(10), "-elevation e").await;
+    send_byo(&mut desk.router, ProcessId(1), &press("allow", there)).await;
+    assert_eq!(drain(&mut desk.asker), "");
+}
+
+#[tokio::test]
 async fn nothing_is_in_front_of_questions() {
     let mut desk = setup().await;
     desk.notes("+view a order=2147483647 +view b class=\"p-4 order-[2147483647] md:order-[2147483647] -order--2147483647 order-3\"")
@@ -340,6 +405,16 @@ async fn nothing_is_in_front_of_questions() {
     assert!(seen.contains("order=1999999999"), "{seen}");
     assert!(seen.contains("class=\"p-4 order-3\""), "{seen}");
     assert!(seen.contains("order=5"), "{seen}");
+}
+
+#[tokio::test]
+async fn apps_cant_take_all_keys() {
+    let mut desk = setup().await;
+    desk.notes("+view a pointer-lock all-keys +view b @view b all-keys=true")
+        .await;
+    let seen = drain(&mut desk.compositor);
+    assert!(seen.contains("pointer-lock"), "{seen}");
+    assert!(!seen.contains("all-keys"), "{seen}");
 }
 
 #[tokio::test]

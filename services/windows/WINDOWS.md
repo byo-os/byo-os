@@ -26,7 +26,7 @@ other object:
 | `attention`                 | A flag: the app wants someone to look at the window. Docks show that until someone does. To do it again, take it away first |
 | `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |
 | `parent`                    | The window that a dialog is about. It stays above that     |
-| `heading`                   | The content begins with the title. If it is a dialog with a title bar, that has the name of the app instead |
+| `heading`                   | The content begins with the title. If it has a title bar, that has the name of the app instead |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
 | `decorations=overlay`       | There is no title bar, unless a [theme](#themes) wants one. [Our buttons](#our-buttons-on-your-content) are on top of the content |

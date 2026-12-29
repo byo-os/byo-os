@@ -19,6 +19,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use byo::{Command, Prop};
+use byo_kit::activity::{self, Activity};
 use byo_kit::alert::Answer;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -206,6 +207,7 @@ impl Goal {
 struct Window {
     files: Vec<PathBuf>,
     at: usize,
+    doing: Activity,
     /// Counts files that were shown, so that none has objects of another.
     round: u64,
     document: Document,
@@ -492,6 +494,7 @@ impl Viewer {
         let window = Window {
             files,
             at,
+            doing: Activity::default(),
             round: 0,
             document: Document::default(),
             zoom: Zoom::Fit,
@@ -608,7 +611,9 @@ impl Viewer {
         window.zooming = None;
         window.scroll = (0.0, 0.0);
         let path = window.path().to_owned();
+        let mut doing = std::mem::take(&mut window.doing);
         self.page(|page| {
+            doing.show(&format!("w{n}"), activity::document(&path), page);
             let props = [
                 val("title", name_of(&path)),
                 val("path", path.to_string_lossy()),
@@ -620,6 +625,9 @@ impl Viewer {
                 &[val("x", "0"), val("y", "0")],
             );
         });
+        if let Some(window) = self.windows.get_mut(&n) {
+            window.doing = doing;
+        }
         self.draw(n);
     }
 
@@ -1172,11 +1180,12 @@ impl Viewer {
     fn close(&mut self, n: u64) {
         self.close_dialog(n);
         self.drop_kept(n);
-        self.windows.remove(&n);
+        let window = self.windows.remove(&n);
         if self.windows.is_empty() {
             self.settings.close(&self.out);
         }
         self.page(|page| {
+            window.map(|w| w.doing).unwrap_or_default().end(page);
             page.remove("menu", &format!("menu{n}"));
             page.remove("app-window", &format!("w{n}"));
         });

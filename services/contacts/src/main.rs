@@ -14,6 +14,7 @@ use std::time::Duration;
 
 use byo::{Command, Prop};
 use byo_kit::find::{rank, simplify};
+use byo_kit::findable::{Findable, Item};
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::props::{get, number};
 use byo_kit::undo::History;
@@ -42,6 +43,8 @@ struct Contacts {
     /// What others know about the address books
     told: BTreeMap<String, Vec<Prop>>,
     version: u64,
+    /// For `byo-search`
+    findable: Findable,
     history: History,
 }
 
@@ -141,6 +144,7 @@ fn birthday_in(day: Day, year: i16) -> Option<Date> {
 impl Contacts {
     fn new(out: SharedOut, store: Store) -> Self {
         Self {
+            findable: Findable::new(out.clone(), "Contacts", "byo-address-book"),
             out,
             store,
             told: BTreeMap::new(),
@@ -181,6 +185,8 @@ impl Contacts {
             em.patch("contacts", ALL, &version)
         });
         self.told = new;
+        self.findable
+            .set(self.store.all().into_iter().map(|(_, c)| item(c)));
     }
 
     fn contacts(&self, props: &[Prop]) -> Vec<Prop> {
@@ -414,6 +420,10 @@ impl Contacts {
                 props,
                 ..
             } => {
+                let target = targets.first().map(|t| &**t).unwrap_or_default();
+                if self.findable.answer(kind.as_str(), seq, target, &props) {
+                    return;
+                }
                 let is_ours = targets.iter().any(|t| t.rsplit(':').next() == Some(ALL));
                 let answer = match is_ours {
                     true => self.request(kind.as_str(), &props),
@@ -443,6 +453,26 @@ impl Contacts {
             }
             _ => {}
         }
+    }
+}
+
+/// Someone, for `byo-search`
+fn item(c: Contact) -> Item {
+    let entries = [&c.phones, &c.emails, &c.addresses, &c.urls]
+        .into_iter()
+        .flatten();
+    let mut text: Vec<&str> = vec![&c.nickname, &c.company, &c.department, &c.job];
+    text.extend(entries.map(|e| e.value.as_str()));
+    text.push(&c.notes);
+    text.retain(|t| !t.is_empty());
+    Item {
+        kind: "contact",
+        title: c.name.clone(),
+        people: c.email.clone(),
+        text: text.join("\n"),
+        uri: format!("byo-contacts:{}", encode(c.id.as_bytes())),
+        key: c.id,
+        date: None,
     }
 }
 

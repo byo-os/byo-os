@@ -4,8 +4,8 @@
 
 #[path = "../../panel/src/apart.rs"]
 mod apart;
+mod continuing;
 mod draw;
-mod handoff;
 mod home;
 mod icons;
 mod parts;
@@ -27,6 +27,7 @@ use std::time::{Duration, Instant};
 use byo::protocol::Command;
 use byo::tree::ObjectTree;
 use byo::{Prop, byo_write};
+use byo_kit::found::Hit;
 use byo_kit::keys::KeyStyle;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
@@ -43,7 +44,8 @@ use start::Start;
 use status::Status;
 use taskbar::Taskbar;
 
-const OBSERVED: [&str; 15] = [
+const OBSERVED: [&str; 17] = [
+    "continue-item",
     "appearance",
     "desktop-picture",
     "reserve",
@@ -51,6 +53,7 @@ const OBSERVED: [&str; 15] = [
     "window-manager",
     "space",
     "search",
+    "search-all",
     "system-menu",
     "console",
     "application",
@@ -98,6 +101,8 @@ enum Found {
     Window(String),
     /// A file, and what is in it around the words that were found
     File(PathBuf, String),
+    /// What an app has, or another device
+    Thing(Hit),
 }
 
 /// What is in the dock: an app that is kept there or runs, or windows of something that isn't installed.
@@ -189,7 +194,7 @@ struct Launcher {
     /// The same for the button with all apps
     is_all_hovered: bool,
     /// The same for the app that is on a phone
-    is_handoff_hovered: bool,
+    is_continuing_hovered: bool,
     /// The same for windows that are minimized
     hovered_mini: Option<usize>,
     /// Where something is held over the dock, and since when
@@ -219,7 +224,9 @@ struct Launcher {
     preview: Preview,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
+    things: Vec<Hit>,
     asked: Option<u64>,
+    asked_more: Option<u64>,
 }
 
 fn local(id: &str) -> &str {
@@ -259,7 +266,7 @@ impl Launcher {
             stack: None,
             hovered_stack: None,
             is_all_hovered: false,
-            is_handoff_hovered: false,
+            is_continuing_hovered: false,
             hovered_mini: None,
             held: None,
             carried: None,
@@ -278,7 +285,9 @@ impl Launcher {
             start: Start::default(),
             preview: Preview::default(),
             files_found: Vec::new(),
+            things: Vec::new(),
             asked: None,
+            asked_more: None,
             side: Parts::default(),
             often: Parts::default(),
             out,
@@ -542,7 +551,11 @@ impl Launcher {
         found.truncate(MOST - files.len().min(MOST / 2));
         let left = MOST - found.len();
         let found = found.into_iter().map(|(_, f)| f);
-        found.chain(files.into_iter().take(left)).collect()
+        let things = self.things.iter().cloned().map(Found::Thing);
+        found
+            .chain(files.into_iter().take(left))
+            .chain(things)
+            .collect()
     }
 
     fn open(&mut self, is_open: bool, seat: Option<&str>) {
@@ -931,14 +944,17 @@ impl Launcher {
 
     fn choose(&mut self, found: &Found, seat: Option<&str>) {
         if let Found::File(path, _) = found {
+            self.note_used(found);
             // That closes this, too.
             return self.open_found(path, seat);
         }
+        self.note_used(found);
         self.open(false, seat);
         match found {
             Found::App(id) => self.launch(local(id), None, false, seat),
             Found::Window(id) => self.tell_window("activate", id, seat),
             Found::File(..) => {}
+            Found::Thing(thing) => self.open_thing(thing, seat),
         }
     }
 
@@ -953,7 +969,7 @@ impl Launcher {
         if let Some(handled) = self.start_event(kind, view, props) {
             return handled;
         }
-        if self.status_event(kind, view, props) || self.handoff_event(kind, view, props) {
+        if self.status_event(kind, view, props) || self.continuing_event(kind, view, props) {
             return true;
         }
         if let (Some(app), "click") = (view.strip_prefix("pick-"), kind) {
@@ -1273,6 +1289,11 @@ impl Launcher {
                     kind, seq, props, ..
                 } if kind.as_str() == "search" => {
                     self.take_found(seq, &props);
+                }
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "more" => {
+                    self.take_more(seq, &props);
                 }
                 _ => {}
             }

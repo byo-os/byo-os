@@ -59,6 +59,7 @@ application/ogg=byo-player.desktop
 application/x-keepass2=byo-keyring.desktop
 text/calendar=byo-agenda.desktop
 x-scheme-handler/byo-calendar=byo-agenda.desktop
+x-scheme-handler/byo-chat=byo-chat.desktop
 text/vcard=byo-address-book.desktop
 text/x-vcard=byo-address-book.desktop
 x-scheme-handler/byo-contacts=byo-address-book.desktop

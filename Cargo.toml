@@ -2,6 +2,8 @@
 resolver = "2"
 exclude = ["third_party"]
 members = [
+    "services/folders/page",
+    "services/transfer/drops",
     "apps/agenda",
     "apps/browser",
     "apps/keyring",
@@ -30,11 +32,14 @@ members = [
     "apps/video-editor",
     "apps/about",
     "apps/color-meter",
+    "apps/trackpad",
     "services/pickers",
     "services/share",
     "services/shelf",
     "services/mail",
     "apps/mail",
+    "services/messages",
+    "apps/chat",
     "apps/reminders",
     "apps/forecast",
     "apps/stocks",
@@ -42,6 +47,8 @@ members = [
     "apps/feedback",
     "apps/remote-apps",
     "apps/remote-desktop",
+    "apps/backup",
+    "apps/devices",
     "apps/rules",
     "services/contacts",
     "services/permissions",
@@ -73,6 +80,10 @@ members = [
     "libs/conversion",
     "libs/feeds",
     "apps/reader",
+    "libs/link",
+    "libs/peers",
+    "services/devices",
+    "services/devices/server",
     "libs/pointers",
     "libs/rfb",
     "libs/remote-frames",
@@ -80,8 +91,14 @@ members = [
     "system/orchestrator",
     "services/apps",
     "services/assistant",
+    "services/backup",
     "services/archives",
+    "services/feeds",
     "services/remote",
+    "services/transfer",
+    "services/folders",
+    "services/reach",
+    "services/together",
     "services/remote/helper",
     "services/calendar",
     "services/weather",
@@ -125,6 +142,9 @@ byo = { path = "libs/byo" }
 byo-acp = { path = "libs/acp" }
 byo-kit = { path = "libs/kit" }
 byo-feeds = { path = "libs/feeds" }
+byo-buffer-feeds = { path = "services/feeds" }
+byo-link = { path = "libs/link" }
+byo-peers = { path = "libs/peers" }
 byo-pointers = { path = "libs/pointers" }
 byo-rfb = { path = "libs/rfb" }
 byo-remote-frames = { path = "libs/remote-frames" }
@@ -151,6 +171,10 @@ debug = false
 
 # Screens are compressed while someone waits for them.
 [profile.dev.package.byo-remote-frames]
+opt-level = 3
+
+# It converts what remote apps draw.
+[profile.dev.package.byo-buffer-feeds]
 opt-level = 3
 
 # It changes each picture of a camera.

@@ -4,7 +4,7 @@
 use std::path::{Path, PathBuf};
 
 use byo_kit::folders;
-use byo_kit::types::TEXT;
+use byo_kit::types::{FOLDER, TEXT};
 use byo_kit::uri;
 use serde::Deserialize;
 
@@ -59,6 +59,12 @@ pub enum Does {
     /// An app opens it, and knows nothing about sharing.
     Open(String),
     Mail,
+    /// A connected device or person, as `byo-transfer` wants it
+    Send(String),
+    /// `byo-transfer` makes a link for those without BYO/OS.
+    WebLink,
+    /// Keep a folder in common with other devices or people, with `byo-folders`
+    ShareFolder,
     Address(String),
     Command {
         words: Vec<String>,
@@ -105,6 +111,7 @@ impl Target {
                 [file] if file.kind() == "application/pdf" => true,
                 files => files.iter().all(|f| is_picture(&f.kinds)),
             },
+            Does::ShareFolder => matches!(&files[..], [file] if file.path.is_dir()),
             Does::Wallpaper => matches!(&files[..], [file] if is_picture(&file.kinds)),
             _ => content.fit(&self.types).is_any(),
         }
@@ -124,6 +131,18 @@ pub fn actions() -> Vec<Target> {
             "Copy Link",
             "sf:link fd:insert-link",
             Does::CopyLink,
+        ),
+        (
+            "share-folder",
+            "Share Folder…",
+            "sf:folder.badge.person.crop fd:folder-publicshare",
+            Does::ShareFolder,
+        ),
+        (
+            "web-link",
+            "Send with a Link…",
+            "sf:link.badge.plus fd:insert-link",
+            Does::WebLink,
         ),
         (
             "save",
@@ -148,7 +167,10 @@ pub fn actions() -> Vec<Target> {
         id: format!("do:{id}"),
         name: name.to_owned(),
         icon: icon.to_owned(),
-        types: Vec::new(),
+        types: match does {
+            Does::WebLink => strings(&["*/*", FOLDER, TEXT, LINK]),
+            _ => Vec::new(),
+        },
         is_off: false,
         does,
     });

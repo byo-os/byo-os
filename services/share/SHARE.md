@@ -82,7 +82,7 @@ domain `share` of the [settings](../settings/SETTINGS.md):
 | `recent-first` | `true` by default |
 
 IDs are `app:` with the ID of the app, `file:` with the name of a file with a target, `shortcut:` with the name of a shortcut, or one of
-`do:copy`, `do:copy-link`, `do:save`, `do:print` and `do:wallpaper`.
+`do:copy`, `do:copy-link`, `do:share-folder`, `do:web-link`, `do:save`, `do:print` and `do:wallpaper`.
 
 ## Apps that take something
 
@@ -114,6 +114,18 @@ should show it before it sends it anywhere. `byo-apps` keeps the event until the
 
 An app that has `x-scheme-handler/mailto` as well is the one for mail, and gets files with `paths`. It mustn't take files from
 `attach=` in a `mailto:` link, as any website can have one of those.
+
+## Connected devices
+
+Devices of one's own and people who are online are targets like apps, by `byo-transfer` (see [`TRANSFER.md`](../transfer/TRANSFER.md)). For a person, it goes to
+whichever of their devices is there.
+
+Devices in the same network that aren’t contacts are there, too: those with BYO/OS while they receive from anyone (`nearby-device` with `receiving`),
+and those with LocalSend (`localsend-device`), which say so. With `.find-nearby`, `byo-transfer` begins to look for these when a sheet opens.
+
+*Share Folder…* is there for one folder if another device is linked, and opens Devices, which asks with whom.
+
+*Send with a Link…* is for everyone else: `byo-transfer` makes a link that any browser can open, see there.
 
 ## Other apps, sites and commands
 

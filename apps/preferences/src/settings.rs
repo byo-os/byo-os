@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 132] = [
+const KEYS: [(&str, &str, &str); 141] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -71,6 +71,7 @@ const KEYS: [(&str, &str, &str); 132] = [
     ("wallpapers", "change", "day"),
     ("wallpapers", "dark", "false"),
     ("wallpapers", "per-screen", "false"),
+    ("devices", "one-pointer", "true"),
     ("display", "scale", "1"),
     ("display", "rendering", "mixed"),
     ("display", "hdr", "off"),
@@ -139,6 +140,8 @@ const KEYS: [(&str, &str, &str); 132] = [
     ("speech", "controls", "true"),
     ("files", "open-archives", "extract"),
     ("search", "content", "true"),
+    ("search", "devices", "false"),
+    ("search", "pause", "false"),
     ("lock", "after", "10"),
     ("lock", "sleep", "true"),
     ("passwords", "lock-after", "10"),
@@ -155,6 +158,12 @@ const KEYS: [(&str, &str, &str); 132] = [
     ("clipboard", "pictures", "true"),
     ("clipboard", "save", "false"),
     ("clipboard", "share-with-host", "true"),
+    ("together", "clipboard", "true"),
+    ("together", "notifications", "false"),
+    ("together", "players", "true"),
+    ("together", "continue", "true"),
+    ("together", "settings", "true"),
+    ("together", "printers", "true"),
 ];
 
 pub struct Settings {

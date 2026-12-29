@@ -22,6 +22,10 @@ A file with the same name is never replaced. The new one gets a number.
 
 Choose *View › Stacks* to group files by kind, date, size or tags. Double-click a stack to open or close it.
 
+## Send files to another device
+
+Right-click a file, and choose *Send to Device* and one of [your devices](help:sharing). If the device is offline, the file is sent as soon as both are online.
+
 ## Compress and extract
 
 - To compress files, select them, and choose *File › Compress*.

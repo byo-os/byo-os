@@ -126,6 +126,25 @@ impl Share {
                 self.hand(target, "launch", app, props_of(&given), &seat);
             }
             Does::Mail => self.mail(target, &given, &to, &seat),
+            Does::Send(to) => {
+                let mut props = props_of(&given);
+                props.push(val("to", to.as_str()));
+                self.hand(target, "send", "transfer:files", props, &seat);
+            }
+            Does::WebLink => self.hand(
+                target,
+                "web-link",
+                "transfer:files",
+                props_of(&given),
+                &seat,
+            ),
+            Does::ShareFolder => {
+                let path = content.files.first().and_then(|f| f.path.to_str());
+                // Devices asks with whom, and for what.
+                let path = byo_kit::uri::encode_part(path.unwrap_or_default());
+                let url = val("url", format!("byo-devices:share-folder?path={path}"));
+                self.hand(target, "open", "apps:opener", vec![url], &seat);
+            }
             Does::Address(template) => {
                 let url = val("url", target::address(template, &given));
                 self.hand(target, "open", "apps:opener", vec![url], &seat);

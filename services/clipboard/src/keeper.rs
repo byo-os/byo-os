@@ -115,6 +115,13 @@ struct Asked {
     is_inline: bool,
 }
 
+/// What was copied here before something of another device. It comes back when that is gone.
+struct Aside {
+    /// The object of the other device
+    of: String,
+    things: Vec<Thing>,
+}
+
 pub struct Keeper {
     out: SharedOut,
     client: String,
@@ -122,6 +129,9 @@ pub struct Keeper {
     copies: HashMap<String, Copy>,
     /// What we offer, by seat.
     kept: HashMap<String, Vec<Thing>>,
+    aside: HashMap<String, Aside>,
+    /// The `?keep` that aren't answered yet
+    keeping: Vec<u64>,
     asked: HashMap<u64, Asked>,
     next: u64,
     /// The objects around what comes next.
@@ -136,6 +146,8 @@ impl Keeper {
             client,
             copies: HashMap::new(),
             kept: HashMap::new(),
+            aside: HashMap::new(),
+            keeping: Vec::new(),
             asked: HashMap::new(),
             next: 0,
             parents: Vec::new(),
@@ -207,6 +219,10 @@ impl Keeper {
     /// Someone has copied something. What we have is old then.
     fn copied(&mut self, id: &str, props: &[Prop]) {
         let seat = prop(props, "seat").unwrap_or_default().to_owned();
+        if flag(props, "remote") {
+            return self.covered(id, seat);
+        }
+        self.aside.remove(&seat);
         self.asked.retain(|_, a| a.seat != seat);
         self.copies.remove(&seat);
         if let Some(old) = self.kept.remove(&seat) {
@@ -232,8 +248,45 @@ impl Keeper {
         }
     }
 
+    /// Something of another device is there now. It isn't asked for its data, as it only sends that if someone pastes it.
+    fn covered(&mut self, id: &str, seat: String) {
+        self.asked.retain(|_, a| a.seat != seat);
+        let copy = self.copies.remove(&seat).filter(|c| c.gone.is_none());
+        let kept = self.kept.remove(&seat);
+        if let Some(old) = &kept {
+            self.out.batch(|em| em.destroy("clipboard", &old[0].id));
+        }
+        let of = id.to_owned();
+        if let Some(things) = copy.map(|c| c.things).or(kept) {
+            self.aside.insert(seat, Aside { of, things });
+        } else if let Some(aside) = self.aside.get_mut(&seat) {
+            // It is there instead of an older one, also from another device.
+            aside.of = of;
+        }
+        self.answer_keeping();
+    }
+
+    /// `?keep`: something of another device is about to come. Get all of what was copied here first, as its app may take it
+    /// away then.
+    pub fn keep(&mut self, seq: u64) {
+        self.keeping.push(seq);
+        let copies = self.copies.iter().filter(|(_, c)| c.gone.is_none());
+        let seats: Vec<_> = copies.map(|(seat, _)| seat.clone()).collect();
+        seats.iter().for_each(|seat| self.ask_for_all(seat));
+        self.answer_keeping();
+    }
+
+    fn answer_keeping(&mut self) {
+        if self.asked.is_empty() {
+            for seq in std::mem::take(&mut self.keeping) {
+                self.out.batch(|em| em.response("keep", seq, &[]));
+            }
+        }
+    }
+
     /// Offer something in place of what was copied there last. Returns what the object is called.
     pub fn put(&mut self, seat: &str, forms: Vec<Form>) -> Option<String> {
+        self.aside.remove(seat);
         self.asked.retain(|_, a| a.seat != seat);
         self.copies.remove(seat);
         let data = |form: Form| match String::from_utf8(form.data) {
@@ -288,6 +341,15 @@ impl Keeper {
             return;
         };
         copy.is_leaving = true;
+        self.ask_for_all(seat);
+        self.offer_if_complete(seat);
+    }
+
+    /// Ask for what we don't have yet.
+    fn ask_for_all(&mut self, seat: &str) {
+        let Some(copy) = self.copies.get(seat) else {
+            return;
+        };
         let mut missing = Vec::new();
         for thing in &copy.things {
             for kind in thing.all_types() {
@@ -301,7 +363,6 @@ impl Keeper {
         for (thing, kind) in missing {
             self.ask(seat, &thing, &kind, false);
         }
-        self.offer_if_complete(seat)
     }
 
     fn pasted(&mut self, seq: u64, props: &[Prop]) {
@@ -337,7 +398,8 @@ impl Keeper {
         if let (Some(thing), Some(data)) = (thing, data) {
             thing.data.push((asked.kind, data));
         }
-        self.offer_if_complete(&asked.seat)
+        self.offer_if_complete(&asked.seat);
+        self.answer_keeping();
     }
 
     fn offer_if_complete(&mut self, seat: &str) {
@@ -353,7 +415,11 @@ impl Keeper {
         let Some(copy) = self.copies.remove(seat) else {
             return;
         };
-        let mut things = copy.things;
+        self.offer_things(seat, copy.things);
+    }
+
+    /// They aren't new, so others that have a copy already don't need another one.
+    fn offer_things(&mut self, seat: &str, mut things: Vec<Thing>) {
         // In the order in which they were offered, which is that of how good they are.
         for thing in &mut things {
             let types = std::mem::take(&mut thing.types);
@@ -372,7 +438,7 @@ impl Keeper {
             };
         }
         let mut props = things[0].props();
-        props.push(Prop::val("seat", seat.to_owned()));
+        props.extend([Prop::val("seat", seat.to_owned()), Prop::flag("again")]);
         self.out.batch(|em| {
             em.upsert_with("clipboard", &id, &props, |em| {
                 things[1..]
@@ -384,6 +450,11 @@ impl Keeper {
     }
 
     fn gone(&mut self, id: &str) {
+        let mut aside = self.aside.iter();
+        let back = aside.find(|(_, a)| a.of == id).map(|(s, _)| s.clone());
+        if let Some((seat, aside)) = back.and_then(|s| self.aside.remove_entry(&s)) {
+            return self.offer_things(&seat, aside.things);
+        }
         let is_it = |c: &&mut Copy| c.things[0].id == id;
         let mut copies = self.copies.iter_mut();
         let Some((seat, copy)) = copies.find(|(_, c)| is_it(c)) else {

@@ -10,6 +10,7 @@ Categories=Office;Network;Email;
 MimeType=x-scheme-handler/mailto;x-scheme-handler/byo-mail;
 StartupWMClass=org.byo.Mail
 X-BYO-Protocol=true
+X-BYO-Continue=org.byo.Mail.message;
 X-BYO-Share=*/*;text/plain;text/uri-list;
 OnlyShowIn=BYO;
 Actions=settings;

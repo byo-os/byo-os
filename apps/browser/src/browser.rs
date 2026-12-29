@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::component::{self, Installer};
+use byo_kit::findable::{self, Findable};
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -159,6 +160,9 @@ pub struct Browser {
     pub store: Store,
     crashes: Vec<Instant>,
     pub places: Places,
+    /// Bookmarks and history for `byo-search`, and when it was told last
+    findable: Findable,
+    offered: Option<Instant>,
     pub windows: Vec<(u64, Window)>,
     pub tabs: HashMap<u64, Tab>,
     next: u64,
@@ -234,6 +238,8 @@ impl Browser {
         settings.start(&out);
         let words = Words::new(out.clone(), client.clone());
         Self {
+            findable: Findable::new(out.clone(), "Browser", "byo-browser"),
+            offered: None,
             out,
             settings,
             client,
@@ -899,12 +905,14 @@ impl Browser {
 
     fn drop_window(&mut self, n: u64) {
         let is_private = self.at(n).is_some_and(|w| w.is_private);
+        let doing = self.window(n).map(|w| std::mem::take(&mut w.parts.doing));
         self.windows.retain(|(id, _)| *id != n);
         if self.windows.is_empty() {
             self.settings.close(&self.out);
         }
         self.page(|page| {
             page.remove("menu", &format!("bar-{n}"));
+            doing.unwrap_or_default().end(page);
             page.remove("app-window", &format!("w-{n}"));
         });
         if is_private && !self.windows.iter().any(|(_, w)| w.is_private) {
@@ -946,9 +954,51 @@ impl Browser {
         }
     }
 
+    /// Tell `byo-search` what can be found. Private windows leave nothing in `places`.
+    fn offer(&mut self) {
+        const MOST: usize = 1000;
+        self.offered = Some(Instant::now());
+        let marks = self.places.marks.iter().map(|m| findable::Item {
+            key: format!("m {}", m.url),
+            kind: "bookmark",
+            title: m.title.clone(),
+            text: m.url.clone(),
+            uri: m.url.clone(),
+            ..findable::Item::default()
+        });
+        let newest = self
+            .places
+            .newest(MOST)
+            .into_iter()
+            .filter(|p| !self.places.is_marked(&p.url));
+        let pages = newest.map(|p| findable::Item {
+            key: format!("h {}", p.url),
+            kind: "history",
+            title: if p.title.is_empty() {
+                p.url.clone()
+            } else {
+                p.title.clone()
+            },
+            date: Some(p.time),
+            text: p.url.clone(),
+            uri: p.url.clone(),
+            ..findable::Item::default()
+        });
+        // Longer ones aren't kept as they are, so they couldn't be opened.
+        let items: Vec<findable::Item> =
+            marks.chain(pages).filter(|i| i.uri.len() <= 200).collect();
+        self.findable.set(items);
+    }
+
     /// From time to time. Returns when to come back.
     pub fn tick(&mut self) -> Duration {
         self.wear();
+        if self
+            .offered
+            .is_none_or(|at| at.elapsed() >= Duration::from_secs(60))
+        {
+            self.offer();
+        }
         if std::mem::take(&mut self.is_changed) {
             self.keep();
         }
@@ -1182,6 +1232,7 @@ impl Browser {
             "history" => {}
             "forget" => {
                 self.places.forget_since(0);
+                self.offer();
                 self.draw_all();
             }
             "full" => {
@@ -2502,6 +2553,10 @@ impl Browser {
                 targets,
                 props,
             } => {
+                let target = targets.first().map(|t| &**t).unwrap_or_default();
+                if self.findable.answer(kind.as_str(), seq, target, &props) {
+                    return;
+                }
                 let target = targets
                     .first()
                     .map(|t| t.rsplit(':').next().unwrap_or_default().to_owned())

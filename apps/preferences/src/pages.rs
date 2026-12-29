@@ -1,6 +1,7 @@
 //! Which pages there are, which of them are inside others, and finding single settings on them.
 
 use byo_kit::find::rank;
+use byo_kit::findable::Item;
 
 use crate::parts::app_icon;
 use crate::{components, devices, home, privacy, programs, speech};
@@ -65,8 +66,20 @@ pub const SCREEN_KEYS: &str = "screen-keys";
 const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
+/// Pages for `byo-search`
+pub fn findable() -> impl Iterator<Item = Item> {
+    PAGES.iter().map(|page| Item {
+        key: page.name.into(),
+        kind: "setting",
+        title: page.title.into(),
+        text: page.words.into(),
+        uri: format!("byo-settings:{}", page.name),
+        ..Item::default()
+    })
+}
+
 #[rustfmt::skip]
-pub static PAGES: [Info; 38] = [
+pub static PAGES: [Info; 39] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
     page("", WORKSPACE, "Desktop and Dock", "sf:menubar.dock.rectangle fd:user-desktop", "wallpaper windows menu bar"),
     inside(WORKSPACE, "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
@@ -102,6 +115,8 @@ pub static PAGES: [Info; 38] = [
     inside(GENERAL, "users", "Users", "sf:person.2.fill fd:system-users", "accounts name picture avatar"),
     inside(GENERAL, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
     inside(GENERAL, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
+    inside(GENERAL, "together", "Other Devices", "sf:laptopcomputer.and.iphone fd:computer-laptop fd:computer",
+        "sync share clipboard notifications continue settings themes printers media phone laptop"),
     inside(GENERAL, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
     inside(GENERAL, "writing", "Writing Tools", "sf:text.badge.checkmark fd:tools-check-spelling",
         "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"),
@@ -244,7 +259,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 135] = [
+pub static SETTINGS: [Setting; 145] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -349,6 +364,7 @@ pub static SETTINGS: [Setting; 135] = [
     ("sound", "input-device", "Input device", "microphone sound"),
     ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"),
     ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement identify number spaces separate shared together"),
+    ("display", "neighbors-r", "One Keyboard and Pointer for All Devices", "mouse trackpad share control laptop computer next to edge arrangement"),
     ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
     ("display", "display-hdr-r", "High dynamic range", "hdr brighter than white xdr edr wide gamut colors videos"),
@@ -357,8 +373,17 @@ pub static SETTINGS: [Setting; 135] = [
     ("power", "bright", "Brightness", "screen display light"),
     ("apps", "default-web-r", "Default web browser", "websites internet"),
     ("apps", "default-mail-r", "Default email app", "for mail"),
+    ("together", "together-clipboard-r", "Shared Clipboard", "copy paste other devices"),
+    ("together", "together-notifications-r", "Show notifications on my other devices", "phone laptop allow"),
+    ("together", "together-players-r", "Media controls", "music video play pause other devices"),
+    ("together", "together-continue-r", "Continue on Other Devices", "go on dock apps windows"),
+    ("together", "together-settings-r", "Settings and themes", "sync same wallpaper look other devices"),
+    ("together", "together-printers-r", "Printers", "share print other devices"),
     ("files", "archives-r", "Opening archives", "an archive zip extract"),
     ("files", "content-r", "Search file contents", "look into files content index"),
+    ("files", "search-devices-r", "Search your other devices", "files on laptop phone"),
+    ("files", "search-pause-r", "Pause indexing", "stop index battery"),
+    ("files", "search-index-r", "Index", "rebuild search missing results"),
     ("capture", "capture-save-r", "Save screenshots to", "where screenshots go folder clipboard"),
     ("capture", "capture-pointer-r", "Show pointer in screenshots", "on mouse cursor"),
     ("capture", "capture-thumbnail-r", "Show floating thumbnail", "small picture after a screenshot preview"),

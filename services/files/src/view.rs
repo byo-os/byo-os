@@ -5,7 +5,8 @@
 mod drawing;
 mod keys;
 
-use std::collections::HashSet;
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -239,9 +240,21 @@ fn special_name(path: &Path) -> Option<&'static str> {
     }
 }
 
+thread_local! {
+    /// What sources call their places, such as the name of a computer whose place has an ID in it
+    static NAMES: RefCell<HashMap<PathBuf, String>> = RefCell::default();
+}
+
+pub fn set_names(names: HashMap<PathBuf, String>) {
+    NAMES.set(names);
+}
+
 /// What to call a folder
 pub fn name_of(path: &Path) -> String {
-    special_name(path).map_or_else(|| place::name_of(path), str::to_owned)
+    let special = special_name(path).map(str::to_owned);
+    special
+        .or_else(|| NAMES.with_borrow(|names| names.get(path).cloned()))
+        .unwrap_or_else(|| place::name_of(path))
 }
 
 fn has_command(props: &[Prop]) -> bool {
@@ -310,6 +323,8 @@ pub enum Act {
     ExtractTo(Vec<PathBuf>),
     /// Have people choose who gets these files.
     Share(Vec<PathBuf>),
+    /// Send them to the device with this ID.
+    Send(String, Vec<PathBuf>),
     /// Show what was in a file before, or what has changed in a folder.
     Versions(PathBuf),
     /// Answer a question of a source, or don't.

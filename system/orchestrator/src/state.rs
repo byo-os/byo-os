@@ -499,6 +499,24 @@ impl ObjectTree {
         self.is_in(id, |o| o.props.contains_key("only-people"))
     }
 
+    /// Whether someone at another device can press what is only for people, as somebody here has allowed them to make changes:
+    /// there is an `elevation` for their seat that hasn't ended. Nothing with `only-people=here` is for them.
+    pub fn is_open_to(&self, seat: &str, id: &QualifiedId, now: u64) -> bool {
+        let text = |o: &Object, name: &str| match o.props.get(name) {
+            Some(PropValue::Str(value)) => Some(value.to_string()),
+            _ => None,
+        };
+        if self.is_in(id, |o| text(o, "only-people").as_deref() == Some("here")) {
+            return false;
+        }
+        self.objects.values().any(|o| {
+            let until = || text(o, "until")?.parse::<u64>().ok();
+            matches!(&o.kind, Kind::Type(kind) if kind == "elevation")
+                && text(o, "seat").as_deref() == Some(seat)
+                && until().is_some_and(|until| now < until)
+        })
+    }
+
     fn is_in(&self, id: &QualifiedId, what: impl Fn(&Object) -> bool) -> bool {
         let mut next = Some(id);
         while let Some(object) = next.and_then(|id| self.objects.get(id)) {

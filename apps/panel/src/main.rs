@@ -39,7 +39,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 28] = [
+const OBSERVED: [&str; 29] = [
+    "device-use",
     "reserve",
     "status-area",
     "screen",
@@ -344,6 +345,9 @@ impl<W: Write> Panel<W> {
                 _ => {}
             }
         }
+        // Someone uses another of their devices, which shows them, too.
+        let uses = self.tree.objects_of_type("device-use");
+        let is_elsewhere = uses.iter().any(|u| is(u, "elsewhere"));
         for command in &objects {
             if let Command::Upsert { kind, id, props } = command {
                 self.number(id);
@@ -352,7 +356,10 @@ impl<W: Write> Panel<W> {
                 if kind != "notification" || self.is_unused {
                     continue;
                 }
-                if is_urgent || !self.controls.is_quiet {
+                if props.iter().any(|p| p.key() == "quiet") {
+                    continue;
+                }
+                if is_urgent || !(self.controls.is_quiet || is_elsewhere) {
                     self.popups.insert(id.to_string(), Popup::default());
                 } else if props.iter().any(|p| p.key() == "transient") {
                     // Those are only for the moment, and nothing else would end them.
@@ -733,7 +740,11 @@ impl<W: Write> Panel<W> {
         let seat = prop(props, "seat").map(str::to_owned);
         let orders = if let Some(key) = view.strip_prefix("key-") {
             if matches!(key, "play-pause" | "next" | "previous") {
-                let players = self.all("media-player");
+                let mut players = self.all("media-player");
+                // Those of other devices only if there is nothing here
+                if players.iter().any(|p| text(p, "from-device").is_empty()) {
+                    players.retain(|p| text(p, "from-device").is_empty());
+                }
                 let playing = players.iter().rfind(|p| text(p, "status") == "playing");
                 let player = playing.or(players.last()).map(|p| p.id.clone());
                 if let Some(player) = player {

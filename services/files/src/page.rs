@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::types::{self, FOLDER};
 
+use crate::devices::Devices;
 use crate::folder::Entry;
 use crate::origin::Question;
 use crate::place;
@@ -26,6 +27,8 @@ pub struct Icons {
     pub questions: Vec<Question>,
     /// Which files are different from the last commit
     pub versions: Versions,
+    /// Where files can be sent to
+    pub devices: Devices,
 }
 
 /// What is worth a look at small size.
@@ -41,6 +44,7 @@ impl Icons {
             sources,
             questions: Vec::new(),
             versions: Versions::default(),
+            devices: Devices::default(),
         }
     }
 

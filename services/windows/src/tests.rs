@@ -1104,6 +1104,15 @@ fn windows_snap_where_they_are_dropped() {
     let out = t.pointer("pointerup", "app_-a-root", 440, 80);
     has(&out, "-view snap-picker");
     assert_eq!(mode(&t), "right-third");
+    // What was shown goes away, also if the window hasn't moved at all.
+    t.open("b", "width=400 height=300 x=300 y=30");
+    t.send(".move app:b seat=c:s");
+    has(
+        &t.pointer("pointermove", "app_-b-root", 500, 40),
+        "+view snap-picker",
+    );
+    let out = t.pointer("pointerup", "app_-b-root", 500, 40);
+    has(&out, "-view snap-picker");
 }
 
 #[test]
@@ -1349,9 +1358,13 @@ fn windows_with_sheets_can_be_moved() {
     assert!(!out.contains(".capture"), "{out}");
     let out = press(&mut t, 120);
     has(&out, "handled=true");
-    has(&out, ".capture app_-a-root");
-    t.pointer("pointermove", "app_-a-root", 150, 120);
-    t.pointer("pointermove", "app_-a-root", 160, 130);
+    // It may be meant for a button there, so it doesn't move right away.
+    t.pointer("pointermove", "app_-a-root", 151, 120);
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    has(
+        &t.pointer("pointermove", "app_-a-root", 160, 130),
+        ".capture app_-a-root",
+    );
     assert_eq!((t.at("a"), t.at("b")), ((110.0, 110.0), (260.0, 154.0)));
     t.pointer("pointerup", "app_-a-root", 160, 130);
     // The sheet stays in the middle while someone drags an edge.
@@ -2260,6 +2273,13 @@ fn sheets_that_are_windows() {
     );
     has(&out, "content=Notes");
     t.send("-app-window d");
+    // A question that isn't about a window, too
+    let out = t.open(
+        "e",
+        "width=300 height=200 title=Sure heading fixed app-id=org.notes",
+    );
+    has(&out, "content=Notes");
+    t.send("-app-window e");
     // All of them are parts of the first one.
     t.send(".show-windows windows:manager seat=c:s");
     let shown = ["a", "b", "c"].map(|w| t.0.is_picked_from(&format!("app:{w}")));

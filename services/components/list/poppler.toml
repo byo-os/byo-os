@@ -1,0 +1,16 @@
+name = "Poppler"
+to = "search in PDFs"
+why = "It gets the text out of them."
+from = "poppler.freedesktop.org"
+license = "GPL 2 or 3"
+used-by = ["Search"]
+programs = ["pdftotext"]
+
+[packages]
+apt = "poppler-utils"
+dnf = "poppler-utils"
+pacman = "poppler"
+zypper = "poppler-tools"
+apk = "poppler-utils"
+brew = "poppler"
+nix = "poppler-utils"

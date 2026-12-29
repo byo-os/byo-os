@@ -344,6 +344,33 @@ fn searching_for_files() {
 }
 
 #[test]
+fn searching_for_everything() {
+    let mut t = start();
+    t.send(
+        "+search search:files +search-all search:everything +opener apps:opener !activate 0 key",
+    );
+    has(
+        &t.send("!input 0 query value=al"),
+        "?search 0 search:everything text=al limit=40 for=launcher",
+    );
+    let out = t.send(
+        r#".search 0 more=7 results='{"kind":"text","title":"b.txt","path":"/x/b.txt"}\n{"kind":"mail","title":"Alps","detail":"Ana","uri":"a:mail/1","app":"a"}'"#,
+    );
+    has(&out, "content=b.txt");
+    has(&out, "content=Alps");
+    has(&out, "content=Mail");
+    has(&out, "?more 0 search:everything token=7");
+    let out = t.send(
+        r#".more 0 results='{"kind":"text","title":"c","place":"remote://l/c","label":"Laptop"}'"#,
+    );
+    has(&out, "content=\"Other Devices\"");
+    let at = t.launcher.found().len() - 2;
+    let out = t.send(&format!("!click 0 result-{at} seat=c:s"));
+    has(&out, ".used search:everything uri=a:mail/1 text=al");
+    has(&out, "?launch 0 apps:a url=a:mail/1");
+}
+
+#[test]
 fn minimized_windows_in_the_dock() {
     let mut t = start();
     let out = t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One");

@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use byo::{Prop, byo_write};
+use byo_kit::found::{self, Hit};
 use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, place_in};
@@ -14,6 +15,11 @@ use crate::{Found, Launcher, draw, text, write};
 
 /// How long something is held over a folder until that opens
 const HOLD: Duration = Duration::from_millis(600);
+
+/// How many of each kind there are besides files
+const EACH: usize = 3;
+/// And of all kinds
+const MOST_THINGS: usize = 12;
 
 /// The longest list of files, in bytes
 const MOST: u64 = 1 << 20;
@@ -89,17 +95,27 @@ impl Launcher {
     /// Ask for files that fit what someone types. They come later.
     pub fn find_files(&mut self) {
         let text = self.query.trim().to_owned();
+        self.asked_more = None;
         if text.chars().count() < 2 {
             self.asked = None;
+            self.things.clear();
             return self.files_found.clear();
         }
-        let search = self.tree.objects_of_type("search").pop();
+        // Everything, or only files if there isn't that
+        let search = self.tree.objects_of_type("search-all").pop();
+        let is_all = search.is_some();
+        let search = search.or_else(|| self.tree.objects_of_type("search").pop());
         let Some(search) = search.map(|s| s.id.clone()) else {
             return;
         };
         let seq = self.seq("search");
         self.asked = Some(seq);
-        let props = [val("text", text), val("limit", "8"), val("for", "launcher")];
+        let limit = if is_all { "40" } else { "8" };
+        let props = [
+            val("text", text),
+            val("limit", limit),
+            val("for", "launcher"),
+        ];
         self.out
             .batch(|em| em.request("search", seq, &search, &props));
     }
@@ -108,10 +124,85 @@ impl Launcher {
         if self.asked != Some(seq) {
             return;
         }
+        self.things.clear();
+        if get(props, "paths").is_none() {
+            self.files_found.clear();
+            return self.add_things(props);
+        }
         let mut snippets = get(props, "snippets").unwrap_or_default().split('\n');
         let paths = get(props, "paths").unwrap_or_default().lines();
         let paths = paths.map(|p| (p.into(), snippets.next().unwrap_or_default().to_owned()));
         self.files_found = paths.collect();
+    }
+
+    pub fn take_more(&mut self, seq: u64, props: &[Prop]) {
+        if self.asked_more.take_if(|s| *s == seq).is_some() {
+            self.add_things(props);
+        }
+    }
+
+    /// Those of a kind are together, and new ones come after them, so little moves below the pointer.
+    fn add_things(&mut self, props: &[Prop]) {
+        for thing in found::read(props) {
+            let is_file = !thing.path.is_empty();
+            if is_file {
+                let path = PathBuf::from(&thing.path);
+                if self.files_found.iter().all(|(p, _)| *p != path) {
+                    self.files_found.push((path, thing.snippet));
+                }
+                continue;
+            }
+            let of_kind = self
+                .things
+                .iter()
+                .filter(|t| t.order() == thing.order())
+                .count();
+            if of_kind < EACH && self.things.len() < MOST_THINGS && !self.things.contains(&thing) {
+                self.things.push(thing);
+            }
+        }
+        self.things.sort_by_key(Hit::order);
+        let search = self
+            .tree
+            .objects_of_type("search-all")
+            .pop()
+            .map(|s| s.id.clone());
+        if let (Some(token), Some(search)) = (found::more(props), search) {
+            let seq = self.seq("more");
+            self.asked_more = Some(seq);
+            (self.out).batch(|em| em.request("more", seq, &search, &[val("token", token)]));
+        }
+    }
+
+    /// What someone chooses comes first the next time.
+    pub fn note_used(&self, found: &Found) {
+        let props = match found {
+            Found::File(path, _) => vec![
+                val("path", path.to_string_lossy()),
+                val("text", self.query.trim()),
+            ],
+            Found::Thing(thing) => thing.used(self.query.trim()),
+            _ => return,
+        };
+        if let Some(search) = self.tree.objects_of_type("search-all").pop() {
+            self.out.batch(|em| em.message("used", &search.id, &props));
+        }
+    }
+
+    pub fn open_thing(&mut self, thing: &Hit, seat: Option<&str>) {
+        if !thing.place.is_empty() {
+            return self.open_file(Path::new(&thing.place), seat, None);
+        }
+        // Only the app that it is from gets the address, as anyone could have one that others open.
+        let Some(app) = self.app(&thing.app).map(|a| a.id.clone()) else {
+            return;
+        };
+        let seq = self.seq("launch");
+        let mut props = vec![val("url", thing.uri.as_str())];
+        props.extend(self.pressed.as_ref().map(|from| val("from", from.as_str())));
+        props.extend(self.asked_here());
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out.batch(|em| em.request("launch", seq, &app, &props));
     }
 
     /// All that one can do with the computer. Whoever has that menu does it, too, so it is the same everywhere.

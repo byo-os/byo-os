@@ -1,6 +1,7 @@
 //! What windows look like, and the tabs in them.
 
 use byo::Prop;
+use byo_kit::activity;
 use byo_kit::alert::Alert;
 use byo_kit::formats::count;
 use byo_kit::out::{flag, val};
@@ -137,6 +138,11 @@ fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
     };
     // Its icon is only there while the file is.
     let path = document.path.as_ref().filter(|_| !document.is_gone);
+    let doing = path.map(|p| activity::document(p)).unwrap_or_default();
+    window
+        .shown
+        .doing
+        .show(&format!("w{}", tab.window), doing, page);
     let path = path.map_or(String::new(), |p| p.to_string_lossy().into_owned());
     let title = vec![
         val("title", format!("{}{note}", document.name)),

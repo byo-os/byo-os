@@ -53,7 +53,7 @@ rules = ["allow claim app-window,document-title,floating-panel,window-sample", "
 name = "files"
 command = "cargo run -p byo-files"
 rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search,file-source?*", "allow observe file-mount,file-progress"]
-profile = "versions"
+profile = ["versions", "send"]
 
 # What Git, Jujutsu and Mercurial know about files, for byo-files and others
 [[process]]
@@ -67,19 +67,64 @@ name = "archives"
 command = "cargo run -p byo-archives"
 profile = "file-source"
 
+# Messages between people and in groups, for Chat
+[[process]]
+name = "messages"
+command = "cargo run -p byo-messages"
+profile = ["peers", "device-mail"]
+rules = ["allow make messages,conversation", "allow observe linked-group,group-member,transfer", "allow ask transfers?send-for,accept"]
+
+# Connections with one's other devices, and those of friends and family
+[[process]]
+name = "devices"
+command = "cargo run -p byo-devices --bin byo-devices"
+profile = "device-links"
+
 # Apps and files of other computers, over SSH
 [[process]]
 name = "remote"
 command = "cargo run -p byo-remote"
-profile = "file-source"
+profile = ["file-source", "peers"]
 rules = ["allow make remote,remote-computer,remote-app"]
+
+# Lets linked devices sign in on this computer, if that was allowed
+[[process]]
+name = "remote-shell"
+command = "cargo run -p byo-remote --bin byo-remote-shell"
+profile = "peers"
+
+# Sends files, texts and links to connected devices, and receives them
+[[process]]
+name = "transfer"
+command = "cargo run -p byo-transfer"
+rules = ["allow make transfers,transfer,web-link,localsend-device", "allow observe linked-device,linked-person,link-account,nearby-device,network", "allow ask link?pass,serve,grants,grant,web-drop"]
+
+# Folders that are shared with connected devices, or kept on several
+[[process]]
+name = "folders"
+command = "cargo run -p byo-folders"
+profile = "file-source"
+rules = ["allow make folders,shared-folder", "allow observe linked-device,linked-person,link-account,group-member,network", "allow ask link?pass,serve,used"]
 
 # Lets other computers see and control this screen, if someone here allows it
 [[process]]
 name = "remote-host"
 command = "cargo run -p byo-remote-host --"
 args = ["--share"]
-profile = ["screens", "input"]
+profile = ["screens", "input", "peers"]
+rules = ["allow make screen-host,incoming-screen"]
+
+# Other devices as a trackpad, one keyboard and pointer for several of them, and sound that plays there
+[[process]]
+name = "reach"
+command = "cargo run -p byo-reach --"
+profile = ["input", "reach", "peers"]
+
+# What several devices of one person have in common: the clipboard, notifications, what plays, settings and printers
+[[process]]
+name = "together"
+command = "cargo run -p byo-together"
+profile = "together"
 
 [[process]]
 name = "icons"
@@ -95,7 +140,7 @@ rules = ["allow claim thumbnail,file-preview"]
 [[process]]
 name = "media"
 command = "cargo run -p byo-media"
-rules = ["allow claim media-view"]
+rules = ["allow claim media-view", "allow observe sound-link,audio-device"]
 
 # Asks people whether an app may do something
 [[process]]
@@ -107,6 +152,7 @@ profile = "permissions"
 [[process]]
 name = "contacts"
 command = "cargo run -p byo-contacts"
+profile = "search-source"
 
 # What was copied, also after an app has ended
 [[process]]
@@ -119,18 +165,19 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "pickers"
 command = "cargo run -p byo-pickers"
-rules = ["allow claim color-*,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
+rules = ["allow claim color-*,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color", "allow observe shared-printer", "allow ask together?print"]
 
 # Gets, keeps and sends mail. The passwords for that are with the others.
 [[process]]
 name = "mail"
 command = "cargo run -p byo-mail"
-profile = "passwords"
+profile = ["passwords", "search-source"]
 
 # Giving files, links and texts to other apps and people
 [[process]]
 name = "share"
 command = "cargo run -p byo-share"
+profile = "send"
 rules = ["allow claim share", "allow start *", "allow ask application?share", "allow ask contacts?complete"]
 
 # Websites in apps
@@ -229,15 +276,23 @@ command = "cargo run -p byo-apps"
 profile = "launcher"
 rules = ["allow make app-icon"]
 
+# Backs up files to disks and other devices, and stores those of others
+[[process]]
+name = "backup"
+command = "cargo run -p byo-backup"
+profile = ["file-source", "backup"]
+
 # Finds files, by their names and by what is in them
 [[process]]
 name = "search"
 command = "cargo run -p byo-search"
+profile = "search"
 
 # What is in calendars. It reminds of that, too.
 [[process]]
 name = "calendar"
 command = "cargo run -p byo-calendar"
+profile = "search-source"
 
 # What the weather will be like. It asks nobody before someone has allowed it.
 [[process]]
@@ -289,7 +344,7 @@ rules = ["allow make orientation-sensor"]
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
-rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens"]
+rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens", "allow observe device-use"]
 profile = ["hardware", "calendar", "weather"]
 
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
@@ -309,7 +364,7 @@ command = "cargo run -p byo-desktop"
 name = "commands"
 command = "cargo run -p byo-commands"
 # Someone chooses something there, also “Paste”.
-rules = ["allow event menu-item!activate"]
+rules = ["allow event menu-item!activate", "allow ask search-all?*"]
 
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]
@@ -317,7 +372,7 @@ name = "launcher"
 command = "cargo run -p byo-launcher"
 profile = "previews"
 # The clock and the tray icons are at the end of its taskbar.
-rules = ["allow make status-area"]
+rules = ["allow make status-area", "allow observe continue-item", "allow event continue-item!activate", "allow ask search,search-all?*"]
 
 # Apps launched at startup
 # [[process]]
@@ -333,7 +388,7 @@ profile = "console"
 # Settings has pages for that.
 [[match]]
 process = "app-byo-preferences*"
-profile = "hardware"
+profile = ["hardware", "search-source", "search-settings"]
 
 # The app for calendars
 [[match]]
@@ -374,4 +429,4 @@ profile = "passwords"
 # The browser fills them in, when someone wants it to. It also has the menus for the text of pages.
 [[match]]
 process = "app-byo-browser*"
-profile = ["passwords", "writing-tools", "dictation"]
+profile = ["passwords", "writing-tools", "dictation", "search-source"]

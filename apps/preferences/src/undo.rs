@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 145] = [
+const LABELS: [(&str, &str); 154] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -305,6 +305,8 @@ const LABELS: [(&str, &str); 145] = [
     ("speech-controls", "Speech Controls"),
     ("files-open-archives", "Opening Archives"),
     ("search-content", "Search"),
+    ("search-devices", "Search on Other Devices"),
+    ("search-pause", "Pause Indexing"),
     ("lock-after", "Lock Time"),
     ("lock-sleep", "Lock Before Sleep"),
     ("passwords-lock-after", "Password Lock Time"),
@@ -321,6 +323,13 @@ const LABELS: [(&str, &str); 145] = [
     ("clipboard-pictures", "Clipboard History"),
     ("clipboard-save", "Clipboard History"),
     ("clipboard-share-with-host", "Clipboard Sharing"),
+    ("devices-one-pointer", "Keyboard and Pointer"),
+    ("together-clipboard", "Shared Clipboard"),
+    ("together-notifications", "Notifications on Other Devices"),
+    ("together-players", "Media on Other Devices"),
+    ("together-continue", "Continue on Other Devices"),
+    ("together-settings", "Shared Settings"),
+    ("together-printers", "Shared Printers"),
     // Those of `typing.rs` and `writing.rs`
     ("input-sources", "Languages"),
     ("input-predictions", "Suggestions"),

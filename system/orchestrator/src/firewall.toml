@@ -3,7 +3,7 @@
 
 [sets]
 # Those who have one say what is typed.
-devices = "ime,keyboard,pointer,seat"
+devices = "ime,keyboard,pointer,seat,screen-edge"
 typing = "keydown,keyup,textinput,composition"
 pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pinch,drag*,drop"
 # What ends up on the screen, or in a field
@@ -24,7 +24,8 @@ decisions = "permission,permission-choice,permission-question,rules-question,app
 rules = [
   "allow make    *",
   # `on-top` isn't a type, but an `order` that is higher than that of anything else.
-  "deny  make    @devices,lock,font-library,on-top,@decisions",
+  # `all-keys` isn't a type either, but that flag, and `always` of a `shortcut`.
+  "deny  make    @devices,lock,font-library,on-top,all-keys,@decisions",
   "allow claim   *.*",
   "allow handle  *.*?*",
   "allow observe *",
@@ -42,6 +43,9 @@ rules = [
   # Only the compositor has screens. More of them, and what is on one, are for `screens`.
   "deny  make    screen,virtual-screen,screen-copy",
   "deny  ask     screen?add,remove",
+  # Other devices could be controlled with these, or their microphones used, see services/reach/REACH.md.
+  "deny  make    reach,reach-device,remote-control,sound-link,screen-neighbor",
+  "deny  observe reach-device,remote-control,sound-link,screen-neighbor",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
@@ -54,9 +58,13 @@ rules = [
   "deny  event   menu-item!activate",
   # Keys that work everywhere, such as for locking the screen, are pressed by people.
   "deny  event   shortcut!*",
+  "deny  event   screen-edge!*",
   "allow ask     *?*",
+  # A text on the lock screen, where people trust what they read
+  "deny  ask     locker?note",
   # Only once someone has chosen the app
   "deny  ask     application?share",
+  "deny  ask     reach,remote-control,sound-link?*",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
   # Nobody pastes, deletes or saves something in what others have open.
@@ -75,8 +83,10 @@ rules = [
   "deny  ask     status-area?*",
   # Where the next window of any app comes from, and on which screen it is
   "deny  ask     window-manager?opens",
-  # Answers have parts of files.
-  "deny  ask     search?*",
+  # Mail, contacts and what is in files. `search-source` is for those who have something to find.
+  "deny  make    search,search-all,search-index,search-source",
+  "deny  observe search-source,search-index",
+  "deny  ask     search,search-all,search-index,search-source?*",
   # Where someone will be, and with whom
   "deny  ask     calendars,calendar,reminder-list?*",
   # Which places matter to someone. Those who show the weather also have servers asked for it.
@@ -141,14 +151,53 @@ rules = [
   "deny  make    remote,remote-computer,remote-app",
   "deny  observe remote,remote-computer,remote-app",
   "deny  ask     remote,remote-computer,remote-app?*",
+  # Own devices, other people, what they may do here, and screens that go to other devices or come from them
+  "deny  make    link,mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation",
+  "deny  observe mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation",
+  "deny  ask     link-account,linked-device,linked-person,linked-group,link?*",
+  "deny  ask     screen-host?*",
+  # What goes to other devices, and which folders they get. Whoever asks for it could give them any file.
+  "deny  make    transfers,transfer,web-link,localsend-device,folders,shared-folder",
+  "deny  observe transfers,transfer,web-link,localsend-device,folders,shared-folder",
+  "deny  ask     transfers,folders?*",
+  # What people write to each other
+  "deny  make    messages,conversation",
+  "deny  observe messages,conversation",
+  "deny  ask     messages?*",
+  # What own devices have in common, see services/together/TOGETHER.md. An `activity` says what someone does in an app.
+  "deny  make    shared-*,device-use,continue-item,together",
+  "deny  observe shared-*,device-use,continue-item,activity",
+  "deny  event   continue-item!*",
+  "deny  ask     shared-*,together?*",
+  "deny  ask     application?continue",
+  # Which files someone has, where their backups are, and the password of those
+  "deny  make    backup,backup-place,backup-rule,backup-offer",
+  "deny  observe backup,backup-place,backup-rule,backup-offer",
+  "deny  ask     backup?*",
+]
+
+# Makes the clipboard, notifications and so on of own devices appear on this one
+[profile.together]
+rules = [
+  "allow make    shared-*,device-use,continue-item,together",
+  "allow observe activity,linked-device,linked-person,remote-computer,network",
+  "allow ask     link?pass,grants",
+  "allow ask     seat?idle,active",
+  "allow ask     clipboard-history?keep",
+  "allow ask     application?continue",
+  "allow ask     remote-computer?launch",
 ]
 
 # Input methods, keyboards on the screen, and remote control
 [profile.input]
 rules = [
   "allow make    @devices",
+  "allow make    all-keys",
   "allow event   *!@typing,@pointing,focus,blur",
   "allow ask     @devices,@shown?*",
+  # The pointers of other people are only moved by whoever has made them.
+  "deny  ask     pointer?*",
+  "allow ask     pointer?* to compositor",
   # That is for `screen`. If something has both profiles, `screen` has to come later.
   "deny  ask     *?screenshot,picture",
   "allow ask     *?@focus",
@@ -177,6 +226,30 @@ rules = ["allow ask screen?add,remove"]
 [profile.previews]
 rules = ["allow ask view?picture"]
 
+# Controls other devices and is controlled by them, and has sound go there, together with `input`
+[profile.reach]
+rules = [
+  "allow make    reach,reach-device,sound-link,screen-neighbor",
+  "allow observe network,remote-control",
+  "allow handle  remote-control?*",
+  "allow ask     *?pass,serve to devices",
+]
+
+# Is the trackpad and keyboard of another device
+[profile.trackpad]
+rules = [
+  "allow make    remote-control",
+  "allow observe reach-device",
+  "allow ask     remote-control?*",
+]
+
+# Shows which devices are next to the screens and where sound goes, and changes that
+[profile.reach-settings]
+rules = [
+  "allow observe reach-device,screen-neighbor,sound-link",
+  "allow ask     reach,sound-link?*",
+]
+
 # Shows the pixels around the pointer
 [profile.color-meter]
 rules = ["allow ask capture-tool?pixels"]
@@ -189,9 +262,27 @@ rules = [
   "allow set     *",
   "allow event   app!*",
   "allow ask     system-menu?*",
-  "allow ask     search?*",
+  "allow ask     search,search-all?*",
   "allow ask     window-manager?opens",
 ]
+
+# Finds what is in files and apps, also on one's own other devices
+[profile.search]
+rules = [
+  "allow make    search,search-all,search-index",
+  "allow observe search-source,linked-device",
+  "allow ask     search-source?changes,find",
+  "allow ask     seat?idle,active",
+  "allow ask     link?pass,serve",
+]
+
+# Has something that can be found
+[profile.search-source]
+rules = ["allow make search-source"]
+
+# Shows how far the index is, and makes a new one
+[profile.search-settings]
+rules = ["allow observe search-index", "allow ask search-index?*"]
 
 # Changes the volume, networks and so on
 [profile.hardware]
@@ -276,6 +367,10 @@ rules = ["allow ask contacts?complete,birthdays,photo"]
 [profile.mail]
 rules = ["allow observe mail,mail-account,mail-folder", "allow ask mail,mail-account,mail-folder?*"]
 
+# Shows messages and sends them
+[profile.chat]
+rules = ["allow observe messages,conversation", "allow ask messages?*"]
+
 # Asks people what apps may do, and shows and changes that
 [profile.permissions]
 rules = [
@@ -322,7 +417,176 @@ rules = ["allow make file-source,file-mount,file-progress"]
 
 # Connects to other computers, and opens their apps
 [profile.computers]
-rules = ["allow observe remote,remote-computer,remote-app", "allow ask remote,remote-computer,remote-app?*"]
+rules = ["allow observe remote,remote-computer,remote-app,linked-device", "allow ask remote,remote-computer,remote-app?*"]
+
+# Has something that own devices or others can use, and uses that of others
+[profile.peers]
+rules = ["allow ask *?pass,serve,grants to devices", "allow observe linked-device"]
+
+# `byo-devices` itself
+[profile.device-links]
+rules = [
+  "allow make    link,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,elevation,mail-item",
+  "allow observe network",
+  "allow start   byo-devices-pipe",
+  "allow ask     locker?note",
+]
+
+# Sealed messages for devices that may be off, for `byo-messages`
+[profile.device-mail]
+rules = ["allow observe mail-item,link-account,linked-person", "allow ask *?post,mail,mail-done to devices"]
+
+# Shows connected devices, and decides what they may do
+[profile.devices]
+rules = [
+  "allow observe link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device",
+  "allow ask     link-account,linked-device,linked-person,linked-group,link?*",
+  "allow ask     backup?add",
+]
+
+# Sends what people have chosen to connected devices
+[profile.send]
+rules = ["allow observe linked-device,linked-person,nearby-device,localsend-device,transfer", "allow ask transfers?send,web-link,find-nearby"]
+
+# Shows shared folders and transfers, and changes who gets them
+[profile.shared-folders]
+rules = ["allow observe transfers,transfer,web-link,folders,shared-folder", "allow ask transfers,folders?*", "deny ask transfers?send-for,accept"]
+
+# Backs up files, and stores backups of others
+[profile.backup]
+rules = [
+  "allow make    backup,backup-place,backup-rule,backup-offer",
+  "allow observe link-account,linked-device,linked-person,network",
+  "allow ask     *?pass,serve,seal,unseal to devices",
+]
+
+# Shows backups, restores files, and sees the password
+[profile.backups]
+rules = [
+  "allow observe backup,backup-place,backup-rule,backup-offer,linked-device,linked-person",
+  "allow ask     backup?*",
+]
+
+# What another device of the same person may do here, with one profile for each thing that people allow it. Only
+# `byo-together` of that device is behind it, but it is another computer, so all else isn't possible.
+[profile.peer-nothing]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+]
+
+[profile.peer-clipboard]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe shared-clipboard",
+  "allow ask     shared-clipboard?age,paste,part",
+]
+
+[profile.peer-notifications]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe notification,action,device-use",
+  "allow event   notification!activate,close",
+  "allow event   action!activate",
+]
+
+[profile.peer-media]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe media-player",
+  "allow event   media-player!play,pause,play-pause,stop,next,previous,seek,set-volume",
+]
+
+[profile.peer-continue]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe shared-activity",
+  "allow ask     shared-activity?continue",
+]
+
+[profile.peer-settings]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe shared-settings",
+  "allow ask     shared-settings?changes,part",
+]
+
+[profile.peer-print]
+rules = [
+  "deny  make    *",
+  "deny  claim   *",
+  "deny  handle  *?*",
+  "deny  observe *",
+  "deny  tap     *!*",
+  "deny  event   *!*",
+  "deny  ask     *?*",
+  "deny  start   *",
+  "deny  end     *",
+  "deny  set     *",
+  "allow observe printer,shared-printing",
+  "allow ask     shared-printing?print-begin,print-part,print-end,print-cancel",
+]
+
+# Shows screens of other computers, and this one on theirs
+[profile.remote-desktop]
+rules = [
+  "allow observe linked-device,remote-computer,screen-host,incoming-screen",
+  "allow ask     remote-computer?reach",
+  "allow ask     screen-host?show,hide",
+]
 
 # Apps of other computers, which are here as `byo-remote-run`, see services/remote/REMOTE.md. They are nobody's to trust,
 # so it is said what they may, and all else isn't possible. Paths in what they say are already those of their own computer
@@ -346,7 +610,10 @@ rules = [
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,character-view",
   "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
-  "allow observe appearance,theme,key-bindings,opener",
+  # `byo-remote-run` makes these itself, with its own memory. Paths and names of memory that the app says are left out before.
+  "allow make    buffer",
+  # How large the screen is, and what the toolkits of Wayland and X11 apps should look like
+  "allow observe appearance,theme,key-bindings,opener,screen,display,toolkit-theme",
   # People are asked, as for all other apps.
   "usual make    notification,shortcut",
   "usual observe clipboard",
@@ -398,6 +665,13 @@ note = "It can read all of your mail and send mail in your name."
 question = "use your mail"
 icon = "sf:envelope fd:mail-unread"
 covers = ["observe mail,mail-account,mail-folder", "ask mail,mail-account,mail-folder?*"]
+
+[permission.chat]
+label = "Messages"
+note = "It can read all of your messages and send messages in your name."
+question = "use your messages"
+icon = "sf:bubble.left.and.bubble.right fd:user-available"
+covers = ["observe messages,conversation", "ask messages?*"]
 
 [permission.reminders]
 label = "Reminders"
@@ -533,6 +807,10 @@ process = "app-byo-clipboard-history*"
 profile = "clipboard-history"
 
 [[match]]
+process = "app-byo-chat*"
+profile = "chat"
+
+[[match]]
 process = "app-byo-mailbox*"
 profile = ["mail", "people", "writing-tools"]
 
@@ -553,8 +831,24 @@ process = "app-byo-color-meter*"
 profile = "color-meter"
 
 [[match]]
+process = "app-byo-trackpad*"
+profile = "trackpad"
+
+[[match]]
 process = "app-byo-remote-apps*"
 profile = "computers"
+
+[[match]]
+process = "app-byo-remote-desktop*"
+profile = ["peers", "remote-desktop"]
+
+[[match]]
+process = "app-byo-backup-browser*"
+profile = "backups"
+
+[[match]]
+process = "app-byo-device-center*"
+profile = ["devices", "people", "shared-folders"]
 
 [[match]]
 process = "app-remote_*"
@@ -562,4 +856,33 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers"]
+profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings"]
+
+# What other devices make here. Without a profile for its feature, one of them can do nothing at all.
+[[match]]
+process = "app-peer-*"
+profile = "peer-nothing"
+
+[[match]]
+process = "app-peer-clipboard_*"
+profile = "peer-clipboard"
+
+[[match]]
+process = "app-peer-notifications_*"
+profile = "peer-notifications"
+
+[[match]]
+process = "app-peer-media_*"
+profile = "peer-media"
+
+[[match]]
+process = "app-peer-continue_*"
+profile = "peer-continue"
+
+[[match]]
+process = "app-peer-settings_*"
+profile = "peer-settings"
+
+[[match]]
+process = "app-peer-print_*"
+profile = "peer-print"

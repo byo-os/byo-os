@@ -28,7 +28,7 @@ type Item = (&'static str, &'static str, &'static str);
 const SOON: Duration = Duration::from_secs(5);
 
 /// Files that are selected. Those that begin with a star are there with Alt, for the one before them.
-const FILES: [Item; 21] = [
+const FILES: [Item; 22] = [
     ("open", "Open", "Enter"),
     ("tab", "Open in New Tab", "Ctrl+Enter"),
     ("with", "Open With", ""),
@@ -43,6 +43,7 @@ const FILES: [Item; 21] = [
     ("compress", "Compress", ""),
     ("*compress-tar", "Compress as tar.gz", ""),
     ("share", "Share…", ""),
+    ("send", "Send to Device", ""),
     ("", "", ""),
     ("rename", "Rename", "F2"),
     ("trash", "Move to Trash", "Delete"),
@@ -369,7 +370,7 @@ impl View {
         }
         let id = |part: &str| format!("{}-say{part}", self.prefix);
         let root = place::root_of(&question.place).unwrap_or(question.place.clone());
-        let title = format!("Unlock “{}”", shorten(&place::name_of(&root), 40));
+        let title = format!("Unlock “{}”", shorten(&crate::view::name_of(&root), 40));
         let height = 134 + 40 * fields.len();
         let mut window = vec![
             val("title", &*title),
@@ -774,6 +775,11 @@ impl View {
             }
             "extract" => told.push(Told::Run(Job::Extract(selected, None))),
             "share" if self.can_share() => told.push(act(Act::Share(selected))),
+            _ if name.starts_with("send-") => {
+                if let Some(device) = name.strip_prefix("send-").filter(|_| self.can_share()) {
+                    told.push(act(Act::Send(device.to_owned(), selected)));
+                }
+            }
             "extract-to" => told.push(act(Act::ExtractTo(selected))),
             "versions" if selected.len() == 1 => {
                 told.extend(selected.into_iter().map(|p| act(Act::Versions(p))));
@@ -1000,6 +1006,9 @@ impl View {
                 }
                 let is_on = match *name {
                     "with" if !is_file => continue,
+                    "send" if page.icons.devices.others().is_empty() || !self.can_share() => {
+                        continue;
+                    }
                     "tab" if !self.settings.has_tabs || self.folders_chosen().is_empty() => {
                         continue;
                     }
@@ -1067,6 +1076,18 @@ impl View {
                         let props = [val("label", "No Apps Available"), flag("disabled")];
                         page.put("menu-item", &id, &props);
                     }),
+                    "send" => {
+                        let others = page.icons.devices.others().into_iter();
+                        let others: Vec<_> = others
+                            .map(|(id, n)| (id.to_owned(), n.to_owned()))
+                            .collect();
+                        page.put_with("menu-item", &id, &props, |page| {
+                            for (device, name) in others {
+                                let id = format!("{}-do-send-{device}", self.prefix);
+                                page.put("menu-item", &id, &[val("label", name)]);
+                            }
+                        });
+                    }
                     _ => page.put("menu-item", &id, &props),
                 }
             }

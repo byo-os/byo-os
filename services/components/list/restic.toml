@@ -1,0 +1,25 @@
+name = "restic"
+to = "back up files"
+why = "It encrypts and stores what has changed. It only runs during a backup."
+from = "restic.net"
+license = "BSD 2-Clause"
+size = "13 MB"
+used-by = ["Backups"]
+programs = ["restic"]
+# Many systems have versions that can't use other devices, so the download is of one that can. It has to be that in restic.sh.
+there = "restic-0.20.0/restic"
+# Also those of before
+files = ["restic-*"]
+
+[download]
+script = "restic"
+systems = ["linux x86_64", "linux aarch64", "macos x86_64", "macos aarch64"]
+
+[packages]
+apt = "restic"
+dnf = "restic"
+pacman = "restic"
+zypper = "restic"
+apk = "restic"
+brew = "restic"
+nix = "restic"

@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::RequestKind;
 use byo::screens::{Screen, Screens};
-use byo::tree::ObjectTree;
+use byo::tree::{ObjectState, ObjectTree};
 use byo::{Command, Prop};
 use byo_kit::device;
 use byo_kit::find::simplify;
@@ -33,7 +33,16 @@ use crate::sheet::{Item, Offer, Sheet, Stage, key_of, step};
 use crate::target::{Does, Target};
 
 /// Of others. Who has copied something is only there to know when ours isn't what would be pasted any more.
-const OBSERVED: [&str; 4] = ["application", "contacts", "clipboard", "screen"];
+const OBSERVED: [&str; 8] = [
+    "application",
+    "contacts",
+    "clipboard",
+    "screen",
+    "linked-device",
+    "linked-person",
+    "nearby-device",
+    "localsend-device",
+];
 
 /// The domain of the settings, and what is in it
 const DOMAIN: &str = "share";
@@ -248,7 +257,96 @@ impl Share {
             }
         }));
         all.extend(self.shortcuts.iter().cloned());
+        all.extend(self.linked());
         all
+    }
+
+    /// Connected devices of one's own, and other people with one, as long as they can be reached
+    fn linked(&self) -> Vec<Target> {
+        let mut all = Vec::new();
+        let mut people = Vec::new();
+        for device in self.tree.objects_of_type("linked-device") {
+            let mut services = text(device, "services").split([',', ' ', '\n']);
+            let can_send = services.any(|s| s == "send");
+            if is(device, "this") || text(device, "state") != "online" || !can_send {
+                continue;
+            }
+            let (id, name, icon) = match text(device, "person") {
+                "" => {
+                    let icon = match text(device, "kind") {
+                        "phone" => "sf:iphone fd:phone",
+                        "tablet" => "sf:ipad fd:tablet",
+                        "laptop" => "sf:laptopcomputer fd:computer-laptop",
+                        _ => "sf:desktopcomputer fd:computer",
+                    };
+                    (
+                        format!("device:{}", local(&device.id)),
+                        text(device, "name"),
+                        icon,
+                    )
+                }
+                person => {
+                    let known = self.tree.objects_of_type("linked-person").into_iter();
+                    let mut known = known.filter(|p| local(&p.id) == local(person));
+                    let Some(known) = known.next().filter(|p| !people.contains(&p.id)) else {
+                        continue;
+                    };
+                    people.push(known.id.clone());
+                    let id = format!("person:{}", local(person));
+                    (
+                        id,
+                        text(known, "name"),
+                        "sf:person.crop.circle fd:avatar-default",
+                    )
+                }
+            };
+            all.push(Target {
+                id: format!("send:{id}"),
+                name: byo_kit::out::clean(name, 60),
+                icon: icon.to_owned(),
+                types: ["*/*", FOLDER, byo_kit::types::TEXT, LINK]
+                    .map(str::to_owned)
+                    .to_vec(),
+                is_off: false,
+                does: Does::Send(id),
+            });
+        }
+        all.extend(self.nearby());
+        all
+    }
+
+    /// Those in the same network that aren't contacts: with BYO/OS while they receive from anyone, or with LocalSend
+    fn nearby(&self) -> Vec<Target> {
+        let ours = self.tree.objects_of_type("nearby-device").into_iter();
+        let ours = ours.filter(|d| is(d, "receiving"));
+        let others = self.tree.objects_of_type("localsend-device");
+        let all = ours
+            .map(|d| (d, ""))
+            .chain(others.into_iter().map(|d| (d, "LocalSend")));
+        let target = |(device, more): (&ObjectState, &str)| {
+            let icon = match text(device, "kind") {
+                "phone" => "sf:iphone fd:phone",
+                "tablet" => "sf:ipad fd:tablet",
+                _ => "sf:desktopcomputer fd:computer",
+            };
+            let name = byo_kit::out::clean(text(device, "name"), 60);
+            let more = match more {
+                "" => "Nearby",
+                _ if is(device, "unencrypted") => "LocalSend, Not Encrypted",
+                more => more,
+            };
+            Target {
+                id: format!("send:{}", device.id),
+                name: format!("{name} ({more})"),
+                icon: icon.to_owned(),
+                types: ["*/*", FOLDER, byo_kit::types::TEXT, LINK]
+                    .map(str::to_owned)
+                    .to_vec(),
+                is_off: false,
+                does: Does::Send(device.id.clone()),
+            }
+        };
+        all.map(target).collect()
     }
 
     /// The app of ours that writes mail, which gets files and all else as it is
@@ -305,6 +403,11 @@ impl Share {
         let content = &sheet.content;
         let mut targets = self.targets();
         let mut actions = target::actions();
+        // Without another device, there is nobody to share a folder with.
+        let mut devices = self.tree.objects_of_type("linked-device").into_iter();
+        if !devices.any(|d| !is(d, "this")) {
+            actions.retain(|t| t.does != Does::ShareFolder);
+        }
         // An app has no use for what is its own.
         let others: Vec<_> = targets
             .iter()
@@ -383,6 +486,11 @@ impl Share {
         let anchor = get(&sheet.props, "anchor").map(|a| whole(a, object));
         let is_panel = sheet.parent.is_none();
         let kinds = is_other.then(|| kinds(&sheet.content));
+        if is_new {
+            // `byo-transfer` only looks for others in the network while someone wants to send something.
+            self.out
+                .batch(|em| em.message("find-nearby", "transfer:files", &[] as &[Prop]));
+        }
         self.sheets.insert(number, sheet);
         for props in kinds.unwrap_or_default() {
             self.ask("apps", "apps:opener", &[props], Ask::Openers(number));
@@ -836,7 +944,8 @@ impl Share {
             }
             Ask::Taken(name) => {
                 if let Some(error) = get(props, "error") {
-                    self.failed(&format!("Couldn’t share with “{name}”"), error);
+                    let why = get(props, "text").unwrap_or(error);
+                    self.failed(&format!("Couldn’t share with “{name}”"), why);
                 }
             }
         }
@@ -897,7 +1006,15 @@ impl Share {
                         | Command::Destroy { kind, .. } => kind,
                         _ => return false,
                     };
-                    matches!(&**kind, "application" | "contacts")
+                    matches!(
+                        &**kind,
+                        "application"
+                            | "contacts"
+                            | "linked-device"
+                            | "linked-person"
+                            | "nearby-device"
+                            | "localsend-device"
+                    )
                 };
                 let has_changed = commands.iter().any(is_ours);
                 self.tree.apply(&commands, str::to_owned, |_, _| ());

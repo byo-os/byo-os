@@ -54,7 +54,10 @@ and apps that are kept in the dock aren't there. The apps are still in the menu.
 With a phone next to a monitor, the dock has the app that is in front on the phone at its end, before minimized windows, folders and
 the trash. There is a line before it, and a small phone at the corner of its icon. Choosing it brings that window here, with
 `.to-screen <window> to=<screen>`. The taskbar has it before the folders, and the icons on the desktop after the last one, where it opens
-like the others. If the phone shows its home screen, there is none. See [`handoff.rs`](src/handoff.rs).
+like the others. If the phone shows its home screen, there is none. See [`continuing.rs`](src/continuing.rs).
+
+Without a phone, the same place has what someone does on another computer of theirs, a `continue-item` of [`byo-together`](../../services/together/TOGETHER.md).
+Choosing it sends `!activate` to that.
 
 Apps that only have windows on the phone aren't in the dock, unless they are kept there, and have no dot then.
 

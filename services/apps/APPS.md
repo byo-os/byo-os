@@ -27,6 +27,7 @@ something is installed, the objects change.
 | `console`      | A flag: what it writes [can be shown](#consoles)                         |
 | `windows`      | Windows without its `app-id`, which processes of it have, such as in Wine |
 | `shares`       | The MIME types that people can [share](../share/SHARE.md) with it        |
+| `continues`    | What of [other devices](../together/TOGETHER.md#continuing-on-another-device) it can go on with |
 | `hidden`       | A flag: launchers shouldn't show it. It can open something, though       |
 
 ## Starting one
@@ -95,6 +96,7 @@ An app that was made for BYO/OS says which it is, and gets events then:
 | `!open 0 main paths="…" url=…`        | Open these, with one path per line                        |
 | `!action 0 main name=new`             | One of the actions in its `.desktop` file                 |
 | `!share 0 main text=… url=… paths="…" title=… to=…` | Someone [shares](../share/SHARE.md#apps-that-take-something) this with it. Only what is there is in it |
+| `!continue 0 main type=… state=… url=… title=…` | Go on with something from [another device](../together/TOGETHER.md#continuing-on-another-device). `handled=false` if that isn’t possible |
 | `!run 0 main command=… folder=…`      | Only for `byo-terminal`: run this in a new window         |
 | `!quit 0 main`                        | End, or ask first if something isn't saved                |
 
@@ -221,6 +223,9 @@ X-BYO-Protocol=true
 With `X-BYO-Share=text/plain;text/uri-list;image/*`, people can share that with it, and it gets `!share`. If it
 doesn't run, it is started, and gets it as soon as it has its `app` object. Only
 [`byo-share`](../share/SHARE.md) may ask us for that, with `?share`.
+
+With `X-BYO-Continue=org.notes.note`, it gets `!continue` in the same way, if someone goes on with an `activity` of that type from another device. Only
+[`byo-together`](../together/TOGETHER.md) may ask us for that, with `?continue`.
 
 `X-BYO-Web=true` says that it was made from a website. It is only used to open something if there is no other app for that, or someone has
 chosen it.

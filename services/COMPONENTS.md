@@ -10,6 +10,7 @@ to get it: `byo_kit::component`.
 | QEMU | [`byo-machines`](../apps/machines/MACHINES.md) | a package, and another one for `qemu-img` on some systems |
 | Podman | [`byo-containers`](../apps/containers/CONTAINERS.md), if there is no other engine | a package |
 | UDisks | [`byo-disk-utility`](../apps/disk-utility/DISK-UTILITY.md) on Linux | a package |
+| restic | [`byo-backup`](backup/BACKUP.md) | a download for Linux and macOS, or a package |
 | ffmpeg | `byo-video-editor`, `byo-capture` for videos, `byo-audio-recorder` for other formats than WAV, `byo-camera` for videos | a package |
 | Git, Jujutsu, Mercurial | [`byo-versions`](versions/VERSIONS.md), whichever a folder is made with | a package |
 | man | [`byo-help`](../apps/help/HELP-APP.md) for manual pages | macOS and most Linux systems have it. Otherwise, a package |
@@ -21,6 +22,7 @@ to get it: `byo_kit::component`.
 | Dictionaries to look up words | [`byo-dictionary`](dictionary/DICTIONARY.md). `byo-lexicon` offers them | downloads, one for each |
 | Dictionaries for spelling | the text daemon. [`byo-preferences`](../system/compositor/INPUT.md#spelling) offers them | downloads, one for each language |
 | libarchive | [`byo-archives`](archives/ARCHIVES.md) for RAR and CAB | macOS and most Linux systems have it. It only says that it is missing |
+| OpenSSH Server | [`byo-remote-shell`](remote/REMOTE.md#linked-devices) | a package |
 | firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
 | Fonts of themes, such as Roboto for “Paper” and Go for “Cupertino Pinstripe” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
 | Xwayland | `byo-wayland` on Linux, for X11 apps | a package |

@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::tree::{ObjectState, PropValue};
 use byo_kit::out::{flag, val};
+use byo_kit::props::get;
 
 use super::Apps;
 
@@ -36,7 +37,7 @@ pub struct Wish {
     pub action: Option<String>,
     /// Paths and URLs
     pub items: Vec<String>,
-    /// What someone shares with it, as in `!share`
+    /// What someone shares with it, as in `!share`, or goes on with, as in `!continue`
     pub share: Vec<Prop>,
     /// A new window, if there is one already
     pub is_new: bool,
@@ -294,7 +295,13 @@ impl Apps {
             }
         }
         wish.token = self.tell_origin(&wish);
-        let can_share = !app.shares.is_empty();
+        let can_share = match wish.kind.as_str() {
+            "continue" => {
+                let kind = get(&wish.share, "type");
+                app.continues.iter().any(|k| Some(k.as_str()) == kind)
+            }
+            _ => !app.shares.is_empty(),
+        };
         if let Some(action) = &wish.action
             && !app.actions.iter().any(|a| a.id == *action)
         {
@@ -424,7 +431,10 @@ impl Apps {
         let mut props = Vec::new();
         let kind = if !wish.share.is_empty() {
             props.extend(wish.share.iter().cloned());
-            "share"
+            match wish.kind.as_str() {
+                "continue" => "continue",
+                _ => "share",
+            }
         } else if !wish.items.is_empty() {
             let (urls, paths): (Vec<_>, Vec<_>) = wish.items.iter().partition(|i| is_url(i));
             if !paths.is_empty() {

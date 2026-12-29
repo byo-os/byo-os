@@ -7,7 +7,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
 use crate::start::{Style, draw as start};
-use crate::{Does, Found, Item, Launcher, Object, handoff, is, local, text};
+use crate::{Does, Found, Item, Launcher, Object, continuing, is, local, text};
 
 const ICON: &str = "w-11 h-11 rounded-lg";
 
@@ -394,14 +394,14 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
             });
         }));
     }
-    if let Some(name) = launcher.handoff_name() {
-        parts.push(line("handoff-line", how, is_bare));
-        parts.push(slot(handoff::VIEW, Slot::Other, how, |id, page| {
+    if let Some(name) = launcher.continuing_name() {
+        parts.push(line("continuing-line", how, is_bare));
+        parts.push(slot(continuing::VIEW, Slot::Other, how, |id, page| {
             let events = "click, pointerenter, pointerleave";
             let props = [val("class", how.item()), val("events", events)];
             page.put_with("view", id, &props, |page| {
-                launcher.draw_handoff(id, 44.0, "rounded-lg", page);
-                let has_tip = launcher.is_handoff_hovered && !is_carrying;
+                launcher.draw_continuing(id, 44.0, "rounded-lg", page);
+                let has_tip = launcher.is_continuing_hovered && !is_carrying;
                 tip(id, &name, has_tip, how, page);
             });
         }));
@@ -891,6 +891,7 @@ pub fn tip_in(id: &str, name: &str, class: &str, page: &mut Page) {
 pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
     let mut parts = Vec::new();
     let mut had_files = false;
+    let mut heading = "";
     for (i, found) in found.iter().enumerate() {
         let (name, more) = match found {
             Found::App(id) => {
@@ -915,12 +916,24 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 };
                 (file_name(path), more)
             }
+            Found::Thing(thing) => (thing.title.clone(), thing.more()),
         };
         if matches!(found, Found::File(..)) && !std::mem::replace(&mut had_files, true) {
             parts.push(Part::new("view", "result-files", |id, page| {
                 page.view(id, "w-full shrink-0 px-3 pt-3 pb-1", |page| {
                     let class = "text-xs font-semibold text-fg-muted";
                     page.text("result-files-t", "Files", class);
+                });
+            }));
+        }
+        if let Found::Thing(thing) = found
+            && std::mem::replace(&mut heading, thing.heading()) != thing.heading()
+        {
+            let name = format!("result-kind-{}", thing.order());
+            parts.push(Part::new("view", name, |id, page| {
+                page.view(id, "w-full shrink-0 px-3 pt-3 pb-1", |page| {
+                    let class = "text-xs font-semibold text-fg-muted";
+                    page.text(&format!("{id}-t"), thing.heading(), class);
                 });
             }));
         }
@@ -949,6 +962,16 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                     Found::File(path, _) => {
                         let props = [val("path", path.to_string_lossy()), val("size", "36")];
                         page.put("file-icon", &icon_id, &props);
+                    }
+                    Found::Thing(thing) => {
+                        page.view(
+                            &format!("{icon_id}-box"),
+                            "w-9 h-9 shrink-0 items-center justify-center",
+                            |page| {
+                                let props = [val("name", thing.icon()), val("size", "24")];
+                                page.put("icon", &icon_id, &props);
+                            },
+                        );
                     }
                 }
                 let class = "flex-col flex-1 min-w-0 overflow-clip";

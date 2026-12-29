@@ -1,6 +1,9 @@
 //! What the window looks like.
 
+use std::path::Path;
+
 use byo::Prop;
+use byo_kit::activity;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::share;
@@ -153,6 +156,14 @@ pub fn all(player: &mut Player, page: &mut Page) {
     side(player, page);
     let menus = menus(player);
     player.menus.update_in("menu", "bar", menus, page);
+    let doing = match player.files.get(player.at) {
+        Some(file) if file.contains("://") => {
+            vec![val("url", file.as_str()), val("title", name_of(file))]
+        }
+        Some(file) => activity::document(Path::new(file)),
+        None => Vec::new(),
+    };
+    player.doing.show("w", doing, page);
 }
 
 /// Give the media daemon the props that are different now.

@@ -88,6 +88,7 @@ struct Player {
     /// Which parts there are in front of the video on a phone: the toolbar, and what is there without a file
     top: (bool, bool),
     has_list: bool,
+    doing: byo_kit::activity::Activity,
     /// The one in the list that a menu is about
     asked: usize,
     range: (usize, usize),
@@ -158,6 +159,7 @@ impl Player {
             is_phone: false,
             top: (false, false),
             has_list: false,
+            doing: Default::default(),
             asked: 0,
             range: (0, 0),
             media: Vec::new(),
@@ -273,7 +275,9 @@ impl Player {
         self.settings.close(&self.out);
         self.is_open = false;
         self.files.clear();
+        let mut doing = std::mem::take(&mut self.doing);
         self.page(|page| {
+            doing.end(page);
             page.remove("media-player", "player");
             page.remove("menu", "bar");
             page.remove("app-window", "w");

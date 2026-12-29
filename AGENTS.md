@@ -716,7 +716,7 @@ what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.
-`byo-compositor --screens 2` opens two windows. `virtual-screen` and `screen-copy` give the picture of one to a program, and `--headless` has only those. In Rust, use `byo::screens`. See
+`byo-compositor --screens 2` opens two windows. `virtual-screen` and `screen-copy` give the picture of one to a program (the latter also `of` a view), and `--headless` has only those. In Rust, use `byo::screens`. See
 [`system/compositor/SCREENS.md`](system/compositor/SCREENS.md).
 
 ### Relief
@@ -895,6 +895,12 @@ the profile `contacts` or `people` may ask. The app is `byo-address-book`. See
 `byo-mail` gets, keeps and sends mail with IMAP and SMTP, also offline, and answers only programs with the profile `mail`. The
 app is `byo-mailbox`, which shows HTML in an `untrusted` `web-view`. See [`services/mail/MAIL.md`](services/mail/MAIL.md).
 
+### Messages
+
+`byo-messages` keeps messages between people and in groups, and brings them to the devices of everyone through `byo-devices`, also to those that are off.
+It answers only programs with the profile `chat`. The app is `byo-chat`, which has no messages itself. What others write is only data. See
+[`services/messages/MESSAGES.md`](services/messages/MESSAGES.md).
+
 ### Help
 
 `byo-help` shows our pages of help, which are Markdown files (`apps/<app>/HELP.md`, and `apps/help/pages` for everything else), and the manual
@@ -914,6 +920,9 @@ selected in a list, `empty::Empty` is a page with nothing in it, and `find::simp
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
 checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
+
+`libs/link` (`byo-link`) has the accounts, pairing, grants and groups of connected devices, without a network, a clock or files, see
+[`LINK.md`](libs/link/LINK.md). Nothing else should decide who may do what. `libs/peers` (`byo-peers`, see [`API.md`](libs/peers/API.md)) is for services that talk to other devices.
 
 ### Small apps
 
@@ -969,6 +978,12 @@ program. What containers write, and what their labels say, is only data. See
 `byo-disk-utility` mounts, checks, erases, partitions and copies disks, with UDisks or `diskutil`. Whatever changes a disk goes
 through `guard.rs`, which says what may be done, and finds the disk again right before. See
 [`apps/disk-utility/DISK-UTILITY.md`](apps/disk-utility/DISK-UTILITY.md).
+
+### Backups
+
+`byo-backup` backs up files with the program restic to disks, folders and other devices, and stores backups of others with `byo-store`, which has a process for
+each offer. Files as they were are places such as `backup:/disk/…`. The app is `byo-backup-browser` (Backups). Passwords never go into arguments, the environment
+or logs. See [`services/backup/BACKUP.md`](services/backup/BACKUP.md).
 
 ### Agents
 
@@ -1027,8 +1042,9 @@ which pages belong to them. See
 
 ### Search
 
-`byo-search` finds files by name and content (from the index of LocalSearch, if it is there), with
-`?search 0 search:files text=…`. See [`services/search/SEARCH.md`](services/search/SEARCH.md).
+`byo-search` has an index of the names and contents of files, and finds them with `?search 0 search:files text=…`. `?search 0 search:everything` also finds
+what apps have. Those say so with a `search-source` (`byo_kit::findable`), and are asked for `?changes`. Never have one for passwords, what was copied, or private
+windows. Files are read in a process that can't do anything else. See [`services/search/SEARCH.md`](services/search/SEARCH.md).
 
 ### Who may do what
 
@@ -1133,6 +1149,12 @@ FILES.md and [`services/archives/ARCHIVES.md`](services/archives/ARCHIVES.md).
 window for that, too, and Files shows the rest. It runs these programs with everything off that a repository could start by its own config, so
 nobody else should run them on folders of people. See [`services/versions/VERSIONS.md`](services/versions/VERSIONS.md).
 
+### Connected devices
+
+`byo-devices` connects own devices and those of friends, with keys instead of passwords. Others open streams with `byo_peers` (`?pass`, `?serve` to
+`devices:link`), and never talk to the network themselves. What a device may do is decided by the one that gives it. See
+[`services/devices/CONNECTED.md`](services/devices/CONNECTED.md) and [`DAEMON.md`](services/devices/DAEMON.md).
+
 ### Other computers
 
 `byo-remote` connects to them over SSH. Their apps are ordinary `application` objects that `byo-remote-run` stands for, and their files are places such as
@@ -1140,9 +1162,41 @@ nobody else should run them on folders of people. See [`services/versions/VERSIO
 `translate.rs` and in the profile `remote`. The app is `byo-remote-apps`. `services/remote/helper` runs on other systems, and is built for them when
 someone needs it, so it can't have any dependencies. See [`services/remote/REMOTE.md`](services/remote/REMOTE.md).
 
+Linked devices are there by themselves, without addresses or passwords: `byo-remote-shell` starts an `sshd` for each stream of `byo-devices`. `byo-remote-host` also shows screens of this
+computer on them, with `?show` to its `screen-host`.
+
+What apps there draw into a `buffer` comes through `byo-buffer-feeds`, which runs around them, also for Wayland and X11 apps. Both sides have their own shared memory,
+and `libs/remote-frames` sends what has changed as tiles, or as a video. See [`services/feeds/FEEDS.md`](services/feeds/FEEDS.md) and
+[`REMOTE-FRAMES.md`](libs/remote-frames/REMOTE-FRAMES.md).
+
 `byo-remote-desktop` shows whole screens of them, over SSH from `byo-remote-host`, which runs there: the one that people see (they are asked first), or a
 session of its own with `byo-compositor --headless`. What both say to each other, with pictures in tiles, is in `libs/remote-frames`. It also shows VNC
 servers, with `libs/rfb`. See [`apps/remote-desktop/REMOTE-DESKTOP.md`](apps/remote-desktop/REMOTE-DESKTOP.md).
+
+### Sending files, and shared folders
+
+`byo-transfer` sends files, texts and links to connected devices: `?send transfer:files to=person:<id> paths=…`. Each transfer has a folder of its own until it is
+complete, and goes on after a restart of either side. `?web-link` makes a link for any browser instead, or one for sending files here with `ask`. Devices with
+LocalSend are there, too, as `localsend-device`. See [`services/transfer/TRANSFER.md`](services/transfer/TRANSFER.md).
+
+`byo-folders` shares folders with devices, people and groups, as `shared-folder` objects. Each device opens them from afar (places such as `shared://…`), or
+keeps a copy, which Syncthing synchronizes, a separate program that only talks through `byo-devices`. See
+[`services/folders/FOLDERS.md`](services/folders/FOLDERS.md).
+
+Whatever comes from another device gets its name from `byo_transfer::names`.
+
+### Several devices as one
+
+`byo-together` makes the clipboard, notifications, players, settings and printers of own devices appear on this one, as ordinary objects with
+`from-device` or `remote`. What someone does in a window is an `activity` (`byo_kit::activity`): a `url`, a `document`, or a `type` and `state`. It is offered on
+their other devices, and an app that goes on with it has the type in `X-BYO-Continue` and gets `!continue`. A `clipboard` with `remote` must only be asked for its data if
+someone pastes. New settings need a class in `classes.rs`. See [`services/together/TOGETHER.md`](services/together/TOGETHER.md).
+
+### Other devices as a keyboard, a trackpad and loudspeakers
+
+`byo-reach` is about devices that are used together: a `remote-control` object is the pointer and keyboard of another one (the app is `byo-trackpad`), a
+`screen-neighbor` is a device next to a screen, which the pointer gets to over the edge, and a `sound-link` is sound that plays there. Input goes as
+datagrams that say how things are, not what has happened, so nothing stays pressed if some are lost. See [`services/reach/REACH.md`](services/reach/REACH.md).
 
 ### Wayland and X11 apps
 
@@ -1163,7 +1217,8 @@ an app in both when you change it. The screen can also be on its side, which is 
 ### Focus and keyboards
 
 The focus belongs to a `seat`: a person with their keyboards and pointers. There can be
-several, each with its own focus, which doesn't depend on what is on top. Input
+several, each with its own focus, which doesn't depend on what is on top. Other people can have a `pointer` with a seat of their own, and `screen-edge` says when
+someone pushes against the edge of a screen. Input
 methods are ordinary clients that make an `ime` object, and get keys before the app
 does. Apps get text as `textinput`, wherever it comes from. The text daemon owns
 `text-field` (with `multiline` and `rich`, too), with a caret, selection and undo history per seat, and edits it with verbs

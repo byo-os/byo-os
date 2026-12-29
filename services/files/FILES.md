@@ -175,7 +175,7 @@ With `editable`, a view does all of this by itself, and the app has nothing to d
 
 The right button has a menu with these, and with the apps that can open a file. In the trash, it
 puts files back to where they were. “Share…” is a [`share`](../share/SHARE.md) with
-what is selected.
+what is selected. “Send to Device” has one's own other [devices](../devices/CONNECTED.md), and asks [`byo-transfer`](../transfer/TRANSFER.md) to send it there.
 
 Files can be dragged to folders, places at the side, other views and other programs. That moves
 them, or copies them if it is to another disk. Ctrl copies and Shift moves in any case. What

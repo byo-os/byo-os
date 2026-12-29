@@ -53,6 +53,9 @@ use text::{Popup, Speaking};
 use work::{Done, Threads, Workers};
 
 const APP: &str = "org.byo.Reader";
+
+/// What others can go on with here: an article, by its address. Also in our `.desktop` file
+const ARTICLE: &str = "org.byo.Reader.article";
 /// Who we are for those who run the servers
 const AGENT: &str = "byo-reader/1";
 
@@ -342,7 +345,7 @@ impl App {
         self.adding = None;
         self.settings.close(&self.out);
         self.is_open = false;
-        self.drawn = draw::Drawn::default();
+        let mut drawn = std::mem::take(&mut self.drawn);
         self.article = Reading::new("a");
         self.shown = None;
         self.step = Step::Side;
@@ -350,6 +353,7 @@ impl App {
             self.stop_speaking();
         }
         self.page(|page| {
+            drawn.doing.end(page);
             page.remove("menu", "bar");
             page.remove("app-window", "w");
         });
@@ -1199,6 +1203,19 @@ impl App {
         match (id, kind) {
             ("main", "activate") => self.show(),
             ("main", "open") => self.open_wanted(props),
+            ("main", "continue") => {
+                // Without the feed, a browser can show it.
+                let url = get(props, "url").filter(|_| get(props, "type") == Some(ARTICLE));
+                let Some(key) = url.and_then(|url| self.store.with_url(url)) else {
+                    return false;
+                };
+                self.show();
+                self.choose(Choice::Feed(key.feed.clone()));
+                self.step = Step::Article;
+                self.mark(&key, true);
+                self.shown = Some(key);
+                self.show_article();
+            }
             ("main", "action") if get(props, "name") == Some("settings") => {
                 self.show();
                 self.settings.show(seat, &self.out);

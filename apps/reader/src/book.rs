@@ -115,6 +115,7 @@ struct Drawn {
     top: Parts,
     rows: Parts,
     titles: Parts,
+    doing: byo_kit::activity::Activity,
 }
 
 pub struct BookWindow {
@@ -525,9 +526,12 @@ impl App {
         {
             self.stop_speaking();
         }
+        let book = self.books.iter_mut().find(|b| b.number == number);
+        let doing = book.map(|b| std::mem::take(&mut b.drawn.doing));
         self.books.retain(|b| b.number != number);
         byo_kit::device::forget(&format!("b{number}"));
         self.page(|page| {
+            doing.unwrap_or_default().end(page);
             page.remove("menu", &format!("b{number}-bar"));
             page.remove("app-window", &format!("b{number}"));
         });
@@ -1258,6 +1262,8 @@ impl Drawn {
         self.bar
             .update_in("toolbar", &book.id("bar-top"), toolbar(book), page);
         self.top.update(&book.id("top"), top(book), page);
+        let doing = byo_kit::activity::document(&book.path);
+        self.doing.show(&book.window(), doing, page);
         let (rows, selected) = rows(book);
         let list = vec![
             val("count", rows.len().to_string()),
