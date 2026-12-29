@@ -13,7 +13,8 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
 
-use crate::folder::{Entry, Folders, Place, describe_kind, describe_time};
+use crate::devices::{Devices, device_in};
+use crate::folder::{About, Entry, Folders, Place, describe_kind, describe_time};
 use crate::groups::GROUPINGS;
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
@@ -307,6 +308,8 @@ impl View {
         let place = place.filter(|(path, id)| !id.ends_with("-pane") && *path != self.path);
         // Next to the places at the side, there is nothing to open.
         let place = place.filter(|(path, _)| !path.as_os_str().is_empty());
+        // Nor on a device before it is connected, which only happens if someone really wants something of it.
+        let place = place.filter(|(path, _)| device_in(path).is_none());
         let Some((path, id)) = place else {
             self.hover = None;
             return Vec::new();
@@ -376,9 +379,11 @@ impl View {
     ) {
         let id = |name: &str| format!("{}-do-{name}", self.prefix);
         let place = index.and_then(|i| Some((i, self.places.get(i)?)));
+        let place = place.filter(|(_, p)| p.about != About::Heading);
         page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
             if let Some((index, place)) = place {
-                let open = [val("label", "Open")];
+                let mut open = vec![val("label", "Open")];
+                flag_if(&mut open, "disabled", !place.opens());
                 page.put("menu-item", &id(&format!("at{index}")), &open);
                 let mut props = vec![val("label", "Remove from Sidebar")];
                 flag_if(&mut props, "disabled", !place.can_go);
@@ -391,12 +396,13 @@ impl View {
         });
     }
 
-    /// Those that sources want to have at the side
-    pub fn add_places(&mut self, sources: &Sources) {
+    /// Those that sources want to have at the side, and linked devices
+    fn others_at_side(&self, sources: &Sources, devices: &Devices) -> Vec<Place> {
         let mounts = sources.at_side().into_iter();
         let mounts = mounts.filter(|_| !self.settings.only_local);
         let mounts = mounts.filter(|m| self.settings.allows(&m.place));
-        self.places.extend(mounts.map(|mount| Place {
+        let mounts = mounts.filter(|m| !devices.has(&m.place));
+        let mounts = mounts.map(|mount| Place {
             label: mount.name,
             path: mount.place,
             kind: match mount.icon.is_empty() {
@@ -404,13 +410,35 @@ impl View {
                 false => mount.icon,
             },
             can_go: false,
-        }));
+            about: About::Folder,
+        });
+        // An app on another computer sees nothing of the devices of this one.
+        let devices = match self.settings.only_local || self.settings.within.is_some() {
+            true => Vec::new(),
+            false => devices.at_side(),
+        };
+        // They are places like the other ones that aren't on this computer. Without any, nothing is different from before.
+        let heading = (!devices.is_empty()).then(|| Place::heading("Locations"));
+        heading.into_iter().chain(mounts).chain(devices).collect()
+    }
+
+    pub fn add_places(&mut self, sources: &Sources, devices: &Devices) {
+        let others = self.others_at_side(sources, devices);
+        self.places.extend(others);
+    }
+
+    /// Sources or devices have changed.
+    pub fn update_places(&mut self, page: &mut Page) {
+        let new = self.others_at_side(&page.icons.sources, &page.icons.devices);
+        if !self.places.iter().filter(|p| p.is_elsewhere()).eq(&new) {
+            self.renew_places(page);
+        }
     }
 
     /// There are others now.
     pub fn renew_places(&mut self, page: &mut Page) {
         self.places = self.settings.own_places();
-        self.add_places(&page.icons.sources);
+        self.add_places(&page.icons.sources, &page.icons.devices);
         if self.settings.is_browser {
             page.remove("view", &format!("{}-places", self.prefix));
             let nav = format!("{}-nav", self.prefix);

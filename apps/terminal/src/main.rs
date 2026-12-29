@@ -6,6 +6,7 @@
 
 mod keys;
 mod pty;
+mod remote;
 mod settings;
 mod touch;
 
@@ -21,6 +22,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::keys::KeyStyle;
+use byo_kit::linked::{self, Linked};
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
@@ -29,6 +31,7 @@ use byo_kit::{device, share, uri};
 
 use keys::{Modes, Mods, Mouse, Press};
 use pty::{Console, Output, Program, Pty, Size};
+use remote::{Stage, There};
 
 /// Has the consoles of others.
 const SESSION: &str = "orchestrator:session";
@@ -161,6 +164,8 @@ enum Asked {
     Paste(u64, Source),
     /// What was written to the console that a terminal shows
     Output(u64),
+    /// How to get to the device that a terminal is for
+    Reach(u64),
 }
 
 /// What to paste, or what was dropped
@@ -183,6 +188,8 @@ struct Clip {
 struct Session {
     window: u64,
     program: Program,
+    /// If it is for a shell on another device
+    stage: Stage,
     pty: Option<Pty>,
     started: Instant,
     /// How much of a console is here
@@ -268,13 +275,19 @@ impl Window {
 }
 
 impl Session {
+    /// One sees which are on another device.
+    fn icon(&self) -> Prop {
+        let there = self.program.there.as_ref();
+        val(
+            "icon",
+            there.map_or("sf:terminal fd:utilities-terminal", |t| t.icon),
+        )
+    }
+
     /// Put it into its window, also if it was in another one. What is in it stays as it is.
     fn draw(&self, id: u64, page: &mut Page) {
         let n = self.window;
-        let label = [
-            val("label", self.title.as_str()),
-            val("icon", "sf:terminal fd:utilities-terminal"),
-        ];
+        let label = [val("label", self.title.as_str()), self.icon()];
         let props = [
             // Always dark, whatever the tabs look like
             val(
@@ -311,6 +324,9 @@ struct Terminal {
     requests: u64,
     asked: HashMap<u64, Asked>,
     clips: HashMap<(String, bool), Clip>,
+    linked: Linked,
+    /// The IDs and names of devices that are in the menus
+    devices: Vec<(String, String)>,
     style: KeyStyle,
     /// Someone wants everything that is typed to be secret.
     is_secure: bool,
@@ -330,6 +346,9 @@ fn shell_name(program: &Program, own: &str) -> String {
             name => name,
         };
         return format!("{name} – Console");
+    }
+    if let Some(there) = &program.there {
+        return there.name.clone();
     }
     let shell = match shell_words(own) {
         Some(words) => words[0].clone(),
@@ -355,6 +374,7 @@ impl Terminal {
     fn new(out: SharedOut, sender: Sender<Input>, client: String) -> Self {
         out.batch(|em| {
             em.observe_many(&["clipboard", "key-bindings", "appearance"])?;
+            em.observe_many(&linked::OBSERVED)?;
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
@@ -371,6 +391,8 @@ impl Terminal {
             requests: 0,
             asked: HashMap::new(),
             clips: HashMap::new(),
+            linked: Linked::default(),
+            devices: Vec::new(),
             style: KeyStyle::default(),
             is_secure: false,
             check: None,
@@ -457,6 +479,14 @@ impl Terminal {
         self.open_tab(n, program, "");
     }
 
+    /// A window with a shell on another device
+    fn open_there(&mut self, device: &str) {
+        self.open_window(Program {
+            there: Some(There::new(device, &self.linked)),
+            ..Program::default()
+        });
+    }
+
     /// A window without tabs, for someone to put one into it
     fn add_window(
         &mut self,
@@ -518,6 +548,7 @@ impl Terminal {
         let session = Session {
             window: n,
             program,
+            stage: Stage::Off,
             pty: None,
             started: Instant::now(),
             next: "0".to_owned(),
@@ -696,10 +727,27 @@ impl Terminal {
                                 &format!("do{n}"),
                                 page,
                             );
+                            if item.0 == "window" {
+                                self.draw_devices(n, page);
+                            }
                         }
                     });
                 }
             });
+        });
+    }
+
+    /// Windows on other devices, if there are any
+    fn draw_devices(&self, n: u64, page: &mut Page) {
+        if self.devices.is_empty() {
+            return;
+        }
+        let props = [val("label", "New Window On")];
+        page.put_with("menu-item", &format!("on{n}"), &props, |page| {
+            for (id, name) in &self.devices {
+                let props = [val("label", name.as_str())];
+                page.put("menu-item", &format!("do{n}-on-{id}"), &props);
+            }
         });
     }
 
@@ -924,6 +972,182 @@ impl Terminal {
         );
     }
 
+    // Shells on other devices
+
+    /// Something is new about devices, or the way to them.
+    fn devices_changed(&mut self) {
+        let all = remote::all(&self.linked).into_iter();
+        let all: Vec<_> = all.map(|d| (d.id, d.name)).collect();
+        if all != self.devices {
+            let had_some = !std::mem::replace(&mut self.devices, all).is_empty();
+            if had_some {
+                self.page(|page| {
+                    for (n, _) in &self.windows {
+                        page.remove("menu-item", &format!("on{n}"));
+                    }
+                });
+            }
+            self.redraw_menus();
+        }
+        let ids: Vec<u64> = self.sessions.keys().copied().collect();
+        for id in ids {
+            self.renew_there(id);
+            self.go_on(id);
+        }
+    }
+
+    fn renew_there(&mut self, id: u64) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        let Some(there) = &mut session.program.there else {
+            return;
+        };
+        let old = there.name.clone();
+        if !there.learn(&self.linked) {
+            return;
+        }
+        if let Some(rest) = session.title.strip_prefix(&old) {
+            session.title = format!("{}{rest}", there.name);
+        }
+        let props = [val("label", session.title.as_str()), session.icon()];
+        let n = session.window;
+        self.page(|page| {
+            page.patch("tab", &format!("tab{n}-{id}"), &props);
+            self.renew(n, page);
+        });
+    }
+
+    /// Do what comes next, if it was only waited for something that is known now.
+    fn go_on(&mut self, id: u64) {
+        let Some(session) = self.sessions.get(&id) else {
+            return;
+        };
+        let Some(there) = &session.program.there else {
+            return;
+        };
+        let computer = self.linked.computer_of(&there.id);
+        match session.stage {
+            Stage::Added if computer.is_some() => self.reach(id),
+            Stage::Reaching {
+                seq,
+                has_said: false,
+            } if computer.as_ref().is_some_and(|c| c.is_asking) => {
+                let device = self.linked.get(&there.id);
+                let name = clean(&there.name, 200);
+                // If nobody there is asked, it is `byo-devices` here that wants the passphrase.
+                let text = match device.is_some_and(|d| d.has_granted(linked::SHELL)) {
+                    true => "Waiting for the passphrase…\r\n".to_owned(),
+                    false => format!(
+                        "Waiting for “{name}”. Allow access on “{name}” to open a terminal.\r\n"
+                    ),
+                };
+                let has_said = true;
+                self.set_stage(id, Stage::Reaching { seq, has_said });
+                self.show(id, text.as_bytes());
+            }
+            _ => {}
+        }
+    }
+
+    fn set_stage(&mut self, id: u64, stage: Stage) {
+        if let Some(session) = self.sessions.get_mut(&id) {
+            session.stage = stage;
+        }
+    }
+
+    /// Someone wants a shell on the device of a terminal.
+    fn connect(&mut self, id: u64) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        let Some(there) = &session.program.there else {
+            return;
+        };
+        let text = format!("Connecting to “{}”…\r\n", clean(&there.name, 200));
+        session.pty = None;
+        session.has_ended = false;
+        self.show(id, text.as_bytes());
+        self.reach(id);
+    }
+
+    fn reach(&mut self, id: u64) {
+        let there = self
+            .sessions
+            .get(&id)
+            .and_then(|s| s.program.there.as_ref());
+        let Some((kind, target, props)) = there.map(|t| t.wish(&self.linked)) else {
+            return;
+        };
+        let seq = self.requests;
+        self.ask(kind, &target, &props, Asked::Reach(id));
+        let stage = match kind {
+            "add" => Stage::Adding(seq),
+            _ => Stage::Reaching {
+                seq,
+                has_said: false,
+            },
+        };
+        self.set_stage(id, stage);
+    }
+
+    /// `byo-remote` has answered.
+    fn reached(&mut self, id: u64, seq: u64, props: &[Prop], now: Instant) {
+        let Some(session) = self.sessions.get(&id) else {
+            return;
+        };
+        let (Some(there), Some(size)) = (&session.program.there, session.size) else {
+            return;
+        };
+        match session.stage {
+            Stage::Adding(s) if s == seq => match linked::not_added(props, &there.name) {
+                Some(why) => self.fail(id, &why),
+                None => {
+                    self.set_stage(id, Stage::Added);
+                    self.go_on(id);
+                }
+            },
+            Stage::Reaching { seq: s, .. } if s == seq => match there.command(props) {
+                Ok(command) => {
+                    let program = Program {
+                        command,
+                        ..Program::default()
+                    };
+                    self.set_stage(id, Stage::Open);
+                    self.start(id, &program, size, now);
+                }
+                Err(why) => self.fail(id, &why),
+            },
+            _ => {}
+        }
+    }
+
+    /// Say why there is no connection, and offer to make one.
+    fn fail(&mut self, id: u64, why: &str) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        session.stage = Stage::Off;
+        session.has_ended = true;
+        // What the program there wanted of the terminal, such as the mouse, is over. So one sees what is said now.
+        let text = format!(
+            "\x1b[?1049l\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?2004l\x1b[?25h\x1b[0m\r\n[{} Press Return to reconnect.]\r\n",
+            clean(why, 500).replace('\n', " ")
+        );
+        self.show(id, text.as_bytes());
+    }
+
+    /// Something was typed after the end. Returns whether that was for us.
+    fn typed_after_end(&mut self, id: u64, is_return: bool) -> bool {
+        let session = self.sessions.get(&id);
+        let is_it = session.is_some_and(|s| s.has_ended && s.program.there.is_some());
+        // Someone may have been typing when the connection ended, so other keys don't close it.
+        if is_it && is_return {
+            self.connect(id);
+        }
+        is_it
+    }
+
     // What runs in them
 
     /// The terminal has a size now.
@@ -958,16 +1182,33 @@ impl Terminal {
         if session.has_ended {
             return;
         }
+        if session.program.there.is_some() {
+            // If it isn't the first size, a connection is being made already.
+            if is_first {
+                self.connect(id);
+            }
+            return;
+        }
+        let mut program = session.program.clone();
+        if program.command.is_empty() {
+            program.command = shell_words(self.settings.get("shell")).unwrap_or_default();
+        }
+        self.start(id, &program, size, Instant::now());
+    }
+
+    fn start(&mut self, id: u64, program: &Program, size: Size, now: Instant) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
         let sender = self.sender.clone();
         let tell = move |output| sender.send(Input::Output(id, output)).is_ok();
-        session.started = Instant::now();
-        let mut program = session.program.clone();
+        session.started = now;
         let shell = self.settings.get("shell");
-        if program.command.is_empty() {
-            program.command = shell_words(shell).unwrap_or_default();
-        }
-        match Pty::start(&program, size, tell) {
+        match Pty::start(program, size, tell) {
             Ok(pty) => session.pty = Some(pty),
+            Err(e) if session.program.there.is_some() => {
+                self.fail(id, &format!("Can’t start ssh: {e}."));
+            }
             Err(e) => {
                 session.has_ended = true;
                 let name = clean(&shell_name(&session.program, shell), 200);
@@ -989,6 +1230,13 @@ impl Terminal {
             Output::Ended(status) => {
                 session.has_ended = true;
                 let code = status.and_then(|s| s.code());
+                // That is what `ssh` says if it has lost the connection, or never had one.
+                if let Some(there) = &session.program.there
+                    && code == Some(255)
+                {
+                    let text = format!("Connection to “{}” lost.", there.name);
+                    return self.fail(id, &text);
+                }
                 if now < session.started + TOO_SOON && code != Some(0) {
                     let code = code.map_or(String::new(), |c| format!(" with code {c}"));
                     let text = format!("\r\n[Process ended{code}. Press any key to close.]");
@@ -1223,6 +1471,7 @@ impl Terminal {
             }
             Some(Asked::Paste(id, source)) => self.take_pasted(id, source, props, now),
             Some(Asked::Output(id)) => self.got_output(id, props),
+            Some(Asked::Reach(id)) => self.reached(id, seq, props, now),
             None => {}
         }
     }
@@ -1236,7 +1485,10 @@ impl Terminal {
         };
         match name {
             "window" | "tab" => {
-                let pty = self.sessions.get(&id).and_then(|s| s.pty.as_ref());
+                let session = self.sessions.get(&id);
+                // Folders of other devices aren't here.
+                let session = session.filter(|s| s.program.there.is_none());
+                let pty = session.and_then(|s| s.pty.as_ref());
                 let mut program = self.usual();
                 program.folder = pty.and_then(Pty::folder).or(program.folder);
                 match name {
@@ -1286,7 +1538,11 @@ impl Terminal {
                 self.choose_tab(n, id, seat);
             }
             "tabs" => self.page(|page| page.message("overview", &format!("tabs{n}"), &[])),
-            _ => {}
+            name => {
+                if let Some(device) = name.strip_prefix("on-") {
+                    self.open_there(device);
+                }
+            }
         }
     }
 
@@ -1315,6 +1571,9 @@ impl Terminal {
             return true;
         }
         if has_ended {
+            if self.typed_after_end(id, key == "Enter") {
+                return true;
+            }
             if !matches!(key, "Shift" | "Control" | "Alt" | "Meta") {
                 self.close_now(n, Close::Tab(id), seat);
             }
@@ -1548,6 +1807,12 @@ impl Terminal {
                 self.settings.show(seat, &self.out)
             }
             "open" => {
+                if let Some(url) = get(props, "url") {
+                    let Some(device) = linked::of_address(url) else {
+                        return false;
+                    };
+                    self.open_there(device);
+                }
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open_window(at(path.into()));
                 }
@@ -1562,7 +1827,7 @@ impl Terminal {
                 self.open_window(Program {
                     command,
                     folder,
-                    console: None,
+                    ..Program::default()
                 });
             }
             "console" => {
@@ -1707,6 +1972,10 @@ impl Terminal {
                     .clamp(0.0, 1000.0);
                 let mut data = vec![0x7f; before as usize];
                 let text = get(props, "text").unwrap_or_default();
+                if self.typed_after_end(n, text.contains(['\n', '\r'])) {
+                    self.show_composition(n, "");
+                    return handled(true);
+                }
                 if let Some(held) = self.with_control(n, text) {
                     self.show_composition(n, "");
                     self.type_in(n, held, now);
@@ -1784,9 +2053,10 @@ impl Terminal {
         match kind {
             "title" => {
                 let title = clean(get(props, "title").unwrap_or_default(), 200).replace('\n', " ");
-                session.title = match title.trim() {
-                    "" => shell_name(&session.program, self.settings.get("shell")),
-                    title => title.to_owned(),
+                session.title = match (&session.program.there, title.trim()) {
+                    (Some(there), title) => there.title(title),
+                    (None, "") => shell_name(&session.program, self.settings.get("shell")),
+                    (None, title) => title.to_owned(),
                 };
                 let (n, label) = (session.window, [val("label", session.title.as_str())]);
                 self.page(|page| {
@@ -1838,6 +2108,9 @@ impl Terminal {
     }
 
     fn update(&mut self, command: Command, now: Instant) {
+        if self.linked.observe(&command) {
+            return self.devices_changed();
+        }
         match command {
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
                 if kind == "key-bindings" =>
@@ -1942,7 +2215,7 @@ fn at(path: PathBuf) -> Program {
     }
 }
 
-/// `byo-terminal [folders…]`, `byo-terminal [--folder folder] -e command…` or, from `byo-apps`,
+/// `byo-terminal [folders…]`, `byo-terminal byo-device:<id>` for a linked device, `byo-terminal [--folder folder] -e command…` or, from `byo-apps`,
 /// `byo-terminal --console process app name`
 fn programs(words: Vec<String>) -> Vec<Program> {
     let mut folder = None;
@@ -1955,7 +2228,7 @@ fn programs(words: Vec<String>) -> Vec<Program> {
                 programs.push(Program {
                     command,
                     folder: folder.take(),
-                    console: None,
+                    ..Program::default()
                 });
             }
             "--console" => {
@@ -1971,6 +2244,14 @@ fn programs(words: Vec<String>) -> Vec<Program> {
                 });
             }
             "--folder" => folder = words.next().map(PathBuf::from),
+            // It isn't a folder, even if something is wrong with it.
+            word if word.starts_with("byo-device:") => {
+                let device = linked::of_address(word).unwrap_or_default();
+                programs.push(Program {
+                    there: Some(There::new(device, &Linked::default())),
+                    ..Program::default()
+                });
+            }
             _ => programs.push(at(std::path::absolute(&word).unwrap_or(word.into()))),
         }
     }

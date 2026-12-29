@@ -6,7 +6,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::types::{self, FOLDER};
 
-use crate::devices::Devices;
+use crate::devices::{Devices, device_in};
 use crate::folder::Entry;
 use crate::origin::Question;
 use crate::place;
@@ -27,7 +27,7 @@ pub struct Icons {
     pub questions: Vec<Question>,
     /// Which files are different from the last commit
     pub versions: Versions,
-    /// Where files can be sent to
+    /// Linked devices, whose files one can open, and where files can be sent to
     pub devices: Devices,
 }
 
@@ -50,6 +50,9 @@ impl Icons {
 
     /// The icon of an archive that is shown like a folder, of a server and so on
     pub fn of_mount(&self, place: &std::path::Path) -> String {
+        if let Some(id) = device_in(place) {
+            return self.devices.icon(id).to_owned();
+        }
         let own = self.sources.mount(place).filter(|m| m.place == place);
         if let Some(mount) = own.filter(|m| !m.icon.is_empty()) {
             return format!("mime:{}", mount.icon);

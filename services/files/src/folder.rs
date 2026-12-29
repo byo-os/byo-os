@@ -245,6 +245,11 @@ impl Folders {
             });
             return;
         }
+        if crate::devices::device_in(&path).is_some() {
+            // Nobody has to be asked. What there is to say about it comes with `say`.
+            known.is_reading = false;
+            return;
+        }
         if !place::is_local(&path) {
             return self.ask_for(path, is_again);
         }
@@ -323,6 +328,13 @@ impl Folders {
             self.start_reading(path);
         }
         is_new
+    }
+
+    /// Say something about a place instead of showing files. If it has some, they stay. Returns whether that is new.
+    pub fn say(&mut self, path: &Path, text: &str) -> bool {
+        let content = self.known.get(path).and_then(|k| k.content.as_deref());
+        let has_files = matches!(content, Some(Ok(_)));
+        !has_files && self.put(path, Err(text.to_owned()))
     }
 
     /// The first of what is in a folder. The rest comes later.
@@ -558,6 +570,55 @@ pub struct Place {
     pub kind: String,
     /// People can remove it.
     pub can_go: bool,
+    pub about: About,
+}
+
+/// What something at the side is
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub enum About {
+    #[default]
+    Folder,
+    /// Only the title of those below it
+    Heading,
+    /// A linked device. `kind` has the names of its symbol then.
+    Device {
+        /// Why it can't be opened now, if that is so
+        away: Option<&'static str>,
+    },
+}
+
+impl Place {
+    pub fn heading(label: &str) -> Self {
+        Self {
+            label: label.to_owned(),
+            path: PathBuf::new(),
+            kind: String::new(),
+            can_go: false,
+            about: About::Heading,
+        }
+    }
+
+    /// The names of its icon
+    pub fn icon(&self) -> String {
+        match self.about {
+            About::Device { .. } => self.kind.clone(),
+            _ => format!("mime:{}", self.kind),
+        }
+    }
+
+    /// Whether it leads anywhere now
+    pub fn opens(&self) -> bool {
+        match self.about {
+            About::Folder => true,
+            About::Heading => false,
+            About::Device { away } => away.is_none(),
+        }
+    }
+
+    /// Whether it is from a source or a device, and not a folder of this computer
+    pub fn is_elsewhere(&self) -> bool {
+        self.about != About::Folder || !place::is_local(&self.path)
+    }
 }
 
 /// The places that people have chosen. GTK apps have the same ones in their dialogs.
@@ -682,6 +743,7 @@ fn place(label: &str, path: PathBuf, role: &str) -> Place {
         path,
         kind: byo_kit::types::folder_for(role),
         can_go: true,
+        about: About::Folder,
     }
 }
 

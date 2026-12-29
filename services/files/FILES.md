@@ -90,6 +90,15 @@ version still appear. “Restore Default Folders” in the menu of the sidebar h
 The sidebar is a [`source-list`](../controls/LISTS.md#lists-of-a-sidebar) in a
 [`navigation-view`](../controls/CONTROLS.md#navigation), so it can be made wider, and closed with the button in the bar.
 
+Linked [devices](../devices/CONNECTED.md) whose files one may open are there, too, under “Locations”, together with the places of
+[sources](#sources) that want to be there: own ones first, dimmed with “Offline” or “Asleep” if they can't be reached (`devices.rs`, `byo_kit::linked`). Without any, there is no
+heading. Nothing connects before someone opens one, not even if something is held over it. Then the view shows a place of its own,
+`device://<id>`, which no source knows, while `byo-remote` is asked to `?connect`. It says how that goes, such as that someone has to allow it on
+the other device, with “Cancel” and “Try Again”, and goes on to the home folder there (`connect.rs`). That isn't in the history. Others can open
+`remote://<id of a device>/`, as only `byo-remote` knows what it calls the computer. Dialogs only have devices if they take places.
+
+What is dropped on a device is copied to its home folder. If it isn't online, or one may not open its files, `byo-transfer` sends it, if it takes files.
+
 The name of the folder in the bar at the top stands for it, and can be dragged, too.
 
 ## Stacks
@@ -175,7 +184,7 @@ With `editable`, a view does all of this by itself, and the app has nothing to d
 
 The right button has a menu with these, and with the apps that can open a file. In the trash, it
 puts files back to where they were. “Share…” is a [`share`](../share/SHARE.md) with
-what is selected. “Send to Device” has one's own other [devices](../devices/CONNECTED.md), and asks [`byo-transfer`](../transfer/TRANSFER.md) to send it there.
+what is selected. “Send To” has one's own other [devices](../devices/CONNECTED.md) that are online and take files, and asks [`byo-transfer`](../transfer/TRANSFER.md) to send it there.
 
 Files can be dragged to folders, places at the side, other views and other programs. That moves
 them, or copies them if it is to another disk. Ctrl copies and Shift moves in any case. What

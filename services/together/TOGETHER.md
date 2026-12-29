@@ -54,7 +54,7 @@ Nobody should ask for it before, such as a history: with `remote`, `?paste` mean
 - After 2 minutes, it is gone, and what was copied here before is back. For that, `byo-clipboard` gets `?keep` before ours appears, and offers its
   own again with the flag `again`, which means that it isn't something new.
 - What has `secret`, or a type by which password managers say so, isn't even mentioned to others.
-- Files aren't offered, as a path means nothing elsewhere. Use *Send to Device* for them.
+- Files aren't offered, as a path means nothing elsewhere. Use *Send To* for them.
 - Up to 100 MB. Text with `inline` is up to 32 MB.
 - Before the computer sleeps, up to 64 KB of text is sent along (`leaving`), so it can still be pasted elsewhere. That needs logind, so not on macOS.
 

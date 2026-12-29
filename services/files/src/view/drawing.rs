@@ -12,7 +12,7 @@ use super::{
     COLUMN, EDITS, IN_STACK, MODES, Mode, Pane, SMALL, Stack, Told, View, draw_open, draw_sign,
     name_of, tile_space,
 };
-use crate::folder::{Entry, Folders, Sort, describe_kind, describe_time, home, search_of};
+use crate::folder::{About, Entry, Folders, Sort, describe_kind, describe_time, home, search_of};
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
 
@@ -214,10 +214,9 @@ impl View {
                         } else if i == 0 {
                             // It stands for the folder, and can be dragged.
                             let icon = match self.places.iter().find(|p| p.path == *path) {
-                                Some(place) => place.kind.clone(),
-                                None => "inode/directory".to_owned(),
+                                Some(place) => place.icon(),
+                                None => "mime:inode/directory".to_owned(),
                             };
-                            let icon = format!("mime:{icon}");
                             page.named(&id("trail0-icon"), &icon, SMALL, "pointer-events-none");
                         }
                         let class = format!("text-sm whitespace-nowrap {color}");
@@ -293,12 +292,20 @@ impl View {
             ];
             page.put_with("source-list", &id("list"), &list, |page| {
                 for (i, place) in self.places.iter().enumerate() {
-                    let props = [
+                    let mut props = vec![
                         val("index", i.to_string()),
                         val("label", shorten(&place.label, 80)),
-                        val("icon", format!("mime:{}", place.kind)),
                     ];
                     let id = id(&format!("place{i}"));
+                    if place.about == About::Heading {
+                        props.push(flag("heading"));
+                        page.put("source-item", &id, &props);
+                        continue;
+                    }
+                    props.push(val("icon", place.icon()));
+                    if let About::Device { away: Some(why) } = place.about {
+                        props.extend([val("detail", why), flag("disabled")]);
+                    }
                     page.put_with("source-item", &id, &props, |page| {
                         let over = [
                             val("class", "absolute inset-0"),
@@ -456,16 +463,54 @@ impl View {
 
     pub(crate) fn put_note(&self, pane: &Pane, page: &mut Page) {
         let id = format!("{}-note", self.pane_id(pane));
-        let class = "absolute left-0 top-16 w-full items-center justify-center pointer-events-none";
+        let class = "absolute left-0 top-16 w-full px-4 flex-col gap-3 items-center justify-center \
+                     pointer-events-none";
         page.view(&id, class, |page| {
             let note = pane.note.as_deref().unwrap_or_default();
-            page.text(&format!("{id}-text"), note, "text-sm text-fg-faint");
+            // What is after the first line explains that.
+            let (title, more) = note.split_once('\n').unzip();
+            let class = match more {
+                Some(_) => "max-w-full text-base font-semibold text-center text-fg",
+                None => "max-w-full text-sm text-center text-fg-faint",
+            };
+            page.text(&format!("{id}-text"), title.unwrap_or(note), class);
+            let class = "max-w-full text-sm text-center text-fg-muted";
+            let more = more.unwrap_or_default();
+            // It stays there, as most notes are changed later.
+            page.text(
+                &format!("{id}-more"),
+                more,
+                if more.is_empty() { "hidden" } else { class },
+            );
+            let button = |page: &mut Page, name: &str, label: &str| {
+                let props = [
+                    val("label", label),
+                    val("size", "sm"),
+                    val("class", "pointer-events-auto"),
+                ];
+                page.put("button", &format!("{id}-{name}"), &props);
+            };
+            if !note.is_empty() && page.icons.devices.can_stop(&pane.folder) {
+                button(page, "cancel", "Cancel");
+            }
+            if !note.is_empty()
+                && pane.rows.is_empty()
+                && page.icons.devices.can_retry(&pane.folder)
+            {
+                button(page, "again", "Try Again");
+            }
         });
     }
 
     pub(super) fn draw_note(&self, pane: &Pane, page: &mut Page) {
-        let id = format!("{}-pane", self.pane_id(pane));
-        page.patch_with("view", &id, |page| self.put_note(pane, page));
+        let id = self.pane_id(pane);
+        if page.icons.devices.device_of(&pane.folder).is_some() {
+            page.remove("button", &format!("{id}-note-again"));
+            page.remove("button", &format!("{id}-note-cancel"));
+        }
+        page.patch_with("view", &format!("{id}-pane"), |page| {
+            self.put_note(pane, page)
+        });
     }
 
     /// Make the items that the list wants, and none that it doesn't.

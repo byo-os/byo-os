@@ -52,7 +52,7 @@ rules = ["allow claim app-window,document-title,floating-panel,window-sample", "
 [[process]]
 name = "files"
 command = "cargo run -p byo-files"
-rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search,file-source?*", "allow observe file-mount,file-progress"]
+rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search,file-source?*", "allow observe file-mount,file-progress,remote-computer", "allow ask remote?add", "allow ask remote-computer?connect,disconnect"]
 profile = ["versions", "send"]
 
 # What Git, Jujutsu and Mercurial know about files, for byo-files and others
@@ -383,7 +383,7 @@ rules = ["allow make status-area", "allow observe continue-item", "allow event c
 # Our terminal, which byo-apps starts, shows what apps write to their consoles.
 [[match]]
 process = "app-byo-terminal*"
-profile = "console"
+profile = ["console", "linked-shells"]
 
 # Settings has pages for that.
 [[match]]

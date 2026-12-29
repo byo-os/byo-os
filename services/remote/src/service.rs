@@ -491,6 +491,7 @@ impl Service {
         props.extend(is_trying.then(|| flag("trying")));
         if !host.note.is_empty() {
             props.push(val("note", &*host.note));
+            props.extend((host.note == CONFIRMING).then(|| flag("asking")));
         }
         if host.state == State::Connected {
             props.extend(host.latency.map(|l| val("latency", l.to_string())));

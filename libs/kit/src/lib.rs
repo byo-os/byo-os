@@ -31,6 +31,7 @@ pub mod input;
 pub mod keys;
 pub mod language;
 pub mod letters;
+pub mod linked;
 pub mod mac_keys;
 pub mod markdown;
 pub mod menus;

@@ -7,6 +7,10 @@ Use the command line, in windows with tabs.
 
 Press ⌘T for a new tab, and ⇧⌘[ or ⇧⌘] to switch between tabs.
 
+## Work on another device
+
+Choose *Shell › New Window On* and one of [your devices](help:sharing). The menu is there if at least one of them is online and allows remote access. The tab shows which device it is on. If the connection is lost, press Return to reconnect.
+
 ## Copy and paste
 
 Press ⌘C and ⌘V. ⌃C still stops the running command. To clear the window, press ⌘K.

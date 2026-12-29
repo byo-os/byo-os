@@ -42,7 +42,7 @@ higher: that is about 8 open apps, or 4 that draw into a `buffer`, as those need
 
 Keep-alives of `ssh` end a connection only after about 45 seconds without an answer. Before that, the flag `silent` says that nothing comes back.
 
-`state` is `off`, `connecting`, `connected`, `lost` or `failed`, and `note` says why, for people. With `trying`, there is or will be another attempt. `helper` is
+`state` is `off`, `connecting`, `connected`, `lost` or `failed`, and `note` says why, for people. With `trying`, there is or will be another attempt. With `asking`, someone has to agree first, here or there. `helper` is
 `unknown`, `missing`, `old` or `installed`. While it is being installed, `installing` says how far that is, for people.
 
 | Request | |

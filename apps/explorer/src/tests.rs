@@ -263,3 +263,46 @@ fn settings() {
     let out = send("!close 1 preferences !action 1 main name=new");
     assert!(out.contains("+file-browser files1 path=\"/usr\""), "{out}");
 }
+
+#[test]
+fn going_to_a_folder() {
+    let (out, take) = test_out();
+    let mut explorer = Explorer::new(out);
+    let mut send = |text: &str| {
+        for command in parse(text).unwrap() {
+            explorer.update(command);
+        }
+        take()
+    };
+    send("!open 0 main paths=/usr");
+    let out = send("!activate 0 do1-goto seat=c:s");
+    assert!(out.contains("+alert goto1"), "{out}");
+    assert!(
+        out.contains("parent=w1") && out.contains("seat=c:s"),
+        "{out}"
+    );
+    let out = send("!press 0 goto1 button=go text=\"/no such folder\" seat=c:s");
+    assert!(
+        out.contains("-alert goto1") && !out.contains(".navigate"),
+        "{out}"
+    );
+    assert!(out.contains("There is no folder with this path."), "{out}");
+    // From where one is
+    let out = send("!press 1 goto1 button=go text=bin seat=c:s");
+    assert!(
+        out.contains(".navigate files1 path=\"/usr/bin\" seat=c:s"),
+        "{out}"
+    );
+    let out = send("!press 2 goto1 button=go text=\"remote://nas/srv\"");
+    assert!(
+        out.contains(".navigate files1 path=remote://nas/srv"),
+        "{out}"
+    );
+    let out = send("!press 3 goto1 button=cancel text=/");
+    assert!(
+        !out.contains(".navigate") && !out.contains("+alert"),
+        "{out}"
+    );
+    let out = send("!activate 1 do1-downloads");
+    assert!(out.contains(".navigate files1 path="), "{out}");
+}

@@ -17,6 +17,8 @@ use std::time::{Duration, Instant};
 pub use byo::pty::Size;
 use byo::pty::{check, local_modes, open, set_size};
 
+use crate::remote::There;
+
 /// How much can be on its way to the screen
 const MOST: usize = 512 * 1024;
 
@@ -47,6 +49,8 @@ pub struct Program {
     pub folder: Option<PathBuf>,
     /// Not a program of ours, but the console of one that runs already
     pub console: Option<Console>,
+    /// Or a shell on another device
+    pub there: Option<There>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -276,7 +280,7 @@ mod tests {
         let program = Program {
             command: vec!["sh".into(), "-c".into(), script.into()],
             folder: Some("/usr".into()),
-            console: None,
+            ..Program::default()
         };
         let pty = Pty::start(&program, SIZE, move |o| sender.send(o).is_ok()).unwrap();
         (pty, outputs)

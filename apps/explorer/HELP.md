@@ -24,7 +24,13 @@ Choose *View › Stacks* to group files by kind, date, size or tags. Double-clic
 
 ## Send files to another device
 
-Right-click a file, and choose *Send to Device* and one of [your devices](help:sharing). If the device is offline, the file is sent as soon as both are online.
+Right-click a file, and choose *Send To* and one of [your devices](help:sharing). Only those that are online are there.
+
+You can also drag files to a device in the sidebar. They are copied to its home folder. If it is offline, they are sent as soon as both are online.
+
+## Open files on another device
+
+Your linked devices are in the sidebar, under Locations. Choose one to see its files. It may have to be allowed on the other device first. Devices that are offline are dimmed.
 
 ## Compress and extract
 
@@ -34,6 +40,10 @@ Right-click a file, and choose *Send to Device* and one of [your devices](help:s
 ## Delete and restore
 
 Press Delete to move files to the Trash. To put a file back, open Trash in the sidebar, right-click the file, and choose Put Back. ⇧Delete deletes a file immediately, which can’t be undone.
+
+## Go to a folder
+
+The *Go* menu has the folders that are used most. To type a path, choose *Go › Go to Folder* or press ⇧⌘G.
 
 ## Change the sidebar
 

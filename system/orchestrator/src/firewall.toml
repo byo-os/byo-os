@@ -413,6 +413,10 @@ rules = ["allow make lock", "allow ask seat?idle,active"]
 [profile.console]
 rules = ["allow ask session?output,type,size"]
 
+# Has shells on linked devices, over byo-remote
+[profile.linked-shells]
+rules = ["allow observe linked-device,remote-computer", "allow ask remote?add", "allow ask remote-computer?reach"]
+
 # Puts what a program wrote before it crashed into a report. Only `byo-feedback` has it.
 [profile.feedback]
 rules = ["allow ask session?output"]

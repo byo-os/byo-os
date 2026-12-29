@@ -11,7 +11,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
 
-use crate::folder::{Entry, Folders, Sort};
+use crate::folder::{About, Entry, Folders, Sort};
 use crate::groups::Grouping;
 use crate::ops::{self, Job};
 use crate::page::{Files as _, Page};
@@ -43,7 +43,7 @@ const FILES: [Item; 22] = [
     ("compress", "Compress", ""),
     ("*compress-tar", "Compress as tar.gz", ""),
     ("share", "Share…", ""),
-    ("send", "Send to Device", ""),
+    ("send", "Send To", ""),
     ("", "", ""),
     ("rename", "Rename", "F2"),
     ("trash", "Move to Trash", "Delete"),
@@ -565,7 +565,12 @@ impl View {
         }
         if let Some(rest) = id.strip_prefix(&format!("{}-place", self.prefix)) {
             let number = rest.split('-').next()?.parse::<usize>().ok()?;
-            let path = self.places.get(number)?.path.clone();
+            let place = self.places.get(number)?;
+            // A heading isn't a place, and nothing next to the others either.
+            if place.about == About::Heading {
+                return None;
+            }
+            let path = place.path.clone();
             let item = format!("{}-place{number}", self.prefix);
             return Some((path, ("source-item", item)));
         }
@@ -822,7 +827,10 @@ impl View {
             }
             _ => {
                 let number = |start| name.strip_prefix(start)?.parse::<usize>().ok();
-                let place = |n: usize| Some(self.places.get(n)?.path.clone());
+                let place = |n: usize| {
+                    let place = self.places.get(n).filter(|p| p.opens());
+                    place.map(|p| p.path.clone())
+                };
                 if let Some(path) = number("at").and_then(place) {
                     told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                 } else if let Some(path) = number("unfavor").and_then(place) {
@@ -1077,10 +1085,7 @@ impl View {
                         page.put("menu-item", &id, &props);
                     }),
                     "send" => {
-                        let others = page.icons.devices.others().into_iter();
-                        let others: Vec<_> = others
-                            .map(|(id, n)| (id.to_owned(), n.to_owned()))
-                            .collect();
+                        let others = page.icons.devices.others();
                         page.put_with("menu-item", &id, &props, |page| {
                             for (device, name) in others {
                                 let id = format!("{}-do-send-{device}", self.prefix);

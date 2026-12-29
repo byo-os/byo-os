@@ -1379,6 +1379,21 @@ impl View {
         }
     }
 
+    /// Show another place instead of one that only stood for it. Nobody wants to go back to that.
+    pub fn replace(&mut self, old: &Path, new: &Path) {
+        if self.path == old && self.settings.allows(new) {
+            self.path = new.to_owned();
+            self.arrive();
+        }
+    }
+
+    /// The folder that a pane shows. `part` is the name of something in it.
+    pub fn folder_with(&self, part: &str) -> Option<&Path> {
+        let number: u64 = part.strip_prefix('p')?.split('-').next()?.parse().ok()?;
+        let pane = self.panes.iter().find(|p| p.number == number)?;
+        Some(&pane.folder)
+    }
+
     pub fn back(&mut self) {
         if let Some(path) = self.past.pop() {
             self.future.push(std::mem::replace(&mut self.path, path));
@@ -1558,7 +1573,8 @@ impl View {
         // Keys and presses choose one of the places.
         if (kind, part) == ("select", "list") {
             let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
-            let path = at.and_then(|at| Some(self.places.get(at)?.path.clone()));
+            let place = at.and_then(|at| self.places.get(at));
+            let path = place.filter(|p| p.opens()).map(|p| p.path.clone());
             let Some(path) = path else {
                 return false;
             };
@@ -1619,7 +1635,8 @@ impl View {
     /// The folder that something at the side or in the bar leads to
     fn place_at(&self, part: &str) -> Option<PathBuf> {
         let index = |start| part.strip_prefix(start)?.parse::<usize>().ok();
-        let place = index("place").and_then(|i| Some(self.places.get(i)?.path.clone()));
+        let place = index("place").and_then(|i| self.places.get(i));
+        let place = place.filter(|p| p.opens()).map(|p| p.path.clone());
         place.or_else(|| place::trail(self.here()).into_iter().nth(index("trail")?))
     }
 

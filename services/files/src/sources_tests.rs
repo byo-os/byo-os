@@ -27,7 +27,7 @@ fn with_source(name: &str) -> Test {
 }
 
 /// What a request says: its number, and one of its props
-struct Asked(String);
+pub(super) struct Asked(String);
 
 impl Asked {
     fn number(&self) -> &str {
@@ -35,7 +35,7 @@ impl Asked {
     }
 
     #[track_caller]
-    fn prop(&self, name: &str) -> String {
+    pub(super) fn prop(&self, name: &str) -> String {
         let start = format!(" {name}=");
         let at = self.0.find(&start);
         let rest = &self.0[at.unwrap_or_else(|| panic!("no {name} in {}", self.0)) + start.len()..];
@@ -53,7 +53,7 @@ impl Asked {
 impl Test {
     /// Until the source is asked for something. That happens in threads.
     #[track_caller]
-    fn asked(&mut self, kind: &str) -> Asked {
+    pub(super) fn asked(&mut self, kind: &str) -> Asked {
         let end = Instant::now() + Duration::from_secs(10);
         let start = format!("?{kind} ");
         loop {

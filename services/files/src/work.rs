@@ -16,7 +16,7 @@ use byo_kit::out::{clean, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
-use crate::devices;
+use crate::devices::{self, Standing, Takes, Waiting, device_in};
 use crate::dialog::End;
 use crate::folder::{Bookmarks, Entry};
 use crate::ops::{self, Control, Done, Job, Progress};
@@ -471,7 +471,7 @@ impl Files {
         }
     }
 
-    fn say(&mut self, object: &str, status: Option<Status>) {
+    pub fn say(&mut self, object: &str, status: Option<Status>) {
         let mut page = Page::new(&mut self.icons);
         if let Some(Object::View(view)) = self.objects.get_mut(object)
             // Someone is about to answer whether to delete something. How far a copy is can wait.
@@ -552,6 +552,7 @@ impl Files {
                 self.next_step();
             }
             Act::Drag => self.drag(object, seat, selected),
+            Act::DragFolder if device_in(&here).is_some() => {}
             Act::DragFolder => self.drag(object, seat, vec![here]),
             Act::ExtractTo(files) => self.ask_where(object, files),
             Act::Share(files) => self.share(object, &files, seat),
@@ -577,6 +578,10 @@ impl Files {
                 let running = self.work.running.values();
                 for running in running.filter(|r| r.object == object) {
                     running.control.stop();
+                }
+                let waiting = &mut self.icons.devices.waiting;
+                if waiting.extract_if(.., |w| w.object == object).count() > 0 {
+                    self.say(object, None);
                 }
             }
             Act::Menu(at, for_files) => self.open_menu(object, at, for_files, seat),
@@ -774,7 +779,39 @@ impl Files {
         });
     }
 
-    fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) -> u64 {
+    /// Have `byo-remote` connect to a device.
+    pub fn connect_to(&mut self, device: &str) {
+        let seq = self.work.requests;
+        if let Some((kind, target, props)) = self.icons.devices.connect(device, seq) {
+            self.ask(kind, &target, &props);
+        }
+    }
+
+    /// Files of ours were dropped on a device that isn't connected.
+    fn give_to_device(&mut self, object: &str, device: &str, paths: Vec<PathBuf>) {
+        match self.icons.devices.takes(device, &paths) {
+            Some(Takes::Copies) => {
+                if matches!(self.icons.devices.standing(device), Standing::Failed(_)) {
+                    self.icons.devices.forget_try(device);
+                }
+                // What happens next is in `show_devices`.
+                self.icons.devices.waiting.push(Waiting {
+                    device: device.to_owned(),
+                    object: object.to_owned(),
+                    paths,
+                    said: String::new(),
+                });
+            }
+            Some(Takes::Sent) => {
+                if let Some(props) = self.icons.devices.wanted(device, &paths) {
+                    self.ask(devices::REQUEST, devices::TO, &props);
+                }
+            }
+            None => {}
+        }
+    }
+
+    pub fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) -> u64 {
         let seq = self.work.requests;
         self.work.requests += 1;
         self.out.batch(|em| em.request(kind, seq, target, props));
@@ -1164,8 +1201,14 @@ impl Files {
         let archive = target
             .clone()
             .filter(|(folder, _)| !place::is_local(folder));
-        let sources = &self.sources;
-        let target = target.filter(|(folder, _)| sources.can(folder, "write"));
+        let (sources, devices) = (&self.sources, &self.icons.devices);
+        // What others drag stays theirs until we have it, so it can't wait for a connection.
+        let is_taken = |folder: &Path| match (device_in(folder), own) {
+            (Some(id), Some(paths)) => devices.takes(id, paths).is_some(),
+            (Some(_), None) => false,
+            (None, _) => sources.can(folder, "write"),
+        };
+        let target = target.filter(|(folder, _)| is_taken(folder));
         let place = target.and_then(|(folder, place)| {
             let Some(paths) = own else {
                 if folder.as_os_str().is_empty() {
@@ -1175,6 +1218,9 @@ impl Files {
                 byo::mime::choose(&types, WANTED)?;
                 return Some((folder, place, "copy"));
             };
+            if device_in(&folder).is_some() {
+                return Some((folder, place, "copy"));
+            }
             // Next to the places, folders become one.
             if folder.as_os_str().is_empty() {
                 let is_right = paths.iter().all(|p| p.is_dir());
@@ -1238,6 +1284,10 @@ impl Files {
         match self.work.drags.get(local).cloned() {
             Some(paths) if folder.as_os_str().is_empty() => {
                 self.favor(object, &paths, true);
+                self.end_drag(local, true);
+            }
+            Some(paths) if let Some(device) = device_in(&folder) => {
+                self.give_to_device(object, device, paths);
                 self.end_drag(local, true);
             }
             Some(paths) => {

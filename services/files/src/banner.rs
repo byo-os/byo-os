@@ -7,6 +7,7 @@ use byo_kit::formats;
 use byo_kit::out::val;
 use byo_kit::page::shorten;
 
+use crate::devices::device_in;
 use crate::folder::{Content, Entry, Sort, compare};
 use crate::page::{Files as _, Page};
 use crate::place;
@@ -41,6 +42,10 @@ impl Banner {
 impl View {
     fn banner_at(&self, sources: &Sources) -> Option<Banner> {
         let here = self.here();
+        // The folder itself says how it is with that.
+        if device_in(here).is_some() {
+            return None;
+        }
         let known = sources.mount(here);
         let changes = known.is_some().then(|| sources.can(here, "write"));
         let mount = match known {

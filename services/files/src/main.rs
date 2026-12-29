@@ -6,6 +6,7 @@
 
 mod banner;
 mod book;
+mod connect;
 mod desk;
 mod devices;
 mod dialog;
@@ -172,7 +173,7 @@ impl Files {
             em.observe_many(&OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(LOOK)?;
-            em.observe(devices::KIND)?;
+            em.observe_many(&byo_kit::linked::OBSERVED)?;
             let archives = [
                 val("domain", "files"),
                 val("key", OPEN_ARCHIVES),
@@ -241,6 +242,7 @@ impl Files {
     /// Do what follows from whatever has changed.
     fn follow(&mut self) {
         self.ask_for_places();
+        self.show_devices();
         self.show_versions();
         let shown = &self.objects;
         self.folders.keep(|path| {
@@ -293,17 +295,7 @@ impl Files {
             Change::Places(places) => self.folders.refresh(&places),
             Change::Facts => {}
         }
-        view::set_names(self.sources.names());
-        let at_side = self.sources.at_side();
-        self.each_view(|_, view, page| {
-            let shown = view.places.iter().filter(|p| !place::is_local(&p.path));
-            let is_same = shown
-                .map(|p| (&p.path, &p.label))
-                .eq(at_side.iter().map(|m| (&m.place, &m.name)));
-            if !is_same {
-                view.renew_places(page);
-            }
-        });
+        self.renew_side();
     }
 
     /// Archives may be something that one can go into now, or not any more.
@@ -385,7 +377,7 @@ impl Files {
     }
 
     fn command(&mut self, command: Command) {
-        if byo_kit::device::learn_screen(&command) {
+        if byo_kit::device::learn_screen(&command) || self.hear_of_devices(&command) {
             return;
         }
         match command {
@@ -432,6 +424,7 @@ impl Files {
                 "measure" => self.place_found(seq, &props),
                 "apps" => self.answer_apps(&props),
                 devices::REQUEST => self.icons.devices.answered(&props, &self.out),
+                devices::ADD | devices::CONNECT => self.icons.devices.heard(seq, &props),
                 kind if sources::REQUESTS.contains(&kind) => self.sources.answered(seq, props),
                 _ => {}
             },
@@ -456,15 +449,6 @@ impl Files {
             Command::Destroy { kind, id } if versions::KINDS.contains(&&*kind) => {
                 let files = self.icons.versions.forget(&kind, &id);
                 self.each_view(|_, view, page| view.redraw_badges(&files, page));
-            }
-            Command::Upsert { kind, id, props } if kind == devices::KIND => {
-                self.icons.devices.observe(&id, &props, false);
-            }
-            Command::Patch { kind, id, props } if kind == devices::KIND => {
-                self.icons.devices.observe(&id, &props, true);
-            }
-            Command::Destroy { kind, id } if kind == devices::KIND => {
-                self.icons.devices.forget(&id);
             }
             Command::Upsert { kind, props, .. } if kind == LOOK => {
                 if view::set_usual_size(&props) {
@@ -523,7 +507,9 @@ impl Files {
                 self.numbers.insert(self.next, id.to_owned());
                 let client = id.split(':').next().unwrap_or_default();
                 let mut dialog = Dialog::new(format!("v{}", self.next), client, props);
-                dialog.view.add_places(&page.icons.sources);
+                dialog
+                    .view
+                    .add_places(&page.icons.sources, &page.icons.devices);
                 self.objects
                     .insert(id.to_owned(), Object::Dialog(Box::new(dialog)));
             }
@@ -532,6 +518,8 @@ impl Files {
             }
         } else {
             let mut settings = Settings::parse(props, kind == "file-browser");
+            let path = settings.path.take();
+            settings.path = path.map(|p| page.icons.devices.translated(p));
             // IDs in props belong to whoever says them.
             if let (Some(window), Some((client, _))) = (&mut settings.window, id.split_once(':'))
                 && !window.contains(':')
@@ -544,7 +532,7 @@ impl Files {
                 self.next += 1;
                 self.numbers.insert(self.next, id.to_owned());
                 let mut view = View::new(format!("v{}", self.next), settings);
-                view.add_places(&page.icons.sources);
+                view.add_places(&page.icons.sources, &page.icons.devices);
                 self.objects
                     .insert(id.to_owned(), Object::View(Box::new(view)));
             }
@@ -642,6 +630,12 @@ impl Files {
         let Some(object) = object.cloned() else {
             return false;
         };
+        if kind == "press" && part.ends_with("-note-again") {
+            return self.try_again(&object, part);
+        }
+        if kind == "press" && part.ends_with("-note-cancel") {
+            return self.stop_trying(&object, part);
+        }
         let folders = &mut self.folders;
         let mut page = Page::new(&mut self.icons);
         match self.objects.get_mut(&object) {
@@ -680,6 +674,7 @@ impl Files {
         };
         let seat = get(props, "seat").unwrap_or_default();
         let path = get(props, "path").map(PathBuf::from);
+        let path = path.map(|p| self.icons.devices.translated(p));
         if kind == "open" {
             return self.open_path(id, path.unwrap_or_default(), seat);
         }
@@ -946,3 +941,6 @@ mod tests;
 
 #[cfg(test)]
 mod sources_tests;
+
+#[cfg(test)]
+mod devices_tests;

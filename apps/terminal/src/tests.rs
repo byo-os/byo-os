@@ -515,3 +515,136 @@ fn a_finger_scrolls_by_lines() {
     let out = test.send("!pointermove 0 term2 x=20 y=60");
     assert!(!out.contains(".extend"), "{out}");
 }
+
+/// With a device whose terminal is `term4` of the window `w3`
+fn on_a_device(test: &mut Test) -> String {
+    test.send(
+        "+linked-device devices:lap name=Laptop kind=laptop own state=online services=shell
+         +remote-computer remote:c-lap computer=lap name=Laptop device=lap state=off",
+    );
+    let mut out = test.send("!activate 0 do1-on-lap seat=c:s");
+    out += &test.send("!grid 1 tty4 cols=80 rows=24 cell-width=10 cell-height=20");
+    out
+}
+
+/// What was shown in terminals
+fn shown(out: &str) -> String {
+    let all = out.split("data=").skip(1).filter_map(|d| {
+        let end = |c: char| !c.is_ascii_alphanumeric() && !"+/=".contains(c);
+        let data = d.trim_start_matches('"').split(end).next()?;
+        BASE64.decode(data).ok()
+    });
+    all.map(|d| String::from_utf8_lossy(&d).into_owned())
+        .collect()
+}
+
+#[track_caller]
+fn number_of(out: &str, kind: &str) -> String {
+    let rest = out.split(&format!("?{kind} ")).nth(1);
+    let rest = rest.unwrap_or_else(|| panic!("no {kind} in {out}"));
+    rest.split(' ').next().unwrap().to_owned()
+}
+
+#[test]
+fn devices_in_the_menu() {
+    let mut test = Test::new("read a");
+    let out = test.send(
+        "+linked-device devices:me name=Me own this state=online services=shell
+         +linked-device devices:off name=Off own state=offline services=shell
+         +linked-device devices:ph name=Phone own state=online services=send",
+    );
+    assert!(!out.contains("menu-item"), "{out}");
+    let out = test.send("+linked-device devices:lap name=Laptop own state=online services=shell");
+    has_all(
+        &out,
+        &[
+            "label=\"New Window On\"",
+            "+menu-item do1-on-lap label=Laptop",
+        ],
+    );
+    assert!(!out.contains("on-me") && !out.contains("on-off"), "{out}");
+    let out = test.send("@linked-device devices:lap state=offline");
+    has_all(&out, &["-menu-item on1"]);
+    assert!(!out.contains("New Window On"), "{out}");
+}
+
+#[test]
+fn a_shell_on_a_device() {
+    let mut test = Test::new("read a");
+    let out = on_a_device(&mut test);
+    has_all(&out, &["label=Laptop", "laptopcomputer", " remote:c-lap"]);
+    assert!(shown(&out).contains("Connecting to “Laptop”…"), "{out}");
+    let seq = number_of(&out, "reach");
+    let ask = "@remote-computer remote:c-lap asking";
+    assert!(shown(&test.send(ask)).contains("Allow access on “Laptop”"));
+    // Only once
+    assert!(!shown(&test.send(ask)).contains("Allow"));
+
+    let out = test.send(&format!(
+        ".reach {seq} error=failed message=\"“Laptop” is offline.\""
+    ));
+    let text = shown(&out);
+    has_all(
+        &text,
+        &["“Laptop” is offline.", "Press Return to reconnect."],
+    );
+    // Whoever was typing doesn't lose what is there.
+    let out = test.send("!keydown 0 term4 key=l text=l");
+    assert!(
+        !out.contains("-app-window") && !out.contains("?reach"),
+        "{out}"
+    );
+    let out = test.send("!keydown 1 term4 key=Enter");
+    let seq = number_of(&out, "reach");
+    // Nothing else than what was agreed on is started.
+    let out = test.send(&format!(".reach {seq} config=/x host=\"-oProxyCommand=y\""));
+    assert!(shown(&out).contains("Couldn’t connect"), "{out}");
+
+    let out = test.send("!title 0 tty4 title=\"ana: ~\"");
+    has_all(&out, &["@tab tab3-4 label=\"Laptop – ana: ~\""]);
+}
+
+#[test]
+fn a_device_that_is_not_known_yet() {
+    let mut test = Test::new("read a");
+    let out = test.send("!open 0 main url=byo-device:ana");
+    has_all(&out, &["+app-window w3 ", "handled=true"]);
+    let out = test.send("!grid 1 tty4 cols=80 rows=24 cell-width=10 cell-height=20");
+    has_all(&out, &[" remote:all device=ana"]);
+    let seq = number_of(&out, "add");
+    let out = test.send("+linked-device devices:ana name=Desk kind=server person=p state=online");
+    has_all(&out, &["@tab tab3-4 label=Desk", "server.rack"]);
+    let out = test.send(&format!(".add {seq} computer=desk"));
+    assert!(!out.contains("?reach"), "{out}");
+    let out = test.send("+remote-computer remote:c-desk computer=desk device=ana state=off");
+    has_all(&out, &["?reach ", " remote:c-desk"]);
+
+    let out = test.send("!open 1 main url=\"byo-device:-x\"");
+    has_all(&out, &["handled=false"]);
+}
+
+#[test]
+fn addresses_of_devices() {
+    let of = |word: &str| programs(vec![word.to_owned()]).remove(0);
+    let there = of("byo-device:lap").there.unwrap();
+    assert_eq!(there.id, "lap");
+    let wrong = of("byo-device:../x");
+    assert!(wrong.folder.is_none() && wrong.command.is_empty());
+    assert_eq!(wrong.there.unwrap().id, "");
+}
+
+#[test]
+fn a_lost_connection() {
+    let mut test = Test::new("read a");
+    on_a_device(&mut test);
+    let program = Program {
+        command: ["sh", "-c", "exit 255"].map(str::to_owned).to_vec(),
+        ..Program::default()
+    };
+    let size = test.terminal.sessions[&4].size.unwrap();
+    test.terminal.start(4, &program, size, Instant::now());
+    test.wait_for("never");
+    let text = shown(&(test.take)());
+    has_all(&text, &["Connection to “Laptop” lost.", "Press Return"]);
+    assert!(test.terminal.sessions.contains_key(&4));
+}

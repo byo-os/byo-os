@@ -919,7 +919,7 @@ selected in a list, `empty::Empty` is a page with nothing in it, and `find::simp
 `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
-checks words, `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
+checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 `libs/link` (`byo-link`) has the accounts, pairing, grants and groups of connected devices, without a network, a clock or files, see
 [`LINK.md`](libs/link/LINK.md). Nothing else should decide who may do what. `libs/peers` (`byo-peers`, see [`API.md`](libs/peers/API.md)) is for services that talk to other devices.

@@ -1155,22 +1155,25 @@ fn sending_to_a_device() {
     let menu = "!pointerdown 0 files:v1-root button=2 client-x=5 client-y=6 target=files:v1-p1-r2";
     let out = t.send(menu);
     assert!(
-        out.contains("v1-do-share") && !out.contains("Send to Device"),
+        out.contains("v1-do-share") && !out.contains("Send To"),
         "{out}"
     );
     t.send(
-        "+linked-device devices:me name=Laptop own this +linked-device devices:tab name=Tablet own
-         +linked-device devices:anas name=Phone person=ana +linked-device evil:x name=Evil own",
+        "+linked-device devices:me name=Laptop own this state=online services=send
+         +linked-device devices:tab name=Tablet own state=online services=send
+         +linked-device devices:off name=Attic own state=offline services=send
+         +linked-device devices:tv name=Beamer own state=online services=screen
+         +linked-device devices:anas name=Phone person=ana state=online services=send may=send
+         +linked-device evil:x name=Evil own state=online services=send",
     );
     let out = t.send(menu);
     assert!(
         out.contains("+menu-item v1-do-send-tab label=Tablet"),
         "{out}"
     );
-    assert!(
-        !out.contains("Phone") && !out.contains("Laptop") && !out.contains("Evil"),
-        "{out}"
-    );
+    for other in ["Phone", "Laptop", "Evil", "Attic", "Beamer"] {
+        assert!(!out.contains(other), "{other}: {out}");
+    }
     let out = t.send("!activate 0 files:v1-do-send-tab seat=c:s");
     assert!(
         out.contains(" transfer:files to=device:tab paths="),

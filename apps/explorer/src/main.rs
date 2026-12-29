@@ -13,6 +13,7 @@ use std::time::Instant;
 
 use byo::protocol::ResponseKind;
 use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders::home;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -90,7 +91,12 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("up", "Up", "Alt+Up"),
             LINE,
             ("home", "Home", ""),
+            ("documents", "Documents", ""),
+            ("desktop", "Desktop", ""),
+            ("downloads", "Downloads", ""),
             ("computer", "Computer", ""),
+            LINE,
+            ("goto", "Go to Folder…", "Ctrl+Shift+G"),
         ],
     ),
 ];
@@ -208,6 +214,35 @@ fn suggestions(here: &std::path::Path, text: &str) -> Vec<PathBuf> {
     }
     found.truncate(MOST);
     found
+}
+
+/// The folder that someone has typed, or why there is none. Places of sources are left to `byo-files`, which knows them.
+fn typed_folder(here: &std::path::Path, text: &str) -> Result<PathBuf, String> {
+    let text = text.trim();
+    let path = match text.strip_prefix('~') {
+        Some("") => home(),
+        Some(rest) if rest.starts_with('/') => home().join(rest.trim_start_matches('/')),
+        _ => PathBuf::from(text),
+    };
+    if is_place(&path) {
+        return Ok(path);
+    }
+    if is_place(here) && !path.is_absolute() {
+        return Ok(here.join(path));
+    }
+    // Without what `..` means, as the way up is shown.
+    let path = here.join(path);
+    match std::fs::canonicalize(&path) {
+        Ok(real) if real.is_dir() => match path.components().any(|c| c.as_os_str() == "..") {
+            true => Ok(real),
+            false => Ok(path),
+        },
+        Ok(_) => Err("This is a file, not a folder.".to_owned()),
+        Err(e) if e.kind() == io::ErrorKind::PermissionDenied => {
+            Err("You don’t have permission to open it.".to_owned())
+        }
+        Err(_) => Err("There is no folder with this path.".to_owned()),
+    }
 }
 
 /// Files that `byo-files` can look into, or extract. The `.desktop` file says the same.
@@ -359,6 +394,7 @@ impl Explorer {
         }
         self.page(|page| {
             page.remove("menu", &format!("bar{n}"));
+            page.remove("alert", &format!("goto{n}"));
             page.remove("commands", &format!("go{n}"));
             page.remove("app-window", &format!("w{n}"));
         });
@@ -451,6 +487,42 @@ impl Explorer {
         }
     }
 
+    /// Ask for a folder to go to, with what was typed before and why that was wrong.
+    fn ask_where(&self, number: u64, text: &str, wrong: &str, seat: &str) {
+        if self.window(number).is_none() {
+            return;
+        }
+        let mut ask = Alert::new("Go to Folder")
+            .text(wrong)
+            .field(text, "/usr/share or ~/Documents")
+            .button("go", "Go")
+            .cancel()
+            .parent(&format!("w{number}"))
+            .with("app-id", APP);
+        if !seat.is_empty() {
+            ask = ask.with("seat", seat);
+        }
+        self.page(|page| ask.put(&format!("goto{number}"), page));
+    }
+
+    fn go_where(&mut self, number: u64, props: &[Prop]) {
+        self.page(|page| page.remove("alert", &format!("goto{number}")));
+        let answer = Answer::of(props);
+        let Some(window) = self.window(number).filter(|_| answer.button == "go") else {
+            return;
+        };
+        let seat = get(props, "seat").unwrap_or_default();
+        match typed_folder(&window.tab().path, answer.text) {
+            Ok(path) => {
+                let files = window.tab().files();
+                let mut props = vec![val("path", path.to_string_lossy())];
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                self.page(|page| page.message("navigate", &files, &props));
+            }
+            Err(why) => self.ask_where(number, answer.text, &why, seat),
+        }
+    }
+
     /// Someone chose something in the menu bar.
     fn do_item(&mut self, number: u64, name: &str, seat: &str) {
         let (message, more) = match name {
@@ -464,6 +536,14 @@ impl Explorer {
             "back" | "forward" | "up" => (name, None),
             "home" => ("navigate", Some(val("path", home().to_string_lossy()))),
             "computer" => ("navigate", Some(val("path", "/"))),
+            "goto" => return self.ask_where(number, "", "", seat),
+            "documents" | "desktop" | "downloads" => {
+                let all = byo_kit::folders::special().into_iter();
+                let mut all = all.filter(|(_, role)| *role == name);
+                // Without such a folder, its files are in the home folder.
+                let path = all.next().map_or_else(home, |(path, _)| path);
+                ("navigate", Some(val("path", path.to_string_lossy())))
+            }
             _ => ("do", Some(val("name", name))),
         };
         let mut props: Vec<_> = more.into_iter().collect();
@@ -579,6 +659,7 @@ impl Explorer {
                     self.page(|page| page.message("navigate", &files, &props));
                 }
             }
+            ("goto", "press") => self.go_where(number, props),
             ("w", "close") => self.close(number),
             ("w", "configure") => {
                 self.page(|page| page.resize(id, props));
@@ -647,6 +728,10 @@ impl Explorer {
                     "," => {
                         let seat = get(props, "seat").unwrap_or_default();
                         self.do_item(number, "settings", seat);
+                    }
+                    "g" if shift => {
+                        let seat = get(props, "seat").unwrap_or_default();
+                        self.do_item(number, "goto", seat);
                     }
                     "n" => self.open_another(number),
                     "t" if shift => self.reopen(),
