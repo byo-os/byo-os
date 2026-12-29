@@ -278,6 +278,8 @@ impl StdinHandler {
                     "item-size",
                     "list-padding",
                     "tool-size",
+                    "tool-icon-size",
+                    "toolbar-look",
                     "reduced-motion",
                 ];
                 let is_gone = |name: &&str| !props.iter().any(|p| p.key() == *name);
@@ -860,6 +862,21 @@ impl StdinHandler {
                             .filter(|s| s.kind() == ControlKind::Button && toolbar::is_ours(s));
                         Emitter::new(&mut self.stdout)
                             .frame(|em| buttons.try_for_each(|s| toolbar::patch_icon(em, s)))?;
+                        self.bars.restyle(&mut self.stdout, &mut self.daemon)?;
+                    }
+                }
+                "tool-icon-size" => {
+                    let size = match prop {
+                        Prop::Value { value, .. } => number(value),
+                        _ => None,
+                    };
+                    if toolbar::set_large_icons(size) {
+                        self.bars.restyle(&mut self.stdout, &mut self.daemon)?;
+                    }
+                }
+                "toolbar-look" => {
+                    if toolbar::set_captions(is("labels")) {
+                        self.bars.restyle(&mut self.stdout, &mut self.daemon)?;
                     }
                 }
                 "item-size" => {

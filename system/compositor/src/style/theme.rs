@@ -35,6 +35,8 @@ pub struct Theme {
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
+    /// Toolbars have space for names below what is in them.
+    has_tool_names: bool,
     /// How many pixels of the display one of ours has
     pub density: f32,
     pixel_fonts: PixelFonts,
@@ -68,6 +70,7 @@ const DEFAULT: Theme = Theme {
     text_scale: 1.0,
     has_reduced_motion: false,
     is_phone: false,
+    has_tool_names: false,
     density: 1.0,
     pixel_fonts: PixelFonts::Auto,
     look: None,
@@ -397,6 +400,9 @@ const HEIGHTS: [(&str, f32); 9] = [
     ("caret", 2.0),
 ];
 
+/// How much higher toolbars are with the names of what is in them. That is `CAPTION` in the controls daemon.
+const TOOL_NAMES: f32 = 14.0;
+
 /// How far what is in something is from its edges, for classes such as `px-control`
 const PADDINGS: [(&str, f32); 25] = [
     ("control", 12.0),
@@ -484,7 +490,8 @@ impl Theme {
     /// What has text in it has to be larger if text is.
     pub fn size(&self, name: &str) -> Option<f32> {
         if let Some(height) = self.named(&HEIGHTS, name, "size") {
-            return Some(height);
+            let has_names = self.has_tool_names && !self.is_phone && name.starts_with("toolbar");
+            return Some(height + if has_names { TOOL_NAMES } else { 0.0 });
         }
         let size = self.named(&SIZES, name, "size")?;
         Some((size * self.text_scale).round())
@@ -633,6 +640,8 @@ pub struct AppearanceProps {
     pub pointer_shake: Option<String>,
     /// What happens at the ends of what is scrolled: `on` (it bounces), `stretch`, `glow` or `off`
     pub overscroll: Option<String>,
+    /// With `labels`, what is in toolbars has its name below it.
+    pub toolbar_look: Option<String>,
     /// What the main screen is on, such as `phone`, or nothing if it is a desktop
     pub device: Option<String>,
 }
@@ -657,6 +666,7 @@ impl Theme {
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
+            has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
             has_app_accents: props.app_accents,
             own_palette: None,
@@ -761,6 +771,19 @@ mod tests {
         assert_eq!(phone.size("control"), Some(34.0));
         assert_eq!(phone.size("item"), Some(60.0));
         assert_eq!(phone.text_size("sm"), Some(16.0));
+    }
+
+    #[test]
+    fn names_in_toolbars() {
+        let mut props = AppearanceProps {
+            toolbar_look: Some("labels".into()),
+            ..AppearanceProps::default()
+        };
+        let theme = Theme::new(&props, 1.0, None);
+        assert_eq!(theme.size("toolbar"), Some(66.0));
+        assert_eq!(theme.size("tool"), Some(32.0));
+        props.device = Some("phone".into());
+        assert_eq!(Theme::new(&props, 1.0, None).size("toolbar"), Some(52.0));
     }
 
     #[test]

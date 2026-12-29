@@ -164,7 +164,7 @@ files, and makes these objects:
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and what it says about the settings that people have themselves, too: `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`,
-  `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
+  `titlebars`, `toolbar-look`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
   `wallpaper` is the path of its own wallpaper, if it has one.
@@ -205,7 +205,7 @@ menus somewhere else only because they like other colors. So the app Settings (`
 that change by itself:
 
 - For each of the settings above, it shows what counts now. There is no value for “as the theme says”.
-- Dialogs, title bars, scroll bars and window animations (`sheet-look`, `titlebars`, `scroll-bars` and `window-animation`) belong to the look. They
+- Dialogs, title bars, scroll bars and window animations (`sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars` and `window-animation`) belong to the look. They
   change with the theme, unless someone has chosen something themselves.
 - For the others, when someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
   theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock menu-bar=global`.

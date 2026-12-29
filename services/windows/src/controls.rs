@@ -233,6 +233,8 @@ pub struct Look {
     pub has_titlebars: bool,
     pub sizes: Sizes,
     pub toolbars: Toolbars,
+    /// The same without the names of what is in them
+    pub plain_toolbars: Toolbars,
     /// There is a bar at the bottom in the full screen.
     pub has_handle: bool,
     pub dock: Side,
@@ -272,6 +274,11 @@ impl Toolbars {
             }
         }
         all
+    }
+
+    /// The same with the names of what is in them. The compositor has that as `TOOL_NAMES`.
+    fn with_names(self) -> Self {
+        Self(self.0.map(|height| height + 14))
     }
 }
 
@@ -376,10 +383,12 @@ impl Sizes {
 impl Look {
     /// The same on a phone, where windows have nothing around them that a theme could change
     pub fn on_phone(self) -> Self {
+        // They have no names there.
         Self {
             menus: Menus::Button,
             opening: Opening::Zoom,
-            toolbars: self.toolbars,
+            toolbars: self.plain_toolbars,
+            plain_toolbars: self.plain_toolbars,
             ..Self::default()
         }
     }
@@ -421,6 +430,10 @@ impl Look {
     /// the setting counts.
     pub fn read(appearance: Option<&Object>, is_right: bool) -> Self {
         let value = |name| appearance.map_or("", |a| text(a, name));
+        let plain_toolbars = Toolbars::read(|name| {
+            let size = text(appearance?, name).parse::<f64>().ok();
+            size.filter(|n| n.is_finite())
+        });
         // Someone wants less motion.
         let is_calm = appearance.is_some_and(|a| is(a, "reduced-motion"));
         let signs = match value("window-signs") {
@@ -494,10 +507,11 @@ impl Look {
                 _ => Zoom::Full,
             },
             sizes: Sizes::read(signs, number),
-            toolbars: Toolbars::read(|name| {
-                let size = text(appearance?, name).parse::<f64>().ok();
-                size.filter(|n| n.is_finite())
-            }),
+            toolbars: match value("toolbar-look") {
+                "labels" => plain_toolbars.with_names(),
+                _ => plain_toolbars,
+            },
+            plain_toolbars,
             title_left: value("window-title") == "left",
             // Menus are below one.
             has_titlebars: value("titlebars") == "always" || menus == Menus::Rows,

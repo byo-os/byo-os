@@ -235,10 +235,7 @@ fn bars_go_away_if_all_fits() {
     has(&out, " away");
     has_not(&out, "mr-4");
     let bar = "?expand 1 controls:app_-s-scrollbar-y kind=scrollbar style=classic";
-    has(
-        &t.send(&format!("{bar} away")),
-        "pointer-events-none hidden\"",
-    );
+    has(&t.send(&format!("{bar} away")), "skin-scroll-bar hidden\"");
     let size = "!resize 0 app_-s-viewport width=100 height=100 content-width=100";
     let out = t.send(&format!("{size} content-height=1000"));
     has(&out, "mr-4");
@@ -252,7 +249,7 @@ fn bars_go_away_if_all_fits() {
     has_not(&out, "mr-4");
     has(&out, "@scrollbar app_-s-scrollbar-y style=classic");
     has(&out, " away");
-    has(&t.send(bar), "pointer-events-none\"");
+    has(&t.send(bar), "skin-scroll-bar\"");
 }
 
 #[test]
@@ -1680,6 +1677,39 @@ fn toolbar() {
     // Another version of the app has something new, that nobody has decided about.
     let out = t.send("?expand 8 app:zoom kind=button in=app:bar label=Zoom");
     assert!(out.contains("@view app_-zoom-root order=2 "), "{out}");
+}
+
+/// Themes and people can have the names of things below them.
+#[test]
+fn names_in_a_toolbar() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look toolbar-look=labels");
+    t.send(BAR);
+    let out = t.send("?expand 7 app:go kind=button-group in=app:bar label=Go…");
+    has(&out, "+view app_-go-look ");
+    has(&out, "+text app_-go-caption content=Go class=");
+    has(&out, "skin-toolbar-caption");
+    // What has its name in it doesn't need it twice.
+    let out = t.send("?expand 8 app:done kind=button in=app:bar label=Done");
+    has(&out, "+view app_-done-look ");
+    has_not(&out, "app_-done-caption");
+    // Samples of them, and buttons elsewhere, are as always.
+    let out = t.send("?expand 9 app:up kind=button variant=bubble icon='fd:go-up' label=Up");
+    has_not(&out, "app_-up-caption");
+    has(
+        &t.send("@appearance settings:look ~toolbar-look"),
+        "-text app_-go-caption",
+    );
+    let out = t.send("@appearance settings:look toolbar-look=labels");
+    has(&out, "+text app_-go-caption");
+    // One can choose it right there.
+    let out = t.send("!pointerdown 0 app_-bar-root button=2 client-x=4 client-y=4");
+    has(
+        &out,
+        "+menu-item app_-bar-captions label=\"Icon and Text\" type=radio checked",
+    );
+    let out = t.send("!activate 0 app_-bar-icons");
+    has(&out, ".set bars_-look value=icons");
 }
 
 #[test]

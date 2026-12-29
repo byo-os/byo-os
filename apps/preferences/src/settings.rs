@@ -15,11 +15,12 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 131] = [
+const KEYS: [(&str, &str, &str); 132] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
     ("appearance", "titlebars", ""),
+    ("appearance", "toolbar-look", ""),
     ("appearance", "window-animation", ""),
     ("appearance", "window-zoom", ""),
     ("appearance", "window-buttons", ""),

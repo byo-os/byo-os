@@ -129,14 +129,15 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
-`window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
+`window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `toolbar-look`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
 `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme`, `app-icon-shape` and `app-accents` are only what the theme recommends. If people choose it in Settings,
-these stay as they were, except for `sheet-look`, `titlebars`, `scroll-bars` and `window-animation`, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
+these stay as they were, except for `sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars` and `window-animation`, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
 
 | Key | Values |
 |---|---|
 | `titlebars` | `always`: also above windows whose content has our buttons in it otherwise. Their toolbars don't move them then. `auto` |
+| `toolbar-look` | `labels`: what is in [toolbars](../../services/controls/TOOLBARS.md) has its name below it, and they are 14 px higher than their sizes say. `icons` |
 | `window-buttons` | `left`, `right`, or `split`, with the one that closes at the left. With `menu`, the one at the left opens the menu of the window, and closes it if it is pressed twice, and `menu-only` has no others. `split-minimize` has one that minimizes at the left and one that closes at the right, `split-zoom` one that closes at the left and one that makes the window as large as it can be at the right. A double click on the title does what has no button |
 | `symbol-theme` | the same for toolbars, buttons and sidebars: `Nudge`, `NudgeFlat` or `NudgeMonochrome`, which has the color of the text |
 | `app-accents` | whether [apps have accent colors of their own](../../services/apps/APPS.md#accent-colors) while people have chosen none: `multicolor`, or `off` for themes in which all windows should look the same |
@@ -208,6 +209,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `caret-size` | how wide carets are, usually 2 |
 | `progress-block` | How wide the blocks are that progress bars are filled with, with the gap after each, so that there are only whole ones. The skin `progress-fill` has to draw them. Without it, bars are filled evenly |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are: usually 52, 48 and 44, depending on the app. Leave a few pixels around `tool-size` |
+| `tool-icon-size` | How large the icons of buttons are that are alone in a toolbar, if they are larger than `tool-size` allows, such as 32. `toolbar-size` has to have space for them |
 | `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
 | `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |
 | `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
@@ -431,7 +433,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-raised` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
 | Control Center | `tile` (what one presses) `tile-on` (what is on) `tile-pressed` (on top of these) `tile-button` (round ones) `tile-box` (around a slider), and on a desktop `tile-group` (around rows) `tile-line` (between them). `pull-down` is what they are on on a phone |
-| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-idle` (all buttons in it are disabled) `group-item` `group-line`, on top of `bubble-back` for the buttons at the ends `group-first` `group-last` `group-only`, for all of them `group-back` (before these) and `group-selected` (after all others), so that each can have a shape of its own, `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-idle` (all buttons in it are disabled) `group-item` `group-line`, on top of `bubble-back` for the buttons at the ends `group-first` `group-last` `group-only`, for all of them `group-back` (before these) and `group-selected` (after all others), so that each can have a shape of its own, `toolbar` `toolbar-shade` `toolbar-label` `toolbar-caption` `toolbar-caption-disabled` (the names below what is in it) (what is only read there) |
 | A page with its title right below the toolbar | `page-top`, for more space where the toolbar has a color or an edge of its own |
 | Back and Forward, with `navigation-look=round` | `navigation` (around both) `navigation-button` `navigation-button-hover` `navigation-button-pressed` `navigation-button-disabled` `navigation-arrow` (around the arrow, for a shadow) `navigation-sign` (its lines) `navigation-sign-disabled` |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` `field-search` `field-search-focus` (on top of these, for searching) |

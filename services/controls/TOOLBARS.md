@@ -54,6 +54,13 @@ to know: it gets the same `!press`. What isn't a button can't be in the menu. Th
 With [keyboard navigation](CONTROLS.md#keys), Tab goes to the first button, and left and right to the others. Text fields in it
 are stops of their own, as always.
 
+## Names below them
+
+With `toolbar-look=labels` in [`appearance`](../DESKTOP.md), which people choose in Settings, in the menu of any toolbar, or with a theme, buttons and
+groups have their `label` below them, and so do items that aren't `flexible`. Toolbars are 14 px higher then, which `h-toolbar` and `bar-height` know, so
+don't write the height as a number. A button that shows its label anyway has none below it. So a `label` should be short, such as “New Note”, and a
+group needs one, too. There are none on phones.
+
 ## On phones
 
 That is about each toolbar by itself, see [`DEVICES.md`](../DEVICES.md#who-hears-it). One that goes to a monitor with its window looks as it does on any desktop.

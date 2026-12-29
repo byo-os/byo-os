@@ -29,6 +29,7 @@ const ORDER: &str = "bar:order";
 const HIDDEN: &str = "bar:hidden";
 const IN_BAR: &str = "bar:in";
 const HELD: &str = "bar:held";
+const ON_PHONE: &str = "bar:phone";
 
 /// It is on top of a picture or so, and has to stand out from anything.
 pub const SOLID: &str = "solid";
@@ -178,6 +179,10 @@ pub fn put_at(props: &mut HashMap<String, String>, place: Place) {
     props.remove(ORDER);
     props.remove(HIDDEN);
     props.remove(HELD);
+    props.remove(ON_PHONE);
+    if place.is_on_phone {
+        props.insert(ON_PHONE.to_owned(), String::new());
+    }
     if place.is_held {
         props.insert(HELD.to_owned(), String::new());
     }
@@ -189,19 +194,111 @@ pub fn put_at(props: &mut HashMap<String, String>, place: Place) {
     }
 }
 
-/// Its place has changed.
+/// Something in a toolbar has another place, or everything there looks different now, such as with its name below it.
 pub fn patch_place<W: Write>(
     em: &mut Emitter<W>,
     state: &ControlState,
     place: Place,
+    is_about_caption: bool,
 ) -> io::Result<()> {
-    let class = match state.kind() {
-        ControlKind::ButtonGroup => group_class(state),
-        _ => root_class(state),
-    };
     let mut props = place.props();
-    props.push(Prop::val("class", class));
-    em.patch("view", &part(state, "root"), &props)
+    props.push(Prop::val("class", place_class(hidden(state))));
+    em.patch("view", &part(state, "root"), &props)?;
+    if is_about_caption {
+        em.patch_with("view", &part(state, "root"), &[], |em| {
+            let caption = caption(state).filter(|_| is_labeled(state));
+            patch_caption(em, &part(state, "caption"), caption, state.disabled)
+        })?;
+    }
+    match state.kind() {
+        ControlKind::ButtonGroup => patch_group(em, state),
+        _ => patch_icon(em, state),
+    }
+}
+
+/// Whether what is in toolbars has its name below it, as people or their theme want it
+static HAS_CAPTIONS: AtomicBool = AtomicBool::new(false);
+
+/// Returns whether that is new.
+pub fn set_captions(has_captions: bool) -> bool {
+    HAS_CAPTIONS.swap(has_captions, Ordering::Relaxed) != has_captions
+}
+
+/// There is no space for that on a phone.
+pub fn shows_captions(is_on_phone: bool) -> bool {
+    HAS_CAPTIONS.load(Ordering::Relaxed) && !is_on_phone
+}
+
+/// How high names are. The compositor and the window daemon make toolbars higher by the same.
+const CAPTION: u32 = 14;
+
+/// How high everything above the names is, so that these are in one line
+pub fn row_height() -> u32 {
+    let large = LARGE.load(Ordering::Relaxed);
+    let large = if large > 0 { large + AROUND } else { 0 };
+    HEIGHT.load(Ordering::Relaxed).max(large)
+}
+
+/// What is around something in a toolbar and its name
+pub fn place_class(hidden: &str) -> String {
+    format!("flex-col items-center shrink-0 {hidden}")
+}
+
+/// Draw the name below something, or take it away. This is inside what `place_class` is for.
+pub fn patch_caption<W: Write>(
+    em: &mut Emitter<W>,
+    id: &str,
+    caption: Option<&str>,
+    is_disabled: bool,
+) -> io::Result<()> {
+    let Some(caption) = caption else {
+        return em.destroy("text", id);
+    };
+    let faint = if is_disabled {
+        "skin-toolbar-caption-disabled"
+    } else {
+        ""
+    };
+    let class = format!(
+        "h-[{CAPTION}px] max-w-28 truncate text-center pointer-events-none skin-toolbar-caption {faint}"
+    );
+    let props = [
+        // It says what it is, not that a window opens.
+        Prop::val("content", caption.trim_end_matches('…').to_owned()),
+        Prop::val("class", class),
+    ];
+    em.upsert("text", id, &props)
+}
+
+/// The name of a button or group. A button that says it already doesn't have it twice.
+fn caption(state: &ControlState) -> Option<&str> {
+    let label = state.props.get("label").map_or("", String::as_str);
+    let has_picture = || state.props.contains_key("icon") || sign_of(state).is_some();
+    (state.kind() == ControlKind::ButtonGroup || has_picture()).then_some(label)
+}
+
+fn is_labeled(state: &ControlState) -> bool {
+    let props = &state.props;
+    props.contains_key(IN_BAR)
+        && shows_captions(props.contains_key(ON_PHONE))
+        && caption(state).is_some()
+}
+
+/// The view that looks like a button or group. In a toolbar, it is in another one, together with its name.
+fn look_part(state: &ControlState) -> String {
+    let is_inside = state.props.contains_key(IN_BAR);
+    part(state, if is_inside { "look" } else { "root" })
+}
+
+/// What is above and below something that is lower than others next to it
+fn margins(state: &ControlState, height: u32) -> String {
+    match is_labeled(state) {
+        true => {
+            let rest = row_height().saturating_sub(height);
+            format!("mt-[{}px] mb-[{}px]", rest / 2, rest - rest / 2)
+        }
+        false => String::new(),
+    }
 }
 
 /// Those of the root of something that may be in a toolbar
@@ -218,22 +315,59 @@ pub fn is_ours(button: &ControlState) -> bool {
         || props.get("variant").is_some_and(|v| v == "bubble")
 }
 
+/// Draw a button or group, in a view for its place if it is in a toolbar. That has `place` and the rest of what is
+/// about its place.
+fn draw_placed<W: Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    mut place: Vec<Prop>,
+    look: Vec<Prop>,
+    draw: impl FnOnce(&mut Emitter<W>) -> io::Result<()>,
+) -> io::Result<()> {
+    if !state.props.contains_key(IN_BAR) {
+        place.extend(look);
+        return em.upsert_with("view", &part(state, "root"), &place, draw);
+    }
+    place.push(Prop::val("class", place_class(hidden(state))));
+    place.extend(place_props(&state.props));
+    em.upsert_with("view", &part(state, "root"), &place, |em| {
+        em.upsert_with("view", &look_part(state), &look, draw)?;
+        match is_labeled(state) {
+            true => patch_caption(em, &part(state, "caption"), caption(state), state.disabled),
+            false => Ok(()),
+        }
+    })
+}
+
 pub fn expand_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::Result<()> {
-    em.upsert_with("view", &part(group, "root"), &group_props(group), |em| {
+    // Tab goes to one of the buttons, and arrows to the others.
+    let mut place = vec![Prop::flag("focus-group")];
+    if group.props.contains_key(IN_BAR) {
+        place.push(Prop::val("events", "resize"));
+    }
+    let look = vec![Prop::val("class", group_class(group))];
+    draw_placed(em, group, place, look, |em| {
         em.slot_push("_")?;
         em.pop()
     })
 }
 
 pub fn patch_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::Result<()> {
-    em.patch("view", &part(group, "root"), &group_props(group))
+    let class = [Prop::val("class", group_class(group))];
+    em.patch("view", &look_part(group), &class)?;
+    match is_labeled(group) {
+        true => em.patch_with("view", &part(group, "root"), &[], |em| {
+            patch_caption(em, &part(group, "caption"), caption(group), group.disabled)
+        }),
+        false => Ok(()),
+    }
 }
 
 fn group_class(group: &ControlState) -> String {
     let class = group.props.get("class").map_or("", String::as_str);
     // The line of the first button is cut off, as it is to the left of it.
     let is_solid = is_set(&group.props, SOLID);
-    let shown = hidden(group);
+    let shown = margins(group, HEIGHT.load(Ordering::Relaxed));
     if group.props.contains_key(IS_NAVIGATION) && IS_ROUND.load(Ordering::Relaxed) {
         return format!("flex-row items-center shrink-0 skin-navigation {class} {shown}");
     }
@@ -290,22 +424,13 @@ pub fn draw_sample<W: Write>(
     };
     let mut group = sample(ControlKind::ButtonGroup, id, group);
     group.props.remove(IN_BAR);
-    em.upsert_with("view", &part(&group, "root"), &group_props(&group), |em| {
-        draw(em, Some(&group))
-    })
-}
-
-fn group_props(group: &ControlState) -> Vec<Prop> {
-    // Tab goes to one of the buttons, and arrows to the others.
-    let mut props = vec![
-        Prop::val("class", group_class(group)),
+    let props = [
+        Prop::val("class", group_class(&group)),
         Prop::flag("focus-group"),
     ];
-    if group.props.contains_key(IN_BAR) {
-        props.push(Prop::val("events", "resize"));
-    }
-    props.extend(place_props(&group.props));
-    props
+    em.upsert_with("view", &part(&group, "root"), &props, |em| {
+        draw(em, Some(&group))
+    })
 }
 
 /// How high buttons are in a toolbar, as the theme says
@@ -318,8 +443,35 @@ pub fn set_height(height: Option<f64>) -> bool {
     HEIGHT.swap(height, Ordering::Relaxed) != height
 }
 
+/// How large the icons of buttons are that are alone in a toolbar, or 0 if they are like the others
+static LARGE: AtomicU32 = AtomicU32::new(0);
+
+/// What is around such an icon
+const AROUND: u32 = 2;
+
+/// Returns whether that is new.
+pub fn set_large_icons(size: Option<f64>) -> bool {
+    let size = size.map_or(0, |s| s.clamp(16.0, 40.0).round() as u32);
+    LARGE.swap(size, Ordering::Relaxed) != size
+}
+
+/// The size of the icon of a button, if the theme has larger ones for it
+fn large_icon(button: &ControlState) -> Option<u32> {
+    let props = &button.props;
+    let can_be_it = props.contains_key(IN_BAR)
+        && !props.contains_key(ON_PHONE)
+        && !props.contains_key(GROUP_SIZE)
+        && !props.contains_key("size")
+        && props.contains_key("icon");
+    Some(LARGE.load(Ordering::Relaxed)).filter(|size| can_be_it && *size > 0)
+}
+
 /// Icons have to fit into lower buttons.
-fn icon_size(is_small: bool) -> u32 {
+fn icon_size(button: &ControlState) -> u32 {
+    if let Some(size) = large_icon(button) {
+        return size;
+    }
+    let is_small = button.props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
     let usual = if is_small { 20 } else { 24 };
     usual.min(HEIGHT.load(Ordering::Relaxed) - 4)
 }
@@ -343,7 +495,7 @@ pub fn root_class(button: &ControlState) -> String {
         let size = HEIGHT.load(Ordering::Relaxed) + 2;
         return format!(
             "relative w-[{size}px] h-[{size}px] shrink-0 flex-row items-center justify-center {}",
-            hidden(button)
+            shown(button, size)
         );
     }
     let has_picture = props.contains_key("icon") || sign_of(button).is_some();
@@ -375,15 +527,29 @@ pub fn root_class(button: &ControlState) -> String {
         (_, false) => ("h-full", width),
         _ => ("h-tool", width),
     };
+    let large = large_icon(button).map(|icon| icon + AROUND);
+    let own = large.map(|size| format!("w-[{size}px] h-[{size}px]"));
+    let size = own.unwrap_or_else(|| format!("{height} {width}"));
     // What the app says about its place and size counts more. Toolbars decide that themselves.
     let class = match is_alone && !props.contains_key(IN_BAR) {
         true => props.get("class").map_or("", String::as_str),
         false => "",
     };
     format!(
-        "relative flex-row {height} shrink-0 items-center justify-center {width} {skins} {class} {}",
-        hidden(button)
+        "relative flex-row {size} shrink-0 items-center justify-center {skins} {class} {}",
+        shown(
+            button,
+            large.unwrap_or_else(|| HEIGHT.load(Ordering::Relaxed))
+        )
     )
+}
+
+/// What is around it says whether it is there, if it is in a toolbar.
+fn shown(button: &ControlState, height: u32) -> String {
+    match button.props.contains_key(IN_BAR) {
+        true => margins(button, height),
+        false => hidden(button).to_owned(),
+    }
 }
 
 /// What is behind the icon
@@ -443,13 +609,12 @@ fn back_class(button: &ControlState) -> String {
 pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
     let props = &button.props;
     let class = |class: String| Prop::val("class", class);
-    let mut root = vec![class(root_class(button))];
+    let mut root = Vec::new();
     let resizes = if props.contains_key(IN_BAR) {
         ",resize"
     } else {
         ""
     };
-    root.extend(place_props(props));
     if button.disabled {
         let blur = if button.has_focus { "focus,blur" } else { "" };
         let events = format!("{blur}{resizes}");
@@ -471,7 +636,7 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     if let Some(label) = props.get("label").filter(|_| sign.is_some()) {
         root.push(Prop::val("aria-label", label.clone()));
     }
-    em.upsert_with("view", &part(button, "root"), &root, |em| {
+    draw_placed(em, button, root, vec![class(root_class(button))], |em| {
         draw_inside(em, button)
     })
 }
@@ -507,10 +672,9 @@ fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Resu
         });
     }
     if let Some(icon) = props.get("icon") {
-        let is_small = props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
         let icon = [
             Prop::val("name", icon.clone()),
-            Prop::val("size", icon_size(is_small).to_string()),
+            Prop::val("size", icon_size(button).to_string()),
             class(format!("relative pointer-events-none {faint}")),
             Prop::flag("accent"),
         ];
@@ -548,22 +712,19 @@ pub fn redraw_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         None => em.destroy("view", &part(button, "arrow"))?,
     }
     let class = [Prop::val("class", root_class(button))];
-    em.patch_with("view", &part(button, "root"), &class, |em| {
+    em.patch_with("view", &look_part(button), &class, |em| {
         draw_inside(em, button)
     })
 }
 
 /// Its icon has another size now.
 pub fn patch_icon<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
-    if arrow(button).is_some() {
-        let class = Prop::val("class", root_class(button));
-        return em.patch("view", &part(button, "root"), &[class]);
-    }
-    if !button.props.contains_key("icon") || sign_of(button).is_some() {
+    let class = Prop::val("class", root_class(button));
+    em.patch("view", &look_part(button), &[class])?;
+    if arrow(button).is_some() || !button.props.contains_key("icon") || sign_of(button).is_some() {
         return Ok(());
     }
-    let is_small = button.props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
-    let size = Prop::val("size", icon_size(is_small).to_string());
+    let size = Prop::val("size", icon_size(button).to_string());
     em.patch("icon", &part(button, "icon"), &[size])
 }
 

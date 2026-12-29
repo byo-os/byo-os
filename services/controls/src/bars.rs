@@ -51,6 +51,8 @@ pub struct Item {
     width: f64,
     /// Where it is, as it was sent: its order, and whether it is hidden
     place: Place,
+    /// Its name is below it.
+    has_caption: bool,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -61,6 +63,7 @@ pub struct Place {
     pub is_held: bool,
     /// Its toolbar is being changed.
     pub is_open: bool,
+    pub is_on_phone: bool,
 }
 
 impl Place {
@@ -102,10 +105,63 @@ impl Item {
         format!("{}-root", expansion_prefix(&self.id))
     }
 
+    /// What it is called below it, if toolbars have that. What takes all the space, such as a title, has no name there.
+    fn caption(&self) -> Option<&str> {
+        let label = self.get("label");
+        (self.kind == "toolbar-item" && !self.is("flexible") && !label.is_empty()).then_some(label)
+    }
+
+    /// Of the view that is around what such an item has in it
+    fn inner(&self) -> [Prop; 1] {
+        let own = self.get("class");
+        let height = match toolbar::shows_captions(self.place.is_on_phone) {
+            true => format!("h-[{}px]", toolbar::row_height()),
+            false => String::new(),
+        };
+        [Prop::val(
+            "class",
+            format!("flex-row items-center shrink-0 {own} {height}"),
+        )]
+    }
+
+    fn patch_caption(&self, em: &mut Em) -> io::Result<()> {
+        let shown = toolbar::shows_captions(self.place.is_on_phone);
+        let id = format!("{}-caption", expansion_prefix(&self.id));
+        toolbar::patch_caption(em, &id, self.caption().filter(|_| shown), false)
+    }
+
+    /// Its place or the look of all toolbars has changed.
+    fn patch(&mut self, em: &mut Em, daemon: &mut Daemon) -> io::Result<()> {
+        let shown = toolbar::shows_captions(self.place.is_on_phone);
+        let was_shown = std::mem::replace(&mut self.has_caption, shown);
+        let is_about_caption = shown || was_shown;
+        if matches!(self.kind.as_str(), "button" | "button-group") {
+            let Some(state) = daemon.get_mut(&self.id) else {
+                return Ok(());
+            };
+            toolbar::put_at(&mut state.props, self.place);
+            return toolbar::patch_place(em, state, self.place, is_about_caption);
+        }
+        if self.caption().is_none() {
+            return em.patch("view", &self.part(), &self.look());
+        }
+        em.patch("view", &self.inner_part(), &self.inner())?;
+        em.patch("view", &self.part(), &self.look())?;
+        match is_about_caption {
+            true => em.patch_with("view", &self.part(), &[], |em| self.patch_caption(em)),
+            false => Ok(()),
+        }
+    }
+
+    fn inner_part(&self) -> String {
+        format!("{}-look", expansion_prefix(&self.id))
+    }
+
     /// The view of a kind that is only for toolbars
     fn look(&self) -> Vec<Prop> {
         let own = self.get("class");
         let class = match self.name() {
+            _ if self.caption().is_some() => toolbar::place_class(""),
             name if is_common(name) => common_class(name, self.place.is_open).to_owned(),
             _ if self.is("flexible") => format!("flex-row items-center flex-1 min-w-0 {own}"),
             _ => format!("flex-row items-center shrink-0 {own}"),
@@ -190,6 +246,10 @@ pub struct Bar {
     /// Something else in it takes the space that is left, so the title doesn't.
     has_flexible: bool,
 }
+
+/// The setting for the look of all toolbars
+const LOOK: &str = "bars_-look";
+const LOOK_PART: &str = "look";
 
 impl Bar {
     pub fn get(&self, name: &str) -> &str {
@@ -582,11 +642,20 @@ impl Bars {
             props,
             width: 0.0,
             place: place.unwrap_or_default(),
+            has_caption: false,
         };
         frame(out, |em| {
             em.expanded_with(seq, |em| {
                 em.upsert_with("view", &loose.part(), &loose.look(), |em| {
-                    if loose.kind == "toolbar-item" {
+                    if loose.caption().is_some() {
+                        em.upsert_with("view", &loose.inner_part(), &loose.inner(), |em| {
+                            em.slot_push("_")?;
+                            em.pop()
+                        })?;
+                        if toolbar::shows_captions(loose.place.is_on_phone) {
+                            loose.patch_caption(em)?;
+                        }
+                    } else if loose.kind == "toolbar-item" {
                         em.slot_push("_")?;
                         em.pop()?;
                     }
@@ -670,6 +739,7 @@ impl Bars {
         let inside = inside?.clone();
         let bar = self.bars.get_mut(&inside)?;
         self.places.insert(id.to_owned(), inside);
+        let is_on_phone = bar.is_on_phone();
         let at = bar.items.iter().position(|i| i.id == id);
         let item = match at {
             Some(at) => &mut bar.items[at],
@@ -680,6 +750,7 @@ impl Bars {
                     props: HashMap::new(),
                     width: 0.0,
                     place: Place::default(),
+                    has_caption: false,
                 });
                 bar.items.last_mut()?
             }
@@ -690,7 +761,15 @@ impl Bars {
         if at.is_none() && item.is("hidden") {
             item.place.is_hidden = true;
         }
+        item.place.is_on_phone = is_on_phone;
+        item.has_caption = toolbar::shows_captions(is_on_phone);
         Some(item.place)
+    }
+
+    /// Everything in toolbars looks different now.
+    pub fn restyle(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
+        let mut items = self.bars.values_mut().flat_map(|b| &mut b.items);
+        frame(out, |em| items.try_for_each(|item| item.patch(em, daemon)))
     }
 
     fn leave(&mut self, id: &str) {
@@ -818,7 +897,8 @@ impl Bars {
             *name == "flexible-space" || item.is_some_and(|i| i.is("flexible"))
         };
         // On a phone, all buttons are after the title, also those before a flexible space.
-        let has_title = bar.is_on_phone() && !is_open && !bar.head.title.is_empty();
+        let is_on_phone = bar.is_on_phone();
+        let has_title = is_on_phone && !is_open && !bar.head.title.is_empty();
         let is_left_out = |item: &Item| has_title && item.name() == "flexible-space";
         let has_flexible = shown
             .iter()
@@ -847,33 +927,28 @@ impl Bars {
                         is_hidden: true,
                         is_held: false,
                         is_open,
+                        is_on_phone,
                     },
                     true => Place {
                         order: before.or(at.map(|a| a as i32 + 1)),
                         is_hidden: at.is_none() || over.contains(&name),
                         is_held: held_name.as_ref() == Some(&name),
                         is_open,
+                        is_on_phone,
                     },
                     false => Place {
                         order: before,
                         is_hidden: item.is("hidden") || is_left_out || over.contains(&name),
                         is_held: !item.is_common() && held_name.as_ref() == Some(&name),
                         is_open,
+                        is_on_phone,
                     },
                 };
                 if item.place == place {
                     continue;
                 }
                 item.place = place;
-                match item.kind.as_str() {
-                    "button" | "button-group" => {
-                        if let Some(state) = daemon.get_mut(&item.id) {
-                            toolbar::put_at(&mut state.props, place);
-                            toolbar::patch_place(em, state, place)?;
-                        }
-                    }
-                    _ => em.patch("view", &item.part(), &item.look())?,
-                }
+                item.patch(em, daemon)?;
             }
             let extras = shown.iter().enumerate();
             let extras = extras.filter(|(_, n)| is_custom && is_common(n));
@@ -1028,6 +1103,9 @@ impl Bars {
             if let Some(setting) = part.strip_prefix("set-").filter(|_| kind == "change") {
                 return self.on_setting(out, daemon, setting, props);
             }
+            if part == LOOK_PART {
+                return Ok(true.into());
+            }
             return self.on_dialog(out, daemon, kind, part, props);
         }
         let Some(bar) = self.bars.get_mut(id) else {
@@ -1069,6 +1147,24 @@ impl Bars {
                 bar.menu = Some("menu");
                 frame(out, |em| {
                     em.upsert_with("popup", &bar.part("menu"), &popup, |em| {
+                        let has_captions = toolbar::shows_captions(false);
+                        for (name, label, is_it) in [
+                            ("captions", "Icon and Text", has_captions),
+                            ("icons", "Icon Only", !has_captions),
+                        ] {
+                            // There is no space for names on a phone.
+                            if bar.is_on_phone() {
+                                break;
+                            }
+                            let mut item =
+                                vec![Prop::val("label", label), Prop::val("type", "radio")];
+                            item.extend(is_it.then(|| Prop::flag("checked")));
+                            em.upsert("menu-item", &bar.part(name), &item)?;
+                        }
+                        if !bar.is_on_phone() {
+                            let line = [Prop::val("type", "separator")];
+                            em.upsert("menu-item", &bar.part("look-line"), &line)?;
+                        }
                         let label = [Prop::val("label", "Customize Toolbar…")];
                         em.upsert("menu-item", &bar.part("customize"), &label)
                     })
@@ -1100,6 +1196,23 @@ impl Bars {
                         }
                         Ok(())
                     })
+                })?;
+            }
+            ("activate", "captions" | "icons") => {
+                let look = if part == "captions" {
+                    "labels"
+                } else {
+                    "icons"
+                };
+                frame(out, |em| {
+                    // It is about all toolbars, and whoever draws anything hears about it from the settings.
+                    let setting = [
+                        Prop::val("domain", "appearance"),
+                        Prop::val("key", "toolbar-look"),
+                        Prop::val("default", ""),
+                    ];
+                    em.upsert("setting", LOOK, &setting)?;
+                    em.message("set", LOOK, &[Prop::val("value", look)])
                 })?;
             }
             ("activate", "customize") => self.customize(out, daemon, id, props)?,

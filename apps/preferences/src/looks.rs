@@ -103,7 +103,7 @@ pub type Made = (
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-pub static MADE: [Made; 5] = [
+pub static MADE: [Made; 6] = [
     (
         "scroll-bars",
         "Scroll bars",
@@ -123,6 +123,11 @@ pub static MADE: [Made; 5] = [
         "titlebars",
         "Title bars",
         &[("auto", "Only when needed"), ("always", "Always")],
+    ),
+    (
+        "toolbar-look",
+        "Toolbars",
+        &[("icons", "Icons only"), ("labels", "Icons and text")],
     ),
     (
         "window-animation",
@@ -161,7 +166,11 @@ pub fn is_multicolor(theme: Option<&[Prop]>, accent: &str, own: &str) -> bool {
 fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     for (name, label, values) in &MADE {
         // Windows fill the screen there, without any of this.
-        if devices::on_phone() && matches!(*name, "titlebars" | "window-animation" | "window-zoom")
+        if devices::on_phone()
+            && matches!(
+                *name,
+                "titlebars" | "toolbar-look" | "window-animation" | "window-zoom"
+            )
         {
             continue;
         }

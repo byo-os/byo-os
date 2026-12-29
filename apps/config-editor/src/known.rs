@@ -97,7 +97,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 375] = [
+static KEYS: [Known; 376] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -166,6 +166,8 @@ static KEYS: [Known; 375] = [
         "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."),
     key("appearance", "titlebars", "''", &["", "auto", "always"],
         "With “always”, every window has a title bar above its toolbar. If empty, the theme decides."),
+    key("appearance", "toolbar-look", "''", &["", "icons", "labels"],
+        "With “labels”, buttons in toolbars have their names below them. If empty, the theme decides."),
     key("appearance", "window-buttons", "''", &["", "left", "right", "split", "split-minimize", "split-zoom", "menu", "menu-only"],
         "The position of the window buttons. If empty, the theme decides."),
     key("appearance", "titlebar-shape", "''", &["", "bar", "wide", "tab", "bubble"],

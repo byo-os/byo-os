@@ -159,7 +159,13 @@ pub const ICON_SHAPE: &str = "app-icon-shape";
 
 /// These always come with a theme, unless someone has chosen something themselves: nothing is in another place then,
 /// and windows of one theme with the dialogs or scroll bars of another look like a mistake.
-const OF_LOOK: [&str; 4] = ["sheet-look", "titlebars", "scroll-bars", "window-animation"];
+const OF_LOOK: [&str; 5] = [
+    "sheet-look",
+    "titlebars",
+    "toolbar-look",
+    "scroll-bars",
+    "window-animation",
+];
 
 const SHEET: &str = "match-sheet";
 /// What has all rows in it
@@ -203,6 +209,7 @@ static GROUPS: [Group; 5] = [
         keys: &[
             BUTTONS,
             "titlebars",
+            "toolbar-look",
             "sheet-look",
             "window-animation",
             "window-zoom",

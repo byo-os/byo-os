@@ -498,6 +498,9 @@ const WIDGETS: &[(&str, &str)] = &[
     ("separator", "bg-line"),
     ("toolbar", ""),
     // What is only read there, such as how large something is shown
+    // The name of something in a toolbar, below it
+    ("toolbar-caption", "text-xs text-fg-muted"),
+    ("toolbar-caption-disabled", "text-fg/35"),
     (
         "toolbar-label",
         "rounded-full bg-raised/90 shadow-md bubble mirror-160 film-60",

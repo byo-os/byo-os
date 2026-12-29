@@ -28,7 +28,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 37] = [
+const STRUCTURE: [(&str, &[&str]); 38] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
@@ -37,6 +37,8 @@ const STRUCTURE: [(&str, &[&str]); 37] = [
     ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
     ("app-icon-shading", &["on", "off"]),
     ("titlebars", &["auto", "always"]),
+    // Whether the names of things in toolbars are below them
+    ("toolbar-look", &["icons", "labels"]),
     ("titlebar-shape", &["bar", "wide", "tab", "bubble"]),
     (
         "window-buttons",
@@ -128,7 +130,7 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 19] = [
+const CHOICES: [&str; 20] = [
     APP_ACCENTS,
     "icon-theme",
     "symbol-theme",
@@ -138,6 +140,7 @@ const CHOICES: [&str; 19] = [
     "scroll-bar-side",
     "overscroll",
     "titlebars",
+    "toolbar-look",
     "window-animation",
     "window-zoom",
     "sheet-look",
@@ -226,7 +229,7 @@ const MOST_ACCENTS: usize = 24;
 const MOST_COLORS: usize = 64;
 
 /// Those of a palette that are in the `appearance` object, too, as others calculate with them
-const TOLD: [&str; 11] = [
+const TOLD: [&str; 12] = [
     "backdrop",
     "control",
     "dialog-padding",
@@ -238,10 +241,11 @@ const TOLD: [&str; 11] = [
     "toolbar-md-size",
     "toolbar-sm-size",
     "tool-size",
+    "tool-icon-size",
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 50] = [
+const SIZES: [(&str, f64, f64); 51] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -288,6 +292,8 @@ const SIZES: [(&str, f64, f64); 50] = [
     ("toolbar-sm-size", 28.0, 72.0),
     ("tool-size", 18.0, 44.0),
     ("tool-wide-size", 20.0, 56.0),
+    // Icons of buttons that are alone in a toolbar
+    ("tool-icon-size", 16.0, 40.0),
     ("document-bar-size", 22.0, 48.0),
     ("document-tab-size", 18.0, 40.0),
     ("list-header-size", 16.0, 40.0),
