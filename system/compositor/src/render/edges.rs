@@ -39,6 +39,8 @@ pub struct Params {
     line_count: u32,
     /// A bit for each ring that is
     dotted: u32,
+    /// How far along the pattern the node begins
+    shift: f32,
 }
 
 impl UiMaterial for EdgesMaterial {
@@ -74,6 +76,7 @@ impl Params {
             ring_count: edges.rings.len().min(MOST) as u32,
             line_count: 0,
             dotted: 0,
+            shift: 0.0,
         };
         for (i, ring) in edges.rings.iter().take(MOST).enumerate() {
             new.dotted |= u32::from(ring.is_dotted) << i;
@@ -111,6 +114,16 @@ impl Params {
         }
         new
     }
+
+    /// Begin the pattern where something else does, which the node is `away` from. Only what is left of that after whole
+    /// repeats counts, so that there are few of these, however far something moves.
+    fn shift_by(&mut self, away: Vec2) {
+        let count = self.line_count as usize;
+        if count > 0 {
+            let period = self.places[count - 1].x - self.places[0].x;
+            self.shift = away.dot(self.direction).round().rem_euclid(period.max(1.0));
+        }
+    }
 }
 
 /// More than there are in a theme. If something makes new ones all the time, old ones are forgotten.
@@ -124,13 +137,23 @@ pub fn draw_edges(
         &Edges,
         &ComputedNode,
         Option<&MaterialNode<EdgesMaterial>>,
+        Option<&ChildOf>,
     )>,
+    places: Query<(&ComputedNode, &UiGlobalTransform)>,
     mut materials: ResMut<Assets<EdgesMaterial>>,
     mut shared: Local<Vec<(Params, Handle<EdgesMaterial>)>>,
     mut commands: Commands,
 ) {
-    for (entity, edges, node, old) in &nodes {
-        let params = Params::new(edges, node.inverse_scale_factor.recip());
+    let corner = |entity| {
+        let (node, place) = places.get(entity).ok()?;
+        Some(place.translation - node.size * 0.5)
+    };
+    for (entity, edges, node, old, parent) in &nodes {
+        let mut params = Params::new(edges, node.inverse_scale_factor.recip());
+        let around = parent.filter(|_| edges.is_anchored);
+        if let Some((to, from)) = around.and_then(|p| corner(entity).zip(corner(p.parent()))) {
+            params.shift_by(to - from);
+        }
         let shown = old.and_then(|old| materials.get(&old.0));
         if shown.is_some_and(|m| m.params == params) {
             continue;
@@ -159,7 +182,22 @@ mod tests {
         Edges {
             rings: parse(rings),
             pattern: parse_pattern(pattern),
+            ..Edges::default()
         }
+    }
+
+    #[test]
+    fn patterns_that_stay_where_they_are() {
+        let css = "repeating-linear-gradient(to bottom, red 0, blue 16px)";
+        let edges = edges("", css);
+        let shift = |scale: f32, x: f32, y: f32| {
+            let mut params = Params::new(&edges, scale);
+            params.shift_by(Vec2::new(x, y));
+            params.shift
+        };
+        // Only the way along the pattern counts, and whole repeats don't.
+        assert_eq!([shift(1.0, 7.0, 3.0), shift(1.0, 0.0, 35.0)], [3.0, 3.0]);
+        assert_eq!([shift(2.0, 0.0, 35.0), shift(1.0, 0.0, -3.0)], [3.0, 13.0]);
     }
 
     #[test]

@@ -112,6 +112,9 @@ pub struct ViewProps {
     // One more inside of these, for what has the focus: `edge-dotted`
     #[prop(skip)]
     pub has_dotted_edge: bool,
+    // A repeating pattern begins where the parent does: `bg-anchored`
+    #[prop(skip)]
+    pub is_anchored: bool,
     // The color that spreads from where it is pressed: `splash`. See `render/splash.rs`.
     #[prop(skip)]
     pub splash: Option<Color>,

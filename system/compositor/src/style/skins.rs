@@ -111,11 +111,18 @@ const WIDGETS: &[(&str, &str)] = &[
         "slider-mark",
         "self-center w-0.5 h-2.5 -ml-px rounded-full bg-fg-faint",
     ),
+    // On top of these, if it has ticks that it can point at
+    ("slider-knob-ticks", ""),
+    ("slider-face-ticks", ""),
+    ("slider-grip-ticks", ""),
     ("slider-ticks", "hidden"),
     ("slider-tick", ""),
     ("scroll-track", "rounded-full bg-raised/50"),
     ("scroll-track-idle", "rounded-full"),
     ("scroll-track-empty", ""),
+    // Behind all of one that is always there
+    ("scroll-bar", ""),
+    ("scroll-bar-horizontal", ""),
     ("scroll-thumb", "rounded-full bg-fg/30"),
     ("scroll-thumb-hover", "bg-fg/50"),
     ("scroll-thumb-pressed", "bg-fg/60"),
@@ -131,7 +138,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("scroll-sign-left", ""),
     ("scroll-sign-right", ""),
     ("scroll-sign-disabled", "opacity-50"),
-    // Only with `scroll-arrows=thumb`
+    // Those that go sideways, on top of the others, if they are always there
     ("scroll-track-horizontal", ""),
     ("scroll-thumb-horizontal", ""),
     ("scroll-knob", "rounded-control bg-control edge-raised"),
@@ -455,6 +462,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("list-selected", "bg-selected inside-fg-fg"),
     ("list-selected-inactive", "bg-selected-inactive"),
     ("grid-item", "rounded-lg"),
+    // On top of `list-selected`
+    ("grid-selected", ""),
     ("document-tab-bar", ""),
     ("document-tab-bar-side", "border-r border-line"),
     ("document-tab", "rounded-lg"),
@@ -547,6 +556,9 @@ const WIDGETS: &[(&str, &str)] = &[
         "rounded-full bubble mirror-160 film-60 bg-field/60 inside-fg-normal",
     ),
     ("field-bubble-focus", "bg-field border border-accent"),
+    // On top of these, if it is for searching
+    ("field-search", ""),
+    ("field-search-focus", ""),
     (
         "well",
         "rounded-control border border-control-line bg-control inside-fg-normal",
@@ -798,6 +810,15 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-strip-line-inactive", "bg-line"),
     ("window-frame-mark", "bg-fg/30"),
     ("window-frame-mark-level", ""),
+    // Those of `beads` each have their own.
+    ("window-button-minimize", ""),
+    ("window-button-minimize-inactive", ""),
+    ("window-button-minimize-hover", ""),
+    ("window-button-minimize-pressed", ""),
+    ("window-button-maximize", ""),
+    ("window-button-maximize-inactive", ""),
+    ("window-button-maximize-hover", ""),
+    ("window-button-maximize-pressed", ""),
     ("window-button-close", ""),
     ("window-button-close-inactive", ""),
     ("window-button-close-hover", ""),

@@ -1330,6 +1330,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
     if let Some(rest) = class.strip_prefix("bg-") {
+        if rest == "anchored" {
+            props.is_anchored = true;
+            return;
+        }
         if props.tw_gradient.shape(rest) {
             props.background_gradient = None;
             return;

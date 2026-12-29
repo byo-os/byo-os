@@ -88,6 +88,9 @@ whole pixels of the screen if it isn't tilted. `bg-checks` has squares as large 
 +view b class="bg-checks from-white to-surface"
 ```
 
+With `bg-anchored`, a repeating pattern begins where the parent does, so it stays in its place while the view moves over it, as the ripples in the thumb of
+a scroll bar can.
+
 There is one of these for a view, on top of its other background. All that look the same are drawn with the same material, so it
 doesn't matter how many there are.
 

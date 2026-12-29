@@ -26,6 +26,8 @@ struct Edges {
     line_count: u32,
     // A bit for each ring that is
     dotted: u32,
+    // How far along the pattern the node begins
+    shift: f32,
 }
 
 @group(1) @binding(0) var<uniform> edges: Edges;
@@ -116,7 +118,7 @@ fn pattern(start: vec2<f32>, end: vec2<f32>, border: vec4<f32>, soft: f32, in: V
     } else {
         let size = start + end;
         let reach = dot(abs(edges.direction), size);
-        color = line(dot(start - size * 0.5, edges.direction) + reach * 0.5);
+        color = line(dot(start - size * 0.5, edges.direction) + reach * 0.5 + edges.shift);
     }
     // It ends where round corners do.
     let corner = round_corner(start, end, border, in);

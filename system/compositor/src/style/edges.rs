@@ -32,6 +32,8 @@ pub struct Edges {
     pub rings: Vec<Ring>,
     /// Behind these
     pub pattern: Option<Pattern>,
+    /// The pattern begins where the parent does, so it stays in its place if only the node moves.
+    pub is_anchored: bool,
 }
 
 /// What a class such as `edge-raised` stands for
@@ -83,13 +85,15 @@ pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewProps, old: Opt
         let color = props.ink.or_else(|| any_color("fg"));
         rings.extend(color.into_iter().flat_map(dots));
     }
-    let new = Edges {
+    let mut new = Edges {
         rings,
         pattern: match &props.background_gradient {
             Some(css) => gradient::parse_pattern(css),
             None => props.tw_gradient.pattern(),
         },
+        is_anchored: false,
     };
+    new.is_anchored = props.is_anchored && new.pattern.is_some();
     if new == Edges::default() {
         if old.is_some() {
             let mut entity = commands.entity(entity);
@@ -108,6 +112,17 @@ mod tests {
 
     fn color(name: &str) -> Color {
         any_color(name).unwrap()
+    }
+
+    #[test]
+    fn patterns_can_be_anchored() {
+        let mut props = ViewProps::default();
+        apply_classes(
+            &mut props,
+            "bg-white bg-anchored bg-[repeating-linear-gradient(red_0px,blue_4px)]",
+        );
+        assert!(props.is_anchored && props.background_gradient.is_some());
+        assert!(props.background_color.is_some());
     }
 
     #[test]
