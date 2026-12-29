@@ -9,6 +9,8 @@ use byo::scanner::{Handler, Scanner};
 use byo::tree::{ObjectState, ObjectTree};
 use byo::{Command, EventKind, Prop};
 
+#[cfg(feature = "bridge")]
+pub mod bridge;
 #[cfg(feature = "layout")]
 pub mod layout;
 pub mod navigation;

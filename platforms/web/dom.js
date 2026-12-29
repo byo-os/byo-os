@@ -169,7 +169,10 @@ function renderer(root, send, decide) {
 
 // One history entry represents the final public destinations of a whole batch.
 // The primary path and query keys depend only on declared names.
-function routeHistory(send, pathMode = false) {
+function routeHistory(send, pathMode = false, reinstate = () => false) {
+    // A new WASM instance has its own entry IDs. Never reuse a token after reload.
+    const epoch = performance.timeOrigin + ":" + performance.now();
+    let checkpoint;
     const views = new Map();
     const owned = new Set();
     let restoring = false;
@@ -200,8 +203,11 @@ function routeHistory(send, pathMode = false) {
     }
 
     const stack = () => Array.isArray(history.state?.byoRoutes) ? history.state.byoRoutes : [];
+    function state(entries) {
+        return {byoRoutes:entries, byoEpoch:epoch, byoCheckpoint:checkpoint};
+    }
     function replace(url, entries) {
-        history.replaceState({...history.state, byoRoutes:entries}, "", url);
+        history.replaceState({...history.state, ...state(entries)}, "", url);
     }
     function restore(initial = false) {
         if (!views.size) return;
@@ -217,8 +223,12 @@ function routeHistory(send, pathMode = false) {
             }
         } finally { restoring = false; }
         const url = address();
-        if (stack().at(-1) !== url || new URL(url, location.href).href !== location.href) {
-            replace(url, [url]);
+        const valid = stack().at(-1) === url && new URL(url, location.href).href === location.href;
+        const saved = history.state;
+        if (valid && saved.byoEpoch === epoch && saved.byoCheckpoint && reinstate(saved.byoCheckpoint)) {
+            checkpoint = saved.byoCheckpoint;
+        } else {
+            replace(url, valid ? stack() : [url]);
         }
     }
     return {
@@ -227,7 +237,8 @@ function routeHistory(send, pathMode = false) {
             restore(true);
             window.addEventListener("popstate", () => restore());
         },
-        commit({nodes, removed}, back) {
+        commit({nodes, removed, checkpoint:token}, back) {
+            if (token) checkpoint = token;
             const operations = new Set();
             for (const id of removed) {
                 if (views.delete(id)) operations.add("replace");
@@ -257,7 +268,7 @@ function routeHistory(send, pathMode = false) {
             const index = entries.slice(0,-1).lastIndexOf(url);
             if (!push && index >= 0) history.go(index + 1 - entries.length);
             else if (!push && pop) replace(url, [...entries.slice(0,-1), url]);
-            else history.pushState({byoRoutes:[...entries.slice(-49), url]}, "", url);
+            else history.pushState(state([...entries.slice(-49), url]), "", url);
         },
     };
 }
@@ -276,7 +287,8 @@ async function mount(root, wasm) {
         try { instance.exports.control(handle, code); }
         finally { back = false; }
     }
-    const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:");
+    const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:",
+        token => instance.exports.restore_checkpoint(token));
     const apply = renderer(root, send, (...args) => instance.exports.back_drag(...args));
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {

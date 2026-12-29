@@ -96,6 +96,11 @@ the current entry. Explicit push forces a new entry. Otherwise the host
 can traverse to a known matching snapshot without undoing changes to other
 navigators. The last 50 URL snapshots are tracked for this purpose. Browser
 Back and Forward restore destinations without pushing another entry.
+The bridge also retains up to 50 public stack checkpoints, each with the
+last 50 entries per navigator. Same-URL pushes have distinct identities.
+The app validates the target first. Only matching public destinations can
+restore a checkpoint. Reloads and expired checkpoints fall back to the URL.
+Private stacks are never rewound by public history traversal.
 Asynchronous vetoes, integrated toolbar titles, tab mode, interactive native page previews
 and mobile bindings remain future work.
 

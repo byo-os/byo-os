@@ -1,0 +1,181 @@
+//! Platform-neutral record batches for hosts that use a JSON interface.
+//! Only numeric handles cross the callback boundary.
+use std::collections::HashMap;
+
+use crate::{Action, Runtime};
+use byo::{Command, tree::PropValue};
+use serde_json::{Value, json};
+
+#[derive(Default)]
+pub struct Bridge {
+    runtime: Runtime,
+    handles: HashMap<String, u32>,
+    next: u32,
+    public: std::collections::HashSet<String>,
+    checkpoints: std::collections::VecDeque<(u32, crate::routes::Checkpoint)>,
+    serial: u32,
+}
+
+impl Bridge {
+    /// Project the final state of each changed object once per batch.
+    pub fn apply(&mut self, commands: &[Command]) -> String {
+        let delta = match self.runtime.try_apply(commands) {
+            Ok(delta) => delta,
+            Err(message) => return json!({"error":message,"nodes":[],"removed":[]}).to_string(),
+        };
+        let mut record = false;
+        for id in &delta.removed {
+            record |= self.public.remove(id);
+            self.handles.remove(id);
+        }
+
+        let mut nodes = Vec::with_capacity(delta.changed.len());
+        for id in delta.changed {
+            let node = self.runtime.tree().get(&id).unwrap();
+            let kind = node.kind.as_type().unwrap_or("view");
+            let handle = if matches!(
+                kind,
+                "navigation-view" | "button" | "menu-item" | "text-field" | "checkbox" | "slider"
+            ) || (kind == "app-window" && node.props.contains_key("parent"))
+            {
+                Some(*self.handles.entry(id.clone()).or_insert_with(|| {
+                    self.next = self.next.checked_add(1).expect("control handle exhausted");
+                    self.next
+                }))
+            } else {
+                self.handles.remove(&id);
+                None
+            };
+            let private = kind == "navigation-view" && crate::routes::is_private(node);
+            if kind == "navigation-view" && !private {
+                record |= self.public.insert(id.clone()) || delta.operations.contains_key(&id);
+            } else {
+                record |= self.public.remove(&id);
+            }
+            let props: Value = node
+                .props
+                .iter()
+                .filter(|(key, _)| !private || !matches!(key.as_str(), "route" | "name"))
+                .map(|(key, value)| {
+                    let value = match value {
+                        PropValue::Flag => Value::Bool(true),
+                        PropValue::Str(s) => Value::String(s.clone()),
+                    };
+                    (key.clone(), value)
+                })
+                .collect();
+            let navigation = (kind == "navigation-view").then(|| {
+                use crate::navigation::{BACK_EDGE, Navigation, SLIDE_MS, SPLIT_WIDTH, sidebar_id};
+                let panes = |wide| {
+                    let n = Navigation::for_view(node, wide);
+                    json!({"sidebar":n.sidebar,"content":n.content,"back":n.back})
+                };
+                json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH, "edge":BACK_EDGE, "duration":SLIDE_MS, "reverse":props["first"]=="content",
+                       "compact":panes(false), "wide":panes(true)})
+            });
+            nodes.push(json!({
+                "navigation": navigation, "operation":delta.operations.get(&id),
+                "id": id, "kind": kind, "props": props, "handle": handle,
+                "children": node.children, "parent": node.parent,
+            }));
+        }
+        if record {
+            if let Some(checkpoint) = self.runtime.routes.checkpoint(self.runtime.tree()) {
+                self.serial = self.serial.checked_add(1).expect("history exhausted");
+                if self.checkpoints.len() == 50 {
+                    self.checkpoints.pop_front();
+                }
+                self.checkpoints.push_back((self.serial, checkpoint));
+            }
+        }
+        json!({"nodes": nodes, "removed": delta.removed,
+            "checkpoint": record.then_some(self.serial)})
+        .to_string()
+    }
+
+    /// Only reinstate local entry IDs after the app has validated the destination.
+    pub fn restore(&mut self, token: u32) -> bool {
+        let Some((_, saved)) = self.checkpoints.iter().find(|(key, _)| *key == token) else {
+            return false;
+        };
+        self.runtime.routes.restore(&self.runtime.tree, saved)
+    }
+
+    pub fn control(&mut self, handle: u32, action: Action) -> Option<Command> {
+        let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
+        self.runtime.control(id, action)
+    }
+
+    pub fn close(&mut self, handle: u32) -> Option<Command> {
+        self.control(handle, Action::Close)
+    }
+
+    pub fn press(&mut self, handle: u32) -> Option<Command> {
+        self.control(handle, Action::Press)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo::{EventKind, parser::parse};
+
+    #[test]
+    fn duplicate_urls_restore_distinct_entries_without_rewinding_private_navigation() {
+        let mut host = Bridge::default();
+        let mut apply = |s: &str| {
+            let batch = host.apply(&parse(s).unwrap());
+            let data: Value = serde_json::from_str(&batch).unwrap();
+            data["checkpoint"].as_u64().unwrap() as u32
+        };
+        let first = apply(
+            "+navigation-view n name=primary route=home +navigation-view a name=auth route=login private",
+        );
+        let second =
+            apply("@navigation-view n route=home operation=push @navigation-view a route=verify");
+        assert_ne!(first, second);
+        let original = host.runtime.routes().stack("primary").to_vec();
+        assert!(host.restore(first));
+        assert_eq!(host.runtime.routes().stack("primary"), &original[..1]);
+        assert_eq!(host.runtime.routes().stack("auth")[1].route, "verify");
+        assert!(host.restore(second));
+        assert_eq!(host.runtime.routes().stack("primary"), original);
+        host.apply(&parse("@navigation-view n route=another").unwrap());
+        assert!(!host.restore(second));
+        assert!(!host.restore(u32::MAX));
+    }
+
+    #[test]
+    fn private_routes_never_cross_the_browser_bridge() {
+        let mut web = Bridge::default();
+        let batch =
+            web.apply(&parse("+navigation-view panel name=login route=secret private").unwrap());
+        assert!(!batch.contains("secret"));
+        assert!(!batch.contains("login"));
+        let data: Value = serde_json::from_str(&batch).unwrap();
+        let handle = data["nodes"][0]["handle"].as_u64().unwrap() as u32;
+        assert!(
+            web.control(handle, Action::Navigate("foreign".into()))
+                .is_none()
+        );
+        let invalid = web.apply(&parse("@navigation-view panel ~private").unwrap());
+        assert!(invalid.contains("error"));
+        assert!(!invalid.contains("secret"));
+    }
+
+    #[test]
+    fn handles_survive_patches_but_not_removal() {
+        let mut web = Bridge::default();
+        let batch = web.apply(&parse("+button b label=Go disabled").unwrap());
+        let data: Value = serde_json::from_str(&batch).unwrap();
+        let handle = data["nodes"][0]["handle"].as_u64().unwrap() as u32;
+        assert!(web.press(handle).is_none());
+        web.apply(&parse("@button b ~disabled").unwrap());
+        assert!(
+            matches!(web.press(handle), Some(Command::Event {id, kind: EventKind::Press, ..}) if id == "b")
+        );
+        web.apply(&parse("-button b").unwrap());
+        web.apply(&parse("+button b").unwrap());
+        assert!(web.press(handle).is_none());
+    }
+}

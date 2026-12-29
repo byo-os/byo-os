@@ -35,6 +35,16 @@ rustup target. It checks portability of the core without a browser or DOM.
    to the app or serialize with `Emitter::frame` and `Emitter::commands`.
    Queue callbacks until reconciliation finishes to avoid reentrant updates.
 
+## Host bridge
+
+Enable `bridge` to use [Bridge](src/bridge.rs) from a native or browser
+adapter. It emits JSON records with ordered children and stable numeric
+callback handles. Dispatch `Action` values with `control` and feed the
+app response back into `apply`. Check the returned batch for an error
+before changing widgets. Use `Runtime::try_apply` when processing
+untrusted input without the bridge. See the [navigation contract](../../platforms/NAVIGATION.md)
+for public and private stacks and one-shot operations.
+
 ## Current scope
 
 The runtime uses the named-object semantics of `byo::tree::ObjectTree`.

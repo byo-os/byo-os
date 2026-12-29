@@ -162,3 +162,49 @@ pub(crate) fn take_operations(
     }
     Ok(ops)
 }
+
+/// A mount-local checkpoint contains no private routes or widget state.
+#[cfg(feature = "bridge")]
+pub(crate) struct Checkpoint(HashMap<String, Vec<Entry>>);
+
+#[cfg(feature = "bridge")]
+impl Routes {
+    pub(crate) fn checkpoint(&self, tree: &ObjectTree) -> Option<Checkpoint> {
+        let mut public = HashMap::new();
+        for node in tree.objects_of_type("navigation-view") {
+            if is_private(node) {
+                continue;
+            }
+            let PropValue::Str(name) = &node.props["name"] else {
+                continue;
+            };
+            let stack = self.stack(name);
+            public.insert(
+                name.clone(),
+                stack[stack.len().saturating_sub(50)..].to_vec(),
+            );
+        }
+        (!public.is_empty()).then_some(Checkpoint(public))
+    }
+
+    pub(crate) fn restore(&mut self, tree: &ObjectTree, saved: &Checkpoint) -> bool {
+        let views = tree.objects_of_type("navigation-view");
+        let public = views.iter().filter(|node| !is_private(node));
+        if public.clone().count() != saved.0.len() {
+            return false;
+        }
+        for view in public {
+            let PropValue::Str(name) = &view.props["name"] else {
+                return false;
+            };
+            let Some(stack) = saved.0.get(name) else {
+                return false;
+            };
+            if stack.last().map(|e| &e.route) != self.stack(name).last().map(|e| &e.route) {
+                return false;
+            }
+        }
+        self.stacks.extend(saved.0.clone());
+        true
+    }
+}

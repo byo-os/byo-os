@@ -159,11 +159,15 @@ async function checkPathHistory(browser) {
     await page.goto("https://routes.test/mail?lang=en");
     await page.addScriptTag({content:readFileSync(path.join(__dirname,"dom.js"),"utf8")});
     const result = await page.evaluate(() => {
-        const coordinator = routeHistory(() => {}, true);
+        let checkpoint = 0;
+        const coordinator = routeHistory(() => {}, true, token => {
+            window.restored = token;
+            return true;
+        });
         const nav = (name, route, operation) => ({
             id:name, navigation:{}, props:{name, route}, operation,
         });
-        const batch = (...nodes) => coordinator.commit({nodes,removed:[]},false);
+        const batch = (...nodes) => coordinator.commit({nodes,removed:[],checkpoint:++checkpoint},false);
         batch(nav("primary","/mail"), nav("chat","/"));
         coordinator.start();
         const before = history.length;
@@ -174,10 +178,17 @@ async function checkPathHistory(browser) {
         const replaced = history.length - before;
         batch(nav("chat","alice","push"));
         const duplicate = history.length - before;
-        coordinator.commit({nodes:[],removed:["chat"]},false);
-        return {url, pushed, replaced, duplicate, remaining:location.search};
+        window.removeChat = () => coordinator.commit({nodes:[],removed:["chat"]},false);
+        return {url, pushed, replaced, duplicate};
     });
-    assert.deepEqual(result,{url:"/mail/42?lang=en&chat=alice+%26+bob",pushed:1,replaced:1,duplicate:2,remaining:"?lang=en"});
+    assert.deepEqual(result,{url:"/mail/42?lang=en&chat=alice+%26+bob",pushed:1,replaced:1,duplicate:2});
+    page.setDefaultTimeout(4000);
+    await page.goBack();
+    await page.waitForFunction(() => window.restored === 3);
+    await page.goForward();
+    await page.waitForFunction(() => window.restored === 4);
+    await page.evaluate(() => window.removeChat());
+    assert.equal(new URL(page.url()).search,"?lang=en");
     await page.close();
 }
 

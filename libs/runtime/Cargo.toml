@@ -6,10 +6,12 @@ license.workspace = true
 
 [features]
 default = []
+bridge = ["dep:serde_json"]
 layout = ["dep:taffy"]
 
 [dependencies]
 byo.workspace = true
+serde_json = { version = "1", optional = true }
 taffy = { version = "0.14", optional = true, default-features = false, features = ["std", "taffy_tree", "flexbox"] }
 
 [[example]]
