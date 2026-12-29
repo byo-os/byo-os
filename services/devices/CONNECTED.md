@@ -206,13 +206,13 @@ until = 2027-01-15
 | `sync` | Synchronized folders shared with them | always | always | always | always |
 | `media` | See and control what is playing | always | ask | ask | never |
 | `play` | Play sound and videos here | always | ask | ask | ask |
-| `screen` | See my screen | once | ask | never | ask |
-| `control` | Pointer and keyboard | once | ask | never | ask |
+| `screen` | See my screen | once | ask | ask | ask |
+| `control` | Pointer and keyboard | once | ask | ask | ask |
 | `app` | Use an app together | always | ask | ask | ask |
 | `shell` | Terminal, apps and all files | once | never | never | never |
 | `agents` | Agents | once | never | never | never |
 | `search` | Search my files | once | never | never | never |
-| `store` | Keep their backups here | always | ask | never | ask |
+| `store` | Keep their backups here | always | ask | ask | ask |
 
 The columns say what these people may do on my device. A household or team is like friends, except that `print` is `always`.
 
