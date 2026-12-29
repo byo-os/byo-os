@@ -20,9 +20,9 @@ pub const OBSERVED: &str = "desktop-theme";
 pub const STANDARD: &str = "Default";
 
 /// The headings in the sheet, and which of ours are below each. Those that others made come last.
-const FAMILIES: [(&str, &[&str]); 4] = [
-    // Ours comes before these.
-    ("Modern", &["paper"]),
+const FAMILIES: [(&str, &[&str]); 5] = [
+    // Only ours
+    ("Modern", &[]),
     (
         "Redmond",
         &[
@@ -33,14 +33,12 @@ const FAMILIES: [(&str, &[&str]); 4] = [
         ],
     ),
     ("Cupertino", &["cupertino-vintage", "cupertino-classic"]),
+    // Several companies have made desktops there.
     (
-        "Workstations",
-        &[
-            "mountain-view-classic",
-            "redwood-classic",
-            "workstation-classic",
-        ],
+        "Mountain View",
+        &["mountain-view-classic", "mountain-view-studio", "paper"],
     ),
+    ("Workstations", &["redwood-classic", "workstation-classic"]),
 ];
 
 const SHEET: &str = "themes-sheet";

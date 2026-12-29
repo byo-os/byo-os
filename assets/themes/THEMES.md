@@ -13,6 +13,7 @@ settings.
 | [`redmond-vintage.toml`](redmond-vintage.toml) | “Redmond Vintage”: white windows with a thick frame, gray buttons, and icons on the desktop for minimized windows |
 | [`cupertino-vintage.toml`](cupertino-vintage.toml) | “Cupertino Vintage”: black lines on white, and six stripes in the title bar |
 | [`mountain-view-classic.toml`](mountain-view-classic.toml) | “Mountain View Classic”: oblong buttons, a single one in the title bar, and scroll bars with both arrows on the thumb |
+| [`mountain-view-studio.toml`](mountain-view-studio.toml) | “Mountain View Studio”: slanted titles and menus, pink fields, red ticks, and diamonds that are half blue |
 | [`workstation-classic.toml`](workstation-classic.toml) | “Workstation Classic”: everything is a block with a light and a dark side, also the frames of windows |
 
 | [`redwood-classic.toml`](redwood-classic.toml) | “Redwood Classic”: black and gray, with the menus of an app in a panel at the top left, scroll bars at the left, and the dock at the right |
@@ -38,6 +39,8 @@ in them. What we looked at for colors, lines and sizes, in this order:
 - for “Cupertino Vintage”, those of [Mac OS 7.0](https://guidebookgallery.org/screenshots/macos70)
 - for “Mountain View Classic” and “Workstation Classic”, those of [OpenWindows](https://guidebookgallery.org/screenshots/openwindows) and of
   [CDE](https://guidebookgallery.org/screenshots/solaris26), and a [desktop](https://toastytech.com/guis/sol2.html) at Toastytech
+- for “Mountain View Studio”, [pictures of IRIX 6.5](https://www.operating-system.org/betriebssystem/_english/bs-irix.htm), and figures in SGI's
+  [IRIX Interactive Desktop User Interface Guidelines](https://www.tech-pubs.net/sgi_developer/books/007-2167-006/ch03.html), pixel by pixel
 
 “Paper” is in the manner of [Material 3 Expressive](https://m3.material.io/blog/building-with-m3-expressive), with sizes, corners and colors from
 the specs there, and windows as in pictures of the [desktop mode of Android](https://developer.android.com/develop/adaptive-apps/guides/support-desktop-windowing):

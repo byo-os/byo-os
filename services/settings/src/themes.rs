@@ -1782,7 +1782,7 @@ pub fn renamed(id: &str) -> Option<&'static str> {
 mod tests {
     use super::*;
 
-    const OURS: [(&str, &str); 12] = [
+    const OURS: [(&str, &str); 13] = [
         (
             "redmond-classic",
             include_str!("../../../assets/themes/redmond-classic.toml"),
@@ -1810,6 +1810,10 @@ mod tests {
         (
             "mountain-view-classic",
             include_str!("../../../assets/themes/mountain-view-classic.toml"),
+        ),
+        (
+            "mountain-view-studio",
+            include_str!("../../../assets/themes/mountain-view-studio.toml"),
         ),
         (
             "workstation-classic",

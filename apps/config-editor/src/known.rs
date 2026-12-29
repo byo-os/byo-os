@@ -97,7 +97,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 374] = [
+static KEYS: [Known; 375] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -140,7 +140,7 @@ static KEYS: [Known; 374] = [
         "With “off”, shaking the pointer doesn’t make it larger."),
     key("appearance", "pointer-theme", "''", &["", "system"],
         "With “system”, the pointers of the system’s theme are used."),
-    key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "mountain-view-classic", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
+    key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
         "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."),
     key("appearance", "theme-accent", "''", &[],
         "The accent color of the theme, such as “lake”. If empty, its first one."),
@@ -154,6 +154,8 @@ static KEYS: [Known; 374] = [
         "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."),
     key("appearance", "colors-mountain-view-classic", "''", &["", "standard", "sand", "fog", "moss", "orchid", "copper", "aqua"],
         "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."),
+    key("appearance", "colors-mountain-view-studio", "''", &["", "standard", "coast", "redwood", "meadow", "dusk", "clay", "night"],
+        "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."),
     key("appearance", "colors-workstation-classic", "''", &["", "standard", "harbor", "canyon", "grove", "dunes", "twilight", "granite"],
         "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."),
     key("appearance", "colors-redwood-classic", "''", &["", "standard", "slate", "moss", "sand", "mauve", "chalk"],
