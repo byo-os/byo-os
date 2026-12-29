@@ -195,7 +195,7 @@ impl Pages {
     /// What had the focus may be gone after the step before.
     pub(crate) fn focus_step(&mut self) {
         if let Some(sheet) = &self.sheet {
-            let field = sheets::first_field(sheet);
+            let field = sheets::first_field(sheet, byo_kit::device::is_phone(&self.window));
             self.page(|page| page.focus(field, ""));
         }
     }

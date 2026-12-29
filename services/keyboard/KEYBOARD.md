@@ -28,7 +28,7 @@ again or someone touches the field once more. A key of a real keyboard that type
 until someone touches a field. Keys for the volume and so on don't count.
 
 While it is there, it has a `reserve` with the flag `keyboard`, and `bottom` as its height. Windows keep their size, as their layout would jump
-otherwise, and get that as their safe area at the bottom. It asks the field where the caret is, and has it shown with `.reveal`. On a phone, the last 20
+otherwise, and get that as their safe area at the bottom. It asks the field where the caret is, and has that shown with `.reveal`, or all of the field if it has one line. On a phone, the last 20
 pixels of the keyboard have no keys, for the bar with which one goes home.
 
 It is as wide as the screen, but not wider than 760 pixels, in the middle.

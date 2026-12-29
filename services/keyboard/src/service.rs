@@ -885,8 +885,11 @@ impl Service {
             self.asks_at = Some(now + LOOKS_AGAIN);
         }
         if reveals {
-            let caret = get(props, "caret").unwrap_or(&target);
-            let index = get(props, "caret-index").map(|i| val("index", i));
+            // One line should be there with its edges, but a long text only has to be where one writes.
+            let caret = get(props, "caret").filter(|_| field.has_lines);
+            let index = caret.and(get(props, "caret-index"));
+            let caret = caret.unwrap_or(&target);
+            let index = index.map(|i| val("index", i));
             self.out
                 .batch(|em| em.message("reveal", caret, index.as_slice()));
         }

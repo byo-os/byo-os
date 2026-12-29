@@ -16,7 +16,7 @@ impl Pages {
             pair.is_new = !self.model.is_ready();
             self.look_for_camera();
         }
-        let field = sheets::first_field(&sheet);
+        let field = sheets::first_field(&sheet, byo_kit::device::is_phone(&self.window));
         self.sheet = Some(sheet);
         self.draw();
         self.page(|page| page.focus(field, seat));

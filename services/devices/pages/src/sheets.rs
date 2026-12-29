@@ -583,7 +583,7 @@ pub fn is_pass(text: &str) -> bool {
 }
 
 /// Which field gets the focus when a step begins
-pub fn first_field(sheet: &Sheet) -> &'static str {
+pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
     match sheet {
         Sheet::Name { .. } | Sheet::Child(_) => "dp-in-name",
         Sheet::Kit { .. } => "dp-in-kit",
@@ -598,6 +598,8 @@ pub fn first_field(sheet: &Sheet) -> &'static str {
         Sheet::Pair(pair) if !pair.has_field() || pair.is_met() || pair.is_scanning => {
             "dp-sheet-body"
         }
+        // The keyboard would cover the code, and one mostly scans that.
+        Sheet::Pair(_) if is_on_phone => "dp-sheet-body",
         Sheet::Pair(_) => "dp-in-code",
         Sheet::Lost(_) => "dp-in-message",
         Sheet::Server { has_one: true, .. } => "dp-in-server",

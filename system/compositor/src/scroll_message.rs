@@ -116,11 +116,15 @@ fn reveal(
         };
         now.duration_since(w.since) < most
     });
-    all.extend(messages.read().map(|message| Waiting {
-        message: message.clone(),
-        since: now,
-        left_at: None,
-    }));
+    for message in messages.read() {
+        // A caret moves with every key, and only the last place counts.
+        all.retain(|w| w.message.0 != message.0);
+        all.push(Waiting {
+            message: message.clone(),
+            since: now,
+            left_at: None,
+        });
+    }
     for mut this in all {
         let Reveal(target, index) = this.message.clone();
         let Some(entity) = id_map.get_entity(&target) else {
@@ -128,8 +132,15 @@ fn reveal(
         };
         let bounds = |entity| {
             let (node, transform) = nodes.get(entity).ok()?;
-            let rect = Rect::from_center_size(transform.translation, node.size());
-            Some((rect, node.inverse_scale_factor))
+            let half = node.size() / 2.0;
+            let [min, max] = [-half, half].map(|p| transform.transform_point2(p));
+            // How large one of its own pixels is in the window, as a sheet can be made smaller to fit on a phone
+            let zoom = Vec2::new(
+                transform.matrix2.x_axis.length(),
+                transform.matrix2.y_axis.length(),
+            );
+            let of_own = zoom.max(Vec2::splat(1e-3)) / node.inverse_scale_factor;
+            Some((Rect::from_corners(min, max), of_own))
         };
         let Some((mut rect, _)) = bounds(entity) else {
             continue;
@@ -139,7 +150,9 @@ fn reveal(
         let mut around = around
             .filter(|a| scrollable.contains(*a))
             .filter_map(bounds);
-        if rect.is_empty() || around.any(|(view, _)| view.is_empty()) {
+        // A text without anything in it has no width, but a caret.
+        let has_none = rect.is_empty() && index.is_none();
+        if has_none || around.any(|(view, _)| view.is_empty()) {
             waiting.push(this);
             continue;
         }
@@ -163,12 +176,12 @@ fn reveal(
             let Ok((node, position)) = scrollable.get(ancestor) else {
                 continue;
             };
-            let Some((mut view, scale)) = bounds(ancestor) else {
+            let Some((mut view, of_own)) = bounds(ancestor) else {
                 continue;
             };
             // What is below a keyboard on the screen can't be seen.
             let covered = views.get(ancestor).map_or(0.0, |v| v.safe.bottom());
-            view.max.y = (view.max.y - covered / scale).max(view.min.y);
+            view.max.y = (view.max.y - covered * of_own.y).max(view.min.y);
             let along = |axis, start: f32, end: f32, view_start: f32, view_end: f32| match axis {
                 OverflowAxis::Scroll if start < view_start => start - view_start,
                 OverflowAxis::Scroll if end > view_end => (end - view_end).min(start - view_start),
@@ -193,7 +206,7 @@ fn reveal(
             if delta != Vec2::ZERO {
                 pending.0.push(PendingScroll {
                     entity: ancestor,
-                    position: position.0 + delta * scale,
+                    position: position.0 + delta / of_own,
                     notify: true,
                 });
                 rect = Rect::from_center_size(rect.center() - delta, rect.size());
@@ -201,12 +214,9 @@ fn reveal(
                 has_moved = true;
             }
         }
-        // A caret moves with every key, and only has to be in sight now.
-        if index.is_none() {
-            // Where it gets to is only known in the next frame.
-            this.left_at = (!has_moved).then(positions);
-            waiting.push(this);
-        }
+        // Where it gets to is only known in the next frame.
+        this.left_at = (!has_moved).then(positions);
+        waiting.push(this);
     }
 }
 

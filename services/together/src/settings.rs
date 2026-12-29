@@ -624,10 +624,10 @@ impl Settings {
 
     fn is_metered(cx: &Cx) -> bool {
         let networks = cx.objects.of("network");
-        let mut on = networks
-            .iter()
-            .filter(|(_, n)| n.text("state") == "connected");
-        on.any(|(_, n)| n.has("metered"))
+        let all = networks.iter();
+        byo_kit::objects::costs(
+            all.map(|(_, n)| (n.text("state"), n.text("kind"), n.has("metered"))),
+        )
     }
 
     fn download(&mut self, cx: &mut Cx) {

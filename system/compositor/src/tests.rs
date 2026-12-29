@@ -2850,6 +2850,43 @@ fn reveal_waits_for_a_size() {
 }
 
 #[test]
+fn a_caret_stays_in_sight_when_the_keyboard_comes() {
+    for content in ["Name", "''"] {
+        for scale in [1.0, 0.5, 2.0] {
+            caret_stays_in_sight(content, scale);
+        }
+    }
+}
+
+fn caret_stays_in_sight(content: &str, scale: f32) {
+    let mut app = app();
+    send(
+        &mut app,
+        &format!(
+            "+view s width=200 height=300 class=flex scale={scale} {{
+                +view v width=200 height=300 class=\"flex flex-col overflow-y-scroll\" {{
+                    +view above width=100 height=200 flex-shrink=0
+                    +text t content={content} flex-shrink=0
+                }}
+            }}"
+        ),
+    );
+    app.update();
+    let v = find(&app, "v").unwrap();
+    let at = |app: &App| app.world().get::<ScrollPosition>(v).unwrap().y;
+    send(&mut app, ".reveal t index=0");
+    app.update();
+    assert_eq!(at(&app), 0.0);
+    // There is less space only after that.
+    send(&mut app, "@view v height=100");
+    app.update();
+    app.update();
+    // All of the line, and nothing more, whatever scale it is drawn at
+    let end = at(&app);
+    assert!((110.0..150.0).contains(&end), "{content} {scale}: {end}");
+}
+
+#[test]
 fn clipping_along_one_axis() {
     let mut app = app();
     send(

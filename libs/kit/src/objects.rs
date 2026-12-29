@@ -42,10 +42,16 @@ pub fn owner(id: &str) -> &str {
 /// Whether all that goes over the network may cost something, from the `network` objects. If there is another way, such as
 /// a cable next to a phone, it doesn't have to.
 pub fn is_metered<'a>(networks: impl IntoIterator<Item = &'a Object>) -> bool {
+    let of = |n| (text(n, "state"), text(n, "kind"), is(n, "metered"));
+    costs(networks.into_iter().map(of))
+}
+
+/// The same for who keeps objects differently: the state and kind of each network, and whether it is metered
+pub fn costs<'a>(networks: impl IntoIterator<Item = (&'a str, &'a str, bool)>) -> bool {
     // A VPN goes over another one, which knows what it costs.
-    let is_used = |n: &&Object| text(n, "state") == "connected" && text(n, "kind") != "vpn";
+    let is_used = |(state, kind, _): &(&str, &str, bool)| *state == "connected" && *kind != "vpn";
     let mut used = networks.into_iter().filter(is_used).peekable();
-    used.peek().is_some() && used.all(|n| is(n, "metered"))
+    used.peek().is_some() && used.all(|(.., is_metered)| is_metered)
 }
 
 #[cfg(test)]
