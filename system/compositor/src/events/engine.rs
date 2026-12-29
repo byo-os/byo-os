@@ -22,6 +22,7 @@ use byo::protocol::{EventKind, Prop};
 
 use super::config::Phase;
 use super::gesture::{self, Pinch};
+use super::observers::GUESTS;
 use crate::io::StdoutEmitter;
 use crate::scroll::FingerPhase;
 
@@ -134,6 +135,8 @@ pub struct PointerData {
     pub target: String,
     /// It is in something that can be dragged.
     pub on_draggable: bool,
+    /// Someone at another device has pressed it.
+    pub is_remote: bool,
     /// Computed width of the hit element.
     pub target_width: f64,
     /// Computed height of the hit element.
@@ -187,6 +190,7 @@ impl PointerData {
             primary,
             modifiers: Modifiers::default(),
             on_draggable: false,
+            is_remote: false,
             target: String::new(),
             target_width: 0.0,
             target_height: 0.0,
@@ -404,6 +408,11 @@ pub enum EngineInput {
     Key(KeyEvent),
     /// The seat that the pointers belong to from now on.
     PointerSeat(String),
+    /// The seat that a pointer of someone else belongs to. There is one with this number from now on.
+    GuestSeat {
+        pointer: i64,
+        seat: String,
+    },
     /// A new event from a pointer.
     Pointer(PointerEvent),
     /// An event for one object, which nobody waits for.
@@ -679,6 +688,8 @@ struct Engine {
     late_acks: HashMap<(EventKind, u64), String>,
     /// The seat that the pointers belong to.
     pointer_seat: String,
+    /// Those of the pointers that others have made. They stay when these are gone, as events may still wait.
+    guest_seats: HashMap<i64, String>,
     /// Keys (by seat, keyboard and code) whose press an input method has handled.
     /// It gets the release, too, and nobody else does.
     taken_keys: HashMap<(String, String, String), String>,
@@ -712,6 +723,7 @@ impl Engine {
             unresponsive: HashSet::new(),
             late_acks: HashMap::new(),
             pointer_seat: String::new(),
+            guest_seats: HashMap::new(),
             taken_keys: HashMap::new(),
             known_keys: HashSet::new(),
             on_key_done,
@@ -735,6 +747,9 @@ impl Engine {
                 self.advance(id);
             }
             EngineInput::PointerSeat(seat) => self.pointer_seat = seat,
+            EngineInput::GuestSeat { pointer, seat } => {
+                drop(self.guest_seats.insert(pointer, seat))
+            }
             EngineInput::Direct { kind, id, props } => {
                 self.emit(&kind, &id, &props);
             }
@@ -746,11 +761,21 @@ impl Engine {
                 action,
             }) => self.handle_ack(kind, seq, handled, capture, action),
             EngineInput::Capture { byo_id, pointer } => {
-                let pressed: Vec<i64> = self.presses.keys().copied().collect();
-                for id in pressed {
-                    if pointer.is_none_or(|p| p == id) {
-                        self.capture(id, byo_id.clone());
+                let mut pressed: Vec<i64> = self.presses.keys().copied().collect();
+                pressed.retain(|id| pointer.is_none_or(|p| p == *id));
+                if pointer.is_none() && pressed.iter().any(|id| GUESTS.contains(id)) {
+                    // Several people press something, so it only means those who have pressed this.
+                    let is_on = |id: &i64| {
+                        let mut presses = self.presses[id].values();
+                        presses.any(|p| p.path.contains(&byo_id))
+                    };
+                    let on: Vec<i64> = pressed.iter().copied().filter(is_on).collect();
+                    if !on.is_empty() {
+                        pressed = on;
                     }
+                }
+                for id in pressed {
+                    self.capture(id, byo_id.clone());
                 }
             }
             EngineInput::Drag { byo_id, pointer } => {
@@ -936,7 +961,14 @@ impl Engine {
 
     fn pointer_props(&self, pointer: &PointerData, node: &SpineNode) -> Vec<Prop> {
         let mut props = build_event_props(pointer, node, node.verbose);
-        if !self.pointer_seat.is_empty() {
+        if GUESTS.contains(&pointer.pointer_id) {
+            if !node.verbose {
+                // Nobody knows which one it is otherwise.
+                props.push(Prop::val("pointer-id", pointer.pointer_id.to_string()));
+            }
+            let seat = self.guest_seats.get(&pointer.pointer_id);
+            props.extend(seat.map(|seat| Prop::val("seat", seat.as_str())));
+        } else if !self.pointer_seat.is_empty() {
             props.push(Prop::val("seat", self.pointer_seat.as_str()));
         }
         props
@@ -1126,12 +1158,15 @@ impl Engine {
         {
             let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
             // An input method may have sent text of its own while it had the key.
+            let mut props = vec![
+                Prop::val("text", text),
+                Prop::val("seat", event.seat.as_str()),
+            ];
+            let is_remote = event.props.iter().any(|p| p.key() == "remote");
+            props.extend(is_remote.then(|| Prop::flag("remote")));
             queue.push_back(Event::Key(KeyEvent {
                 kind: EventKind::TextInput,
-                props: vec![
-                    Prop::val("text", text),
-                    Prop::val("seat", event.seat.as_str()),
-                ],
+                props,
                 seat: event.seat,
                 spine,
                 imes: Vec::new(),
@@ -1360,6 +1395,9 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
 
     if pointer.on_draggable {
         props.push(Prop::flag("on-draggable"));
+    }
+    if pointer.is_remote {
+        props.push(Prop::flag("remote"));
     }
 
     // Scroll-specific props (delta + content/viewport dimensions).

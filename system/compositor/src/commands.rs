@@ -30,9 +30,10 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::scale::DisplaySettingsProps;
+use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
-    self, CopyProps, OrientationProps, RemoteInput, RemoteStep, ScreenSettingsProps, Screens,
-    VirtualScreenProps,
+    self, CopyProps, EdgeProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
+    ScreenSettingsProps, Screens, VirtualScreenProps,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::look::{PaletteProps, SkinProps};
@@ -316,7 +317,33 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 ..
             } if is_own_pointer(world, target) => {
                 if let Some(step) = RemoteStep::from_message(kind.as_str(), props) {
+                    let is_remote = prop_flag(props, "remote");
+                    let is_release = matches!(step, RemoteStep::Release(_));
+                    // Only who is here can unlock it. Whatever is held is still let go of.
+                    if is_remote
+                        && !is_release
+                        && world.contains_resource::<crate::locked::Locked>()
+                    {
+                        continue;
+                    }
+                    if matches!(step, RemoteStep::Press(_)) {
+                        world.resource_mut::<RemoteHand>().is_last = is_remote;
+                    }
                     world.resource_mut::<RemoteInput>().0.push(step);
+                }
+            }
+
+            byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if guest(world, target).is_some() => {
+                if let Some(entity) = guest(world, target)
+                    && let Some(step) = RemoteStep::from_message(kind.as_str(), props)
+                    && let Some(mut input) = world.get_resource_mut::<GuestInput>()
+                {
+                    input.push(entity, step);
                 }
             }
 
@@ -569,6 +596,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "tty" => set_component::<TtyProps>(world, entity, props, replace),
         "keyboard" | "pointer" | "ime" => {
             set_component::<SeatMember>(world, entity, props, replace);
+            set_component::<GuestProps>(world, entity, props, replace);
         }
         "drag" => set_component::<DragProps>(world, entity, props, replace),
         "drag-watcher" => set_component::<DragWatcherProps>(world, entity, props, replace),
@@ -590,6 +618,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             set_component::<VirtualScreenProps>(world, entity, props, replace);
         }
         "screen-copy" => set_component::<CopyProps>(world, entity, props, replace),
+        "screen-edge" => set_component::<EdgeProps>(world, entity, props, replace),
         "skin" => set_component::<SkinProps>(world, entity, props, replace),
         "palette" => set_component::<PaletteProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
@@ -704,10 +733,16 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         }
         "keyboard" | "pointer" | "ime" => {
             world.entity_mut(entity).insert(SeatMember::default());
+            if kind == "pointer" {
+                world.entity_mut(entity).insert(GuestProps::default());
+            }
         }
         "seat" | "clipboard" => {}
         "screen-copy" => {
             world.entity_mut(entity).insert(CopyProps::default());
+        }
+        "screen-edge" => {
+            world.entity_mut(entity).insert(EdgeProps::default());
         }
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
         | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {
@@ -757,6 +792,12 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
 fn is_own_pointer(world: &World, target: &str) -> bool {
     let seats = world.get_resource::<Seats>();
     seats.is_some_and(|s| s.full_name(target) == s.own(POINTER))
+}
+
+/// The `pointer` with this ID, if someone else has made it
+fn guest(world: &World, target: &str) -> Option<Entity> {
+    let entity = world.resource::<IdMap>().get_entity(target)?;
+    guests::is_one(world, entity).then_some(entity)
 }
 
 /// Whether there is a flag, which can have a value.

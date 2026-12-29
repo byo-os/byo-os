@@ -357,3 +357,11 @@ fn before_it_starts_and_without_it() {
     t.outside(&[(TEXT, "theirs")]);
     has(&t.pass(UNKNOWN), "+clipboard outside1");
 }
+
+#[test]
+fn what_other_devices_copied_stays_here() {
+    let mut t = Test::running();
+    let out = t.send("+clipboard together:c1 seat=c:seat types=text/plain remote from=Phone");
+    lacks(&out, "?paste");
+    assert_eq!(t.writes(), 0);
+}

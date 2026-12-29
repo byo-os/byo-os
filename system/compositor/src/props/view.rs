@@ -145,6 +145,8 @@ pub struct ViewProps {
     pub focus_over: bool,
     // Get how far the mouse moves instead of where it is
     pub pointer_lock: bool,
+    // As long as it has the mouse, shortcuts of others don't take keys from it, unless they are for `always`
+    pub all_keys: bool,
     // Someone who presses it may be about to drag it (see INPUT.md)
     pub draggable: bool,
     // What fingers do on it: `none` if it handles all of that, `scroll` if it scrolls by itself

@@ -11,6 +11,7 @@ use byo::FromProps;
 use super::engine::Modifiers;
 use crate::locked::Locked;
 use crate::style::theme::Made;
+use crate::tree::ByoNode;
 
 /// Several ones have spaces between them.
 #[derive(Component, Debug, Default, Clone, FromProps)]
@@ -23,6 +24,21 @@ pub struct ShortcutProps {
     pub disabled: bool,
     /// It works while the screen is locked, too.
     pub while_locked: bool,
+    /// Also while a view with `all-keys` has the keyboard, so that there is a way out of it
+    pub always: bool,
+}
+
+/// Which ones count for a key
+#[derive(Clone, Copy, Debug)]
+pub enum Which<'a> {
+    All,
+    /// A view of this client has `all-keys`: only its own, and those for `always`.
+    Only(&'a str),
+}
+
+/// The name of the client that an object is of
+pub fn client_of(id: &str) -> &str {
+    id.split_once(':').map_or("", |(client, _)| client)
 }
 
 /// The name of the key that a modifier is on, as in the W3C's `key`.
@@ -105,22 +121,38 @@ fn is_match(keys: &str, key: &str, code: &str, modifiers: Modifiers) -> bool {
 }
 
 /// The object for a key that was pressed. The one that was made last counts.
-pub fn find(world: &World, key: &str, code: &str, modifiers: Modifiers) -> Option<Entity> {
-    find_with(world, |s| s.matches(key, code, modifiers))
+pub fn find(
+    world: &World,
+    which: Which,
+    key: &str,
+    code: &str,
+    modifiers: Modifiers,
+) -> Option<Entity> {
+    find_with(world, which, |s| s.matches(key, code, modifiers))
 }
 
 /// The object for a modifier that was pressed twice, with nothing in between.
-pub fn find_twice(world: &World, key: &str) -> Option<Entity> {
-    find_with(world, |s| s.matches_twice(key))
+pub fn find_twice(world: &World, which: Which, key: &str) -> Option<Entity> {
+    find_with(world, which, |s| s.matches_twice(key))
 }
 
-fn find_with(world: &World, matches: impl Fn(&ShortcutProps) -> bool) -> Option<Entity> {
+fn find_with(
+    world: &World,
+    which: Which,
+    matches: impl Fn(&ShortcutProps) -> bool,
+) -> Option<Entity> {
     let is_locked = world.contains_resource::<Locked>();
-    let mut shortcuts = world.try_query::<(Entity, &ShortcutProps, &Made)>()?;
+    let mut shortcuts = world.try_query::<(Entity, &ByoNode, &ShortcutProps, &Made)>()?;
+    let counts = |node: &ByoNode, s: &ShortcutProps| match which {
+        Which::All => true,
+        Which::Only(client) => {
+            s.always || (node.id.as_deref()).is_some_and(|id| client_of(id) == client)
+        }
+    };
     let matching = shortcuts
         .iter(world)
-        .filter(|(_, s, _)| s.while_locked || !is_locked)
-        .filter(|(_, s, _)| matches(s));
+        .filter(|(_, _, s, _)| s.while_locked || !is_locked)
+        .filter(|(_, node, s, _)| counts(node, s) && matches(s));
     matching.max_by_key(|(.., made)| made.0).map(|(e, ..)| e)
 }
 

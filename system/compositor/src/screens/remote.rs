@@ -8,7 +8,7 @@ use bevy::input::mouse::{MouseButtonInput, MouseMotion, MouseScrollUnit, MouseWh
 use bevy::input::touch::TouchPhase;
 use bevy::picking::pointer::{Location, PointerAction, PointerButton, PointerId, PointerInput};
 use bevy::prelude::*;
-use bevy::window::{CursorMoved, PrimaryWindow, WindowRef};
+use bevy::window::{CursorMoved, PrimaryWindow, RequestRedraw, WindowRef};
 use byo::Prop;
 
 use super::Screens;
@@ -28,6 +28,35 @@ pub enum RemoteStep {
 /// What comes with the next update
 #[derive(Resource, Default)]
 pub struct RemoteInput(pub Vec<RemoteStep>);
+
+/// Whether the mouse was pressed last by someone at another device (`remote`), who can't answer what only people here may
+#[derive(Resource, Default)]
+pub struct RemoteHand {
+    pub is_last: bool,
+    /// How many buttons we have told Bevy about ourselves
+    told: usize,
+}
+
+/// Before [`send`]: a button of a real mouse is that of someone here.
+pub fn notice(mut buttons: MessageReader<MouseButtonInput>, mut hand: ResMut<RemoteHand>) {
+    let own = std::mem::take(&mut hand.told);
+    if buttons
+        .read()
+        .skip(own)
+        .any(|b| b.state == ButtonState::Pressed)
+    {
+        hand.is_last = false;
+    }
+}
+
+/// How far it was moved in this update
+#[derive(Resource, Default)]
+pub struct RemoteMotion {
+    /// As a mouse here would have said it
+    pub told: Vec2,
+    /// Also where the pointer couldn't go
+    pub meant: Vec2,
+}
 
 impl RemoteStep {
     /// `None` if it isn't one, or says nothing
@@ -77,6 +106,9 @@ impl RemoteStep {
     }
 }
 
+/// If there are more steps than that, all of them are done at once.
+const MOST_WAITING: usize = 1000;
+
 /// All that Bevy says if a mouse does something
 type Writers<'w> = (
     MessageWriter<'w, PointerInput>,
@@ -89,9 +121,12 @@ type Writers<'w> = (
 /// First system: do what the mouse of someone else did, as if it were here.
 pub fn send(
     mut input: ResMut<RemoteInput>,
+    mut remote: ResMut<RemoteMotion>,
+    mut hand: ResMut<RemoteHand>,
     screens: Res<Screens>,
     windows: Query<Entity, With<PrimaryWindow>>,
     (mut inputs, mut moves, mut motion, mut buttons, mut wheel): Writers,
+    mut redraw: MessageWriter<RequestRedraw>,
 ) {
     if input.0.is_empty() {
         return;
@@ -112,12 +147,42 @@ pub fn send(
         let is_apart = screens.is_mouse_apart();
         screens.onto(Vec2::ZERO, |s| !(is_apart && s.is_phone()))
     });
-    for step in steps {
+    // Bevy looks once in a frame what is below, and releases what was there in the frame before. So what is pressed has
+    // to be there until then, and what is released since the last one.
+    let (mut has_moved, mut has_pressed) = (false, false);
+    let is_behind = steps.len() > MOST_WAITING;
+    let mut steps = steps.into_iter();
+    while let Some(step) = steps.next() {
+        let is_early = match step {
+            RemoteStep::Point(..) | RemoteStep::Move(_) => {
+                has_moved |= !has_pressed;
+                has_pressed
+            }
+            RemoteStep::Press(_) => {
+                has_pressed = true;
+                false
+            }
+            RemoteStep::Release(_) => {
+                has_pressed |= !has_moved;
+                has_moved
+            }
+            RemoteStep::Scroll(..) => false,
+        };
+        if is_early && !is_behind {
+            input.0.push(step);
+            input.0.extend(steps);
+            redraw.write(RequestRedraw);
+            break;
+        }
         let action = match step {
             RemoteStep::Point(..) | RemoteStep::Move(_) => {
                 // Only someone who says where on a phone gets there.
                 let from = match step {
                     RemoteStep::Move(_) if screens.is_apart() => screens.at(at),
+                    _ => None,
+                };
+                let meant = match step {
+                    RemoteStep::Move(by) => Some(by),
                     _ => None,
                 };
                 let new = match step {
@@ -131,6 +196,8 @@ pub fn send(
                 };
                 let new = screens.onto(new, |s| from.is_none_or(|from| s.is_next_to(from)));
                 let delta = new - at;
+                remote.told += delta;
+                remote.meant += meant.unwrap_or(delta);
                 at = new;
                 moves.write(CursorMoved {
                     window,
@@ -142,6 +209,7 @@ pub fn send(
             }
             RemoteStep::Press(button) | RemoteStep::Release(button) => {
                 let is_pressed = matches!(step, RemoteStep::Press(_));
+                hand.told += 1;
                 buttons.write(MouseButtonInput {
                     button,
                     state: match is_pressed {

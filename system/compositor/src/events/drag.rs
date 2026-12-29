@@ -19,7 +19,7 @@ use bevy::window::{RequestRedraw, SystemCursorIcon};
 use byo::protocol::EventKind;
 use byo::{FromProps, Prop};
 
-use super::engine::{DragOver, EngineHandle, EngineInput};
+use super::engine::{DragOver, EngineHandle, EngineInput, Modifiers};
 use super::observers::Dispatcher;
 use super::seat::Seats;
 use crate::cursor::Shaking;
@@ -85,15 +85,13 @@ impl DragProps {
     }
 
     /// What the keys that are down stand for, or else the first.
-    fn action(&self, keys: &ButtonInput<KeyCode>) -> &str {
+    fn action(&self, held: Modifiers) -> &str {
         let first = || self.actions().next().unwrap_or("copy");
-        self.chosen(keys).unwrap_or_else(first)
+        self.chosen(held).unwrap_or_else(first)
     }
 
-    fn chosen(&self, keys: &ButtonInput<KeyCode>) -> Option<&'static str> {
-        let ctrl = keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]);
-        let shift = keys.any_pressed([KeyCode::ShiftLeft, KeyCode::ShiftRight]);
-        let wanted = match (ctrl, shift) {
+    fn chosen(&self, held: Modifiers) -> Option<&'static str> {
+        let wanted = match (held.ctrl, held.shift) {
             (true, true) => "link",
             (true, false) => "copy",
             (false, true) => "move",
@@ -123,6 +121,8 @@ struct Drag {
     entity: Entity,
     id: String,
     pointer: PointerId,
+    /// The seat of the pointer, if someone else has made that
+    guest: Option<String>,
     at: Vec2,
     /// Where it was held, if it was. It goes back there if nobody takes it.
     from: Option<Holder>,
@@ -159,6 +159,7 @@ impl Drag {
             entity,
             id: id.to_owned(),
             pointer,
+            guest: None,
             at,
             from: None,
             target: None,
@@ -226,6 +227,12 @@ impl Drags {
     /// `.carry`: what is in a `hold` follows the pointer that is pressed, as it did before.
     pub fn carry(&mut self, hold: String, pointer: Option<i64>) {
         self.carried.push((hold, pointer));
+    }
+
+    /// Whether someone drags something with a pointer that others have made for this seat
+    pub fn has_guest(&self, seat: &str) -> bool {
+        let mut active = self.active.iter();
+        active.any(|d| d.guest.as_deref() == Some(seat))
     }
 
     /// The cursor for something that has the pointer itself, because it is dragged.
@@ -340,12 +347,19 @@ pub fn update_drags(
         place.location.as_ref()
     };
     let place = |pointer: &PointerId| location(pointer).map(|l| l.position);
-    let pressed = |wanted: Option<i64>| {
+    let guest_of = |pointer: &PointerId| dispatcher.guest_seat(pointer).map(str::to_owned);
+    let ours = seats.as_ref().and_then(|s| s.pointer_seat());
+    let pressed = |wanted: Option<i64>, seat: Option<&str>| {
         let is_it = |pointer: &&PointerId| {
             let is_wanted = |id| dispatcher.is_pointer(pointer, id);
-            dispatcher.is_pressed(pointer) && wanted.is_none_or(is_wanted)
+            let of = dispatcher.guest_seat(pointer).or(ours);
+            let has_seat = seat.is_none() || of.is_none() || seat == of;
+            has_seat && dispatcher.is_pressed(pointer) && wanted.is_none_or(is_wanted)
         };
-        pointers.iter().map(|(id, _)| id).find(is_it).copied()
+        let all = || pointers.iter().map(|(id, _)| id).filter(is_it);
+        // Whoever doesn't say whose it is mostly means the person who is here.
+        let own = all().find(|id| !id.is_custom());
+        own.or_else(|| all().next()).copied()
     };
     let size_of = |entity: Entity| {
         let node = nodes.get(entity).ok()?;
@@ -373,21 +387,21 @@ pub fn update_drags(
         let (Some(id), Ok((props, _))) = (ids.get_id(entity), objects.get(entity)) else {
             continue;
         };
-        // Only the seat of the compositor has pointers so far.
         let name = |seat: &str| seats.as_ref().map(|s| s.full_name(seat));
         let wanted = props.seat.as_deref().and_then(name);
-        let ours = seats.as_ref().and_then(|s| s.pointer_seat());
-        let is_ours = wanted.is_none() || ours.is_none() || wanted.as_deref() == ours;
         let holder = holder_of(id);
         if holder.is_some() {
             // We have started again, and it was there before.
             held.push(Held::new(entity, id, holder, None));
             continue;
         }
-        match pressed(props.pointer_id).filter(|_| is_ours) {
+        match pressed(props.pointer_id, wanted.as_deref()) {
             Some(pointer) => {
                 let at = place(&pointer).unwrap_or_default();
-                new.push(Drag::new(entity, id, pointer, at));
+                new.push(Drag {
+                    guest: guest_of(&pointer),
+                    ..Drag::new(entity, id, pointer, at)
+                });
             }
             // It was released before we heard of it.
             None => {
@@ -402,7 +416,7 @@ pub fn update_drags(
         };
         let holder = Holder { entity, id };
         let is_it = |h: &Held| h.holder.as_ref().is_some_and(|h| h.entity == entity);
-        let found = held.iter().position(is_it).zip(pressed(pointer));
+        let found = held.iter().position(is_it).zip(pressed(pointer, None));
         let Some((index, pointer)) = found else {
             // It was only clicked, or is on its way already.
             if !active
@@ -423,11 +437,12 @@ pub fn update_drags(
         let at = place(&pointer).unwrap_or_default();
         let mut drag = Drag::new(held.entity, &held.id, pointer, at);
         drag.from = Some(holder);
+        drag.guest = guest_of(&pointer);
         new.push(drag);
     }
     for drag in new {
         // Each seat only drags one thing.
-        for mut old in active.drain(..) {
+        for mut old in active.extract_if(.., |old| old.guest == drag.guest) {
             if let Ok((_, mut node)) = objects.get_mut(old.entity) {
                 let size = size_of(old.entity);
                 cancel(engine, &ids, &mut node, held, &mut old, size);
@@ -459,8 +474,8 @@ pub fn update_drags(
         change_target(engine, drag, target);
     }
 
-    let is_cancelled = keys.just_pressed(KeyCode::Escape);
-    *was_cancelled = is_cancelled && !active.is_empty();
+    let is_escaped = keys.just_pressed(KeyCode::Escape);
+    *was_cancelled = is_escaped && active.iter().any(|d| d.guest.is_none());
     active.retain_mut(|drag| {
         let Ok((props, mut node)) = objects.get_mut(drag.entity) else {
             // The source doesn't want to any more.
@@ -478,6 +493,14 @@ pub fn update_drags(
         {
             drag.at = at;
         }
+        let is_cancelled = match &drag.guest {
+            None => is_escaped,
+            // It is also over if the pointer is gone, instead of dropping what it had.
+            Some(seat) => {
+                dispatcher.guest_seat(&drag.pointer).is_none()
+                    || seats.as_ref().is_some_and(|s| s.is_escaping(seat))
+            }
+        };
         let width = location(&drag.pointer).and_then(|l| width_of(l, &windows));
         watch_place(engine, &watchers, &ids, props, drag, width);
         let is_last = drag.is_asked_last && !drag.is_waiting;
@@ -496,12 +519,8 @@ pub fn update_drags(
             let at = [("client-x", drag.at.x), ("client-y", drag.at.y)];
             over.extend(at.map(|(name, value)| Prop::val(name, value.to_string())));
             over.extend(dispatcher.place_on(&target, drag.at));
-            over.extend(
-                seats
-                    .as_ref()
-                    .and_then(|s| s.pointer_seat())
-                    .map(|seat| Prop::val("seat", seat)),
-            );
+            let seat = drag.guest.as_deref().or(ours);
+            over.extend(seat.map(|seat| Prop::val("seat", seat)));
             engine.send(EngineInput::Direct {
                 kind: EventKind::Drop,
                 id: target,
@@ -530,11 +549,12 @@ pub fn update_drags(
             drag.front = front.map(|(entity, _)| *entity);
         }
         if !drag.is_waiting {
-            let props_chosen = props.chosen(&keys).map(|_| Prop::flag("chosen"));
+            let modifiers = dispatcher.modifiers(&drag.pointer);
+            let props_chosen = props.chosen(modifiers).map(|_| Prop::flag("chosen"));
             let over = Over {
                 entity: drag.front,
                 at: drag.at,
-                action: props.action(&keys).to_owned(),
+                action: props.action(modifiers).to_owned(),
             };
             let is_same = |(last, at): &(Over, Instant)| *last == over && at.elapsed() < AGAIN;
             if drag.is_released || !drag.last.as_ref().is_some_and(is_same) {

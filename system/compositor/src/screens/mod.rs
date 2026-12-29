@@ -10,6 +10,8 @@
 //!
 //! What is on a screen can be turned inside of it, see [`turn`].
 
+mod edge;
+pub mod guests;
 mod monitors;
 mod output;
 mod plane;
@@ -26,12 +28,13 @@ use bevy::window::{Monitor, PrimaryWindow};
 use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
+pub use edge::EdgeProps;
 pub use monitors::{
     FollowsMonitors, StartScreens, first_window, has_focus, wanted_windows, window_of_mouse,
 };
 pub use output::{CopyProps, answer_ack, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
-pub use remote::{RemoteInput, RemoteStep};
+pub use remote::{RemoteHand, RemoteInput, RemoteStep};
 #[cfg(test)]
 pub use turn::Old;
 pub use turn::{Going, OrientationProps, Turned, Turns, turned_size};
@@ -128,6 +131,11 @@ pub struct Plane {
     pub is_hdr: bool,
 }
 
+/// An ID as its own client writes it
+fn without_client(id: &str) -> &str {
+    id.split_once(':').map_or(id, |(_, id)| id)
+}
+
 impl Plane {
     /// Where pointers are on it, for Bevy
     pub fn target(&self) -> ImageRenderTarget {
@@ -183,8 +191,7 @@ impl Screens {
 
     /// The one with that ID, which can have the name of the compositor in front
     pub fn get(&self, id: &str) -> Option<&Screen> {
-        let id = id.split_once(':').map_or(id, |(_, id)| id);
-        self.all.iter().find(|s| s.id == id)
+        self.all.iter().find(|s| s.id == without_client(id))
     }
 
     /// Where something at the top level is: on the screen that it says, or else on the main one
@@ -339,11 +346,13 @@ pub fn build(app: &mut App) {
     crate::hdr::build(app);
     app.init_resource::<Screens>()
         .init_resource::<RemoteInput>()
+        .init_resource::<RemoteHand>()
+        .init_resource::<remote::RemoteMotion>()
         .init_resource::<Turns>()
         .init_resource::<plane::Shifts>()
         .add_systems(
             First,
-            (remote::send, pointer::to_plane)
+            (remote::notice, remote::send, pointer::to_plane)
                 .chain()
                 .after(PickingSystems::Input),
         )
@@ -351,6 +360,7 @@ pub fn build(app: &mut App) {
             PreUpdate,
             pointer::pick_beyond.in_set(PickingSystems::Backend),
         )
+        .add_systems(PreUpdate, edge::watch.after(bevy::input::InputSystems))
         .add_systems(Update, monitors::open_and_close)
         .add_systems(
             PostUpdate,
@@ -460,7 +470,7 @@ pub fn arrange(
     monitors: Query<&Monitor>,
     follows: Option<Res<FollowsMonitors>>,
     virtuals: Query<(Entity, &ByoNode, &VirtualScreenProps, &Made)>,
-    copies: Query<(), With<output::CopyProps>>,
+    copies: Query<&output::CopyProps>,
     orientations: Query<(&OrientationProps, &Made)>,
     mut turns: ResMut<Turns>,
     (device, lights): (Option<Res<RenderDevice>>, Res<Lights>),
@@ -703,8 +713,13 @@ pub fn arrange(
 
     let limit = device.map_or(MAX_TEXTURE_SIZE, |d| d.limits().max_texture_dimension_2d);
     let is_hdr = new.iter().any(|s| s.light.is_on);
-    let is_plane =
-        new.len() > 1 || has_virtuals || !copies.is_empty() || turns.needs_picture() || is_hdr;
+    // One of a view has a picture anyway.
+    let is_of_screen = |copy: &output::CopyProps| {
+        let of = copy.of.as_deref().unwrap_or_default();
+        new.iter().any(|s| s.id == without_client(of))
+    };
+    let has_copies = copies.iter().any(is_of_screen);
+    let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr;
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");

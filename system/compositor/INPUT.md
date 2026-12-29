@@ -29,7 +29,7 @@ The compositor makes these objects, and other clients can make more of them:
 |------------|-----------------------|---------------------------------------------------|
 | `seat`     | A person              |                                                   |
 | `keyboard` | A keyboard            | `seat`, `disabled`                                |
-| `pointer`  | The compositor's own  | `seat`, `disabled`                                |
+| `pointer`  | A mouse or so, see [Several people](#several-people) | `seat`, `disabled`, `name`, `color` |
 | `ime`      | An input method       | `seat` (all seats without it), `disabled`         |
 
 ```
@@ -219,6 +219,32 @@ pointer stays where it is, and all of its events go to that view:
 ```
 
 Set `cursor=none` to hide it. It ends when the view loses the focus or the prop.
+
+With the flag `all-keys`, such a view also gets the keys that are [shortcuts](#shortcuts) of others, for as long as it has the pointer.
+That is for another computer that someone types on from here. Shortcuts of the same client still work, and those with `always`. It ends
+with the locked pointer, and does nothing while the screen is locked. Only programs with the profile `input` can
+have `all-keys` or `always`, as others could keep people from getting away.
+
+## Edges of the screen
+
+At the edge of a screen, the pointer can't go any further, but people can go on moving the mouse. Whoever wants to know makes an object:
+
+```
++screen-edge e of=compositor:dp-1 side=right from=0 to=982
+!push 4 e x=1511.0 y=410.0 by=43.0 seat=compositor:seat
+!push 5 e by=0 end seat=compositor:seat
+```
+
+- `side` is `left`, `right`, `top` or `bottom`. `of` is a [`screen`](SCREENS.md), or the main one without it. `from` and `to` are the part of the
+  edge that counts, in logical pixels from its left or upper end, or all of it.
+- `by` is how far the mouse was moved outwards since this began, in logical pixels, and comes at most once in a frame. `x` and `y` are where the pointer is on
+  that screen. `button` is there while one is held.
+- `end` says that it is over: someone has stopped for a quarter of a second, or gone back or elsewhere.
+- Where another screen is next to it, there is no edge.
+- Nothing comes while the pointer is [locked](#locked-pointers), or the screen is. Only programs with the profile `input` can have one.
+
+If we have the whole screen, this works with any mouse, and with `.point … dx=… dy=…` always. In a window on another desktop, the pointer leaves
+the window there, so only the last bit before that counts.
 
 ## Text
 
@@ -494,6 +520,36 @@ Remote desktops and so on can use the pointer that people have at the computer. 
 is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
 also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
 
+With the flag `remote`, in these messages or on a `keyboard`, it is a hand at another device, which people here haven't let in completely, such as a
+[trackpad](../../services/reach/REACH.md): it does nothing while the screen is locked, and its events have the flag, too. The orchestrator doesn't pass those on to
+anything with `only-people`.
+
+## Several people
+
+Someone who isn't at this computer can have a pointer of their own here, next to that of whoever is. A client with the profile `input` makes one, with a
+seat, and usually a keyboard:
+
+```
++seat ana
++keyboard k seat=ana
++pointer p seat=ana name="Ana" color="#e11d48"
+.point p x=120 y=45
+.press p
+```
+
+It takes the same messages as `compositor:pointer`, but only from its client. It is drawn as an arrow in that color, with the name, and isn't there before the first
+`.point`. It is over something, presses, clicks, captures and drags by itself, and what it presses gets the focus of its seat. Its events have that `seat`, and always a
+`pointer-id`, which is from 2 to 99.
+
+- `seat` has to be one of the same client. Without one, there is no pointer.
+- Shift, Ctrl, Alt and Meta are those that are held on the keyboards of that seat, not on the one here. Escape there cancels what it drags.
+- It is gone with its object, its seat or its client, and with `disabled`. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
+- While the screen is locked, there are none.
+- `pointer-lock` and the shape of the pointer (`cursor`) are only for the mouse here.
+
+An app that wants to do it right keeps what someone is doing by `pointer-id`, passes `seat` or `pointer-id` on to `+drag`, and says `pointer-id` in `.capture`. Without that,
+it is the one here that is meant, if both would fit.
+
 ## How it works
 
 [`seat.rs`](src/events/seat.rs) holds the seats, each with its stack of focuses and a
@@ -521,6 +577,7 @@ A `shortcut` is a key that works wherever the focus is. Whoever wants one makes 
 - With `hold`, there is a `!release` once Ctrl, Alt and Meta aren't held any more. That is for
   switching between apps, where the last one that was reached counts.
 - `while-locked` is for keys that still work while the screen is locked, such as those for the volume.
+- `always` is for keys that also work while a view has [`all-keys`](#locked-pointers), to get away from there.
 
 Nobody else gets that key, not even input methods. If there are several for the same keys, the
 one that was made last counts.

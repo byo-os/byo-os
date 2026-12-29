@@ -307,7 +307,10 @@ fn follow_fingers(
         match input.action {
             PointerAction::Press(PointerButton::Primary) => {
                 let at = input.location.position;
-                let phone = screens.at(at).filter(|s| s.is_phone());
+                // The pointers of others are never fingers.
+                let phone = screens
+                    .at(at)
+                    .filter(|s| s.is_phone() && !pointer.is_custom());
                 let is_finger = is_finger || phone.is_some();
                 if !is_finger || fingers.has(&pointer) || captures.has(&pointer) {
                     continue;

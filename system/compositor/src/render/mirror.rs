@@ -5,6 +5,8 @@
 //! the camera of the group is done, [`draw`] makes that smaller, into an image that belongs to the view that
 //! shows it. So each pixel is the average of all that it covers, and if the other view isn't drawn any more,
 //! the last picture stays. Without anyone who shows it, there is no such group, and nothing to do.
+//!
+//! A `screen-copy` of a view gets the same, only that nothing here shows its image: `screens/output.rs` reads it.
 
 use std::collections::HashSet;
 
@@ -23,10 +25,12 @@ use super::detail::{Drawing, Raster};
 use super::group::{Group, aabb, resize, texture};
 use super::layer::MAX_TEXTURE_SIZE;
 use crate::capture::{Secrets, uncovered};
+use crate::events::seat::relative_to;
 use crate::hdr::Limit;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
-use crate::tree::Retired;
+use crate::screens::CopyProps;
+use crate::tree::{ByoNode, Retired};
 
 const FORMAT: TextureFormat = TextureFormat::Rgba8UnormSrgb;
 
@@ -34,7 +38,7 @@ const FORMAT: TextureFormat = TextureFormat::Rgba8UnormSrgb;
 #[derive(Component)]
 pub struct Mirrored;
 
-/// On a view that shows another one
+/// On a view that shows another one, or a `screen-copy` of one
 #[derive(Component)]
 pub struct Mirror {
     target: Entity,
@@ -47,6 +51,16 @@ impl Mirror {
     pub fn camera(&self) -> Option<Entity> {
         self.cut.as_ref().map(|cut| cut.camera)
     }
+
+    pub fn target(&self) -> Entity {
+        self.target
+    }
+
+    /// How large the image is, and what is left out in it, if it has anything
+    pub fn picture(&self) -> Option<(UVec2, &[Rect])> {
+        let cut = self.cut.as_ref()?;
+        Some((cut.size, &cut.hidden))
+    }
 }
 
 /// What of a drawing goes where in the image
@@ -55,8 +69,11 @@ struct Cut {
     /// Who draws it
     camera: Entity,
     fit: Fit,
+    size: UVec2,
     /// The parts of the image that something is drawn in, as passwords aren't
     parts: Vec<URect>,
+    /// Where these would be
+    hidden: Vec<Rect>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -89,21 +106,35 @@ fn fit(size: Vec2, node: Rect, natural: Vec2, drawn: &Raster) -> Option<Fit> {
     })
 }
 
-/// The parts of the image that nothing of `secrets` is in, which are places in the window
-fn parts(fit: &Fit, node: Rect, secrets: &[Rect]) -> Vec<URect> {
+/// Where `secrets` are in the image, which are places in the window
+fn hidden(fit: &Fit, node: Rect, secrets: &[Rect]) -> Vec<Rect> {
     let inside = |rect: &Rect| {
         let place = |at: Vec2| (at - node.min) * fit.scale + fit.at.min;
-        Rect::from_corners(place(rect.min).floor(), place(rect.max).ceil())
+        Rect::from_corners(place(rect.min).floor(), place(rect.max).ceil()).intersect(fit.at)
     };
-    let left = uncovered(fit.at, secrets.iter().map(inside));
+    let all = secrets.iter().map(inside);
+    all.filter(|rect| !rect.is_empty()).collect()
+}
+
+/// The parts of the image that have nothing of that
+fn parts(fit: &Fit, hidden: &[Rect]) -> Vec<URect> {
+    let left = uncovered(fit.at, hidden.iter().copied());
     left.iter().map(Rect::as_urect).collect()
 }
 
+/// An image that others can read, for a `screen-copy`
+fn let_read(images: &mut Assets<Image>, image: &Handle<Image>) {
+    if let Some(mut image) = images.get_mut(image) {
+        image.texture_descriptor.usage |= TextureUsages::COPY_SRC;
+    }
+}
+
 /// PostUpdate system: find out who shows what.
-#[allow(clippy::type_complexity)]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn find(
     mut commands: Commands,
     viewers: Query<(Entity, &ViewProps, Option<&Mirror>), (With<Node>, Without<Retired>)>,
+    copies: Query<(Entity, &ByoNode, &CopyProps, Option<&Mirror>), Without<ViewProps>>,
     marked: Query<Entity, With<Mirrored>>,
     views: Query<(), (With<ViewProps>, With<Node>)>,
     parents: Query<&ChildOf>,
@@ -111,9 +142,17 @@ pub fn find(
     mut images: ResMut<Assets<Image>>,
 ) {
     let mut wanted = HashSet::new();
-    for (entity, props, mirror) in &viewers {
-        let target = shown_by(props)
-            .and_then(|id| ids.get_entity(id))
+    let viewers = viewers.iter().map(|(entity, props, mirror)| {
+        let target = shown_by(props).and_then(|id| ids.get_entity(id));
+        (entity, target, mirror)
+    });
+    let copies = copies.iter().map(|(entity, node, props, mirror)| {
+        let of = props.of.as_deref().unwrap_or_default();
+        let id = relative_to(node.id.as_deref().unwrap_or_default(), of);
+        (entity, ids.get_entity(&id), mirror)
+    });
+    for (entity, target, mirror) in viewers.chain(copies) {
+        let target = target
             .filter(|t| views.contains(*t))
             // It would be in itself.
             .filter(|t| *t != entity && !parents.iter_ancestors(entity).any(|e| e == *t));
@@ -151,7 +190,8 @@ fn shown_by(props: &ViewProps) -> Option<&str> {
 
 /// PostUpdate system: find out where that is in what is drawn. This runs after groups have their places.
 pub fn arrange(
-    mut viewers: Query<(&ComputedNode, &mut Mirror), Without<Retired>>,
+    // A `screen-copy` has no size of its own.
+    mut viewers: Query<(Option<&ComputedNode>, &mut Mirror), Without<Retired>>,
     targets: Query<(&ComputedNode, &UiGlobalTransform, &Group)>,
     cameras: Query<(&Camera, &Drawing)>,
     secrets: Secrets,
@@ -164,23 +204,27 @@ pub fn arrange(
         let Ok((camera, drawing)) = cameras.get(group.camera) else {
             continue;
         };
-        let size = viewer
-            .size
-            .round()
-            .min(Vec2::splat(MAX_TEXTURE_SIZE as f32));
+        let size = viewer.map_or(node.size, |viewer| viewer.size);
+        let size = size.round().min(Vec2::splat(MAX_TEXTURE_SIZE as f32));
         let place = aabb(transform, node.size / 2.0);
         let fit = fit(size, place, node.size, &drawing.drawn);
         // The last picture stays if it isn't drawn.
         let Some(fit) = fit.filter(|_| camera.is_active) else {
             continue;
         };
+        let hidden = hidden(&fit, place, &secrets.rects(Some(mirror.target)));
         let cut = Cut {
             camera: group.camera,
             fit,
-            parts: parts(&fit, place, &secrets.rects(Some(mirror.target))),
+            size: size.as_uvec2(),
+            parts: parts(&fit, &hidden),
+            hidden,
         };
         // There is nothing in a new one yet.
         let is_other = resize(&mut images, &mirror.image, size.as_uvec2(), FORMAT);
+        if viewer.is_none() && (is_other || mirror.cut.is_none()) {
+            let_read(&mut images, &mirror.image);
+        }
         if is_other || mirror.cut.as_ref() != Some(&cut) {
             mirror.cut = Some(cut);
         }
@@ -348,10 +392,14 @@ mod tests {
     fn passwords_arent_in_it() {
         let node = Rect::new(100.0, 50.0, 900.0, 450.0);
         let fit = fit(Vec2::new(200.0, 100.0), node, node.size(), &window(1.0)).unwrap();
-        assert_eq!(parts(&fit, node, &[]), [URect::new(0, 0, 200, 100)]);
+        assert_eq!(parts(&fit, &[]), [URect::new(0, 0, 200, 100)]);
         let field = Rect::new(300.0, 90.0, 501.0, 130.0);
-        let shown = parts(&fit, node, &[field]);
-        let hidden = URect::new(50, 10, 101, 20);
+        // Another one is outside.
+        let away = Rect::new(0.0, 0.0, 90.0, 40.0);
+        let places = hidden(&fit, node, &[field, away]);
+        assert_eq!(places, [Rect::new(50.0, 10.0, 101.0, 20.0)]);
+        let shown = parts(&fit, &places);
+        let hidden = places[0].as_urect();
         assert!(!shown.is_empty());
         assert!(shown.iter().all(|p| p.intersect(hidden).is_empty()));
         let area = |r: &URect| r.width() * r.height();

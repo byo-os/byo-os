@@ -1,10 +1,11 @@
 //! Pictures of screens for other programs: of a `virtual-screen`, which nobody sees otherwise, or
-//! of any other with a `screen-copy`. See `SCREENS.md`.
+//! of any other with a `screen-copy`, which can also be of a single view. See `SCREENS.md`.
 //!
 //! When something has changed, the renderer copies that part of the plane into memory. A thread
 //! looks which pixels are others than before, writes those into the memory that the program reads,
 //! and sends `!frame`. Nothing else happens before the program has answered, so a slow one only
-//! gets fewer pictures, and nothing here has to wait for it.
+//! gets fewer pictures, and nothing here has to wait for it. The picture of a view is made as if another
+//! one showed it, see `render/mirror.rs`.
 
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
@@ -14,7 +15,9 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use bevy::ecs::system::{SystemParamItem, SystemState};
+use bevy::ecs::system::{SystemParam, SystemParamItem, SystemState};
+use bevy::picking::hover::HoverMap;
+use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
 use bevy::render::render_asset::RenderAssets;
 use bevy::render::render_resource::{
@@ -25,6 +28,7 @@ use bevy::render::render_resource::{
 use bevy::render::renderer::{RenderDevice, RenderQueue};
 use bevy::render::texture::GpuImage;
 use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderSystems};
+use bevy::ui::UiGlobalTransform;
 use bevy::window::{CursorIcon, PrimaryWindow};
 use byo::{FromProps, Prop};
 
@@ -33,14 +37,16 @@ use crate::capture::Secrets;
 use crate::cursor::Shown;
 use crate::hdr::color::to_sdr;
 use crate::io::StdoutEmitter;
+use crate::locked::Locked;
 use crate::pointer::Pointer;
+use crate::render::mirror::Mirror;
 use crate::tree::ByoNode;
 use crate::wake::Waker;
 
-/// A `screen-copy`: what is on a screen that there is anyway
+/// A `screen-copy`: what is on a screen that there is anyway, or in a view
 #[derive(Component, Debug, Default, Clone, FromProps)]
 pub struct CopyProps {
-    /// The ID of its `screen`
+    /// The ID of the `screen` or view
     pub of: Option<String>,
     /// Also draw the pointer
     pub pointer: bool,
@@ -55,8 +61,10 @@ struct State {
     is_busy: bool,
     /// Where the pointer was in the last one
     pointer: Option<IVec2>,
-    /// The pointer that they know of
-    told: Option<&'static str>,
+    /// The pointer that they know of, and where it is in a view, in tenths of logical pixels
+    told: Option<(&'static str, Option<IVec2>)>,
+    /// The view that it was of. If that is gone, a screen with such a name isn't meant.
+    view: Option<String>,
 }
 
 #[derive(Resource, Default)]
@@ -101,6 +109,8 @@ struct Taken {
     /// The pixels that the screen has
     size: UVec2,
     scale: f32,
+    /// It is of a view, which doesn't have to fill all of it.
+    has_alpha: bool,
     /// What to make black, in pixels of the part
     secrets: Vec<Rect>,
     /// In pixels of the screen
@@ -160,6 +170,8 @@ fn tell_all(
     mut outputs: ResMut<Outputs>,
     objects: Query<(Entity, &ByoNode), Or<(With<CopyProps>, With<VirtualScreenProps>)>>,
     copies: Query<(), With<CopyProps>>,
+    viewed: Viewed,
+    screens: Res<Screens>,
     shown: Option<Res<Shown>>,
     emitter: Option<Res<StdoutEmitter>>,
 ) {
@@ -188,15 +200,69 @@ fn tell_all(
             is_stale: true,
             ..default()
         });
+        let at = viewed.of(entity).and_then(|v| v.mouse(&viewed, &screens));
+        let told = (name, at.map(|at| (at * 10.0).round().as_ivec2()));
         if let Some(id) = &node.id
-            && state.told != Some(name)
+            && state.told != Some(told)
         {
-            state.told = Some(name);
+            state.told = Some(told);
             let seq = outputs.cursors;
             outputs.cursors += 1;
-            let props = [Prop::val("name", name)];
+            let mut props = vec![Prop::val("name", name)];
+            if let (_, Some(at)) = told {
+                let place = |tenths: i32| (f64::from(tenths) / 10.0).to_string();
+                props.push(Prop::val("x", place(at.x)));
+                props.push(Prop::val("y", place(at.y)));
+            }
             emitter.frame(|em| em.event("cursor", seq, id, &props));
         }
+    }
+}
+
+/// Finds the views that there is a `screen-copy` of.
+#[derive(SystemParam)]
+struct Viewed<'w, 's> {
+    mirrors: Query<'w, 's, &'static Mirror, With<CopyProps>>,
+    nodes: Query<'w, 's, (&'static ComputedNode, &'static UiGlobalTransform)>,
+    parents: Query<'w, 's, &'static ChildOf>,
+    hover: Option<Res<'w, HoverMap>>,
+}
+
+struct ViewOf<'a> {
+    mirror: &'a Mirror,
+    node: &'a ComputedNode,
+    transform: &'a UiGlobalTransform,
+}
+
+impl Viewed<'_, '_> {
+    fn of(&self, copy: Entity) -> Option<ViewOf<'_>> {
+        let mirror = self.mirrors.get(copy).ok()?;
+        let (node, transform) = self.nodes.get(mirror.target()).ok()?;
+        Some(ViewOf {
+            mirror,
+            node,
+            transform,
+        })
+    }
+
+    fn is_over(&self, view: Entity) -> bool {
+        let below = (self.hover.as_ref()).and_then(|hover| hover.0.get(&PointerId::Mouse));
+        below.is_some_and(|below| {
+            let mut all = below.keys().copied();
+            all.any(|e| e == view || self.parents.iter_ancestors(e).any(|e| e == view))
+        })
+    }
+}
+
+impl ViewOf<'_> {
+    /// Where the mouse is in it, in logical pixels, if it is over it and nothing else is in front
+    fn mouse(&self, viewed: &Viewed, screens: &Screens) -> Option<Vec2> {
+        let unit = self.node.inverse_scale_factor;
+        let at = screens.mouse.filter(|_| unit > 0.0)? / unit;
+        let inverse = self.transform.try_inverse()?;
+        let at = inverse.transform_point2(at) + self.node.size / 2.0;
+        let is_inside = Rect::from_corners(Vec2::ZERO, self.node.size).contains(at);
+        (is_inside && viewed.is_over(self.mirror.target())).then_some(at * unit)
     }
 }
 
@@ -250,6 +316,7 @@ type TakeParams = (
     Res<'static, StdoutEmitter>,
     Option<Res<'static, Waker>>,
     Option<Res<'static, Shown>>,
+    (Viewed<'static, 'static>, Option<Res<'static, Locked>>),
 );
 
 type Wants = (
@@ -261,19 +328,85 @@ type Wants = (
 
 /// Have the renderer copy what is stale.
 fn take(params: SystemParamItem<TakeParams>) -> bool {
-    let (mut outputs, screens, objects, windows, icons, images, secrets, emitter, waker, shown) =
-        params;
-    let Some(plane) = screens.plane() else {
-        return false;
-    };
+    let (
+        mut outputs,
+        screens,
+        objects,
+        windows,
+        icons,
+        images,
+        secrets,
+        emitter,
+        waker,
+        shown,
+        (viewed, locked),
+    ) = params;
     let outputs = outputs.bypass_change_detection();
     let mut picture: Option<Option<Arc<Pointer>>> = None;
+    let mut pointer_at = |spot: IVec2, density: f32| {
+        let known = picture.get_or_insert_with(|| {
+            let all = windows.iter();
+            let icon = window_of_mouse(all).and_then(|w| icons.get(w).ok());
+            let name = shown.as_ref().map_or("default", |s| s.0);
+            let pointer = match icon {
+                Some(icon) => Pointer::of(icon, &images, density),
+                // Without windows, the system doesn't know of any.
+                None => Pointer::named(name, density),
+            };
+            pointer.map(Arc::new)
+        });
+        Some((spot, known.clone()?))
+    };
     for (entity, node, copy, own) in &objects {
         let (Some(state), Some(id)) = (outputs.states.get_mut(&entity), &node.id) else {
             continue;
         };
+        if let Some(view) = viewed.of(entity) {
+            state.view = copy.and_then(|c| c.of.clone());
+            // While the screen is locked, nothing says what is behind that.
+            let picture = view.mirror.picture().filter(|_| locked.is_none());
+            let Some((size, hidden)) = picture.filter(|_| view.node.size.min_element() > 0.0)
+            else {
+                continue;
+            };
+            // Only what is too large for the GPU is smaller.
+            let shrink = (size.as_vec2() / view.node.size).min_element();
+            let shrink = if shrink < 0.99 { shrink } else { 1.0 };
+            let scale = shrink / view.node.inverse_scale_factor.max(f32::EPSILON);
+            let mouse = view.mouse(&viewed, &screens);
+            let mouse = mouse.filter(|_| copy.is_some_and(|c| c.pointer));
+            let spot = mouse.map(|at| (at * scale).round().as_ivec2());
+            state.is_stale |= spot != state.pointer;
+            if state.is_busy || !state.is_stale {
+                continue;
+            }
+            (state.is_busy, state.is_stale, state.pointer) = (true, false, spot);
+            outputs.due.push(Copy {
+                image: view.mirror.image.id(),
+                part: URect::from_corners(UVec2::ZERO, size),
+                taken: Taken {
+                    entity,
+                    id: id.clone(),
+                    size,
+                    scale,
+                    has_alpha: true,
+                    secrets: hidden.to_vec(),
+                    pointer: spot.and_then(|spot| pointer_at(spot, scale)),
+                    emitter: emitter.clone(),
+                    waker: waker.as_ref().map(|w| (**w).clone()),
+                },
+            });
+            continue;
+        }
+        let Some(plane) = screens.plane() else {
+            continue;
+        };
         let screen = match copy {
-            Some(copy) => copy.of.as_deref().and_then(|id| screens.get(id)),
+            Some(copy) => {
+                let of = copy.of.as_deref();
+                let of = of.filter(|of| state.view.as_deref() != Some(*of));
+                of.and_then(|id| screens.get(id))
+            }
             None => screens.iter().find(|s| s.source == Source::Virtual(entity)),
         };
         let Some(screen) = screen else {
@@ -289,20 +422,7 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
         }
         (state.is_busy, state.is_stale, state.pointer) = (true, false, spot);
 
-        let pointer = spot.and_then(|spot| {
-            let known = picture.get_or_insert_with(|| {
-                let all = windows.iter();
-                let icon = window_of_mouse(all).and_then(|w| icons.get(w).ok());
-                let name = shown.as_ref().map_or("default", |s| s.0);
-                let pointer = match icon {
-                    Some(icon) => Pointer::of(icon, &images, screen.base),
-                    // Without windows, the system doesn't know of any.
-                    None => Pointer::named(name, screen.base),
-                };
-                pointer.map(Arc::new)
-            });
-            Some((spot, known.clone()?))
-        });
+        let pointer = spot.and_then(|spot| pointer_at(spot, screen.base));
         let drawn = screen.drawn(plane.density);
         let min = plane.min.as_vec2();
         let all = Rect::from_corners(Vec2::ZERO, plane.size.as_vec2());
@@ -323,6 +443,7 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
                 id: id.clone(),
                 size: screen.pixels,
                 scale: screen.shown,
+                has_alpha: false,
                 secrets: secrets.collect(),
                 pointer,
                 emitter: emitter.clone(),
@@ -530,7 +651,14 @@ fn tell(shared: &Mutex<Shared>, taken: &Taken, memory: &Memory, damage: &[URect]
         Prop::val("width", size.x.to_string()),
         Prop::val("height", size.y.to_string()),
         Prop::val("stride", (size.x * 4).to_string()),
-        Prop::val("format", "xrgb8888"),
+        Prop::val(
+            "format",
+            if taken.has_alpha {
+                "argb8888"
+            } else {
+                "xrgb8888"
+            },
+        ),
         Prop::val("scale", taken.scale.to_string()),
         Prop::val("damage", rects.join(", ")),
     ];
@@ -563,17 +691,34 @@ fn pixels(picture: &Picture) -> io::Result<Vec<u8>> {
     if picture.is_hdr {
         data = to_sdr(&data);
     }
+    let taken = &picture.taken;
+    if taken.has_alpha {
+        premultiply(&mut data);
+    }
     for pixel in data.as_chunks_mut::<4>().0 {
         pixel.swap(0, 2);
-        pixel[3] = 255;
+        if !taken.has_alpha {
+            pixel[3] = 255;
+        }
     }
-    let taken = &picture.taken;
     crate::capture::hide(&mut data, picture.size, Vec2::ZERO, &taken.secrets);
     let mut data = reduce(data, picture.size, taken.size);
     if let Some((at, pointer)) = &taken.pointer {
         pointer.draw(&mut data, taken.size, UVec2::ZERO, *at);
     }
     Ok(data)
+}
+
+/// Multiply colors by alpha, as others expect it.
+fn premultiply(data: &mut [u8]) {
+    for pixel in data.as_chunks_mut::<4>().0 {
+        let alpha = u16::from(pixel[3]);
+        if alpha < 255 {
+            for color in &mut pixel[..3] {
+                *color = ((u16::from(*color) * alpha + 127) / 255) as u8;
+            }
+        }
+    }
 }
 
 /// Which old values become each new one, and how much of them
@@ -758,6 +903,13 @@ mod tests {
         let all = URect::new(0, 0, 1, 2);
         assert_eq!(memory.update(vec![3; 8], other).unwrap(), [all]);
         assert_eq!(read(&memory), [3; 8]);
+    }
+
+    #[test]
+    fn colors_are_multiplied_by_alpha() {
+        let mut data = vec![200, 100, 0, 255, 200, 100, 0, 128, 200, 100, 9, 0];
+        premultiply(&mut data);
+        assert_eq!(data, [200, 100, 0, 255, 100, 50, 0, 128, 0, 0, 0, 0]);
     }
 
     #[test]

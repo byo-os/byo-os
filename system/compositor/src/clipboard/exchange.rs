@@ -387,7 +387,9 @@ impl<H: Host> Exchange<H> {
         }
         let types = prop(props, "types").unwrap_or_default().split(',');
         let types: Vec<_> = types.map(str::trim).filter(|t| !t.is_empty()).collect();
-        if prop_flag(props, "secret") || mime::is_secret(&types) {
+        // Data of another device only comes if someone pastes it, and it goes away again.
+        let is_far = prop_flag(props, "remote");
+        if is_far || prop_flag(props, "secret") || mime::is_secret(&types) {
             return;
         }
         let waiting = wanted(&types).into_iter().map(|(kind, name)| {

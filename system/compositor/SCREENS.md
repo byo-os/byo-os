@@ -167,6 +167,21 @@ the last one. If nothing changes, nothing is sent. `path` is the same one until 
 While there is a `screen-copy`, there is a `screen-recording` object, so everyone at the computer sees a sign for it in the menu bar. Password fields are black
 in it, but not in a `virtual-screen`, as whoever has that types there. While the screen is locked, both show the lock.
 
+A `screen-copy` can also be `of` a view, such as that of a window. It shows only that and what is in it, also if something is in front of it, or it isn't on the screen:
+
+```
++screen-copy c2 of=windows:notes-app_-notes-root
+!frame 8 c2 path=/proc/123/fd/11 width=1600 height=1200 stride=6400 format=argb8888 scale=2 damage="0 0 1600 1200"
+!cursor 4 c2 name=text x=120.5 y=48
+```
+
+- It has the natural size of the view, so it stays the same while a window is zooming or in the dock. If the size changes, so does `path`.
+- `format` is `argb8888`, with colors multiplied by alpha, as windows have round corners.
+- `!cursor` also says where the pointer is on it, in logical pixels, and comes again when that changes. Without `x` and `y`, it isn't there, or something else is in front.
+  The flag `pointer` draws it.
+- If the view isn't drawn at all, e.g. with `display=none`, the last picture stays. While the screen is locked, nothing comes.
+- If the view is gone, there are no more pictures, until there is one with that ID again.
+
 `byo-compositor --headless` has no window at all, only virtual screens. To use what is on one, there are `.point`, `.press`, `.release` and `.scroll`,
 see [`INPUT.md`](INPUT.md#a-mouse-somewhere-else).
 

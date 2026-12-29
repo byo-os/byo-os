@@ -23,7 +23,8 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 use super::config::{EventSubscriptions, Phase};
 use super::dead_keys::{self, KeyboardLayout, Press};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
-use super::shortcut::{self, ShortcutProps};
+use super::lock::PointerLock;
+use super::shortcut::{self, ShortcutProps, Which};
 use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -54,6 +55,9 @@ pub struct SeatMember {
     /// For an `ime`: it is a keyboard on the screen, which has to know about fields for passwords, too, but gets no
     /// keys for them.
     pub on_screen: bool,
+    /// For a `keyboard`: it is that of someone at another device. It does nothing while the screen is locked, nor for what
+    /// only people here may press.
+    pub remote: bool,
 }
 
 /// What the compositor has to know of the `key-bindings` object.
@@ -76,6 +80,8 @@ pub enum SeatInput {
     Press(Entity),
     /// The same with a finger.
     Touch(Entity),
+    /// The pointer of someone else did, who has this seat.
+    Guest(Entity, String),
     /// There is a new object with the `autofocus` prop.
     Autofocus {
         id: String,
@@ -108,6 +114,7 @@ struct KeyInput {
     accent: Option<Accent>,
     /// Nobody has released it, but the window doesn't have the focus any more.
     is_lost: bool,
+    is_remote: bool,
 }
 
 /// An accent that waits for its letter
@@ -205,6 +212,26 @@ impl Seats {
         self.pointer_seat.as_deref().filter(|s| !s.is_empty())
     }
 
+    /// What is held on the keyboards that others have made for a seat
+    pub fn modifiers_of(&self, seat: &str) -> Modifiers {
+        let seat = self.seats.get(seat);
+        let has = |name: &str| seat.is_some_and(|s| s.down.values().any(|key| key.key == name));
+        Modifiers {
+            shift: has("Shift"),
+            ctrl: has("Control"),
+            alt: has("Alt"),
+            meta: has("Meta"),
+        }
+    }
+
+    /// Whether someone with such a keyboard has pressed Escape while they were dragging something
+    pub fn is_escaping(&self, seat: &str) -> bool {
+        self.seats.get(seat).is_some_and(|s| {
+            let mut down = s.down.iter();
+            down.any(|(held, key)| key.key == "Escape" && s.taken.contains(held))
+        })
+    }
+
     pub fn own(&self, id: &str) -> String {
         format!("{}:{id}", self.client)
     }
@@ -299,7 +326,7 @@ fn has_flag(props: &[Prop], name: &str) -> bool {
 }
 
 /// `id` as an object of `owner`'s client means it.
-fn relative_to(owner: &str, id: &str) -> String {
+pub fn relative_to(owner: &str, id: &str) -> String {
     match owner.split_once(':') {
         Some((client, _)) if !id.contains(':') => format!("{client}:{id}"),
         _ => id.to_owned(),
@@ -699,7 +726,7 @@ impl Run<'_> {
     }
 
     /// Press the control that has the focus, as if someone had clicked on it.
-    fn click_focused(&self, seat: &str) {
+    fn click_focused(&self, seat: &str, is_remote: bool) {
         let focused = self.focused(seat);
         let Some(focused) = focused.filter(|e| self.focusable(*e) == Focusable::Controls) else {
             return;
@@ -708,7 +735,8 @@ impl Run<'_> {
         if subscriptions.is_some_and(|s| s.get(&EventKind::Click).is_some())
             && let Some(id) = self.id(focused)
         {
-            let props = vec![Prop::val("target", id)];
+            let mut props = vec![Prop::val("target", id)];
+            props.extend(is_remote.then(|| Prop::flag("remote")));
             self.send_text(seat, id, EventKind::Click, props);
         }
     }
@@ -986,15 +1014,22 @@ impl Run<'_> {
 
     fn input(&mut self, input: SeatInput) {
         let is_touch = matches!(input, SeatInput::Touch(_));
+        let guest = match &input {
+            SeatInput::Guest(_, seat) => Some(seat.clone()),
+            _ => None,
+        };
         let (kind, target, props) = match input {
-            SeatInput::Press(entity) | SeatInput::Touch(entity) => {
+            SeatInput::Press(entity) | SeatInput::Touch(entity) | SeatInput::Guest(entity, _) => {
                 // What has `Tab` asks for the focus itself, so nothing around it gets it, either.
                 let focusable = self
                     .path(entity)
                     .find(|e| matches!(self.focusable(*e), Focusable::Yes | Focusable::Tab))
                     .filter(|e| self.focusable(*e) == Focusable::Yes);
                 let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
-                let seat = self.seat_of_device(&self.seats.own(POINTER));
+                let seat = match guest {
+                    Some(guest) => self.seat(Some(guest.as_str())),
+                    None => self.seat_of_device(&self.seats.own(POINTER)),
+                };
                 if let Some(seat) = &seat {
                     let state = self.state(seat);
                     state.is_touched = is_touch;
@@ -1145,12 +1180,20 @@ impl Run<'_> {
         });
     }
 
-    fn queue_key(&mut self, key: KeyInput) {
+    fn queue_key(&mut self, mut key: KeyInput) {
         let Some(seat) = self.seat_of_device(&key.keyboard) else {
             return;
         };
+        let member = self.entity(&key.keyboard);
+        let member = member.and_then(|e| self.world.get::<SeatMember>(e));
+        key.is_remote = member.is_some_and(|m| m.remote);
+        if key.is_remote && key.down && self.world.contains_resource::<Locked>() {
+            return;
+        }
         self.used.push(seat.clone());
         let is_own = key.keyboard == self.seats.own(KEYBOARD);
+        let drags = self.world.get_resource::<Drags>();
+        let is_dragging = drags.is_some_and(|d| d.has_guest(&seat));
         let is_real = key.down && is_own;
         let state = self.state(&seat);
         state.is_touched &= !is_real;
@@ -1160,6 +1203,11 @@ impl Run<'_> {
                 true => state.down.insert(held, key.clone()),
                 false => state.down.remove(&held),
             };
+            if key.down && key.key == "Escape" && is_dragging {
+                // It was meant for what they drag, and so is its release.
+                state.taken.insert((key.keyboard, key.code));
+                return;
+            }
         }
         let queue = &mut state.queue;
         // Don't go on repeating after the key is up, just because an app is slow.
@@ -1231,7 +1279,7 @@ impl Run<'_> {
         match key.key.as_str() {
             "Tab" => self.move_focus(seat, m.shift),
             // It may still be held from what has given it the focus.
-            "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat),
+            "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat, key.is_remote),
             _ => {}
         }
     }
@@ -1250,10 +1298,24 @@ impl Run<'_> {
         }
     }
 
+    /// The client whose view gets all keys now: it has the focus and the mouse, and isn't behind a lock.
+    fn all_keys(&self, seat: &str) -> Option<String> {
+        let (held, _) = self.world.get_resource::<PointerLock>()?.0?;
+        let focused = self.focused(seat).filter(|e| *e == held)?;
+        let view = self.view(focused)?;
+        let has_all = view.all_keys && view.pointer_lock;
+        if !has_all || self.world.contains_resource::<Locked>() {
+            return None;
+        }
+        Some(shortcut::client_of(self.id(focused)?).to_owned())
+    }
+
     /// Whether a key is a shortcut, or was when it was pressed.
     fn shortcut(&mut self, seat: &str, key: &KeyInput) -> bool {
         let held = (key.keyboard.clone(), key.code.clone());
         let is_modifier = shortcut::is_modifier(&key.key);
+        let has_all = self.all_keys(seat);
+        let which = has_all.as_deref().map_or(Which::All, Which::Only);
         if key.is_lost {
             // Such as Meta+Tab of the system around us, which nobody has meant for us
             let state = self.state(seat);
@@ -1261,7 +1323,7 @@ impl Run<'_> {
             (state.alone, state.last_tap) = (None, None);
         }
         if self.is_twice(seat, key, is_modifier)
-            && let Some(found) = shortcut::find_twice(self.world, &key.key)
+            && let Some(found) = shortcut::find_twice(self.world, which, &key.key)
         {
             self.activate(seat, found);
         }
@@ -1288,7 +1350,7 @@ impl Run<'_> {
             true => Modifiers::default(),
             false => key.modifiers,
         };
-        let found = shortcut::find(self.world, &key.key, &key.code, modifiers);
+        let found = shortcut::find(self.world, which, &key.key, &key.code, modifiers);
         if is_modifier {
             let is_first = self.state(seat).tapped.is_none();
             let found = found.filter(|_| is_first && !key.repeat);
@@ -1449,6 +1511,9 @@ fn key_props(seat: &str, target: &str, key: &KeyInput) -> Vec<Prop> {
     );
     props.push(Prop::val("target", target));
     props.push(Prop::val("keyboard", key.keyboard.as_str()));
+    if key.is_remote {
+        props.push(Prop::flag("remote"));
+    }
     props.push(Prop::val("seat", seat));
     props
 }

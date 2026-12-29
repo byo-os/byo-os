@@ -427,6 +427,28 @@ fn captured_pointer() {
 }
 
 #[test]
+fn a_captured_pointer_is_as_verbose_as_before() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a width=100 height=100 events=\"pointerdown, pointermove verbose, pointerup\"",
+    );
+    mouse(&mut app, 50.0, 50.0, None);
+    answer(&mut app, &output, "handled=true");
+    let down = Some((MouseButton::Left, ButtonState::Pressed));
+    mouse(&mut app, 50.0, 50.0, down);
+    answer(&mut app, &output, "handled=true capture=true");
+    output.take_now();
+    mouse(&mut app, 60.0, 50.0, None);
+    app.update();
+    let out = output.take_now();
+    assert!(
+        out.contains("!pointermove") && out.contains("pointer-id=1"),
+        "{out}"
+    );
+}
+
+#[test]
 fn locked_pointer() {
     let (mut app, output) = app_with_output();
     send(
@@ -5197,4 +5219,373 @@ fn a_view_is_drawn_again_when_its_group_is_gone() {
     assert!(app.world().get::<Group>(node).is_none());
     app.update();
     assert_ne!(changed(&app), before);
+}
+
+/// The lines with an event of this kind
+fn events_of(sent: &str, kind: &str) -> Vec<String> {
+    let start = format!("{kind} ");
+    let events = sent.split('!').skip(1);
+    let events = events.filter(|e| e.starts_with(&start));
+    events.map(|e| e.trim().to_owned()).collect()
+}
+
+#[test]
+fn pushing_against_an_edge() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=100 height=100
+         +screen-edge e side=right from=100 to=300
+         +screen-edge other side=left +screen-edge nowhere side=up",
+    );
+    output.take_now();
+    let point = |app: &mut App, by: &str| {
+        send(app, &format!(".point compositor:pointer {by}"));
+        output.take_now()
+    };
+    // Going there is no push yet, nor is moving along it.
+    assert!(events_of(&point(&mut app, "x=1200 y=200"), "push").is_empty());
+    let sent = events_of(&point(&mut app, "dx=0 dy=20"), "push");
+    assert!(sent.is_empty(), "{sent:?}");
+    // The pointer stops at the edge, but the mouse doesn't.
+    point(&mut app, "dx=100 dy=0");
+    let sent = events_of(&point(&mut app, "dx=30 dy=0"), "push");
+    assert_eq!(sent.len(), 1, "{sent:?}");
+    assert!(
+        sent[0].contains(" e ") && sent[0].contains("y=220"),
+        "{sent:?}"
+    );
+    let by = |event: &str| -> f32 {
+        let by = event.split_whitespace().find_map(|w| w.strip_prefix("by="));
+        by.unwrap().parse().unwrap()
+    };
+    let before = by(&sent[0]);
+    let sent = events_of(&point(&mut app, "dx=12 dy=0"), "push");
+    assert_eq!(by(&sent[0]), before + 12.0, "{sent:?}");
+    // Back again
+    let sent = events_of(&point(&mut app, "dx=-40 dy=0"), "push");
+    assert_eq!(sent.len(), 1, "{sent:?}");
+    assert!(sent[0].contains("by=0") && sent[0].contains(" end"));
+
+    // Another part of the edge isn't meant, and nothing is while the screen is locked.
+    point(&mut app, "x=1279 y=600");
+    assert!(events_of(&point(&mut app, "dx=50 dy=0"), "push").is_empty());
+    point(&mut app, "x=1279 y=200");
+    send(&mut app, "+lock l");
+    assert!(events_of(&point(&mut app, "dx=50 dy=0"), "push").is_empty());
+}
+
+#[test]
+fn an_edge_next_to_another_screen_is_none() {
+    let (mut app, output) = app_with_output();
+    second_screen(&mut app);
+    send(
+        &mut app,
+        "+screen-edge a of=compositor:screen-1 side=right
+         +screen-edge b of=compositor:screen-2 side=right",
+    );
+    let mut push = |at: &str| {
+        send(&mut app, &format!(".point compositor:pointer {at}"));
+        output.take_now();
+        send(&mut app, ".point compositor:pointer dx=20 dy=0");
+        events_of(&output.take_now(), "push")
+    };
+    assert!(push("x=1279 y=100").is_empty());
+    let sent = push("x=2079 y=100");
+    assert!(sent.len() == 1 && sent[0].contains(" b "), "{sent:?}");
+}
+
+#[test]
+fn a_view_can_have_all_keys() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+         +view a:root class=\"flex flex-row\" {
+             +view a:v width=100 height=100 pointer-lock all-keys focusable events=\"keydown, focus\"
+             +view a:other width=100 height=100 focusable events=\"keydown, focus\"
+         }
+         +shortcut b:s keys=F5 +shortcut b:out keys=F6 always +shortcut a:own keys=F7",
+    );
+    let keys = |app: &mut App| -> Vec<String> {
+        for key in ["F5", "F6", "F7"] {
+            queue(
+                app,
+                &format!(".keydown compositor:keyboard key={key} code={key}"),
+            );
+            queue(
+                app,
+                &format!(".keyup compositor:keyboard key={key} code={key}"),
+            );
+        }
+        let sent = deliver(app, &output, unhandled);
+        let is_wanted = |e: &String| e.starts_with("activate") || e.starts_with("keydown");
+        sent.into_iter().filter(is_wanted).collect()
+    };
+    let has = |sent: &[String], what: &str| sent.iter().any(|e| e.starts_with(what));
+
+    // Only while the pointer is locked to it
+    mouse(&mut app, 150.0, 50.0, None);
+    send(&mut app, ".focus a:other");
+    app.update();
+    let sent = keys(&mut app);
+    assert!(has(&sent, "activate b:s"), "{sent:?}");
+    mouse(&mut app, 50.0, 50.0, None);
+    send(&mut app, ".focus a:v");
+    app.update();
+    app.update();
+    let sent = keys(&mut app);
+    assert!(!has(&sent, "activate b:s"), "{sent:?}");
+    assert!(has(&sent, "keydown a:v F5"), "{sent:?}");
+    assert!(has(&sent, "activate b:out") && has(&sent, "activate a:own"));
+
+    send(&mut app, "@view a:v ~all-keys");
+    app.update();
+    let sent = keys(&mut app);
+    assert!(has(&sent, "activate b:s"), "{sent:?}");
+}
+
+/// Someone else has a pointer and a keyboard of their own.
+const ANA: &str = "+seat b:ana +keyboard b:k seat=ana
+    +pointer b:p seat=ana name=\"Ana\" color=\"#ff0000\"";
+
+fn guests(app: &mut App) -> Vec<Entity> {
+    let world = app.world_mut();
+    let mut all = world.query_filtered::<Entity, With<screens::guests::Guest>>();
+    all.iter(world).collect()
+}
+
+#[test]
+fn pointers_of_others() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+view a:p class=\"absolute left-0 top-[200px] flex flex-row\" {
+             +view a:l width=100 height=100 events=\"pointerdown, pointerup, pointerenter, pointerleave, click\"
+             +view a:r width=100 height=100 events=\"pointerdown, pointerup, pointerenter, pointerleave, click\"
+         }",
+    );
+    send(&mut app, ANA);
+    let ana = guests(&mut app);
+    assert_eq!(ana.len(), 1);
+    let node = |app: &App| app.world().get::<Node>(ana[0]).unwrap().clone();
+    assert_eq!(node(&app).display, Display::None, "it isn't anywhere yet");
+    let run = |app: &mut App, payload: &str| -> Vec<String> {
+        send(app, payload);
+        app.update();
+        let mut events = Vec::new();
+        loop {
+            let sent = output.take_now();
+            if sent.is_empty() {
+                return events;
+            }
+            for event in sent.split('!').skip(1) {
+                let words: Vec<&str> = event.split_whitespace().collect();
+                let ack = format!("!ack {} {} handled=true", words[0], words[1]);
+                queue(app, &ack);
+                events.push(event.trim().to_owned());
+            }
+            app.update();
+            app.update();
+        }
+    };
+    let has = |events: &[String], kind: &str, id: &str, seat: &str| {
+        let seat = format!("seat={seat}");
+        let mut all = events.iter();
+        all.any(|e| e.starts_with(kind) && e.contains(&format!(" {id} ")) && e.contains(&seat))
+    };
+
+    // Each is over something else, and nobody leaves because of the other.
+    let sent = run(&mut app, ".point compositor:pointer x=50 y=250");
+    assert!(
+        has(&sent, "pointerenter", "a:l", "compositor:seat"),
+        "{sent:?}"
+    );
+    let sent = run(&mut app, ".point b:p x=150 y=250");
+    assert!(has(&sent, "pointerenter", "a:r", "b:ana"), "{sent:?}");
+    assert!(
+        !sent.iter().any(|e| e.starts_with("pointerleave")),
+        "{sent:?}"
+    );
+    assert!(sent.iter().all(|e| e.contains("pointer-id=")), "{sent:?}");
+    let place = node(&app);
+    assert_eq!((place.left, place.top), (Val::Px(150.0), Val::Px(250.0)));
+    assert_eq!(place.display, Display::Flex);
+
+    let sent = run(&mut app, ".press b:p");
+    assert!(has(&sent, "pointerdown", "a:r", "b:ana"), "{sent:?}");
+    let sent = run(
+        &mut app,
+        ".press compositor:pointer .release compositor:pointer",
+    );
+    assert!(has(&sent, "click", "a:l", "compositor:seat"), "{sent:?}");
+    // Whatever comes at once happens one after the other.
+    let sent = run(
+        &mut app,
+        ".release b:p .point b:p x=50 y=250 .press b:p .release b:p",
+    );
+    assert!(has(&sent, "click", "a:r", "b:ana"), "{sent:?}");
+    assert!(has(&sent, "pointerenter", "a:l", "b:ana"), "{sent:?}");
+    assert!(has(&sent, "click", "a:l", "b:ana"), "{sent:?}");
+    assert!(
+        sent.iter()
+            .filter(|e| e.starts_with("click"))
+            .all(|e| e.contains(" remote")),
+        "{sent:?}"
+    );
+    let sent = run(
+        &mut app,
+        ".point compositor:pointer x=150 y=250 .press compositor:pointer .release compositor:pointer .point compositor:pointer x=50 y=250",
+    );
+    assert!(has(&sent, "click", "a:r", "compositor:seat"), "{sent:?}");
+    assert!(!sent.iter().any(|e| e.contains(" remote")), "{sent:?}");
+
+    // What they press gets their focus, and their keys.
+    run(&mut app, ".focus a:two");
+    let sent = run(&mut app, ".point b:p x=25 y=25 .press b:p .release b:p");
+    assert!(has(&sent, "focus", "a:one", "b:ana"), "{sent:?}");
+    press(&mut app, "b:k", "x", "x");
+    press(&mut app, "compositor:keyboard", "y", "y");
+    let mut sent = deliver(&mut app, &output, unhandled);
+    sent.retain(|e| e.starts_with("textinput"));
+    sent.sort();
+    assert_eq!(sent, ["textinput a:one x", "textinput a:two y"]);
+
+    // It is gone with its object, and lets go of everything.
+    run(&mut app, ".point b:p x=150 y=250 .press b:p");
+    let sent = run(&mut app, "-pointer b:p");
+    assert!(has(&sent, "pointerleave", "a:r", "b:ana"), "{sent:?}");
+    assert!(guests(&mut app).is_empty());
+    assert!(run(&mut app, ".point b:p x=50 y=250").is_empty());
+}
+
+#[test]
+fn nobody_gets_a_pointer_with_the_seat_of_another() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+seat compositor:seat +pointer compositor:pointer seat=seat",
+    );
+    send(
+        &mut app,
+        "+seat b:ana +seat c:eve
+         +pointer b:none name=\"x\"
+         +pointer b:ours seat=compositor:seat +pointer b:theirs seat=c:eve +pointer b:gone seat=no",
+    );
+    assert!(guests(&mut app).is_empty());
+    send(&mut app, "@pointer b:none seat=ana");
+    assert_eq!(guests(&mut app).len(), 1);
+    send(&mut app, "@pointer b:none disabled");
+    assert!(guests(&mut app).is_empty());
+    send(&mut app, "@pointer b:none ~disabled");
+    assert_eq!(guests(&mut app).len(), 1);
+    // Whoever isn't here can't do anything while the screen is locked.
+    send(&mut app, "+lock compositor:l");
+    assert!(guests(&mut app).is_empty());
+}
+
+#[test]
+fn several_people_can_drag() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+view b:to class=\"absolute left-0 top-[200px]\" width=200 height=100 events=dragover",
+    );
+    send(&mut app, ANA);
+    let takes = |event: &str| match event.starts_with("dragover") {
+        true => "handled=true action=copy",
+        false => "handled=false",
+    };
+    let step = |app: &mut App, payload: &str| {
+        send(app, payload);
+        app.update();
+        talk(app, &output, takes)
+    };
+    step(
+        &mut app,
+        ".point b:p x=25 y=25 .point compositor:pointer x=25 y=75",
+    );
+    step(&mut app, ".press b:p .press compositor:pointer");
+    step(
+        &mut app,
+        "+drag a:hers types=text/plain seat=b:ana +drag a:ours types=text/plain seat=compositor:seat",
+    );
+    let sent = step(&mut app, ".point b:p x=50 y=250");
+    assert!(
+        sent.contains("drag=a:hers") && sent.contains("seat=b:ana"),
+        "{sent}"
+    );
+    assert!(!sent.contains("drag=a:ours"), "{sent}");
+    let sent = step(&mut app, ".point compositor:pointer x=150 y=250");
+    assert!(sent.contains("drag=a:ours"), "{sent}");
+
+    // Each only drops their own.
+    let sent = step(&mut app, ".release compositor:pointer");
+    assert!(sent.contains("a:ours action=copy"), "{sent}");
+    assert_eq!(events_of(&sent, "dragend").len(), 1, "{sent}");
+    // Whoever is gone doesn't drop anything.
+    let sent = step(&mut app, "-pointer b:p");
+    assert!(
+        sent.contains("a:hers") && sent.contains("!dragend"),
+        "{sent}"
+    );
+    assert!(!sent.contains("!drop"), "{sent}");
+}
+
+#[test]
+fn a_view_can_be_copied() {
+    use crate::render::mirror::{Mirror, Mirrored};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +pointer compositor:pointer seat=seat
+         +view w:r class=\"relative w-full h-full\" {
+             +view w:a class=\"absolute left-[100px] top-[50px]\" width=400 height=200 background-color=blue {
+                 +view w:pw class=\"absolute left-[10px] top-[20px]\" width=50 height=30 input-purpose=password
+             }
+             +view w:over class=\"absolute left-[300px] top-0 bg-red-500\" width=400 height=400
+         }",
+    );
+    output.take_now();
+    send(&mut app, "+screen-copy c:s of=w:a");
+    app.update();
+    let sent = output.take_now();
+    assert!(sent.contains("+screen-recording screen-copy"), "{sent}");
+    let cursors = events_of(&sent, "cursor");
+    assert!(cursors[0].contains(" c:s name=default"), "{sent}");
+    assert!(!cursors[0].contains("x="), "{sent}");
+    // It is drawn alone, and nothing else about the screen changes.
+    assert!(has::<Mirrored>(&app, "w:a") && has::<Group>(&app, "w:a"));
+    assert!(app.world().resource::<screens::Screens>().plane().is_none());
+    let mirror = get::<Mirror>(&app, "c:s");
+    let (size, hidden) = mirror.picture().unwrap();
+    assert_eq!(size, UVec2::new(400, 200));
+    assert_eq!(hidden, [Rect::new(10.0, 20.0, 60.0, 50.0)]);
+    let image = app.world().resource::<Assets<Image>>().get(&mirror.image);
+    let usage = image.unwrap().texture_descriptor.usage;
+    assert!(usage.contains(bevy::render::render_resource::TextureUsages::COPY_SRC));
+
+    // Where the pointer is on it, unless something else is in front
+    let point = |app: &mut App, at: &str| {
+        send(app, &format!(".point compositor:pointer {at}"));
+        app.update();
+        app.update();
+        events_of(&output.take_now(), "cursor")
+    };
+    let sent = point(&mut app, "x=150 y=60");
+    assert!(sent.last().unwrap().contains("x=50 y=10"), "{sent:?}");
+    let sent = point(&mut app, "x=350 y=60");
+    assert!(!sent.last().unwrap().contains("x="), "{sent:?}");
+
+    // Another size is another picture.
+    send(&mut app, "@view w:a width=300");
+    app.update();
+    let mirror = get::<Mirror>(&app, "c:s");
+    assert_eq!(mirror.picture().unwrap().0, UVec2::new(300, 200));
+
+    send(&mut app, "-screen-copy c:s");
+    assert!(!has::<Mirrored>(&app, "w:a") && !has::<Group>(&app, "w:a"));
+    assert!(output.take_now().contains("-screen-recording screen-copy"));
 }

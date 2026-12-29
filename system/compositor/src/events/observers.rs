@@ -2,13 +2,15 @@
 //! to the propagation engine with pre-built spines.
 
 use std::collections::HashMap;
+use std::ops::RangeInclusive;
 
+use bevy::asset::uuid::Uuid;
 use bevy::ecs::system::SystemParam;
 use bevy::input::keyboard::KeyCode;
 use bevy::input::mouse::{MouseButton, MouseScrollUnit};
 use bevy::picking::backend::HitData;
 use bevy::picking::hover::HoverMap;
-use bevy::picking::pointer::{PointerId, PointerLocation};
+use bevy::picking::pointer::{PointerId, PointerLocation, PointerPressState};
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
 use bevy::window::CursorLeft;
@@ -19,6 +21,7 @@ use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::render::splash::Press;
 use crate::screens::Screens;
+use crate::screens::guests::Guest;
 use crate::scroll::FingerPhase;
 
 /// Query filter matching any BYO entity type.
@@ -342,6 +345,14 @@ pub(crate) fn compute_element_size(
 /// Keeps the IDs of fingers apart from that of the mouse.
 const TOUCH_ID_OFFSET: i64 = 100;
 
+/// The IDs of pointers that others have made, between that of the mouse and those of fingers
+pub const GUESTS: RangeInclusive<i64> = 2..=TOUCH_ID_OFFSET - 1;
+
+/// What Bevy calls the one with this ID
+pub fn guest_pointer(number: i64) -> PointerId {
+    PointerId::Custom(Uuid::from_u128(number.unsigned_abs().into()))
+}
+
 fn touch_id_to_i64(id: u64) -> i64 {
     (id as i64).wrapping_add(TOUCH_ID_OFFSET)
 }
@@ -383,6 +394,39 @@ fn read_modifiers(keys: &ButtonInput<KeyCode>) -> Modifiers {
     }
 }
 
+/// All pointers that others have made
+type Guests<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static PointerId,
+        &'static Guest,
+        &'static PointerPressState,
+    ),
+>;
+
+fn guest<'a>(
+    guests: &'a Guests,
+    pointer: &PointerId,
+) -> Option<(&'a Guest, &'a PointerPressState)> {
+    // Nearly always, it is the mouse.
+    if !pointer.is_custom() {
+        return None;
+    }
+    let mut all = guests.iter();
+    all.find_map(|(id, guest, pressed)| (id == pointer).then_some((guest, pressed)))
+}
+
+/// Modifiers of whoever has a pointer. The keyboard here has nothing to do with those of others.
+fn modifiers_of(pointer: &PointerId, keys: &ButtonInput<KeyCode>, guests: &Guests) -> Modifiers {
+    match pointer {
+        PointerId::Custom(_) => {
+            guest(guests, pointer).map_or(Modifiers::default(), |(g, _)| g.modifiers)
+        }
+        _ => read_modifiers(keys),
+    }
+}
+
 /// Create PointerData from Bevy pointer event fields.
 #[allow(clippy::too_many_arguments)]
 fn make_pointer_data(
@@ -407,6 +451,7 @@ fn make_pointer_data(
         modifiers,
         target,
         on_draggable: false,
+        is_remote: false,
         target_width,
         target_height,
         primary: true,
@@ -475,6 +520,7 @@ pub struct Dispatcher<'w, 's> {
     mouse_buttons: Res<'w, ButtonInput<MouseButton>>,
     captures: Res<'w, FrameCaptures>,
     lock: Res<'w, PointerLock>,
+    hand: Option<Res<'w, crate::screens::RemoteHand>>,
     touches: Res<'w, Touches>,
     fingers: Res<'w, Fingers>,
     held_back: Res<'w, HeldBack>,
@@ -484,9 +530,19 @@ pub struct Dispatcher<'w, 's> {
     views: Query<'w, 's, &'static ViewProps>,
     node_query: Query<'w, 's, &'static ComputedNode>,
     ui_transforms: Query<'w, 's, &'static UiGlobalTransform>,
+    guests: Guests<'w, 's>,
 }
 
 impl Dispatcher<'_, '_> {
+    /// The seat of a pointer that someone else has made, as long as it is there
+    pub fn guest_seat(&self, pointer: &PointerId) -> Option<&str> {
+        guest(&self.guests, pointer).map(|(guest, _)| guest.seat.as_str())
+    }
+
+    pub fn modifiers(&self, pointer: &PointerId) -> Modifiers {
+        modifiers_of(pointer, &self.keys, &self.guests)
+    }
+
     fn spine(&self, entity: Entity, kind: &EventKind, pointer: &PointerData) -> Vec<SpineNode> {
         build_spine(
             entity,
@@ -538,7 +594,7 @@ impl Dispatcher<'_, '_> {
             -1,
             self.buttons(pointer),
             0.0,
-            read_modifiers(&self.keys),
+            self.modifiers(pointer),
             target.unwrap_or_default(),
             width,
             height,
@@ -611,7 +667,17 @@ impl Dispatcher<'_, '_> {
             .into_iter()
             .filter(|(b, _)| self.mouse_buttons.pressed(*b))
             .fold(0, |mask, (_, b)| mask | b.bitmask()),
-            _ => 0,
+            PointerId::Custom(_) => guest(&self.guests, pointer_id).map_or(0, |(_, pressed)| {
+                [
+                    (pressed.is_primary_pressed(), Button::Primary),
+                    (pressed.is_secondary_pressed(), Button::Secondary),
+                    (pressed.is_middle_pressed(), Button::Middle),
+                ]
+                .into_iter()
+                .filter(|(is_pressed, _)| *is_pressed)
+                .fold(0, |mask, (_, b)| mask | b.bitmask())
+            }),
+            PointerId::Touch(_) => 0,
         }
     }
 
@@ -679,7 +745,7 @@ impl Dispatcher<'_, '_> {
             ),
             None => Default::default(),
         };
-        let modifiers = read_modifiers(&self.keys);
+        let modifiers = self.modifiers(pointer_id);
         let pointer = make_pointer_data(
             pointer_id, at, -1, 0, 0.0, modifiers, target, size.0, size.1,
         );
@@ -778,13 +844,17 @@ impl Dispatcher<'_, '_> {
             buttons,
             // Default for devices that don't measure it.
             if buttons == 0 { 0.0 } else { 0.5 },
-            read_modifiers(&self.keys),
+            self.modifiers(pointer_id),
             resolve_target_id(entity, &self.id_map, &self.parent_query),
             width,
             height,
         );
 
         pointer.movement = movement.map(|m| (m.x as f64, m.y as f64));
+        let is_remote = self.hand.as_ref().is_some_and(|h| h.is_last);
+        // Pointers that others have made are never those of someone here.
+        pointer.is_remote =
+            pointer_id.is_custom() || (is_remote && *pointer_id == PointerId::Mouse);
 
         // While captured, events go to one object, wherever the pointer is.
         let locked = self.lock.of(pointer_id).map(|(entity, _)| entity);
@@ -798,7 +868,14 @@ impl Dispatcher<'_, '_> {
                     &self.ui_transforms,
                 );
                 let id = resolve_target_id(captured, &self.id_map, &self.parent_query);
-                vec![SpineNode::direct(id, x, y, w, h)]
+                let mut node = SpineNode::direct(id, x, y, w, h);
+                // It gets what it has asked for, such as `pointer-id`, also while it has captured the pointer.
+                if let Ok(subs) = self.subs_query.get(captured)
+                    && let Some(sub) = subs.get(&kind)
+                {
+                    (node.verbose, node.passive) = (sub.verbose, sub.passive);
+                }
+                vec![node]
             }
             None => self.spine(entity, &kind, &pointer),
         };
@@ -893,10 +970,17 @@ fn on_pointer_down(
     if is_primary && dispatcher.held_back.has_press(&event.pointer.id) {
         return;
     }
-    seats.write(match event.pointer.id {
-        PointerId::Touch(_) => SeatInput::Touch(event.entity),
-        _ => SeatInput::Press(event.entity),
-    });
+    let pressed = match event.pointer.id {
+        PointerId::Touch(_) => Some(SeatInput::Touch(event.entity)),
+        PointerId::Mouse => Some(SeatInput::Press(event.entity)),
+        // If it is gone by now, nobody else gets the focus from it.
+        PointerId::Custom(_) => dispatcher
+            .guest_seat(&event.pointer.id)
+            .map(|seat| SeatInput::Guest(event.entity, seat.to_owned())),
+    };
+    if let Some(pressed) = pressed {
+        seats.write(pressed);
+    }
     dispatcher.send(
         event.entity,
         EventKind::PointerDown,
@@ -986,7 +1070,7 @@ fn on_pointer_out(
     mut event: On<PointerOut>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
+    (keys, guests): (Res<ButtonInput<KeyCode>>, Guests),
     parent_query: Query<&ChildOf>,
     subs_query: Query<&EventSubscriptions>,
     byo_entities: Query<(), ByoEntityFilter>,
@@ -1003,7 +1087,7 @@ fn on_pointer_out(
         -1,
         0,
         0.0,
-        read_modifiers(&keys),
+        modifiers_of(&event.pointer.id, &keys, &guests),
         resolve_target_id(event.entity, &id_map, &parent_query),
         tw,
         th,
@@ -1029,14 +1113,14 @@ fn on_pointer_out(
 }
 
 /// Pixels per discrete scroll line (matches browser convention).
-const SCROLL_LINE_HEIGHT: f32 = 20.0;
+pub const SCROLL_LINE_HEIGHT: f32 = 20.0;
 
 #[allow(clippy::too_many_arguments)]
 fn on_pointer_scroll(
     mut event: On<PointerScroll>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
+    (keys, guests): (Res<ButtonInput<KeyCode>>, Guests),
     parent_query: Query<&ChildOf>,
     subs_query: Query<&EventSubscriptions>,
     byo_entities: Query<(), ByoEntityFilter>,
@@ -1055,7 +1139,7 @@ fn on_pointer_scroll(
     // (deepest) entity and prevent duplicate processing on ancestors.
     event.propagate(false);
 
-    let modifiers = read_modifiers(&keys);
+    let modifiers = modifiers_of(&event.pointer.id, &keys, &guests);
     let target = resolve_target_id(event.entity, &id_map, &parent_query);
     let (tw, th) = compute_element_size(event.entity, &node_query);
 
@@ -1079,9 +1163,12 @@ fn on_pointer_scroll(
     // When fingers are gone, everyone hears of it at once, even if the system goes on by itself already.
     let is_touchpad = event.unit == MouseScrollUnit::Pixel;
     let lifts = is_touchpad && scroll_physics.take_lift((delta_x, delta_y));
-    let is_native_momentum = !lifts && scroll_physics.is_native_momentum();
+    // The touchpad here has nothing to do with the pointers of others, nor has what is pinched.
+    let is_guest = event.pointer.id.is_custom();
+    let is_native_momentum = !lifts && !is_guest && scroll_physics.is_native_momentum();
     let place = (event.entity, event.pointer.position);
     if !is_native_momentum
+        && !is_guest
         && gestures.turn_wheel(place, delta_y, modifiers, &parent_query, &subs_query)
     {
         return;
@@ -1188,7 +1275,7 @@ fn on_pointer_scroll(
     pointer.scroll_overflow_x = overflow_x;
     pointer.scroll_overflow_y = overflow_y;
     // Also the mouse on a phone, which others can't tell from a touchpad there.
-    if scroll_physics.has_finger() {
+    if scroll_physics.has_finger() && !is_guest {
         pointer.pointer_type = PointerType::Touch;
     }
     pointer.scroll_phase = match event.unit {
@@ -1314,6 +1401,9 @@ impl Scrolling<'_, '_> {
 
 /// The opposite of [`pointer_id_to_i64`], for the pointers that windows have.
 fn pointer_id_from_i64(id: i64) -> PointerId {
+    if GUESTS.contains(&id) {
+        return guest_pointer(id);
+    }
     match u64::try_from(id.wrapping_sub(TOUCH_ID_OFFSET)) {
         Ok(finger) => PointerId::Touch(finger),
         Err(_) => PointerId::Mouse,
@@ -1362,7 +1452,8 @@ pub fn release_stale_captures(dispatcher: Dispatcher, touches: Res<Touches>) {
             PointerId::Touch(finger) => {
                 touches.get_pressed(finger).is_some() || touches.just_released(finger)
             }
-            _ => {
+            PointerId::Custom(_) => dispatcher.buttons(&pointer) != 0,
+            PointerId::Mouse => {
                 let mouse = &dispatcher.mouse_buttons;
                 dispatcher.buttons(&pointer) != 0 || mouse.get_just_released().next().is_some()
             }
@@ -1410,7 +1501,8 @@ pub fn handle_cursor_left(
             continue;
         }
         // Clear all pointer chains and fire pointerleave for all entered entities
-        let chains: Vec<(i64, Vec<Entity>)> = enter_state.chains.drain().collect();
+        let is_here = |id: &i64, _: &mut Vec<Entity>| !GUESTS.contains(id);
+        let chains: Vec<(i64, Vec<Entity>)> = enter_state.chains.extract_if(is_here).collect();
         for (pointer_id, chain) in chains {
             let mut pointer = PointerData::mouse(0.0, 0.0, true);
             pointer.pointer_id = pointer_id;

@@ -274,7 +274,15 @@ pub fn add_pointer_events(app: &mut App) {
         .init_resource::<observers::FrameCaptures>()
         .init_resource::<events::lock::PointerLock>()
         .init_resource::<events::drag::Drags>()
-        .add_systems(First, observers::update_frame_captures)
+        .init_resource::<screens::guests::GuestInput>()
+        .add_systems(
+            First,
+            (
+                observers::update_frame_captures,
+                screens::guests::update.after(PickingSystems::Input),
+            )
+                .chain(),
+        )
         .add_systems(
             PreUpdate,
             (
