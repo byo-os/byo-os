@@ -616,6 +616,7 @@ impl App {
         };
         let (restored, same) = (of("restored"), of("same"));
         let (renamed, problems) = (of("renamed"), of("problems"));
+        let replaced = of("replaced");
         let mut text = Vec::new();
         if same > 0 {
             text.push(format!(
@@ -629,11 +630,14 @@ impl App {
                 "{files} got another name, as there’s a different one with the same name."
             ));
         }
+        if replaced > 0 {
+            text.push("To use the restored settings, log out, and log in again.".to_owned());
+        }
         if problems > 0 {
             text.push(format!("{} couldn’t be restored.", count(problems, "file")));
         }
         self.tell(
-            &format!("{} restored", count(restored, "file")),
+            &format!("{} restored", count(restored + renamed + replaced, "file")),
             &text.join(" "),
         );
     }

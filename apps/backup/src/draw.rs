@@ -164,7 +164,7 @@ fn navigation(app: Option<&App>) -> [Prop; 8] {
         Shown::Place(id) => a.with_id(&id).map_or(String::new(), |p| p.name.clone()),
         Shown::Add => "Add Location".to_owned(),
         Shown::Files => "Backed-Up Files".to_owned(),
-        Shown::Offers => "Storage for Others".to_owned(),
+        Shown::Offers => "Backups From Others".to_owned(),
     });
     [
         val("toolbar", "bar-top"),
@@ -312,7 +312,7 @@ fn sides(app: &App) -> Vec<Part> {
                 }
                 Shown::Add => ("Add Location".to_owned(), ADD),
                 Shown::Files => ("Backed-Up Files".to_owned(), FILES),
-                Shown::Offers => ("Storage for Others".to_owned(), PEOPLE),
+                Shown::Offers => ("Backups From Others".to_owned(), PEOPLE),
             };
             props.extend([val("label", label), val("icon", icon)]);
             page.put("source-item", id, &props);
@@ -396,6 +396,17 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
             }
         });
     }));
+    // Without any of these, there would be an empty card.
+    let has_facts = !place.is_read_only()
+        || place.is_running()
+        || !place.message.is_empty()
+        || place.next.is_some()
+        || place.size > 0
+        || place.space.is_some()
+        || place.unread + place.lost > 0;
+    if !has_facts {
+        return all;
+    }
     all.push(Part::new("form-group", "facts", |id, page| {
         form::card(id, "", page, |page| {
             // Otherwise, it is above.

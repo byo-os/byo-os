@@ -336,6 +336,7 @@ impl Hands {
             back.counts.restored += one.counts.restored;
             back.counts.same += one.counts.same;
             back.counts.renamed += one.counts.renamed;
+            back.counts.replaced += one.counts.replaced;
             back.problems += one.problems;
         }
         Ok(back)

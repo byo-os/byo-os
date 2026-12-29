@@ -300,7 +300,7 @@ fn restoring() {
     test.send(&format!(
         ".restore {seq} path=\"/home/ana\" restored=1 same=0 renamed=1 problems=0"
     ));
-    test.has(&["1 file restored", "got another name"]);
+    test.has(&["2 files restored", "got another name"]);
     test.send("!press 3 do-restore-to !select 1 choose paths=\"/tmp/there\"");
     test.has(&["+file-dialog choose", "to=\"/tmp/there\""]);
 }
@@ -352,7 +352,7 @@ fn storing_for_others() {
         "+{DEVICE} +linked-person devices:p1 name=Ana state=accepted"
     ));
     let out = test.has(&["+menu-item menu-offer "]);
-    assert!(!out.contains("Storage for Others"), "{out}");
+    assert!(!out.contains("Backups From Others"), "{out}");
     test.send("!press 0 menu-offer");
     test.has(&["+app-window offer-sheet", "own=My Devices", "p1=Ana"]);
     test.send("!change 0 offer-to value=p1 !change 1 offer-size value=250 !press 1 do-make-offer");

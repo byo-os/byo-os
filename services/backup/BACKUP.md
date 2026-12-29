@@ -72,7 +72,7 @@ Requests to `backup:backups`, with `error` (for programs) and `message` (for peo
 | `?disks` | → `paths`, `names`, `free`, `sizes`, a line for each |
 | `?space device= name=` | → `quota` (0 if nothing was offered), `used`, `free` on the disk there, and `devices`, `names`, `sizes`, `seen` of what is there |
 | `?moments place= path=`, `folder` | when a file, or what is in a folder, was different → `times`, `sizes`, `places` |
-| `?restore places= to=` | → `path`, `restored`, `same`, `renamed`, `problems`. Without `to`, everything goes where it was. `all-of=<place>` is for a new computer |
+| `?restore places= to=` | → `path`, `restored`, `same`, `renamed`, `replaced` (settings), `problems`. Without `to`, everything goes where it was. `all-of=<place>` is for a new computer |
 | `?kit` | → `text` and `code` for a QR code |
 | `?password text=` | chooses one |
 | `?offer to=<person>` or `own`, `bytes=`, `folder=` | → `offer` |
@@ -93,6 +93,7 @@ Settings in the domain `backup`: `automatic`, `on-battery`, `on-metered`, `uploa
 `backup:/<place>/<snapshot>/home/ana` is a place of files, see “Sources” in [`FILES.md`](../files/FILES.md). Lists are kept in `~/.cache/byo-os/backup/lists`, as a
 snapshot never changes. Restoring goes to a folder on the same disk first, and is then moved. Nothing is replaced: a file that is different here gets a neighbor
 with another name. On a new computer, settings from the backup count, and those here become `….before-restore`.
+What is in `~/.local/state/byo-os` stays as it is there, as it is about the computer. The keys of a connected device, which are in it, are never in a backup.
 
 ## The store
 

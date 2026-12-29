@@ -8,7 +8,7 @@ Back up your files to a disk, another device of yours, or that of a friend, and 
 1. Open Backups, and choose *Add Location*.
 2. Choose a disk, a folder or one of your other computers. It has to be online.
 
-On another computer of yours, backups can use half of the free space. You can change that there, in *Storage for Others*.
+On another computer of yours, backups can use half of the free space. You can change that there, in *Backups From Others*.
 
 The first backup can take hours. Documents are first. You can shut down the computer meanwhile: it goes on later.
 
@@ -30,6 +30,7 @@ Nothing is replaced. If there’s a different file with the same name, the resto
 2. Below *Restore from another computer*, choose the disk or device with the backup.
 3. If you’re asked for the password, enter your Backup Key. If the computer belongs to your account, that isn’t necessary.
 4. Choose *Restore All Files…*.
+5. Log out, and log in again, to use the restored settings.
 
 ## After you lose all your devices
 

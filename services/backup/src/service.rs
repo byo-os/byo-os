@@ -307,6 +307,8 @@ impl<O: Outside> Service<O> {
             of(folders::data()).join("backup"),
             of(folders::data()).join("backup-stores"),
             of(folders::state()).join("backup"),
+            // The keys of this device are only for this device.
+            of(folders::state()).join("devices"),
         ];
         own.extend(self.folders.iter().cloned());
         own.extend(self.config.offers.iter().map(|o| self.outside.folder(o)));
@@ -1301,6 +1303,7 @@ impl<O: Outside> Service<O> {
                 val("restored", back.counts.restored.to_string()),
                 val("same", back.counts.same.to_string()),
                 val("renamed", back.counts.renamed.to_string()),
+                val("replaced", back.counts.replaced.to_string()),
                 val("problems", back.problems.to_string()),
             ],
             Err(problem) => error_props(&problem, name),
