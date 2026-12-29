@@ -309,7 +309,7 @@ impl Launcher {
         drawn.patch("view", "home-pages", row, page);
 
         let (left, width) = match layout.pages {
-            (left, _) if left == 0.0 => ("left-0".to_owned(), "w-full".to_owned()),
+            (0.0, _) => ("left-0".to_owned(), "w-full".to_owned()),
             (left, width) => (format!("left-[{left}px]"), format!("w-[{width}px]")),
         };
         let class = format!(

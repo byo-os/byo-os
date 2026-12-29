@@ -1118,10 +1118,11 @@ impl App {
                 self.go_to_address(url.unwrap_or_default());
                 self.open(seat);
             }
-            ("action", "main") => match get(props, "name") {
-                Some("config") => self.launch("config-editor", props),
-                _ => {}
-            },
+            ("action", "main") => {
+                if let Some("config") = get(props, "name") {
+                    self.launch("config-editor", props)
+                }
+            }
             ("activate", "settings") => {
                 let mut page = Page::new(());
                 page.focus("body", seat.unwrap_or_default());

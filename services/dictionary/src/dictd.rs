@@ -109,7 +109,10 @@ impl Zip {
         // A name, a remark and a checksum
         let mut byte = [0];
         for flag in [8, 16] {
-            while flags & flag != 0 {
+            if flags & flag == 0 {
+                continue;
+            }
+            loop {
                 file.read_exact(&mut byte)?;
                 if byte[0] == 0 {
                     break;

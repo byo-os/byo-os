@@ -148,7 +148,7 @@ pub fn ratio(name: &str, size: (f64, f64)) -> Option<f64> {
     }
     let (w, h) = name.split_once(':')?;
     let (w, h): (f64, f64) = (w.parse().ok()?, h.parse().ok()?);
-    (w > 0.0 && h > 0.0).then(|| w / h)
+    (w > 0.0 && h > 0.0).then_some(w / h)
 }
 
 /// Where the whole picture is while it is cropped

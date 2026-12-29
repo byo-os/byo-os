@@ -299,7 +299,7 @@ pub(super) async fn stream(
         let _ = write(&mut send, &Reply::Error(Refusal::Unknown).to_json()).await;
         return;
     };
-    let _ = send.set_priority(header.class.priority() as i32);
+    let _ = send.set_priority(header.class.priority());
     let has_datagrams = header.args.remove(DATAGRAMS_FLAG) == Some(Value::Bool(true));
     let mut offer = Offer {
         stream: String::new(),

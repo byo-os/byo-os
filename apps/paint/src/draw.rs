@@ -702,7 +702,7 @@ fn foot(n: u64, window: &Window) -> Vec<Part> {
     ];
     // There is only space for two, and fingers aren't over anything.
     let is_shown = |name: &str| !window.is_narrow || matches!(name, "size" | "zoom");
-    let fields = fields.into_iter().filter(|(name, _)| is_shown(*name));
+    let fields = fields.into_iter().filter(|(name, _)| is_shown(name));
     let fields = fields.map(|(name, text)| {
         Part::new("view", format!("foot{n}-{name}"), |id, page| {
             let class = "flex-1 min-w-0 flex-row items-center skin-status-field";

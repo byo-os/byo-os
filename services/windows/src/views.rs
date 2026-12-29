@@ -274,8 +274,8 @@ fn glides_down(frame: Area, to: Point) -> Shift {
 impl Daemon {
     /// A `dock-place` for a window, if a dock has made one
     pub fn place_in_dock(&self, id: &str) -> Option<Place> {
-        let places = self.others.objects_of_type("dock-place").into_iter();
-        let place = places.filter(|p| text(p, "window") == id).next_back()?;
+        let mut places = self.others.objects_of_type("dock-place").into_iter();
+        let place = places.rfind(|p| text(p, "window") == id)?;
         Some(Place {
             area: area_of(place)?,
             shows: is(place, "shows"),

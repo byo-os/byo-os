@@ -379,7 +379,7 @@ impl Engine {
         let Some(chat) = self.chats.get_mut(&key) else {
             return;
         };
-        let waiting: Vec<Message> = chat.queue.drain(..).collect();
+        let waiting: Vec<Message> = std::mem::take(&mut chat.queue);
         let link = chat.link;
         match chat.state {
             State::Working => {

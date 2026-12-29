@@ -141,7 +141,7 @@ impl Timeline {
     pub fn bar(&self, length: Time) -> Option<(f64, f64)> {
         let most = self.most(length);
         let all = most + self.width;
-        (most > 1.0).then(|| (self.offset / all, self.width / all))
+        (most > 1.0).then_some((self.offset / all, self.width / all))
     }
 
     /// Times that are written on the ruler: which, and where

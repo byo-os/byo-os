@@ -360,7 +360,7 @@ impl Usage {
             let time = now.at.checked_duration_since(before.at)?.as_nanos() as f64;
             // It has started again if it is less.
             let busy = now.busy.checked_sub(before.busy)?;
-            (time > 0.0).then(|| busy as f64 / time * 100.0)
+            (time > 0.0).then_some(busy as f64 / time * 100.0)
         });
         Self {
             cpu,

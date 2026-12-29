@@ -171,7 +171,7 @@ fn watts(old: &[Counter], new: &[Counter], time: Duration) -> Option<f64> {
     });
     let counts: Vec<f64> = counts.collect();
     let sum = counts.iter().sum::<f64>() / 1e6;
-    (!counts.is_empty() && !time.is_zero()).then(|| sum / time.as_secs_f64())
+    (!counts.is_empty() && !time.is_zero()).then_some(sum / time.as_secs_f64())
 }
 
 /// Whether there are counters that only others may read

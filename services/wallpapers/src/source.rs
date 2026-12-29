@@ -133,7 +133,11 @@ pub fn link(url: &str) -> String {
         _ => url.to_owned(),
     };
     let is_good = url.starts_with("https://") && !url.contains(|c: char| c.is_control());
-    is_good.then(|| uri::ascii(&url)).unwrap_or_default()
+    if is_good {
+        uri::ascii(&url)
+    } else {
+        Default::default()
+    }
 }
 
 /// One line of text from what can be HTML, without what is too long

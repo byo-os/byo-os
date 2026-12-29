@@ -110,7 +110,7 @@ pub(super) async fn wait_for_ok(
 
 pub(super) async fn header_frame(send: &mut SendStream, header: &Header) -> Result<(), Error> {
     let data = frame::encode(header).map_err(|e| Error::Failed(e.to_string()))?;
-    let _ = send.set_priority(header.class.priority() as i32);
+    let _ = send.set_priority(header.class.priority());
     send.write_all(&data).await.map_err(|_| Error::Lost)
 }
 

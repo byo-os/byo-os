@@ -518,7 +518,7 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
             self.call("torrent-stop", ids.clone())?;
             let found = self.get(
                 &["hashString", "files", "downloadDir"],
-                Some(&[hash.clone()]),
+                Some(std::slice::from_ref(&hash)),
             )?;
             if let Some(found) = found.first() {
                 folder = found["downloadDir"].as_str().unwrap_or_default().into();

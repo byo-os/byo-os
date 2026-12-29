@@ -206,9 +206,9 @@ impl Making<'_> {
         let (label, more) = match own {
             Some(own) => {
                 let more = SHOWN[1..].iter().filter_map(|p| match text(own, p) {
-                    "" if is(own, p) => Some(flag(*p)),
+                    "" if is(own, p) => Some(flag(p)),
                     "" => None,
-                    value => Some(val(*p, value)),
+                    value => Some(val(p, value)),
                 });
                 (text(own, SHOWN[0]), more.collect())
             }

@@ -37,9 +37,11 @@ fn of_xml(text: &str, url: &str) -> Option<Feed> {
         return None;
     }
     let root = xml(text);
-    let top = root.elements().find_map(|e| match e.name.as_str() {
-        "rss" | "rdf:rdf" | "channel" | "atom:feed" | "feed" => Some(e),
-        _ => None,
+    let top = root.elements().find(|e| {
+        matches!(
+            e.name.as_str(),
+            "rss" | "rdf:rdf" | "channel" | "atom:feed" | "feed"
+        )
     })?;
     match top.name.as_str() {
         "atom:feed" => Some(atom(top, url, "atom:")),

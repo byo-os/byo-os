@@ -49,11 +49,7 @@ pub fn allow_time() {
     };
     let soft = used.max(0) as u64 + SECONDS;
     // Only the first number, so that it can be raised again.
-    limit(
-        libc::RLIMIT_CPU as Resource,
-        soft,
-        libc::RLIM_INFINITY as u64,
-    );
+    limit(libc::RLIMIT_CPU as Resource, soft, libc::RLIM_INFINITY);
 }
 
 /// Called by the worker, before it gets anything. It can't be undone.

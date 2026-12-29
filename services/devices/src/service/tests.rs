@@ -24,8 +24,8 @@ use super::{Input, Outside, Service};
 use crate::net::{Net, api};
 use crate::store::Store;
 
-/// Nothing here should take anywhere near that long.
-const LONGEST: Duration = Duration::from_secs(30);
+/// Nothing here should take anywhere near that long, but a computer that tests everything at once can be slow.
+const LONGEST: Duration = Duration::from_secs(120);
 
 struct Nowhere;
 

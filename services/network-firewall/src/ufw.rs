@@ -155,8 +155,8 @@ fn explain(code: Option<i32>, errors: &str) -> String {
     if matches!(code, Some(126 | 127)) {
         return "An administrator password is required.".to_owned();
     }
-    let lines = errors.lines().map(str::trim);
-    let line = lines.filter(|l| !l.is_empty()).next_back();
+    let mut lines = errors.lines().map(str::trim);
+    let line = lines.rfind(|l| !l.is_empty());
     let line = line.unwrap_or("Unknown error");
     line.strip_prefix("ERROR: ").unwrap_or(line).to_owned()
 }

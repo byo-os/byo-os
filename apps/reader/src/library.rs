@@ -52,7 +52,7 @@ pub fn key(about: &About) -> String {
 fn times(path: &Path) -> Option<(u64, u64)> {
     let info = fs::metadata(path).ok()?;
     let modified = info.modified().ok()?.duration_since(UNIX_EPOCH).ok()?;
-    info.is_file().then(|| (info.len(), modified.as_secs()))
+    info.is_file().then_some((info.len(), modified.as_secs()))
 }
 
 fn add_files(folder: &Path, depth: usize, found: &mut Vec<PathBuf>) {

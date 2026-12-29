@@ -107,6 +107,7 @@ impl Item {
     }
 }
 
+#[allow(clippy::ptr_arg)] // serde wants it like this.
 fn is_empty(text: &String) -> bool {
     text.is_empty()
 }

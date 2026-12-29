@@ -224,10 +224,10 @@ impl<E: Engine> Media<E> {
     fn expand(&mut self, seq: u64, id: String, props: &[Prop]) {
         let mut settings = Settings::parse(props);
         // An app means one of its own.
-        if let Some((client, _)) = id.split_once(':').filter(|_| !settings.window.is_empty()) {
-            if !settings.window.contains(':') {
-                settings.window = format!("{client}:{}", settings.window);
-            }
+        if let Some((client, _)) = id.split_once(':').filter(|_| !settings.window.is_empty())
+            && !settings.window.contains(':')
+        {
+            settings.window = format!("{client}:{}", settings.window);
         }
         if let Some(view) = self.views.get_mut(&id) {
             view.set(settings);

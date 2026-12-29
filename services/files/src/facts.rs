@@ -30,7 +30,11 @@ impl Facts {
             created: info.created().ok(),
             touched: SystemTime::UNIX_EPOCH.checked_add(since),
             number: info.ino(),
-            tags: may_look.then(|| tags_of(path)).unwrap_or_default(),
+            tags: if may_look {
+                tags_of(path)
+            } else {
+                Default::default()
+            },
             app: may_look.then(|| app_of(path)).flatten(),
         }
     }

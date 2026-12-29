@@ -1707,11 +1707,11 @@ impl App {
             }
             // Dates are written in another way.
             Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
-            Command::Destroy { kind, id } if kind == "clipboard" => {
-                if self.text_here.as_deref() == Some(&*id) {
-                    self.text_here = None;
-                    self.offer_text();
-                }
+            Command::Destroy { kind, id }
+                if kind == "clipboard" && self.text_here.as_deref() == Some(&*id) =>
+            {
+                self.text_here = None;
+                self.offer_text();
             }
             _ => {}
         }

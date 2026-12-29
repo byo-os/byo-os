@@ -980,7 +980,7 @@ impl View {
             _ => return false,
         };
         let mut all = vec![val("key", key)];
-        all.extend(mods.iter().map(|m| flag(*m)));
+        all.extend(mods.iter().map(|m| flag(m)));
         match name {
             "select-all" if self.is_desk() => self.desk_key(&all, folders, page, told),
             _ => self.key(&all, seat, folders, page, told),

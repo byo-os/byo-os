@@ -940,8 +940,8 @@ impl<W: Write> Panel<W> {
 
     /// Whoever records the screen has a sign for that, which stops it.
     fn recording(&self) -> Option<&Object> {
-        let items = self.tree.objects_of_type("tray-item").into_iter();
-        items.filter(|i| i.id.starts_with("capture:")).next_back()
+        let mut items = self.tree.objects_of_type("tray-item").into_iter();
+        items.rfind(|i| i.id.starts_with("capture:"))
     }
 
     /// The same if it is us, as nobody can stop others
@@ -1018,7 +1018,7 @@ impl<W: Write> Panel<W> {
                     return;
                 };
                 match crate::system::question(name) {
-                    Some(_) => self.phone.page = Page::Sure(*name),
+                    Some(_) => self.phone.page = Page::Sure(name),
                     None => {
                         self.close_sheet(now);
                         self.choose_system(name, by);

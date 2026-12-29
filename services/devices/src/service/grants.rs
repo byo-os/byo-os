@@ -140,8 +140,8 @@ impl Service {
             }
         }
         let find = |to: &Subject, feature| {
-            let all = self.grants.list().iter();
-            all.filter(|g| g.to == *to && g.feature == feature).last()
+            let mut all = self.grants.list().iter();
+            all.rfind(|g| g.to == *to && g.feature == feature)
         };
         let row = |feature: &Feature| {
             let mut row = json!({ "feature": feature.name() });

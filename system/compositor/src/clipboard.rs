@@ -70,7 +70,7 @@ fn watch_window(
     let Ok((_, handle)) = windows.single() else {
         return;
     };
-    let is_focused = has_focus(&all);
+    let is_focused = has_focus(all);
     if *was_focused == Some(is_focused) {
         return;
     }

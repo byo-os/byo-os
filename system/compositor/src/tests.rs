@@ -668,6 +668,11 @@ fn a_minimum_is_not_the_width_of_a_text() {
             }}"
         );
         send(&mut app, &text);
+        // Fonts load in the background.
+        for _ in 0..60 {
+            std::thread::sleep(Duration::from_millis(10));
+            app.update();
+        }
         let node = |id: &str| app.world().get::<ComputedNode>(find(&app, id).unwrap());
         let (all, text) = (node(id).unwrap(), node(&format!("{id}-text")).unwrap());
         assert!(text.size().y > 40.0);

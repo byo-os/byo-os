@@ -180,6 +180,12 @@ pub mod testing {
         }
     }
 
+    impl Default for Folder {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+
     impl Deref for Folder {
         type Target = Path;
         fn deref(&self) -> &Path {

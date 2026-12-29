@@ -1437,10 +1437,10 @@ impl App {
             }
             Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
             Command::Upsert { kind, props, .. } if kind == "appearance" => self.set_dark(&props),
-            Command::Patch { kind, props, .. } if kind == "appearance" => {
-                if has(&props, "color-scheme") {
-                    self.set_dark(&props);
-                }
+            Command::Patch { kind, props, .. }
+                if kind == "appearance" && has(&props, "color-scheme") =>
+            {
+                self.set_dark(&props);
             }
             _ => {}
         }

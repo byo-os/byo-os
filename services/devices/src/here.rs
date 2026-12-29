@@ -67,7 +67,7 @@ pub fn is_here(from: Caller) -> bool {
         let answer =
             connection.call_method(Some(LOGIND), session.as_str(), properties, "Get", &what);
         let value: OwnedVariant = answer.await?.body().deserialize()?;
-        bool::try_from(value).map_err(zbus::Error::from)
+        bool::try_from(value)
     }
 
     let Some(process) = from.process.and_then(|p| u32::try_from(p).ok()) else {

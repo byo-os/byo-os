@@ -96,8 +96,8 @@ fn explain(errors: &str) -> String {
     if is_denied {
         return "An administrator password is required.".to_owned();
     }
-    let lines = errors.lines().map(str::trim);
-    let line = lines.filter(|l| !l.is_empty()).next_back();
+    let mut lines = errors.lines().map(str::trim);
+    let line = lines.rfind(|l| !l.is_empty());
     line.unwrap_or("Unknown error").to_owned()
 }
 

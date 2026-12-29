@@ -464,13 +464,13 @@ impl Screens {
                 true
             }
             Command::Patch { kind, id, props } if &**kind == "screen" => {
-                if let Some(screen) = self.0.iter_mut().find(|s| s.id == &**id) {
+                if let Some(screen) = self.0.iter_mut().find(|s| s.id == **id) {
                     screen.set(props);
                 }
                 true
             }
             Command::Destroy { kind, id } if &**kind == "screen" => {
-                self.0.retain(|s| s.id != &**id);
+                self.0.retain(|s| s.id != **id);
                 true
             }
             _ => false,

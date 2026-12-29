@@ -219,7 +219,7 @@ fn put_sum(to: &mut Vec<u8>, (x, y): Sum) {
 fn put_text(to: &mut Vec<u8>, text: &str, longest: usize) {
     let end = text.floor_char_boundary(longest);
     to.push(end as u8);
-    to.extend(text[..end].as_bytes());
+    to.extend(&text.as_bytes()[..end]);
 }
 
 fn put_event(to: &mut Vec<u8>, event: &Event) {

@@ -794,11 +794,7 @@ fn certificate(setup: &Setup) -> Vec<Part> {
         !pin.is_empty() && !pin.eq_ignore_ascii_case(print)
     };
     let is_its = |server: &&str| setup.text(&format!("{server}-host")).trim() == host;
-    if ["imap", "smtp"]
-        .into_iter()
-        .filter(is_its)
-        .any(|s| is_other(s))
-    {
+    if ["imap", "smtp"].into_iter().filter(is_its).any(is_other) {
         let note = "You trusted a different certificate before. Unless you know that it was replaced, don’t continue.";
         let class = "text-sm font-semibold text-danger w-full shrink-0";
         all.push(draw::text("setup-changed", note, class));

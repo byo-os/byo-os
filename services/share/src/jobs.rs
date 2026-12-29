@@ -56,7 +56,7 @@ fn write(source: &Source, to: &Path, tell: &mut dyn FnMut(u64)) -> io::Result<()
     let mut from = source.read()?;
     let name = to.file_name().unwrap_or_default().to_string_lossy();
     let folder = to.parent().unwrap_or(Path::new("/"));
-    let part = free(folder, &format!(".{name}.part"));
+    let part = free(folder, format!(".{name}.part"));
     let copied = (|| {
         let mut out = File::create_new(&part)?;
         let mut buffer = vec![0; 256 * 1024];
@@ -90,7 +90,7 @@ pub fn save(
     let mut said = Instant::now();
     for (name, source) in sources {
         let to = match is_folder {
-            true => free(to, &file_name(name)),
+            true => free(to, file_name(name)),
             false => to.to_owned(),
         };
         write(source, &to, &mut |more| {
@@ -113,7 +113,7 @@ pub fn keep_picture(path: &Path, folder: &Path) -> io::Result<PathBuf> {
     }
     std::fs::create_dir_all(folder)?;
     let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let to = free(folder, &file_name(&name));
+    let to = free(folder, file_name(&name));
     write(&Source::File(path.to_owned()), &to, &mut |_| ())?;
     Ok(to)
 }

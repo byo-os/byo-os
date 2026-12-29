@@ -20,7 +20,7 @@ mod taskbar;
 
 use std::collections::HashMap;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
@@ -1397,7 +1397,7 @@ impl Log for u32 {
     }
 }
 
-fn write(file: &PathBuf, content: &str) {
+fn write(file: &Path, content: &str) {
     let folder = file.parent().map_or(Ok(()), std::fs::create_dir_all);
     if let Err(e) = folder.and_then(|()| byo_kit::files::write(file, content)) {
         tracing::warn!("can't write {}: {e}", file.display());

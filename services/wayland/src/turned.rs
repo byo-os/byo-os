@@ -9,8 +9,11 @@ use crate::out::length;
 
 /// Whether width and height are the other way around
 fn is_sideways(transform: Transform) -> bool {
-    use Transform::{_90, _270, Flipped90, Flipped270};
-    matches!(transform, _90 | _270 | Flipped90 | Flipped270)
+    use Transform::{Flipped90, Flipped270};
+    matches!(
+        transform,
+        Transform::_90 | Transform::_270 | Flipped90 | Flipped270
+    )
 }
 
 /// How large it is once it is upright, or the other way around

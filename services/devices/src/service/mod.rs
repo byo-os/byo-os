@@ -397,10 +397,10 @@ impl Service {
                 Command::Response { seq, props, .. } => self.pipe_started(seq, &props),
                 Command::Upsert { kind, .. }
                 | Command::Patch { kind, .. }
-                | Command::Destroy { kind, .. } => {
-                    if &*kind == "network" {
-                        self.network_changed();
-                    }
+                | Command::Destroy { kind, .. }
+                    if &*kind == "network" =>
+                {
+                    self.network_changed();
                 }
                 _ => {}
             }
@@ -713,9 +713,7 @@ impl Service {
             }
             known.extend(self.returning());
             for key in self.watchers() {
-                if !known.contains_key(&key) {
-                    known.insert(key, self.places(&key, None));
-                }
+                known.entry(key).or_insert_with(|| self.places(&key, None));
             }
             quiet.extend(
                 self.groups

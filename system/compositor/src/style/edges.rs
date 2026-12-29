@@ -56,7 +56,7 @@ pub fn parse(value: &str) -> Vec<Ring> {
         let is_dotted = words.next_if_eq(&"dotted").is_some();
         let mut colors = words.map(any_color);
         let start = colors.next()??;
-        let end = colors.next().map_or(Some(start), |end| end)?;
+        let end = colors.next().unwrap_or(Some(start))?;
         Some(Ring {
             start,
             end,

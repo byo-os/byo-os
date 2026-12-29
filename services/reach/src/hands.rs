@@ -170,7 +170,7 @@ impl Hands {
                 is_repeat,
             } => {
                 let (now_code, now_key, held) = match self.is_swapped {
-                    true => (codes::swapped(*code), swapped_key(key), swapped_mods(*held)),
+                    true => (codes::swapped(code), swapped_key(key), swapped_mods(*held)),
                     false => (*code, key.as_str(), *held),
                 };
                 let mut props = vec![val("key", now_key), val("code", now_code)];
@@ -182,7 +182,7 @@ impl Hands {
                 self.keys.insert(*code, (now_code, now_key.to_owned()));
                 page.message("keydown", KEYS, &props);
             }
-            Act::KeyUp { code } => self.key_up(*code, page),
+            Act::KeyUp { code } => self.key_up(code, page),
             Act::Text(text) => {
                 if let Some(text) = pieces(text) {
                     // Something that a key inserts, even if there is none for it

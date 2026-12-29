@@ -294,8 +294,8 @@ pub fn main_script(scripts: &[String]) -> &str {
     let has = |code: &str| scripts.iter().any(|s| s == code);
     let is_general = ["Latn", "Grek", "Cyrl"].into_iter().all(has);
     match (own.iter().find(is_eastern), own.as_slice()) {
-        (Some(code), _) => *code,
-        (None, [code]) if !is_general => *code,
+        (Some(code), _) => code,
+        (None, [code]) if !is_general => code,
         _ if scripts.iter().any(|s| s == "Latn") => "Latn",
         _ => scripts.first().map_or("Latn", String::as_str),
     }

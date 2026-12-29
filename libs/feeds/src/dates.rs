@@ -176,7 +176,7 @@ pub fn duration(text: &str) -> Option<u32> {
 }
 
 fn whole(seconds: f64) -> Option<u32> {
-    let is_fine = seconds.is_finite() && seconds >= 1.0 && seconds < 1e8;
+    let is_fine = seconds.is_finite() && (1.0..1e8).contains(&seconds);
     is_fine.then_some(seconds as u32)
 }
 

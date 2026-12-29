@@ -705,7 +705,7 @@ impl Desk {
             width,
             height: Some(height),
             // With a phone next to it, it would be on the one that was used last.
-            anchor: around.is_one_of_many.then(|| floating::Rect {
+            anchor: around.is_one_of_many.then_some(floating::Rect {
                 x: screen.x + (screen.width - width) / 2.0,
                 y: screen.y + screen.height - 24.0,
                 width: 0.0,

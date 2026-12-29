@@ -93,7 +93,7 @@ pub fn inherit(
     mut insides: Local<HashMap<Entity, Inside>>,
 ) {
     let changed = queries.p0();
-    let says = |props: Option<&ViewProps>| props.is_some_and(|p| may_say(p));
+    let says = |props: Option<&ViewProps>| props.is_some_and(may_say);
     if insides.is_empty() && !changed.iter().any(|(_, props)| says(props)) {
         return;
     }

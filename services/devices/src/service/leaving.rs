@@ -97,7 +97,7 @@ impl Service {
     /// Those that may still connect
     pub(super) fn former(&self) -> impl Iterator<Item = &TransportId> {
         let is_over = |key: &TransportId| self.leaving.told.get(key).is_some_and(|t| t.is_over);
-        self.kept.former.keys().filter(move |k| !is_over(*k))
+        self.kept.former.keys().filter(move |k| !is_over(k))
     }
 
     pub(super) fn is_former(&self, key: &TransportId) -> bool {

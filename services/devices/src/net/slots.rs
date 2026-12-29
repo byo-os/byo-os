@@ -233,10 +233,10 @@ fn tries_after(why: &ConnectionError) -> usize {
 pub(super) fn refusal(error: &ConnectError) -> Option<&ConnectionError> {
     match error {
         ConnectError::Connection { source, .. } => Some(source),
-        ConnectError::Connecting { source, .. } => match source {
-            ConnectingError::ConnectionError { source, .. } => Some(source),
-            _ => None,
-        },
+        ConnectError::Connecting {
+            source: ConnectingError::ConnectionError { source, .. },
+            ..
+        } => Some(source),
         _ => None,
     }
 }

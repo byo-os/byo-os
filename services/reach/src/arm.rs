@@ -103,7 +103,7 @@ impl Arm {
     pub fn state(&self) -> State {
         let is_locked = self.about.as_ref().is_some_and(|a| a.locked);
         match (&self.error, &self.sender, &self.about) {
-            (Some(error), ..) => State::Failed(*error),
+            (Some(error), ..) => State::Failed(error),
             _ if is_locked => State::Locked,
             (_, Some(sender), _) if sender.is_lost() => State::Lost,
             (_, Some(_), _) => State::On,

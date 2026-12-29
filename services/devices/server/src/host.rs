@@ -447,7 +447,7 @@ pub async fn start(settings: &Settings, answers: Answers) -> Result<Host, String
         .handlers(handlers(&settings, &about, &answers))
         .access(Arc::new(rules))
         .relay_urls(urls);
-    if let Some(speed) = settings.speed.try_into().ok() {
+    if let Ok(speed) = settings.speed.try_into() {
         service = service.client_rx_ratelimit(ClientRateLimit::new(speed));
     }
     let service = service.build().map_err(|e| e.to_string())?;

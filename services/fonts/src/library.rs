@@ -428,7 +428,7 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
 }
 
 /// The files of a family that belong to the user, and whether these are disabled
-fn files_of<'a>(family: &'a Family, is_disabled: Option<bool>) -> Result<Vec<&'a Path>, String> {
+fn files_of(family: &Family, is_disabled: Option<bool>) -> Result<Vec<&Path>, String> {
     let mine = family.fonts.iter().filter(|f| f.from == Owner::User);
     let mine = mine.filter(|f| is_disabled.is_none_or(|d| f.is_disabled == d));
     // Collections have several in one file.

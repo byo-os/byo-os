@@ -194,11 +194,11 @@ impl Program for Running {
 impl Drop for Running {
     fn drop(&mut self) {
         self.is_over.store(true, Ordering::Relaxed);
-        if let Some(thread) = self.thread.take() {
-            if let Ok(mut all) = ENDING.lock() {
-                all.retain(|t| !t.is_finished());
-                all.push(thread);
-            }
+        if let Some(thread) = self.thread.take()
+            && let Ok(mut all) = ENDING.lock()
+        {
+            all.retain(|t| !t.is_finished());
+            all.push(thread);
         }
     }
 }

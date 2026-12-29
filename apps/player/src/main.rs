@@ -508,11 +508,11 @@ impl Player {
                 device::expect(device::says_phone(&props));
                 self.set_phone(device::is_phone("w"));
             }
-            Command::Patch { kind, props, .. } if kind == "appearance" => {
-                if props.iter().any(|p| p.key() == "device") {
-                    device::expect(device::says_phone(&props));
-                    self.set_phone(device::is_phone("w"));
-                }
+            Command::Patch { kind, props, .. }
+                if kind == "appearance" && props.iter().any(|p| p.key() == "device") =>
+            {
+                device::expect(device::says_phone(&props));
+                self.set_phone(device::is_phone("w"));
             }
             _ => {}
         }

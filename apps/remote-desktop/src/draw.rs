@@ -302,7 +302,7 @@ fn menus(
                         page.put("menu-item", &format!("{start}line-{title}-{i}"), &line);
                         continue;
                     }
-                    let mut props = vec![val("label", label(name, *usual))];
+                    let mut props = vec![val("label", label(name, usual))];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     flag_if(&mut props, "disabled", !is_possible(name));
                     if let Some((kind, is_on)) = check(name) {

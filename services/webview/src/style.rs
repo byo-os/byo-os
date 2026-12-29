@@ -324,7 +324,7 @@ impl Ink {
     fn mixed(self, other: Self) -> Self {
         let middle = |a: u32, b: u32| {
             [0, 8, 16, 24]
-                .map(|shift| ((a >> shift & 0xff) + (b >> shift & 0xff)) / 2 << shift)
+                .map(|shift| (((a >> shift & 0xff) + (b >> shift & 0xff)) / 2) << shift)
                 .iter()
                 .sum::<u32>()
         };

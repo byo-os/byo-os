@@ -367,7 +367,7 @@ impl Store {
         };
         let mut content = Content::read(&text);
         change(&mut content);
-        write(path, &content.write())?;
+        write(path, content.write())?;
         set_time(path, time);
         Ok(())
     }

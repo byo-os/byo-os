@@ -150,7 +150,7 @@ async fn session(connection: &Connection) -> zbus::Result<String> {
         .call_method(Some(LOGIND), &path, properties, "Get", &id)
         .await?;
     let id: OwnedVariant = answer.body().deserialize()?;
-    Ok(String::try_from(id)?)
+    String::try_from(id)
 }
 
 /// The language that polkit should tell people in

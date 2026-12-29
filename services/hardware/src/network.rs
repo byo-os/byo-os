@@ -305,7 +305,7 @@ pub fn entries(value: Option<&Variant>) -> Vec<(String, Option<f64>)> {
         for (key, value) in entry.iter() {
             // Values in a dictionary can still be wrapped.
             let value: &Variant = match value {
-                Variant::Variant(inner) => &**inner,
+                Variant::Variant(inner) => inner,
                 value => value,
             };
             match text(key) {

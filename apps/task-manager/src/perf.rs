@@ -346,7 +346,7 @@ impl Performance {
 
     fn memory<'a>(&'a self, sample: &Sample) -> Resource<'a> {
         let (used, total) = (sample.memory.0 as f64, sample.memory.1 as f64);
-        let share = percent((total > 0.0).then(|| used / total * 100.0));
+        let share = percent((total > 0.0).then_some(used / total * 100.0));
         let show = |label: &str, history: &'a History, total: f64| Chart {
             label: label.to_owned(),
             top: describe_size(total),

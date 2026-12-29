@@ -639,11 +639,11 @@ pub fn pick_by_window(
             .chain(parents.iter_ancestors(*first))
             .find(|e| roots.contains(*e))
             .unwrap_or(root);
-        if let (Ok(base), Ok(mut camera)) = (roots.get(root), nodes.get_mut(*first)) {
-            if camera.get() != base.0.get() {
-                picked.0.insert(*first, camera.get());
-                *camera.bypass_change_detection() = base.0;
-            }
+        if let (Ok(base), Ok(mut camera)) = (roots.get(root), nodes.get_mut(*first))
+            && camera.get() != base.0.get()
+        {
+            picked.0.insert(*first, camera.get());
+            *camera.bypass_change_detection() = base.0;
         }
     }
 }

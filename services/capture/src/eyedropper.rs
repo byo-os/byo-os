@@ -74,7 +74,7 @@ impl Screen {
         let color = |i: u32| {
             let (left, top) = (i % SIDE, i / SIDE);
             let (column, row) = (left / ENLARGED, top / ENLARGED);
-            let is_edge = |at: u32| at % ENLARGED == 0 || at % ENLARGED == ENLARGED - 1;
+            let is_edge = |at: u32| at.is_multiple_of(ENLARGED) || at % ENLARGED == ENLARGED - 1;
             if (column, row) == (middle, middle) && (is_edge(left) || is_edge(top)) {
                 return frame;
             }

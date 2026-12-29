@@ -1742,7 +1742,7 @@ impl Mail {
                 self.page(|page| page.remove("file-dialog", id));
                 let path = get(props, "paths").and_then(|p| p.lines().next());
                 if let Some(path) = path.filter(|_| kind == "select") {
-                    self.save_to(&path.to_owned());
+                    self.save_to(path);
                 }
             }
             ("sheet", "close") => self.end_sheet(),

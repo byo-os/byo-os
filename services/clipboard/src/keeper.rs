@@ -170,7 +170,7 @@ impl Keeper {
                 self.last = id.to_string();
                 let is_own = owner(&id) == self.client;
                 if !is_own && !flag(&props, "primary") {
-                    return self.copied(&id, &props);
+                    self.copied(&id, &props)
                 }
             }
             Command::Upsert { kind, id, props } if kind == "clipboard-item" => {
@@ -185,19 +185,17 @@ impl Keeper {
                 self.last = id.to_string();
                 let seat = self.seat_of(&id).filter(|_| flag(&props, "leaving"));
                 if let Some(seat) = seat {
-                    return self.take_all(&seat);
+                    self.take_all(&seat)
                 }
             }
-            Command::Destroy { kind, id } if kind == "clipboard" => return self.gone(&id),
-            Command::Destroy { kind, id } if kind == "process" => {
-                return self.ended(local(&id));
-            }
+            Command::Destroy { kind, id } if kind == "clipboard" => self.gone(&id),
+            Command::Destroy { kind, id } if kind == "process" => self.ended(local(&id)),
             Command::Response {
                 kind: ResponseKind::Other(kind),
                 seq,
                 props,
                 ..
-            } if kind == "paste" => return self.pasted(seq, &props),
+            } if kind == "paste" => self.pasted(seq, &props),
             Command::Request {
                 kind,
                 seq,

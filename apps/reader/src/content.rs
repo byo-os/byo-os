@@ -681,7 +681,7 @@ impl Builder<'_> {
         rows_of(e, &mut rows);
         let width = rows.iter().map(|r| r.elements().count()).max().unwrap_or(0);
         // Those with one column, or with whole pages in them, are only for where something is.
-        let is_layout = width < 2 || width > 12 || e.find("table").is_some() || {
+        let is_layout = !(2..=12).contains(&width) || e.find("table").is_some() || {
             let mut most = 0;
             e.each(&mut |c| {
                 if matches!(c.name.as_str(), "td" | "th") {

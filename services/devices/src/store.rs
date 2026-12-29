@@ -609,7 +609,7 @@ impl Store {
 
     pub fn set_recovery(&self, key: Option<&RecoveryKey>) -> io::Result<()> {
         match key {
-            Some(key) => files::store(&self.folder.join("recovery"), &*key.to_bytes()),
+            Some(key) => files::store(&self.folder.join("recovery"), *key.to_bytes()),
             None => self.remove("recovery"),
         }
     }

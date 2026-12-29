@@ -82,7 +82,7 @@ impl Tile {
         let oldest = self.times[TIMES - 1];
         let is_busy = oldest > 0 && oldest + OFTEN >= now;
         let span = self.times[0].saturating_sub(oldest).max(1);
-        is_busy.then(|| (TIMES - 1) as f64 * 1000.0 / span as f64)
+        is_busy.then_some((TIMES - 1) as f64 * 1000.0 / span as f64)
     }
 }
 

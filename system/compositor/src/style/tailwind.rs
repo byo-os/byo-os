@@ -408,6 +408,7 @@ fn parse_fraction(s: &str) -> Option<f32> {
 /// - `transparent` / `black` / `white`
 /// - `[#hex]` or `[rgb(...)]`
 /// - `{color}-{shade}` or `{color}-{shade}/{opacity}`
+///
 /// The color of a class like `bg-…`. `ink` is what `fg` is there, see `ink.rs`.
 fn parse_color_class(value: &str, ink: Option<Color>) -> Option<Color> {
     // Check for opacity modifier first: value/opacity
