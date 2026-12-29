@@ -167,8 +167,9 @@ impl Afar {
             let error = self.session(device, &key);
             lock(&device.stream).take();
             self.source.lose(&key);
+            // It has worked for a while, so the next try can be soon.
             if begin.elapsed() > Duration::from_secs(10) {
-                backoff.connected();
+                backoff.reset();
             }
             if let Err(e) = error {
                 tracing::debug!("no shared folders of {}: {e}", device.now.id);
