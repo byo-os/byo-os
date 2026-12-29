@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Trackpad
+GenericName=Remote Trackpad and Keyboard
+Comment=Control the pointer and keyboard of your other devices
+Keywords=touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;
+Icon=org.byo.Trackpad
+Exec=byo-trackpad
+Categories=Utility;RemoteAccess;
+StartupWMClass=org.byo.Trackpad
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
