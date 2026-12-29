@@ -17,8 +17,6 @@ use std::time::{Duration, Instant};
 pub use byo::pty::Size;
 use byo::pty::{check, local_modes, open, set_size};
 
-use crate::remote::There;
-
 /// How much can be on its way to the screen
 const MOST: usize = 512 * 1024;
 
@@ -59,6 +57,15 @@ pub struct Console {
     /// The `application` that it is, and what that is called
     pub app: String,
     pub name: String,
+}
+
+/// A device to have a shell on
+#[derive(Debug, Clone, PartialEq)]
+pub struct There {
+    pub id: String,
+    pub name: String,
+    /// The names of its symbol
+    pub icon: &'static str,
 }
 
 pub struct Pty {

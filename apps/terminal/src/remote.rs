@@ -7,14 +7,7 @@ use byo::Prop;
 use byo_kit::linked::{self, COMPUTERS, Device, Linked, SHELL};
 use byo_kit::props::get;
 
-/// A device to have a shell on
-#[derive(Debug, Clone, PartialEq)]
-pub struct There {
-    pub id: String,
-    pub name: String,
-    /// The names of its symbol
-    pub icon: &'static str,
-}
+pub use crate::pty::There;
 
 /// How far the connection for a terminal is
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
