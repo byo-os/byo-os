@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Chat
+GenericName=Messages
+Comment=Write to family, friends and groups
+Keywords=chat;message;messages;messenger;conversation;group;family;friends;write;text;
+Icon=org.byo.Chat
+X-BYO-Accent=#3f7f5f
+Exec=byo-chat %U
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/byo-chat;
+StartupWMClass=org.byo.Chat
+X-BYO-Protocol=true
+X-BYO-Share=*/*;text/plain;text/uri-list;
+OnlyShowIn=BYO;
+Actions=new;settings;
+
+[Desktop Action new]
+Name=New Conversation…
+Exec=byo-chat --new
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-chat --settings
