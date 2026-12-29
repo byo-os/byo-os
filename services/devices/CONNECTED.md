@@ -28,6 +28,7 @@ What is built on it:
 |---|---|
 | `services/together` (`byo-together`) | Clipboard, notifications, players, going on elsewhere, settings and themes, printers |
 | `services/transfer` (`byo-transfer`) | Sending files, links and text once |
+| `services/messages` (`byo-messages`), `apps/chat` (Chat) | Messages between people and in groups |
 | `services/folders` (`byo-folders`) | Folders that several devices or people have: opened from afar, synchronized, or stored encrypted for others |
 | `services/backup` | Backups, and storing those of others |
 | `services/remote`, `services/remote-host` | Terminals, apps, files and screens of other computers |
@@ -201,6 +202,7 @@ until = 2027-01-15
 | `continue` | What I'm working on, to go on with it there | always | never | never | never |
 | `notifications` | Show and answer them | once | never | never | never |
 | `settings` | Settings and themes | once | never | never | never |
+| `chat` | Write me messages | always | always | always | always |
 | `print` | My printers | always | always | always | ask |
 | `shares` | Folders shared with them | always | always | always | always |
 | `sync` | Synchronized folders shared with them | always | always | always | always |
@@ -233,6 +235,23 @@ a mistake in `byo-devices` doesn't open more than one feature. The process (`byo
 
 A daemon that wants something from another device writes ordinary commands into such a stream, such as `#observe notification`, and gets what is there now, also
 after each new connection.
+
+## Messages
+
+A conversation is with a person or a shared group, whose members are always those of the group. `byo-messages` keeps it on all devices of the account.
+
+- Each message is encrypted for every device of everyone in the conversation, including one's own. If a device is online, it gets it directly, or else through the mailbox.
+- **One-time keys:** the mailbox gives a new `box` key for each message, which the device that gets it deletes after reading it. So someone who takes a device later
+  can't open what was recorded before. Devices leave signed sets of such keys at the mailbox, and one that is exchanged weekly for when they run out.
+- Messages are signed, so the author is certain, but a recipient could also prove to others who wrote something.
+- They have an ID from the device and a counter, and refer to the newest ones that the author knew. Everybody sees the same order, whenever they arrive.
+- Edits, reactions and deletions are messages, too, which only count from the same author (reactions from anyone). Deleting can only ask the devices of others to delete.
+- Files go through `byo-transfer`. Links aren't loaded for a preview, as that would tell a server who reads it and when.
+- Read receipts and “is writing” can be turned off. Then one doesn't see those of others either.
+- Someone who isn't a contact can't write. A child can write with members of the family, and with people an adult has allowed.
+- What someone writes is data, never commands. The server only knows which mailbox got how much, and when.
+
+It only reaches people who use BYO/OS.
 
 ## Connections
 
