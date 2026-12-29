@@ -167,16 +167,8 @@ impl<O: Outside> Service<O> {
             "automatic",
             self.setting("automatic") != "false",
         );
-        // Without an account, nobody could get in from a new computer. That is worth one question.
-        let has_place = self.config.places.iter().any(|p| !p.read_only);
-        let is_safe = self.sealed.is_some();
-        flag_if(&mut props, "sealed", is_safe);
-        let is_offered = self.state.is_kit_offered || self.has_account();
-        flag_if(
-            &mut props,
-            "offer-kit",
-            has_place && !is_safe && !is_offered,
-        );
+        // Without that, nobody could open them from a new computer without the key.
+        flag_if(&mut props, "sealed", self.sealed.is_some());
         props
     }
 

@@ -21,7 +21,7 @@ versions can't use sockets. For disks and folders, 0.16 works, too.
 - On battery only above 50 %, and it stops below 20 %. Not over a metered network, except if someone asks for it.
 - After an error, the next try is after an hour, then two, and so on, up to a day. If a device or disk is only away, it is as soon as that is back.
 - The first backup has steps: documents and desktop, then pictures, then all. Each is a snapshot, so a break loses little. restic goes on where it was.
-- After 7 days without one, there is a notification, then once a week. Before that, a device that is away is no problem.
+- After 7 days without one, there is a notification, and no other one before a backup has worked again. Before that, a device that is away is no problem.
 
 One snapshot is kept for each hour of a day, each day of a month, and each week after that, and never fewer than three. If a disk is full, the oldest ones go. After
 a backup, old ones are forgotten (each day), space is freed and the repository checked (each week), a part of the data is read (each 10 backups), and
@@ -41,7 +41,7 @@ argument or in a variable.
 
 - **With an account** (`link-account` is `ready`), it is sealed for the devices of the account and whatever gets someone back in to it. The result is next to
   the backup, as `byo-password.sealed`, or with the device that stores it. A new computer of the account finds and opens it by itself.
-- **Without one**, the app offers a recovery kit once, on paper or as a file. Nobody has to have one.
+- **Without one**, *Save Backup Key…* on the page of the place has it on paper or as a file. Nobody is asked to do that.
 - People can choose a password of their own (12 characters or more) before the first backup. It can't be changed later.
 
 `byo-devices` does the sealing:
@@ -57,7 +57,7 @@ argument or in a variable.
 
 | Object | Props |
 |---|---|
-| `backup backups` | `version` of restic, or the flag `missing`; `old` (it can't use devices), `running`, `automatic`, `paused-until`, `sealed`, `offer-kit` (it is time for that), `size` and `files` of what is backed up, `measuring` |
+| `backup backups` | `version` of restic, or the flag `missing`; `old` (it can't use devices), `running`, `automatic`, `paused-until`, `sealed`, `size` and `files` of what is backed up, `measuring` |
 | `backup-place p-<id>` | `place`, `name`, `kind=disk`, `folder` or `device`, `state=ready`, `running`, `waiting`, `paused`, `off`, `failed` or `read-only`, `message`, `last`, `next`, `first`, `count`, `newest` (the name of the last snapshot), `home`, `size`, `progress`, `free`, `total`, `unread`, `lost`, `device`, `person`, `there`, `metered` (it only waits because of that) |
 | `backup-rule r-<id>` | what is left out: `name`, `bytes`, `files`, `choice` (it can be included) and `included`. `r-own` has `paths` that people leave out, and `folders` that they have added |
 | `backup-offer o-<id>` | storage for others: `to`, `name`, `quota`, `used`, `folder`, `message`, `away`, and with a line for each device `devices`, `names`, `sizes`, `trash`, `seen`. `deleted` has a line for each day with something in the trash: device, number of the day, time and files |
@@ -70,7 +70,7 @@ Requests to `backup:backups`, with `error` (for programs) and `message` (for peo
 |---|---|
 | `?add path=` or `device=`, `name=` | → `place`. With `read-only`, for a backup of another computer, with its `password`, or without it if it is sealed for the account. For a device, `of` says whose |
 | `?disks` | → `paths`, `names`, `free`, `sizes`, a line for each |
-| `?space device= name=` | → `quota`, `used`, and `devices`, `names`, `sizes`, `seen` of what is there |
+| `?space device= name=` | → `quota` (0 if nothing was offered), `used`, `free` on the disk there, and `devices`, `names`, `sizes`, `seen` of what is there |
 | `?moments place= path=`, `folder` | when a file, or what is in a folder, was different → `times`, `sizes`, `places` |
 | `?restore places= to=` | → `path`, `restored`, `same`, `renamed`, `problems`. Without `to`, everything goes where it was. `all-of=<place>` is for a new computer |
 | `?kit` | → `text` and `code` for a QR code |
@@ -78,7 +78,13 @@ Requests to `backup:backups`, with `error` (for programs) and `message` (for peo
 | `?offer to=<person>` or `own`, `bytes=`, `folder=` | → `offer` |
 
 Messages: `.start` (`place`, `on-metered`), `.stop`, `.pause seconds=`, `.resume`, `.remove place=`, `.measure`, `.leave-out` (`rule`, `path` or `folder`, with `on=false` to take
-it back), `.kit-done`, `.quota offer= bytes=`, `.withdraw offer=` (deletes all of it), `.undo offer= device= day=`, `.forget offer= device=`.
+it back), `.quota offer= bytes=`, `.withdraw offer=` (deletes all of it), `.undo offer= device= day=`, `.forget offer= device=`.
+
+**Devices of one's own don't need an offer first.** `store` is always allowed between them, so `?add device=` has the other one make an offer for all own devices by itself, if there is none, with half of what is free there. What was withdrawn is only made
+again if someone adds it again. A device with an older version has to offer it itself.
+
+**After an account was recovered,** `byo-devices` has `backup-source` objects for the devices from before. One with `reading=ready` works in `?space` and `?add` with `read-only` like other devices. The new device can only read there: it can't add, delete or
+make an offer, and doesn't see what other people store. When that is possible is chosen with `backup-recovery`, see [`CONNECTED.md`](../devices/CONNECTED.md#new-devices-and-the-passphrase).
 
 Settings in the domain `backup`: `automatic`, `on-battery`, `on-metered`, `upload-limit` (KB per second, 0 for none), `include`, `exclude` and `folders`.
 

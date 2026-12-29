@@ -222,12 +222,14 @@ impl Hands {
             Work::Info { seq, device, name } => {
                 let props = match tools().and_then(|t| t.info(&device)) {
                     Ok(info) => {
+                        let left = info.quota.saturating_sub(info.used);
                         let lines = |f: &dyn Fn(&crate::hosting::Stored) -> String| {
                             info.stores.iter().map(f).collect::<Vec<_>>().join("\n")
                         };
                         vec![
                             val("quota", info.quota.to_string()),
                             val("used", info.used.to_string()),
+                            val("free", info.free.unwrap_or(left).to_string()),
                             val("devices", lines(&|s| s.device.clone())),
                             val("names", lines(&|s| s.name.clone())),
                             val("sizes", lines(&|s| s.bytes.to_string())),

@@ -569,9 +569,10 @@ impl Service {
         self.manage.sessions.insert(*key, session);
         self.end_control_of_others(&who.device);
         let name = self.name_of_manager(&who.device, &who.person);
-        self.notify(
+        self.notify_about(
+            &super::questions::settings("management"),
             "This device is being managed",
-            &format!("By “{name}”. You can end this in Devices."),
+            &format!("By “{name}”. You can end this in Settings > Help and Management."),
         );
         self.dirty.shown = true;
         // They can also see the screen now.
@@ -1323,7 +1324,7 @@ impl Service {
                 .is_some_and(|j| j.state == State::Runs && j.task == "restart");
             match has_restarted {
                 true => self.end_job(number, Ok(String::new())),
-                false => self.end_job(number, Err(("lost", String::new()))),
+                false => self.end_job(number, Err(("interrupted", String::new()))),
             }
         }
         if self.manage.jobs.values().all(|j| j.state != State::Asks) {

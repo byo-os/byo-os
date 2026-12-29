@@ -20,7 +20,8 @@ Four rules that everything here follows:
 | `services/devices` (`byo-devices`) | The daemon: keys, connections (QUIC, with [iroh](https://github.com/n0-computer/iroh)), and the objects for others |
 | `libs/peers` (`byo-peers`) | What other daemons use: open and take streams, over a local socket. No async code, few dependencies |
 | `services/devices/server` (`byo-devices-server`) | For those who want to be reachable everywhere: relay, mailbox and addresses such as `ana@example.org` |
-| `apps/devices` (`byo-device-center`, “Devices”) | The window: devices, people, what they may do, and pairing |
+| `apps/devices` (`byo-device-center`, “Devices”) | The window: own devices, those shared with me, and nearby ones |
+| `services/devices/pages` (`byo-devices-pages`) | The pages and sheets that Devices and Settings show |
 
 What is built on it:
 
@@ -94,28 +95,42 @@ Nobody has to write anything down. Setting up an account shows no words and no c
 | Way | What someone does |
 |---|---|
 | Another device | Nothing. Each device of the account can add a new one and remove a lost one. This is what almost everybody needs |
-| Trusted people | Chooses one or two in Devices. If all devices are lost, a new one shows six digits, which one tells them on the phone or in person, and they enter them |
+| Trusted people | Chooses one or two in Settings. If all devices are lost, a new one shows six digits, which one tells them on the phone or in person, and they enter them |
 | Email and password | Chooses a password at the server where the account is. If all devices are lost, signs in with the address and password, and enters a code that comes by email |
-| Recovery kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
+| Recovery Kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
 
 Whichever way someone gets back in, the devices they still have need to be confirmed one by one, see [below](#new-devices-and-the-passphrase).
 
 Behind these is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
 enough, and a single one says nothing (Shamir's scheme). Each person has one, and so does the server if there is one. So one person and the server are enough,
-or two people without a server. The server only gives its piece after 3 days, and tells all devices at once, any of which can refuse. The app of a
+or two people without a server. The server only gives its piece after the [waiting time](#the-waiting-time), and tells all devices at once, any of which can refuse. The app of a
 trusted person tells them, too, before it gives anything. Pieces are sealed for their holder, and made anew if someone is removed as a trusted person.
 
 With **email and password**, both pieces are at the server, one of them encrypted with the password. The device makes a key of it with Argon2id, sends half of that to
 sign in, and keeps the other half, which opens the piece. The server never gets the password, takes 10 tries and then only the other ways. If
-one of the account's devices was there in the last 30 days, it takes a day, and any device can refuse. Otherwise it is immediate. The weakness: whoever runs the server, or
+one of the account's devices was there in the last 30 days, it takes the waiting time, and any device can refuse. Otherwise it is immediate, whatever was chosen. The weakness: whoever runs the server, or
 steals its disk, can try out passwords as fast as their computers allow. So weak ones aren't accepted, and Devices says so when someone chooses this way.
 
 Two people who work together, or one and whoever runs the server, could take over an account whose devices are all off. The app says so when someone
 chooses them.
 
-With only one device and none of these, Devices has a hint, “If you lose this device, you can't get back in to your account”, with a button to choose a person. It appears in
-the app and when something would really be lost (the first backup to another device, or the first folder that is only stored elsewhere), not as a
-notification. Whoever can't get back in makes a new account, and loses what is stored encrypted elsewhere, but no files on devices.
+With only one device and none of these, someone who loses it can't get back in. *Sign-In and Recovery* in Settings says so in one line, and nothing else does: no notification, no other app, no step of
+a setup. Whoever can't get back in makes a new account, and loses what is stored encrypted elsewhere, but no files on devices.
+
+#### The waiting time
+
+`recovery-wait` is one setting for the whole account: 0, 1, 3, 7 or 14 days, and 3 if nobody has chosen. It counts wherever getting back in waits: for the piece of the server, and for the password while other devices are in use.
+The server keeps it. Only a confirmed device can change it, with the password of that device, and all others are told. A recovery that has begun keeps its time. A longer time counts at once, a shorter one only
+once the time from before has passed, and any other device can set it back until then. An older server always waits for 3 days, and the answer says so instead of pretending.
+
+What a shorter time gives to others:
+
+- **A stolen, unlocked device:** nothing at once. Changing it takes the password of the device, and the old time has to pass first, while all other devices know of it. Whoever knows that password, too, could remove devices anyway.
+- **The password of the account, and the email:** they can get in after that time, unless a device refuses. With 0, they are in at once, and people only hear of it afterwards. Even then, no device gives them anything before
+  someone has confirmed that at the device itself, but they have the name, the groups, and what is stored encrypted elsewhere. So 0 is only for those who would rather risk that than wait.
+- **A trusted person who isn't honest:** the same, with the piece of the server.
+
+A longer time only costs patience: other ways, such as the Recovery Kit or two trusted people, don't wait for the server at all.
 
 Servers only store the log. As devices compare the newest hashes each time they connect, one that holds something back is noticed.
 
@@ -258,7 +273,8 @@ Being in the account isn't enough to control other devices. Each device decides 
 - **Adding a device always needs another one.** Someone who signs in on a new device, also with the right email and password, gets “Approve this on another device”, which shows the name of the new one
   and the same six digits. There is no way around that except getting back in, for when no other device is left (“I Don't Have My Other Devices”).
 - A device that was approved like this is confirmed for all that is `always`. What is `once`, such as `shell`, `screen`, `control`, `agents` and `search`, needs an answer for
-  this device first, on the one that would be controlled.
+  this device first, on the one that would be controlled. While a device is added, each side has checkboxes for that, “Without asking, “Laptop” can:” *Use files, apps and the terminal*, *See this screen* and *Control
+  this device*. All are off at first. Everything that wasn't chosen is asked about like what apps want, by `byo-permissions`: *Allow*, *Allow Once* or *Don't Allow*.
 - **After getting back in, each device has to rejoin in person.** The recovered account begins with the new device alone. All others show “Ana's account was recovered on “New Laptop””, with *Rejoin…*, *Not Now* and *This
   Wasn't Me*. Until someone has chosen *Rejoin…* on a device itself, it gives the new one nothing: no clipboard, no settings, no old messages, no control. The passphrase doesn't help here, nor does any other
   device. Those that haven't rejoined go on trusting each other as before.
@@ -285,8 +301,14 @@ takes over the server and gets a device into the account, they can't log in to a
 - By default it is asked once for each device. “Every time” and “after 30 days” are possible, as is “only at the computer itself”.
 - It isn't the password of the account or the computer, and one that is the same as that of the account is refused. If it is forgotten, a confirmed device sets a new one.
 
-**Reading backups after losing everything:** a place for backups can be allowed in advance to give a recovered account its own encrypted backups, only for reading, after 3 days and if none of the other devices refuses. This is
-off, and asked about when the first backup goes to a place where nobody is. Otherwise, that device has to be confirmed there first, like any other.
+**Reading backups after losing everything:** a device that stores backups of one's own others can allow in advance that a recovered account reads them, with `backup-recovery`: `never` (at first), or after 0, 1, 3, 7 or 14 days. With `never`,
+the new device has to be confirmed there first, like any other. It is chosen at that device, or from a confirmed one that may manage it or open a terminal there, with the password of the device someone is at. Turning it off needs none.
+
+- The device that stores them counts the time itself, from when the new device has first asked, and only while it is on and awake. So a restart, sleep or a wrong clock can only make it longer. What was chosen when it began counts, but turning it off ends it.
+- It tells all devices from before, and any that is confirmed can refuse until the new device is confirmed. That holds for this recovery, also if the setting changes later.
+- After that, the new device can read the encrypted backups of this account there. It can't write, delete or list anything else, use another service, or see backups of other people. What it reads is only opened by the keys of the account,
+  which it has from getting back in.
+- Whoever takes over an account gets the same. So the shorter the time, the more it matters that one of the devices is looked at now and then. With 0, nobody can refuse in time.
 
 **Lost devices:** any own device can let another one ring, lock it with a message, and sign it out, which deletes its keys and everything that is synchronized there as soon as it is online. To erase it entirely has to have been
 allowed on it before. `?replace-device old=` gives a new device the grants, folders and backups of an old one, which is removed.
@@ -301,7 +323,7 @@ to allow at the device first.
 
 **Help**, while someone is there:
 
-1. Whoever needs help chooses *Get Help…*, and a person or a short code. That gives `screen`, and `control` if they want.
+1. Whoever needs help chooses *Get Help…*, and a person or a short code. That gives `screen`, and nothing else. If the helper wants to control the device, there is a second question for that, once they ask.
 2. If the helper meets something that needs more, they press *Request Administrator Access*. The person sees “Allow Sam to make administrator changes?”, with *Only This Once*, *For This Session* and *Don't Allow*,
    and enters the password of the device. The helper never sees or gets that password. Later, if they aren't an administrator of the device themselves, someone who may manage it agrees on their own device instead.
 3. While it lasts, the frame of the screen is colored, and the menu bar says “Sam can make changes”, with *Stop*. It ends with the session, when the screen locks, or after an hour.
@@ -315,7 +337,7 @@ to allow at the device first.
   `restart`, `install`, `logs` and `lock`. Commands and settings aren't among them, as they could change who may manage it. `byo-devices manage <device> <task>` does them for scripts and several devices at once.
 - Setting up a child's device asks whether the adults may manage it, and suggests it. The tasks `status` and `updates` can be allowed for scripts, without anyone there. All others need a session.
 - Each session needs the passphrase for remote access, or a security key at the device of the administrator. It is valid for 15 minutes without use.
-- The device shows who manages it, in Devices, and that can be ended there by an administrator of the device.
+- The device shows who manages it, in Settings > Help and Management, and that can be ended there by an administrator of the device.
 
 Every such session is in a log on the device, with who, when, and which tasks. The person can read it, and an administrator from afar can't delete it.
 
@@ -402,12 +424,12 @@ asks for a key of its own.
 
 - `linked-device <id>`: `name`, `kind` (`laptop`, `desktop`, `phone`, `tablet`, `tv`, `server`), `system`, `own`, `this`, `shared`, `person`, `state` (`online`, `asleep`,
   `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has), `computer` (the same for all
-  people on one), `manage` (the tasks one may do there), `lost` (`waiting`, `locked`), `erasable`.
+  people on one), `manage` (the tasks one may do there), `lost` (`waiting`, `locked`), `erasable`, `backup-recovery`.
 - `linked-person <id>`: `name`, `groups`, `contact`, `verified`, `state` (`asked`, `asks`, `accepted`, `blocked`), `address`.
 - `linked-group <id>`: `name`, `kind` (`family`, `household`, `team` or `list`), `shared`, `role` (one's own), `state` (`invited`, `member`).
 - `group-member <id>`: `group`, `person`, `role`, `state` (`invited`, `member`), `by`. Only for shared groups; lists are in `groups` of a person.
 - `group-question <id>`: `group`, `child`, `what`, `about`, for adults.
-- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` and `receiving` (until when), `signed-out`
+- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `recovery` (`none`, `devices`, `people`, `kit`: the ways there are), `visible` and `receiving` (until when), `recovery-wait` (days), `signed-out`
   (a flag with `state=removed`, only if another own device did that).
   `near` is the ID that this device has for strangers nearby, as a `nearby-device`.
 - `nearby-device near-<key>`: `name`, `kind`, and the flag `receiving` while it takes files from anyone. `<key>` is that of its connection, so nobody else can have this ID.
@@ -416,24 +438,28 @@ asks for a key of its own.
 - `help-session <id>`: `name`, `state` (`waiting`, `active`), `control`, `elevated`.
 - `link-change <id>`: `what` (`password`, `people`, `kit`), `device`, `until`. A new way to get back in that doesn't count yet.
 - `link-refusal <id>`: `device`, `feature`, `time`.
+- `backup-source source-<device>`: a device from before the account was recovered, which may have backups: `device`, `name`, `state` (`online`, `offline`), `reading` (`never`, `possible`, `waiting`, `ready`, `refused`), `days`, `until`.
 - `elevation <id>`: `seat`, `until`, see [`PERMISSIONS.md`](../../system/orchestrator/PERMISSIONS.md#only-people).
 - `link-invite <id>`: while pairing: `purpose` (`device`, `person`, `child`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `name`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
   In `name`, neither device has an account yet: the one with the flag `found` asks for a name and sends `?create-account`, and the other one waits. `asked`: `byo-devices` asks
   about it in an alert, so the app doesn't. `confirmed`: someone here has agreed, and the other side hasn't yet.
 
+- `permission-question question<number>`: whether a device can use something here, which `byo-permissions` shows and answers with `?decide`, see [`DAEMON.md`](DAEMON.md#who-asks).
+
 Requests to `devices:link`, only for programs with the profile `devices`:
 
 - `?create-account name=`. `?recovery-kit` (text of the QR code and words) after asking for the password. `?trust person=`, `.distrust person=`,
   `?recover` on a new device (→ `digits`), `?help-recover person= digits=` on that of a trusted person.
-- `?invite purpose= way=` → `invite=<id>`. `?join text=|code=|device=` → `invite=<id>`. `?confirm invite=` and `?cancel invite=`.
+- `?recovery-wait days=`. `?backup-recovery device= days=never|0|1|3|7|14`, `?read-backups device=`, `?refuse-reading device=`.
+- `?invite purpose= way=` → `invite=<id>`. `?join text=|code=|device=` → `invite=<id>`. `?confirm invite= allow=` and `?cancel invite=`.
 - `?remove device=|person=`, `?rename device= name=`, `?block person=`
 - `?create-group kind= name=`, `?invite-member group= person= role=`, `?join-group group=`, `?role group= person= role=`, `?leave-group group=`,
   `?remove-member group= person=`, `?answer-child question= allow=`, `?limit child= what= answer=`.
 - `?group name= id=` (lists), `?put person= groups= contact=`
 - `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
-- `?set-passphrase` (the text is asked for by `byo-devices` itself, in a sheet that is `only-people`), `.forget-passphrase`, `?confirm-device device=` on the device that is asked.
+- `?set-passphrase` (the text is asked for by `byo-devices` itself, in a sheet that is `only-people`), `.forget-passphrase`, `?confirm-device device= allow=` on the device that is asked.
   `?pass` can answer `error=unconfirmed`, with `passphrase` if that would help; `byo-devices` then asks for it.
-- **Help:** `?get-help person=|way=code control=` → `code`, `until`. `?give-help code=`, `?end-help session=`. `?request-elevation device=`.
+- **Help:** `?get-help person=|way=code` → `code`, `until`. `?give-help code=`, `?end-help session=`. `?request-elevation device=`.
 - **Management:** `?allow-management to=|code= scripts`, `?forbid-management to=`, `?setup-code group=` → `code`, `until`. `?manage device= task= app=` → `text`.
   `?management-log` → `log` (JSON: `[{"who","time","did":[…]}]`). `?allow-erase on=`. `?confirm` has `manage=` for a child's device.
 - **Devices:** `?replace-device old=`, `?wake device=`, `?lost device= do=ring|lock|sign-out|erase|found message=`.

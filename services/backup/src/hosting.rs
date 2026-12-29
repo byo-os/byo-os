@@ -18,10 +18,14 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::config::Offer;
-use crate::store::shelf::{Report, Who};
+use crate::store::shelf::{self, Report, Who};
 
 /// Who an offer is for if it is for one's own devices
 pub const OWN: &str = "own";
+
+/// The group of a device that has got our account back, and that nobody here has confirmed. It can only read, and `byo-devices` has
+/// checked that it may do that by now.
+const RECOVERED: &str = "recovered";
 
 /// What `byo-store` is told
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -66,6 +70,8 @@ pub enum Want {
     Keep,
     /// The sealed password of a device
     Sealed(String),
+    /// One's own devices can have space without anyone having offered it.
+    Space,
 }
 
 impl Want {
@@ -75,6 +81,7 @@ impl Want {
             Self::Files(of) => serde_json::json!({ "want": "files", "of": of }),
             Self::Keep => serde_json::json!({ "want": "keep" }),
             Self::Sealed(of) => serde_json::json!({ "want": "sealed", "of": of }),
+            Self::Space => serde_json::json!({ "want": "space" }),
         }
     }
 
@@ -85,8 +92,21 @@ impl Want {
             "files" => Self::Files(of),
             "keep" => Self::Keep,
             "sealed" => Self::Sealed(of),
+            "space" => Self::Space,
             _ => return None,
         })
+    }
+}
+
+/// Whether someone may have this at all, if there is an offer for them
+fn may(want: &Want, peer: &Peer) -> bool {
+    match want {
+        Want::Info => true,
+        Want::Files(of) => !is_recovered(peer) || (!of.is_empty() && *of != peer.device),
+        Want::Sealed(_) => true,
+        Want::Keep => !is_recovered(peer),
+        // The answer `ask` means that nobody has decided about it yet.
+        Want::Space => peer.own && !peer.ask,
     }
 }
 
@@ -94,8 +114,11 @@ impl Want {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Info {
+    /// Nothing if there is no offer yet, but one of our own devices could have one
     pub quota: u64,
     pub used: u64,
+    /// How much more fits in. Older versions don't say it.
+    pub free: Option<u64>,
     /// All devices of the same person with something there
     pub stores: Vec<Stored>,
     /// Files of this device that have changed by themselves, such as `data/0a…`
@@ -116,11 +139,17 @@ pub struct Stored {
 const LONGEST: u64 = 256 * 1024;
 pub const LONGEST_SEALED: usize = 64 * 1024;
 
+/// Less space than that is of no use to anybody.
+pub const SMALLEST_OFFER: u64 = 1_000_000_000;
+
 /// Of so many devices, sealed passwords are kept.
 pub const MOST_SEALED: usize = 200;
 
 /// Those who say nothing for so long have gone.
 const SILENCE: Duration = Duration::from_secs(60);
+
+/// A new store is there within a moment.
+const START: Duration = Duration::from_secs(15);
 
 /// How often a store is started again if it ends by itself
 const AGAIN: Duration = Duration::from_secs(60);
@@ -170,6 +199,8 @@ pub enum News {
     Came(String, String),
     /// A device has sent its sealed password.
     Sealed(String, String),
+    /// One of our own devices wants to store something here, and there is no offer for them.
+    Wanted,
 }
 
 #[derive(Clone)]
@@ -192,9 +223,14 @@ pub fn program() -> PathBuf {
         .unwrap_or_else(|| NAME.into())
 }
 
+/// It was one of ours once, or someone says so. See `CONNECTED.md`, “Reading backups”.
+fn is_recovered(peer: &Peer) -> bool {
+    !peer.own && peer.person.is_empty() && peer.group == RECOVERED
+}
+
 /// Whether an offer is for someone. Who that is comes from `byo-devices`, never from the other side.
 fn is_for(offer: &Offer, peer: &Peer) -> bool {
-    match peer.own {
+    match peer.own || is_recovered(peer) {
         true => offer.to == OWN,
         false => !peer.person.is_empty() && offer.to != OWN && offer.to == peer.person,
     }
@@ -342,20 +378,71 @@ impl Hosting {
         });
     }
 
-    /// A stream of another device
+    /// How much is free where the stores are
+    fn free(&self, offer: Option<&Offer>) -> u64 {
+        let folder = offer.map(|o| self.folder(o));
+        // It isn't there before the first one.
+        let folders = folder.iter().map(PathBuf::as_path);
+        let mut folders = folders.chain(self.data.ancestors());
+        let space = folders.find_map(shelf::space);
+        space.map_or(0, |(free, _)| free)
+    }
+
+    /// As much as one's own devices get here without anyone having decided about it
+    pub fn usual(&self) -> u64 {
+        self.free(None) / 2
+    }
+
+    fn found(&self, peer: &Peer) -> Option<(PathBuf, Info)> {
+        let state = self.lock();
+        let found = state.running.values().find(|r| is_for(&r.offer, peer))?;
+        let mut info = info(&state, found, &peer.device);
+        let (socket, offer) = (found.socket.clone(), found.offer.clone());
+        drop(state);
+        let left = info.quota.saturating_sub(info.used);
+        info.free = Some(left.min(self.free(Some(&offer))));
+        Some((socket, info))
+    }
+
+    /// Wait until there is something for one of our own devices.
+    fn make_space(&self, peer: &Peer) -> bool {
+        let end = Instant::now() + START;
+        if self.found(peer).is_none() {
+            (self.tell)(News::Wanted);
+        }
+        while self.found(peer).is_none() {
+            if Instant::now() > end {
+                return false;
+            }
+            thread::sleep(Duration::from_millis(50));
+        }
+        true
+    }
+
+    /// A stream of another device, until it ends. Each has a thread.
     pub fn take(&self, incoming: Incoming) {
         let peer = incoming.peer().clone();
-        let found = {
-            let state = self.lock();
-            let found = state.running.values().find(|r| is_for(&r.offer, &peer));
-            found.map(|r| (r.socket.clone(), info(&state, r, &peer.device)))
-        };
-        let Some((socket, info)) = found.filter(|_| peer.feature == "store") else {
-            // Nobody has offered this device anything.
-            return incoming.refuse(Error::Denied);
-        };
         let Some(want) = Want::read(incoming.args()) else {
             return incoming.refuse(Error::Unknown);
+        };
+        if peer.feature != "store" || !may(&want, &peer) {
+            return incoming.refuse(Error::Denied);
+        }
+        let (socket, info) = match self.found(&peer) {
+            Some(found) => found,
+            // Our own devices hear how much they could have.
+            None if matches!(want, Want::Info | Want::Space) && may(&Want::Space, &peer) => {
+                let free = Some(self.usual());
+                (
+                    PathBuf::new(),
+                    Info {
+                        free,
+                        ..Info::default()
+                    },
+                )
+            }
+            // Nobody has offered this device anything.
+            None => return incoming.refuse(Error::Denied),
         };
         // Only devices of the same person are in this store.
         let is_known = |device: &str| info.stores.iter().any(|s| s.device == device);
@@ -363,36 +450,43 @@ impl Hosting {
             Want::Sealed(of) if is_known(of) => self.lock().sealed.get(of).cloned(),
             _ => None,
         };
-        (self.tell)(News::Came(peer.device.clone(), one_line(&peer.name)));
-        let tell = self.tell.clone();
-        thread::spawn(move || {
-            let result = incoming.accept().and_then(|far| {
-                let mut far = far.into_socket();
-                match want {
-                    Want::Info => far.write_all(&serde_json::to_vec(&info)?),
-                    Want::Sealed(_) => far.write_all(sealed.unwrap_or_default().as_bytes()),
-                    Want::Keep => {
-                        if let Some(text) = read_sealed(&far)? {
-                            tell(News::Sealed(peer.device, text));
-                            far.write_all(b"ok")?;
-                        }
-                        Ok(())
+        if !is_recovered(&peer) {
+            (self.tell)(News::Came(peer.device.clone(), one_line(&peer.name)));
+        }
+        let result = incoming.accept().and_then(|far| {
+            let mut far = far.into_socket();
+            match want {
+                Want::Info => far.write_all(&serde_json::to_vec(&info)?),
+                Want::Sealed(_) => far.write_all(sealed.unwrap_or_default().as_bytes()),
+                Want::Keep => {
+                    if let Some(text) = read_sealed(&far)? {
+                        (self.tell)(News::Sealed(peer.device, text));
+                        far.write_all(b"ok")?;
                     }
-                    Want::Files(of) => {
-                        let is_own = of.is_empty() || of == peer.device;
-                        let who = Who {
-                            device: if is_own { peer.device } else { of },
-                            // What others have there can only be read.
-                            write: is_own,
-                        };
-                        connect(&far, &socket, &who)
-                    }
+                    Ok(())
                 }
-            });
-            if let Err(e) = result {
-                tracing::debug!("a stream to a store has ended: {e}");
+                Want::Space => {
+                    let answer: &[u8] = match self.make_space(&peer) {
+                        true => b"ok",
+                        false if self.usual() < SMALLEST_OFFER => b"full",
+                        false => b"busy",
+                    };
+                    far.write_all(answer)
+                }
+                Want::Files(of) => {
+                    let is_own = of.is_empty() || of == peer.device;
+                    let who = Who {
+                        // What others have there can only be read.
+                        write: is_own && peer.group != RECOVERED,
+                        device: if is_own { peer.device } else { of },
+                    };
+                    connect(&far, &socket, &who)
+                }
             }
         });
+        if let Err(e) = result {
+            tracing::debug!("a stream to a store has ended: {e}");
+        }
     }
 }
 
@@ -415,6 +509,7 @@ fn info(state: &State, running: &Running, device: &str) -> Info {
         used: running.used,
         stores: running.devices.iter().map(of).collect(),
         damaged: damaged.unwrap_or_default(),
+        ..Info::default()
     }
 }
 
@@ -503,6 +598,143 @@ mod tests {
     }
 
     #[test]
+    fn a_recovered_device_only_reads() {
+        let recovered = Peer {
+            device: "new".into(),
+            group: RECOVERED.into(),
+            ..Peer::default()
+        };
+        let offer = |to: &str| Offer {
+            to: to.into(),
+            ..Offer::default()
+        };
+        assert!(is_for(&offer(OWN), &recovered) && !is_for(&offer(""), &recovered));
+        assert!(!is_for(&offer("ben"), &recovered));
+        for want in [
+            Want::Info,
+            Want::Files("old".into()),
+            Want::Sealed("old".into()),
+        ] {
+            assert!(may(&want, &recovered), "{want:?}");
+        }
+        for want in [
+            Want::Keep,
+            Want::Space,
+            Want::Files(String::new()),
+            Want::Files("new".into()),
+        ] {
+            assert!(!may(&want, &recovered), "{want:?}");
+        }
+        // Friends can call a group whatever they like.
+        let friend = Peer {
+            person: "ben".into(),
+            ..recovered
+        };
+        assert!(!is_for(&offer(OWN), &friend) && is_for(&offer("ben"), &friend));
+        assert!(!may(&Want::Space, &friend));
+        let own = Peer {
+            own: true,
+            ..Peer::default()
+        };
+        assert!(may(&Want::Space, &own));
+        assert!(!may(&Want::Space, &Peer { ask: true, ..own }));
+    }
+
+    /// Hosting that has nothing yet, with a program that stands for a store, and a daemon that streams come through
+    fn hosting(name: &str) -> (crate::testing::Folder, Hosting, Arc<Mutex<Vec<News>>>) {
+        use std::os::unix::fs::PermissionsExt as _;
+        let folder = crate::testing::Folder::new(name);
+        let program = folder.path().join("store");
+        // It ends with its input, like the real one.
+        fs::write(&program, "#!/bin/sh\nexec cat\n").unwrap();
+        fs::set_permissions(&program, fs::Permissions::from_mode(0o700)).unwrap();
+        let news: Arc<Mutex<Vec<News>>> = Arc::default();
+        let heard = news.clone();
+        let hosting = Hosting::new(
+            program,
+            folder.path().join("stores"),
+            folder.path().to_owned(),
+            Arc::new(move |new| heard.lock().unwrap().push(new)),
+        );
+        (folder, hosting, news)
+    }
+
+    #[test]
+    fn space_that_nobody_has_offered() {
+        use byo_peers::testing::{Daemon, own_peer};
+        let (_folder, hosting, news) = hosting("space");
+        let daemon = Arc::new(Daemon::new());
+        let peer = |own: bool, group: &str| Peer {
+            own,
+            group: group.into(),
+            feature: "store".into(),
+            ..own_peer("Laptop")
+        };
+        let ask = |peer: Peer, want: &Want| {
+            let end = Instant::now() + Duration::from_secs(10);
+            loop {
+                let pass = daemon.asker(peer.clone()).pass("abc", "store", "store");
+                match pass.and_then(|p| p.args(want.args()).open()) {
+                    // The service has only just begun.
+                    Err(Error::Unknown) if Instant::now() < end => {
+                        thread::sleep(Duration::from_millis(10));
+                    }
+                    other => return other.map(byo_peers::Stream::into_socket),
+                }
+            }
+        };
+        let limits = byo_peers::Limits { each: 8, all: 32 };
+        let taker = hosting.clone();
+        let server = daemon.asker(own_peer("Laptop"));
+        server.serve("store", &["store"], limits, move |i| taker.take(i));
+
+        let own = peer(true, "own");
+        let info = read_info(&ask(own.clone(), &Want::Info).unwrap()).unwrap();
+        assert_eq!(info.quota, 0);
+        assert!(info.free.is_some_and(|f| f > 0));
+        for (peer, want) in [
+            (peer(false, RECOVERED), Want::Info),
+            (peer(false, RECOVERED), Want::Space),
+            (peer(false, "friends"), Want::Info),
+            (own.clone(), Want::Files(String::new())),
+        ] {
+            assert_eq!(ask(peer, &want).unwrap_err(), Error::Denied, "{want:?}");
+        }
+        // The main loop makes an offer once it hears about it.
+        let mut stream = ask(own, &Want::Space).unwrap();
+        let end = Instant::now() + Duration::from_secs(10);
+        while !news.lock().unwrap().contains(&News::Wanted) {
+            assert!(Instant::now() < end, "nobody has asked for space");
+            thread::sleep(Duration::from_millis(5));
+        }
+        let offer = Offer {
+            id: "own".into(),
+            to: OWN.into(),
+            bytes: 5,
+            ..Offer::default()
+        };
+        // Writing the program can fail for a moment while another test starts one.
+        let mut now = Instant::now();
+        while hosting.found(&peer(true, "own")).is_none() {
+            assert!(Instant::now() < end, "the store doesn't start");
+            now += AGAIN;
+            hosting.update(std::slice::from_ref(&offer), now);
+            thread::sleep(Duration::from_millis(5));
+        }
+        let mut answer = String::new();
+        stream.read_to_string(&mut answer).unwrap();
+        assert_eq!(answer, "ok");
+        // The recovered one sees the same store, but can't put anything into it.
+        let info = ask(peer(false, RECOVERED), &Want::Info).unwrap();
+        assert_eq!(read_info(&info).unwrap().quota, 5);
+        for want in [Want::Keep, Want::Space, Want::Files(String::new())] {
+            let refused = ask(peer(false, RECOVERED), &want);
+            assert_eq!(refused.unwrap_err(), Error::Denied, "{want:?}");
+        }
+        hosting.update(&[], now);
+    }
+
+    #[test]
     fn lines_of_a_store() {
         let order = Order::Undo {
             device: "a\nb".into(),
@@ -521,6 +753,7 @@ mod tests {
             Want::Files("a".into()),
             Want::Keep,
             Want::Sealed("b".into()),
+            Want::Space,
         ] {
             assert_eq!(Want::read(&want.args()), Some(want));
         }

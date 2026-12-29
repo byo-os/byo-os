@@ -2,12 +2,13 @@
 //! anything until it was found. What it is told is signed and sealed, as it can also come through the server. This also has waking a
 //! device that sleeps, which another one in its network has to do.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::props::get;
+use byo_link::grants::{Feature, Who};
 use byo_link::{DeviceId, TransportId, keys};
 use serde::{Deserialize, Serialize};
 
@@ -15,9 +16,12 @@ use super::letters::Letter;
 use super::talk::Say;
 use super::{Service, now};
 use crate::clock;
+use crate::net::Held;
 use crate::store::{Lost, LostHere};
 use crate::wake;
 
+/// The word for programs that want to give something to a lost device
+pub(super) const LOST: &str = "lost";
 /// What it is sealed for
 const PURPOSE: &str = "byo-lost";
 /// How long a message can be, in characters
@@ -36,6 +40,20 @@ pub(super) struct Work {
     asked: Option<Instant>,
     /// Requests to wake a device, which others were asked to do
     waking: Vec<(DeviceId, u64, Instant)>,
+    /// Streams of programs here to other devices
+    streams: Vec<(DeviceId, Feature, Held)>,
+}
+
+impl Work {
+    pub fn hold(&mut self, device: DeviceId, feature: Feature, held: Held) {
+        self.streams.retain(|(_, _, held)| !held.is_over());
+        self.streams.push((device, feature, held));
+    }
+}
+
+/// What helps to get things back from a lost device. With everything else, whoever has it would get something.
+fn is_for_getting_back(feature: Feature) -> bool {
+    matches!(feature, Feature::Shell | Feature::Screen | Feature::Manage)
 }
 
 /// What the lost device is told
@@ -66,6 +84,20 @@ impl Service {
     /// It gets nothing until someone says that it was found.
     pub(super) fn is_lost(&self, device: &DeviceId) -> bool {
         self.kept.lost.get(device).is_some_and(|l| l.is_locked)
+    }
+
+    /// Whether a stream would give something to a lost device of ours
+    pub(super) fn gives_to_lost(&self, who: &Who, feature: Feature) -> bool {
+        who.own && self.is_lost(&who.device) && !is_for_getting_back(feature)
+    }
+
+    fn end_what_it_gets(&mut self) {
+        let lost = self.kept.lost.iter().filter(|(_, l)| l.is_locked);
+        let lost: BTreeSet<DeviceId> = lost.map(|(device, _)| *device).collect();
+        self.lost
+            .streams
+            .retain(|(device, feature, _)| !lost.contains(device) || is_for_getting_back(*feature));
+        self.refuse_wanted(&lost, is_for_getting_back);
     }
 
     /// `?lost do=lock` and `do=found`
@@ -121,6 +153,7 @@ impl Service {
     fn lost_changed(&mut self) {
         self.dirty.kept = true;
         self.dirty.shown = true;
+        self.end_what_it_gets();
         self.review();
         self.greet_all();
         self.say_to_full(&Say::AllLost(self.kept.lost.clone()));

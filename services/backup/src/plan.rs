@@ -64,7 +64,7 @@ pub struct Past {
     pub tested: u64,
     /// The number of the backup after which a part was read last
     pub read: u64,
-    /// For how many days without a backup people were told about it
+    /// The backup, or the beginning, since which there was none, if people were told that it is long ago. That is only said once.
     pub warned: u64,
     /// So many steps of the first backup are done.
     pub stage: usize,
@@ -210,17 +210,14 @@ pub fn care(now: &Now, past: &Past) -> Vec<Care> {
     all
 }
 
-/// After how many days without a backup to say so now, if that hasn't been said yet
+/// Without a backup for so long, people hear about it.
+const SILENCE: u64 = 7 * DAY;
+
+/// How many days there was no backup, if that has to be said now. It is said once each time that they stop.
 pub fn warning(now: &Now, past: &Past) -> Option<u64> {
     let last = past.last_good.max(past.since);
-    let days = now.time.saturating_sub(last) / DAY;
-    let level = match days {
-        ..7 => return None,
-        7..14 => 7,
-        // Once a week from then on
-        days => days / 7 * 7,
-    };
-    (level > past.warned).then_some(level)
+    let passed = now.time.saturating_sub(last);
+    (passed >= SILENCE && past.warned != last).then_some(passed / DAY)
 }
 
 #[cfg(test)]
@@ -366,7 +363,7 @@ mod tests {
 
     #[test]
     fn people_hear_about_it() {
-        let warn = |days: u64, warned| {
+        let warn = |days: u64, warned: u64| {
             let past = Past {
                 warned,
                 ..done(days * DAY)
@@ -374,9 +371,17 @@ mod tests {
             warning(&now(), &past)
         };
         assert_eq!(warn(6, 0), None);
-        assert_eq!(warn(8, 0), Some(7));
-        assert_eq!(warn(8, 7), None);
-        assert_eq!(warn(15, 7), Some(14));
-        assert_eq!(warn(22, 14), Some(21));
+        assert_eq!(warn(8, 0), Some(8));
+        // Only once, however long it takes
+        for days in [8, 30, 90] {
+            assert_eq!(warn(days, START - days * DAY), None);
+        }
+        // There was another one since.
+        assert_eq!(warn(8, START - 30 * DAY), Some(8));
+        let new = Past {
+            since: START - 9 * DAY,
+            ..Past::default()
+        };
+        assert_eq!(warning(&now(), &new), Some(9));
     }
 }

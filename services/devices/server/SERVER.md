@@ -74,6 +74,9 @@ addresses, no mailbox and no codes from afar, so devices find each other with QR
 - The keys of devices that were removed from an account, which don't get its log anymore.
 - Sealed messages for 30 days. A device can have 10,000 of them or 64 MB, and at most 16 MB from the same sender.
 - A piece of the recovery key of those who have chosen a way back in that needs it. It says nothing alone.
+- How many days someone has to wait who wants to get back in, which the devices of the account choose (`Patience` in `api.rs`: 0, 1, 3, 7 or 14, and 3 at first). A longer time counts at once, a shorter one only after
+  the time that it was before, and the server tells all other devices. Whoever has got back in can change it once a device from before is in the account again, or after 14 days. With a password, nobody waits if none
+  of the devices was there for 30 days. A database of an older version gets the columns for this by itself at the start.
 - For those with a password: their email address, a hash of one half of what is made from the password, and the other piece, which the other half opens. Whoever steals the disk
   can try passwords. After 10 wrong ones, only a device of the account can make it work again.
 - Files for people with a link, sealed with a key that is only in the link, until it expires (30 days at most) or was used as often as it can be. The server sees how much there is, and
@@ -84,4 +87,4 @@ addresses, no mailbox and no codes from afar, so devices find each other with QR
 
 `host.rs` has the network: the relay is `RelayService` of `iroh-relay`, with our pages next to it, and devices ask over a connection of iroh with the protocol in `api.rs`,
 which `byo-devices` includes, too. So whoever asks is known by the key of the connection. `answers.rs` decides, `store.rs` has the database (SQLite), and `email.rs` calls `curl`.
-Both `answers.rs` and `store.rs` get the time, so tests can wait for three days.
+Both `answers.rs` and `store.rs` get the time, so tests can wait for days.

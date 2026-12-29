@@ -123,6 +123,7 @@ impl Service {
         self.managed_objects(&mut all);
         self.manager_objects(&mut all);
         self.help_objects(&mut all);
+        self.backup_objects(&mut all);
         for (number, invite) in self.invites.iter().filter(|(_, i)| !i.is_for_help()) {
             all.insert(
                 format!("i{number}"),
@@ -212,6 +213,9 @@ impl Service {
             .filter(|_| state != "online")
         {
             props.push(val("seen", seen.to_string()));
+        }
+        if is_own {
+            props.extend(self.backup_props(&device.id, &device.transport));
         }
         if is_this {
             props.push(val(
@@ -315,6 +319,9 @@ impl Service {
             props.push(val("email", ways.email.clone()));
         }
         flag_if(&mut props, "recovering", self.is_recovering());
+        let recovering = self.server.recovering.as_ref();
+        props.extend(recovering.map(|r| val("recovering-until", r.until.to_string())));
+        props.extend(self.wait_props());
         let remote = &self.kept.remote;
         flag_if(&mut props, "passphrase", !remote.keepers.is_empty());
         props.push(val("passphrase-when", remote.when.word()));

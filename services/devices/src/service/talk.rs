@@ -8,10 +8,10 @@ use byo_link::group;
 use byo_link::{AccountId, DeviceId, GroupId, OpHash, TransportId, plain_name};
 use serde::{Deserialize, Serialize};
 
-use super::Service;
 use super::manage::Manageable;
 use super::questions::About;
 use super::streams::is_service;
+use super::{Service, backups};
 use crate::clock;
 use crate::net::api::text;
 use crate::store::{self, Elsewhere, Lost, Remote, Ways};
@@ -98,6 +98,19 @@ pub(super) enum Say {
     Piece(#[serde(with = "text")] Vec<u8>),
     /// Someone in front of that device has agreed to join us again: a certificate, sealed
     Rejoin(#[serde(with = "text")] Vec<u8>),
+    /// The new device of a recovered account wants to read the backups there, and what comes of it
+    WantBackups,
+    Backups(backups::Status),
+    /// It wants to read those at the device that says this: sealed for the other one
+    Reading(#[serde(with = "text")] Vec<u8>),
+    /// It doesn't any more, or can't.
+    ReadingOver,
+    /// One of us doesn't want that: sealed as well
+    NoReading(#[serde(with = "text")] Vec<u8>),
+    /// Someone has chosen on another device after how many days that would be possible.
+    BackupRecovery {
+        days: Option<u8>,
+    },
     /// Add this device of ours to a group, or give us your card for that.
     Card {
         group: GroupId,
@@ -150,7 +163,6 @@ pub(super) enum Say {
     /// Someone asks for help, and gets an answer.
     WantHelp {
         number: u64,
-        control: bool,
     },
     GiveHelp {
         number: u64,
@@ -159,9 +171,7 @@ pub(super) enum Say {
         number: u64,
     },
     /// Whoever helps can begin.
-    HelpReady {
-        control: bool,
-    },
+    HelpReady,
     HelpOver,
     /// Whoever helps needs administrator access, and gets an answer.
     WantAccess,
@@ -238,6 +248,7 @@ impl Service {
         }
         self.greet_groups(peer);
         self.greet_lost(peer);
+        self.tell_about_reading(Some(peer));
         self.give_pieces(peer);
         self.greet_team(peer);
         self.greet_child(peer);
@@ -280,6 +291,11 @@ impl Service {
                 may: features.map(|f| f.name().to_owned()).collect(),
                 granted: granted.map(|f| f.name().to_owned()).collect(),
                 is_unconfirmed,
+                backup_recovery: if who.own && who.confirmed {
+                    self.own_backup_recovery()
+                } else {
+                    String::new()
+                },
                 cards: if who.own && who.confirmed {
                     wake::cards().macs
                 } else {
@@ -367,6 +383,12 @@ impl Service {
                 self.ring_here(&name);
             }
             Say::Lost(sealed) if who.own => self.take_lost(&sealed),
+            Say::Reading(sealed) if who.own => self.reading_begun(&sealed),
+            Say::ReadingOver if who.own => self.reading_over(&who.device),
+            Say::NoReading(sealed) if who.own => self.reading_refused(&sealed),
+            Say::BackupRecovery { days } if who.own && who.confirmed => {
+                self.backup_recovery_wanted(&who, days);
+            }
             Say::LostHeard { time } if who.own => self.lost_heard(&who.device, time),
             Say::AllLost(all) if is_full => self.take_all_lost(peer, all),
             Say::Wake { device } if is_full => self.wake_for(peer, device),
@@ -386,7 +408,7 @@ impl Service {
             what @ (Say::WantHelp { .. }
             | Say::GiveHelp { .. }
             | Say::NoHelp { .. }
-            | Say::HelpReady { .. }
+            | Say::HelpReady
             | Say::HelpOver
             | Say::WantAccess
             | Say::AccessGiven { .. })
@@ -417,6 +439,9 @@ impl Service {
         about.granted.retain(|f| Feature::parse(f).is_some());
         about.granted.truncate(Feature::ALL.len());
         about.cards.truncate(MOST_CARDS);
+        if !is_full || !backups::is_choice(&about.backup_recovery) {
+            about.backup_recovery.clear();
+        }
         about.name = plain_name(&about.name);
         about.system = plain_name(&about.system);
         if !KINDS.contains(&&*about.kind) {
@@ -562,11 +587,11 @@ impl Service {
         }
         let state = log.state();
         let is_new = |d: &&Device| !before.devices.contains_key(&d.id) && d.id != self.keys.id();
-        let new: Vec<String> = state
+        let new: Vec<(DeviceId, String)> = state
             .devices
             .values()
             .filter(is_new)
-            .map(|d| d.name.clone())
+            .map(|d| (d.id, d.name.clone()))
             .collect();
         let refused = state
             .refused
@@ -580,9 +605,10 @@ impl Service {
             last.filter(|e| known != Some(e.id) && !self.kept.looked_at.contains(&e.device.id));
         self.log_changed();
         // Everyone hears about new ones, so nobody can add one secretly.
-        for name in new {
+        for (id, name) in new {
             let title = format!("“{name}” was added to your account");
-            self.notify(&title, "If that wasn’t you, remove it in Devices.");
+            let place = format!("byo-devices:{id}");
+            self.notify_about(&place, &title, "If that wasn’t you, remove it.");
         }
         if is_refused {
             let title = "Someone says that they haven’t recovered your account";
@@ -595,6 +621,7 @@ impl Service {
                 device: era.device.id,
                 is_refused: !era.current,
                 agreed: None,
+                allows: Vec::new(),
             });
             self.dirty.kept = true;
             self.dirty.network = true;
@@ -632,10 +659,11 @@ impl Service {
                 }
                 let title = format!("{}’s account was recovered", person.name);
                 let body = format!(
-                    "Check with {} that it was them, and compare the numbers in Devices again.",
+                    "Check with {} that it was them, and compare the numbers again.",
                     person.name
                 );
-                self.notify(&title, &body);
+                let place = super::questions::settings_of("person", account);
+                self.notify_about(&place, &title, &body);
             }
         }
         self.dirty.people.insert(*account);

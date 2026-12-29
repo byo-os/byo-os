@@ -182,6 +182,17 @@ impl Held {
     pub fn say(&self, verdict: Verdict) {
         let _ = self.0.send(verdict);
     }
+
+    /// The stream has ended by itself.
+    pub fn is_over(&self) -> bool {
+        self.0.is_closed()
+    }
+}
+
+/// Holds a stream of a program, which goes in [`Open`]. If it is dropped, the stream ends, also while it only waits.
+pub fn hold() -> (Held, mpsc::UnboundedReceiver<Verdict>) {
+    let (sender, verdicts) = mpsc::unbounded_channel();
+    (Held(sender), verdicts)
 }
 
 /// Which program it is, as the system says. It has the same user as we, or is the administrator.
@@ -223,6 +234,8 @@ pub struct Open {
     pub wait: Duration,
     /// What the program hears about it
     pub peer: Peer,
+    /// From [`hold`]. Without it, only the program and the other side can end the stream.
+    pub held: Option<mpsc::UnboundedReceiver<Verdict>>,
 }
 
 /// Where a device may be. Hints only: it always has to have the right key.

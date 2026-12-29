@@ -17,6 +17,8 @@ nothing there waits. The network (`src/net`, iroh on a tokio runtime) only knows
 | `service/pair`, `questions`, `grants`, `streams` | Pairing, what people are asked, answers for each feature, who gets a stream |
 | `service/talk`, `letters` | What devices tell each other, directly and through the mailbox |
 | `service/back`, `networks`, `remote` | Getting back in, the server, changes of the network, and the passphrase |
+| `service/waits` | How long getting back in takes |
+| `service/backups`, `reading` | Reading backups after an account was recovered. `reading` counts the time, without a clock of its own |
 | `service/help`, `manage` | Help with administrator access, and management. `tasks` has what others can have this computer do |
 | `service/objects`, `requests` | What the orchestrator sees |
 | `filter`, `bin/pipe` | `byo-devices-pipe`, which is between a stream and our orchestrator. It leaves out secrets and paths, and limits sizes |
@@ -67,8 +69,8 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?visible seconds=`, `?pause on=` | |
 | `?invite purpose=device\|person\|child way=text\|code\|near\|compare person= groups= shared` | `invite` |
 | `?join text=\|code=\|device=\|address= purpose= origin=scanned\|typed\|link` | `invite`. A text from a link can't add a device |
-| `?confirm invite=\|person= manage`, `?cancel invite=\|person=` | See “Who asks”. `manage`: whoever sets up the device of a child wants to manage it, too |
-| `?remove device=\|person=`, `?replace-device old=`, `?rename device= name=`, `?confirm-device device=` | |
+| `?confirm invite=\|person= manage allow=`, `?cancel invite=\|person=` | See “Who asks”. `manage`: whoever sets up the device of a child wants to manage it, too. `allow`: see “Allowed from the beginning” |
+| `?remove device=\|person=`, `?replace-device old=`, `?rename device= name=`, `?confirm-device device= allow=` | |
 | `?create-group kind=family\|household\|team name=` | `group` |
 | `?invite-member group= person= role=`, `?join-group group=`, `?refuse-role group=`, `?leave-group group=` | The last one also declines an invitation. `last-organizer` |
 | `?role group= person= role=`, `?remove-member group= person=`, `?open-group group= on=`, `?rename group= name=` | `on`: adults may invite adults |
@@ -86,13 +88,16 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?recover person= address=` | `digits`, or `waiting` if they take longer. `address` is one's own, `person` the address of who helps |
 | `?recover words= address=` | |
 | `?help-recover person= digits=`, `?refuse-recover` | `wait`: until then, their devices can refuse |
+| `?recovery-wait days=0\|1\|3\|7\|14` | See “Getting back in” |
+| `?backup-recovery device= days=never\|0\|1\|3\|7\|14` | Without `device`, for what is stored here. `denied` if one may neither manage that device nor open a terminal there, `version` if it is too old |
+| `?read-backups device=`, `?refuse-reading device=` | On the new device, to one from before, and on those from before. Without `device`, the second one is for this device |
 | `?set-passphrase`, `.forget-passphrase`, `?remote-access ask=once\|month\|always\|here` | It asks for the passphrase itself |
 
-Before a role is changed, someone is removed from a group or invited as an organizer or administrator, the limits of a child are changed, one becomes a child, `?remove` of another device, `?lost` (but for `ring`), `?delete-account`, `?trust`, `?set-password`, `?set-passphrase`, `?recovery-kit` and confirming a device, someone has to type the password of this computer.
+Before a role is changed, someone is removed from a group or invited as an organizer or administrator, the limits of a child are changed, one becomes a child, `?remove` of another device, `?lost` (but for `ring`), `?delete-account`, `?trust`, `?set-password`, `?set-passphrase`, `?recovery-kit`, `?recovery-wait`, `?backup-recovery` (but for `never`) and confirming a device, someone has to type the password of this computer.
 Streams with a screen, control or a terminal end first.
 
 Words in `error`: `denied`, `unhandled`, `locked`, `busy`, `offline`, `asleep`, `timeout`, `version`, `expired`, `used`, `wrong`, `void`, `wrong-purpose`, `mismatch`, `cancelled`, `no-server`,
-`unanswered`, `not-ready`, `unknown`, `lost`, `unconfirmed`, `not-trusted`, `taken`, `invitation`, `no-address`, `address-changed` (it leads to someone else than before), `both` (there is an account
+`unanswered`, `not-ready`, `unknown`, `lost` (the device was reported as lost), `interrupted` (the connection broke), `unconfirmed`, `not-trusted`, `taken`, `invitation`, `no-address`, `address-changed` (it leads to someone else than before), `both` (there is an account
 already), `asked` (adults were asked, so try again once one has allowed it), `not-allowed`, `last-organizer`, `name`, `too-large`, `weak`, `wrong-password`, `failed`.
 
 ### Who asks
@@ -101,7 +106,23 @@ already), `asked` (adults were asked, so try again once one has allowed it), `no
 - `byo-devices` asks in an alert of its own if someone else has begun it, if the app isn't running (it has no `app` object with `app-id=org.byo.Devices`), or if it ends before there was an answer.
   Then, the `link-invite` has the flag `asked`, and only the answer to the alert counts, not `?confirm`.
 - Once someone has agreed here, it has the flag `confirmed` for as long as the other side hasn't.
+- After pairing nearby, the numbers and the yes are one question: `state=compare` with `digits`, and one `?confirm` with `allow=`, on each side. The alert of `byo-devices` has *Numbers Match* and *Numbers Don't Match*. There is nothing to do after that.
+- Notifications open the page where one can do something about it, such as `byo-settings:recovery`.
 - What needs the password of this computer is always asked by `byo-devices`.
+- **Whether a device may use something here** is a question like those about apps, which `byo-permissions` shows. That is for streams, and for someone who has entered a code to help:
+
+  ```
+  +permission-question question7 device=<id> kind=laptop name="Laptop" question="use your files, apps and terminal" note="This is one of your devices."
+  ?decide 0 devices:question7 answer=allow
+  ```
+
+  `answer` is `allow`, `once` (only this stream, and nothing is remembered), `deny` (after two within an hour, there are no more questions for an hour), or `later` (no, but it can be asked again). With the flag `once`,
+  it is asked each time, so `allow` isn't more than `once`. The error `not-found` means that it is over: the object goes away if the stream ends, or after 2 minutes, which is a no. The same happens if nobody shows it.
+  `name` is the person if it isn't one's own device, and `note` has the device. Only `byo-permissions` may send `?decide`.
+
+**Allowed from the beginning:** `allow="shell,screen"` in the `?confirm` that ends pairing, or in `?confirm-device`, says what the other device can use here without a question. It is only for one's own devices that aren't
+shared, only for `shell`, `screen`, `control`, `search` and `agents`, and only counts if the device is really added or confirmed. Anything else is `wrong`, and `not-allowed` if there is nothing to agree to, or if
+`byo-devices` asks by itself. It is remembered like an answer. A stricter grant still counts, and so does the passphrase if it is asked for every time.
 
 ### Two new devices
 
@@ -148,22 +169,29 @@ that someone has opened a file from afar, which is only taken while that device 
   computer, and on the new device. Until then, neither gets anything from the other.
 - For the server, the account belongs to whoever got back in with the key that counted. Old keys, and the same one again, are refused.
 - The name before the `@` stays the same.
+- `link-account` has `recovery-wait` in days, `recovery-wait-next` and `recovery-wait-from` if a shorter one counts later, and the flag `recovery-wait-fixed` if the server is an older one, which always takes 3 days. `?recovery-wait` then has
+  the error `version` and `days=3`. Its other errors are `wrong`, `no-server`, `offline`, `not-ready`, `unconfirmed`, and `not-allowed` for a shared device. `recovering-until` says until when a recovery waits that someone has begun.
+
+**Reading backups after that:** the new device has a `backup-source source-<device>` for each device from before that can store backups. `reading` is `never`, `possible` (with `days`), `waiting` (with `until`), `ready` or `refused`.
+`?read-backups device=` begins the time there. Once it is `ready`, `?pass device= feature=store service=store` leads there, and nothing else does. The program there gets a peer of the group `recovered` that isn't `own`, and only lets it
+read. Any `linked-device` has `backup-recovery`, with the flag `backup-recovery-fixed` if it can't be changed from here, and while someone waits or reads, `reading=<name>` and `can-refuse-reading`.
 
 ## Help and management
 
 | | |
 |---|---|
-| `?get-help person= control` | Asks all devices of a contact that are connected. `offline`, `busy`, `not-allowed` (adults have decided about it) |
-| `?get-help way=code control` | `code`, `until`. A pairing for this alone, so it isn't shown as a `link-invite` |
+| `?get-help person=` | Asks all devices of a contact that are connected. `offline`, `busy`, `not-allowed` (adults have decided about it) |
+| `?get-help way=code` | `code`, `until`. A pairing for this alone, so it isn't shown as a `link-invite` |
 | `?give-help code=` | Answers once the other side has agreed, or with why not |
 | `?end-help session=` | Only for whoever gets help. For the one who helps, it ends 5 minutes after they have closed the screen |
-| `?request-elevation device=` | From whoever helps. Answers once someone there has: `denied`, `not-administrator`, `locked`, `busy` (they don't control it, or someone else does), `expired`, `lost` |
+| `?request-elevation device=` | From whoever helps. Answers once someone there has: `denied`, `not-administrator`, `locked`, `busy` (they don't control it, or someone else does), `expired`, `interrupted` |
 | `?allow-management to= scripts`, `?forbid-management to=` | `person:<id>` (one's own is all other own devices), `device:<id>` or `group:<id>/administrator` of a team |
 | `?setup-code group=`, `?allow-management code=` | `code`, `until`: for one device and a week, from an administrator of a team |
-| `?manage device= task= app=` | `text`. `not-managed`, `wrong`, `offline`, `no-passphrase`, `busy`, `failed`, `lost`, `timeout` |
+| `?manage device= task= app=` | `text`. `not-managed`, `wrong`, `offline`, `no-passphrase`, `busy`, `failed`, `interrupted`, `timeout` |
 | `?management-log` | `log`. `denied` while someone sees or controls this device from elsewhere |
 
-- **Help** gives `screen` and `control` for as long as it lasts, whatever the grants say, but not against what adults have decided. The app of whoever helps is opened with `?launch` to
+- **Help** gives `screen` for as long as it lasts, whatever the grants say, but not against what adults have decided. The first stream of `control` is a `permission-question` of its own, also if the grants would allow it. After a yes,
+  the `help-session` has the flag `control`, and nobody is asked again until it ends. The app of whoever helps is opened with `?launch` to
   `apps:byo-remote-desktop` and `url=byo-device:<id>`. Someone who helps with a code and isn't a contact is a person in no group until 5 seconds after the end, and gets nothing else.
 - **Administrator access** needs a stream of `control`, a user who could be an administrator (in the group `wheel`, `sudo` or `admin`), and their password. There is an `elevation` for the seat of everyone
   from elsewhere, so nobody else can control the device while it lasts. *Only This Once* lasts for 2 minutes, as nobody tells `byo-devices` what was pressed.
@@ -183,7 +211,8 @@ that someone has opened a file from afar, which is only taken while that device 
 - `do=lock` has the device send `.note lock:screen text=…` and `.lock`, so that the lock screen shows the message, show it as a notification, and end what others do on it from afar. From
   then on, each other own device that knows of this gives it nothing (those that are off learn it when they connect), whether the lost one has heard of it or not. `lost` of its `linked-device` is `waiting` until its screen
   is locked, then `locked`. What it is told is signed by the device where someone has said it, sealed, and has a time, so neither the
-  server nor an old message can do that. `do=found` ends it. The lost device can't say that itself.
+  server nor an old message can do that. `do=found` ends it. Nothing here gives it anything either: `?pass` and `?post` to it have the error `lost`, and open streams end, but for `shell`, `screen` and `manage`, with which
+  one gets things back from it. The lost device can't say that itself.
 - It has the recovery key and all it had before. Only `do=sign-out` makes new keys.
 - **`do=erase` is `unhandled`**, and so is `?allow-erase`. What is to be deleted (the home folder, all disks, what is mounted) isn't decided, and it can't be taken back.
 - `?wake` sends a packet for Wake-on-LAN from this device or another own one that is in the same IPv4 network as the device was last. Whether

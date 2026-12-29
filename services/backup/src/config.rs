@@ -118,8 +118,6 @@ pub struct Memory {
 pub struct State {
     /// What this device is called in snapshots. It says nothing to others.
     pub device: String,
-    /// Someone was told about the recovery kit, or has saved one. That is only offered once.
-    pub is_kit_offered: bool,
     pub paused_until: Option<u64>,
     /// What devices that store something here are called
     pub names: BTreeMap<String, String>,

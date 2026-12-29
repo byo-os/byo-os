@@ -3,6 +3,7 @@
 
 mod around;
 mod back;
+mod backups;
 mod grants;
 mod groups;
 mod help;
@@ -21,6 +22,7 @@ mod streams;
 mod talk;
 #[cfg(test)]
 mod tests;
+mod waits;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::net::SocketAddr;
@@ -144,6 +146,8 @@ pub struct Service {
     /// Who wasn't let in: a number, the device, for what and when
     refusals: Vec<(u64, DeviceId, Feature, u64)>,
     questions: BTreeMap<u64, questions::Question>,
+    /// What notifications open, by their number
+    told: BTreeMap<u64, String>,
     remote: remote::Work,
     invites: BTreeMap<u64, pair::Invite>,
     nearby: BTreeMap<TransportId, pair::Nearby>,
@@ -152,6 +156,7 @@ pub struct Service {
     server: ServerState,
     waiting: HashMap<u64, Heard>,
     back: back::Work,
+    backups: backups::Work,
     leaving: leaving::Work,
     lost: lost::Work,
     groups: groups::Work,
@@ -199,6 +204,8 @@ struct ServerState {
     /// What it has of ours: the heads of the log
     has: Option<Vec<byo_link::OpHash>>,
     guests: Vec<TransportId>,
+    /// It is an older one, which always waits for the same time before someone gets back in.
+    has_fixed_wait: bool,
 }
 
 pub(crate) fn now() -> u64 {
@@ -245,6 +252,7 @@ impl Service {
             uses: Vec::new(),
             refusals: Vec::new(),
             questions: BTreeMap::new(),
+            told: BTreeMap::new(),
             remote: remote::Work::default(),
             invites: BTreeMap::new(),
             nearby: BTreeMap::new(),
@@ -252,6 +260,7 @@ impl Service {
             server: ServerState::default(),
             waiting: HashMap::new(),
             back: back::Work::default(),
+            backups: backups::Work::default(),
             leaving: leaving::Work::default(),
             lost: lost::Work::default(),
             groups,
@@ -324,6 +333,7 @@ impl Service {
         self.tick_remote();
         self.tick_server();
         self.tick_back();
+        self.tick_backups();
         self.tick_leaving();
         self.tick_lost();
         self.tick_around();
@@ -366,10 +376,19 @@ impl Service {
                     props,
                 } => self.pressed(kind.as_str(), seq, &id, &props),
                 Command::Request {
-                    kind, seq, props, ..
+                    kind,
+                    seq,
+                    targets,
+                    props,
                 } => {
                     let kind = kind.as_str().to_owned();
-                    self.request(&kind, seq, &props);
+                    match &*kind {
+                        "decide" => {
+                            let id = targets.first().map(ToString::to_string);
+                            self.decided(seq, &id.unwrap_or_default(), &props);
+                        }
+                        _ => self.request(&kind, seq, &props),
+                    }
                 }
                 Command::Message { kind, props, .. } => {
                     let kind = kind.as_str().to_owned();
@@ -622,6 +641,9 @@ impl Service {
         let at_least = self.at_least(who, feature);
         if at_least != Answer::Never && self.gives_to(who, feature) {
             return Answer::Always;
+        }
+        if feature == Feature::Control && self.may_want_control(who) {
+            return Answer::Ask.max(at_least);
         }
         // Later ones are stricter.
         self.grants

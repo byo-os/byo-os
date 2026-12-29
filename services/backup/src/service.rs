@@ -18,7 +18,7 @@ use byo_kit::props::{get, has};
 
 use crate::config::{Config, Files, Kind, Memory, Offer, Place, State, free_id};
 use crate::engine::{Found, Progress, Stop, unstoppable};
-use crate::hosting::{self, News, OWN, Order as StoreOrder, Said};
+use crate::hosting::{self, News, OWN, Order as StoreOrder, SMALLEST_OFFER, Said};
 use crate::jobs::{Back, Done, Looked, Now as Going, Restore, Work, error_props};
 use crate::link::{self, Error};
 use crate::look::{Address, address, name_of};
@@ -44,8 +44,8 @@ const MOMENT: u64 = 3;
 const QUIET: u64 = 60;
 /// Nobody has to know the sizes better than that.
 const MEASURED: u64 = HOUR;
-/// Less space than that is of no use to anybody.
-const SMALLEST_OFFER: u64 = 1_000_000_000;
+/// The offer for one's own devices
+const OWN_NAME: &str = "My Devices";
 const MOST_RESTORES: usize = 1000;
 
 static SETTINGS: [(&str, &str); 7] = [
@@ -59,8 +59,10 @@ static SETTINGS: [(&str, &str); 7] = [
     ("folders", ""),
 ];
 
-const TYPES: [&str; 5] = [
+const TYPES: [&str; 6] = [
     "linked-device",
+    // Devices from before our account was recovered on this one
+    "backup-source",
     "linked-person",
     "link-account",
     "network",
@@ -88,6 +90,8 @@ pub trait Outside {
     fn know(&self, names: &BTreeMap<String, String>, sealed: &BTreeMap<String, String>);
     fn order(&self, offer: &str, order: &StoreOrder) -> bool;
     fn delete(&self, offer: &Offer);
+    /// How many bytes one's own devices get if nobody has decided about it
+    fn usual(&self) -> u64;
     fn folder(&self, offer: &Offer) -> PathBuf;
 }
 
@@ -254,11 +258,6 @@ impl<O: Outside> Service<O> {
         service
     }
 
-    /// Whether others may send something to a store here
-    pub fn has_offers(&self) -> bool {
-        !self.config.offers.is_empty()
-    }
-
     fn save_config(&self) {
         if let Err(e) = self.files.save_config(&self.config) {
             tracing::error!("can't save the places for backups: {e}");
@@ -286,6 +285,13 @@ impl<O: Outside> Service<O> {
     fn device(&self, id: &str) -> Option<&byo_kit::objects::Object> {
         let all = self.tree.objects_of_type("linked-device");
         all.into_iter().find(|d| local(&d.id) == id)
+    }
+
+    /// The same for a device that only lets us read what is stored there
+    fn source(&self, id: &str) -> Option<&byo_kit::objects::Object> {
+        let all = self.tree.objects_of_type("backup-source");
+        let mut all = all.into_iter().filter(|s| text(s, "reading") == "ready");
+        all.find(|s| text(s, "device") == id)
     }
 
     fn has_account(&self) -> bool {
@@ -341,9 +347,11 @@ impl<O: Outside> Service<O> {
 
     fn is_there(&self, place: &Place) -> bool {
         match place.kind {
-            Kind::Device => self
-                .device(&place.device)
-                .is_some_and(|d| text(d, "state") == "online"),
+            Kind::Device => {
+                let source = self.source(&place.device).filter(|_| place.read_only);
+                let device = self.device(&place.device).or(source);
+                device.is_some_and(|d| text(d, "state") == "online")
+            }
             _ => self.there.get(&place.id).is_some_and(|t| t.0),
         }
     }
@@ -540,7 +548,8 @@ impl<O: Outside> Service<O> {
             })
             .collect();
         for (place, days) in due {
-            self.memory(&place.id).past.warned = days;
+            let past = &mut self.memory(&place.id).past;
+            past.warned = past.last_good.max(past.since);
             self.save_state();
             let title = format!("No backup to “{}” for {days} days", place.name);
             let why = self.why(&place);
@@ -778,6 +787,14 @@ impl<O: Outside> Service<O> {
                 tracing::warn!("the store {offer} says: {message}");
                 self.shelves.entry(offer).or_default().message = clean(&message, 300);
             }
+            News::Wanted if self.config.offers.iter().all(|o| o.to != OWN) => {
+                let bytes = self.outside.usual();
+                // Whoever wants it hears that there is no space.
+                if bytes >= SMALLEST_OFFER {
+                    self.add_offer(OWN, OWN_NAME.to_owned(), bytes, "");
+                }
+            }
+            News::Wanted => self.update_offers(),
             News::Came(device, name) => {
                 if self.state.names.get(&device) != Some(&name) && self.state.names.len() < 1000 {
                     self.state.names.insert(device, name);
@@ -897,10 +914,6 @@ impl<O: Outside> Service<O> {
             "pause" => self.pause(of("seconds").parse().unwrap_or(DAY)),
             "resume" => {
                 self.state.paused_until = None;
-                self.save_state();
-            }
-            "kit-done" => {
-                self.state.is_kit_offered = true;
                 self.save_state();
             }
             "measure" => {
@@ -1071,11 +1084,12 @@ impl<O: Outside> Service<O> {
                 place.name = clean(name.unwrap_or("Disk"), 64);
             }
         } else {
-            let device = self.device(of("device")).ok_or_else(gone)?;
+            let source = self.source(of("device")).filter(|_| is_read_only);
+            let device = self.device(of("device")).or(source).ok_or_else(gone)?;
             place.kind = Kind::Device;
             place.device = of("device").to_owned();
             // Not what the app says, as it decides how often there is a backup.
-            if !is(device, "own") {
+            if source.is_none() && !is(device, "own") {
                 place.person = clean(text(device, "person"), 64);
             }
             if place.name.is_empty() {
@@ -1277,7 +1291,7 @@ impl<O: Outside> Service<O> {
             .iter()
             .find(|p| local(&p.id) == to && text(p, "state") == "accepted");
         let name = match person {
-            _ if to == OWN => "My Devices".to_owned(),
+            _ if to == OWN => OWN_NAME.to_owned(),
             Some(person) => clean(&text(person, "name").replace('\n', " "), 64),
             None => return failed("gone", "This person isn’t connected with you."),
         };
@@ -1292,6 +1306,11 @@ impl<O: Outside> Service<O> {
         if !folder.is_empty() && !folder.starts_with('/') {
             return failed("gone", "The folder doesn’t exist.");
         }
+        vec![val("offer", self.add_offer(to, name, bytes, folder))]
+    }
+
+    /// Returns its ID.
+    fn add_offer(&mut self, to: &str, name: String, bytes: u64, folder: &str) -> String {
         let id = free_id(&name, self.config.offers.iter().map(|o| o.id.as_str()));
         self.config.offers.push(Offer {
             id: id.clone(),
@@ -1303,7 +1322,7 @@ impl<O: Outside> Service<O> {
         });
         self.update_offers();
         self.save_config();
-        vec![val("offer", id)]
+        id
     }
 
     /// With all that is in it

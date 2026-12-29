@@ -52,6 +52,9 @@ pub(super) enum Letter {
     Rejoin(#[serde(with = "text")] Vec<u8>),
     /// For a device of ours that is lost, or was found
     Lost(#[serde(with = "text")] Vec<u8>),
+    /// The same as in [`super::talk::Say`]
+    Reading(#[serde(with = "text")] Vec<u8>),
+    NoReading(#[serde(with = "text")] Vec<u8>),
     /// For one that was removed: what of our log says so
     Removed(Sync),
     /// An invitation to a group, or the end of being in it, for one that wasn't there
@@ -323,43 +326,53 @@ impl Service {
         }
         self.server.is_asking = true;
         let knows = self.server.recovering.as_ref().map(|r| r.until);
-        self.ask_own(Request::Fetch { wait: WAIT, knows }, |service, answer| {
-            service.server.is_asking = false;
-            let was_there = service.server.failures == 0 && service.server.is_there;
-            match answer {
-                Ok(Reply::Messages {
-                    messages,
-                    recovering,
-                    keys,
-                }) => {
-                    service.server.failures = 0;
-                    service.server.again = None;
-                    service.server.is_there = true;
-                    service.take_letters(messages);
-                    service.recovering_there(recovering);
-                    if service.server.has.is_some() && keys.is_none_or(|k| k < FEW_KEYS) {
-                        service.refill_prekeys(true);
+        let had_account = self.server.has.is_some();
+        self.ask_own(
+            Request::Fetch { wait: WAIT, knows },
+            move |service, answer| {
+                service.server.is_asking = false;
+                let was_there = service.server.failures == 0 && service.server.is_there;
+                match answer {
+                    Ok(Reply::Messages {
+                        messages,
+                        recovering,
+                        keys,
+                        patience,
+                    }) => {
+                        service.server.failures = 0;
+                        service.server.again = None;
+                        service.server.is_there = true;
+                        service.take_letters(messages);
+                        service.recovering_there(recovering);
+                        // Before it has our account, it knows nothing about it, and that doesn't mean that it is an old one.
+                        if patience.is_some() || had_account {
+                            service.take_patience(patience);
+                        }
+                        if service.server.has.is_some() && keys.is_none_or(|k| k < FEW_KEYS) {
+                            service.refill_prekeys(true);
+                        }
+                    }
+                    other => {
+                        let pause = PAUSES[service.server.failures.min(PAUSES.len() - 1)];
+                        service.server.failures += 1;
+                        service.server.again = Some(Instant::now() + Duration::from_secs(pause));
+                        service.server.is_there = false;
+                        // It may have been set up anew.
+                        if matches!(other, Ok(Reply::Refused { .. })) {
+                            service.server.has = None;
+                        }
                     }
                 }
-                other => {
-                    let pause = PAUSES[service.server.failures.min(PAUSES.len() - 1)];
-                    service.server.failures += 1;
-                    service.server.again = Some(Instant::now() + Duration::from_secs(pause));
-                    service.server.is_there = false;
-                    // It may have been set up anew.
-                    if matches!(other, Ok(Reply::Refused { .. })) {
-                        service.server.has = None;
-                    }
+                if was_there != service.server.is_there {
+                    service.dirty.shown = true;
                 }
-            }
-            if was_there != service.server.is_there {
-                service.dirty.shown = true;
-            }
-        });
+            },
+        );
     }
 
     pub(super) fn server_changed(&mut self) {
         self.server = super::ServerState::default();
+        self.kept.patience = None;
         self.dirty.network = true;
         self.dirty.shown = true;
     }
@@ -436,6 +449,9 @@ impl Service {
         if !super::streams::is_service(&service) || data.len() > LONGEST {
             return self.fail("post", seq, "too-large");
         }
+        if self.who_is(&to).is_some_and(|w| self.is_lost(&w.device)) {
+            return self.fail("post", seq, super::lost::LOST);
+        }
         if self.lines.get(&to).is_some_and(|l| l.talk.is_some()) {
             self.say(&to, &super::talk::Say::Post { service, data });
             return self.respond("post", seq, &[]);
@@ -484,6 +500,9 @@ impl Service {
                 if let Ok(waiting) = serde_json::from_slice::<api::Waiting>(&message.data) {
                     self.approve_there(&waiting.meeting);
                 }
+                if let Ok(changed) = serde_json::from_slice(&message.data) {
+                    self.patience_changed(&changed);
+                }
                 continue;
             }
             match serde_json::from_slice(&message.data) {
@@ -521,6 +540,8 @@ impl Service {
             Letter::News => self.fetch_log(),
             Letter::Rejoin(sealed) => self.wants_return(from, &sealed),
             Letter::Lost(sealed) => self.take_lost(&sealed),
+            Letter::Reading(sealed) => self.reading_begun(&sealed),
+            Letter::NoReading(sealed) => self.reading_refused(&sealed),
             // All of it is signed, so it doesn't matter who has sent it.
             Letter::Group(sync) => {
                 let may_begin = self
@@ -654,9 +675,10 @@ impl Service {
             return self.accept_person(&account, true).unwrap_or_default();
         }
         let name = byo_link::plain_name(&request.name);
-        self.notify(
+        self.notify_about(
+            &super::questions::settings_of("person", &account),
             &format!("“{name}” wants to connect with you"),
-            "Accept or decline it in Devices.",
+            "Accept or decline the request.",
         );
     }
 
@@ -733,9 +755,10 @@ impl Service {
                         tracing::warn!("{name} can't be added: {e}");
                     }
                     self.look_at_recovered(&asked.account);
-                    self.notify(
+                    self.notify_about(
+                        &super::questions::settings_of("person", &asked.account),
                         &format!("You’re now connected with “{name}”"),
-                        "Compare the numbers in Devices to be sure that it is them.",
+                        "",
                     );
                 }
                 false => self.people.remove(&asked.account, time),

@@ -284,6 +284,21 @@ impl Tools {
         Ok(hosting::read_sealed(&stream)?)
     }
 
+    /// Have one of our own devices offer some of its space. Those of others have refused before.
+    fn ask_for_space(&self, device: &str) -> Result {
+        use std::io::Read as _;
+        let stream = (self.dial)(device, &Want::Space)?;
+        stream.set_read_timeout(Some(Duration::from_secs(60)))?;
+        let mut answer = String::new();
+        stream.take(16).read_to_string(&mut answer)?;
+        match answer.as_str() {
+            "ok" => Ok(()),
+            "full" => Err(Trouble::Full.into()),
+            "busy" => Err(Error::Busy.into()),
+            _ => Err(Error::Lost.into()),
+        }
+    }
+
     fn keep_sealed(&self, device: &str, sealed: &str) -> Result {
         use std::io::{Read as _, Write as _};
         let mut stream = (self.dial)(device, &Want::Keep)?;
@@ -304,7 +319,10 @@ impl Tools {
             return self.set_up_folder(place, password, stop);
         }
         // This says at once whether there is any space for us at all.
-        self.info(&place.device)?;
+        let info = self.info(&place.device)?;
+        if info.quota == 0 && !place.read_only {
+            self.ask_for_space(&place.device)?;
+        }
         let file = self.folder.join(format!("new-{}.json", place.id));
         let unfinished = fs::read(&file)
             .ok()

@@ -265,10 +265,11 @@ fn manage_one(device: &str, task: &str, app: &str) -> Result<String, String> {
             }
             "wrong" => "There is no such task, or it needs the ID of an app.",
             "offline" => "It isn’t connected.",
-            "no-passphrase" => "Choose a passphrase for remote access in Devices first.",
+            "no-passphrase" => "Choose a passphrase for remote access in Settings first.",
             "busy" => "It is busy with something else.",
             "cancelled" | "unanswered" => "Nobody has entered the passphrase.",
-            "lost" => "The connection was lost.",
+            "interrupted" => "The connection was lost.",
+            "lost" => "It was reported as lost.",
             "timeout" => "It takes too long.",
             _ => "It didn’t work.",
         };

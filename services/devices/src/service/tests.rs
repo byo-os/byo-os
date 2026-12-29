@@ -303,10 +303,27 @@ impl Node {
     }
 
     fn press(&mut self, number: u64, button: &str, text: &str) {
+        if self.service.questions[&number].is_permission() {
+            let answer = if button == "yes" { "allow" } else { "deny" };
+            self.decide(number, answer);
+            return;
+        }
         let props = [val("button", button), val("text", text)];
         self.service
             .pressed("press", 0, &format!("devices:q{number}"), &props);
         self.service.after();
+    }
+
+    /// What `byo-permissions` says about a question. Returns the error, if there is one.
+    fn decide(&mut self, number: u64, answer: &str) -> Option<String> {
+        self.seq += 1;
+        let seq = self.seq;
+        let text = format!("?decide {seq} devices:question{number} answer={answer}");
+        let commands = byo::parser::parse(&text).unwrap();
+        self.service.hear(Input::Commands(commands));
+        self.said.push_str(&(self.take)());
+        assert!(self.answer("decide", seq).is_some());
+        self.error("decide", seq)
     }
 
     fn question(&self, is: impl Fn(&About) -> bool) -> Option<u64> {
@@ -1171,6 +1188,316 @@ fn a_friend_and_what_they_may_do() {
     });
 }
 
+/// Try to open a stream, and answer the question about it. Returns what came of it, and whether there was one.
+fn open_and_answer(
+    nodes: &mut [&mut Node],
+    feature: &str,
+    answer: &str,
+) -> (Result<byo_peers::Stream, Error>, bool) {
+    let device = nodes[0].id();
+    let opened = open(nodes[1], &device, feature, "test");
+    let (mut result, mut is_asked) = (None, false);
+    until(nodes, "there is an answer", |n| {
+        if let Some(number) = n[0].question(|a| matches!(a, About::Stream(_))) {
+            is_asked = true;
+            match answer {
+                "" => n[0].service.questions.get_mut(&number).unwrap().run_out(),
+                answer => assert_eq!(n[0].decide(number, answer), None),
+            }
+        }
+        result = take(&opened);
+        result.is_some()
+    });
+    (result.unwrap(), is_asked)
+}
+
+#[test]
+fn what_people_say_about_a_feature() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    serve(&mut one, "test", &["screen", "search"]);
+    let mut both = [&mut one, &mut two];
+
+    // Nobody shows the question, or someone isn't sure. It can be asked again, more often than after a no.
+    for answer in ["", "later", "later", "later"] {
+        let (result, is_asked) = open_and_answer(&mut both, "screen", answer);
+        assert!(
+            matches!(result, Err(Error::Unanswered)) && is_asked,
+            "{answer}"
+        );
+    }
+    assert!(shown_of(both[0], "link-refusal").is_empty());
+
+    // Once is only for that stream.
+    for _ in 0..2 {
+        let (result, is_asked) = open_and_answer(&mut both, "screen", "once");
+        read_hello(&mut result.unwrap());
+        assert!(is_asked);
+    }
+    assert!(both[0].service.kept.allowed.is_empty() && both[0].service.recent.is_empty());
+
+    let (result, is_asked) = open_and_answer(&mut both, "screen", "allow");
+    read_hello(&mut result.unwrap());
+    assert!(is_asked);
+    both[0].service.recent.clear();
+    let (result, is_asked) = open_and_answer(&mut both, "screen", "deny");
+    read_hello(&mut result.unwrap());
+    assert!(!is_asked);
+
+    // After two that were refused, there are no more questions.
+    for is_asked in [true, true, false] {
+        let (result, was_asked) = open_and_answer(&mut both, "search", "deny");
+        assert!(matches!(result, Err(Error::Denied)));
+        assert_eq!(was_asked, is_asked);
+    }
+}
+
+#[test]
+fn a_question_like_those_of_apps() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    serve(&mut one, "test", &["screen"]);
+    let device = one.id();
+    let opened = open(&mut two, &device, "screen", "test");
+    let is_stream = |a: &About| matches!(a, About::Stream(_));
+    until(&mut [&mut one, &mut two], "someone is asked", |n| {
+        n[0].question(is_stream).is_some()
+    });
+    one.step();
+    let number = one.question(is_stream).unwrap();
+    let begin = format!("+permission-question question{number} ");
+    let (_, rest) = one.said.split_once(&begin).unwrap();
+    let line = rest.split(['\x1b', '\n']).next().unwrap();
+    for part in [&*two.id(), "name=Phone", "kind=laptop", "see your screen"] {
+        assert!(line.contains(part), "no {part} in {line}");
+    }
+    assert!(!line.contains(" once"), "{line}");
+    assert!(!one.said.contains(&format!("+alert q{number} ")));
+
+    // Neither a button nor something else answers it.
+    let props = [val("button", "yes")];
+    one.service
+        .pressed("press", 0, &format!("devices:q{number}"), &props);
+    assert_eq!(one.decide(number, "always").as_deref(), Some("wrong"));
+    assert_eq!(
+        one.decide(number + 1, "allow").as_deref(),
+        Some("not-found")
+    );
+    assert_eq!(one.question(is_stream), Some(number));
+
+    // The other side doesn't wait anymore.
+    two.ask("pause", &[]);
+    until(&mut [&mut one, &mut two], "it is over", |n| {
+        n[0].question(is_stream).is_none()
+    });
+    one.step();
+    let gone = format!("-permission-question question{number}");
+    assert!(one.said.contains(&gone));
+    assert_eq!(one.decide(number, "allow").as_deref(), Some("not-found"));
+    assert!(one.service.kept.allowed.is_empty());
+    until(&mut [&mut one, &mut two], "it has failed", |_| {
+        take(&opened).is_some_and(|r| r.is_err())
+    });
+}
+
+#[test]
+fn allowed_while_it_is_added() {
+    let app = |node: &mut Node| {
+        let app = byo::parser::parse("+app devices-app:main app-id=org.byo.Devices").unwrap();
+        node.service.hear(Input::Commands(app));
+    };
+    let (mut one, mut two) = (with_account("Laptop"), Node::new("Phone"));
+    app(&mut one);
+    app(&mut two);
+    serve(&mut one, "test", &["screen", "control", "search"]);
+    let asks = |n: &mut [&mut Node], both: [u64; 2]| {
+        (0..2).all(|at| get(shown_invite(n[at], both[at]), "state") == Some("asks"))
+    };
+    let confirm = |node: &mut Node, invite: u64, allow: &str| {
+        let props = [
+            val("invite", format!("i{invite}")),
+            val("allow", allow.to_owned()),
+        ];
+        let seq = node.ask("confirm", &props);
+        node.error("confirm", seq)
+    };
+
+    let both = meet(&mut one, &mut two, "device");
+    // Nobody has been asked anything yet.
+    assert_eq!(
+        confirm(&mut one, both[0], "screen").as_deref(),
+        Some("not-allowed")
+    );
+    until(&mut [&mut one, &mut two], "both are asked", |n| {
+        asks(n, both)
+    });
+    for wrong in ["manage", "screen,manage", "clipboard", "notifications", "x"] {
+        assert_eq!(
+            confirm(&mut one, both[0], wrong).as_deref(),
+            Some("wrong"),
+            "{wrong}"
+        );
+    }
+    assert!(!byo_kit::props::has(
+        shown_invite(&one, both[0]),
+        "confirmed"
+    ));
+    // The other one says no, so nothing came of it.
+    assert_eq!(confirm(&mut one, both[0], "shell,screen"), None);
+    two.ask("cancel", &[val("invite", format!("i{}", both[1]))]);
+    until(&mut [&mut one, &mut two], "nothing came of it", |n| {
+        (0..2).all(|at| get(shown_invite(n[at], both[at]), "state") == Some("failed"))
+    });
+    assert!(one.service.kept.allowed.is_empty());
+
+    let both = meet(&mut one, &mut two, "device");
+    until(&mut [&mut one, &mut two], "both are asked again", |n| {
+        asks(n, both)
+    });
+    assert_eq!(confirm(&mut one, both[0], "shell,screen"), None);
+    assert_eq!(confirm(&mut two, both[1], "control"), None);
+    until(&mut [&mut one, &mut two], "they are connected", |n| {
+        n[1].service.is_ready() && n[0].sees(n[1]) && n[1].sees(n[0])
+    });
+    // Each has decided for itself.
+    let allowed = |node: &Node| {
+        node.service
+            .kept
+            .allowed
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        allowed(&one),
+        [
+            format!("{} screen", two.id()),
+            format!("{} shell", two.id())
+        ]
+    );
+    assert_eq!(allowed(&two), [format!("{} control", one.id())]);
+    let mut nodes = [&mut one, &mut two];
+    let (result, is_asked) = open_and_answer(&mut nodes, "screen", "deny");
+    assert!(result.is_ok() && !is_asked);
+    let (result, is_asked) = open_and_answer(&mut nodes, "control", "deny");
+    assert!(result.is_err() && is_asked);
+
+    // Not for others
+    let mut other = with_account("Other");
+    app(&mut other);
+    let both = meet(&mut one, &mut other, "person");
+    until(&mut [&mut one, &mut other], "both are asked", |n| {
+        (0..2).all(|at| {
+            matches!(
+                get(shown_invite(n[at], both[at]), "state"),
+                Some("asks" | "compare")
+            )
+        })
+    });
+    assert_eq!(
+        confirm(&mut one, both[0], "screen").as_deref(),
+        Some("wrong")
+    );
+    let person = val("person", other.person().to_string());
+    let seq = one.ask("confirm", &[person, val("allow", "screen")]);
+    assert_eq!(one.error("confirm", seq).as_deref(), Some("wrong"));
+}
+
+#[test]
+fn numbers_and_a_yes_in_one() {
+    let (mut one, mut two) = (with_account("Laptop"), Node::new("Phone"));
+    let is_pair = |a: &About| matches!(a, About::Pair(_));
+    // The app asks on one side, and we do on the other.
+    let app = byo::parser::parse("+app devices-app:main app-id=org.byo.Devices").unwrap();
+    two.service.hear(Input::Commands(app));
+    until(&mut [&mut one], "it has an address", |n| {
+        !n[0].service.here.addresses.is_empty()
+    });
+    let number = |node: &Node, kind: &str, seq| {
+        let answer = node.answer(kind, seq).unwrap();
+        let id = get(&answer, "invite").unwrap().to_owned();
+        id.strip_prefix('i').unwrap().parse::<u64>().unwrap()
+    };
+    let seq = one.ask("invite", &[val("purpose", "device"), val("way", "near")]);
+    let first = number(&one, "invite", seq);
+    let (addresses, text) = (one.service.here.addresses.clone(), one.service.near_text());
+    two.service.near(one.key(), addresses, Some(&text));
+    let near = super::pair::near_id(&one.key());
+    let seq = two.ask("join", &[val("purpose", "device"), val("device", near)]);
+    let second = number(&two, "join", seq);
+    until(&mut [&mut one, &mut two], "both show numbers", |n| {
+        get(shown_invite(n[0], first), "state") == Some("compare")
+            && get(shown_invite(n[1], second), "state") == Some("compare")
+    });
+    let digits = get(shown_invite(&two, second), "digits")
+        .unwrap()
+        .to_owned();
+    assert_eq!(get(shown_invite(&one, first), "digits"), Some(&*digits));
+    one.step();
+    let question = one.question(is_pair).unwrap();
+    assert!(one.said.contains("Numbers Match") && !one.said.contains("Add Device"));
+    assert!(two.question(is_pair).is_none());
+
+    let props = [val("invite", format!("i{second}")), val("allow", "screen")];
+    let seq = two.ask("confirm", &props);
+    assert_eq!(two.error("confirm", seq), None);
+    one.press(question, "yes", "");
+    until(&mut [&mut one, &mut two], "they are connected", |n| {
+        n[1].service.is_ready() && n[0].sees(n[1]) && n[1].sees(n[0])
+    });
+    // Nothing else is asked.
+    assert_eq!(two.service.kept.allowed.len(), 1);
+    assert!(one.service.questions.is_empty() && two.service.questions.is_empty());
+}
+
+#[test]
+fn allowed_with_the_password() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    let device = two.service.me();
+    one.service.kept.confirmed.forget(&device);
+    let ask = |one: &mut Node, allow: &str| {
+        let props = [
+            val("device", device.to_string()),
+            val("allow", allow.to_owned()),
+        ];
+        one.ask("confirm-device", &props)
+    };
+    let seq = ask(&mut one, "manage");
+    assert_eq!(one.error("confirm-device", seq).as_deref(), Some("wrong"));
+    let is_asked = |a: &About| matches!(a, About::InPerson(_));
+    assert!(one.question(is_asked).is_none());
+
+    // With a wrong password, or none
+    let seq = ask(&mut one, "screen");
+    let number = one.question(is_asked).unwrap();
+    for _ in 0..3 {
+        one.press(number, "yes", "guess");
+        until(&mut [&mut one], "it was wrong", |n| {
+            let question = n[0].service.questions.get(&number);
+            question.is_none_or(|q| !q.is_busy())
+        });
+    }
+    assert_eq!(one.error("confirm-device", seq).as_deref(), Some("denied"));
+    let seq = ask(&mut one, "screen");
+    let number = one.question(is_asked).unwrap();
+    one.press(number, "cancel", "");
+    one.step();
+    assert!(one.error("confirm-device", seq).is_some());
+    assert!(one.service.kept.allowed.is_empty() && !one.service.kept.confirmed.has(&device));
+
+    let seq = ask(&mut one, "screen control");
+    one.allow();
+    until(&mut [&mut one], "it is confirmed", |n| {
+        n[0].answer("confirm-device", seq).is_some()
+    });
+    assert!(one.service.kept.confirmed.has(&device));
+    assert_eq!(one.service.kept.allowed.len(), 2);
+}
+
 #[test]
 fn notifications_stay_here_while_the_switch_is_off() {
     let mut one = with_account("Laptop");
@@ -1532,6 +1859,61 @@ fn a_lost_device() {
 }
 
 #[test]
+fn a_lost_device_gets_nothing_from_here() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    serve(&mut two, "test", &["clipboard", "shell"]);
+    let device = two.id();
+    let both = &mut [&mut two, &mut one];
+    let mut clipboard = open_and_answer(both, "clipboard", "allow").0.unwrap();
+    read_hello(&mut clipboard);
+    read_hello(&mut open_and_answer(both, "shell", "allow").0.unwrap());
+    // A program that knows how to get there already
+    let seq = one.ask("pass", &pass_props(&device, "clipboard", "test"));
+    let before = Pass::parse(&one.answer("pass", seq).unwrap()).unwrap();
+
+    one.ask("lost", &[val("device", &*device), val("do", "lock")]);
+    one.allow();
+    until(&mut [&mut one, &mut two], "it is marked", |n| {
+        n[0].service.is_lost(&n[1].service.me())
+    });
+    let mut rest = [0; 1];
+    let end = std::io::Read::read(&mut clipboard, &mut rest);
+    let is_cut = |e: &std::io::Error| e.kind() == std::io::ErrorKind::ConnectionReset;
+    assert!(matches!(&end, Ok(0)) || end.as_ref().is_err_and(is_cut));
+    let late = std::thread::spawn(move || before.open());
+    until(&mut [&mut one, &mut two], "it is too late", |_| {
+        late.is_finished()
+    });
+    assert!(matches!(late.join().unwrap(), Err(Error::ReportedLost)));
+    for feature in Feature::ALL {
+        let seq = one.ask("pass", &pass_props(&device, feature.name(), "test"));
+        let is_fine = ["shell", "screen", "manage"].contains(&feature.name());
+        let expected = (!is_fine).then_some("lost");
+        assert_eq!(one.error("pass", seq).as_deref(), expected, "{feature:?}");
+    }
+    let props = [
+        val("device", &*device),
+        val("service", "test"),
+        val("data", "aGk="),
+    ];
+    let seq = one.ask("post", &props);
+    assert_eq!(one.error("post", seq).as_deref(), Some("lost"));
+    // Getting things back from it still works.
+    let result = open_and_answer(&mut [&mut two, &mut one], "shell", "allow").0;
+    read_hello(&mut result.unwrap());
+
+    one.ask("lost", &[val("device", &*device), val("do", "found")]);
+    one.allow();
+    until(&mut [&mut one, &mut two], "it was found", |n| {
+        !n[0].service.is_lost(&n[1].service.me())
+    });
+    let result = open_and_answer(&mut [&mut two, &mut one], "clipboard", "allow").0;
+    read_hello(&mut result.unwrap());
+}
+
+#[test]
 fn nobody_can_wake_what_isnt_there() {
     let mut one = with_account("Laptop");
     let mut two = Node::new("Phone");
@@ -1611,9 +1993,8 @@ fn asks_to_rejoin(node: &Node) -> Option<u64> {
     node.question(|a| matches!(a, About::Rejoin))
 }
 
-#[test]
-fn back_in_with_words() {
-    let home = Home::new();
+/// Two devices of one account, and what is needed to get back in to it with words
+fn two_with_a_kit(home: &Home) -> (Node, Node, [Prop; 2]) {
     let (mut one, mut two) = (home.account("Laptop", "Ana"), home.node("Phone"));
     pair(&mut one, &mut two, "device");
     until(&mut [&mut one, &mut two], "all is there", |n| {
@@ -1629,6 +2010,167 @@ fn back_in_with_words() {
         val("words", get(&kit, "words").unwrap()),
         val("server", get(&kit, "server").unwrap()),
     ];
+    (one, two, words)
+}
+
+/// What the new device sees of the backups of another one
+fn source(new: &Node, of: &str) -> Option<String> {
+    let (_, props) = new.service.shown.get(&format!("source-{of}"))?;
+    get(props, "reading").map(str::to_owned)
+}
+
+#[test]
+fn reading_backups_after_losing_everything() {
+    let home = Home::new();
+    let (mut one, mut two, words) = two_with_a_kit(&home);
+    serve(&mut one, "store", &["store"]);
+    let choice = |device: &str, days: &str| [val("device", device), val("days", days)];
+    let holder = one.id();
+    let recovery = |node: &Node| {
+        let (_, props) = &node.service.shown[&holder];
+        get(props, "backup-recovery").map(str::to_owned)
+    };
+    until(&mut [&mut one, &mut two], "it is known there", |n| {
+        recovery(n[1]).as_deref() == Some("never")
+    });
+    // Whoever has to ask there for everything else can't change this either.
+    let seq = two.ask("backup-recovery", &choice(&holder, "0"));
+    assert_eq!(two.error("backup-recovery", seq).as_deref(), Some("denied"));
+    let who = one.service.who_is(&two.key()).unwrap();
+    one.service.backup_recovery_wanted(&who, Some(0));
+    assert_eq!(one.service.kept.backup_recovery, None);
+    let seq = one.ask("backup-recovery", &choice(&holder, "4"));
+    assert_eq!(one.error("backup-recovery", seq).as_deref(), Some("wrong"));
+    one.ask("backup-recovery", &choice(&holder, "3"));
+    assert_eq!(one.service.kept.backup_recovery, None, "no password yet");
+    one.allow();
+    until(&mut [&mut one, &mut two], "it was changed", |n| {
+        recovery(n[1]).as_deref() == Some("3")
+    });
+
+    let mut new = home.node("New");
+    new.ask("recover", &words);
+    until(&mut [&mut one, &mut two, &mut new], "it is there", |n| {
+        source(n[2], &holder).as_deref() == Some("possible")
+            && source(n[2], &n[1].id()).as_deref() == Some("never")
+    });
+    let error = |new: &mut Node, feature: &str, service: &str| {
+        let seq = new.ask("pass", &pass_props(&holder, feature, service));
+        new.error("pass", seq)
+    };
+    assert_eq!(error(&mut new, "store", "store").as_deref(), Some("denied"));
+    // Nothing begins by itself.
+    assert!(one.service.kept.reading.is_none());
+
+    let wants = |n: &Node| n.question(|a| matches!(a, About::Reading(_)));
+    let seq = new.ask("read-backups", &[val("device", &*holder)]);
+    assert_eq!(new.error("read-backups", seq), None);
+    until(&mut [&mut one, &mut two, &mut new], "all know it", |n| {
+        source(n[2], &holder).as_deref() == Some("waiting")
+            && wants(n[0]).is_some()
+            && wants(n[1]).is_some()
+    });
+    assert!(!one.service.may_read_backups(&new.key()));
+
+    // It asks again, someone chooses less, and the power goes away: none of it makes it shorter.
+    one.service.kept.reading.as_mut().unwrap().waited = 1000;
+    one.service.dirty.kept = true;
+    new.ask("read-backups", &[val("device", &*holder)]);
+    one.ask("backup-recovery", &choice(&holder, "0"));
+    one.allow();
+    until(&mut [&mut one, &mut two, &mut new], "it was chosen", |n| {
+        n[0].service.kept.backup_recovery == Some(0)
+    });
+    let mut one = one.restart();
+    let reading = one.service.kept.reading.clone().unwrap();
+    assert!((1000..1100).contains(&reading.waited) && reading.days == 3);
+    serve(&mut one, "store", &["store"]);
+    until(&mut [&mut one, &mut two, &mut new], "it waits", |n| {
+        n[0].sees(n[2]) && n[2].sees(n[0]) && n[0].sees(n[1])
+    });
+    assert!(!one.service.may_read_backups(&new.key()));
+    assert_eq!(error(&mut new, "store", "store").as_deref(), Some("denied"));
+
+    one.service.kept.reading.as_mut().unwrap().waited = 3 * 86_400 - 1;
+    until(&mut [&mut one, &mut two, &mut new], "it is over", |n| {
+        source(n[2], &holder).as_deref() == Some("ready")
+    });
+    for (feature, service) in [("shell", "store"), ("store", "files"), ("sync", "sync")] {
+        let error = error(&mut new, feature, service);
+        assert_eq!(error.as_deref(), Some("denied"), "{feature}");
+    }
+    let opened = open(&mut new, &holder, "store", "store");
+    let mut stream = None;
+    until(&mut [&mut one, &mut two, &mut new], "it is open", |_| {
+        stream = take(&opened);
+        stream.is_some()
+    });
+    let mut stream = stream.unwrap().unwrap();
+    assert!(!stream.peer().own && stream.peer().group == "recovered");
+    read_hello(&mut stream);
+    // It is still nobody for everything else.
+    assert!(one.service.who_is(&new.key()).is_none());
+
+    // Any of the others can end it, also then.
+    let number = wants(&two).unwrap();
+    two.press(number, "no", "");
+    until(&mut [&mut one, &mut two, &mut new], "it was refused", |n| {
+        source(n[2], &holder).as_deref() == Some("refused")
+    });
+    let end = std::io::Read::read(&mut stream, &mut [0; 1]);
+    assert!(end.is_err() || matches!(end, Ok(0)));
+    assert!(wants(&one).is_none() && !one.service.may_read_backups(&new.key()));
+    // And that doesn't end with another choice.
+    one.ask("backup-recovery", &choice(&holder, "never"));
+    one.ask("backup-recovery", &choice(&holder, "0"));
+    one.allow();
+    until(&mut [&mut one, &mut two, &mut new], "it was chosen", |n| {
+        n[0].service.kept.backup_recovery == Some(0)
+    });
+    new.ask("read-backups", &[val("device", &*holder)]);
+    // There is nothing that says that it was heard, so they get some time.
+    let mut steps = 0;
+    until(&mut [&mut one, &mut two, &mut new], "it is heard", |_| {
+        steps += 1;
+        steps > 100
+    });
+    assert!(!one.service.may_read_backups(&new.key()));
+    assert_eq!(source(&new, &holder).as_deref(), Some("refused"));
+}
+
+#[test]
+fn it_wasnt_them_who_wants_to_read() {
+    let home = Home::new();
+    let (mut one, mut two, words) = two_with_a_kit(&home);
+    serve(&mut one, "store", &["store"]);
+    one.ask("backup-recovery", &[val("days", "0")]);
+    one.allow();
+    let mut new = home.node("New");
+    until(&mut [&mut one, &mut two], "it was chosen", |n| {
+        n[0].service.kept.backup_recovery == Some(0)
+    });
+    new.ask("recover", &words);
+    let holder = one.id();
+    until(&mut [&mut one, &mut two, &mut new], "it is there", |n| {
+        source(n[2], &holder).is_some() && asks_to_rejoin(n[1]).is_some()
+    });
+    new.ask("read-backups", &[val("device", &*holder)]);
+    until(&mut [&mut one, &mut two, &mut new], "it can read", |n| {
+        n[0].service.may_read_backups(&n[2].key())
+    });
+    // Another device says that nobody of us has recovered the account.
+    let number = asks_to_rejoin(&two).unwrap();
+    two.press(number, "no", "");
+    until(&mut [&mut one, &mut two, &mut new], "it can’t", |n| {
+        !n[0].service.may_read_backups(&n[2].key())
+            && n[0].service.kept.reading.as_ref().unwrap().is_refused
+    });
+}
+
+#[test]
+fn back_in_with_words() {
+    let home = Home::new();
+    let (mut one, mut two, words) = two_with_a_kit(&home);
 
     let mut new = home.node("New");
     let seq = new.ask("recover", &words);
@@ -1649,16 +2191,18 @@ fn back_in_with_words() {
     }
 
     // One of them agrees, on both sides.
-    let number = asks_to_rejoin(&one).unwrap();
-    one.press(number, "yes", "");
+    let props = [val("device", new.id()), val("allow", "screen")];
+    let seq = one.ask("confirm-device", &props);
+    assert_eq!(one.error("confirm-device", seq), None);
     one.allow();
+    let is_allowed = |n: &Node| !n.service.kept.allowed.is_empty();
     let returns = |n: &Node| n.question(|a| matches!(a, About::Return(_)));
     until(
         &mut [&mut one, &mut two, &mut new],
         "it wants to rejoin",
         |n| returns(n[2]).is_some(),
     );
-    assert!(new.service.by_id(&one.service.me()).is_none());
+    assert!(new.service.by_id(&one.service.me()).is_none() && !is_allowed(&one));
     let number = returns(&new).unwrap();
     new.press(number, "yes", "");
     until(
@@ -1675,6 +2219,8 @@ fn back_in_with_words() {
         one.service.kept.confirmed.has(&new.service.me())
             && new.service.kept.confirmed.has(&one.service.me())
     );
+
+    assert!(is_allowed(&one));
 
     // The other one doesn't.
     let number = asks_to_rejoin(&two).unwrap();
@@ -1815,6 +2361,55 @@ fn someone_else_wants_to_get_in() {
     assert!(matches!(&reply, Ok(api::Reply::Refused { .. })));
     new.service.server_piece(reply);
     assert!(new.service.kept.back.is_none() && !new.service.is_ready());
+}
+
+#[test]
+fn how_long_recovering_takes() {
+    let home = Home::new();
+    let (mut one, mut two) = (home.account("Laptop", "Ana"), home.node("Phone"));
+    let shown = |node: &Node, name: &str| {
+        let account = &node.service.shown["account"].1;
+        get(account, name).map(str::to_owned)
+    };
+    assert_eq!(shown(&one, "recovery-wait").as_deref(), Some("3"));
+    pair(&mut one, &mut two, "device");
+    until(&mut [&mut one, &mut two], "all is there", |n| {
+        n.iter().all(|n| n.is_settled())
+    });
+    let change = |one: &mut Node, two: &mut Node, days: &str| {
+        let seq = one.ask("recovery-wait", &[val("days", days)]);
+        assert!(one.answer("recovery-wait", seq).is_none(), "no password");
+        one.allow();
+        until(&mut [&mut *one, two], "it is changed", |n| {
+            n[0].answer("recovery-wait", seq).is_some()
+        });
+        one.answer("recovery-wait", seq).unwrap()
+    };
+    let answer = change(&mut one, &mut two, "7");
+    assert_eq!(get(&answer, "recovery-wait"), Some("7"));
+    until(&mut [&mut one, &mut two], "the other one hears it", |n| {
+        shown(n[1], "recovery-wait").as_deref() == Some("7")
+            && n[1].said.contains("“Laptop” changed how long")
+    });
+    assert!(!one.said.contains("changed how long"));
+    // Less only counts later, and the answer says when.
+    let answer = change(&mut two, &mut one, "0");
+    assert_eq!(get(&answer, "recovery-wait"), Some("7"));
+    assert_eq!(get(&answer, "recovery-wait-next"), Some("0"));
+    let from: u64 = get(&answer, "recovery-wait-from").unwrap().parse().unwrap();
+    assert!(from.abs_diff(super::now() + 7 * 86_400) < 60);
+    let seq = one.ask("recovery-wait", &[val("days", "5")]);
+    assert_eq!(one.error("recovery-wait", seq).as_deref(), Some("wrong"));
+
+    // An older server doesn't say anything about it, and nobody is told that it is something else than it is.
+    one.service.take_patience(None);
+    let seq = one.ask("recovery-wait", &[val("days", "0")]);
+    let answer = one.answer("recovery-wait", seq).unwrap();
+    assert_eq!(get(&answer, "error"), Some("version"));
+    assert_eq!(get(&answer, "days"), Some("3"));
+    let account = &one.service.shown["account"].1;
+    assert_eq!(get(account, "recovery-wait"), Some("3"));
+    assert!(byo_kit::props::has(account, "recovery-wait-fixed"));
 }
 
 #[test]
@@ -2075,6 +2670,7 @@ fn help_with_a_code() {
     until(&mut [&mut one], "it has an address", |n| {
         !n[0].service.here.addresses.is_empty()
     });
+    // Control isn't given for this, even if a program says so.
     let seq = one.ask("get-help", &[val("way", "code"), val("control", "true")]);
     let answer = one.answer("get-help", seq).unwrap();
     let code = get(&answer, "code").unwrap().to_owned();
@@ -2102,7 +2698,42 @@ fn help_with_a_code() {
 
     // Nobody is asked again for the screen.
     let device = one.id();
+    let is_controlled = |node: &Node| {
+        let all = shown_of(node, "help-session");
+        byo_kit::props::has(all[0].1, "control")
+    };
+    let opened = open(&mut two, &device, "screen", "test");
+    let mut result = None;
+    until(&mut [&mut one, &mut two], "they see it", |_| {
+        result = take(&opened);
+        result.is_some()
+    });
+    let mut screen = result.unwrap().unwrap();
+    read_hello(&mut screen);
+    let is_stream = |a: &About| matches!(a, About::Stream(_));
+    assert!(one.question(is_stream).is_none() && !is_controlled(&one));
+
+    // They can only control it once someone has agreed to that, too.
     let opened = open(&mut two, &device, "control", "test");
+    until(
+        &mut [&mut one, &mut two],
+        "that is a second question",
+        |n| n[0].question(is_stream).is_some(),
+    );
+    assert!(take(&opened).is_none() && !is_controlled(&one));
+    let number = one.question(is_stream).unwrap();
+    assert_eq!(one.decide(number, "deny"), None);
+    until(&mut [&mut one, &mut two], "it is refused", |_| {
+        take(&opened).is_some_and(|r| r.is_err())
+    });
+    assert!(!is_controlled(&one));
+    let opened = open(&mut two, &device, "control", "test");
+    until(&mut [&mut one, &mut two], "someone is asked again", |n| {
+        n[0].question(is_stream).is_some()
+    });
+    let number = one.question(is_stream).unwrap();
+    assert_eq!(one.decide(number, "once"), None);
+    assert!(is_controlled(&one));
     let mut result = None;
     until(&mut [&mut one, &mut two], "they can control it", |_| {
         result = take(&opened);

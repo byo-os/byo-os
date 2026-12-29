@@ -153,8 +153,8 @@ rules = [
   "deny  observe remote,remote-computer,remote-app",
   "deny  ask     remote,remote-computer,remote-app?*",
   # Own devices, other people, what they may do here, and screens that go to other devices or come from them
-  "deny  make    link,mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation",
-  "deny  observe mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation",
+  "deny  make    link,mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation,backup-source",
+  "deny  observe mail-item,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,screen-host,incoming-screen,elevation,backup-source",
   "deny  ask     link-account,linked-device,linked-person,linked-group,link?*",
   "deny  ask     screen-host?*",
   # What goes to other devices, and which folders they get. Whoever asks for it could give them any file.
@@ -439,7 +439,7 @@ rules = ["allow ask *?pass,serve,grants to devices", "allow observe linked-devic
 # `byo-devices` itself
 [profile.device-links]
 rules = [
-  "allow make    link,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,elevation,mail-item",
+  "allow make    link,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,elevation,mail-item,backup-source",
   # What other devices want is asked like what apps want.
   "allow make    permission-question",
   "allow observe network",
@@ -471,15 +471,16 @@ rules = ["allow observe transfers,transfer,web-link,folders,shared-folder", "all
 [profile.backup]
 rules = [
   "allow make    backup,backup-place,backup-rule,backup-offer",
-  "allow observe link-account,linked-device,linked-person,network",
+  "allow observe link-account,linked-device,linked-person,network,backup-source",
   "allow ask     *?pass,serve,seal,unseal to devices",
 ]
 
 # Shows backups, restores files, and sees the password
 [profile.backups]
 rules = [
-  "allow observe backup,backup-place,backup-rule,backup-offer,linked-device,linked-person",
+  "allow observe backup,backup-place,backup-rule,backup-offer,linked-device,linked-person,backup-source",
   "allow ask     backup?*",
+  "allow ask     link?backup-recovery,read-backups,refuse-reading",
 ]
 
 # What another device of the same person may do here, with one profile for each thing that people allow it. Only
@@ -878,7 +879,7 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings"]
+profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings", "devices", "people", "shared-folders"]
 
 # What other devices make here. Without a profile for its feature, one of them can do nothing at all.
 [[match]]

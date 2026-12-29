@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo_drops::store::{Limits, Refusal, Store as Drops, Wish};
-use byo_link::account::Log;
+use byo_link::account::{Log, What};
 use byo_link::keys::DeviceKeys;
 use byo_link::password::Stretching;
 use byo_link::pieces::Piece;
@@ -15,7 +15,7 @@ use byo_link::prekeys::PreKeys;
 use byo_link::{AccountId, OpHash, TransportId, recover};
 use tokio::sync::Notify;
 
-use crate::api::{self, Recovering, Reply, Request, Waiting, refusals};
+use crate::api::{self, PatienceChanged, Recovering, Reply, Request, Waiting, refusals};
 use crate::email;
 use crate::settings::{Accounts, Settings};
 use crate::store::{Asked, Code, Password, Store};
@@ -43,7 +43,7 @@ const PASSWORDS: i64 = 10;
 const CODE: i64 = 15 * 60;
 const CODES: i64 = 5;
 const EMAILS: u32 = 5;
-/// If one of the devices was there in this time, they get a day to say no.
+/// If one of the devices was there in this time, they can say no also to someone with the password.
 const THERE: i64 = 30 * 86_400;
 const DAY: i64 = 86_400;
 /// Counters are forgotten if there are more.
@@ -384,6 +384,11 @@ impl Answers {
                     Reply::Done
                 }
             },
+            Request::Patience { days } => match need() {
+                Err(()) => no(refusals::DENIED),
+                Ok(_) if !api::WAITS.contains(&days) => no(refusals::INVALID),
+                Ok(account) => return self.set_patience(from, &account, days, now),
+            },
             Request::Delete => match need() {
                 Err(()) => no(refusals::DENIED),
                 Ok(account) => {
@@ -565,8 +570,8 @@ impl Answers {
             store.seen(own, now).map_err(say)?;
         }
         let messages = store.fetch(from, FETCHED).map_err(say)?;
-        let asking = match own {
-            Some(own) => store.asking(&own).map_err(say)?,
+        let asking = match &own {
+            Some(own) => store.asking(own).map_err(say)?,
             None => None,
         };
         let asking = asking.filter(|a| a.refused.is_none() && now < a.until);
@@ -578,10 +583,12 @@ impl Answers {
         let set = store.prekeys(from).map_err(say)?;
         let set = set.and_then(|s| PreKeys::read(&s).ok());
         let keys = set.map(|s| u32::try_from(s.ids().len()).unwrap_or(u32::MAX));
+        let patience = own.map(|own| store.patience(&own, now)).transpose();
         let reply = Reply::Messages {
             messages,
             recovering,
             keys,
+            patience: patience.map_err(say)?,
         };
         Ok((reply, is_new))
     }
@@ -632,6 +639,39 @@ impl Answers {
         for device in devices {
             self.wake(&device);
         }
+    }
+
+    /// Someone wants the devices to have more or less time to say no.
+    fn set_patience(&self, from: &TransportId, account: &AccountId, days: u8, now: i64) -> Done {
+        let store = lock(&self.store);
+        let log = store.log(account).map_err(say)?;
+        let log = Log::read(account, &log.ok_or("the account is gone")?).map_err(say)?;
+        let is_shared = log.state().by_transport(from).is_none_or(|d| d.shared);
+        // Whoever has just got back in could be anyone, until one of the other devices agrees or nobody has minded for a long time.
+        let longest = i64::from(api::WAITS.into_iter().max().unwrap_or_default()) * DAY;
+        let is_old = now.saturating_sub(store.era_since(account).map_err(say)?) >= longest;
+        if is_shared || !(is_vouched_for(&log) || is_old) {
+            return Ok(no(refusals::DENIED));
+        }
+        let old = store.patience(account, now).map_err(say)?;
+        let patience = old.change(days, u64::try_from(now).unwrap_or(0));
+        if patience != old {
+            store.set_patience(account, &patience).map_err(say)?;
+            let news = PatienceChanged {
+                patience,
+                by: *from,
+            };
+            let message = serde_json::to_vec(&news).map_err(say)?;
+            let own = self.keys.transport.id();
+            for device in store.devices_of(account).map_err(say)? {
+                if device != *from {
+                    store.send(&own, &device, &message, now).map_err(say)?;
+                }
+            }
+        }
+        drop(store);
+        self.wake_all(account);
+        Ok(Reply::Patience { patience })
     }
 
     fn ask(&self, from: &TransportId, account: &AccountId, message: &[u8], now: i64) -> Done {
@@ -892,7 +932,10 @@ impl Answers {
             return Ok(no(refusals::WRONG));
         }
         let was_there = now - store.last_seen(&account).map_err(say)? < THERE;
-        let until = if was_there { now + DAY } else { now };
+        let days = store.patience(&account, now).map_err(say)?.days;
+        // Otherwise, nobody could say no.
+        let wait = if was_there { i64::from(days) * DAY } else { 0 };
+        let until = now + wait;
         let who = recover::asked(&code.message).map_err(say)?;
         let name = byo_link::plain_name(&who.device().name);
         if !store
@@ -905,6 +948,21 @@ impl Answers {
         self.wake_all(&account);
         self.ask(from, &account, &code.message, now)
     }
+}
+
+/// Whether nobody has got back in to the account, or a device from before that is in it again, where someone had to agree
+fn is_vouched_for(log: &Log) -> bool {
+    let state = log.state();
+    let begun = log
+        .history()
+        .into_iter()
+        .filter(|e| matches!(e.what, What::Created | What::Recovered(_)) && e.hash != state.era);
+    let before: Vec<OpHash> = begun.map(|e| e.hash).collect();
+    let is_there = |era: &OpHash| {
+        let devices = log.state_in(era).map(|s| &s.devices);
+        devices.is_some_and(|d| d.keys().any(|id| state.devices.contains_key(id)))
+    };
+    before.is_empty() || before.iter().any(is_there)
 }
 
 /// Whoever gets back in with the recovery key has the account from then on. An old key counts for nothing, and if it was used
@@ -966,6 +1024,7 @@ mod tests {
     use byo_link::keys::RecoveryKey;
 
     use super::*;
+    use crate::api::{Patience, Shorter};
 
     fn settings(accounts: &str) -> Settings {
         let text = format!(
@@ -1293,8 +1352,7 @@ mod tests {
             code: code.into(),
         };
         assert_eq!(server.ask_as(&you, enter("wrong")), no(refusals::WRONG));
-        let day = u64::try_from(DAY).unwrap();
-        // A device was there, so it has a day to say no.
+        // A device was there, so it can say no for as long as someone has chosen.
         server.ask_as(
             &me,
             Request::Fetch {
@@ -1304,7 +1362,9 @@ mod tests {
         );
         assert_eq!(
             server.answer(&you, None, enter(&code), 10),
-            Reply::Wait { until: day + 10 }
+            Reply::Wait {
+                until: 3 * 86_400 + 10
+            }
         );
         assert_eq!(
             server.answer(&you, None, enter(&code), 10),
@@ -1314,16 +1374,17 @@ mod tests {
             account: log.account(),
             message: message.clone(),
         };
-        let Reply::Piece { sealed, .. } = server.answer(&you, None, again.clone(), DAY + 10) else {
+        let Reply::Piece { sealed, .. } = server.answer(&you, None, again.clone(), 3 * DAY + 10)
+        else {
             panic!("no piece");
         };
         assert_eq!(sealed, [1, 2, 3]);
         assert_eq!(
-            server.answer(&me, None, Request::Refuse, DAY + 20),
+            server.answer(&me, None, Request::Refuse, 3 * DAY + 20),
             Reply::Done
         );
         assert_eq!(
-            server.answer(&you, None, again, DAY + 30),
+            server.answer(&you, None, again, 3 * DAY + 30),
             no(refusals::DENIED)
         );
         // After ten wrong ones, the right one doesn't help either.
@@ -1331,6 +1392,126 @@ mod tests {
             assert_eq!(server.ask_as(&you, sign_in("ana", 1)), no(refusals::WRONG));
         }
         assert_eq!(server.ask_as(&you, sign_in("ana", 7)), no(refusals::WRONG));
+    }
+
+    #[test]
+    fn how_long_to_wait() {
+        let server = answers("open");
+        let (keys, mut log) = account();
+        let phone = DeviceKeys::generate();
+        let tv = DeviceKeys::generate();
+        let info = Info {
+            name: "Other".into(),
+            kind: "phone".into(),
+            system: "Linux".into(),
+        };
+        for (new, is_shared) in [(&phone, false), (&tv, true)] {
+            let (account, era) = (log.account(), log.state().era);
+            let certificate = Certificate::new(new, &info, &account, &era).unwrap();
+            log.add(&keys, &certificate, is_shared).unwrap();
+        }
+        let (me, you) = (keys.transport.id(), phone.transport.id());
+        assert_eq!(server.ask_as(&me, put(&log, "")), Reply::Done);
+        let set = |who: &TransportId, days, now| {
+            server.answer(who, None, Request::Patience { days }, now)
+        };
+        let fetch = |who: &TransportId, now| {
+            let request = Request::Fetch {
+                wait: 0,
+                knows: None,
+            };
+            match server.answer(who, None, request, now) {
+                Reply::Messages {
+                    messages, patience, ..
+                } => (messages, patience),
+                other => panic!("{other:?}"),
+            }
+        };
+        assert_eq!(set(&TransportId([5; 32]), 7, 0), no(refusals::DENIED));
+        assert_eq!(set(&tv.transport.id(), 7, 0), no(refusals::DENIED));
+        assert_eq!(set(&me, 2, 0), no(refusals::INVALID));
+        assert_eq!(fetch(&you, 0), (Vec::new(), Some(Patience::default())));
+
+        // Longer counts at once, and the others hear who it was.
+        let week = Patience {
+            days: 7,
+            next: None,
+        };
+        assert_eq!(set(&me, 7, 0), Reply::Patience { patience: week });
+        let (messages, patience) = fetch(&you, 0);
+        assert_eq!(patience, Some(week));
+        assert_eq!(messages[0].from, server.keys.transport.id());
+        let news: PatienceChanged = serde_json::from_slice(&messages[0].data).unwrap();
+        assert_eq!((news.patience, news.by), (week, me));
+        assert!(fetch(&me, 0).0.is_empty());
+
+        // Shorter only counts after a week, and asking again doesn't change that.
+        let shorter = Patience {
+            days: 7,
+            next: Some(Shorter {
+                days: 0,
+                from: 7 * 86_400,
+            }),
+        };
+        for now in [0, DAY] {
+            assert_eq!(set(&me, 0, now), Reply::Patience { patience: shorter });
+        }
+        assert_eq!(fetch(&you, 7 * DAY - 1).1, Some(shorter));
+        assert_eq!(fetch(&you, 7 * DAY).1.map(|p| p.days), Some(0));
+        // Any other device can take it back before that.
+        assert_eq!(set(&you, 7, 2 * DAY), Reply::Patience { patience: week });
+        assert_eq!(fetch(&me, 30 * DAY).1, Some(week));
+    }
+
+    #[test]
+    fn whoever_got_back_in_cant_change_that() {
+        let (first, second) = (RecoveryKey::generate(), RecoveryKey::generate());
+        let (old, new) = (DeviceKeys::generate(), DeviceKeys::generate());
+        let info = Info {
+            name: "Laptop".into(),
+            kind: "laptop".into(),
+            system: "Linux".into(),
+        };
+        let mut log = Log::create(&old, &info, &first, "Ana", 1).unwrap();
+        let server = answers("open");
+        let set = |who: &DeviceKeys, days, now| {
+            let request = Request::Patience { days };
+            server.answer(&who.transport.id(), None, request, now)
+        };
+        assert_eq!(
+            server.ask_as(&old.transport.id(), put(&log, "")),
+            Reply::Done
+        );
+        assert!(matches!(set(&old, 0, 0), Reply::Patience { .. }));
+
+        log.recover(&first, &second, &new, &info, 5).unwrap();
+        let now = DAY;
+        let request = put(&log, "");
+        assert_eq!(
+            server.answer(&new.transport.id(), None, request, now),
+            Reply::Done
+        );
+        assert_eq!(set(&new, 14, now), no(refusals::DENIED));
+        assert_eq!(set(&old, 14, now), no(refusals::DENIED));
+        // What didn't count yet is gone.
+        let patience = lock(&server.store).patience(&log.account(), 30 * DAY);
+        assert_eq!(patience.unwrap(), Patience::default());
+
+        // After two weeks without a no from anywhere, it is just theirs.
+        assert_eq!(set(&new, 7, now + 14 * DAY - 1), no(refusals::DENIED));
+        let later = set(&new, 7, now + 14 * DAY);
+        assert!(matches!(later, Reply::Patience { .. }));
+        // Or once a device from before is with it again.
+        let era = log.state().era;
+        let agreed = log.rejoin(&old, &info, &era).unwrap();
+        log.add(&new, &agreed, false).unwrap();
+        assert!(is_vouched_for(&log));
+        let request = put(&log, "");
+        assert_eq!(
+            server.answer(&new.transport.id(), None, request, now),
+            Reply::Done
+        );
+        assert!(matches!(set(&new, 7, now), Reply::Patience { .. }));
     }
 
     #[test]

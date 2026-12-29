@@ -7,7 +7,7 @@ use byo_link::keys::DeviceKeys;
 use byo_link::{AccountId, BoxId, TransportId};
 use rusqlite::{Connection, OptionalExtension, Result, Row, params};
 
-use crate::api::Message;
+use crate::api::{Message, Patience, Shorter};
 
 /// How long messages wait
 pub const KEPT: i64 = 30 * 86_400;
@@ -18,8 +18,7 @@ const FROM_ONE: i64 = 2_000;
 const BYTES_FROM_ONE: i64 = 16 << 20;
 /// How many devices of others an account can bring
 pub const GUESTS: usize = 2_000;
-/// How long the devices of an account have to say no
-pub const PATIENCE: i64 = 3 * 86_400;
+const DAY: i64 = 86_400;
 /// How long nobody can ask again after a no
 const AFTER_NO: i64 = 14 * 86_400;
 /// How long the piece can be fetched
@@ -51,6 +50,16 @@ CREATE TABLE IF NOT EXISTS former (key BLOB NOT NULL, account BLOB NOT NULL, PRI
 CREATE TABLE IF NOT EXISTS gone (account BLOB PRIMARY KEY, time INTEGER NOT NULL) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS nobody (name TEXT PRIMARY KEY, how TEXT NOT NULL, time INTEGER NOT NULL) WITHOUT ROWID;
 ";
+
+/// What later versions have added to `account`: how many days its devices have to say no, a shorter time that doesn't count yet and from when
+/// it does, the era that the account is in, and since when.
+const ADDED: [(&str, &str); 5] = [
+    ("wait", "INTEGER NOT NULL DEFAULT 3"),
+    ("next_wait", "INTEGER"),
+    ("next_from", "INTEGER"),
+    ("era", "BLOB"),
+    ("era_since", "INTEGER NOT NULL DEFAULT 0"),
+];
 
 pub struct Store(Connection);
 
@@ -126,6 +135,12 @@ impl Store {
         db.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))?;
         db.execute_batch("PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON;")?;
         db.execute_batch(TABLES)?;
+        for (name, kind) in ADDED {
+            let sql = "SELECT EXISTS (SELECT 1 FROM pragma_table_info('account') WHERE name = ?1)";
+            if !db.query_row(sql, [name], |r| r.get::<_, bool>(0))? {
+                db.execute_batch(&format!("ALTER TABLE account ADD COLUMN {name} {kind}"))?;
+            }
+        }
         Ok(Self(db))
     }
 
@@ -186,9 +201,12 @@ impl Store {
         let recovery = state.recovery.box_key.id();
         let transaction = self.0.transaction()?;
         transaction.execute(
-            "INSERT INTO account (id, log, recovery, changed) VALUES (?1, ?2, ?3, ?4)
-             ON CONFLICT (id) DO UPDATE SET log = ?2, recovery = ?3, changed = ?4",
-            params![account.0, log.to_bytes(), recovery.0, now],
+            // What someone has chosen before others have lost everything doesn't begin to count after that.
+            "INSERT INTO account (id, log, recovery, changed, era, era_since) VALUES (?1, ?2, ?3, ?4, ?5, ?4)
+             ON CONFLICT (id) DO UPDATE SET log = ?2, recovery = ?3, changed = ?4, era = ?5,
+                 era_since = CASE WHEN era IS NULL OR era = ?5 THEN era_since ELSE ?4 END,
+                 next_wait = CASE WHEN era IS NULL OR era = ?5 THEN next_wait END",
+            params![account.0, log.to_bytes(), recovery.0, now, state.era.0],
         )?;
         transaction.execute("DELETE FROM device WHERE account = ?1", [account.0])?;
         for device in state.devices.values() {
@@ -209,6 +227,12 @@ impl Store {
             )?;
         }
         transaction.commit()
+    }
+
+    /// Since when the account is in its era, or 0 if that was before the server knew
+    pub fn era_since(&self, account: &AccountId) -> Result<i64> {
+        let sql = "SELECT era_since FROM account WHERE id = ?1";
+        self.0.query_row(sql, [account.0], |r| r.get(0))
     }
 
     /// Whether this device was removed from the account
@@ -495,6 +519,33 @@ impl Store {
 
     // -- Getting back in ------------------------------------------------------------------------------------
 
+    /// How long the devices of an account have to say no
+    pub fn patience(&self, account: &AccountId, now: i64) -> Result<Patience> {
+        let sql = "SELECT wait, next_wait, next_from FROM account WHERE id = ?1";
+        let read = |r: &Row| {
+            let next = r.get::<_, Option<u8>>(1)?.zip(r.get::<_, Option<i64>>(2)?);
+            Ok(Patience {
+                days: r.get(0)?,
+                next: next.map(|(days, from)| Shorter {
+                    days,
+                    from: u64::try_from(from).unwrap_or(0),
+                }),
+            })
+        };
+        let kept = self.0.query_row(sql, [account.0], read).optional()?;
+        let now = u64::try_from(now).unwrap_or(0);
+        Ok(kept.unwrap_or_default().at(now))
+    }
+
+    pub fn set_patience(&self, account: &AccountId, new: &Patience) -> Result<()> {
+        let next = new.next.map(|n| n.days);
+        let from = new.next.map(|n| i64::try_from(n.from).unwrap_or(i64::MAX));
+        let sql = "UPDATE account SET wait = ?2, next_wait = ?3, next_from = ?4 WHERE id = ?1";
+        self.0
+            .execute(sql, params![account.0, new.days, next, from])
+            .map(drop)
+    }
+
     pub fn set_piece(&self, account: &AccountId, sealed: Option<&[u8]>) -> Result<()> {
         let sql = "UPDATE account SET piece = ?2 WHERE id = ?1";
         self.0.execute(sql, params![account.0, sealed]).map(drop)
@@ -546,9 +597,13 @@ impl Store {
                 _ => {}
             }
         }
-        let until = now + PATIENCE;
+        // What has begun keeps this, whatever someone chooses later.
+        let until = now + i64::from(self.patience(account, now)?.days) * DAY;
         self.begin(account, asker, message, name, until, false)?;
-        Ok(Asked::Wait(until))
+        Ok(match until > now {
+            true => Asked::Wait(until),
+            false => Asked::Ready,
+        })
     }
 
     /// Someone had the password and the code. This also counts if somebody else has asked for the piece, as that only takes
@@ -615,8 +670,6 @@ impl Store {
 mod tests {
     use super::*;
 
-    const DAY: i64 = 86_400;
-
     fn id(n: u8) -> TransportId {
         TransportId([n; 32])
     }
@@ -667,6 +720,33 @@ mod tests {
         assert_eq!(ask(2, 19 * DAY), Asked::Wait(22 * DAY));
         // It is over some time after that.
         assert_eq!(ask(1, 40 * DAY), Asked::Wait(43 * DAY));
+    }
+
+    #[test]
+    fn a_file_of_an_older_version() {
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch(TABLES).unwrap();
+        db.execute(
+            "INSERT INTO account (id, log, recovery, changed) VALUES (?1, x'00', x'00', 5)",
+            [[7u8; 32]],
+        )
+        .unwrap();
+        let store = Store::set_up(db).unwrap();
+        let account = AccountId([7; 32]);
+        assert_eq!(store.patience(&account, 10).unwrap(), Patience::default());
+        assert_eq!(store.era_since(&account).unwrap(), 0);
+        let shorter = Patience::default().change(0, 10);
+        store.set_patience(&account, &shorter).unwrap();
+        assert_eq!(store.patience(&account, 10).unwrap(), shorter);
+
+        // What begins before the shorter time counts keeps the longer one.
+        let ask = |now| store.ask(&account, &id(1), b"1", "New", now).unwrap();
+        assert_eq!(ask(DAY), Asked::Wait(4 * DAY));
+        assert_eq!(store.patience(&account, 3 * DAY + 10).unwrap().days, 0);
+        assert_eq!(ask(3 * DAY + 20), Asked::Wait(4 * DAY));
+        assert_eq!(ask(4 * DAY), Asked::Ready);
+        // After that, there is no waiting anymore.
+        assert_eq!(ask(40 * DAY), Asked::Ready);
     }
 
     #[test]

@@ -7,14 +7,14 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::flag_if;
-use byo_kit::props::{get, has};
+use byo_kit::props::get;
 use byo_link::elevation::{By, Did, For, LONGEST, PATIENCE, Session};
 use byo_link::grants::{Answer, Feature, Who};
 use byo_link::people::PersonState;
 use byo_link::{AccountId, DeviceId, TransportId};
 
 use super::objects::All;
-use super::questions::About;
+use super::questions::{About, settings};
 use super::talk::Say;
 use super::{Service, now};
 use crate::clock;
@@ -51,6 +51,7 @@ struct Help {
     device: Option<(TransportId, DeviceId)>,
     /// We help them.
     is_giver: bool,
+    /// Someone here has agreed to that as well, once they wanted it.
     control: bool,
     /// The one who helps has heard that they can begin, or was told to.
     is_active: bool,
@@ -70,6 +71,12 @@ impl Help {
     fn is_with(&self, key: &TransportId) -> bool {
         self.device.is_some_and(|(k, _)| k == *key)
     }
+
+    /// They see this screen, and nobody was asked for more yet.
+    fn only_looks(&self, person: &AccountId, device: &DeviceId) -> bool {
+        let is_theirs = self.person == *person && self.device.is_some_and(|(_, d)| d == *device);
+        is_theirs && !self.is_giver && self.is_active && !self.control
+    }
 }
 
 impl Service {
@@ -80,7 +87,6 @@ impl Service {
         person: AccountId,
         device: Option<(TransportId, DeviceId)>,
         is_giver: bool,
-        control: bool,
     ) -> u64 {
         let session = self.manage.new_session();
         let time = Instant::now();
@@ -88,7 +94,7 @@ impl Service {
             person,
             device,
             is_giver,
-            control,
+            control: false,
             is_active: false,
             asked: BTreeSet::new(),
             session,
@@ -112,9 +118,8 @@ impl Service {
         if self.help.all.len() >= MOST {
             return self.fail(KIND, seq, "busy");
         }
-        let control = has(props, "control") && get(props, "control") != Some("false");
         if get(props, "way") == Some("code") {
-            return self.help_with_code(seq, control);
+            return self.help_with_code(seq);
         }
         let Some(person) = self.person(props).filter(|p| !self.is_own(p)) else {
             return self.fail(KIND, seq, "unknown");
@@ -131,14 +136,14 @@ impl Service {
         if there.is_empty() {
             return self.fail(KIND, seq, "offline");
         }
-        there.retain(|(_, who)| self.may_help(who, control));
+        there.retain(|(_, who)| self.may_help(who));
         there.truncate(MOST_ASKED);
         if there.is_empty() {
             return self.fail(KIND, seq, "not-allowed");
         }
-        let number = self.add_help(person, None, false, control);
+        let number = self.add_help(person, None, false);
         for (key, _) in there {
-            self.say(&key, &Say::WantHelp { number, control });
+            self.say(&key, &Say::WantHelp { number });
             if let Some(help) = self.help.all.get_mut(&number) {
                 help.asked.insert(key);
             }
@@ -147,16 +152,12 @@ impl Service {
     }
 
     /// What adults have decided counts here, too.
-    fn may_help(&self, who: &Who, control: bool) -> bool {
-        let is_blocked = |f| self.at_least(who, f) == Answer::Never;
-        !who.doubted
-            && !who.shared
-            && !is_blocked(Feature::Screen)
-            && !(control && is_blocked(Feature::Control))
+    fn may_help(&self, who: &Who) -> bool {
+        !who.doubted && !who.shared && self.at_least(who, Feature::Screen) != Answer::Never
     }
 
     /// Someone needs help.
-    fn help_wanted(&mut self, key: &TransportId, who: &Who, number: u64, control: bool) {
+    fn help_wanted(&mut self, key: &TransportId, who: &Who, number: u64) {
         let is_asked = |q: &super::questions::Question| match &q.about {
             About::Help { key: other, .. } => {
                 *other == *key || self.who_is(other).is_some_and(|w| w.person == who.person)
@@ -171,25 +172,15 @@ impl Service {
         if is_busy || self.help.all.len() >= MOST || who.doubted {
             return self.say(key, &Say::NoHelp { number });
         }
-        self.ask(About::Help {
-            key: *key,
-            number,
-            control,
-        });
+        self.ask(About::Help { key: *key, number });
     }
 
-    pub(super) fn answer_help(
-        &mut self,
-        key: &TransportId,
-        number: u64,
-        control: bool,
-        is_yes: bool,
-    ) {
+    pub(super) fn answer_help(&mut self, key: &TransportId, number: u64, is_yes: bool) {
         let who = self.who_is(key).filter(|_| is_yes);
         let Some(who) = who.filter(|_| self.help.all.len() < MOST) else {
             return self.say(key, &Say::NoHelp { number });
         };
-        self.add_help(who.person, Some((*key, who.device)), true, control);
+        self.add_help(who.person, Some((*key, who.device)), true);
         self.say(key, &Say::GiveHelp { number });
     }
 
@@ -208,12 +199,11 @@ impl Service {
         help.is_active = true;
         help.there = Instant::now();
         help.used = Instant::now();
-        let control = help.control;
         let asked = std::mem::take(&mut help.asked);
         for other in asked.iter().filter(|k| *k != key) {
             self.say(other, &Say::HelpOver);
         }
-        self.say(key, &Say::HelpReady { control });
+        self.say(key, &Say::HelpReady);
         self.dirty.shown = true;
         self.greet_all();
     }
@@ -232,10 +222,8 @@ impl Service {
     fn nobody_helps(&mut self, person: &AccountId) {
         let name = self.name_of_person(person);
         let name = name.unwrap_or_else(|| "Unknown".into());
-        self.notify(
-            &format!("“{name}” can’t help now"),
-            "You can ask someone else in Devices.",
-        );
+        let title = format!("“{name}” can’t help now");
+        self.notify_about(&settings("people"), &title, "You can ask someone else.");
     }
 
     /// Both have the same code, and someone who needs help has agreed. `is_new`: they only know each other for this.
@@ -244,9 +232,8 @@ impl Service {
         person: AccountId,
         device: (TransportId, DeviceId),
         is_giver: bool,
-        control: bool,
     ) {
-        let number = self.add_help(person, Some(device), is_giver, control);
+        let number = self.add_help(person, Some(device), is_giver);
         self.greet_all();
         if is_giver {
             return self.say(&device.0, &Say::GiveHelp { number });
@@ -279,9 +266,8 @@ impl Service {
     /// On each connection, as one may have been lost in between
     pub(super) fn greet_help(&self, key: &TransportId) {
         let is_it = |h: &&Help| !h.is_giver && h.is_active && h.is_with(key);
-        if let Some(help) = self.help.all.values().find(is_it) {
-            let control = help.control;
-            self.say(key, &Say::HelpReady { control });
+        if self.help.all.values().any(|h| is_it(&h)) {
+            self.say(key, &Say::HelpReady);
         }
     }
 
@@ -333,6 +319,27 @@ impl Service {
         is_helped || is_leaving || (is_seen && self.is_managed_by(who))
     }
 
+    /// Whoever helps only sees the screen at first. They can ask for more, once they need it, whatever they may do at other times.
+    pub(super) fn may_want_control(&self, who: &Who) -> bool {
+        !who.doubted
+            && !who.shared
+            && self
+                .help
+                .all
+                .values()
+                .any(|h| h.only_looks(&who.person, &who.device))
+    }
+
+    /// Someone here has agreed to that, until the help ends.
+    pub(super) fn control_given(&mut self, who: &Who) {
+        for help in self.help.all.values_mut() {
+            if help.only_looks(&who.person, &who.device) {
+                help.control = true;
+                self.dirty.shown = true;
+            }
+        }
+    }
+
     /// Only one at a time can press things with more rights, as all from elsewhere have the same seat.
     pub(super) fn is_held_by_other(&self, who: &Who) -> bool {
         let mut all = self.manage.elevations.iter();
@@ -356,7 +363,7 @@ impl Service {
             self.say(key, &Say::HelpOver);
         }
         if let Some(seq) = help.seq {
-            self.fail("request-elevation", seq, "lost");
+            self.fail("request-elevation", seq, "interrupted");
         }
         let ended = self.manage.elevations.closed(help.session);
         self.elevations_ended(ended.into_iter().collect());
@@ -583,10 +590,10 @@ impl Service {
 
     pub(super) fn help_said(&mut self, key: &TransportId, who: &Who, what: &Say) {
         match what {
-            Say::WantHelp { number, control } => self.help_wanted(key, who, *number, *control),
+            Say::WantHelp { number } => self.help_wanted(key, who, *number),
             Say::GiveHelp { number } => self.help_given(key, who, *number),
             Say::NoHelp { number } => self.help_refused(key, *number),
-            Say::HelpReady { .. } => self.help_ready(key),
+            Say::HelpReady => self.help_ready(key),
             Say::HelpOver => self.help_over(key),
             Say::WantAccess => self.access_wanted(key, who),
             Say::AccessGiven { error } => self.access_given(key, error.as_deref()),

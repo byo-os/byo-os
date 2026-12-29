@@ -1,15 +1,16 @@
-//! What only people can answer. All of it is in alerts that nobody from afar can press, see “Only people” in
-//! `PERMISSIONS.md`. What is about our own devices also asks for the password of this computer.
+//! What only people can answer. Whether another device may use something here is asked by `byo-permissions`, like what apps want.
+//! The rest is in alerts of our own that nobody from afar can press, see “Only people” in `PERMISSIONS.md`. What is about our own
+//! devices also asks for the password of this computer.
 
 use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::tree::PropValue;
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::out::val;
-use byo_kit::props::get;
+use byo_kit::out::{clean, flag, val};
+use byo_kit::props::{get, has};
 use byo_link::frame::Class;
-use byo_link::grants::Feature;
+use byo_link::grants::{Answer as Answers, Decision, Feature};
 use byo_link::{AccountId, DeviceId, TransportId};
 use zeroize::Zeroizing;
 
@@ -23,8 +24,21 @@ const MOST_EACH: usize = 2;
 const STREAM: Duration = Duration::from_secs(120);
 const LONG: Duration = Duration::from_secs(600);
 const APP: &str = "org.byo.Devices";
+/// Settings shows the same questions as that one.
+const SETTINGS: &str = "org.byo.Preferences";
 /// How many wrong passwords of this computer end a question
 const TRIES: u32 = 3;
+/// What `byo-permissions` asks for us, and what the IDs of those begin with
+const PERMISSION: &str = "permission-question";
+const PERMISSION_ID: &str = "question";
+/// What can be allowed together with adding a device of one's own. These are asked about once.
+const WITH_SETUP: [Feature; 5] = [
+    Feature::Shell,
+    Feature::Screen,
+    Feature::Control,
+    Feature::Search,
+    Feature::Agents,
+];
 
 pub(super) struct Question {
     pub about: About,
@@ -38,6 +52,58 @@ pub(super) struct Question {
     is_once: bool,
     /// Someone has answered, and it takes a moment to know whether that was right.
     is_busy: bool,
+    /// `byo-permissions` shows it, and answers with `?decide`.
+    is_permission: bool,
+}
+
+/// What someone has said to a question about a feature
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Decided {
+    /// Also from now on, if that is possible for the feature
+    Allow,
+    /// Only this stream, and nothing is remembered.
+    Once,
+    Deny,
+    /// Not now, but it may be asked again.
+    Later,
+}
+
+impl Decided {
+    fn parse(word: &str) -> Option<Self> {
+        Some(match word {
+            "allow" => Self::Allow,
+            "once" => Self::Once,
+            "deny" => Self::Deny,
+            "later" => Self::Later,
+            _ => return None,
+        })
+    }
+
+    pub fn is_yes(self) -> bool {
+        matches!(self, Self::Allow | Self::Once)
+    }
+}
+
+/// What `allow` in a request says can be used without asking. Anything that doesn't belong there is an error.
+pub(super) fn allowed_with_setup(props: &[Prop]) -> Result<Vec<Feature>, &'static str> {
+    if !has(props, "allow") {
+        return Ok(Vec::new());
+    }
+    let mut all = Vec::new();
+    let words = get(props, "allow").ok_or("wrong")?;
+    for word in words
+        .split([',', ' '])
+        .map(str::trim)
+        .filter(|w| !w.is_empty())
+    {
+        let feature = Feature::parse(word)
+            .filter(|f| WITH_SETUP.contains(f))
+            .ok_or("wrong")?;
+        if !all.contains(&feature) {
+            all.push(feature);
+        }
+    }
+    Ok(all)
 }
 
 pub(super) enum About {
@@ -56,13 +122,14 @@ pub(super) enum About {
     Rejoin,
     /// A device that was in the account before it was recovered here wants to be in it again.
     Return(DeviceId),
+    /// The new device of our recovered account wants to read the backups that this one stores.
+    Reading(DeviceId),
     /// The passphrase for remote access, to manage other devices
     Manage,
     /// Someone asks for help: their device and their number for it.
     Help {
         key: TransportId,
         number: u64,
-        control: bool,
     },
     /// Whoever helps here wants to change something that takes an administrator.
     Elevate(u64),
@@ -74,11 +141,15 @@ pub(super) enum InPerson {
     Confirm {
         seq: u64,
         device: DeviceId,
+        /// What it can use without asking from then on
+        allows: Vec<Feature>,
     },
     Kit {
         seq: u64,
     },
-    Rejoin,
+    Rejoin {
+        allows: Vec<Feature>,
+    },
     /// A team whose code was entered here wants to manage this device.
     Team {
         number: u64,
@@ -126,6 +197,19 @@ impl Question {
     pub fn is_wrong_once(&self) -> bool {
         self.tries == 1 && !self.is_busy
     }
+
+    pub fn is_permission(&self) -> bool {
+        self.is_permission
+    }
+
+    pub fn is_busy(&self) -> bool {
+        self.is_busy
+    }
+
+    /// As if nobody had answered for that long
+    pub fn run_out(&mut self) {
+        self.until = Instant::now();
+    }
 }
 
 impl Service {
@@ -149,15 +233,15 @@ impl Service {
     pub(super) fn is_app_open(&self) -> bool {
         let apps = self.tree.objects_of_type("app");
         apps.iter()
-            .any(|a| matches!(a.props.get("app-id"), Some(PropValue::Str(id)) if id == APP))
+            .any(|a| matches!(a.props.get("app-id"), Some(PropValue::Str(id)) if id == APP || id == SETTINGS))
     }
 
     pub(super) fn is_asked_in_person(&self) -> bool {
-        let is = |q: &Question| {
-            matches!(
-                q.about,
-                About::InPerson(_) | About::Rejoin | About::NewPassphrase { .. }
-            )
+        let is = |q: &Question| match &q.about {
+            About::InPerson(_) | About::Rejoin | About::NewPassphrase { .. } => true,
+            // Whoever helps here already doesn't decide who else can.
+            About::Pair(_) => q.is_permission,
+            _ => false,
         };
         self.questions.values().any(is)
     }
@@ -168,7 +252,12 @@ impl Service {
             About::Stream(_) | About::Elevate(_) => STREAM,
             _ => LONG,
         };
-        let is_long = matches!(about, About::Rejoin | About::Return(_));
+        let is_long = matches!(about, About::Rejoin | About::Return(_) | About::Reading(_));
+        let is_permission = match &about {
+            About::Stream(_) => true,
+            About::Pair(invite) => self.invites.get(invite).is_some_and(|i| i.is_for_help()),
+            _ => false,
+        };
         let question = Question {
             about,
             until: Instant::now() + if is_long { time * 144 } else { time },
@@ -177,6 +266,7 @@ impl Service {
             is_plain: false,
             is_once: false,
             is_busy: false,
+            is_permission,
         };
         self.questions.insert(number, question);
         self.draw_question(number);
@@ -215,8 +305,10 @@ impl Service {
     /// It isn't shown any more.
     pub(super) fn end_question(&mut self, number: u64) -> Option<Question> {
         let question = self.questions.remove(&number)?;
-        self.out
-            .page(|page| page.remove("alert", &format!("q{number}")));
+        self.out.page(|page| match question.is_permission {
+            true => page.remove(PERMISSION, &format!("{PERMISSION_ID}{number}")),
+            false => page.remove("alert", &format!("q{number}")),
+        });
         Some(question)
     }
 
@@ -236,14 +328,76 @@ impl Service {
         let Some(question) = self.questions.get(&number) else {
             return;
         };
+        if question.is_permission {
+            if let Some(props) = self.permission(question) {
+                let id = format!("{PERMISSION_ID}{number}");
+                self.out.page(|page| page.put(PERMISSION, &id, &props));
+            }
+            return;
+        }
         let Some(alert) = self.alert(question) else {
             return;
         };
         // `here` can't be pressed from afar either while someone is helped, see “Help and management”.
-        let is_here = !matches!(question.about, About::Stream(_));
-        let people = if is_here { "here" } else { "true" };
-        let alert = alert.with("app-id", APP).with("only-people", people);
+        let alert = alert.with("app-id", APP).with("only-people", "here");
         self.out.page(|page| alert.put(&format!("q{number}"), page));
+    }
+
+    /// What `byo-permissions` needs to know to ask whether another device can use something here
+    fn permission(&self, question: &Question) -> Option<Vec<Prop>> {
+        const LONGEST: usize = 200;
+        let (key, name, wish, note, is_once) = match &question.about {
+            About::Stream(stream) => {
+                let there = self.streams.get(stream)?;
+                let What::Waiting { feature, header } = &there.what else {
+                    return None;
+                };
+                let who = self.who_is(&there.peer)?;
+                let shown = self.shown_peer(&who, Some(*feature));
+                let (name, mut note) = match shown.own {
+                    true => (shown.name, "This is one of your devices.".to_owned()),
+                    false => (
+                        shown.person_name,
+                        format!("From the device “{}”.", shown.name),
+                    ),
+                };
+                if header.class == Class::Bulk && self.is_metered() {
+                    note.push_str(" This network may charge for data.");
+                }
+                let is_once = self.decision(&who, *feature) == Decision::Ask { once: false };
+                (Some(there.peer), name, wish(*feature), note, is_once)
+            }
+            About::Pair(invite) => {
+                let invite = self.invites.get(invite)?;
+                let wish = "see your screen";
+                let note = match super::pair::spaced(&invite.digits) {
+                    digits if digits.is_empty() => {
+                        "They have entered your code. Only allow this if you know them.".to_owned()
+                    }
+                    digits => format!("Both devices have to show the same number: {digits}"),
+                };
+                let key = invite.peer(&self.streams);
+                (key, invite.name.clone(), wish, note, true)
+            }
+            _ => return None,
+        };
+        // The device of someone who helps with a code may be one that we don't know.
+        let device = key.as_ref().and_then(|k| self.device(k));
+        let mut props: Vec<Prop> = device
+            .map(|d| {
+                vec![
+                    val("device", d.id.to_string()),
+                    val("kind", clean(&d.kind, LONGEST)),
+                ]
+            })
+            .unwrap_or_default();
+        props.extend([
+            val("name", clean(&name, LONGEST)),
+            val("question", wish),
+            val("note", note),
+        ]);
+        props.extend(is_once.then(|| flag("once")));
+        Some(props)
     }
 
     fn alert(&self, question: &Question) -> Option<Alert> {
@@ -253,29 +407,7 @@ impl Service {
         };
         let password = |alert: Alert, hint: &str| alert.field("", hint).with("purpose", "password");
         Some(match &question.about {
-            About::Stream(stream) => {
-                let there = self.streams.get(stream)?;
-                let What::Waiting { feature, header } = &there.what else {
-                    return None;
-                };
-                let who = self.who_is(&there.peer)?;
-                let shown = self.shown_peer(&who, Some(*feature));
-                let name = match shown.own {
-                    true => shown.name.clone(),
-                    false => shown.person_name.clone(),
-                };
-                let mut text = match shown.own {
-                    true => "This is one of your devices.".to_owned(),
-                    false => format!("From the device “{}”.", shown.name),
-                };
-                if header.class == Class::Bulk && self.is_metered() {
-                    text.push_str(" This network may charge for data.");
-                }
-                Alert::new(&format!("Let “{name}” {}?", wish(*feature)))
-                    .text(&note(&text))
-                    .button("yes", "Allow")
-                    .button("cancel", "Don’t Allow")
-            }
+            About::Stream(_) => return None,
             About::Passphrase(wanted) => {
                 let name = self.name_of(&self.wanted_device(*wanted)?);
                 let text = "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one.";
@@ -302,13 +434,6 @@ impl Service {
                 let invite = self.invites.get(invite)?;
                 let digits = super::pair::spaced(&invite.digits);
                 let (title, button) = match invite.is_for_person() {
-                    true if invite.is_for_help() && invite.wants_control() => (
-                        format!("Let “{}” see and control this device?", invite.name),
-                        "Allow",
-                    ),
-                    true if invite.is_for_help() => {
-                        (format!("Let “{}” see your screen?", invite.name), "Allow")
-                    }
                     true if invite.child_name().is_some_and(|n| !n.is_empty()) => {
                         let name = invite.child_name().unwrap_or_default();
                         (format!("Set up “{}” for “{name}”?", invite.name), "Set Up")
@@ -324,9 +449,6 @@ impl Service {
                     ),
                 };
                 let text = match (&*digits, invite.is_for_person()) {
-                    ("", _) if invite.is_for_help() => {
-                        "They have entered your code. Only allow this if you know them.".into()
-                    }
                     ("", _) => String::new(),
                     (digits, true) => {
                         format!("Both devices have to show the same number: {digits}")
@@ -335,13 +457,14 @@ impl Service {
                         "It has to show the same number: {digits}. If you aren’t adding a device, someone else may know your password."
                     ),
                 };
-                let no = match invite.is_for_help() {
-                    true => "Don’t Allow",
-                    false => "Don’t Add",
+                // With numbers, the yes is about them.
+                let (yes, no) = match digits.is_empty() {
+                    true => (button, "Don’t Allow"),
+                    false => ("Numbers Match", "Numbers Don’t Match"),
                 };
                 Alert::new(&title)
                     .text(&note(&text))
-                    .button("yes", button)
+                    .button("yes", yes)
                     .button("cancel", no)
             }
             About::Manage => {
@@ -352,15 +475,10 @@ impl Service {
                     .button("yes", "Continue")
                     .cancel()
             }
-            About::Help { key, control, .. } => {
+            About::Help { key, .. } => {
                 let who = self.who_is(key)?;
                 let name = self.name_of_person(&who.person)?;
-                let text = match control {
-                    true => {
-                        "You can see and control the screen of their device until one of you ends this."
-                    }
-                    false => "You can see the screen of their device until one of you ends this.",
-                };
+                let text = "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first.";
                 Alert::new(&format!("Help “{name}”?"))
                     .text(&note(text))
                     .button("yes", "Help")
@@ -406,7 +524,7 @@ impl Service {
                         "Create",
                     ),
                     InPerson::Do { kind, props, .. } => self.about_request(kind, props)?,
-                    InPerson::Rejoin => (
+                    InPerson::Rejoin { .. } => (
                         "Rejoin Your Account?".into(),
                         "This device and the one with which the account was recovered can use each other again.",
                         "Rejoin",
@@ -444,6 +562,23 @@ impl Service {
                     .text("It was in the account before you recovered it. Don’t allow this if you have lost that device.")
                     .button("yes", "Allow")
                     .button("cancel", "Don’t Allow")
+            }
+            About::Reading(holder) => {
+                let (name, there, left) = self.reading_of(holder)?;
+                let when = match left.div_ceil(86_400) {
+                    0 => "now".to_owned(),
+                    days => {
+                        let days = usize::try_from(days).unwrap_or(usize::MAX);
+                        format!("in {}", byo_kit::formats::count(days, "day"))
+                    }
+                };
+                let text = format!(
+                    "Your account was recovered on “{name}”. It can read your backups {when}, but not change them. If this wasn’t you, don’t allow it."
+                );
+                Alert::new(&format!("“{name}” wants to read your backups on “{there}”"))
+                    .text(&text)
+                    .button("cancel", "OK")
+                    .danger("no", "Don’t Allow")
             }
         })
     }
@@ -493,6 +628,16 @@ impl Service {
                 "Whoever knows it and can read your email can get in to your account if none of your devices refuses.",
                 "Set Password",
             ),
+            "backup-recovery" => (
+                "Allow reading backups after account recovery?".into(),
+                "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses.",
+                "Allow",
+            ),
+            "recovery-wait" => (
+                "Change how long recovering your account takes?".into(),
+                "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told.",
+                "Change",
+            ),
             "set-passphrase" => (
                 "Choose a passphrase for remote access?".into(),
                 "With it, your other devices can control this one from afar.",
@@ -528,8 +673,11 @@ impl Service {
             }
             "activate" | "close" if matches!(id, "ring" | "lost") || id.starts_with("n") => {
                 self.out.page(|page| page.remove("notification", id));
+                let number = id.strip_prefix('n').and_then(|n| n.parse().ok());
+                let place = number.and_then(|n: u64| self.told.remove(&n));
                 if kind == "activate" {
-                    self.open_app(id, get(props, "from"));
+                    let place = place.unwrap_or_else(|| "byo-devices:".into());
+                    self.open_app(id, place, get(props, "from"));
                 }
             }
             _ => {}
@@ -538,7 +686,8 @@ impl Service {
 
     fn answered(&mut self, number: u64, props: &[Prop]) {
         let answer = Answer::of(props);
-        let Some(question) = self.questions.get_mut(&number).filter(|q| !q.is_busy) else {
+        let is_ours = |q: &&mut Question| !q.is_busy && !q.is_permission;
+        let Some(question) = self.questions.get_mut(&number).filter(is_ours) else {
             return;
         };
         let text = Zeroizing::new(answer.text.to_owned());
@@ -561,7 +710,6 @@ impl Service {
             return;
         };
         match question.about {
-            About::Stream(stream) => self.answer_stream(stream, is_yes),
             About::Passphrase(wanted) => match &*button {
                 "yes" => self.passphrase_typed(wanted, text),
                 "there" => self.open_wanted(wanted),
@@ -581,21 +729,52 @@ impl Service {
                 false => self.cancel_invite(invite),
             },
             About::Rejoin => match &*button {
-                "yes" => self.ask_in_person(InPerson::Rejoin),
+                "yes" => self.ask_in_person(InPerson::Rejoin { allows: Vec::new() }),
                 "no" => self.refuse_elsewhere(),
                 _ => {}
             },
             About::Return(device) => self.let_return(&device, is_yes),
+            About::Reading(holder) => {
+                if button == "no" {
+                    self.refuse_reading(&holder);
+                }
+            }
             About::InPerson(what) if is_yes => self.done_in_person(what),
             About::Manage if is_yes => self.session_typed(text),
-            About::Help {
-                key,
-                number,
-                control,
-            } => self.answer_help(&key, number, control, is_yes),
+            About::Help { key, number } => self.answer_help(&key, number, is_yes),
             About::Elevate(number) if is_yes => self.give_access(number, is_once),
             other => self.refuse(other, "cancelled"),
         }
+    }
+
+    /// `byo-permissions` says what someone has answered. The firewall lets nobody else do that.
+    pub(super) fn decided(&mut self, seq: u64, id: &str, props: &[Prop]) {
+        const KIND: &str = "decide";
+        let id = id.rsplit(':').next().unwrap_or_default();
+        let number = id.strip_prefix(PERMISSION_ID).and_then(|n| n.parse().ok());
+        let is_open = |q: &Question| {
+            q.is_permission
+                && q.until > Instant::now()
+                && match &q.about {
+                    About::Stream(stream) => self.streams.contains_key(stream),
+                    About::Pair(invite) => self.invites.contains_key(invite),
+                    _ => false,
+                }
+        };
+        let number = number.filter(|n| self.questions.get(n).is_some_and(is_open));
+        let Some(number) = number else {
+            return self.fail(KIND, seq, "not-found");
+        };
+        let Some(answer) = get(props, "answer").and_then(Decided::parse) else {
+            return self.fail(KIND, seq, "wrong");
+        };
+        match self.end_question(number).map(|q| q.about) {
+            Some(About::Stream(stream)) => self.answer_stream(stream, answer),
+            Some(About::Pair(invite)) if answer.is_yes() => self.confirm_invite(invite),
+            Some(About::Pair(invite)) => self.cancel_invite(invite),
+            _ => {}
+        }
+        self.respond(KIND, seq, &[]);
     }
 
     pub(super) fn note(&mut self, number: u64, note: &str) {
@@ -642,15 +821,22 @@ impl Service {
 
     fn done_in_person(&mut self, what: InPerson) {
         match what {
-            InPerson::Confirm { seq, device } => {
+            InPerson::Confirm {
+                seq,
+                device,
+                allows,
+            } => {
                 let error = self.confirm_device(&device).err();
+                if error.is_none() {
+                    self.allow_with_setup(&device, &allows);
+                }
                 match error {
                     None => self.respond("confirm-device", seq, &[]),
                     Some(error) => self.fail("confirm-device", seq, error),
                 }
             }
             InPerson::Kit { seq } => self.give_kit(seq),
-            InPerson::Rejoin => self.rejoin(),
+            InPerson::Rejoin { allows } => self.rejoin(allows),
             InPerson::Team { number } => self.team_agreed(number),
             InPerson::Raised { adult } => self.child_agreed(&adult),
             InPerson::Do { kind, seq, props } => self.request_agreed(&kind, seq, &props),
@@ -675,12 +861,31 @@ impl Service {
         Ok(())
     }
 
+    /// Someone here has agreed to this together with the device itself, so it isn't asked later. A stricter answer in `devices.toml`
+    /// still counts, and so does the passphrase, if it is asked for every time.
+    pub(super) fn allow_with_setup(&mut self, device: &DeviceId, features: &[Feature]) {
+        let who = self.peer_by_id(device).and_then(|p| self.who(&p));
+        let Some(who) = who.filter(|w| w.can_use_passphrase()) else {
+            return;
+        };
+        let mut is_any = false;
+        for feature in features {
+            if self.answer(&who, *feature) == Answers::Once {
+                self.remember(&who, *feature);
+                is_any = true;
+            }
+        }
+        if is_any {
+            self.greet_all();
+        }
+    }
+
     /// Nobody has said yes.
     fn refuse(&mut self, about: About, why: &'static str) {
         match about {
             About::Stream(stream) => match why {
                 "unanswered" => self.nobody_answered(stream),
-                _ => self.answer_stream(stream, false),
+                _ => self.answer_stream(stream, Decided::Deny),
             },
             About::Passphrase(wanted) => self.drop_wanted(wanted),
             About::NewPassphrase { seq, .. } => self.fail("set-passphrase", seq, why),
@@ -689,23 +894,30 @@ impl Service {
             About::InPerson(InPerson::Kit { seq }) => self.fail("recovery-kit", seq, why),
             About::InPerson(InPerson::Do { kind, seq, .. }) => self.fail(&kind, seq, why),
             About::Manage => self.no_session(why),
-            About::Help {
-                key,
-                number,
-                control,
-            } => self.answer_help(&key, number, control, false),
+            About::Help { key, number } => self.answer_help(&key, number, false),
             About::Elevate(number) => self.refuse_access(number),
             About::InPerson(InPerson::Team { number }) => self.setup_failed(number, why),
-            About::InPerson(InPerson::Rejoin | InPerson::Raised { .. })
+            About::InPerson(InPerson::Rejoin { .. } | InPerson::Raised { .. })
             | About::Rejoin
-            | About::Return(_) => {}
+            | About::Return(_)
+            | About::Reading(_) => {}
         }
     }
 
     // -- Notifications ---------------------------------------------------------------------------------------
 
     pub(super) fn notify(&mut self, summary: &str, body: &str) {
+        self.notify_about("byo-devices:", summary, body);
+    }
+
+    /// `place` is the address of where someone can do something about it. It opens with the notification.
+    pub(super) fn notify_about(&mut self, place: &str, summary: &str, body: &str) {
+        const MOST: usize = 100;
         let number = self.number();
+        if self.told.len() >= MOST {
+            self.told.pop_first();
+        }
+        self.told.insert(number, place.to_owned());
         let props = notification(summary, body);
         self.out
             .page(|page| page.put("notification", &format!("n{number}"), &props));
@@ -742,7 +954,7 @@ impl Service {
             .page(|page| page.put("notification", "lost", &props));
     }
 
-    fn open_app(&mut self, id: &str, from: Option<&str>) {
+    fn open_app(&mut self, id: &str, place: String, from: Option<&str>) {
         if id == "ring" {
             return self
                 .out
@@ -758,11 +970,22 @@ impl Service {
         };
         self.seq += 1;
         let seq = self.seq;
-        let mut props = vec![val("url", "byo-devices:")];
+        let mut props = vec![val("url", place)];
         props.extend(from.map(|f| val("from", f)));
         self.out
             .batch(|em| em.request("open", seq, &opener, &props));
     }
+}
+
+/// The address of a page in the settings, such as `people`
+pub(super) fn settings(page: &str) -> String {
+    format!("byo-settings:{page}")
+}
+
+/// The same for a person or a group there, with `person` or `group`
+pub(super) fn settings_of(kind: &str, id: &impl ToString) -> String {
+    let id = byo_kit::uri::encode_part(&format!("{kind}:{}", id.to_string()));
+    settings(&format!("people?id={id}"))
 }
 
 fn notification(summary: &str, body: &str) -> Vec<Prop> {

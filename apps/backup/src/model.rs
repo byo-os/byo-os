@@ -12,7 +12,6 @@ pub struct Main {
     pub is_automatic: bool,
     pub paused_until: Option<i64>,
     pub is_sealed: bool,
-    pub offers_kit: bool,
     pub is_measuring: bool,
     /// How much is backed up, if that is known
     pub size: Option<(u64, usize)>,
@@ -94,14 +93,38 @@ pub struct Device {
     pub person: String,
     pub is_own: bool,
     pub is_online: bool,
-    /// It stores backups of others, also ours.
+    /// It stores backups of others, or can.
     pub has_storage: bool,
+    pub recovery: Recovery,
+}
+
+/// Who can read the backups that a device of ours stores, if all others are lost
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Recovery {
+    /// After how many days a new device can, or `never`. Nothing if the device doesn't say it
+    pub after: String,
+    /// It can't be changed from here.
+    pub is_fixed: bool,
+    /// The new device that wants to do that now, or can
+    pub reader: String,
+}
+
+/// A device from before our account was recovered on this one
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Before {
+    pub id: String,
+    pub name: String,
+    pub is_online: bool,
+    /// `never`, `possible`, `waiting`, `ready` or `refused`
+    pub reading: String,
+    pub days: usize,
+    pub until: i64,
 }
 
 impl Device {
-    /// Whether backups can go there, or could if someone offered storage there. That only makes sense for one's own computers.
+    /// Whether backups could go there. Of one's own devices, only computers have space for them.
     pub fn can_store(&self) -> bool {
-        self.has_storage || (self.is_own && matches!(&*self.kind, "desktop" | "laptop" | "server"))
+        self.has_storage && (!self.is_own || matches!(&*self.kind, "desktop" | "laptop" | "server"))
     }
 }
 
@@ -115,15 +138,20 @@ pub struct Model {
     pub folders: Vec<String>,
     pub offers: Vec<Offer>,
     pub devices: Vec<Device>,
+    pub before: Vec<Before>,
+    /// The ID of this device, if it is linked with others
+    pub this: String,
+    pub own_recovery: Recovery,
     /// IDs and names
     pub people: Vec<(String, String)>,
 }
 
-pub const TYPES: [&str; 6] = [
+pub const TYPES: [&str; 7] = [
     "backup",
     "backup-place",
     "backup-rule",
     "backup-offer",
+    "backup-source",
     "linked-device",
     "linked-person",
 ];
@@ -148,6 +176,14 @@ fn has_store(object: &Object, name: &str) -> bool {
 
 fn lines(object: &Object, name: &str) -> Vec<String> {
     text(object, name).lines().map(str::to_owned).collect()
+}
+
+fn recovery(object: &Object) -> Recovery {
+    Recovery {
+        after: text(object, "backup-recovery").to_owned(),
+        is_fixed: is(object, "backup-recovery-fixed"),
+        reader: text(object, "reading").to_owned(),
+    }
 }
 
 fn place(object: &Object) -> Place {
@@ -223,7 +259,6 @@ impl Model {
                 is_automatic: is(main, "automatic"),
                 paused_until: time(main, "paused-until"),
                 is_sealed: is(main, "sealed"),
-                offers_kit: is(main, "offer-kit"),
                 is_measuring: is(main, "measuring"),
                 size: is(main, "size").then(|| (number(main, "size"), number(main, "files"))),
             };
@@ -248,8 +283,22 @@ impl Model {
             .into_iter()
             .map(offer)
             .collect();
-        let devices = tree.objects_of_type("linked-device").into_iter();
-        let devices = devices.filter(|d| !is(d, "this")).map(|d| Device {
+        let devices = tree.objects_of_type("linked-device");
+        if let Some(this) = devices.iter().find(|d| is(d, "this")) {
+            (model.this, model.own_recovery) = (local(this), recovery(this));
+        }
+        let before = tree.objects_of_type("backup-source").into_iter();
+        let before = before.map(|b| Before {
+            id: text(b, "device").to_owned(),
+            name: text(b, "name").to_owned(),
+            is_online: text(b, "state") == "online",
+            reading: text(b, "reading").to_owned(),
+            days: number(b, "days"),
+            until: number(b, "until"),
+        });
+        model.before = before.collect();
+        let devices = devices.into_iter().filter(|d| !is(d, "this"));
+        let devices = devices.map(|d| Device {
             id: local(d),
             name: text(d, "name").to_owned(),
             kind: text(d, "kind").to_owned(),
@@ -258,6 +307,7 @@ impl Model {
             is_online: text(d, "state") == "online",
             // `may` isn't there until both have talked.
             has_storage: has_store(d, "services") && (!is(d, "may") || has_store(d, "may")),
+            recovery: recovery(d),
         });
         model.devices = devices.collect();
         // Those that can be used now first, and then one's own

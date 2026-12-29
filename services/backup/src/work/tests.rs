@@ -306,6 +306,10 @@ impl Store {
                     return Ok(ours);
                 }
                 Want::Sealed(_) => return Ok(ours),
+                Want::Space => {
+                    (&theirs).write_all(b"ok")?;
+                    return Ok(ours);
+                }
                 Want::Files(of) => Who {
                     device: if of.is_empty() { "laptop" } else { of }.to_owned(),
                     write: of.is_empty(),

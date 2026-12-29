@@ -11,7 +11,7 @@ use byo_kit::{files, folders};
 use byo_link::account::Log;
 use byo_link::confirm::Confirmed;
 use byo_link::elevation::Journal;
-use byo_link::grants::{Grants, Memory};
+use byo_link::grants::{Feature, Grants, Memory};
 use byo_link::group::Group;
 use byo_link::keys::{DeviceKeys, RecoveryKey};
 use byo_link::pairing::Asked;
@@ -24,7 +24,8 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 use crate::net::Places;
-use crate::net::api::text;
+use crate::net::api::{Patience, text};
+use crate::reading::Reading;
 use crate::wake::Mac;
 
 const MOST_ADDRESSES: usize = 16;
@@ -76,6 +77,8 @@ pub struct About {
     pub granted: Vec<String>,
     /// Nobody there has agreed yet that we belong to the same person.
     pub is_unconfirmed: bool,
+    /// After how many days a recovered account can read the backups there, or `never`. Empty for others, and for older versions
+    pub backup_recovery: String,
     /// What its network cards are called, so that another one of ours can wake it. Only our own devices tell each other.
     pub cards: Vec<Mac>,
 }
@@ -236,6 +239,9 @@ pub struct Elsewhere {
     /// What says that someone here has agreed to join again
     #[serde(default)]
     pub agreed: Option<Vec<u8>>,
+    /// What it can use here without asking after that
+    #[serde(default)]
+    pub allows: Vec<Feature>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -275,6 +281,11 @@ pub struct Kept {
     pub help_asked: BTreeMap<AccountId, HelpAsked>,
     pub back: Option<Back>,
     pub elsewhere: Option<Elsewhere>,
+    /// After how many days the new device of a recovered account can read the backups here. Never without it.
+    pub backup_recovery: Option<u8>,
+    pub reading: Option<Reading>,
+    /// How long our server waits before someone gets back in, as it has said last
+    pub patience: Option<Patience>,
     pub lost: BTreeMap<DeviceId, Lost>,
     pub lost_here: Option<LostHere>,
     /// Those that were removed from our account, by the key of their connections

@@ -12,10 +12,10 @@ use byo_link::{DeviceId, TransportId};
 use byo_peers::{Error, wire};
 use serde_json::{Map, Value};
 
-use super::questions::About;
+use super::questions::{About, Decided};
 use super::{Line, Service, now, pair};
 use crate::folder;
-use crate::net::{Asked, Channel, Held, Knock, Knocked, Open, Places, Verdict};
+use crate::net::{self, Asked, Channel, Held, Knock, Knocked, Open, Places, Verdict};
 
 /// The service that makes streams programs of our orchestrator
 pub(super) const OBJECTS: &str = "objects";
@@ -78,6 +78,8 @@ pub(super) enum What {
         /// What the program was told about the groups of the other side
         roles: Vec<(String, Role)>,
     },
+    /// The new device of our recovered account reads the backups that are stored here.
+    Reading,
 }
 
 impl Stream {
@@ -240,7 +242,7 @@ impl Service {
             return self.greet(&peer, stream);
         }
         let Some(who) = self.who_is(&peer) else {
-            return held.say(Verdict::No(Refusal::Denied));
+            return self.reader_asked(stream, peer, &header, held);
         };
         let Some(feature) = header.feature else {
             return held.say(Verdict::No(Refusal::Unknown));
@@ -332,6 +334,13 @@ impl Service {
         if self.gives_to(who, feature) {
             return Decision::Allow;
         }
+        if feature == Feature::Control && self.may_want_control(who) {
+            // Without an end to the questions, someone would say yes one day only to be left alone.
+            return match self.kept.memory.silent(who, time) {
+                true => Decision::Refuse,
+                false => Decision::Ask { once: false },
+            };
+        }
         let decision = self.grants.decide(who, feature, time, &self.kept.memory);
         if decision == Decision::Refuse {
             return decision;
@@ -363,7 +372,10 @@ impl Service {
     }
 
     /// Someone has answered a question about a stream.
-    pub(super) fn answer_stream(&mut self, stream: u64, is_allowed: bool) {
+    pub(super) fn answer_stream(&mut self, stream: u64, answer: Decided) {
+        if answer == Decided::Later {
+            return self.nobody_answered(stream);
+        }
         let Some(there) = self.streams.remove(&stream) else {
             return;
         };
@@ -374,19 +386,24 @@ impl Service {
             return;
         };
         let is_large = header.class == Class::Bulk && self.is_metered();
-        if is_large {
-            self.metered = Some(is_allowed);
+        if is_large && answer != Decided::Once {
+            self.metered = Some(answer.is_yes());
         }
-        if !is_allowed {
+        if !answer.is_yes() {
             self.kept.memory.refused(&who, crate::clock::for_grants());
             self.dirty.kept = true;
             self.refused(who.device, feature);
             return there.held.say(Verdict::No(Refusal::Denied));
         }
-        if matches!(self.decision(&who, feature), Decision::Ask { once: true }) {
-            self.allowed(&who, feature);
+        if feature == Feature::Control {
+            self.control_given(&who);
         }
-        self.recent.insert((who.device, feature), Instant::now());
+        if answer == Decided::Allow {
+            if matches!(self.decision(&who, feature), Decision::Ask { once: true }) {
+                self.allowed(&who, feature);
+            }
+            self.recent.insert((who.device, feature), Instant::now());
+        }
         self.give(stream, there.peer, &who, feature, &header, there.held);
     }
 
@@ -517,6 +534,9 @@ impl Service {
     pub(super) fn review(&mut self) {
         let mut over = Vec::new();
         for (number, stream) in &self.streams {
+            if matches!(stream.what, What::Reading) && !self.may_read_backups(&stream.peer) {
+                over.push(*number);
+            }
             let (feature, roles) = match &stream.what {
                 What::Used { feature, roles, .. } => (*feature, Some(roles)),
                 What::Waiting { feature, .. } => (*feature, None),
@@ -709,7 +729,10 @@ impl Service {
                 .filter(|_| who.is_none() && !hello.datagrams)
         };
         let near = near.or_else(host);
-        if who.is_none() && near.is_none() {
+        let source = self
+            .source_peer(&to, feature, &service)
+            .filter(|_| who.is_none() && !hello.datagrams);
+        if who.is_none() && near.is_none() && source.is_none() {
             return say(Knocked::No(Error::Unknown));
         }
         let mut header = Header::new(Some(feature), &service);
@@ -723,6 +746,17 @@ impl Service {
             Value::Object(args) => args,
             _ => Map::new(),
         };
+        if let Some(peer) = source {
+            return say(Knocked::Open(Box::new(Open {
+                to,
+                near: None,
+                header,
+                has_datagrams: false,
+                wait: Duration::from_secs(hello.wait.into()).min(REACH),
+                peer,
+                held: None,
+            })));
+        }
         if let Some((places, peer)) = near {
             self.say_own_name(&mut header);
             return say(Knocked::Open(Box::new(Open {
@@ -732,11 +766,18 @@ impl Service {
                 has_datagrams: false,
                 wait: REACH,
                 peer,
+                held: None,
             })));
         }
         let Some(who) = who else {
             return;
         };
+        // It may have been marked as lost after the program was told how to get there.
+        if self.gives_to_lost(&who, feature) {
+            return say(Knocked::No(Error::ReportedLost));
+        }
+        let (holds, held) = net::hold();
+        self.lost.hold(who.device, feature, holds);
         let open = Open {
             to,
             near: None,
@@ -744,6 +785,7 @@ impl Service {
             has_datagrams: hello.datagrams,
             wait: Duration::from_secs(hello.wait.into()).min(REACH),
             peer: self.shown_peer(&who, Some(feature)),
+            held: Some(held),
         };
         let wanted = Wanted {
             to,

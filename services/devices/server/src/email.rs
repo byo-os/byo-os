@@ -40,7 +40,7 @@ fn message(from: &str, to: &str, host: &str, code: &str) -> String {
          Your code is {first} {last}. It works for 15 minutes.\r\n\
          \r\n\
          A new device wants to get back in to your account at {host}, and has entered your password. If that wasn't you, \
-         don't give this code to anyone, and choose another password in Devices.\r\n"
+         don't give this code to anyone, and choose another password in Settings on one of your devices.\r\n"
     )
 }
 

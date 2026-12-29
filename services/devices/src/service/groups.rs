@@ -430,9 +430,10 @@ impl Service {
         self.sign_out(false);
         self.invites = invites;
         if was_agreed {
-            self.notify(
+            self.notify_about(
+                &super::questions::settings("account"),
                 "This device wasn’t set up for a child",
-                "The family didn’t answer. Try again in Devices.",
+                "The family didn’t answer. Try it again.",
             );
         }
     }
@@ -619,7 +620,8 @@ impl Service {
                     (true, _) => format!("“{by}” wants to change your role in “{name}”"),
                     (false, _) => format!("“{by}” has invited you to “{name}”"),
                 };
-                self.notify(&title, "Accept or decline it in Devices.");
+                let place = super::questions::settings("people");
+                self.notify_about(&place, &title, "Accept or decline it.");
             }
         }
         let Some(before) = before else {
@@ -646,7 +648,8 @@ impl Service {
                         format!("“{child}” has asked for something")
                     }
                 };
-                self.notify(&title, "Allow or refuse it in Devices.");
+                let place = super::questions::settings("family");
+                self.notify_about(&place, &title, "Allow or refuse it.");
             }
         }
         if state.role(account) == Some(Role::Child) {

@@ -12,7 +12,8 @@ use byo_link::{AccountId, DeviceId, plain_name};
 use byo_peers::wire::Hello;
 use zeroize::Zeroizing;
 
-use super::questions::{About, InPerson};
+use super::lost::LOST;
+use super::questions::{About, InPerson, allowed_with_setup};
 use super::streams::{Allowed, is_service};
 use super::talk::Say;
 use super::{Service, now};
@@ -20,7 +21,7 @@ use crate::clock;
 use crate::net::{From, Knocked};
 use crate::store::When;
 
-type Answered = Result<Vec<Prop>, &'static str>;
+pub(super) type Answered = Result<Vec<Prop>, &'static str>;
 
 const DONE: Answered = Ok(Vec::new());
 /// How long others can see us at most, in seconds
@@ -36,6 +37,16 @@ impl Service {
             "allow-management" => get(props, "code").is_none(),
             "forbid-management" => true,
             "lost" => matches!(get(props, "do"), Some("lock" | "sign-out" | "found")),
+            "recovery-wait" => {
+                if let Err(why) = self.check_recovery_wait(props) {
+                    return self.refuse_recovery_wait(seq, why);
+                }
+                true
+            }
+            "backup-recovery" => match self.check_backup_recovery(props) {
+                Ok(is_strong) => is_strong,
+                Err(why) => return self.fail(kind, seq, why),
+            },
             "trust" | "set-password" | "set-passphrase" | "delete-account" => true,
             _ => self.is_strong_for_group(kind, props),
         };
@@ -101,6 +112,7 @@ impl Service {
             "post" => return self.post_request(seq, props),
             "web-drop" => return self.web_drop(seq, props),
             "wake" => return self.wake(seq, props),
+            "recovery-wait" => return self.set_recovery_wait(seq, props),
             "delete-account" => return self.delete_account(seq),
             "allow-management" if get(props, "code").is_some() => {
                 return self.enter_setup_code(seq, props);
@@ -130,6 +142,9 @@ impl Service {
                 DONE
             }
             "remote-access" => self.remote_access(props),
+            "backup-recovery" => self.set_backup_recovery(props),
+            "read-backups" => self.read_backups(props),
+            "refuse-reading" => self.refuse_reading_request(props),
             "ring" => self.ring(props),
             "lost" => match get(props, "do") {
                 Some("ring") => self.ring(props),
@@ -259,8 +274,22 @@ impl Service {
                 .ok_or("busy")?;
             return self.at_the_door(token);
         }
+        if let Some(source) = self.source_key(id, feature, &service) {
+            let device = source?;
+            let token = self
+                .token(Allowed::Open {
+                    device,
+                    feature,
+                    service,
+                })
+                .ok_or("busy")?;
+            return self.at_the_door(token);
+        }
         let device = self.key_of(id).ok_or("unknown")?;
         let who = self.who_is(&device).ok_or("unknown")?;
+        if self.gives_to_lost(&who, feature) {
+            return Err(LOST);
+        }
         // The other one has said that it gives us nothing yet.
         if who.own
             && self
@@ -336,6 +365,10 @@ impl Service {
         let Some(person) = self.person(props) else {
             return self.confirm_named(props).and(DONE);
         };
+        // Only for one's own devices
+        if has(props, "allow") {
+            return Err("wrong");
+        }
         self.accept_person(&person, true).and(DONE)
     }
 
@@ -617,20 +650,27 @@ impl Service {
         let Some(device) = self.device_id(props) else {
             return self.fail("confirm-device", seq, "unknown");
         };
-        if self
-            .kept
-            .elsewhere
-            .as_ref()
-            .is_some_and(|e| e.device == device)
-        {
-            self.ask_about_rejoining();
+        let allows = match allowed_with_setup(props) {
+            Ok(allows) => allows,
+            Err(why) => return self.fail("confirm-device", seq, why),
+        };
+        if self.is_elsewhere(&device) {
+            self.ask_about_rejoining(allows);
             return self.respond("confirm-device", seq, &[]);
         }
         let log = self.log.as_ref();
-        if log.is_none_or(|l| !l.state().devices.contains_key(&device)) {
+        let Some(there) = log.and_then(|l| l.state().devices.get(&device)) else {
             return self.fail("confirm-device", seq, "unknown");
+        };
+        // One that others use as well is like someone in the family.
+        if there.shared && !allows.is_empty() {
+            return self.fail("confirm-device", seq, "wrong");
         }
-        self.ask_in_person(InPerson::Confirm { seq, device });
+        self.ask_in_person(InPerson::Confirm {
+            seq,
+            device,
+            allows,
+        });
     }
 
     /// `byo-devices confirm` on a device without a screen: for the administrator, or this person with the password, if the command was
@@ -666,7 +706,7 @@ impl Service {
                 let result = match is_fine {
                     false => Knocked::No(Error::NotAllowed),
                     true if service.is_elsewhere(&device) => {
-                        service.rejoin();
+                        service.rejoin(Vec::new());
                         Knocked::Done
                     }
                     true => match service.confirm_device(&device) {

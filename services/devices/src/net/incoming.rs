@@ -412,7 +412,7 @@ pub(super) async fn carry(
     }
 }
 
-async fn let_go(verdicts: &mut mpsc::UnboundedReceiver<Verdict>) {
+pub(super) async fn let_go(verdicts: &mut mpsc::UnboundedReceiver<Verdict>) {
     while verdicts.recv().await.is_some() {}
 }
 

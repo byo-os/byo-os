@@ -216,7 +216,7 @@ impl Helping { fn new(message: &[u8]) -> Result<(Helping, Vec<u8>)>;         // 
                fn enter(&mut self, digits: &str) -> Result<()>;              // what someone typed. Void after 3 wrong ones
                fn answer(&self, me: &DeviceKeys, piece: &Piece) -> Result<Vec<u8>> }     // → 4, only after the right digits
 pub fn asked(message: &[u8]) -> Result<Certificate>;     // the server: who asks, from 1
-pub fn answer_without_digits(me: &DeviceKeys, to: &Certificate, piece: &Piece) -> Result<Vec<u8>>;    // the server → 4, after 3 days without a no
+pub fn answer_without_digits(me: &DeviceKeys, to: &Certificate, piece: &Piece) -> Result<Vec<u8>>;    // the server → 4, after the waiting time without a no
 ```
 With two pieces: `log.recover(&pieces::combine(&one, &two)?, &RecoveryKey::generate(), keys, info, time)`.
 

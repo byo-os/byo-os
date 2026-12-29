@@ -1091,6 +1091,9 @@ mod tests {
         assert!(!center.may("p", Make, "elevation", "", ""));
         assert!(center.may("p", Ask, "link", "grant", "devices"));
         assert!(!center.may("p", Observe, "conversation", "", "messages"));
+        let settings = access("app-byo-preferences");
+        assert!(settings.may("p", Ask, "link", "grant", "devices"));
+        assert!(!settings.may("p", Make, "elevation", "", ""));
     }
 
     #[test]

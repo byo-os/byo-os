@@ -25,10 +25,11 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use kit::Kit;
-use model::{Model, Place, TYPES};
+use model::{Before, Device, Model, Place, TYPES};
 
 const APP: &str = "org.byo.Backups";
 const SERVICE: &str = "backup:backups";
+const LINK: &str = "devices:link";
 /// The devices of the account, as those who can use storage
 const OWN: &str = "own";
 const DAY: &str = "86400";
@@ -67,7 +68,23 @@ struct Stored {
 enum Source {
     Asked,
     Failed(String),
-    Found(Vec<Stored>),
+    Found(Space),
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Space {
+    /// Nothing if none was offered yet
+    quota: u64,
+    free: u64,
+    stores: Vec<Stored>,
+}
+
+/// What is decided before the first backup to one of our own devices
+#[derive(Debug, Clone, PartialEq)]
+struct SetUp {
+    device: String,
+    /// After how many days a new device can read it, if that can be chosen from here
+    recovery: Option<String>,
 }
 
 /// Files as they were
@@ -104,6 +121,8 @@ enum Asked {
     Kit,
     Password,
     Offered,
+    /// What `byo-devices` has to do, and what to say if it doesn't
+    Link(&'static str),
     /// Something of which one only hears if it fails
     Other(&'static str),
 }
@@ -160,6 +179,11 @@ struct App {
     question: Option<Question>,
     choosing: Option<Choosing>,
     offering: Option<Offering>,
+    setup: Option<SetUp>,
+    /// What was chosen in it, until the place is there
+    recovery_after: Option<String>,
+    /// How often something that was chosen didn't work
+    failures: usize,
     kit: Option<(Kit, Option<Image>)>,
     /// The dialog for printing or saving it
     paper: Option<[&'static str; 2]>,
@@ -228,6 +252,9 @@ impl App {
             question: None,
             choosing: None,
             offering: None,
+            setup: None,
+            recovery_after: None,
+            failures: 0,
             kit: None,
             paper: None,
             folder,
@@ -256,6 +283,7 @@ impl App {
         self.end_question();
         self.end_choosing();
         self.end_offering();
+        self.end_setup();
         self.end_kit();
         self.settings.close(&self.out);
         self.is_open = false;
@@ -297,8 +325,60 @@ impl App {
 
     fn sides(&self) -> Vec<Shown> {
         let places = self.model.places.iter().map(|p| Shown::Place(p.id.clone()));
-        let rest = [Shown::Add, Shown::Files, Shown::Offers];
+        let offers = (!self.model.offers.is_empty()).then_some(Shown::Offers);
+        let rest = [Shown::Add, Shown::Files].into_iter().chain(offers);
         places.chain(rest).collect()
+    }
+
+    /// Whether there is anyone who could store something here
+    fn has_others(&self) -> bool {
+        !self.model.people.is_empty() || self.model.devices.iter().any(|d| d.is_own)
+    }
+
+    fn source(&self, device: &str) -> Option<&Source> {
+        let found = self.sources.iter().find(|(id, _)| id == device);
+        found.map(|(_, source)| source)
+    }
+
+    /// Whether backups can go to a device now. One's own don't have to offer anything before.
+    fn has_space(&self, device: &Device) -> bool {
+        let Some(Source::Found(space)) = self.source(&device.id) else {
+            return false;
+        };
+        let is_enough = space.quota > 0 || (device.is_own && space.free >= GB);
+        is_enough && device.is_online && !self.model.main.is_old
+    }
+
+    fn name_of(&self, device: &str) -> &str {
+        let before = self.model.before.iter().find(|b| b.id == device);
+        let device = self.model.device(device).map(|d| &*d.name);
+        device.or(before.map(|b| &*b.name)).unwrap_or_default()
+    }
+
+    /// Ask how much space there is on other devices, and whose backups they have, once for each.
+    fn look_for_space(&mut self) {
+        let model = &self.model;
+        let devices = model
+            .devices
+            .iter()
+            .filter(|d| d.is_online && d.can_store());
+        let is_ready = |b: &&Before| b.is_online && b.reading == "ready";
+        let before = model.before.iter().filter(is_ready).map(|b| &b.id);
+        let all: Vec<String> = devices.map(|d| &d.id).chain(before).cloned().collect();
+        // Those that come back are asked again.
+        self.sources.retain(|(id, _)| all.contains(id));
+        let main = &self.model.main;
+        let can_ask = main.is_there && !main.is_missing && !main.is_old;
+        if !can_ask || !self.is_open || self.shown != Shown::Add {
+            return;
+        }
+        for device in all {
+            if self.source(&device).is_none() {
+                self.sources.push((device.clone(), Source::Asked));
+                let props = [val("device", &*device), val("name", self.name_of(&device))];
+                self.ask(SERVICE, "space", &props, Asked::Space(device));
+            }
+        }
     }
 
     fn is_narrow(&self) -> bool {
@@ -318,8 +398,11 @@ impl App {
     fn learn(&mut self) {
         let was_there = self.model.main.is_there;
         let was_empty = self.model.places.is_empty();
+        let had_offers = !self.model.offers.is_empty();
         self.model = Model::read(&self.tree);
         let is_gone = matches!(&self.shown, Shown::Place(id) if self.with_id(id).is_none());
+        let is_gone =
+            is_gone || (self.shown == Shown::Offers && had_offers && self.model.offers.is_empty());
         let is_first = was_empty && self.shown == Shown::Add && !self.is_adding;
         if is_gone || is_first {
             let first = self.model.places.first();
@@ -331,6 +414,7 @@ impl App {
         if self.model.main.is_there && !was_there {
             self.ask_for_disks();
         }
+        self.look_for_space();
         self.draw();
     }
 
@@ -344,6 +428,8 @@ impl App {
         }
         self.shown = shown;
         self.is_choosing = false;
+        self.sources.retain(|(_, s)| *s == Source::Asked);
+        self.look_for_space();
         self.draw();
     }
 
@@ -401,14 +487,26 @@ impl App {
                             bytes: number_at(&sizes, i),
                             seen: number_at(&seen, i),
                         });
-                        Source::Found(all.collect())
+                        let of = |name| {
+                            let text = get(props, name).unwrap_or_default();
+                            text.parse().unwrap_or(0)
+                        };
+                        Source::Found(Space {
+                            quota: of("quota"),
+                            free: of("free"),
+                            stores: all.collect(),
+                        })
                     }
                 };
                 self.sources.retain(|(id, _)| *id != device);
                 self.sources.push((device, found));
             }
-            (Asked::Added(_), None) => {
+            (Asked::Added(what), None) => {
                 self.is_adding = false;
+                let chosen = self.recovery_after.take();
+                if let (Some(days), Some(device)) = (chosen, get(&what, "device")) {
+                    self.choose_recovery(Some(device), &days);
+                }
                 if let Some(place) = get(props, "place") {
                     // It may not have been announced yet.
                     let is_there = self.with_id(place).is_some();
@@ -421,6 +519,7 @@ impl App {
             }
             (Asked::Added(what), Some(error)) => {
                 self.is_adding = false;
+                self.recovery_after = None;
                 let is_source = has(&what, "read-only");
                 if word == Some("password") && is_source {
                     // Whether one was tried already
@@ -430,7 +529,7 @@ impl App {
                     } else {
                         "This backup has a password"
                     };
-                    let text = "Enter the password from the recovery kit of the other computer.";
+                    let text = "Enter the password from the backup key of the other computer.";
                     let alert = Alert::new(title).text(text).field("", "Password");
                     let alert = alert.with("purpose", "password").button("open", "Open");
                     self.question(Question::Unlock(what), alert.cancel());
@@ -470,8 +569,11 @@ impl App {
                 }
             }
             (Asked::Kit, None) => self.show_kit(props),
-            (Asked::Kit, Some(error)) => self.tell("Can’t show the recovery kit", &error),
+            (Asked::Kit, Some(error)) => self.tell("Can’t show the backup key", &error),
             (Asked::Password, None) => {
+                if self.setup.is_some() {
+                    self.page(draw::password_is_chosen);
+                }
                 let text = "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it \
                             somewhere safe.";
                 self.tell("Your password is set", text);
@@ -485,6 +587,20 @@ impl App {
                 if self.offering.is_some() {
                     self.page(|page| draw::offer_note(&error, page));
                 }
+            }
+            (Asked::Link(_), None) => {}
+            (Asked::Link(title), Some(_)) => {
+                self.failures += 1;
+                let text = match word {
+                    // Whoever has stopped it knows that.
+                    Some("cancelled") => return self.draw(),
+                    Some("offline") => "The device is offline.",
+                    Some("denied") => "You can only change this on the device itself.",
+                    Some("version") => "The other device has an older version of BYO/OS.",
+                    Some("unhandled") => "The service for connected devices isn’t running.",
+                    _ => "Something went wrong. Try again.",
+                };
+                self.tell(title, text);
             }
             (Asked::Other(title), Some(error)) => self.tell(title, &error),
             (Asked::Other(_), None) => {}
@@ -530,9 +646,10 @@ impl App {
             return;
         }
         self.question = Some(question);
-        let parent = match (&self.kit, &self.offering) {
-            (Some(_), _) => "kit-sheet",
-            (_, Some(_)) => "offer-sheet",
+        let parent = match (&self.kit, &self.offering, &self.setup) {
+            (Some(_), ..) => "kit-sheet",
+            (_, Some(_), _) => "offer-sheet",
+            (.., Some(_)) => "setup-sheet",
             _ => "w",
         };
         let alert = alert.parent(parent).with("app-id", APP);
@@ -666,6 +783,53 @@ impl App {
         self.draw();
     }
 
+    /// Before the first backup to one of our own devices, there is something to decide.
+    fn use_device(&mut self, id: &str) {
+        let Some(device) = self.model.device(id) else {
+            return;
+        };
+        let recovery = &device.recovery;
+        if !device.is_own || self.model.has_backups() || self.is_adding {
+            return self.add(vec![val("device", id)]);
+        }
+        let can_choose = !recovery.is_fixed && !recovery.after.is_empty();
+        let setup = SetUp {
+            device: id.to_owned(),
+            recovery: can_choose.then(|| recovery.after.clone()),
+        };
+        let name = device.name.clone();
+        self.end_setup();
+        self.page(|page| {
+            draw::set_up(&name, &setup, page);
+            page.focus("setup-sheet-body", "");
+        });
+        self.setup = Some(setup);
+    }
+
+    fn end_setup(&mut self) -> Option<SetUp> {
+        let setup = self.setup.take()?;
+        self.end_question();
+        self.page(|page| page.remove("app-window", "setup-sheet"));
+        Some(setup)
+    }
+
+    fn finish_setup(&mut self) {
+        let Some(setup) = self.end_setup() else {
+            return;
+        };
+        let now = self.model.device(&setup.device).map(|d| &d.recovery.after);
+        self.recovery_after = setup.recovery.filter(|r| now != Some(r));
+        self.add(vec![val("device", setup.device)]);
+    }
+
+    /// After how many days a recovered account can read what is stored on one of our devices, or on this one
+    fn choose_recovery(&mut self, device: Option<&str>, days: &str) {
+        let mut props = vec![val("days", days)];
+        props.extend(device.map(|d| val("device", d)));
+        let asked = Asked::Link("Can’t change what happens after account recovery");
+        self.ask(LINK, "backup-recovery", &props, asked);
+    }
+
     fn leave_out(&mut self, kind: &str, what: &str, is_on: bool) {
         let mut props = vec![val(kind, what)];
         props.extend((!is_on).then(|| val("on", "false")));
@@ -762,7 +926,7 @@ impl App {
         self.draw();
     }
 
-    // -- The recovery kit ----------------------------------------------------------------------------
+    // -- The backup key ----------------------------------------------------------------------------
 
     fn show_kit(&mut self, props: &[Prop]) {
         self.end_kit();
@@ -797,7 +961,6 @@ impl App {
         if let Some(image) = image {
             self.out.lock().forget(image);
         }
-        self.say("kit-done", &[]);
     }
 
     fn put_on_paper(&mut self, is_printed: bool) {
@@ -810,8 +973,8 @@ impl App {
             self.paper = Some(["file-dialog", "save"]);
             let props = [
                 val("mode", "save"),
-                val("title", "Save Recovery Kit"),
-                val("name", "Recovery Kit for Backups.pdf"),
+                val("title", "Save Backup Key"),
+                val("name", "Backup Key.pdf"),
                 parent,
             ];
             return self.page(|page| page.put("file-dialog", "save", &props));
@@ -821,12 +984,12 @@ impl App {
                 self.paper = Some(["print-dialog", "print"]);
                 let props = [
                     val("path", path.to_string_lossy()),
-                    val("title", "Recovery Kit"),
+                    val("title", "Backup Key"),
                     parent,
                 ];
                 self.page(|page| page.put("print-dialog", "print", &props));
             }
-            Err(e) => self.tell("Can’t print the recovery kit", &format!("{e}.")),
+            Err(e) => self.tell("Can’t print the backup key", &format!("{e}.")),
         }
     }
 
@@ -842,7 +1005,7 @@ impl App {
         let Some((kit, _)) = &self.kit else {
             return;
         };
-        let title = "Can’t save the recovery kit";
+        let title = "Can’t save the backup key";
         if !path.starts_with('/') {
             return self.tell(title, "Choose a folder on this computer.");
         }
@@ -959,8 +1122,9 @@ impl App {
             "offer" => self.start_offering(),
             "make-offer" => self.make_offer(),
             "end-offer" => self.end_offering(),
-            "kit" | "first-kit" => self.ask(SERVICE, "kit", &[], Asked::Kit),
-            "no-kit" => self.say("kit-done", &[]),
+            "kit" => self.ask(SERVICE, "kit", &[], Asked::Kit),
+            "finish-setup" => self.finish_setup(),
+            "end-setup" => drop(self.end_setup()),
             "print-kit" => self.put_on_paper(true),
             "save-kit" => self.put_on_paper(false),
             "end-kit" => self.end_kit(),
@@ -1053,38 +1217,36 @@ impl App {
             return true;
         }
         // Their order changes when one goes away, so these have IDs instead of numbers.
-        let is_old = self.model.main.is_old;
-        let device = |id: &str| self.model.device(id).filter(|d| d.has_storage && !is_old);
+        let device = |id: &str| self.model.device(id).filter(|d| self.has_space(d));
         if let Some(device) = id.strip_prefix("use-device-").and_then(device) {
-            let props = vec![val("device", &*device.id)];
-            self.add(props);
-            return true;
-        }
-        if let Some(device) = id.strip_prefix("look-device-").and_then(device) {
             let device = device.id.clone();
-            self.sources.retain(|(id, _)| *id != device);
-            self.sources.push((device.clone(), Source::Asked));
-            let props = [val("device", &*device)];
-            self.ask(SERVICE, "space", &props, Asked::Space(device.clone()));
-            self.draw();
+            self.use_device(&device);
             return true;
         }
-        if let Some((at, id)) = id
+        if let Some(device) = id.strip_prefix("read-") {
+            let asked = Asked::Link("Can’t ask for the backups");
+            self.ask(LINK, "read-backups", &[val("device", device)], asked);
+            return true;
+        }
+        if let Some(whose) = id.strip_prefix("refuse-") {
+            let props = (whose != "here").then(|| val("device", whose));
+            let props: Vec<Prop> = props.into_iter().collect();
+            let asked = Asked::Link("Can’t refuse this");
+            self.ask(LINK, "refuse-reading", &props, asked);
+            return true;
+        }
+        if let Some((at, device)) = id
             .strip_prefix("open-stored-")
             .and_then(|r| r.split_once('-'))
         {
-            let Some(device) = device(id).map(|d| d.id.clone()) else {
-                return false;
-            };
-            let source = self.sources.iter().find(|(id, _)| *id == device);
-            let Some((_, Source::Found(all))) = source else {
+            let Some(Source::Found(Space { stores: all, .. })) = self.source(device) else {
                 return false;
             };
             let Some(stored) = at.parse().ok().and_then(|at: usize| all.get(at)) else {
                 return false;
             };
             let props = vec![
-                val("device", device),
+                val("device", device.to_owned()),
                 val("of", &*stored.of),
                 val("name", &*stored.name),
                 flag("read-only"),
@@ -1163,6 +1325,18 @@ impl App {
             ("save" | "print", "close") | ("print", "print") => self.end_paper(),
             ("kit-sheet", "close") => self.end_kit(),
             ("offer-sheet", "close") => self.end_offering(),
+            ("setup-sheet", "close") => drop(self.end_setup()),
+            ("setup-sheet-body", "keydown") => match get(props, "key") {
+                Some("Escape") => drop(self.end_setup()),
+                Some("Enter") => self.finish_setup(),
+                _ => return false,
+            },
+            ("setup-recovery", "change") => {
+                let Some(setup) = &mut self.setup else {
+                    return false;
+                };
+                setup.recovery = Some(value.to_owned());
+            }
             ("kit-sheet-body", "keydown") => match get(props, "key") {
                 Some("Escape" | "Enter") => self.end_kit(),
                 _ => return false,
@@ -1211,6 +1385,10 @@ impl App {
                     look.dragged = Some(at);
                     self.draw();
                 }
+            }
+            (_, "change") if id.starts_with("recovery-") => {
+                let whose = id.splitn(3, '-').nth(2).unwrap_or_default().to_owned();
+                self.choose_recovery((whose != "here").then_some(&*whose), value);
             }
             (_, "change") => {
                 let rule = index_of(id, "rule-").and_then(|at| self.model.rules.get(at));

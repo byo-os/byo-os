@@ -1,5 +1,6 @@
 //! Adding devices and people: with a text or code that one side shows, or with numbers that both compare.
 
+use std::collections::BTreeMap;
 use std::net::SocketAddr;
 use std::time::{Duration, Instant};
 
@@ -10,6 +11,7 @@ use byo_kit::props::{get, has};
 use byo_link::account::{Info, Log};
 use byo_link::channel::Peer;
 use byo_link::frame::{Header, PAIR, Refusal};
+use byo_link::grants::Feature;
 use byo_link::keys::DeviceKeys;
 use byo_link::pairing::{
     Invitation, Me, Meeting, Met, Origin, Outcome, Output, Pairing, Purpose, Ticket,
@@ -19,7 +21,8 @@ use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
 
 use super::letters::{address_of, find_server, host, trouble};
-use super::questions::About;
+use super::questions::{About, allowed_with_setup};
+use super::streams::Stream;
 use super::{Service, now, passes};
 use crate::clock;
 use crate::net::Places;
@@ -66,7 +69,6 @@ pub(super) struct Child {
 
 /// Someone who helps with a device. They only know each other for as long as that takes, unless they did before.
 struct Helping {
-    control: bool,
     /// The program that waits, on the device of whoever helps
     seq: Option<u64>,
 }
@@ -109,6 +111,8 @@ pub(super) struct Invite {
     /// Only people here can allow this, either in the app or in an alert of ours.
     needs_answer: bool,
     is_confirmed: bool,
+    /// What the other device of ours can use here without asking, once it is added
+    allows: Vec<Feature>,
     signing: Option<Signing>,
     over: Option<Instant>,
 }
@@ -153,7 +157,7 @@ pub(super) fn word(error: &Error) -> &'static str {
         Error::WrongPurpose | Error::Link => "wrong-purpose",
         Error::WrongPeer | Error::NotTheirs | Error::Signature => "mismatch",
         Error::Cancelled | Error::CancelledThere => "cancelled",
-        Error::Lost => "lost",
+        Error::Lost => "interrupted",
         Error::Newer | Error::Suite(_) => "version",
         Error::BothInAccount => "both",
         Error::NeitherInAccount => "neither",
@@ -232,6 +236,7 @@ impl Invite {
             is_founding: false,
             needs_answer: false,
             is_confirmed: false,
+            allows: Vec::new(),
             signing: None,
             over: None,
         }
@@ -250,11 +255,6 @@ impl Invite {
         self.help.is_some()
     }
 
-    /// Whether they want to control this device as well
-    pub fn wants_control(&self) -> bool {
-        self.help.as_ref().is_some_and(|h| h.control)
-    }
-
     /// Whoever helps has entered the code.
     fn is_giving_help(&self) -> bool {
         self.help.is_some() && self.ticket.is_some()
@@ -263,6 +263,11 @@ impl Invite {
     /// The name of the child that is set up here
     pub fn child_name(&self) -> Option<&str> {
         self.child.as_ref().map(|c| &*c.name)
+    }
+
+    /// Who is on the other side now
+    pub fn peer(&self, streams: &BTreeMap<u64, Stream>) -> Option<TransportId> {
+        Some(streams.get(&self.stream?)?.peer)
     }
 
     pub fn is_for_person(&self) -> bool {
@@ -426,17 +431,14 @@ impl Service {
             });
         }
         if get(props, "purpose") == Some(HELP) {
-            invite.help = Some(Helping {
-                control: has(props, "control"),
-                seq: None,
-            });
+            invite.help = Some(Helping { seq: None });
         }
     }
 
     // -- Help ----------------------------------------------------------------------------------------------------
 
     /// A code for someone who can help here
-    pub(super) fn help_with_code(&mut self, seq: u64, control: bool) {
+    pub(super) fn help_with_code(&mut self, seq: u64) {
         // A new one takes the place of the old one.
         let old = self.invites.iter().filter(|(_, i)| i.is_for_help());
         let old: Vec<u64> = old
@@ -450,8 +452,7 @@ impl Service {
         if !self.can_invite() || getrandom::fill(&mut bytes).is_err() {
             return self.fail("get-help", seq, "busy");
         }
-        let mut props = vec![val("purpose", HELP)];
-        flag_if(&mut props, "control", control);
+        let props = [val("purpose", HELP)];
         let number = u32::from_le_bytes(bytes) % NUMBERS;
         self.invite_with_code(seq, Purpose::Person, &props, number);
     }
@@ -484,7 +485,7 @@ impl Service {
             return Err("denied");
         }
         let help = self.invites.get(&number).ok_or("failed")?;
-        let (is_giver, control) = (help.is_giving_help(), help.wants_control());
+        let is_giver = help.is_giving_help();
         if !self.is_contact(&person) {
             self.may_know(&person, &met.log.state().name)?;
             self.people
@@ -495,7 +496,7 @@ impl Service {
             self.dirty.people.insert(person);
         }
         let key = self.peer_by_id(&device).ok_or("failed")?.transport;
-        self.help_paired(person, (key, device), is_giver, control);
+        self.help_paired(person, (key, device), is_giver);
         self.people_changed();
         let seq = self
             .invites
@@ -1115,6 +1116,10 @@ impl Service {
             && !invite.is_confirmed;
         let is_in_app = invite.is_ours && !invite.is_for_help() && self.is_app_open();
         if is_waiting && !is_in_app && !self.is_asked_about(number) {
+            // Whoever has more rights here from afar can't let someone else in.
+            if invite.is_for_help() && self.manage.elevations.iter().next().is_some() {
+                self.end_remote_hands();
+            }
             self.ask(About::Pair(number));
             self.dirty.shown = true;
         }
@@ -1137,14 +1142,21 @@ impl Service {
             }
             self.dirty.kept = true;
         }
+        let invite = self.invites.get(&number);
+        let allows = invite.map(|i| i.allows.clone()).unwrap_or_default();
         match outcome {
-            Outcome::Added(_) => {}
+            Outcome::Added(device) => self.allow_with_setup(&device, &allows),
             Outcome::SignedIn(log) => {
+                let key = invite.and_then(|i| i.peer(&self.streams));
                 // Both have agreed that this is one's own device, so all that are there now are fine, too.
                 self.kept.confirmed.first(&log, &self.keys.id());
                 self.kept.back = None;
                 self.dirty.kept = true;
                 self.set_new_log(log);
+                let device = key.and_then(|k| self.device(&k)).map(|d| d.id);
+                if let Some(device) = device {
+                    self.allow_with_setup(&device, &allows);
+                }
             }
             Outcome::Person(met) if self.invites.get(&number).is_some_and(Invite::is_for_help) => {
                 self.take_helper(number, met)?;
@@ -1224,6 +1236,7 @@ impl Service {
         invite.is_founding = false;
         invite.needs_answer = false;
         invite.is_confirmed = false;
+        invite.allows.clear();
         invite.digits.clear();
         if let Some(stream) = invite.stream.take() {
             self.streams.remove(&stream);
@@ -1282,11 +1295,23 @@ impl Service {
 
     pub(super) fn confirm_named(&mut self, props: &[Prop]) -> Result<(), &'static str> {
         let number = self.invite_named(props).ok_or("unknown")?;
+        let allows = allowed_with_setup(props)?;
+        let is_asked = self.is_asked_about(number);
         if let Some(invite) = self.invites.get_mut(&number) {
+            if !allows.is_empty() {
+                if invite.is_for_person() || invite.is_shared {
+                    return Err("wrong");
+                }
+                // Only together with a yes that counts
+                if is_asked || !matches!(invite.state, State::Compare | State::Asks) {
+                    return Err("not-allowed");
+                }
+            }
+            invite.allows = allows;
             invite.is_managing = has(props, "manage") && get(props, "manage") != Some("false");
         }
         // If we ask by ourselves, only the answer to that counts.
-        if !self.is_asked_about(number) {
+        if !is_asked {
             self.confirm_invite(number);
         }
         Ok(())

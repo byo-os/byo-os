@@ -7,7 +7,7 @@ struct Test {
 }
 
 const DEVICE: &str = "linked-device devices:laptop name=Laptop kind=laptop own state=online \
-                      services=\"send store\" may=\"send store\"";
+                      services=\"send store\" may=\"send store\" backup-recovery=never";
 
 impl Test {
     /// With the service, and nothing set up
@@ -51,6 +51,15 @@ impl Test {
         out
     }
 
+    /// Say how much space all devices have that were asked for it.
+    fn space(&mut self, answer: &str) {
+        let asked = self.app.asked.iter();
+        let asked = asked.filter(|(_, a)| matches!(a, Asked::Space(_)));
+        for seq in asked.map(|(seq, _)| *seq).collect::<Vec<_>>() {
+            self.send(&format!(".space {seq} {answer}"));
+        }
+    }
+
     /// The number of the last request of a kind
     #[track_caller]
     fn seq(out: &str, kind: &str) -> u64 {
@@ -86,9 +95,16 @@ fn choosing_a_disk() {
 fn why_it_failed() {
     let mut test = Test::new();
     test.send(&format!("+{DEVICE}"));
-    (test.take)();
+    test.has(&["?space ", "Checking…"]);
     test.send("!press 0 use-device-laptop");
-    let out = test.has(&["?add ", "device=laptop"]);
+    assert!(!(test.take)().contains("+app-window setup-sheet"));
+    test.space("quota=0 used=0 free=200000000000");
+    test.has(&["200 GB available"]);
+    test.send("!press 1 use-device-laptop");
+    let out = test.has(&["Back Up to “Laptop”", "A strong one is created for you."]);
+    assert!(out.contains("+select setup-recovery ") && !out.contains("?add "));
+    test.send("!press 2 do-finish-setup");
+    let out = test.has(&["-app-window setup-sheet", "?add ", "device=laptop"]);
     let seq = Test::seq(&out, "add");
     test.send(&format!(
         ".add {seq} error=denied message=\"“Laptop” doesn’t offer storage to this device.\""
@@ -121,17 +137,21 @@ fn which_devices_there_are() {
          +linked-device devices:mac name=Notebook kind=laptop person=bob state=online services=send \
          +linked-device devices:nas name=Shelf kind=server person=bob state=online services=store may=send"
     ));
-    let out = test.has(&["sf:laptopcomputer", "sf:server.rack", "sf:desktopcomputer"]);
-    for name in ["Television", "Handy", "Notebook", "Shelf"] {
-        assert!(!out.contains(name), "{name} in {out}");
+    let out = test.has(&["sf:laptopcomputer", "sf:server.rack"]);
+    // Those of others are only there once they have offered something.
+    for name in ["Television", "Handy", "Notebook", "Shelf", "Tower", "Box"] {
+        assert!(!out.contains(&format!("label={name}")), "{name} in {out}");
     }
-    assert!(!button(&out, "use-device-box").contains("disabled"));
-    assert!(button(&out, "use-device-pc").contains("disabled"));
-    assert!(!out.contains("look-device-pc") && out.contains("look-device-box"));
+    assert!(button(&out, "use-device-attic").contains("disabled"));
+    test.space("quota=500000000000 used=0 free=400000000000");
+    let out = test.has(&["Bob, 400 GB available", "Offline"]);
+    for id in ["laptop", "box"] {
+        assert!(!button(&out, &format!("use-device-{id}")).contains("disabled"));
+    }
     let at = |id: &str| out.rfind(&format!("+button use-device-{id} ")).unwrap();
-    assert!(at("laptop") < at("pc") && at("pc") < at("box") && at("box") < at("attic"));
+    assert!(at("laptop") < at("box") && at("box") < at("attic"));
     // Nobody can press it anyway.
-    for id in ["pc", "tv", "none"] {
+    for id in ["pc", "tv", "attic", "none"] {
         test.send(&format!("!press 0 use-device-{id}"));
     }
     assert!(!(test.take)().contains("?add"));
@@ -144,14 +164,16 @@ fn restic_is_too_old() {
     (test.take)();
     test.send("+backup backup:backups version=0.16.4 automatic old");
     let out = test.has(&["needs a newer version of restic"]);
-    for id in ["use-device-laptop", "look-device-laptop"] {
-        assert!(button(&out, id).contains("disabled"), "{out}");
-    }
+    assert!(
+        button(&out, "use-device-laptop").contains("disabled"),
+        "{out}"
+    );
     let can_get = matches!(test.app.installer.way, component::Way::Download(_));
     assert_eq!(out.contains("+button do-get-component "), can_get);
     test.send("!press 0 use-device-laptop");
     assert!(!(test.take)().contains("?add"));
     test.send("+backup backup:backups version=0.20.0 automatic");
+    test.space("quota=5000000000 free=5000000000");
     let out = (test.take)();
     assert!(
         !button(&out, "use-device-laptop").contains("disabled"),
@@ -163,12 +185,10 @@ fn restic_is_too_old() {
 fn a_backup_of_another_computer() {
     let mut test = Test::new();
     test.send(&format!("+{DEVICE}"));
-    test.send("!press 0 look-device-laptop");
-    let seq = Test::seq(&test.has(&["Looking for backups…"]), "space");
-    test.send(&format!(
-        ".space {seq} quota=5 used=3 devices=\"old\" names=\"Old PC\" sizes=2000000000 seen=1700000000"
-    ));
-    test.has(&["Old PC", "2.0 GB"]);
+    test.send("+linked-device devices:me this own name=Me");
+    test.space("quota=5 used=3 free=2 devices=\"old\nme\" names=\"Old PC\nMe\" sizes=\"2000000000\n5\" seen=\"1700000000\n5\"");
+    let out = test.has(&["Old PC", "On “Laptop”, 2.0 GB"]);
+    assert!(!out.contains("open-stored-1-laptop"), "{out}");
     test.send("!press 1 open-stored-0-laptop");
     let seq = Test::seq(&test.has(&["of=old", "read-only"]), "add");
     test.send(&format!(
@@ -321,7 +341,9 @@ fn storing_for_others() {
     test.send(&format!(
         "+{DEVICE} +linked-person devices:p1 name=Ana state=accepted"
     ));
-    test.send("!select 0 places selected=3 !press 0 do-offer");
+    let out = test.has(&["+menu-item menu-offer "]);
+    assert!(!out.contains("Storage for Others"), "{out}");
+    test.send("!press 0 menu-offer");
     test.has(&["+app-window offer-sheet", "own=My Devices", "p1=Ana"]);
     test.send("!change 0 offer-to value=p1 !change 1 offer-size value=250 !press 1 do-make-offer");
     let seq = Test::seq(&test.has(&["to=p1 bytes=250000000000"]), "offer");
@@ -349,24 +371,108 @@ fn storing_for_others() {
 }
 
 #[test]
-fn the_recovery_kit() {
+fn nobody_else_is_there() {
+    let test = Test::with_place("state=ready");
+    assert!(!test.app.sides().contains(&Shown::Offers));
+    let mut test = Test::new();
+    let out = (test.take)();
+    assert!(!out.contains("Offer Storage…") && out.contains("Add Location…"));
+    test.send(&format!("+{DEVICE}"));
+    test.has(&["Offer Storage…"]);
+}
+
+const PLACE: &str =
+    "+backup-place backup:p-laptop place=laptop name=Laptop kind=device device=laptop state=ready";
+
+#[test]
+fn after_account_recovery() {
+    let mut test = Test::new();
+    test.send(&format!("+{DEVICE}"));
+    test.space("quota=0 free=200000000000");
+    test.send(
+        "!press 0 use-device-laptop !change 0 setup-recovery value=3 !press 1 do-finish-setup",
+    );
+    let seq = Test::seq(&(test.take)(), "add");
+    test.send(PLACE);
+    test.send(&format!(".add {seq} place=laptop"));
+    // Only then, as nothing is there before
+    let out = test.has(&["?backup-recovery ", "devices:link days=3 device=laptop"]);
+    let seq = Test::seq(&out, "backup-recovery");
+    // It shows how it is, not what was wanted.
+    test.send(&format!(".backup-recovery {seq} error=cancelled"));
+    let out = test.has(&["+select recovery-1-laptop ", "value=never"]);
+    assert!(!out.contains("+alert"), "{out}");
+    test.send("!change 1 recovery-1-laptop value=7");
+    let seq = Test::seq(&test.has(&["days=7 device=laptop"]), "backup-recovery");
+    test.send(&format!(".backup-recovery {seq} error=offline"));
+    test.has(&["The device is offline."]);
+    // Where nobody may decide it from here, it can only be seen.
+    test.send(&format!(
+        "+{} backup-recovery-fixed reading=\"New PC\"",
+        DEVICE.replace("never", "3")
+    ));
+    let out = test.has(&["Allow After 3 Days", "“New PC” wants to read these backups"]);
+    assert!(!out.contains("+select recovery-"), "{out}");
+    test.send("!press 2 refuse-laptop");
+    test.has(&["?refuse-reading ", "device=laptop"]);
+}
+
+#[test]
+fn what_is_stored_here_after_account_recovery() {
     let mut test = Test::with_place("state=ready");
-    test.send("+backup backup:backups version=0.20.0 automatic offer-kit");
-    test.has(&["Only this computer has the password", "Not Now"]);
-    test.send("!press 0 do-first-kit");
+    test.send(
+        "+linked-device devices:me this own name=Me backup-recovery=0 \
+         +backup-offer backup:o-own offer=own to=own name=\"My Devices\" quota=5 used=1",
+    );
+    test.send("!select 0 places selected=3");
+    test.has(&["+select recovery-0-here ", "value=0"]);
+    test.send("!change 0 recovery-0-here value=never");
+    let out = test.has(&["?backup-recovery ", "days=never"]);
+    assert!(!out.contains("days=never device"), "{out}");
+    // Without an offer, there is no page for it.
+    test.send("-backup-offer backup:o-own");
+    assert_eq!(test.app.shown, Shown::Place("disk".into()));
+}
+
+#[test]
+fn backups_from_before_the_recovery() {
+    let mut test = Test::new();
+    let source = |more: &str| {
+        format!("+backup-source devices:source-pc device=pc name=Tower state=online {more}")
+    };
+    test.send(&source("reading=never"));
+    test.has(&["Someone has to confirm this computer there first."]);
+    test.send(&source("reading=possible days=3"));
+    test.has(&["That takes 3 days."]);
+    test.send("!press 0 read-pc");
+    test.has(&["?read-backups ", "devices:link device=pc"]);
+    test.send(&source("reading=waiting until=1700000000"));
+    let out = test.has(&["Available on "]);
+    assert!(!out.contains("+button read-pc") && !out.contains("?space "));
+    test.send(&source("reading=ready"));
+    test.has(&["?space ", "device=pc"]);
+    test.space("quota=5 devices=old names=Old sizes=2000000000 seen=1700000000");
+    test.has(&["On “Tower”, 2.0 GB"]);
+    test.send("!press 1 open-stored-0-pc");
+    test.has(&["?add ", "device=pc of=old name=Old read-only"]);
+    test.send(&source("reading=refused"));
+    test.has(&["One of your devices has refused this."]);
+    assert!(test.app.sources.is_empty());
+}
+
+#[test]
+fn the_backup_key() {
+    let mut test = Test::with_place("state=ready");
+    test.send("!press 0 do-kit");
     let seq = Test::seq(&(test.take)(), "kit");
     test.send(&format!(".kit {seq} text=\"abcd-efgh\" code=\"byo1:abcd\""));
     test.has(&["+app-window kit-sheet", "abcd-efgh", "$img("]);
     test.send("!press 1 do-print-kit");
-    let page = test.app.folder.join("recovery-kit.pdf");
+    let page = test.app.folder.join("backup-key.pdf");
     test.has(&["+print-dialog print"]);
     assert!(page.exists());
     test.send("!close 0 kit-sheet");
-    test.has(&[
-        "-print-dialog print",
-        "-app-window kit-sheet",
-        ".kit-done backup:backups",
-    ]);
+    test.has(&["-print-dialog print", "-app-window kit-sheet"]);
     assert!(!page.exists());
     let _ = std::fs::remove_dir(&test.app.folder);
 }

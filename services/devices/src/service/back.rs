@@ -11,6 +11,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::props::get;
 use byo_link::account::{Certificate, Log, Sync};
 use byo_link::channel::Peer;
+use byo_link::grants::Feature;
 use byo_link::keys::{self, BoxPublic, DeviceKeys, RecoveryKey};
 use byo_link::password::{self, Stretched, Stretching};
 use byo_link::pieces::{self, Piece};
@@ -214,6 +215,7 @@ impl Service {
             ..Kept::default()
         };
         self.back = Work::default();
+        self.backups = super::backups::Work::default();
         self.lines.clear();
         self.recent.clear();
         self.uses.clear();
@@ -221,9 +223,9 @@ impl Service {
         self.server_changed();
         self.dirty.kept = true;
         if by_others {
-            let text =
-                "Another one of your devices has done that. It can be added again in Devices.";
-            self.notify("This device was signed out", text);
+            let text = "Another one of your devices has done that. It can be added again.";
+            let place = super::questions::settings("account");
+            self.notify_about(&place, "This device was signed out", text);
         }
     }
 
@@ -371,9 +373,10 @@ impl Service {
                     service.log_changed();
                     if had_password {
                         service.ask_own(Request::ForgetPassword, |_, _| {});
-                        let text =
-                            "It belonged to the old way in. Choose a password again in Devices.";
-                        service.notify("Getting back in with a password is off", text);
+                        let text = "It belonged to the old recovery key. Choose a new password.";
+                        let place = super::questions::settings("recovery");
+                        let title = "Recovery with a password is off";
+                        service.notify_about(&place, title, text);
                     }
                     service.ways_changed();
                     service.give_all_pieces();
@@ -1175,9 +1178,10 @@ impl Service {
                 .map(|p| p.name)
                 .unwrap_or_default();
             let title = format!("“{name}” needs help to get back in");
-            self.notify(
+            self.notify_about(
+                &super::questions::settings_of("person", &account),
                 &title,
-                "Call them. If it is really them, enter the digits that they tell you in Devices.",
+                "Call them. If it is really them, enter the digits that they tell you.",
             );
         }
     }
@@ -1303,7 +1307,8 @@ impl Service {
 
     fn warn(&mut self, device: &str) {
         let title = format!("“{device}” is trying to get back in to your account");
-        self.notify(&title, "If that isn’t you, refuse it in Devices.");
+        let place = super::questions::settings("recovery");
+        self.notify_about(&place, &title, "If that isn’t you, refuse it.");
     }
 
     pub(super) fn is_recovering(&self) -> bool {
@@ -1322,7 +1327,7 @@ impl Service {
     // -- Joining again --------------------------------------------------------------------------------------------------------------------------
 
     /// What the account was before, on the device with which someone has got back in
-    fn eras_before(&self) -> Vec<OpHash> {
+    pub(super) fn eras_before(&self) -> Vec<OpHash> {
         let Some(log) = &self.log else {
             return Vec::new();
         };
@@ -1386,6 +1391,7 @@ impl Service {
         if let Some(log) = &self.log {
             self.say(peer, &Say::Sync(Sync::heads(log)));
         }
+        self.say_status();
         self.ask_to_rejoin(true);
         true
     }
@@ -1393,6 +1399,8 @@ impl Service {
     pub(super) fn returning_said(&mut self, peer: &TransportId, what: Say) {
         match what {
             Say::Rejoin(sealed) => self.wants_return(peer, &sealed),
+            Say::WantBackups => self.reading_wanted(peer),
+            Say::Backups(status) => self.source_said(peer, status),
             Say::Sync(Sync::Heads { account, heads }) if self.is_own(&account) => {
                 let answers = self
                     .log
@@ -1417,7 +1425,8 @@ impl Service {
     }
 
     /// Someone has shown the password of this computer, and wants it to be with the new device.
-    pub(super) fn rejoin(&mut self) {
+    /// `allows` is what that one can use here without asking, once it has let us in.
+    pub(super) fn rejoin(&mut self, allows: Vec<Feature>) {
         let (Some(log), Some(elsewhere)) = (&self.log, &mut self.kept.elsewhere) else {
             return;
         };
@@ -1427,16 +1436,20 @@ impl Service {
         match agreed {
             Ok(agreed) => {
                 elsewhere.agreed = Some(agreed);
+                elsewhere.allows = allows;
                 elsewhere.is_refused = false;
                 self.dirty.kept = true;
                 self.dirty.network = true;
                 self.dirty.shown = true;
+                // It may have been agreed to in the app, while we were asking as well.
+                self.end_questions(|a| matches!(a, About::Rejoin));
                 self.ask_to_rejoin(false);
             }
             Err(e) => {
                 tracing::warn!("this device can't rejoin: {e}");
-                let text = "Remove it here in Devices, and add it again like a new one.";
-                self.notify("This device can’t rejoin your account", text);
+                let text = "Sign out on it, and add it again like a new one.";
+                let place = super::questions::settings("account");
+                self.notify_about(&place, "This device can’t rejoin your account", text);
             }
         }
     }
@@ -1486,7 +1499,7 @@ impl Service {
         let Some(elsewhere) = self.kept.elsewhere.as_ref().filter(|e| e.agreed.is_some()) else {
             return;
         };
-        let era = elsewhere.era;
+        let (era, device, allows) = (elsewhere.era, elsewhere.device, elsewhere.allows.clone());
         let Some(log) = &mut self.log else {
             return;
         };
@@ -1508,6 +1521,7 @@ impl Service {
         };
         self.server.has = None;
         self.log_changed();
+        self.allow_with_setup(&device, &allows);
         self.notify("This device has rejoined your account", "");
     }
 
@@ -1586,8 +1600,8 @@ impl Service {
         self.notify("The other device was refused", text);
     }
 
-    pub(super) fn ask_about_rejoining(&mut self) {
-        self.ask_in_person(InPerson::Rejoin);
+    pub(super) fn ask_about_rejoining(&mut self, allows: Vec<Feature>) {
+        self.ask_in_person(InPerson::Rejoin { allows });
     }
 
     // -- Secrets for all devices of the account ------------------------------------------------------------------------------------------------------

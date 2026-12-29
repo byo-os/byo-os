@@ -1,4 +1,4 @@
-//! The recovery kit: a page with the password of the backups, also as a QR code. `print-dialog` only takes files, so the page is
+//! The backup key: a page with the password of the backups, also as a QR code. `print-dialog` only takes files, so the page is
 //! in a folder that nobody else can read, for as long as that is open.
 
 use std::fmt::Write as _;
@@ -9,7 +9,7 @@ use byo_kit::icons::Picture;
 use byo_kit::{files, folders};
 use qrcode::{Color, EcLevel, QrCode};
 
-const FILE: &str = "recovery-kit.pdf";
+const FILE: &str = "backup-key.pdf";
 /// Pixels for each square, and how much light there has to be around all of them, in squares
 const PIXELS: usize = 8;
 const QUIET: usize = 4;
@@ -95,7 +95,7 @@ fn escaped(text: &str) -> Option<String> {
 }
 
 pub fn pdf(kit: &Kit) -> Vec<u8> {
-    let mut page = "BT /F1 22 Tf 72 760 Td (Recovery Kit for Your Backups) Tj ET\n".to_owned();
+    let mut page = "BT /F1 22 Tf 72 760 Td (Backup Key) Tj ET\n".to_owned();
     for (i, note) in NOTES.iter().enumerate() {
         let _ = writeln!(page, "BT /F2 11 Tf 72 {} Td ({note}) Tj ET", 730 - i * 16);
     }
@@ -175,7 +175,7 @@ pub fn remove(folder: &Path) {
     if let Err(e) = fs::remove_file(folder.join(FILE))
         && e.kind() != io::ErrorKind::NotFound
     {
-        tracing::warn!("can't remove the page with the recovery kit: {e}");
+        tracing::warn!("can't remove the page with the backup key: {e}");
     }
 }
 

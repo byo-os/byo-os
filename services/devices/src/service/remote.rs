@@ -1,5 +1,6 @@
 //! The passphrase for remote access: asked for here, checked there, and never sent.
 
+use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
 use byo_kit::out::val;
@@ -68,13 +69,17 @@ impl Service {
 
     /// Someone has agreed, or knew the passphrase.
     pub(super) fn allowed(&mut self, who: &Who, feature: Feature) {
+        self.remember(who, feature);
+        self.recent.insert((who.device, feature), Instant::now());
+        // It can open this by itself from now on.
+        self.greet_all();
+    }
+
+    pub(super) fn remember(&mut self, who: &Who, feature: Feature) {
         self.kept.memory.agreed(who, feature);
         let until = now().saturating_add(MONTH);
         self.kept.allowed.insert(key(&who.device, feature), until);
-        self.recent.insert((who.device, feature), Instant::now());
         self.dirty.kept = true;
-        // It can open this by itself from now on.
-        self.greet_all();
     }
 
     /// What a device has to do before it can use this
@@ -167,9 +172,7 @@ impl Service {
 
     pub(super) fn tried(&mut self, device: &str, there: &str) {
         let title = format!("Wrong passphrases for “{there}”");
-        let body = format!(
-            "They came from “{device}”. If that wasn’t you, remove that device in Devices."
-        );
+        let body = format!("They came from “{device}”. If that wasn’t you, remove that device.");
         self.notify(&title, &body);
     }
 
@@ -233,6 +236,21 @@ impl Service {
     pub(super) fn drop_wanted(&mut self, number: u64) {
         if let Some(waiting) = self.remote.wanted.remove(&number) {
             let _ = waiting.wanted.answer.send(Knocked::No(Error::Denied));
+        }
+    }
+
+    /// These may not begin any more.
+    pub(super) fn refuse_wanted(&mut self, is_over: &BTreeSet<DeviceId>, may: fn(Feature) -> bool) {
+        let over = self
+            .remote
+            .wanted
+            .iter()
+            .filter(|(_, w)| is_over.contains(&w.device) && !may(w.wanted.feature));
+        for number in over.map(|(n, _)| *n).collect::<Vec<_>>() {
+            self.end_questions(|a| matches!(a, About::Passphrase(n) if *n == number));
+            if let Some(waiting) = self.remote.wanted.remove(&number) {
+                let _ = waiting.wanted.answer.send(Knocked::No(Error::ReportedLost));
+            }
         }
     }
 

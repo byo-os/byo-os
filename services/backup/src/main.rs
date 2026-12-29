@@ -4,7 +4,6 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -84,6 +83,10 @@ impl Outside for World {
 
     fn delete(&self, offer: &Offer) {
         self.hosting.delete(offer);
+    }
+
+    fn usual(&self) -> u64 {
+        self.hosting.usual()
     }
 
     fn folder(&self, offer: &Offer) -> PathBuf {
@@ -190,13 +193,9 @@ fn main() -> ExitCode {
         sockets.clone(),
         Arc::new(move |new| drop(news.send(Input::News(new)))),
     );
-    let has_offers = Arc::new(AtomicBool::new(false));
     {
-        let (hosting, has_offers) = (hosting.clone(), has_offers.clone());
-        link.serve(
-            move || has_offers.load(Ordering::Relaxed),
-            move |incoming| hosting.take(incoming),
-        );
+        let hosting = hosting.clone();
+        link.serve(move |incoming| hosting.take(incoming));
     }
     let limit = Limit::default();
     let busy = Arc::new(());
@@ -235,10 +234,7 @@ fn main() -> ExitCode {
             // What restic has written until now isn't lost, and it removes its lock.
             Some(end) if Arc::strong_count(&busy) <= 2 || Instant::now() > end => break,
             Some(_) => {}
-            None => {
-                service.tick(now());
-                has_offers.store(service.has_offers(), Ordering::Relaxed);
-            }
+            None => service.tick(now()),
         }
     }
     // The stores end when nobody can tell them anything any more.

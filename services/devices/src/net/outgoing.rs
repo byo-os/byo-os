@@ -30,12 +30,20 @@ pub(super) async fn open(inner: &Arc<Inner>, mut socket: UnixStream, mut open: O
     if let Some(places) = open.near.take() {
         return near::open(inner, socket, open, places).await;
     }
-    let link = match slots::find(inner, &open.to) {
-        None => Err(Error::Unknown),
-        Some(slot) => slot.wait(open.wait).await.ok_or(match slot.is_asleep() {
-            true => Error::Asleep,
-            false => Error::Offline,
-        }),
+    let (_holds, own) = mpsc::unbounded_channel();
+    let mut verdicts = open.held.take().unwrap_or(own);
+    let link = async {
+        match slots::find(inner, &open.to) {
+            None => Err(Error::Unknown),
+            Some(slot) => slot.wait(open.wait).await.ok_or(match slot.is_asleep() {
+                true => Error::Asleep,
+                false => Error::Offline,
+            }),
+        }
+    };
+    let link = tokio::select! {
+        link = link => link,
+        () = incoming::let_go(&mut verdicts) => Err(Error::Lost),
     };
     let link = match link {
         Ok(link) => link,
@@ -55,7 +63,11 @@ pub(super) async fn open(inner: &Arc<Inner>, mut socket: UnixStream, mut open: O
         wait_for_ok(&mut recv, &mut socket).await?;
         Ok::<_, Error>((send, recv, flow))
     };
-    let (mut send, mut recv, flow) = match result.await {
+    let result = tokio::select! {
+        result = result => result,
+        () = incoming::let_go(&mut verdicts) => Err(Error::Lost),
+    };
+    let (mut send, mut recv, flow) = match result {
         Ok(all) => all,
         Err(error) => return drop(answer(&mut socket, &Answer::error(&error)).await),
     };
@@ -65,8 +77,6 @@ pub(super) async fn open(inner: &Arc<Inner>, mut socket: UnixStream, mut open: O
     {
         return;
     }
-    // Nobody but the program and the other side can end it.
-    let (_holds, mut verdicts) = mpsc::unbounded_channel();
     let connection = &link.connection;
     incoming::carry(
         connection,

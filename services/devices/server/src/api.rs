@@ -20,6 +20,10 @@ pub const PIECE: usize = 16 << 10;
 /// How long one can wait for new messages, in seconds
 pub const WAIT: u32 = 240;
 
+/// How many days someone who gets back in may have to wait, and how long it is if nobody has chosen
+pub const WAITS: [u8; 5] = [0, 1, 3, 7, 14];
+pub const USUAL_WAIT: u8 = 3;
+
 /// Where to ask what a server is. The answer is an [`About`].
 pub const ABOUT: &str = "/.well-known/byo-devices";
 
@@ -105,6 +109,11 @@ pub enum Request {
     },
     /// Nobody of us has lost anything.
     Refuse,
+    /// How many days the server waits before someone can get back in, one of [`WAITS`]. A longer time counts at once, and a shorter one
+    /// after what it was until then. The answer says so.
+    Patience {
+        days: u8,
+    },
     /// Forget our account, and don't take it again. Only for the last device that is in it.
     Delete,
     /// A set of keys that others encrypt messages for us with, as `byo_link::prekeys` makes them. It replaces the one before.
@@ -177,6 +186,12 @@ pub enum Reply {
         /// How many one-time keys there still are, or nothing if there is no set
         #[serde(default)]
         keys: Option<u32>,
+        /// Older servers don't say it, and always wait for three days, or one with a password. It is also missing without an account.
+        #[serde(default)]
+        patience: Option<Patience>,
+    },
+    Patience {
+        patience: Patience,
     },
     Number {
         number: u32,
@@ -228,6 +243,68 @@ pub enum Reply {
 pub struct Waiting {
     /// What `Approve` had
     pub meeting: String,
+}
+
+/// How long the server waits before someone can get back in
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Patience {
+    pub days: u8,
+    /// A shorter time that doesn't count yet
+    #[serde(default)]
+    pub next: Option<Shorter>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Shorter {
+    pub days: u8,
+    /// When it begins to count, in seconds since 1970
+    pub from: u64,
+}
+
+impl Default for Patience {
+    fn default() -> Self {
+        Self {
+            days: USUAL_WAIT,
+            next: None,
+        }
+    }
+}
+
+impl Patience {
+    /// What it is at a time
+    pub fn at(self, now: u64) -> Self {
+        match self.next {
+            Some(next) if next.from <= now => Self {
+                days: next.days,
+                next: None,
+            },
+            _ => self,
+        }
+    }
+
+    /// Someone wants another time. Nobody gets in sooner with it than without: whoever has one of the devices for a moment, or knows the
+    /// password, still has to wait for as long as it was, and all other devices hear of it in that time.
+    pub fn change(self, days: u8, now: u64) -> Self {
+        let old = self.at(now);
+        if days >= old.days {
+            return Self { days, next: None };
+        }
+        if old.next.is_some_and(|n| n.days == days) {
+            return old;
+        }
+        let from = now.saturating_add(u64::from(old.days) * 86_400);
+        Self {
+            days: old.days,
+            next: Some(Shorter { days, from }),
+        }
+    }
+}
+
+/// The server tells the other devices of an account that one has changed that.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PatienceChanged {
+    pub patience: Patience,
+    pub by: TransportId,
 }
 
 /// Someone wants to get back in to our account.

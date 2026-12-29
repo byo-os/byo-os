@@ -11,8 +11,8 @@ use byo_kit::{form, split};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
-use super::model::{Device, Offer, Place};
-use super::{APP, App, Look, Offering, Shown, Source};
+use super::model::{Before, Device, Offer, Place, Recovery};
+use super::{APP, App, Look, OWN, Offering, SetUp, Shown, Source};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;
@@ -25,7 +25,7 @@ pub static MENUS: [(&str, Items); 4] = [
             ("add", "Add Location…", "Ctrl+N"),
             ("offer", "Offer Storage…", ""),
             LINE,
-            ("kit", "Recovery Kit…", ""),
+            ("kit", "Save Backup Key…", ""),
             ("password", "Choose Password…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
@@ -207,7 +207,13 @@ impl Drawn {
         let time = app.look.as_ref().map(time_line).unwrap_or_default();
         self.time.update("look-time", time, page);
         self.page.update("all", content(app), page);
-        let titles = menus::draw(&MENUS, |item| {
+        // Without anyone else, there is nobody to offer something to.
+        let all = MENUS.map(|(title, items)| {
+            let items = items.iter().filter(|i| i.0 != "offer" || app.has_others());
+            (title, items.copied().collect::<Vec<_>>())
+        });
+        let all = all.each_ref().map(|(title, items)| (*title, &items[..]));
+        let titles = menus::draw(&all, |item| {
             item.disable(!can(app, item.name));
             if item.name == "pause" && app.model.main.paused_until.is_some() {
                 item.label = "Resume";
@@ -346,9 +352,6 @@ fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
 fn place(app: &App, place: &Place) -> Vec<Part> {
     let mut all = Vec::new();
     let main = &app.model.main;
-    if main.offers_kit {
-        all.push(kit_card());
-    }
     all.push(Part::new("form-group", "head", |id, page| {
         form::card(id, "", page, |page| {
             let note = match place.message.is_empty() {
@@ -425,12 +428,17 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
             }
             if !place.is_read_only() {
                 let who = match main.is_sealed {
-                    true => "Your devices can open the backups.",
-                    false => "Only this computer can open the backups.",
+                    true => "Your devices can open the backups. The key opens them, too.",
+                    false => {
+                        "Only this computer can open the backups. If you lose it, you need the key."
+                    }
                 };
-                form::row("fact-password", "Password", who, page, |page| {
-                    button("do-kit", "Recovery Kit…", "", "sm", page);
+                form::row("fact-password", "Backup key", who, page, |page| {
+                    button("do-kit", "Save Backup Key…", "", "sm", page);
                 });
+                if let Some(device) = app.model.device(&place.device).filter(|d| d.is_own) {
+                    recovery(app, &device.id, &device.recovery, page);
+                }
             }
             if place.unread > 0 {
                 let note = "Other users or programs don’t allow access to them.";
@@ -461,17 +469,48 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
     all
 }
 
-fn kit_card() -> Part {
-    Part::new("form-group", "kit", |id, page| {
-        form::card(id, "", page, |page| {
-            let note = "Only this computer has the password of your backups. If you lose it, nobody can open them. A recovery \
-                        kit is a page with the password that you keep somewhere else.";
-            form::wide_row("kit-row", "Recovery Kit", note, page, |page| {
-                button("do-no-kit", "Not Now", "ghost", "sm", page);
-                button("do-first-kit", "Show…", "", "sm", page);
-            });
+/// After how many days a new device can read backups, as `?backup-recovery` wants them
+const WAITS: [(&str, &str); 6] = [
+    ("never", "Someone Has to Confirm"),
+    ("0", "Allow Immediately"),
+    ("1", "Allow After 1 Day"),
+    ("3", "Allow After 3 Days"),
+    ("7", "Allow After 7 Days"),
+    ("14", "Allow After 14 Days"),
+];
+
+const RECOVERY: &str = "After account recovery";
+
+fn choose_recovery(id: &str, value: &str, page: &mut Page) {
+    let note = "If you lose all your devices, the new one on which you recover your account can restore these backups.";
+    form::wide_row(id, RECOVERY, note, page, |page| {
+        let options = WAITS.map(|(days, label)| format!("{days}={label}"));
+        form::select_as_wide(id, &options.join("\n"), value, "w-60", page);
+    });
+}
+
+/// `whose` is the device with the backups, or `here`.
+fn recovery(app: &App, whose: &str, recovery: &Recovery, page: &mut Page) {
+    if !recovery.reader.is_empty() {
+        let label = format!("“{}” wants to read these backups", recovery.reader);
+        let note = "Your account was recovered on it.";
+        let row = format!("reading-{whose}");
+        form::row_with_icon(&row, WARNING, &label, note, page, |page| {
+            button(&format!("refuse-{whose}"), "Don’t Allow", "", "sm", page);
         });
-    })
+    }
+    if recovery.after.is_empty() {
+        return;
+    }
+    // Another ID after one that didn't work, so that it shows how it is again
+    let id = format!("recovery-{}-{whose}", app.failures);
+    match recovery.is_fixed {
+        true => {
+            let known = WAITS.iter().find(|(days, _)| *days == recovery.after);
+            fact(&id, RECOVERY, known.map_or("", |(_, label)| label), page);
+        }
+        false => choose_recovery(&id, &recovery.after, page),
+    }
 }
 
 /// Where backups could go, or be restored from
@@ -533,7 +572,9 @@ fn adding(app: &App) -> Vec<Part> {
             });
         });
     }));
-    let devices: Vec<&Device> = app.model.devices.iter().filter(|d| d.can_store()).collect();
+    // Others have to offer something first.
+    let is_shown = |d: &&Device| d.can_store() && (d.is_own || app.has_space(d));
+    let devices: Vec<&Device> = app.model.devices.iter().filter(is_shown).collect();
     if !devices.is_empty() {
         all.push(Part::new("form-group", "devices", |id, page| {
             form::card(id, "Devices", page, |page| {
@@ -541,27 +582,22 @@ fn adding(app: &App) -> Vec<Part> {
                     newer_restic(app, page);
                 }
                 for device in devices {
-                    let whose = match device.is_own {
-                        true => "Your device",
-                        false => app.model.person(&device.person),
+                    let space = match app.source(&device.id) {
+                        _ if !device.is_online => "Offline".to_owned(),
+                        Some(Source::Found(space)) => format!("{} available", bytes(space.free)),
+                        Some(Source::Failed(why)) => why.clone(),
+                        Some(Source::Asked) => "Checking…".to_owned(),
+                        None => String::new(),
                     };
-                    let mut about = whose.to_owned();
-                    if !device.is_online {
-                        about.push_str(", offline");
-                    }
-                    if !device.has_storage {
-                        about.push_str(". Offer storage there in Backups first.");
-                    }
+                    let about = match app.model.person(&device.person) {
+                        "" => space,
+                        person => format!("{person}, {space}"),
+                    };
                     let icon = device_icon(app, &device.id);
                     let row = format!("device-{}", device.id);
                     form::row_with_icon(&row, icon, &device.name, &about, page, |page| {
-                        let is_possible = device.has_storage && !is_old;
-                        choose(
-                            &format!("use-device-{}", device.id),
-                            "Use",
-                            is_possible,
-                            page,
-                        );
+                        let id = format!("use-device-{}", device.id);
+                        choose(&id, "Use", app.has_space(device), page);
                     });
                 }
             });
@@ -594,65 +630,57 @@ fn sources(app: &App, choose: &dyn Fn(&str, &str, bool, &mut Page)) -> Part {
             form::row_with_icon("source-disk", DISK, "Disk or folder", "", page, |page| {
                 choose("do-choose-source", "Choose…", true, page);
             });
-            // There is nothing on the others.
-            for device in app.model.devices.iter().filter(|d| d.has_storage) {
-                let source = app.sources.iter().filter(|(id, _)| *id == device.id);
-                let source = source.map(|(_, s)| s).next();
-                let note = match source {
-                    None => "",
-                    Some(Source::Asked) => "Looking for backups…",
-                    Some(Source::Failed(why)) => why,
-                    Some(Source::Found(all)) if all.is_empty() => "No backups that you can open",
-                    Some(Source::Found(_)) => "",
-                };
-                let is_possible = !app.model.main.is_old;
-                let icon = device_icon(app, &device.id);
-                form::row_with_icon(
-                    &format!("source-{}", device.id),
-                    icon,
-                    &device.name,
-                    note,
-                    page,
-                    |page| {
-                        if !matches!(source, Some(Source::Asked)) {
-                            choose(
-                                &format!("look-device-{}", device.id),
-                                "Look for Backups",
-                                is_possible,
-                                page,
-                            );
-                        }
-                    },
-                );
-                let Some(Source::Found(all)) = source else {
+            for before in &app.model.before {
+                from_before(before, choose, page);
+            }
+            for (device, source) in &app.sources {
+                let Source::Found(space) = source else {
                     continue;
                 };
-                for (j, stored) in all.iter().enumerate() {
-                    let name = if stored.name.is_empty() {
-                        "Unknown computer"
-                    } else {
-                        &stored.name
+                let on = app.name_of(device);
+                for (j, stored) in space.stores.iter().enumerate() {
+                    // That is what this computer stores there itself.
+                    if stored.of == app.model.this {
+                        continue;
+                    }
+                    let name = match &*stored.name {
+                        "" => "Unknown computer",
+                        name => name,
                     };
-                    let note = format!("{}, {}", bytes(stored.bytes), time(stored.seen));
-                    form::row_with_icon(
-                        &format!("stored-{j}-{}", device.id),
-                        HISTORY,
-                        name,
-                        &note,
-                        page,
-                        |page| {
-                            choose(
-                                &format!("open-stored-{j}-{}", device.id),
-                                "Open",
-                                is_possible,
-                                page,
-                            );
-                        },
-                    );
+                    let size = bytes(stored.bytes);
+                    let note = format!("On “{on}”, {size}, {}", time(stored.seen));
+                    let row = format!("stored-{j}-{device}");
+                    form::row_with_icon(&row, HISTORY, name, &note, page, |page| {
+                        let id = format!("open-stored-{j}-{device}");
+                        choose(&id, "Open", !app.model.main.is_old, page);
+                    });
                 }
             }
         });
     })
+}
+
+/// A device that doesn't know this one yet, as our account was recovered here
+fn from_before(before: &Before, choose: &dyn Fn(&str, &str, bool, &mut Page), page: &mut Page) {
+    let note = match &*before.reading {
+        "ready" => return,
+        _ if !before.is_online => "Offline".to_owned(),
+        "possible" if before.days == 0 => "You can ask to restore the backups there.".to_owned(),
+        "possible" => format!(
+            "You can ask to restore the backups there. That takes {}.",
+            count(before.days, "day")
+        ),
+        "waiting" => format!("Available on {}", time(before.until)),
+        "refused" => "One of your devices has refused this.".to_owned(),
+        _ => "Someone has to confirm this computer there first.".to_owned(),
+    };
+    let row = format!("before-{}", before.id);
+    form::row_with_icon(&row, HISTORY, &before.name, &note, page, |page| {
+        if before.reading == "possible" {
+            let id = format!("read-{}", before.id);
+            choose(&id, "Ask", before.is_online, page);
+        }
+    });
 }
 
 fn files(app: &App) -> Vec<Part> {
@@ -787,6 +815,9 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
                     form::label(&none, "No backups yet", "", page);
                 });
             }
+            if offer.to == OWN {
+                recovery(app, "here", &app.model.own_recovery, page);
+            }
             for (j, kept) in offer.kept.iter().enumerate() {
                 let name = if kept.name.is_empty() {
                     "Unknown device"
@@ -887,9 +918,48 @@ fn sheet(
 
 const BUTTONS: &str = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
 
+/// Before the first backup to another device
+pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
+    sheet(
+        "setup-sheet",
+        &format!("Back Up to “{name}”"),
+        300,
+        page,
+        |page| {
+            page.put_with("form-group", "setup-form", &[], |page| {
+                page.view("setup-password", "w-full flex-col", |page| {
+                    password_row(false, page);
+                });
+                if let Some(after) = &set_up.recovery {
+                    choose_recovery("setup-recovery", after, page);
+                }
+            });
+            page.view("setup-space", "flex-1 min-h-0", |_| ());
+            page.view("setup-buttons", BUTTONS, |page| {
+                button("do-end-setup", "Cancel", "", "", page);
+                button("do-finish-setup", "Back Up", "primary", "", page);
+            });
+        },
+    );
+}
+
+fn password_row(is_chosen: bool, page: &mut Page) {
+    let note = match is_chosen {
+        true => "Your own",
+        false => "A strong one is created for you.",
+    };
+    form::row("setup-password-line", "Password", note, page, |page| {
+        button("do-password", "Choose…", "", "sm", page);
+    });
+}
+
+pub fn password_is_chosen(page: &mut Page) {
+    page.patch_with("view", "setup-password", |page| password_row(true, page));
+}
+
 /// The password, for people and for a camera. `picture` has the code, and how wide it is.
 pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
-    sheet("kit-sheet", "Recovery Kit", 480, page, |page| {
+    sheet("kit-sheet", "Backup Key", 480, page, |page| {
         let note = "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone.";
         page.text("kit-note", note, "text-sm text-fg w-full shrink-0");
         if let Some((picture, side)) = picture {
@@ -978,7 +1048,7 @@ pub fn can(app: &App, name: &str) -> bool {
     match name {
         "add" => main.is_there && look.is_none(),
         "offer" => main.is_there && !app.can_get_offers().is_empty(),
-        "kit" | "first-kit" => app.model.has_backups(),
+        "kit" => app.model.has_backups(),
         "password" => is_ready && !app.model.has_backups(),
         "start" => is(&|p| !p.is_read_only() && !p.is_running()),
         "start-metered" => is(&|p| p.is_metered),

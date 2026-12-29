@@ -209,7 +209,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `computers`  | Shows the other computers of `byo-remote`, connects to them and opens their apps |
 | `remote`     | [Apps of other computers](#apps-of-other-computers). Only what the profile says  |
 | `device-links` | Is `byo-devices`: which [devices and people](../../services/devices/CONNECTED.md) there are, and what they may do |
-| `devices`    | Shows those, and changes what they may do. Only for `byo-device-center`          |
+| `devices`    | Shows those, and changes what they may do. Only for `byo-device-center` and `byo-preferences` |
 | `peers`      | Opens streams to connected devices and takes theirs, with `?pass` and `?serve`   |
 | `peer-nothing` | Nothing at all. Every other device begins with this, before the profile of a feature allows something |
 | `device-mail` | Leaves sealed messages for devices that are off. Only for `byo-messages`       |

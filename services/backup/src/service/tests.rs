@@ -17,6 +17,7 @@ struct Wanted {
     deleted: Vec<String>,
     mounts: usize,
     rate: u64,
+    free: u64,
 }
 
 #[derive(Clone, Default)]
@@ -50,6 +51,10 @@ impl Outside for World {
 
     fn delete(&self, offer: &Offer) {
         self.0.borrow_mut().deleted.push(offer.id.clone());
+    }
+
+    fn usual(&self) -> u64 {
+        self.0.borrow().free / 2
     }
 
     fn folder(&self, offer: &Offer) -> PathBuf {
@@ -213,10 +218,7 @@ fn one_after_the_other() {
     let work = test.add("path=/media/disk name=\"My Disk\"");
     let text = (test.take)();
     assert!(text.contains(".add 1 place=my-disk"), "{text}");
-    assert!(
-        text.contains("+backup-place p-my-disk") && text.contains("offer-kit"),
-        "{text}"
-    );
+    assert!(text.contains("+backup-place p-my-disk"), "{text}");
     // The first one begins at once, and there is only one at a time.
     assert!(has_backup(&work));
     assert!(!has_backup(&test.pass(1)));
@@ -259,10 +261,21 @@ fn away_and_back() {
         text.contains("+notification n-disk summary=\"No backup to “Disk” for 7 days\""),
         "{text}"
     );
-    test.pass(HOUR);
+    // It was said, and stays visible in the app.
+    for _ in 0..4 {
+        test.pass(7 * DAY);
+    }
     assert!(!(test.take)().contains("+notification"));
     test.is_there = true;
-    assert!(has_backup(&test.pass(LOOK)));
+    let work = test.pass(LOOK);
+    assert!(has_backup(&work));
+    test.finish(work, Ok(()));
+    // The next time, it is said again.
+    test.is_there = false;
+    test.pass(LOOK);
+    (test.take)();
+    test.pass(8 * DAY);
+    assert!((test.take)().contains("+notification n-disk"));
 }
 
 #[test]
@@ -391,7 +404,7 @@ fn storage_for_others() {
     assert!((test.take)().contains(".offer 2 error=short"));
     test.say("?offer 3 backup:backups to=ben bytes=5000000000");
     assert!((test.take)().contains(".offer 3 offer=ben"));
-    assert!(test.service.has_offers() && test.service.config.offers[0].is_made);
+    assert!(test.service.config.offers[0].is_made);
     let device = Report {
         device: "abc".into(),
         kept: 7,
@@ -428,6 +441,49 @@ fn storage_for_others() {
 }
 
 #[test]
+fn storage_that_own_devices_ask_for() {
+    let mut test = Test::new("service-wanted");
+    let wanted = |test: &mut Test| {
+        test.service.hear(Input::News(News::Wanted), test.now);
+        test.service.config.offers.len()
+    };
+    test.world.0.borrow_mut().free = SMALLEST_OFFER;
+    assert_eq!(wanted(&mut test), 0, "half of it is too little");
+    test.world.0.borrow_mut().free = 400 * SMALLEST_OFFER;
+    assert_eq!(wanted(&mut test), 1);
+    let offer = &test.service.config.offers[0];
+    assert_eq!((&*offer.to, offer.bytes), (OWN, 200 * SMALLEST_OFFER));
+    // What people have changed stays.
+    test.say(".quota backup:backups offer=my-devices bytes=3000000000");
+    assert_eq!(wanted(&mut test), 1);
+    assert_eq!(test.service.config.offers[0].bytes, 3_000_000_000);
+}
+
+#[test]
+fn a_device_from_before() {
+    let mut test = Test::new("service-before");
+    let source = |reading: &str| {
+        format!(
+            "+backup-source devices:source-abc device=abc name=Tower state=online reading={reading}"
+        )
+    };
+    let add = "?add 1 backup:backups device=abc of=old name=Old read-only password=abcdefghijkl";
+    test.say(&source("waiting"));
+    assert!(test.say(add).is_empty());
+    assert!((test.take)().contains(".add 1 error=gone"));
+    test.say(&source("ready"));
+    // Nothing can go there.
+    assert!(test.say("?add 2 backup:backups device=abc").is_empty());
+    assert!((test.take)().contains(".add 2 error=gone"));
+    let work = test.add("device=abc of=old name=Old read-only password=abcdefghijkl");
+    assert!(matches!(&work[..], [Work::List(..)]));
+    let place = test.service.config.places[0].clone();
+    assert!(test.service.is_there(&place) && place.person.is_empty());
+    test.say(&source("refused"));
+    assert!(!test.service.is_there(&place));
+}
+
+#[test]
 fn settings_and_passwords() {
     let mut test = Test::new("service-settings");
     test.say("!change 0 set-upload-limit value=500 type=number !change 1 set-include value=games type=list");
@@ -456,7 +512,7 @@ fn settings_and_passwords() {
     assert!(work.iter().any(|w| matches!(w, Work::Seal(_))));
     test.done(Done::Sealed(Some("eA==".into())));
     let main = test.service.drawn.sent_for_tests("backup", MAIN);
-    assert!(has(&main, "sealed") && !has(&main, "offer-kit"));
+    assert!(has(&main, "sealed"));
 }
 
 #[test]
