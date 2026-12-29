@@ -432,6 +432,7 @@ impl Pages {
                         found: Vec::new(),
                     };
                     self.open_sheet(sheet, seat);
+                    self.find_contacts();
                 }
             }
             "open-invite" => {

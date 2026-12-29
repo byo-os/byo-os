@@ -68,7 +68,7 @@ impl Pages {
                 }
                 typed.clone_from(&value);
                 found.clear();
-                self.find_contacts(&value);
+                self.find_contacts();
             }
             _ => return false,
         }

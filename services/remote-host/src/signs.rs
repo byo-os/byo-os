@@ -18,6 +18,8 @@ pub struct Line {
     title: &'static str,
     what: String,
     stop: String,
+    /// There is a notification, too.
+    is_said: bool,
 }
 
 impl Line {
@@ -37,6 +39,7 @@ impl Line {
                 (false, _) => format!("“{name}” can view this screen"),
             },
             stop: format!("Disconnect “{name}”"),
+            is_said: true,
         }
     }
 
@@ -52,6 +55,8 @@ impl Line {
                 Stage::Lost => format!("Waiting for “{name}”…"),
             },
             stop: format!("Stop Showing on “{name}”"),
+            // Someone here has started it, and sees it there.
+            is_said: stage != Stage::Shown,
         }
     }
 }
@@ -70,12 +75,13 @@ impl Signs {
         }
         // It would show what was before.
         self.close_menu(page);
-        for old in &self.lines {
-            if !new.iter().any(|l| l.id == old.id) {
+        for old in self.lines.iter().filter(|l| l.is_said) {
+            if !new.iter().any(|l| l.is_said && l.id == old.id) {
                 page.remove("notification", &format!("note-{}", old.id));
             }
         }
-        for line in new.iter().filter(|l| !self.lines.contains(l)) {
+        let is_new = |l: &&Line| l.is_said && !self.lines.contains(l);
+        for line in new.iter().filter(is_new) {
             let id = &line.id;
             let note = [
                 val("app", NAME),
@@ -95,7 +101,7 @@ impl Signs {
         }
         let what = match &self.lines[..] {
             [line] => line.what.clone(),
-            lines => format!("{} devices show screens of this computer", lines.len()),
+            lines => format!("Screens are shared with {} devices", lines.len()),
         };
         let sign = [
             val("app-id", APP),

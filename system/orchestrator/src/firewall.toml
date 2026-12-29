@@ -363,9 +363,9 @@ rules = [
   "allow ask     calendars,calendar,reminder-list?*",
 ]
 
-# Shows address books and changes them
+# Shows address books and changes them, and who of them is connected
 [profile.contacts]
-rules = ["allow observe address-book", "allow ask contacts,address-book?*"]
+rules = ["allow observe address-book,linked-person", "allow ask contacts,address-book?*"]
 
 # Only gets to know whom someone means, and their birthdays
 [profile.people]

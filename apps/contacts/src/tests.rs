@@ -470,3 +470,26 @@ fn settings() {
     t.send("!activate 2 menu-new");
     assert_eq!(t.0.form.as_ref().unwrap().card.book, "in-y");
 }
+
+#[test]
+fn someone_who_is_connected() {
+    let mut t = Test::new();
+    let out = t.ana();
+    assert!(!out.contains("do-message"), "{out}");
+    let out = t.send(
+        "+linked-person devices:p1 name=Ana contact=a state=asks
+         +linked-person devices:p2 name=Bo state=accepted",
+    );
+    assert!(!out.contains("do-message"), "{out}");
+    let out = t.send("@linked-person devices:p1 state=accepted");
+    assert!(
+        out.contains("+button do-message") && out.contains("Connected"),
+        "{out}"
+    );
+    let out = t.send("!press 0 do-message");
+    assert!(out.contains("url=byo-chat:p-p1"), "{out}");
+    let out = t.send("!press 1 do-linked");
+    assert!(out.contains("byo-settings:people?id=person%3Ap1"), "{out}");
+    let out = t.send("-linked-person devices:p1");
+    assert!(out.contains("-button do-message"), "{out}");
+}

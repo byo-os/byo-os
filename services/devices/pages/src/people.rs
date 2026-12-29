@@ -3,33 +3,32 @@
 use super::*;
 
 impl Pages {
-    pub(crate) fn find_contacts(&mut self, text: &str) {
-        let Some(contacts) = self.contacts.clone() else {
+    /// What contacts are looked for with: what someone has typed, and before that those with the name of the person
+    fn contact_wanted(&self) -> Option<String> {
+        let Some(Sheet::Contact { person, typed, .. }) = &self.sheet else {
+            return None;
+        };
+        let name = || self.model.person(person).map(|p| p.name.clone());
+        let typed = Some(typed.trim().to_owned()).filter(|t| !t.is_empty());
+        typed.or_else(name)
+    }
+
+    pub(crate) fn find_contacts(&mut self) {
+        let (Some(contacts), Some(text)) = (self.contacts.clone(), self.contact_wanted()) else {
             return;
         };
-        let text = text.trim();
-        if text.is_empty() {
-            return;
-        }
         // Some only have a number.
         for kind in ["email", "phone"] {
-            let props = [val("text", text), val("kind", kind), val("limit", "8")];
-            self.ask(
-                &contacts,
-                "complete",
-                &props,
-                Asked::Contacts(text.to_owned()),
-            );
+            let props = [val("text", &*text), val("kind", kind), val("limit", "8")];
+            self.ask(&contacts, "complete", &props, Asked::Contacts(text.clone()));
         }
     }
 
     pub(crate) fn take_contacts(&mut self, text: &str, props: &[Prop]) {
-        let Some(Sheet::Contact { typed, found, .. }) = &mut self.sheet else {
+        let is_wanted = self.contact_wanted().is_some_and(|w| w == text);
+        let Some(Sheet::Contact { found, .. }) = self.sheet.as_mut().filter(|_| is_wanted) else {
             return;
         };
-        if typed.trim() != text {
-            return;
-        }
         let lines = |name| get(props, name).unwrap_or_default().lines();
         let all = lines("ids").zip(lines("names")).zip(lines("values"));
         for ((id, name), value) in all.take(8) {

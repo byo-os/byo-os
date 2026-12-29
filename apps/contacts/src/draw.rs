@@ -700,6 +700,14 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                 );
             }
             page.view("card-quick", "shrink-0 flex-row gap-2 py-3", |page| {
+                if contacts.linked().is_some() {
+                    let props = [
+                        val("label", "Message"),
+                        val("icon", "sf:message fd:chat-message-new"),
+                        val("variant", "bubble"),
+                    ];
+                    page.put("button", "do-message", &props);
+                }
                 for (label, kind, icon) in quick {
                     let mut props = vec![
                         val("label", label),
@@ -718,6 +726,20 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                         for (i, entry) in entries.iter().enumerate() {
                             shown_entry(kind, i, &entry.label, &entry.value, page);
                         }
+                    }
+                    if contacts.linked().is_some() {
+                        line("linked", "Devices", page, |page| {
+                            page.view("linked-row", "w-full flex-row items-center", |page| {
+                                page.text("linked-text", "Connected", "text-sm text-fg flex-1");
+                                let props = [
+                                    val("label", "Show"),
+                                    val("variant", "ghost"),
+                                    val("size", "sm"),
+                                    val("class", "shrink-0"),
+                                ];
+                                page.put("button", "do-linked", &props);
+                            });
+                        });
                     }
                     if !card.birthday.is_empty() {
                         let mut text = card::show_birthday(&card.birthday);
@@ -1049,6 +1071,7 @@ pub fn can(contacts: &Contacts, name: &str) -> bool {
         },
         "exportall" | "newgroup" | "import" | "undo" | "redo" | "duplicates" => is_there,
         "renamegroup" | "deletegroup" => is_group,
+        "message" | "linked" => contacts.linked().is_some(),
         "openvalue" => contacts.menu.is_some_and(|(kind, at)| {
             let entry = contacts
                 .card

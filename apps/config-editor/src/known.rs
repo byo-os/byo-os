@@ -29,7 +29,7 @@ pub static DOMAINS: [(&str, &str); 67] = [
     ("contacts", "Contacts"),
     ("containers", "Containers"),
     ("desktop", "Wallpaper and files on the desktop"),
-    ("devices", "Your other devices"),
+    ("devices", "Keyboard and pointer of other devices"),
     ("dictation", "Dictation"),
     ("dictionary", "Dictionary"),
     ("disk-usage", "Disk Usage"),

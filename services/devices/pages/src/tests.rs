@@ -1800,7 +1800,13 @@ fn a_contact_for_someone() {
     let mut test = Test::ready(Home::Settings);
     test.go(Place::Person("bob".into()));
     test.press("go-contact");
-    (test.take)();
+    // Someone who is called the same is there right away.
+    test.answer(
+        "complete",
+        &["text=Bob kind=email", "kind=phone"],
+        "names=\"Bob May\" values=\"556\" ids=c8",
+    );
+    test.has(&["label=\"Bob May\""]);
     test.event("input", "in-find value=bo");
     test.answer(
         "complete",

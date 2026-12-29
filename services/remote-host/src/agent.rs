@@ -1450,7 +1450,7 @@ mod tests {
         let mut other = t.connect(Kind::Share, "B");
         t.work(1);
         let out = t.hears("!press 0 ask button=look");
-        assert!(out.contains("2 devices show screens"), "{out}");
+        assert!(out.contains("shared with 2 devices"), "{out}");
         assert_eq!(state(&mut other), Some(State::Asking));
         let out = t.hears("!activate 0 end-v-1");
         assert!(out.contains("?end-help 1 devices:link device=d1"), "{out}");

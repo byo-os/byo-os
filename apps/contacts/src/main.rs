@@ -8,7 +8,7 @@ mod card;
 mod draw;
 mod settings;
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -19,6 +19,7 @@ use base64::prelude::BASE64_STANDARD;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::drags::Drags;
+use byo_kit::linked;
 use byo_kit::objects::{is, local, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -31,6 +32,8 @@ use jiff::civil::Date;
 use card::{Card, KINDS, Person, Row};
 
 const APP: &str = "org.byo.Contacts";
+/// The kinds of objects that say something to us
+const OBSERVED: [&str; 4] = ["contacts", "address-book", "opener", linked::PERSON];
 const VCARD: &str = "text/vcard";
 const FILES: &str = "text/uri-list";
 const TEXT: &str = "text/plain;charset=utf-8";
@@ -172,6 +175,8 @@ struct Contacts {
     /// Counts versions, for pictures
     version: u64,
     opener: Option<String>,
+    /// The people that this computer is connected with, by the contacts chosen for them
+    linked: BTreeMap<String, String>,
     tree: ObjectTree,
     books: Vec<Book>,
     people: Vec<Person>,
@@ -234,7 +239,7 @@ fn two(id: &str) -> Option<(usize, usize)> {
 impl Contacts {
     fn new(out: SharedOut, client: String, today: Date) -> Self {
         out.batch(|em| {
-            em.observe_many(&["contacts", "address-book", "opener"])?;
+            em.observe_many(&OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let settings = Settings::new(settings::DOMAIN, APP, "Contacts", &settings::CARDS);
@@ -250,6 +255,7 @@ impl Contacts {
             arrived: Vec::new(),
             version: 0,
             opener: None,
+            linked: BTreeMap::new(),
             tree: ObjectTree::new(),
             books: Vec::new(),
             people: Vec::new(),
@@ -540,6 +546,10 @@ impl Contacts {
     fn learn(&mut self) {
         let opener = self.tree.objects_of_type("opener").pop();
         self.opener = opener.map(|o| o.id.clone());
+        let people = self.tree.objects_of_type(linked::PERSON).into_iter();
+        let people = people.filter(|p| text(p, "state") == "accepted");
+        let people = people.map(|p| (text(p, "contact").to_owned(), local(&p.id).to_owned()));
+        self.linked = people.filter(|(contact, _)| !contact.is_empty()).collect();
         let service = self.tree.objects_of_type("contacts").pop();
         let service = service.map(|s| (s.id.clone(), text(s, "version").to_owned()));
         let books = self.tree.objects_of_type("address-book").into_iter();
@@ -1067,6 +1077,12 @@ impl Contacts {
         true
     }
 
+    /// The person that the contact shown stands for, if this computer is connected with them
+    fn linked(&self) -> Option<&str> {
+        let card = self.card.as_ref()?;
+        self.linked.get(&card.id).map(String::as_str)
+    }
+
     /// Write to all of those who are chosen, or in the list.
     fn write_to(&mut self) -> bool {
         let addresses: Vec<_> = match (&self.card, self.chosen.len()) {
@@ -1437,6 +1453,19 @@ impl Contacts {
             "mergeall" => self.merge_all(),
             "duplicates" => self.go(Place::Duplicates),
             "write" => return self.write_to(),
+            "message" | "linked" => {
+                let Some(person) = self.linked() else {
+                    return false;
+                };
+                let url = match name {
+                    "message" => format!("byo-chat:p-{person}"),
+                    _ => {
+                        let id = byo_kit::uri::encode_part(&format!("person:{person}"));
+                        format!("byo-settings:people?id={id}")
+                    }
+                };
+                self.open_url(&url);
+            }
             "copyvalue" | "openvalue" => {
                 let Some((kind, at)) = self.menu else {
                     return false;
@@ -1795,9 +1824,7 @@ impl Contacts {
         let is_ours = |c: &Command| match c {
             Command::Upsert { kind, .. }
             | Command::Patch { kind, .. }
-            | Command::Destroy { kind, .. } => {
-                kind == "contacts" || kind == "address-book" || kind == "opener"
-            }
+            | Command::Destroy { kind, .. } => OBSERVED.contains(&&**kind),
             _ => false,
         };
         if commands.iter().any(is_ours) {

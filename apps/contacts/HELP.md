@@ -15,6 +15,10 @@ Press ⇧⌘N to create a group, such as “Family”. To add the selected conta
 
 Choose *Card › Show Duplicates* to see contacts that may be the same person. To merge others, select them, and press ⇧⌘L.
 
+## Write to someone who is connected
+
+If you’ve connected with someone in *Settings › People and Groups* and chosen their contact there, *Message* opens your conversation in Chat.
+
 ## Import and export
 
 Contacts opens and saves vCard files (`.vcf`), which phones and most other apps can read. Choose *File › Import…* or *File › Export…*.
