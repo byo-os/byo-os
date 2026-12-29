@@ -232,6 +232,29 @@ has `only-people`, nor answer questions of `byo-permissions`. Nothing that is re
 
 If a grant changes, open streams that it no longer allows are closed. After two refusals within an hour, a peer isn't asked about again.
 
+### New devices, and the passphrase
+
+Being in the account isn't enough to control other devices. Each device decides by itself which others it has *confirmed*, and tells no server.
+
+- A device that another one of the account has added in person is confirmed for all that is `always`. What is `once`, such as `shell`, `screen`, `control`, `agents` and `search`, needs an answer for
+  this device first, on the one that would be controlled.
+- A device that came in by getting back in (email and password, trusted people, recovery kit) is confirmed for *nothing*, not even the clipboard or old messages, until someone answers on
+  another device, or enters the passphrase. If no other device is left, there is nothing to protect there.
+
+The **passphrase for remote access** is a way to answer from afar. It is optional, offered when someone turns on remote access, and is one for all devices of the account. So even if somebody
+takes over the server and gets a device into the account, they can't log in to a computer, see its screen or type on it.
+
+- It is never sent anywhere, neither to a server nor to the device that asks for it. Both sides only prove to each other that they know it (Argon2id, then SPAKE2, tied to this
+  connection). So a device that only pretends to be the computer learns nothing.
+- Each device keeps what it needs to check it in its keyring, with a salt of its own. It gets that from a confirmed device, never from the account, so a device that isn't confirmed can't
+  try out passphrases by itself.
+- After 5 wrong ones, nobody can try for an hour, then twice as long each time, and all devices are told. One can always answer at the computer itself.
+- By default it is asked once for each device. “Every time” and “after 30 days” are possible, as is “only at the computer itself”.
+- It isn't the password of the account or the computer, and one that is the same as that of the account is refused. If it is forgotten, a confirmed device sets a new one.
+
+What it doesn't protect: backups and folders stored elsewhere are opened by the recovery key, as they would be lost otherwise. “Also require it for backups” changes that, with a clear
+warning that they are lost with the passphrase.
+
 ### The firewall
 
 What a peer asks daemons goes through the orchestrator like anything else. A stream of the service `objects` is an ordinary client of it, a process called
@@ -317,6 +340,8 @@ Requests to `devices:link`, only for programs with the profile `devices`:
   `?remove-member group= person=`, `?answer-child question= allow=`, `?limit child= what= answer=`.
 - `?group name= id=` (lists), `?put person= groups= contact=`
 - `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
+- `?set-passphrase` (the text is asked for by `byo-devices` itself, in a sheet that is `only-people`), `.forget-passphrase`, `?confirm-device device=` on the device that is asked.
+  `?pass` can answer `error=unconfirmed`, with `passphrase` if that would help; `byo-devices` then asks for it.
 - `?server address=`, `?visible seconds=`, `?pause on=`
 
 ## Networks go away
@@ -361,5 +386,6 @@ The relay and the way there are those of iroh, which does the work of STUN and T
 
 ## What a server can see
 
-Addresses, which keys talk to each other, when and how much. It can hold back messages. It can't read anything, or add a device. Whoever takes over
+Addresses, which keys talk to each other, when and how much. It can hold back messages. It can't read anything, or add a device (unless it guesses
+the password of someone who has chosen to get back in with one). Whoever takes over
 its name can give the wrong account to a *new* contact, which is why these say “not verified”, but never changes an existing one.
