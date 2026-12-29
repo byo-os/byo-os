@@ -139,6 +139,7 @@ rules = [
   "deny  ask     session?output,type,size",
   # What an app may do is up to people.
   "deny  ask     session?decide",
+  "deny  ask     permission-question?*",
   # So are these rules, and what others were refused says what they do.
   "deny  ask     session?rules,change-rules,try-rule,refused",
   # Where something is, such as for a menu next to it
@@ -376,6 +377,7 @@ rules = ["allow observe messages,conversation", "allow ask messages?*"]
 rules = [
   "allow observe @decisions",
   "allow ask     session?decide",
+  "allow ask     permission-question?decide",
   "allow make    on-top",
 ]
 
@@ -427,6 +429,8 @@ rules = ["allow ask *?pass,serve,grants to devices", "allow observe linked-devic
 [profile.device-links]
 rules = [
   "allow make    link,link-account,linked-device,linked-person,linked-group,group-member,group-question,child-limit,child-decision,link-invite,link-use,link-manager,help-session,link-change,link-refusal,nearby-device,elevation,mail-item",
+  # What other devices want is asked like what apps want.
+  "allow make    permission-question",
   "allow observe network",
   "allow start   byo-devices-pipe",
   "allow ask     locker?note",

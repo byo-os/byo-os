@@ -1060,6 +1060,17 @@ mod tests {
         assert!(chat.may("p", Observe, "conversation", "", "messages"));
         assert!(chat.may("p", Ask, "messages", "send", "messages"));
         assert!(!chat.may("p", Ask, "link", "grant", "devices"));
+        // Only it can ask in the name of a device, and only `byo-permissions` answers.
+        let links = firewall.access("devices", &[], &Profiles::One("device-links".into()));
+        let links = links.unwrap();
+        let asker = firewall.access("permissions", &[], &Profiles::One("permissions".into()));
+        let asker = asker.unwrap();
+        assert!(links.may("p", Make, "permission-question", "", ""));
+        assert!(!app.may("p", Make, "permission-question", "", ""));
+        assert!(asker.may("p", Ask, "permission-question", "decide", "devices"));
+        for other in [&app, &chat, &links] {
+            assert!(!other.may("p", Ask, "permission-question", "decide", "devices"));
+        }
         // Whoever helps gets the screen of the other device in Remote Desktop.
         let links = Profiles::One("device-links".into());
         let links = firewall.access("devices", &[], &links).unwrap();

@@ -342,3 +342,35 @@ fn passwords_one_after_the_other() {
     has(&out, "+view ask-2");
     assert_eq!(third.try_recv(), Ok(false));
 }
+
+#[test]
+fn devices_ask_like_apps() {
+    let mut t = Test::new();
+    let out = t.send(
+        "+permission-question devices:question4 device=devices:d1 name=Laptop kind=laptop
+         question='use your files, apps and terminal' note='This is one of your devices.'
+         +permission-question app-x:question5 name=Evil question='be nice'",
+    );
+    has(&out, "Allow “Laptop” to use your files, apps and terminal?");
+    has(&out, "sf:laptopcomputer");
+    has(&out, "This is one of your devices.");
+    has(&out, "Allow Once");
+    assert!(!out.contains("Evil") && !out.contains("1 more"), "{out}");
+    t.wait();
+    has(
+        &t.send("!press 0 allow-1"),
+        "?decide 0 devices:question4 answer=allow",
+    );
+    // The next one is also from a device, and can't have an answer for good.
+    let out = t.send(
+        "-permission-question devices:question4
+         +permission-question devices:question5 name=Ana kind=phone question='see your screen' once",
+    );
+    has(&out, "Allow “Ana” to see your screen?");
+    assert!(!out.contains("+button allow-2"), "{out}");
+    t.wait();
+    has(
+        &t.send("!press 1 once-2"),
+        "?decide 1 devices:question5 answer=once",
+    );
+}

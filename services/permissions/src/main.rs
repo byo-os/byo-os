@@ -3,7 +3,7 @@
 //! folder of the orchestrator.
 //!
 //! Everything that is shown about an app is from the orchestrator, and its name and picture from
-//! `byo-apps`, never from the app itself.
+//! `byo-apps`, never from the app itself. `byo-devices` asks the same way for other devices, and answers for itself.
 //!
 //! It is also what polkit asks for passwords with, see `POLKIT.md`.
 
@@ -68,11 +68,29 @@ struct Asker {
     login: Login,
 }
 
-/// The number in an ID of the orchestrator, or nothing for something that isn't from there
+/// `byo-devices` asks whether other devices may use this one.
+const DEVICES: &str = "devices:question";
+
+/// The number in an ID of the orchestrator or `byo-devices`, or nothing for something from others
 fn number_of(id: &str) -> Option<u64> {
+    if let Some(number) = id.strip_prefix(DEVICES) {
+        return number.parse().ok();
+    }
     let id = id.strip_prefix("orchestrator:")?;
     let number = id.strip_prefix("question");
     number.or(id.strip_prefix(RULES))?.parse().ok()
+}
+
+/// What stands for a device
+fn picture_of(kind: &str) -> &'static str {
+    match kind {
+        "laptop" => "sf:laptopcomputer fd:computer-laptop fd:computer",
+        "phone" => "sf:iphone fd:phone fd:computer",
+        "tablet" => "sf:ipad fd:input-tablet fd:computer",
+        "server" => "sf:server.rack fd:network-server fd:computer",
+        "tv" => "sf:tv fd:video-television fd:video-display",
+        _ => "sf:desktopcomputer fd:computer",
+    }
 }
 
 impl Asker {
@@ -94,7 +112,11 @@ impl Asker {
         let all = [PERMISSION, RULES].into_iter().enumerate();
         let all = all.flat_map(|(i, kind)| {
             let its = self.tree.objects_of_type(kind).into_iter();
-            its.filter_map(move |q| Some(((i, number_of(&q.id)?), q)))
+            its.filter_map(move |q| {
+                // Only the orchestrator knows about rules.
+                let is_wrong = kind == RULES && q.id.starts_with(DEVICES);
+                Some(((i, number_of(&q.id).filter(|_| !is_wrong)?), q))
+            })
         });
         let mut all: Vec<_> = all
             .filter(|(_, q)| !self.answered.contains(&q.id))
@@ -126,14 +148,18 @@ impl Asker {
         more: usize,
         now: Instant,
     ) -> Question<'a> {
-        let application = self.application(of);
+        let is_device = of.id.starts_with(DEVICES);
+        let application = self.application(of).filter(|_| !is_device);
         let named = application
             .map(|a| text(a, "name"))
             .filter(|n| !n.is_empty());
         let program = text(of, "program");
         // Of a program that isn't installed as an app, only the file is known.
         let file = program.rsplit('/').next().filter(|f| !f.is_empty());
-        let name = named.or(file).unwrap_or_else(|| text(of, "app"));
+        let name = match is_device {
+            true => text(of, "name"),
+            false => named.or(file).unwrap_or_else(|| text(of, "app")),
+        };
         let picture = application.map(|a| text(a, "icon"));
         let change = (of.kind.as_type() == Some(RULES)).then(|| {
             let lines = |name| text(of, name).lines().collect();
@@ -152,7 +178,10 @@ impl Asker {
             number: shown.number,
             name: byo_kit::out::clean(name, 200),
             picture: picture.filter(|p| !p.is_empty()),
-            icon: text(of, "icon"),
+            icon: match is_device {
+                true => picture_of(text(of, "kind")),
+                false => text(of, "icon"),
+            },
             question,
             note: text(of, "note"),
             program,
@@ -246,8 +275,13 @@ impl Asker {
             return;
         };
         let props = [val("question", shown.id.as_str()), val("answer", answer)];
+        // Questions of devices are answered to themselves.
+        let (to, props) = match shown.id.starts_with(DEVICES) {
+            true => (&*shown.id, &props[1..]),
+            false => ("orchestrator:session", &props[..]),
+        };
         self.out
-            .batch(|em| em.request("decide", self.seq, "orchestrator:session", &props));
+            .batch(|em| em.request("decide", self.seq, to, props));
         self.seq += 1;
         self.answered.insert(shown.id.clone());
     }
