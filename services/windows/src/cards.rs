@@ -16,9 +16,9 @@ use byo_kit::scrolls::{Scroll, Wheel};
 
 use crate::drag_sheet::Pull;
 use crate::origin::Origin;
-use crate::phone::HOME;
+use crate::phone::{ALONE, HOME};
 use crate::views::{FRAME, Shift, Speed, area_of};
-use crate::window::{Area, Point, Size};
+use crate::window::{Area, Point, Size, Window};
 use crate::{Daemon, point, prop};
 
 /// How large a card is, compared to the screen, how much lower than its middle, and the space between two
@@ -59,6 +59,8 @@ const ORIENTATION: &str = "phone-orientation";
 const BAR_ORDER: &str = "896000";
 const BACK_ORDER: &str = "990";
 const FRONT_ORDER: &str = "490000";
+/// What makes everything darker behind a question about no window, and keeps fingers away from it
+const SHADE: &str = "phone-shade";
 
 /// How large what stands for that is at most, and the space around it
 const OTHER_SIZE: Size = Size { w: 300.0, h: 64.0 };
@@ -276,6 +278,7 @@ pub struct Stage {
     /// The titles of the cards
     titles: Parts,
     has_front: bool,
+    has_shade: bool,
     /// How the screen should be turned, if a window wants that, and which one that is
     turned: Option<(&'static str, Option<String>)>,
     /// What is remembered in case the daemon ends
@@ -623,6 +626,9 @@ impl Daemon {
             if stage.has_front {
                 em.destroy("view", &stage.name(FRONT))?;
             }
+            if stage.has_shade {
+                em.destroy("view", &stage.name(SHADE))?;
+            }
             if stage.turned.is_some() {
                 em.destroy("screen-orientation", &stage.name(ORIENTATION))?;
             }
@@ -632,7 +638,7 @@ impl Daemon {
 
     /// A window is about to be drawn for the first time, so it starts where it comes from.
     pub fn open_page(&mut self, id: &str, now: Instant) {
-        let is_sheet = self.page_of(id) != id;
+        let is_sheet = self.page_of(id) != id || self.windows[id].is_alone();
         if !is_sheet {
             let origin = self.windows[id].origin;
             let origin = origin.or_else(|| self.origin_of(id, now));
@@ -1180,6 +1186,19 @@ impl Daemon {
     }
 
     fn shift_at(&self, id: &str, now: Instant) -> (Shift, bool) {
+        let window = &self.windows[id];
+        if window.is_alone() {
+            // It isn't seen before it is known how high it is.
+            let waits = window.settles.is_some();
+            let (opacity, scale) = if waits { (0.0, 0.95) } else { (1.0, 1.0) };
+            let shift = Shift {
+                opacity,
+                scale,
+                is_direct: waits,
+                ..Shift::default()
+            };
+            return (shift, true);
+        }
         let page = self.page_of(id);
         let (base, is_seen) = match self.shift_of_page(&page, now) {
             Ok(found) => found,
@@ -1271,6 +1290,7 @@ impl Daemon {
         for s in 0..self.stages.len() {
             self.draw_back_of_phone(s, now)?;
             self.draw_titles(s)?;
+            self.draw_shade(s)?;
             self.turn_phone(s)?;
             self.save_view(s)?;
         }
@@ -1357,6 +1377,30 @@ impl Daemon {
             }
             (Some(_), Some(new)) => em.patch("view", &name, &new.props()),
             (_, None) => em.destroy("view", &name),
+        })
+    }
+
+    fn draw_shade(&mut self, s: usize) -> io::Result<()> {
+        let is_question = |(id, w): (&String, &Window)| {
+            w.is_alone() && w.settles.is_none() && self.stage_of(id) == Some(s)
+        };
+        let shows = self.windows.iter().any(is_question);
+        let stage = &mut self.stages[s];
+        if std::mem::replace(&mut stage.has_shade, shows) == shows {
+            return Ok(());
+        }
+        let name = stage.name(SHADE);
+        let class = "absolute left-0 top-0 w-full h-full bg-black/40 pointer-events-auto transition-opacity";
+        let mut shade = vec![
+            val("class", class),
+            val("order", (ALONE - 1).to_string()),
+            val("enter", "opacity-0"),
+            val("exit", "opacity-0"),
+        ];
+        shade.extend(stage.place());
+        Emitter::new(&mut self.out).frame(|em| match shows {
+            true => em.upsert("view", &name, &shade),
+            false => em.destroy("view", &name),
         })
     }
 

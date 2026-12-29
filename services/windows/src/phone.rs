@@ -38,6 +38,8 @@ const SMALL: f64 = 0.55;
 const SHEET: f64 = 640.0;
 /// What fills the screen is above the status bar, which has 656000.
 const ABOVE_ALL: i64 = 660_000;
+/// Questions about no window are above that and all panels, but below the keyboard, which has 895000.
+pub const ALONE: i64 = 892_000;
 
 /// The parts of the frame that only phones have
 const GRIP_PART: &str = "grip";
@@ -82,7 +84,7 @@ pub enum Kind {
     /// It fills the screen, and is one of the cards.
     #[default]
     Page,
-    /// It comes from below, and belongs to another one.
+    /// It comes from below, or is in the middle, and belongs to another one. Questions about no window belong to none.
     Sheet,
 }
 
@@ -238,10 +240,16 @@ impl Window {
         self.is_closable
     }
 
-    fn place_on_phone(&self, on: &OnPhone, kind: Kind, space: &Space) -> Place {
+    /// It is a question about no window, in front of whatever there is, which can also be the home screen.
+    pub fn is_alone(&self) -> bool {
+        let on = self.phone.as_ref();
+        on.is_some_and(|on| on.is_sheet() && on.host.is_none())
+    }
+
+    fn place_on_phone(&self, on: &OnPhone, kind: Kind, is_alone: bool, space: &Space) -> Place {
         match kind {
             Kind::Page => self.as_page(on, space),
-            Kind::Sheet if self.is_middle() => self.as_middle(space),
+            Kind::Sheet if self.is_middle() || is_alone => self.as_middle(space),
             Kind::Sheet => self.as_sheet(on, space),
         }
     }
@@ -470,7 +478,11 @@ impl Window {
 
     /// What is above it with a phone, such as while it fills the screen
     fn phone_order(&self, on: &OnPhone) -> Prop {
-        val("order", (self.order + on.raise).to_string())
+        let order = match self.is_alone() {
+            true => ALONE + self.order % 1000,
+            false => self.order + on.raise,
+        };
+        val("order", order.to_string())
     }
 
     /// It is only there for the order, as the frame has a place of its own.
@@ -834,11 +846,11 @@ impl Daemon {
         let Some(mut on) = window.phone.take() else {
             return false;
         };
-        let kind = match host.is_some() {
+        let kind = match host.is_some() || window.is_question() {
             true => Kind::Sheet,
             false => Kind::Page,
         };
-        let place = window.place_on_phone(&on, kind, &space);
+        let place = window.place_on_phone(&on, kind, host.is_none(), &space);
         let is_other = on.place != place || on.host != host;
         (on.place, on.host) = (place, host);
         window.phone = Some(on);
@@ -949,7 +961,8 @@ impl Daemon {
         }
         self.read_icon(id);
         self.bars.is_old = true;
-        if is_new && !was_restored && self.host_of(id).is_some() {
+        let is_question = self.windows[id].is_question();
+        if is_new && !was_restored && (is_question || self.host_of(id).is_some()) {
             self.expect_fit(id, Instant::now());
         }
         self.find_place(id);
@@ -1092,8 +1105,11 @@ impl Daemon {
         }
         self.used_by(id, seat);
         self.raise(id)?;
-        let page = self.page_of(id);
-        self.go_to_page(&page, Instant::now());
+        // One can go on seeing the home screen behind a question.
+        if !self.windows[id].is_alone() {
+            let page = self.page_of(id);
+            self.go_to_page(&page, Instant::now());
+        }
         let seat = (!seat.is_empty()).then(|| val("seat", seat));
         self.emit("activate", id, &seat.into_iter().collect::<Vec<_>>())
     }

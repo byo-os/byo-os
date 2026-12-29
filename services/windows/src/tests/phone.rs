@@ -565,3 +565,25 @@ fn an_app_ends_while_someone_presses_its_card() {
     t.pointer("pointerup", "phone-cards", 195, 400);
     assert!(t.0.windows.contains_key("app:a"));
 }
+
+#[test]
+fn questions_about_no_window_are_in_front_of_everything() {
+    let mut t = phone();
+    let ask = "?expand 99 controls:ask kind=app-window width=300 height=200 title=Sure heading fixed over";
+    // One sees the home screen behind it.
+    let out = t.send(ask);
+    has(&out, "+view phone-shade");
+    assert_eq!(t.0.stages[0].view, View::Home);
+    has(&out, "enter=\"opacity-0 scale-95\"");
+    let on = |t: &Test| t.0.windows["controls:ask"].phone.clone().unwrap();
+    assert!(on(&t).place.is_middle && on(&t).place.frame.size.h == 200.0);
+    assert!(t.0.stages[0].pages.is_empty());
+
+    t.open("a", "width=600 height=400");
+    assert!(t.0.shows_page("app:a"));
+    t.send(".activate controls:ask");
+    assert!(t.0.shows_page("app:a") && t.0.windows["controls:ask"].active);
+    let out = t.send("-app-window controls:ask");
+    has(&out, "-view phone-shade");
+    assert!(t.0.shows_page("app:a") && t.window("a").active);
+}

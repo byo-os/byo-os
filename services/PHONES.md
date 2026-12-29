@@ -118,6 +118,9 @@ With `detents="medium large"`, it opens at half the height, and can be dragged t
 With a theme that has `sheet-look=box`, such as Paper, questions (`fixed` windows with a `heading`, as every `alert` is one) are in the middle of the screen instead, and
 what is behind them only gets darker. Everything larger still comes from below.
 
+Questions about no window, such as those of a service, are in the middle in every theme, in front of the home screen or whatever app there is.
+What is behind them is darker, and waits.
+
 All windows with a `parent` are sheets on a phone, also those that are ordinary windows on the desktop, such as Settings.
 
 ## The home screen
