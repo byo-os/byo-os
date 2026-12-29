@@ -131,6 +131,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("scroll-grip-horizontal", ""),
     ("scroll-corner", ""),
     ("scroll-button", "bg-raised/50"),
+    ("scroll-button-horizontal", ""),
     ("scroll-button-pressed", "bg-control-pressed"),
     ("scroll-button-disabled", ""),
     ("scroll-sign-up", ""),

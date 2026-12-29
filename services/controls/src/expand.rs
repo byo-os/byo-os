@@ -1004,7 +1004,14 @@ fn scrollbar_arrow_class(state: &ControlState, name: &str) -> String {
         (true, _) => " order-2",
         _ => "",
     };
-    format!("w-4 h-4 shrink-0 flex items-center justify-center{order} skin-scroll-button{look}")
+    // As wide as the bar without its lines
+    let (size, side) = match state.is_vertical() {
+        true => ("h-4", ""),
+        false => ("w-4", " skin-scroll-button-horizontal"),
+    };
+    format!(
+        "{size} self-stretch shrink-0 flex items-center justify-center{order} skin-scroll-button{side}{look}"
+    )
 }
 
 fn scrollbar_sign_class(state: &ControlState, name: &str) -> String {
