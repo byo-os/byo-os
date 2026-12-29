@@ -100,7 +100,39 @@ struct State {
     digits: String,
     left_out: u64,
     /// Ends whatever waits for the other side.
-    control: Option<UnixStream>,
+    control: Option<Lines>,
+}
+
+/// The streams of one try. None of them is worth anything without the others, so they end together: the thread of one
+/// that stays would wait for an answer that never comes.
+#[derive(Clone, Default)]
+struct Lines(Arc<Mutex<Ends>>);
+
+#[derive(Default)]
+struct Ends {
+    all: Vec<UnixStream>,
+    is_over: bool,
+}
+
+impl Lines {
+    /// One that comes after the end is closed at once.
+    fn add(&self, stream: &UnixStream) -> io::Result<()> {
+        let mut ends = lock(&self.0);
+        if ends.is_over {
+            let _ = stream.shutdown(Shutdown::Both);
+            return Err(io::ErrorKind::ConnectionAborted.into());
+        }
+        ends.all.push(stream.try_clone()?);
+        Ok(())
+    }
+
+    fn close(&self) {
+        let mut ends = lock(&self.0);
+        ends.is_over = true;
+        for stream in ends.all.drain(..) {
+            let _ = stream.shutdown(Shutdown::Both);
+        }
+    }
 }
 
 pub struct Outgoing {
@@ -190,7 +222,7 @@ impl Outgoing {
     fn stop(&self) {
         self.halt.store(true, Ordering::SeqCst);
         if let Some(control) = lock(&self.state).control.take() {
-            let _ = control.shutdown(Shutdown::Both);
+            control.close();
         }
     }
 
@@ -416,10 +448,7 @@ impl Outbox {
         // A device that comes back is tried at once.
         let mut backoff = Backoff::new();
         let mut pause = Duration::ZERO;
-        loop {
-            let Some(device) = self.wait(outgoing, pause) else {
-                break;
-            };
+        while let Some(device) = self.wait(outgoing, pause) {
             outgoing.halt.store(false, Ordering::SeqCst);
             // Someone may have stopped it right before that.
             let is_stopped = {
@@ -619,6 +648,7 @@ struct Session<'a> {
     outgoing: &'a Outgoing,
     device: &'a str,
     stream: UnixStream,
+    lines: Lines,
     heard: Receiver<Say>,
     /// The other side has stopped it.
     is_over_there: bool,
@@ -641,27 +671,36 @@ impl<'a> Session<'a> {
     ) -> io::Result<Self> {
         let (sender, heard) = channel();
         let mut from = stream.try_clone()?;
-        // It has to notice at any time that nobody wants more. It ends with the stream.
+        let lines = Lines::default();
+        lines.add(&stream)?;
+        let all = lines.clone();
+        // It has to notice at any time that nobody wants more. It ends with the stream, and everything else, too.
         thread::spawn(move || {
             while let Ok(say) = door::read::<Say>(&mut from) {
                 if sender.send(say).is_err() {
                     break;
                 }
             }
+            all.close();
         });
-        lock(&outgoing.state).control = Some(stream.try_clone()?);
+        lock(&outgoing.state).control = Some(lines.clone());
+        // Whoever has stopped it right before that has found nothing to end.
+        if outgoing.is_halted() {
+            lines.close();
+        }
         Ok(Self {
             outbox,
             outgoing,
             device,
             stream,
+            lines,
             heard,
             is_over_there: false,
         })
     }
 
     fn close(&mut self) {
-        let _ = self.stream.shutdown(Shutdown::Both);
+        self.lines.close();
     }
 
     fn say(&mut self, say: &Say) -> Step {
@@ -913,6 +952,7 @@ impl<'a> Session<'a> {
             changed: Mutex::default(),
             unreadable: Mutex::default(),
             is_over: AtomicBool::new(false),
+            lines: self.lines.clone(),
         };
         let (outbox, outgoing, device) = (self.outbox, self.outgoing, self.device);
         let together = &shared;
@@ -955,6 +995,7 @@ struct Shared<'a> {
     unreadable: Mutex<BTreeSet<u32>>,
     /// One of them has failed.
     is_over: AtomicBool,
+    lines: Lines,
 }
 
 impl Shared<'_> {
@@ -968,6 +1009,7 @@ impl Shared<'_> {
 
     fn send_some(&self, outbox: &Outbox, outgoing: &Outgoing, device: &str) -> io::Result<()> {
         let mut stream = outbox.dial.open(device, What::Files)?;
+        self.lines.add(&stream)?;
         stream.set_write_timeout(Some(Duration::from_secs(60)))?;
         door::write(&mut stream, &Say::Data(outgoing.id.clone()))?;
         let mut data = Vec::new();

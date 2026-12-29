@@ -4,7 +4,7 @@ use std::io::{Read, Write};
 use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -85,6 +85,9 @@ struct There {
     ends: Mutex<Vec<UnixStream>>,
     /// Why there are no streams to it
     refusal: Mutex<Option<Error>>,
+    /// The next stream with files leads to nobody, and never ends by itself.
+    is_deaf: AtomicBool,
+    deaf: Mutex<Vec<UnixStream>>,
 }
 
 impl There {
@@ -99,6 +102,8 @@ impl There {
             sent: AtomicU64::new(0),
             ends: Mutex::default(),
             refusal: Mutex::default(),
+            is_deaf: AtomicBool::new(false),
+            deaf: Mutex::default(),
         })
     }
 
@@ -123,6 +128,10 @@ impl Dial for Line {
         }
         let inbox = lock(&there.inbox).clone().ok_or(Error::Offline)?;
         let (ours, near) = UnixStream::pair()?;
+        if what == What::Files && there.is_deaf.swap(false, Ordering::SeqCst) {
+            lock(&there.deaf).push(near);
+            return Ok(ours);
+        }
         let (far, theirs) = UnixStream::pair()?;
         {
             let mut ends = lock(&there.ends);
@@ -537,6 +546,30 @@ fn a_file_that_changes() {
         list.items[2].read(0, &mut data),
         Err(list::Trouble::Changed)
     );
+}
+
+/// All streams of a try end together, also one that nobody has noticed yet.
+#[test]
+fn a_stream_that_is_left_over() {
+    let both = Both::new(own_peer("Laptop"));
+    let path = both.folder.at("from/a.bin");
+    fs::write(&path, noise(3 * CHUNK as usize, 5)).unwrap();
+    for is_paused in [false, true] {
+        both.there.is_deaf.store(true, Ordering::SeqCst);
+        let id = both.send(&["from/a.bin"]);
+        while both.there.is_deaf.load(Ordering::SeqCst) {
+            thread::sleep(Duration::from_millis(1));
+        }
+        thread::sleep(Duration::from_millis(100));
+        match is_paused {
+            true => {
+                both.outbox.pause(&id, true);
+                both.outbox.pause(&id, false);
+            }
+            false => both.there.cut(),
+        }
+        both.is_done(&id);
+    }
 }
 
 #[test]
