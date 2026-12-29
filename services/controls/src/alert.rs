@@ -335,6 +335,14 @@ impl Alert {
         ]
     }
 
+    /// It is from a service, not from an app that has a place in the dock. What was started for people has such a name.
+    fn is_of_desktop(&self) -> bool {
+        let is_app = ["app-", "attached-"]
+            .iter()
+            .any(|p| self.client.starts_with(p));
+        !is_app && self.get("app-id").is_empty()
+    }
+
     fn draw_window(&self, em: &mut Em, shape: Shape) -> io::Result<()> {
         let mut window = vec![
             Prop::val("title", self.get("title").to_owned()),
@@ -345,6 +353,9 @@ impl Alert {
         let corners = match self.get("parent") {
             "" => {
                 window.push(Prop::val("buttons", "close"));
+                if self.is_of_desktop() {
+                    window.push(Prop::flag("over"));
+                }
                 "rounded-b-concentric"
             }
             parent => {

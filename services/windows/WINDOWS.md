@@ -23,6 +23,7 @@ other object:
 | `fit-height`                | With `fixed`, or for a sheet: it is [as high as its content](#windows-as-high-as-their-content) |
 | `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
 | `unlisted`                  | A flag: docks don't show it, as it belongs to the desktop itself |
+| `over`                      | A flag, only for alerts: a question of the desktop itself, which is `unlisted`, and which windows of apps don't cover. The menu bar stays that of the app |
 | `tool`                      | A flag: it has tools for its `parent`, such as a palette. It has a small title bar with only a button to close it, and isn't in the overview, the dock, or the list when people switch windows. Our own apps use a [`floating-panel`](#floating-panels) for that. It counts when the window opens |
 | `attention`                 | A flag: the app wants someone to look at the window. Docks show that until someone does. To do it again, take it away first |
 | `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |

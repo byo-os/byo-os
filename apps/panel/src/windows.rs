@@ -96,10 +96,10 @@ impl<W: Write> Panel<W> {
     pub fn active_window(&self) -> Option<&Object> {
         let windows = self.tree.objects_of_type("window-info").into_iter();
         let ours: Vec<_> = windows.filter(|w| self.is_ours(w)).collect();
-        let active = ours.iter().rfind(|w| is(w, "active"));
+        let active = byo_kit::bar::active(&self.tree).filter(|w| self.is_ours(w));
         let is_used = self.manager().is_none_or(|m| self.is_ours(m));
         if !self.role.is_apart || active.is_some() || is_used {
-            return active.copied();
+            return active;
         }
         let is_here = |w: &Object| match self.role.is_phone {
             true => true,

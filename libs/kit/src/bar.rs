@@ -83,11 +83,27 @@ fn all<'a>(ids: &'a str, of: &'a Object) -> impl Iterator<Item = String> + 'a {
     ids.split_whitespace().map(|id| whole(id, of))
 }
 
-/// The window whose menus are shown: the active one, or that which it is a dialog of.
-pub fn window(tree: &ObjectTree) -> Option<&Object> {
+/// The active window. If the desktop itself asks something, it is the one below that.
+pub fn active(tree: &ObjectTree) -> Option<&Object> {
     let windows = tree.objects_of_type("window-info");
     let active = *windows.iter().find(|w| is(w, "active"))?;
-    Some(owner(tree, active))
+    if !is(active, "over") {
+        return Some(active);
+    }
+    let is_below = |w: &&Object| {
+        !is(w, "unlisted")
+            && !is(w, "minimized")
+            && ["space", "screen"]
+                .iter()
+                .all(|p| text(w, p) == text(active, p))
+    };
+    let order = |w: &&Object| text(w, "order").parse::<i64>().unwrap_or(0);
+    windows.into_iter().filter(is_below).max_by_key(order)
+}
+
+/// The window whose menus are shown: the active one, or that which it is a dialog of
+pub fn window(tree: &ObjectTree) -> Option<&Object> {
+    active(tree).map(|w| owner(tree, w))
 }
 
 /// The window that `window` is a dialog of, or itself
@@ -314,6 +330,18 @@ mod tests {
         }
         +menu-item a:window label=Window standard=window { +menu-item a:float label=Float }
     }";
+
+    #[test]
+    fn questions_of_the_desktop_have_no_menus() {
+        let shown = |windows: &str| window(&tree(windows)).map(|w| w.id.clone());
+        let two = "+window-info w:1 window=a:w order=10 +window-info w:2 window=b:w order=20";
+        let ask = "+window-info w:3 window=controls:ask order=100030 active unlisted over";
+        assert_eq!(shown(&format!("{two} {ask}")).as_deref(), Some("w:2"));
+        assert_eq!(
+            shown(&format!("{two} minimized {ask}")).as_deref(),
+            Some("w:1")
+        );
+    }
 
     #[test]
     fn menus_for_several_windows() {

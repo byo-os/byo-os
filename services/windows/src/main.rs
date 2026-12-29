@@ -146,6 +146,8 @@ struct Drag {
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
 const ABOVE_PANELS: i64 = 600_000;
+/// What is added for those that windows of apps don't cover
+const ABOVE_WINDOWS: i64 = 100_000;
 
 /// Where on the screen the pointer is
 fn point(props: &[Prop]) -> Point {
@@ -1098,6 +1100,9 @@ impl Daemon {
             let mut order = 1000 + 10 * i as i64;
             if covers[i] {
                 order += ABOVE_PANELS;
+            }
+            if window.is_over {
+                order += ABOVE_WINDOWS;
             }
             if window.order != order {
                 window.order = order;

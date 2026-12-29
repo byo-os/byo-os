@@ -489,7 +489,7 @@ impl Menus {
 
     fn menus(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
         let windows = self.tree.objects_of_type("window-info");
-        let Some(active) = windows.iter().find(|w| is(w, "active")).copied() else {
+        let Some(active) = byo_kit::bar::active(&self.tree) else {
             return self.desktop(does);
         };
         // A dialog has those of the window that it is about.

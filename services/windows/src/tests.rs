@@ -3349,6 +3349,23 @@ fn beads_show_their_signs_together() {
 }
 
 #[test]
+fn questions_of_the_desktop_stay_above_apps() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400");
+    let out = t.send(
+        "?expand 99 controls:ask kind=app-window width=300 height=200 title=Sure heading fixed over",
+    );
+    has(&out, "over");
+    has(&out, "unlisted");
+    t.send(".activate app:a");
+    let order = |t: &Test, id: &str| t.0.windows[id].order;
+    assert!(order(&t, "controls:ask") > order(&t, "app:a"));
+    // Apps can't cover others like that.
+    t.open("b", "width=300 height=200 over");
+    assert!(!t.window("b").is_over && order(&t, "app:b") < order(&t, "controls:ask"));
+}
+
+#[test]
 fn tools_are_small_and_in_no_list() {
     let mut t = Test::new();
     t.send("+appearance s:look titlebars=always window-buttons=left window-signs=beads titlebar-height=22");

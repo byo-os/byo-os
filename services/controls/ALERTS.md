@@ -16,7 +16,7 @@ until the app destroys the alert, which is what it should do with every `!press`
 |---|---|
 | `title` | The question, in bold |
 | `text` | What it means. It can have several lines |
-| `parent` | The window that it is about. The alert is a modal [sheet](../windows/WINDOWS.md#sheets) of it then, and otherwise a small window |
+| `parent` | The window that it is about. The alert is a modal [sheet](../windows/WINDOWS.md#sheets) of it then, and otherwise a small window. If a service asks something, that stays above the windows of apps, and isn't in the dock |
 | `buttons` | One per line, as `name=Label`. Without any, there is “OK”, which is `ok` |
 | `danger` | The names of those that destroy something, with spaces between |
 | `default` | The name of the one that Enter means. If it doesn't say, it is the first one that is neither dangerous nor “Cancel”, or else “Cancel” |

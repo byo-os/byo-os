@@ -2322,6 +2322,33 @@ fn alerts_are_as_large_as_what_is_in_them() {
 }
 
 #[test]
+fn services_ask_above_apps() {
+    let window = |id: &str, props: &str| {
+        let mut t = Test::new();
+        t.send(&format!("?expand 0 {id} kind=alert title=Hm {props}"));
+        let prefix = id.replace(':', "_-");
+        t.send(&format!(
+            "!resize 0 {prefix}-al-try-column width=260 height=60"
+        ));
+        let out = t.send(&format!(
+            "!resize 1 {prefix}-al-try-row width=200 height=28"
+        ));
+        let line = out.lines().find(|l| l.starts_with("+app-window "));
+        line.unwrap().to_owned()
+    };
+    assert!(window("transfer:ask", "").contains(" over"));
+    for (id, props) in [
+        ("transfer:ask", "parent=w"),
+        ("transfer:ask", "app-id=org.byo.Devices"),
+        ("app-notes:ask", ""),
+        ("attached-1:ask", ""),
+    ] {
+        let line = window(id, props);
+        assert!(!line.contains(" over"), "{line}");
+    }
+}
+
+#[test]
 fn keys_in_alerts() {
     let mut t = Test::new();
     t.alert(

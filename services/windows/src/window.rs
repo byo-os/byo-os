@@ -210,6 +210,8 @@ pub struct Window {
     pub remote: Option<Remote>,
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
+    /// It is a question of the desktop itself, which stays above the windows of apps.
+    pub is_over: bool,
     /// It has tools for another window, such as a palette. That has a small frame, and is in no list or overview.
     pub is_tool: bool,
     /// The app wants someone to look at it, and whether that has happened since
@@ -404,6 +406,7 @@ impl Window {
             accent: None,
             remote: None,
             is_unlisted: false,
+            is_over: false,
             is_tool: false,
             document: None,
             wants_menu_bar: None,
@@ -602,7 +605,9 @@ impl Window {
         self.own_accent = prop(props, "accent").map(str::to_owned);
         self.origin = prop(props, "from").map(Origin::parse);
         self.token = prop(props, "token").unwrap_or_default().to_owned();
-        self.is_unlisted = self.is_tool || flag(props, "unlisted");
+        // Only alerts can be that, as an app could cover others with it.
+        self.is_over = flag(props, "over") && id.starts_with("controls:");
+        self.is_unlisted = self.is_tool || self.is_over || flag(props, "unlisted");
         self.wants_menu_bar = match prop(props, "menus") {
             Some("bar") => Some(true),
             Some("button") => Some(false),
@@ -729,6 +734,7 @@ impl Window {
         let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
         props.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
         props.extend(self.is_unlisted.then(|| Prop::flag("unlisted")));
+        props.extend(self.is_over.then(|| Prop::flag("over")));
         props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
         props.extend(self.accent_prop());
         props.push(Prop::val("order", self.order.to_string()));
@@ -812,7 +818,8 @@ impl Window {
 
     /// What its title bar says
     pub fn shown_title(&self) -> &str {
-        let is_without = self.title.is_empty() || (self.has_heading && !self.app_name.is_empty());
+        let is_said = self.has_heading && (self.is_over || !self.app_name.is_empty());
+        let is_without = self.title.is_empty() || is_said;
         match (self.is_dialog || self.has_heading) && is_without {
             true => &self.app_name,
             false => &self.title,
