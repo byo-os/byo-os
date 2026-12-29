@@ -6,8 +6,9 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::diff::{Diff, Kind};
 use byo_kit::empty::Empty;
-use byo_kit::out::{clean, flag, val};
+use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
+use byo_kit::plain;
 use byo_kit::split::{self, Panes};
 use jiff::{Timestamp, Zoned};
 
@@ -31,13 +32,13 @@ const LETTERS: usize = 150_000;
 
 pub fn title(path: &Path) -> String {
     let name = path.file_name().unwrap_or(path.as_os_str());
-    clean(&name.to_string_lossy(), 200).replace('\n', " ")
+    plain::line(&name.to_string_lossy(), 200)
 }
 
 pub fn author(version: &Version) -> String {
     match version.author.trim() {
         "" => "an unknown author".to_owned(),
-        name => cut(&clean(name, 200).replace('\n', " "), 40),
+        name => cut(&plain::line(name, 200), 40),
     }
 }
 
@@ -141,7 +142,7 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
     }
     let path = val("path", window.path.to_string_lossy());
     let repository = window.loaded().map(|l| l.repo.name());
-    let note = repository.map(|name| val("note", cut(&clean(&name, 200), 60)));
+    let note = repository.map(|name| val("note", cut(&plain::line(&name, 200), 60)));
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
             val("label", "Title"),
@@ -207,7 +208,7 @@ fn item(index: usize, item: &Item, is_chosen: bool, now: &Zoned) -> Part {
     let (title, note) = match item {
         Item::Current => ("Current Version".to_owned(), "Not committed".to_owned()),
         Item::Version(version) => {
-            let author = cut(&clean(&version.author, 200).replace('\n', " "), 40);
+            let author = cut(&plain::line(&version.author, 200), 40);
             let time = time_alone(version.time, now);
             let note = match author.trim() {
                 "" => time,
@@ -242,7 +243,7 @@ fn item(index: usize, item: &Item, is_chosen: bool, now: &Zoned) -> Part {
 fn message(version: &Version) -> String {
     match version.title.trim() {
         "" => "No Description".to_owned(),
-        text => clean(text, 200).replace('\n', " "),
+        text => plain::line(text, 200),
     }
 }
 
@@ -304,7 +305,7 @@ fn head(window: &Window, item: &Item) -> Part {
         Item::Version(version) => {
             let time = time_alone(version.time, &window.now);
             let id: String = version.id.chars().take(8).collect();
-            let author = clean(&version.author, 200).replace('\n', " ");
+            let author = plain::line(&version.author, 200);
             let all = [author.trim(), &*time, &*id];
             let all: Vec<&str> = all.into_iter().filter(|t| !t.is_empty()).collect();
             (message(version), all.join(" · "))
@@ -370,13 +371,8 @@ fn preview(path: &Path, time: &str) -> Part {
 }
 
 /// Lines from a file, which can have anything in them
-fn plain(line: &str) -> String {
-    let line = line.replace('\t', "    ");
-    let is_odd =
-        |c: char| c.is_control() || matches!(c, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}');
-    line.chars()
-        .map(|c| if is_odd(c) { '\u{fffd}' } else { c })
-        .collect()
+fn whole(line: &str) -> String {
+    plain::marked(&line.replace('\t', "    "))
 }
 
 fn changes(diff: &Diff) -> Part {
@@ -416,7 +412,7 @@ fn draw_hunks(diff: &Diff, page: &mut Page) {
             };
             let mut text = String::new();
             for line in &run.lines {
-                let line = plain(line);
+                let line = whole(line);
                 if lines == 0 || line.len() > letters {
                     left_out += 1;
                     continue;
@@ -509,6 +505,6 @@ mod tests {
 
     #[test]
     fn odd_lines() {
-        assert_eq!(plain("a\tb\u{1b}[1m\u{202e}"), "a    b\u{fffd}[1m\u{fffd}");
+        assert_eq!(whole("a\tb\u{1b}[1m\u{202e}"), "a    b\u{fffd}[1m\u{fffd}");
     }
 }

@@ -1,6 +1,7 @@
 //! Makes a mail out of what someone has written. It only has letters of ASCII in it, and lines that aren't
 //! too long, so every server on the way can pass it on.
 
+use byo_kit::random;
 use jiff::Zoned;
 
 use crate::codec::{encode_base64, encode_quoted};
@@ -33,26 +34,13 @@ pub struct Letter {
     pub id: String,
 }
 
-/// Something that nobody else has made
-pub fn random() -> String {
-    let mut bytes = [0; 16];
-    let read = std::fs::File::open("/dev/urandom").and_then(|mut f| {
-        use std::io::Read;
-        f.read_exact(&mut bytes)
-    });
-    if read.is_err() {
-        bytes = jiff::Timestamp::now().as_nanosecond().to_le_bytes();
-    }
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
 /// An ID for a mail. It only says which domain it is from.
 pub fn new_id(address: &str) -> String {
     let domain = address.rsplit_once('@').map_or("", |(_, d)| d);
     let is_fine = !domain.is_empty() && domain.is_ascii();
     format!(
         "{}@{}",
-        random(),
+        random::id(),
         if is_fine { domain } else { "localhost" }
     )
 }
@@ -166,7 +154,7 @@ fn named(name: &str) -> String {
 
 /// Parts with a line between them that is in none of them
 fn several(kind: &str, parts: &[String]) -> String {
-    let line = format!("=_{}", random());
+    let line = format!("=_{}", random::id());
     let mut out = format!("Content-Type: multipart/{kind};\r\n boundary=\"{line}\"\r\n\r\n");
     for part in parts {
         out += &format!("--{line}\r\n{part}");

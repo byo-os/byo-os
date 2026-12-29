@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::objects::owner;
 use byo_kit::props::{get, has};
 
 /// How the window of our panel is called at the end. It isn't what people work in, and neither is the one with colors.
@@ -19,10 +20,6 @@ pub struct Windows {
     active: HashMap<String, String>,
 }
 
-fn client(id: &str) -> &str {
-    id.split_once(':').map_or("", |(client, _)| client)
-}
-
 impl Windows {
     /// A `window-info` is there, or has changed.
     pub fn heard(&mut self, info: &str, props: &[Prop]) {
@@ -35,7 +32,7 @@ impl Windows {
         // It is there as `~active` too, if that is over.
         let is_active = has(props, "active") && !props.contains(&Prop::remove("active"));
         if is_active && !window.ends_with(PANEL) {
-            for name in [client(window), ""] {
+            for name in [owner(window), ""] {
                 self.active.insert(name.to_owned(), info.to_owned());
             }
         }
@@ -49,7 +46,7 @@ impl Windows {
 
     /// The one that someone has used last in the app that an object is from, or at all
     pub fn of(&self, object: &str) -> Option<&str> {
-        let own = self.active.get(client(object));
+        let own = self.active.get(owner(object));
         let info = own.or_else(|| self.active.get(""))?;
         self.all.get(info).map(String::as_str)
     }

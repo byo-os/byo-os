@@ -14,8 +14,9 @@ use std::time::Duration;
 
 use byo::{Command, Prop};
 use byo_kit::findable::{Findable, Item};
+use byo_kit::objects::local;
 use byo_kit::opening;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::props::{get, has};
 use byo_kit::undo::History;
 use byo_kit::watch::Watch;
@@ -85,7 +86,7 @@ fn time(text: &str) -> Option<(DateTime, bool)> {
 
 /// The calendar with the event that is meant, as the same one can be in several
 fn from(props: &[Prop]) -> Option<&str> {
-    get(props, "from")?.rsplit(':').next()
+    get(props, "from").map(local)
 }
 
 fn zoned(at: DateTime) -> Option<Zoned> {
@@ -99,15 +100,6 @@ fn show_time(time: &Zoned, is_all_day: bool) -> String {
         "%Y-%m-%dT%H:%M"
     };
     time.strftime(format).to_string()
-}
-
-/// One value per line, for each of them
-fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
-    let all: Vec<_> = all
-        .iter()
-        .map(|m| f(m).replace(['\n', '\r'], " "))
-        .collect();
-    val(name, all.join("\n"))
 }
 
 /// Read what someone wants an event to be like.
@@ -143,7 +135,7 @@ fn change(props: &[Prop]) -> Result<Change, String> {
         time,
         repeat,
         remind,
-        calendar: text("calendar").map(|c| c.rsplit(':').next().unwrap_or_default().to_owned()),
+        calendar: text("calendar").map(|c| local(&c).to_owned()),
     })
 }
 
@@ -192,7 +184,7 @@ fn todo_change(props: &[Prop]) -> Result<TodoChange, String> {
 
 /// A list is the same as a calendar, but another object if someone looks at it.
 fn list_id(id: &str) -> String {
-    let id = id.rsplit(':').next().unwrap_or(id);
+    let id = local(id);
     match id.strip_prefix("todo-") {
         Some(name) => format!("in-{name}"),
         None => id.to_owned(),
@@ -631,7 +623,7 @@ impl Calendars {
         let id = get(props, "id").unwrap_or_default();
         let at = get(props, "at").unwrap_or_default();
         let from = from(props);
-        let calendar = get(props, "calendar").map(|c| c.rsplit(':').next().unwrap_or_default());
+        let calendar = get(props, "calendar").map(local);
         let done = match kind {
             "put" => {
                 let change = change(props)?;
@@ -695,7 +687,7 @@ impl Calendars {
                 {
                     return;
                 }
-                let is_ours = targets.iter().any(|t| t.rsplit(':').next() == Some(ALL));
+                let is_ours = targets.iter().any(|t| local(t) == ALL);
                 let answer = match is_ours {
                     true => self.request(kind.as_str(), &props),
                     false => Err("unhandled".into()),
@@ -710,10 +702,7 @@ impl Calendars {
                 props,
                 ..
             } if kind.as_str() == "set" => {
-                let is_list = target
-                    .rsplit(':')
-                    .next()
-                    .is_some_and(|t| t.starts_with("todo-"));
+                let is_list = local(&target).starts_with("todo-");
                 let id = list_id(&target);
                 let names = match is_list {
                     true => &["label", "color", "icon", "order"][..],

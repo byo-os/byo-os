@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::formats::initials;
 use byo_kit::letters::Sections;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
@@ -315,19 +316,6 @@ fn icon(id: &str, name: &str, size: &str, class: &str, page: &mut Page) {
     page.put("icon", id, &props);
 }
 
-/// The first letters of the first and the last name
-fn initials(name: &str) -> String {
-    let words = name.split_whitespace();
-    let first = |w: &str| w.chars().find(|c| c.is_alphanumeric());
-    let letters: Vec<_> = words.filter_map(first).collect();
-    let all = match &letters[..] {
-        [] => return "•".to_owned(),
-        [one] => vec![*one],
-        [first, .., last] => vec![*first, *last],
-    };
-    all.into_iter().flat_map(char::to_uppercase).collect()
-}
-
 /// The picture of someone, or the first letters in a color that stays the same. Without a name,
 /// there is only a sign.
 fn badge(contacts: &Contacts, id: &str, who: &str, name: &str, size: u32, page: &mut Page) {
@@ -355,7 +343,11 @@ fn badge(contacts: &Contacts, id: &str, who: &str, name: &str, size: u32, page: 
     let color = COLORS[(sum >> 3) as usize % COLORS.len()];
     let props = [val("class", class), val("background-color", color)];
     page.put_with("view", id, &props, |page| {
-        page.text(&format!("{id}-letters"), &initials(name), look);
+        page.text(
+            &format!("{id}-letters"),
+            &initials(name).unwrap_or("•".into()),
+            look,
+        );
     });
 }
 

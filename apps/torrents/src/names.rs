@@ -29,15 +29,7 @@ pub fn is_safe(name: &str) -> bool {
 
 /// For showing: some characters change the direction of what comes after them, so that `gpj.exe` looks like
 /// `exe.jpg`.
-pub fn shown(name: &str) -> String {
-    let is_trick = |c: char| matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}');
-    name.chars()
-        .map(|c| match c {
-            c if c.is_control() || is_trick(c) => '\u{fffd}',
-            c => c,
-        })
-        .collect()
-}
+pub use byo_kit::plain::marked as shown;
 
 /// Where a file of a torrent is, if that really is in the folder. A symbolic link on the way could lead
 /// anywhere, too.

@@ -18,7 +18,7 @@ mod settings;
 mod tags;
 mod words;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -27,10 +27,12 @@ use std::time::{Duration, Instant};
 use byo::{Command, Prop};
 use byo_feeds::transcript::Line;
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::task::Task;
 use byo_kit::{context, device, folders, form, share};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -145,7 +147,7 @@ pub struct App {
     note: String,
     consent: Option<Consent>,
 
-    tasks: Vec<(u64, Vec<Prop>)>,
+    tasks: BTreeMap<u64, Task>,
     /// What opens websites
     opener: Option<String>,
     /// The number of the next request, and what the last one was about
@@ -211,7 +213,7 @@ impl App {
             hits: Vec::new(),
             note: String::new(),
             consent: None,
-            tasks: Vec::new(),
+            tasks: BTreeMap::new(),
             opener: None,
             next: 0,
             asked: None,
@@ -929,7 +931,7 @@ impl App {
             ("around", "pointerdown") => {
                 let start = format!("p{serial}-i-");
                 let target = get(props, "target").unwrap_or_default();
-                let target = target.rsplit(':').next().unwrap_or_default();
+                let target = local(target);
                 let at = target
                     .strip_prefix(&start)
                     .and_then(|t| t.split('-').next()?.parse().ok());
@@ -1110,7 +1112,7 @@ impl App {
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
         let target = get(props, "target").unwrap_or_default();
-        let target = target.rsplit(':').next().unwrap_or_default();
+        let target = local(target);
         let is_typing = draw::in_page(target).is_some_and(|(_, name)| name.starts_with("field-"));
         let found = byo_kit::menus::pressed(&menus::MENUS, props);
         if let Some(name) = found {
@@ -1129,7 +1131,7 @@ impl App {
     /// Where someone has pressed the notes: a link, or a time that the episode can go to
     fn text_hit(&mut self, serial: u64, props: &[Prop]) {
         let target = get(props, "target").unwrap_or_default();
-        let target = target.rsplit(':').next().unwrap_or_default();
+        let target = local(target);
         let paragraph = draw::in_page(target).filter(|(s, _)| *s == serial);
         let paragraph =
             paragraph.and_then(|(_, name)| name.strip_prefix("note-")?.parse::<usize>().ok());

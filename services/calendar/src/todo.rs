@@ -529,7 +529,7 @@ impl Store {
                     && id.len() < 200
                     && id.chars().all(is_plain)
                     && !id.starts_with('.');
-                let name = if is_name { id.clone() } else { new_id() };
+                let name = if is_name { id.clone() } else { random::id() };
                 calendar.path.join(name + ".ics")
             }
             false => calendar.path.clone(),
@@ -608,7 +608,7 @@ impl Store {
         let to = parent_list.as_deref().or(change.list.as_deref());
         let Some(id) = id else {
             let list = self.list_for(to)?;
-            let id = new_id();
+            let id = random::id();
             let mut todo = Component::new("VTODO");
             todo.lines = vec![
                 Line::new("UID", &*id),
@@ -666,7 +666,7 @@ impl Store {
                 set_done(todo, Some(now.timestamp()));
                 return Ok(());
             }
-            old.set(Line::text("UID", &new_id()));
+            old.set(Line::text("UID", &random::id()));
             for name in ["RRULE", "RDATE", "EXDATE"] {
                 old.remove(name);
             }
@@ -755,7 +755,7 @@ impl Store {
         for mut todo in all.filter(is_todo) {
             let mut id = todo.text("UID");
             if id.is_empty() {
-                id = new_id();
+                id = random::id();
                 todo.set(Line::text("UID", &id));
             }
             match sets.iter_mut().find(|s| s.0 == id) {

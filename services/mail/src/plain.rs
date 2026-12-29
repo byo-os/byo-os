@@ -175,6 +175,6 @@ mod tests {
             "Hi, yes!"
         );
         assert_eq!(snippet("> only this", 80), "only this");
-        assert_eq!(snippet(&"é ".repeat(5000), 10).chars().count(), 10);
+        assert_eq!(snippet(&"é ".repeat(5000), 10), "é é é é é");
     }
 }

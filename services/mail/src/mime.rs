@@ -220,7 +220,7 @@ fn person(name: &str, comment: &str, address: Option<String>) -> Option<Person> 
     };
     let address: String = address
         .chars()
-        .filter(|c| !c.is_whitespace() && codec::is_harmless(*c))
+        .filter(|c| !c.is_whitespace() && !byo_kit::plain::is_odd(*c))
         .take(320)
         .collect();
     let mut name = codec::line(&codec::decode_words(name), 200);

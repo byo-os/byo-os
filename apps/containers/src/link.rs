@@ -1,13 +1,12 @@
 //! How an engine is reached: at a socket here, or at one on another computer, which `ssh` brings here.
 
-use std::fs::DirBuilder;
 use std::io::{self, Read};
-use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
+
+use byo_kit::folders::{self, Temporary};
 
 use crate::backend::{Error, Result};
 use crate::http::Address;
@@ -92,7 +91,7 @@ impl Remote {
 /// `ssh`, which passes on what goes to a socket here
 pub struct Tunnel {
     child: Child,
-    folder: PathBuf,
+    folder: Temporary,
 }
 
 impl Tunnel {
@@ -101,28 +100,16 @@ impl Tunnel {
     }
 
     fn open(to: &Remote) -> Result<Self> {
-        static COUNT: AtomicU32 = AtomicU32::new(0);
-        let count = COUNT.fetch_add(1, Ordering::Relaxed);
-        let place = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
-        let place = place.filter(|p| p.is_dir());
-        let place = place.unwrap_or_else(std::env::temp_dir);
-        let folder = place.join(format!("byo-containers-{}-{count}", std::process::id()));
-        // Nobody else may use the socket, or have put something there before.
-        let made = DirBuilder::new().mode(0o700).create(&folder);
-        made.map_err(|e| Error::new(format!("Couldn’t create a folder for the connection: {e}")))?;
+        let folder = folders::temporary("byo-containers");
+        let folder = folder
+            .map_err(|e| Error::new(format!("Couldn’t create a folder for the connection: {e}")))?;
         let child = Command::new("ssh")
             .args(to.arguments(&folder.join("s")))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .spawn();
-        let child = match child {
-            Ok(child) => child,
-            Err(e) => {
-                let _ = std::fs::remove_dir(&folder);
-                return Err(Error::new(format!("Couldn’t start ssh: {e}")));
-            }
-        };
+        let child = child.map_err(|e| Error::new(format!("Couldn’t start ssh: {e}")))?;
         // From here on, all of it is removed if something is wrong.
         let mut tunnel = Self { child, folder };
         let start = Instant::now();
@@ -162,8 +149,6 @@ impl Drop for Tunnel {
         // It may have ended by itself.
         let _ = self.child.kill();
         let _ = self.child.wait();
-        let _ = std::fs::remove_file(self.socket());
-        let _ = std::fs::remove_dir(&self.folder);
     }
 }
 

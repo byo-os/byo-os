@@ -27,6 +27,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::task::Task;
 use byo_kit::{context, folders, share, uri};
 
 use crate::engine::{Place, Said, Wish};
@@ -127,7 +128,7 @@ struct App {
     sheet: Option<Sheet>,
     /// What went wrong last
     problem: String,
-    tasks: BTreeMap<String, Vec<Prop>>,
+    tasks: BTreeMap<String, Task>,
     /// Those that were complete, or not, when they were last heard of
     done: HashMap<String, bool>,
     notes: HashSet<String>,
@@ -502,16 +503,20 @@ impl App {
             props.extend(torrent.eta.map(|eta| val("eta", eta.to_string())));
             new.insert(torrent.hash.clone(), props);
         }
-        let old = std::mem::take(&mut self.tasks);
-        self.page(|page| {
-            for hash in old.keys().filter(|h| !new.contains_key(*h)) {
-                page.remove("task", &format!("task-{hash}"));
-            }
-            for (hash, props) in new.iter().filter(|(h, p)| old.get(*h) != Some(*p)) {
-                page.put("task", &format!("task-{hash}"), props);
+        self.out.page(|page| {
+            self.tasks.retain(|hash, task| {
+                let is_there = new.contains_key(hash);
+                if !is_there {
+                    task.end(page);
+                }
+                is_there
+            });
+            for (hash, props) in new {
+                let id = format!("task-{hash}");
+                let task = self.tasks.entry(hash);
+                task.or_insert_with(|| Task::new(id)).set(props, page);
             }
         });
-        self.tasks = new;
     }
 
     // -- Adding ---------------------------------------------------------------
@@ -1026,8 +1031,9 @@ impl App {
                 self.choose(Some(name.to_owned()));
             }
             ("task", "close") => {
-                self.tasks.remove(name);
-                self.page(|page| page.remove("task", id));
+                if let Some(mut task) = self.tasks.remove(name) {
+                    self.page(|page| task.end(page));
+                }
                 self.end_if_idle();
             }
             _ => return false,

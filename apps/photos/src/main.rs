@@ -33,11 +33,13 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::device;
 use byo_kit::drags::Drags;
 use byo_kit::folders;
+use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
 use byo_kit::settings::{Heard, OWN, Settings};
+use byo_kit::task::Task;
 use byo_kit::trash;
 use jiff::civil::Date;
 
@@ -118,10 +120,7 @@ enum Asked {
 
 struct Importing {
     stop: Arc<AtomicBool>,
-    since: Instant,
-    total: u64,
-    count: usize,
-    has_task: bool,
+    task: Task,
 }
 
 /// What the threads say
@@ -993,12 +992,18 @@ impl App {
             return self.tell("The photos couldn’t be imported", &trash::describe(&e));
         }
         let stop = Arc::new(AtomicBool::new(false));
+        let total: u64 = photos.iter().map(|p| p.size).sum();
+        let count = words::count(photos.len(), "item");
+        let props = [
+            val("title", format!("Importing {count}")),
+            val("total", total.to_string()),
+            val("unit", "bytes"),
+            val("app-id", APP),
+            val("can", "cancel"),
+        ];
         self.importing = Some(Importing {
             stop: stop.clone(),
-            since: Instant::now(),
-            total: photos.iter().map(|p| p.size).sum(),
-            count: photos.len(),
-            has_task: false,
+            task: Task::new("import").with(props).after(SOON),
         });
         let folders = Folders::named(self.settings.get("import-folders"));
         let sender = self.sender.clone();
@@ -1013,29 +1018,14 @@ impl App {
     fn hear_import(&mut self, news: import::News) {
         match news {
             import::News::Copied(bytes, _) => {
-                let Some(importing) = &mut self.importing else {
-                    return;
-                };
-                if importing.since.elapsed() < SOON {
-                    return;
+                if let Some(importing) = &mut self.importing {
+                    let done = val("done", bytes.to_string());
+                    self.out.page(|page| importing.task.patch(&[done], page));
                 }
-                let mut props = vec![val("done", bytes.to_string())];
-                if std::mem::replace(&mut importing.has_task, true) {
-                    return self.page(|page| page.patch("task", "import", &props));
-                }
-                let title = format!("Importing {}", words::count(importing.count, "item"));
-                props.extend([
-                    val("title", title),
-                    val("total", importing.total.to_string()),
-                    val("unit", "bytes"),
-                    val("app-id", APP),
-                    val("can", "cancel"),
-                ]);
-                self.page(|page| page.put("task", "import", &props));
             }
             import::News::Done(count, trouble) => {
-                if self.importing.take().is_some_and(|i| i.has_task) {
-                    self.page(|page| page.remove("task", "import"));
+                if let Some(mut importing) = self.importing.take() {
+                    self.page(|page| importing.task.end(page));
                 }
                 if let Some(trouble) = trouble {
                     self.tell("Some items couldn’t be imported", &trouble);
@@ -2026,7 +2016,7 @@ impl App {
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
         let target = get(props, "target").unwrap_or_default();
-        let is_in_field = target.rsplit(':').next() == Some("album-name");
+        let is_in_field = local(target) == "album-name";
         let key = get(props, "key").unwrap_or_default();
         if self.renaming.is_some() && matches!(key, "Escape" | "Enter") {
             // Enter comes after `!change` if there is another name.
@@ -2111,7 +2101,7 @@ impl App {
             } => match kind.as_str() {
                 "dropped" => self.end_drag(&target),
                 "release" => {
-                    let buffer = target.rsplit(':').next().unwrap_or_default();
+                    let buffer = local(&target);
                     let frame = number(&props, "frame").unwrap_or(0.0);
                     if let Some(editor) = &mut self.editor {
                         editor.release(buffer, frame as u64);

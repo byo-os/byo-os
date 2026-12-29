@@ -11,6 +11,7 @@ use byo::emitter::Emitter;
 use crate::icons::Picture;
 use crate::opening;
 use crate::page::Page;
+use crate::plain;
 
 /// How much base64 goes into one sequence.
 const PART: usize = 64 * 1024;
@@ -168,10 +169,16 @@ pub fn base64(data: &[u8]) -> String {
     BASE64.encode(data)
 }
 
-/// Text without what can't be shown, and not longer than what makes sense.
+/// A prop with a line for each of them, as answers have that are lists
+pub fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
+    let line = |one| f(one).replace(['\n', '\r'], " ");
+    val(name, all.iter().map(line).collect::<Vec<_>>().join("\n"))
+}
+
+/// Text without what can't be shown, and not longer than what makes sense. It can have several lines: names and so on
+/// should go through [`plain::line`] instead.
 pub fn clean(text: &str, limit: usize) -> String {
-    let shown = |c: &char| !c.is_control() || *c == '\n';
-    text.chars().filter(shown).take(limit).collect()
+    plain::lines(text, limit)
 }
 
 /// For tests. Also returns what was written since the last time.
@@ -181,4 +188,19 @@ pub fn test_out() -> (SharedOut, impl Fn() -> String) {
     let out = SharedOut::new(buffer.clone());
     let take = move || String::from_utf8(buffer.take()).unwrap();
     (out, take)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_line_for_each() {
+        let prop = lines("names", &["a", "b\nc", ""], |n| (*n).to_owned());
+        assert_eq!(prop, val("names", "a\nb c\n"));
+        assert_eq!(
+            lines("names", &[] as &[&str], |n| (*n).to_owned()),
+            val("names", "")
+        );
+    }
 }

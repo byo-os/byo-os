@@ -14,6 +14,7 @@ use byo::{Command, Prop};
 use byo_kit::component::{self, Installer};
 use byo_kit::findable::{self, Findable};
 use byo_kit::keys::KeyStyle;
+use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -2494,7 +2495,7 @@ impl Browser {
             }
             "opener" => self.opener = Some(id.to_owned()),
             "clipboard" => {
-                let own = id.rsplit(':').next().unwrap_or(id);
+                let own = local(id);
                 if id.split(':').next() == Some(self.client.as_str())
                     && self.copies.iter().any(|c| c.id == own)
                 {
@@ -2534,7 +2535,7 @@ impl Browser {
                 ..
             } if kind.as_str() == "release" => {
                 let frame = number(&props, "frame").unwrap_or(0.0) as u64;
-                let id = target.rsplit(':').next().unwrap_or_default();
+                let id = local(&target);
                 if let Some(("pixels", t)) = split(id)
                     && let Some(tab) = self.tabs.get_mut(&t)
                 {
@@ -2559,7 +2560,7 @@ impl Browser {
                 }
                 let target = targets
                     .first()
-                    .map(|t| t.rsplit(':').next().unwrap_or_default().to_owned())
+                    .map(|t| local(t).to_owned())
                     .unwrap_or_default();
                 if let ("text-context", Some(("page", t))) = (kind.as_str(), split(&target)) {
                     return self.text_context(t, seq, get(&props, "seat").unwrap_or_default());
@@ -2580,7 +2581,7 @@ impl Browser {
                 id,
                 props,
             } => {
-                let id = id.rsplit(':').next().unwrap_or(&id).to_owned();
+                let id = local(&id).to_owned();
                 let answer = self.event(kind.as_str(), &id, &props);
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }

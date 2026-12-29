@@ -28,6 +28,18 @@ pub fn plus(date: Date, days: i32) -> Date {
     date.checked_add(days.days()).unwrap_or(date)
 }
 
+/// `Today`, `Yesterday`, `Tomorrow` or `24 Dec`, and with the year if it is another one
+pub fn day(date: Date, today: Date) -> String {
+    let usual = match days_between(today, date) {
+        -1 => return "Yesterday".to_owned(),
+        0 => return "Today".to_owned(),
+        1 => return "Tomorrow".to_owned(),
+        _ if date.year() == today.year() => "%-d %b",
+        _ => "%-d %b %Y",
+    };
+    date.strftime(&crate::formats::shown(usual)).to_string()
+}
+
 /// Minutes since the start of a day
 pub fn minutes(from: Date, time: DateTime) -> i32 {
     let clock = time.time();
@@ -136,4 +148,20 @@ pub fn week_of(date: Date, first: Weekday) -> Date {
 /// The first day of six weeks with the whole month in them
 pub fn month_of(date: Date, first: Weekday) -> Date {
     week_of(date.first_of_month(), first)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use jiff::civil::date;
+
+    #[test]
+    fn days_as_people_say_them() {
+        let today = date(2026, 1, 1);
+        let all = [-1, 0, 1, 2, -2].map(|n| day(plus(today, n), today));
+        assert_eq!(
+            all,
+            ["Yesterday", "Today", "Tomorrow", "3 Jan", "30 Dec 2025"]
+        );
+    }
 }

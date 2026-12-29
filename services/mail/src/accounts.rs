@@ -14,7 +14,7 @@ use crate::live::{Health, Live};
 use crate::mime::is_address;
 use crate::net::{Security, Server, Trouble};
 use crate::store::{Account, Mailbox};
-use crate::{Answer, Asked, Input, Mailer, codec, compose, ids, teller, work};
+use crate::{Answer, Asked, Input, Mailer, codec, ids, teller, work};
 
 const VAULTS: &str = "passwords:all";
 
@@ -420,7 +420,7 @@ impl Mailer {
                     .filter_map(|id| id.strip_prefix('a')?.parse().ok());
                 let number = numbers.max().unwrap_or(0_u32) + 1;
                 account.id = format!("a{number}");
-                account.token = compose::random();
+                account.token = byo_kit::random::id();
                 let folder = self.root.join(&account.id);
                 let id = account.id.clone();
                 Mailbox::create(folder, account)

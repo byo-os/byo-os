@@ -12,7 +12,9 @@ use std::time::{Duration, Instant};
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::component::{self, Installer};
+use byo_kit::folders::Temporary;
 use byo_kit::keys::KeyStyle;
+use byo_kit::objects::local;
 use byo_kit::out::{Image, SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -54,7 +56,7 @@ pub type Boxed = Box<dyn Engine + Send>;
 pub struct Started {
     pub engine: Boxed,
     /// Where it stores what isn't kept
-    pub temporary: Option<PathBuf>,
+    pub temporary: Option<Temporary>,
 }
 
 /// What starts one for a place, and has [`WebViews::started`] called with that number then. If there is a thread, it
@@ -68,7 +70,7 @@ struct Hub {
     run: u64,
     place: Place,
     engine: Option<Boxed>,
-    temporary: Option<PathBuf>,
+    temporary: Option<Temporary>,
     crashes: Vec<Instant>,
     trouble: Option<Trouble>,
     downloads: Downloads,
@@ -1272,7 +1274,7 @@ impl WebViews {
                 props,
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
-                let own = target.rsplit(':').next().unwrap_or_default();
+                let own = local(&target);
                 if let ("text-context", Some(("page", n))) = (kind.as_str(), split(own)) {
                     return self.text_context(n, seq, get(&props, "seat").unwrap_or_default());
                 }
@@ -1299,7 +1301,7 @@ impl WebViews {
                 id,
                 props,
             } => {
-                let id = id.rsplit(':').next().unwrap_or(&id).to_owned();
+                let id = local(&id).to_owned();
                 let answer = self.event(kind.as_str(), &id, &props);
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
                 if let Some((_, n)) = split(&id) {
@@ -1332,7 +1334,7 @@ impl WebViews {
     /// The compositor has read a picture.
     fn release(&mut self, target: &str, props: &[Prop]) {
         let frame = number(props, "frame").unwrap_or(0.0) as u64;
-        let id = target.rsplit(':').next().unwrap_or_default();
+        let id = local(target);
         let view = split(id).and_then(|(_, n)| self.views.get_mut(&n));
         // It may be one of an engine before.
         let Some(view) = view.filter(|v| v.pixels() == id) else {
@@ -1364,7 +1366,7 @@ impl WebViews {
                 if let (Some(of), Some((_, n))) = (get(props, "for"), split(id)) {
                     let text = |name| get(props, name).unwrap_or_default().to_owned();
                     let before = Before {
-                        state: id.rsplit(':').next().unwrap_or(id).to_owned(),
+                        state: local(id).to_owned(),
                         given: text("given"),
                         url: text("url"),
                     };
@@ -1382,7 +1384,7 @@ impl WebViews {
             }
             "opener" => self.opener = Some(id.to_owned()),
             "clipboard" => {
-                let own = id.rsplit(':').next().unwrap_or(id);
+                let own = local(id);
                 if id.split(':').next() == Some(self.client.as_str())
                     && self.copies.iter().any(|c| c.id == own)
                 {
@@ -1699,14 +1701,10 @@ impl WebViews {
 }
 
 /// End an engine in a thread, as it saves cookies and so on first.
-fn finish(engine: Boxed, temporary: Option<PathBuf>) -> JoinHandle<()> {
+fn finish(engine: Boxed, temporary: Option<Temporary>) -> JoinHandle<()> {
     std::thread::spawn(move || {
         drop(engine);
-        if let Some(folder) = temporary
-            && let Err(error) = std::fs::remove_dir_all(&folder)
-        {
-            tracing::warn!("can't remove {}: {error}", folder.display());
-        }
+        drop(temporary);
     })
 }
 

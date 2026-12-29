@@ -4,6 +4,8 @@ use std::ffi::CStr;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use byo_kit::formats::initials;
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Person {
     pub user: String,
@@ -72,17 +74,7 @@ impl Person {
     }
 
     pub fn initials(&self) -> String {
-        let words = self
-            .name
-            .split_whitespace()
-            .filter_map(|w| w.chars().find(|c| c.is_alphanumeric()));
-        let all: Vec<char> = words.collect();
-        let some = match all[..] {
-            [] => vec!['?'],
-            [one] => vec![one],
-            [first, .., last] => vec![first, last],
-        };
-        some.into_iter().flat_map(char::to_uppercase).collect()
+        initials(&self.name).unwrap_or("?".into())
     }
 }
 

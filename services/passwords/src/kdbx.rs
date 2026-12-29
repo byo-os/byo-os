@@ -10,6 +10,7 @@ use aes::cipher::{
     BlockDecryptMut, BlockEncrypt, BlockEncryptMut, KeyInit, KeyIvInit, StreamCipher,
 };
 use base64::Engine;
+use byo_kit::random;
 use hmac::{Hmac, Mac};
 use sha2::{Digest, Sha256, Sha512};
 use zeroize::{Zeroize, Zeroizing};
@@ -57,12 +58,6 @@ impl std::fmt::Display for Error {
 
 type Result<T> = std::result::Result<T, Error>;
 pub type Secret = Zeroizing<Vec<u8>>;
-
-pub fn random<const N: usize>() -> [u8; N] {
-    let mut bytes = [0; N];
-    getrandom::fill(&mut bytes).expect("the system has random numbers");
-    bytes
-}
 
 fn sha256(parts: &[&[u8]]) -> Zeroizing<[u8; 32]> {
     let mut hash = Sha256::new();
@@ -122,7 +117,7 @@ impl Kdf {
     pub fn new() -> Self {
         Self::Argon2 {
             is_id: false,
-            salt: random::<32>().to_vec(),
+            salt: random::bytes::<32>().to_vec(),
             lanes: 2,
             memory: 64 << 20,
             rounds: 10,
@@ -547,8 +542,8 @@ impl Container {
     /// A new password has another salt.
     pub fn renew(&mut self) {
         match &mut self.kdf {
-            Kdf::Argon2 { salt, .. } => *salt = random::<32>().to_vec(),
-            Kdf::Aes { seed, .. } => *seed = random(),
+            Kdf::Argon2 { salt, .. } => *salt = random::bytes::<32>().to_vec(),
+            Kdf::Aes { seed, .. } => *seed = random::bytes(),
         }
         self.made = None;
     }
@@ -726,8 +721,8 @@ impl Container {
             out.extend((data.len() as u32).to_le_bytes());
             out.extend(data);
         }
-        let seed: [u8; 32] = random();
-        let iv = &random::<16>()[..self.cipher.iv_size()];
+        let seed: [u8; 32] = random::bytes();
+        let iv = &random::bytes::<16>()[..self.cipher.iv_size()];
         let mut out = SIGNATURE.to_vec();
         out.extend(self.minor);
         out.extend([4, 0]);
@@ -752,7 +747,7 @@ impl Container {
         out.extend(*hash);
         out.extend(signature);
 
-        let stream_key = Zeroizing::new(random::<64>());
+        let stream_key = Zeroizing::new(random::bytes::<64>());
         let mut inner = Secret::default();
         part(&mut inner, 1, &3u32.to_le_bytes());
         part(&mut inner, 2, &*stream_key);
@@ -806,7 +801,7 @@ mod tests {
     fn what_was_written_can_be_read() {
         let key = Key::new("geheim", None);
         let aes = Kdf::Aes {
-            seed: random(),
+            seed: random::bytes(),
             rounds: 100,
         };
         for (cipher, kdf) in [

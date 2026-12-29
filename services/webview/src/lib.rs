@@ -34,10 +34,11 @@ use std::thread::JoinHandle;
 
 use byo::Command;
 use byo_kit::component;
+use byo_kit::folders;
 use byo_kit::out::SharedOut;
 use extension::{Extension, Role};
 use hub::Engine;
-use place::Place;
+use place::{Place, TEMPORARY};
 use theme::Look;
 use webviews::{Started, WebViews};
 use wire::Value;
@@ -90,8 +91,8 @@ fn start(
             (folder, None)
         }
         None => {
-            let folder = place::temporary(&run.to_string()).map_err(|e| e.to_string())?;
-            (folder.clone(), Some(folder))
+            let folder = folders::temporary(TEMPORARY).map_err(|e| e.to_string())?;
+            (folder.to_path_buf(), Some(folder))
         }
     };
     let arguments = [format!("--profile-path={}", folder.display())];
@@ -118,18 +119,11 @@ fn start(
             }
             Ok(hub)
         });
-    match result {
-        Ok(hub) => Ok(Started {
-            engine: Box::new(hub) as Box<dyn Engine + Send>,
-            temporary,
-        }),
-        Err(error) => {
-            if let Some(folder) = temporary {
-                let _ = std::fs::remove_dir_all(folder);
-            }
-            Err(error)
-        }
-    }
+    let hub = result?;
+    Ok(Started {
+        engine: Box::new(hub) as Box<dyn Engine + Send>,
+        temporary,
+    })
 }
 
 pub fn main() {
@@ -145,7 +139,7 @@ pub fn main() {
         byo_kit::input::read(|commands| tell(Input::Commands(commands)));
         tell(Input::End);
     });
-    std::thread::spawn(place::tidy);
+    std::thread::spawn(|| folders::tidy(TEMPORARY));
     let data = place::data_folder();
     let start_one = {
         let data = data.clone();

@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use byo_kit::activity::Activity;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
@@ -969,20 +970,6 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
     all
 }
 
-/// How long ago something was, for people
-fn when(time: i64, now: i64) -> String {
-    let ago = (now - time).max(0);
-    match ago {
-        0..60 => "Just now".into(),
-        60..3600 => format!("{} min ago", ago / 60),
-        3600..86400 => format!("{} h ago", ago / 3600),
-        86400..172_800 => "Yesterday".into(),
-        _ if ago < 86400 * 30 => format!("{} days ago", ago / 86400),
-        _ if ago < 86400 * 60 => "1 month ago".into(),
-        _ => format!("{} months ago", ago / (86400 * 30)),
-    }
-}
-
 fn past(browser: &Browser, n: u64, window: &Window, parts: &mut Parts, page: &mut Page) {
     let all = browser.past(n);
     if all.is_empty() {
@@ -1019,7 +1006,7 @@ fn past(browser: &Browser, n: u64, window: &Window, parts: &mut Parts, page: &mu
                 });
                 page.text(
                     &format!("{id}-when"),
-                    &when(visited.time, now),
+                    &formats::capital(&formats::ago(now, visited.time)),
                     "text-xs text-fg-faint shrink-0",
                 );
             });

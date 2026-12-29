@@ -20,7 +20,9 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, clean, flag, val};
+use byo_kit::objects::local;
+use byo_kit::out::{SharedOut, flag, lines, val};
+use byo_kit::plain;
 use byo_kit::props::{get, has};
 use byo_kit::web::Hosts;
 use jiff::Timestamp;
@@ -106,17 +108,6 @@ struct Weather<W: Web> {
     /// Something is different that isn't in these objects.
     has_news: bool,
     version: u64,
-}
-
-/// One value per line, for each of them
-fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
-    let one = |t: &T| f(t).replace(['\n', '\r'], " ");
-    let all: Vec<_> = all.iter().map(one).collect();
-    val(name, all.join("\n"))
-}
-
-fn local(id: &str) -> &str {
-    id.rsplit(':').next().unwrap_or(id)
 }
 
 fn clock(time: Timestamp, zone: &TimeZone) -> String {
@@ -571,9 +562,9 @@ impl<W: Web> Weather<W> {
         let at = number("lat").zip(number("lon"));
         let at = at.and_then(|(lat, lon)| At::new(lat, lon));
         let at = at.ok_or("The coordinates aren’t valid.")?;
-        let text = |name| clean(get(props, name).unwrap_or_default(), 200).replace('\n', " ");
+        let text = |name| plain::line(get(props, name).unwrap_or_default(), 200);
         let (label, detail) = (text("label"), text("detail"));
-        if label.trim().is_empty() {
+        if label.is_empty() {
             return Err("The name is missing.".into());
         }
         let zones = self.zones.get_or_insert_with(zones::list);
@@ -585,7 +576,7 @@ impl<W: Web> Weather<W> {
 
     /// `.set weather:place-1 label=…`
     fn set(&mut self, id: &str, props: &[Prop], now: Timestamp) {
-        let label = get(props, "label").map(|l| clean(l.trim(), 200).replace('\n', " "));
+        let label = get(props, "label").map(|l| plain::line(l, 200));
         let label = label.filter(|l| !l.is_empty());
         let zone = get(props, "zone").filter(|z| z.is_empty() || TimeZone::get(z).is_ok());
         let is_chosen = has(props, "chosen");

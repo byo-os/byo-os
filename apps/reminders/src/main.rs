@@ -18,7 +18,7 @@ use std::time::Duration;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::drags::Drags;
-use byo_kit::objects::{is, text};
+use byo_kit::objects::{is, local, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -173,7 +173,7 @@ struct Reminders {
 }
 
 fn index_of(id: &str, start: &str) -> Option<usize> {
-    let id = id.rsplit(':').next()?.strip_prefix(start)?;
+    let id = local(id).strip_prefix(start)?;
     id.split('-').next()?.parse().ok()
 }
 
@@ -444,7 +444,7 @@ impl Reminders {
         let lists = self.tree.objects_of_type("reminder-list").into_iter();
         let lists = lists.map(|l| List {
             object: l.id.clone(),
-            id: l.id.rsplit(':').next().unwrap_or_default().to_owned(),
+            id: local(&l.id).to_owned(),
             label: text(l, "label").to_owned(),
             color: text(l, "color").to_owned(),
             icon: text(l, "icon").to_owned(),
@@ -1650,7 +1650,7 @@ impl Reminders {
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
         let target = get(props, "target").unwrap_or_default();
-        let target = target.rsplit(':').next().unwrap_or_default();
+        let target = local(target);
         let is_finding = target.starts_with("find-");
         let is_adding = target.starts_with("add-");
         let is_in_field =

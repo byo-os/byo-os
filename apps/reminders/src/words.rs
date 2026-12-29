@@ -1,6 +1,6 @@
 //! Dates, rules and so on, as people say them.
 
-use byo_kit::dates::days_between;
+use byo_kit::dates::{self, days_between};
 use jiff::civil::{Date, DateTime};
 
 /// How often something can be, in the menu
@@ -61,16 +61,12 @@ pub fn write_time(time: DateTime, is_all_day: bool) -> String {
 
 pub fn day(day: Date, today: Date) -> String {
     match days_between(today, day) {
-        -1 => "Yesterday".to_owned(),
-        0 => "Today".to_owned(),
-        1 => "Tomorrow".to_owned(),
         2..=6 => day.strftime("%A").to_string(),
-        _ if day.year() == today.year() => day
+        // The weekday helps with those that are not so far away.
+        7.. | ..=-2 if day.year() == today.year() => day
             .strftime(&byo_kit::formats::shown("%a, %-d %b"))
             .to_string(),
-        _ => day
-            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
-            .to_string(),
+        _ => dates::day(day, today),
     }
 }
 

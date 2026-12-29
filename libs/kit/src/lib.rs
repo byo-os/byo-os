@@ -41,9 +41,15 @@ pub mod opening;
 pub mod order;
 pub mod out;
 pub mod page;
+#[cfg(feature = "paper")]
+pub mod paper;
 pub mod pieces;
+pub mod plain;
 pub mod programs;
 pub mod props;
+#[cfg(feature = "paper")]
+pub mod qr;
+pub mod random;
 pub mod ranges;
 pub mod same_icons;
 pub mod scrolls;
@@ -52,6 +58,7 @@ pub mod share;
 pub mod slide;
 pub mod spelling;
 pub mod split;
+pub mod task;
 pub mod text_tools;
 pub mod titles;
 pub mod trash;

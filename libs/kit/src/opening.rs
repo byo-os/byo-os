@@ -2,7 +2,6 @@
 //! long an app takes. Apps do nothing for the latter: a token that they got goes to their next window. See “Where
 //! windows come from” in `WINDOWS.md`.
 
-use std::io::Read;
 use std::sync::{Mutex, MutexGuard, Once, PoisonError};
 
 use byo::parser::parse;
@@ -10,6 +9,7 @@ use byo::{Command, Prop};
 
 use crate::out::val;
 use crate::props::{get, number};
+use crate::random;
 
 /// Has the token for the first window of a program that was just started
 const VARIABLE: &str = "BYO_TOKEN";
@@ -22,13 +22,7 @@ const OTHERS: [&str; 5] = ["press", "click", "pointerdown", "keydown", "submit"]
 
 /// A new token, for whoever tells the window daemon what it stands for. Nobody can guess it.
 pub fn new_token() -> Option<String> {
-    let mut bytes = [0u8; 8];
-    let read = std::fs::File::open("/dev/urandom").and_then(|mut f| f.read_exact(&mut bytes));
-    if let Err(e) = read {
-        tracing::warn!("no random numbers: {e}");
-        return None;
-    }
-    Some(format!("{:016x}", u64::from_ne_bytes(bytes)))
+    Some(random::hex(&random::bytes::<8>()))
 }
 
 /// Whether it could be one of ours

@@ -777,13 +777,7 @@ fn hosts(trackers: &[String]) -> String {
     };
     let mut all: Vec<_> = trackers.iter().map(host).collect();
     all.dedup();
-    let count = all.len();
-    all.truncate(3);
-    let more = match count - all.len() {
-        0 => String::new(),
-        more => format!(" and {more} more"),
-    };
-    all.join(", ") + &more
+    formats::names(&all, 3)
 }
 
 fn ask(app: &App) -> Vec<Part> {

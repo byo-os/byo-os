@@ -1,7 +1,8 @@
 //! What there is to say about something that was copied, without what is in it.
 
 use byo::Prop;
-use byo_kit::out::val;
+use byo_kit::formats;
+use byo_kit::out::{lines, val};
 use byo_kit::props::get;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -84,24 +85,25 @@ pub fn one_line(text: &str) -> String {
 }
 
 impl Row {
+    /// How long ago it was copied
+    pub fn ago(&self, now: i64) -> String {
+        formats::capital(&formats::ago(now, self.time))
+    }
+
     /// The answer to `?entries`
     pub fn write_all(rows: &[Self]) -> Vec<Prop> {
-        let lines = |of: &dyn Fn(&Self) -> String| {
-            let all: Vec<_> = rows.iter().map(of).collect();
-            all.join("\n")
-        };
         let yes = |is: bool| if is { "yes" } else { "" }.to_owned();
         vec![
             val("count", rows.len().to_string()),
-            val("ids", lines(&|r| r.id.to_string())),
-            val("kinds", lines(&|r| r.kind.name().to_owned())),
-            val("titles", lines(&|r| one_line(&r.title))),
-            val("apps", lines(&|r| one_line(&r.app))),
-            val("icons", lines(&|r| one_line(&r.icon))),
-            val("times", lines(&|r| r.time.to_string())),
-            val("sizes", lines(&|r| r.bytes.to_string())),
-            val("pinned", lines(&|r| yes(r.is_pinned))),
-            val("rich", lines(&|r| yes(r.is_rich))),
+            lines("ids", rows, |r| r.id.to_string()),
+            lines("kinds", rows, |r| r.kind.name().to_owned()),
+            lines("titles", rows, |r| one_line(&r.title)),
+            lines("apps", rows, |r| one_line(&r.app)),
+            lines("icons", rows, |r| one_line(&r.icon)),
+            lines("times", rows, |r| r.time.to_string()),
+            lines("sizes", rows, |r| r.bytes.to_string()),
+            lines("pinned", rows, |r| yes(r.is_pinned)),
+            lines("rich", rows, |r| yes(r.is_rich)),
         ]
     }
 
@@ -133,20 +135,6 @@ impl Row {
     }
 }
 
-/// How long ago it was
-pub fn ago(seconds: i64) -> String {
-    let several = |count: i64, what: &str| match count {
-        1 => format!("1 {what} ago"),
-        count => format!("{count} {what}s ago"),
-    };
-    match seconds {
-        ..60 => "Just now".to_owned(),
-        60..3600 => several(seconds / 60, "minute"),
-        3600..86400 => several(seconds / 3600, "hour"),
-        _ => several(seconds / 86400, "day"),
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -174,13 +162,5 @@ mod tests {
         assert_eq!(Row::read_all(&Row::write_all(&rows)), rows);
         assert_eq!(Row::read_all(&Row::write_all(&[])), []);
         assert_eq!(Row::read_all(&[]), []);
-    }
-
-    #[test]
-    fn words() {
-        assert_eq!(ago(-5), "Just now");
-        assert_eq!(ago(61), "1 minute ago");
-        assert_eq!(ago(7300), "2 hours ago");
-        assert_eq!(ago(86400 * 3), "3 days ago");
     }
 }

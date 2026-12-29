@@ -2,7 +2,7 @@
 //! orchestrator about the programs that run, and the compositor about the screen.
 
 use byo::tree::ObjectTree;
-use byo_kit::objects::{Object, is, text};
+use byo_kit::objects::{Object, is, local, text};
 
 use crate::model::{Group, duration, filled, percent};
 
@@ -215,7 +215,7 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
 fn programs(tree: &ObjectTree) -> Group {
     let programs = all(tree, "process").into_iter();
     programs.fold(Group::new("Desktop components"), |group, program| {
-        let name = program.id.rsplit(':').next().unwrap_or(&program.id);
+        let name = local(&program.id);
         let state = match is(program, "not-responding") {
             true => "Not responding",
             false => "Running",

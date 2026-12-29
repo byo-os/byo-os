@@ -7,14 +7,18 @@ license.workspace = true
 [features]
 # Hearing of changes in folders
 watch = ["dep:notify"]
+# QR codes, and pages to print
+paper = ["dep:qrcode"]
 
 [dependencies]
 byo.workspace = true
 base64 = "0.22"
 encoding_rs = "0.8"
+getrandom = "0.4"
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
 jiff = "0.2"
 notify = { version = "8", optional = true }
+qrcode = { version = "0.15", default-features = false, optional = true }
 resvg = { version = "0.51", default-features = false }
 rustix = { version = "1", features = ["fs", "process"] }
 serde_json = "1"

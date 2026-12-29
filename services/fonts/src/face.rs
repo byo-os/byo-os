@@ -425,7 +425,7 @@ pub fn about(file: &mut (impl Read + Seek), index: u32) -> Result<About, String>
 fn describe(c: char, glyph: ttf_parser::GlyphId, face: &Face) -> String {
     let name = unicode_names2::name(c).map(|n| n.to_string());
     let name = name.or_else(|| face.glyph_name(glyph).map(str::to_owned));
-    clean(&name.unwrap_or_default().replace('\n', " "), MAX_NAME)
+    byo_kit::plain::line(&name.unwrap_or_default(), MAX_NAME)
 }
 
 /// All characters of a font, and what they are called.

@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use byo_kit::files::write;
-use jiff::Timestamp;
+use byo_kit::random;
 
 use crate::contact::{self, Change, Contact, categories, is_group, members, without_urn};
 use crate::vcard::{self, Card, Line, escape};
@@ -53,17 +53,10 @@ pub struct Store {
 
 /// An ID for something that nobody else has made. iCloud only takes those that look like this.
 fn new_id() -> String {
-    let mut bytes = [0; 16];
-    let read = std::fs::File::open("/dev/urandom").and_then(|mut f| {
-        use std::io::Read;
-        f.read_exact(&mut bytes)
-    });
-    if read.is_err() {
-        bytes = Timestamp::now().as_nanosecond().to_le_bytes();
-    }
+    let mut bytes = random::bytes::<16>();
     bytes[6] = bytes[6] & 0x0f | 0x40;
     bytes[8] = bytes[8] & 0x3f | 0x80;
-    let text: String = bytes.iter().map(|b| format!("{b:02x}")).collect();
+    let text = random::hex(&bytes);
     let parts = [
         &text[..8],
         &text[8..12],

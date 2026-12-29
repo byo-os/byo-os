@@ -1,10 +1,9 @@
 //! Whose pages know each other. Each place has an engine of its own, with its own processes, cookies and settings.
 
-use std::io;
 use std::path::{Path, PathBuf};
 
-/// What folders for a while are called, with the number of our process
-const TEMPORARY: &str = "byo-webview";
+/// What folders for a while are called
+pub const TEMPORARY: &str = "byo-webview";
 
 /// How long the path of a folder can be, in bytes. The engine has a socket in `runtime/Ladybird.socket` there, and paths of
 /// those have less than 104 on a Mac, and 108 on Linux.
@@ -76,45 +75,6 @@ pub fn data_folder() -> PathBuf {
     byo_kit::folders::data().join("byo-os/webview")
 }
 
-/// What is there is gone when the computer is turned off, if the system has such a folder.
-fn runtime() -> PathBuf {
-    let runtime = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
-    runtime
-        .filter(|r| r.is_dir())
-        .unwrap_or_else(std::env::temp_dir)
-}
-
-/// A new folder that nobody else can look into
-pub fn temporary(name: &str) -> io::Result<PathBuf> {
-    use std::os::unix::fs::DirBuilderExt;
-    let path = runtime().join(format!("{TEMPORARY}-{}-{name}", std::process::id()));
-    std::fs::DirBuilder::new().mode(0o700).create(&path)?;
-    Ok(path)
-}
-
-/// The process that made such a folder
-fn owner(name: &str) -> Option<i32> {
-    let rest = name.strip_prefix(TEMPORARY)?.strip_prefix('-')?;
-    let (process, _) = rest.split_once('-')?;
-    process.parse().ok().filter(|p| *p > 0)
-}
-
-/// Remove the folders of processes that have crashed.
-pub fn tidy() {
-    for entry in std::fs::read_dir(runtime()).into_iter().flatten().flatten() {
-        let name = entry.file_name();
-        let Some(process) = name.to_str().and_then(owner) else {
-            continue;
-        };
-        // SAFETY: Signal 0 does nothing, it only says whether there is such a process.
-        let is_gone = unsafe { libc::kill(process, 0) } == -1
-            && io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH);
-        if is_gone && let Err(error) = std::fs::remove_dir_all(entry.path()) {
-            tracing::warn!("can't remove {}: {error}", entry.path().display());
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -139,8 +99,5 @@ mod tests {
         };
         assert!(!document(false).has_network() && document(true).has_network());
         assert_eq!(document(true).folder(data), None);
-        assert_eq!(owner("byo-webview-12-3"), Some(12));
-        assert_eq!(owner("byo-webview-12-bridge3"), Some(12));
-        assert_eq!(owner("byo-webview-x"), None);
     }
 }

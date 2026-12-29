@@ -2,20 +2,22 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
+use byo_kit::task::Task;
 
 use crate::address;
 use crate::record;
 use crate::wire::Value;
 
+const SHORT: Duration = Duration::from_millis(700);
+
 struct Download {
     url: String,
     path: PathBuf,
-    since: Instant,
-    is_shown: bool,
+    task: Task,
     status: String,
     /// It has ended, and no window was there any more to see that.
     is_news: bool,
@@ -71,40 +73,34 @@ impl Downloads {
         let id = state.get("id").id();
         let path = PathBuf::from(state.get("destination").text());
         let status = state.get("status").text();
+        let prefix = &self.prefix;
+        // Those that are over at once aren't worth showing.
+        let task = || Task::new(format!("{prefix}load-{id}")).after(SHORT);
         let new = || Download {
             url: state.get("url").text(),
             path: path.clone(),
-            since: Instant::now(),
-            is_shown: false,
+            task: task(),
             status: String::new(),
             is_news: false,
         };
         let download = self.all.entry(id).or_insert_with(new);
         download.path = path;
-        let is_other = download.status != status;
-        download.status.clone_from(&status);
-        if is_other {
+        if download.status != status {
+            download.status.clone_from(&status);
             let has_ended = matches!(status.as_str(), "Completed" | "Failed");
             download.is_news = has_ended && !self.is_seen;
         }
-        // Those that are over at once aren't worth showing.
-        let is_long = download.since.elapsed() > Duration::from_millis(700)
-            || status == "Paused"
-            || status == "Failed";
-        let is_new = !download.is_shown && is_long;
-        download.is_shown |= is_long && status != "Completed";
+        if matches!(status.as_str(), "Paused" | "Failed") {
+            download.task.at_once();
+        }
         let name = download.path.file_name();
         let name = name
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
         let site = address::site(&download.url).to_owned();
-        let prefix = &self.prefix;
-        let task = format!("{prefix}load-{id}");
         match status.as_str() {
             "Completed" => {
-                if download.is_shown {
-                    page.remove("task", &task);
-                }
+                download.task.end(page);
                 let props = [
                     val("app", self.app.as_str()),
                     val("app-id", self.app_id.as_str()),
@@ -129,7 +125,7 @@ impl Downloads {
                 self.forget(id, page);
                 return Some(Wish::Tell("remove_inactive_download", record! { id: id }));
             }
-            _ if download.is_shown => {
+            _ => {
                 let is_failed = status == "Failed";
                 let note = match is_failed {
                     true => state.get("error").text(),
@@ -159,26 +155,19 @@ impl Downloads {
                     };
                     props.push(val("can", can));
                 }
-                match is_new || is_other {
-                    true => page.put("task", &task, &props),
-                    false => page.patch("task", &task, &props),
-                }
+                download.task.set(props, page);
             }
-            _ => {}
         }
         None
     }
 
     pub fn forget(&mut self, id: u64, page: &mut Page) {
-        let Some(old) = self.all.remove(&id) else {
+        let Some(mut old) = self.all.remove(&id) else {
             return;
         };
-        let prefix = &self.prefix;
-        if old.is_shown && old.status != "Completed" {
-            page.remove("task", &format!("{prefix}load-{id}"));
-        }
+        old.task.end(page);
         if old.status == "Completed" {
-            page.remove("notification", &format!("{prefix}done-{id}"));
+            page.remove("notification", &format!("{}done-{id}", self.prefix));
         }
     }
 

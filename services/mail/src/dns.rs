@@ -132,7 +132,7 @@ fn ask_one(server: IpAddr, id: u16, name: &str, kind: u16) -> Option<Vec<Record>
 }
 
 fn ask(name: &str, kind: u16) -> Vec<Record> {
-    let id = u16::from_str_radix(&crate::compose::random()[..4], 16).unwrap_or(1);
+    let id = u16::from_str_radix(&byo_kit::random::id()[..4], 16).unwrap_or(1);
     let mut tries = servers().into_iter().map(|s| ask_one(s, id, name, kind));
     tries.find_map(|answer| answer).unwrap_or_default()
 }

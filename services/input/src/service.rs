@@ -7,9 +7,11 @@ use byo::Prop;
 use byo::protocol::Command;
 use byo::screens::{Place, Screen, Screens};
 use byo_kit::component::SERVICE;
+use byo_kit::objects::local;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::task::Task;
 
 use crate::draw::{self, Content, Shown, Strip};
 use crate::engine::{Composition, Engine, Key, Options};
@@ -177,8 +179,10 @@ pub struct Service {
     was_loaded: bool,
     /// The `version` of the object of `byo-components`, which can install and remove dictionaries, too
     components: Option<String>,
-    /// How far the download is, if there is one, and whether it has a `task`
+    /// How far the download is, if there is one
     fetching: Option<Progress>,
+    /// For the download, also for one that has failed until someone has seen that
+    task: Option<Task>,
     trouble: Option<String>,
     people: BTreeMap<String, Person>,
     last_number: u32,
@@ -308,6 +312,7 @@ impl Service {
             was_loaded: false,
             components: None,
             fetching: None,
+            task: None,
             trouble: None,
             people: BTreeMap::new(),
             last_number: 0,
@@ -943,7 +948,7 @@ impl Service {
         self.tell();
     }
 
-    fn task(&self, progress: &Progress) -> Vec<Prop> {
+    fn about(&self, progress: &Progress) -> Vec<Prop> {
         let names: Vec<_> = self.missing().map(Needs::name).collect();
         let mut props = vec![
             val("title", "Downloading dictionaries"),
@@ -980,13 +985,12 @@ impl Service {
     }
 
     fn show_progress(&mut self, progress: Progress) {
-        let props = self.task(&progress);
-        let is_new = self.fetching.is_none();
-        self.fetching = Some(progress);
-        self.out.batch(|em| match is_new {
-            true => em.upsert("task", "fetching", &props),
-            false => em.patch("task", "fetching", &props),
-        });
+        let props = self.about(&progress);
+        if self.fetching.replace(progress).is_none() {
+            self.task = None;
+        }
+        let task = self.task.get_or_insert_with(|| Task::new("fetching"));
+        self.out.page(|page| task.set(props, page));
         self.tell();
     }
 
@@ -997,19 +1001,15 @@ impl Service {
         }
         match result {
             Ok(()) => {
-                self.out.batch(|em| {
-                    em.destroy("task", "fetching")?;
-                    em.message("look", SERVICE, &[] as &[Prop])
-                });
+                self.end_task();
+                self.out
+                    .batch(|em| em.message("look", SERVICE, &[] as &[Prop]));
                 self.load();
             }
             Err(trouble) => {
-                let state = [
-                    val("state", "failed"),
-                    val("status", trouble.as_str()),
-                    Prop::remove("can"),
-                ];
-                self.out.batch(|em| em.patch("task", "fetching", &state));
+                if let Some(task) = &mut self.task {
+                    self.out.page(|page| task.failed(&trouble, page));
+                }
                 self.trouble = Some(trouble);
             }
         }
@@ -1019,8 +1019,14 @@ impl Service {
     fn stop_fetching(&mut self) {
         self.work.stop_fetching();
         self.fetching = None;
-        self.out.batch(|em| em.destroy("task", "fetching"));
+        self.end_task();
         self.tell();
+    }
+
+    fn end_task(&mut self) {
+        if let Some(mut task) = self.task.take() {
+            self.out.page(|page| task.end(page));
+        }
     }
 
     fn load(&mut self) {
@@ -1086,7 +1092,7 @@ impl Service {
                 }
             }
             ("cancel", "fetching") => self.stop_fetching(),
-            ("close", "fetching") => self.out.batch(|em| em.destroy("task", "fetching")),
+            ("close", "fetching") => self.end_task(),
             ("open-menu", "source") => {
                 if !seat.is_empty() {
                     self.last_seat.clone_from(&seat);
@@ -1223,7 +1229,7 @@ impl Service {
                     props,
                 } => {
                     let kind = kind.as_str();
-                    let id = id.rsplit(':').next().unwrap_or(&id);
+                    let id = local(&id);
                     let handled = [val("handled", self.event(kind, id, &props).to_string())];
                     self.out.batch(|em| em.ack(kind, seq, &handled));
                 }

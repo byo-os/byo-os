@@ -307,6 +307,54 @@ pub fn count(number: usize, one: &str) -> String {
     }
 }
 
+/// How long ago something was, for the middle of a sentence: `just now`, `5 minutes ago` or `2 years ago`. Both are in seconds
+/// since 1970. The clocks of two devices are never quite the same, so what is still to come was just now, too.
+pub fn ago(now: i64, then: i64) -> String {
+    let (number, what) = match now.saturating_sub(then) {
+        ..60 => return "just now".to_owned(),
+        s @ 60..3600 => (s / 60, "minute"),
+        s @ 3600..86_400 => (s / 3600, "hour"),
+        s @ 86_400..2_592_000 => (s / 86_400, "day"),
+        s @ 2_592_000..31_536_000 => (s / 2_592_000, "month"),
+        s => (s / 31_536_000, "year"),
+    };
+    format!("{} ago", count(number as usize, what))
+}
+
+/// The same text for the start of a line: `Just now`
+pub fn capital(text: &str) -> String {
+    let mut letters = text.chars();
+    let first = letters.next().into_iter().flat_map(char::to_uppercase);
+    first.chain(letters).collect()
+}
+
+/// `Ana`, `Ana and Ben`, or `Ana, Ben and 3 more`, with at most `most` of them. There is one more if only that would be left.
+pub fn names(all: &[impl AsRef<str>], most: usize) -> String {
+    let shown = if all.len() <= most + 1 {
+        all.len()
+    } else {
+        most
+    };
+    let mut parts: Vec<String> = all[..shown].iter().map(|n| n.as_ref().to_owned()).collect();
+    if shown < all.len() {
+        parts.push(format!("{} more", all.len() - shown));
+    }
+    match parts.split_last() {
+        None => String::new(),
+        Some((last, [])) => last.clone(),
+        Some((last, others)) => format!("{} and {last}", others.join(", ")),
+    }
+}
+
+/// The first letters of the first and the last name, for those without a picture. `None` if there are no letters.
+pub fn initials(name: &str) -> Option<String> {
+    let first = |word: &str| word.chars().find(|c| c.is_alphanumeric());
+    let mut letters = name.split_whitespace().filter_map(first);
+    let one = letters.next()?;
+    let both = std::iter::once(one).chain(letters.next_back());
+    Some(both.flat_map(char::to_uppercase).collect())
+}
+
 /// The size of a file and so on: `1 byte`, `1.5 KB` or `234 MB`. A KB is 1000 bytes, as disks are sold.
 pub fn bytes(number: u64) -> String {
     const UNITS: [&str; 5] = ["KB", "MB", "GB", "TB", "PB"];
@@ -387,6 +435,41 @@ mod tests {
             [0, 1, 2].map(|n| count(n, "key")),
             ["0 keys", "1 key", "2 keys"]
         );
+    }
+
+    #[test]
+    fn how_long_ago() {
+        let all = [
+            (-5, "just now"),
+            (59, "just now"),
+            (60, "1 minute ago"),
+            (7300, "2 hours ago"),
+            (47 * 3600, "1 day ago"),
+            (40 * 86_400, "1 month ago"),
+            (364 * 86_400, "12 months ago"),
+            (800 * 86_400, "2 years ago"),
+        ];
+        for (seconds, text) in all {
+            assert_eq!(ago(1_700_000_000, 1_700_000_000 - seconds), text);
+        }
+        assert_eq!(ago(i64::MIN, i64::MAX), "just now");
+        assert!(ago(i64::MAX, i64::MIN).ends_with(" years ago"));
+        assert_eq!(capital("just now"), "Just now");
+        assert_eq!(capital("über 5"), "Über 5");
+        assert_eq!(capital(""), "");
+    }
+
+    #[test]
+    fn names_of_people() {
+        let some = |count: usize| names(&["a", "b", "c", "d", "e"][..count], 3);
+        let all = [0, 1, 2, 4, 5].map(some);
+        assert_eq!(
+            all,
+            ["", "a", "a and b", "a, b, c and d", "a, b, c and 2 more"]
+        );
+        let all = ["Ana Maria Silva", "ben", "(Zoë) “X”", "élise 2"].map(initials);
+        assert_eq!(all, ["AS", "B", "ZX", "É2"].map(|t| Some(t.to_owned())));
+        assert_eq!([initials("…"), initials("")], [None, None]);
     }
 
     #[test]

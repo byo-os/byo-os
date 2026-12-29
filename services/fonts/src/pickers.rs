@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use byo::Prop;
+use byo_kit::objects::{local, owner};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has, number};
@@ -108,14 +109,6 @@ impl Frame {
         }
         self.parts.update_in(self.kind, &self.id, parts, page);
     }
-}
-
-fn client(id: &str) -> &str {
-    id.split_once(':').map_or("", |(client, _)| client)
-}
-
-fn local(id: &str) -> &str {
-    id.split_once(':').map_or(id, |(_, local)| local)
 }
 
 /// An ID that an app has written in a prop of an object. Without a client, it is one of its own.
@@ -425,7 +418,7 @@ impl Pickers {
 
     /// Whether the panel is about this object.
     fn has_panel(&self, object: &str) -> bool {
-        let panel = self.panels.get(client(object));
+        let panel = self.panels.get(owner(object));
         panel.is_some_and(|p| p.owner == object)
     }
 
@@ -492,7 +485,7 @@ impl Pickers {
 
     /// An object gets the panel of its app, which comes up if it isn't there yet.
     fn own(&mut self, object: &str) {
-        let app = client(object).to_owned();
+        let app = owner(object).to_owned();
         match self.panels.get_mut(&app) {
             Some(panel) if panel.owner == object => return,
             Some(panel) => {
@@ -527,7 +520,7 @@ impl Pickers {
 
     /// Have the panel show what an object has, if it is about that.
     fn fill(&mut self, object: &str) {
-        let app = client(object);
+        let app = owner(object);
         let panel = self.panels.get_mut(app).filter(|p| p.owner == object);
         let (Some(panel), Some(owner)) = (panel, self.objects.get(object)) else {
             return;
@@ -767,7 +760,7 @@ impl Pickers {
     /// Someone has clicked on a well. The panel is about this one then, or goes away if it already was.
     fn press(&mut self, object: &str) {
         if self.has_panel(object) {
-            self.close(client(object), false);
+            self.close(owner(object), false);
         } else {
             self.own(object);
         }
@@ -840,7 +833,7 @@ impl Pickers {
         match kind {
             // If something else has got the panel since then, it keeps that.
             Kind::Dialog if is_first => self.own(object),
-            Kind::Well if is_active && is_disabled => self.close(client(object), false),
+            Kind::Well if is_active && is_disabled => self.close(owner(object), false),
             _ if is_active => self.fill(object),
             // It may have to scroll.
             Kind::View | Kind::Modal => self.redraw(object),
@@ -912,7 +905,7 @@ impl Pickers {
             self.refresh();
         }
         if self.has_panel(id) {
-            self.close(client(id), false);
+            self.close(owner(id), false);
         }
     }
 }

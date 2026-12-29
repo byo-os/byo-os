@@ -1,8 +1,8 @@
 //! New passwords, and those from files that browsers write.
 
+use byo_kit::random;
 use zeroize::Zeroizing;
 
-use crate::kdbx::random;
 use crate::vault::Change;
 
 /// What a new password is made of
@@ -19,7 +19,7 @@ fn below(count: usize) -> usize {
     let count = count as u32;
     let limit = u32::MAX - u32::MAX % count;
     loop {
-        let number = u32::from_ne_bytes(random());
+        let number = u32::from_ne_bytes(random::bytes());
         if number < limit {
             return (number % count) as usize;
         }

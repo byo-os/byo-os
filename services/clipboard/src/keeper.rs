@@ -12,6 +12,7 @@ use byo::ByteStr;
 use byo::memory::{self, Stash};
 use byo::mime::{self, TEXT};
 use byo::protocol::{Command, Prop, ResponseKind};
+use byo_kit::objects::{local, owner};
 use byo_kit::out::SharedOut;
 
 use crate::history::{Form, is_secret};
@@ -167,7 +168,7 @@ impl Keeper {
             Command::Pop => drop(self.parents.pop()),
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.last = id.to_string();
-                let is_own = id.split_once(':').is_some_and(|(c, _)| c == self.client);
+                let is_own = owner(&id) == self.client;
                 if !is_own && !flag(&props, "primary") {
                     return self.copied(&id, &props);
                 }
@@ -189,8 +190,7 @@ impl Keeper {
             }
             Command::Destroy { kind, id } if kind == "clipboard" => return self.gone(&id),
             Command::Destroy { kind, id } if kind == "process" => {
-                let name = id.split_once(':').map_or(id.as_ref(), |(_, name)| name);
-                return self.ended(name);
+                return self.ended(local(&id));
             }
             Command::Response {
                 kind: ResponseKind::Other(kind),
@@ -470,8 +470,7 @@ impl Keeper {
     /// A process has ended. What it had is gone already.
     fn ended(&mut self, name: &str) {
         let is_from = |c: &Copy| {
-            let owner = c.things[0].id.split_once(':').map(|(owner, _)| owner);
-            owner == Some(name) && c.gone.is_some_and(|gone| gone.elapsed() < ENDING)
+            owner(&c.things[0].id) == name && c.gone.is_some_and(|gone| gone.elapsed() < ENDING)
         };
         let seats = self.copies.iter().filter(|(_, c)| is_from(c));
         let seats: Vec<_> = seats.map(|(seat, _)| seat.clone()).collect();
@@ -483,7 +482,7 @@ impl Keeper {
 
     /// Someone wants what we have.
     pub fn paste(&mut self, id: &str, props: &[Prop]) -> Vec<Prop> {
-        let id = id.split_once(':').map_or(id, |(_, id)| id);
+        let id = local(id);
         let error = |error: &str| vec![Prop::val("error", error.to_owned())];
         let mut things = self.kept.values_mut().flatten();
         let Some(thing) = things.find(|t| t.id == id) else {

@@ -48,11 +48,7 @@ fn languages_of(locale: &str) -> String {
 }
 
 fn text(value: &Value) -> String {
-    let text = value.as_str().unwrap_or_default();
-    byo_kit::out::clean(text, 200)
-        .replace('\n', " ")
-        .trim()
-        .to_owned()
+    byo_kit::plain::line(value.as_str().unwrap_or_default(), 200)
 }
 
 fn read_one(value: &Value) -> Option<Found> {

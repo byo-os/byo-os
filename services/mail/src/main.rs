@@ -33,10 +33,12 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
 use byo_kit::findable::{Findable, Item};
+use byo_kit::objects::local;
 use byo_kit::opening;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has, number};
+use byo_kit::task::Task;
 
 use accounts::{Ask, Checked};
 use drafts::Drafts;
@@ -105,11 +107,6 @@ struct Searching {
     problem: String,
 }
 
-struct Task {
-    since: Instant,
-    is_shown: bool,
-}
-
 struct Settings {
     /// Seconds in which one can still stop a mail
     delay: i64,
@@ -147,22 +144,11 @@ struct Mailer {
     opener: Option<String>,
 }
 
-/// One value per line, for each of them
-fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
-    let line = |t| f(t).replace(['\n', '\r'], " ");
-    val(name, all.iter().map(line).collect::<Vec<_>>().join("\n"))
-}
-
 /// The IDs in a prop, with a line for each
 fn ids(props: &[Prop]) -> Vec<String> {
     let all = get(props, "ids").or(get(props, "id")).unwrap_or_default();
     let all = all.lines().filter(|l| !l.is_empty());
-    all.map(|id| bare(id).to_owned()).collect()
-}
-
-/// Without the name of the program that it is from
-fn bare(id: &str) -> &str {
-    id.rsplit(':').next().unwrap_or(id)
+    all.map(|id| local(id).to_owned()).collect()
 }
 
 /// `a1-532` is a mail of the account `a1`.
@@ -173,7 +159,7 @@ fn split(id: &str) -> Option<(&str, u32)> {
 
 /// `a1-f3` is a folder of it.
 fn split_folder(id: &str) -> Option<(&str, u32)> {
-    let (account, key) = bare(id).split_once("-f")?;
+    let (account, key) = local(id).split_once("-f")?;
     Some((account, key.parse().ok()?))
 }
 
@@ -475,34 +461,22 @@ impl Mailer {
     // Tasks
 
     fn progress(&mut self, id: &str, title: &str, done: u64, total: u64) {
-        let task = self.tasks.entry(id.to_owned()).or_insert(Task {
-            since: Instant::now(),
-            is_shown: false,
-        });
-        let numbers = [
-            val("done", done.to_string()),
-            val("total", total.to_string()),
-        ];
-        if task.is_shown {
-            return self.out.batch(|em| em.patch("task", id, &numbers));
-        }
-        if task.since.elapsed() < LONG {
-            return;
-        }
-        task.is_shown = true;
-        let mut props = vec![
-            val("title", title),
-            val("unit", "bytes"),
-            val("app-id", APP),
-            val("can", "cancel"),
-        ];
-        props.extend(numbers);
-        self.out.batch(|em| em.upsert("task", id, &props));
+        let new = || {
+            let props = [
+                val("title", title),
+                val("unit", "bytes"),
+                val("app-id", APP),
+                val("can", "cancel"),
+            ];
+            Task::new(id).with(props).after(LONG)
+        };
+        let task = self.tasks.entry(id.to_owned()).or_insert_with(new);
+        self.out.page(|page| task.at(done, total, page));
     }
 
     fn end_task(&mut self, id: &str) {
-        if self.tasks.remove(id).is_some_and(|t| t.is_shown) {
-            self.out.batch(|em| em.destroy("task", id));
+        if let Some(mut task) = self.tasks.remove(id) {
+            self.out.page(|page| task.end(page));
         }
     }
 
@@ -724,7 +698,7 @@ impl Mailer {
                     seq,
                     props,
                 };
-                match targets.first().is_some_and(|t| bare(t) == ALL) {
+                match targets.first().is_some_and(|t| local(t) == ALL) {
                     true => self.ask(asked),
                     false => self.answer(&asked, &[val("error", "unhandled")]),
                 }

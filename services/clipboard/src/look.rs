@@ -5,7 +5,7 @@ use byo_kit::formats;
 use byo_kit::out::{clean, val};
 use byo_kit::page::{Page, Part};
 
-use crate::row::{Kind, Row, ago};
+use crate::row::{Kind, Row};
 
 /// More of a text than this isn't shown. Nobody reads that much there.
 pub const MOST_TEXT: usize = 5000;
@@ -75,7 +75,7 @@ fn sign(id: &str, row: &Row, page: &mut Page) {
 }
 
 fn note(row: &Row, now: i64) -> String {
-    let time = ago(now - row.time);
+    let time = row.ago(now);
     match row.app.as_str() {
         "" => time,
         app => format!("{app} · {time}"),
@@ -211,7 +211,7 @@ fn file(id: &str, path: &str, page: &mut Page) {
 }
 
 fn details(row: &Row, content: &Content, now: i64) -> String {
-    let mut parts = vec![ago(now - row.time)];
+    let mut parts = vec![row.ago(now)];
     match row.kind {
         Kind::Picture if content.width > 0 => {
             parts.push(format!("{} × {}", content.width, content.height));

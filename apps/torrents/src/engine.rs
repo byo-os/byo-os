@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, DirBuilder};
-use std::io::{self, Read as _};
+use std::io;
 use std::net::TcpListener;
 use std::os::unix::fs::DirBuilderExt as _;
 use std::path::{Path, PathBuf};
@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::component::{self, Component, list};
-use byo_kit::{files, trash};
+use byo_kit::{files, random, trash};
 use serde_json::{Value, json};
 
 use crate::model::{DETAILS, Details, FIELDS, Torrent, is_hash};
@@ -141,11 +141,9 @@ fn write(path: &Path, value: &Value) -> io::Result<()> {
     files::store(path, format!("{value:#}\n"))
 }
 
-fn password() -> io::Result<String> {
-    let mut bytes = [0; 32];
-    fs::File::open("/dev/urandom")?.read_exact(&mut bytes)?;
+fn password() -> String {
     // One that starts with a brace would be taken for a hash.
-    Ok(format!("p{}", BASE64.encode(bytes)))
+    format!("p{}", BASE64.encode(random::bytes::<32>()))
 }
 
 fn free_port() -> io::Result<u16> {
@@ -189,7 +187,7 @@ impl Daemon {
     }
 
     fn start_new(program: &Path, folder: &Path, options: &Options) -> io::Result<Self> {
-        let (port, password) = (free_port()?, password()?);
+        let (port, password) = (free_port()?, password());
         write(
             &folder.join("settings.json"),
             &settings(options, port, &password),
@@ -566,7 +564,7 @@ mod tests {
         assert_eq!(all["rpc_authentication_required"], true);
         assert_eq!(all["ratio_limit"], 2.0);
         assert_eq!(all["script-torrent-done-enabled"], false);
-        let (one, two) = (password().unwrap(), password().unwrap());
+        let (one, two) = (password(), password());
         assert!(one != two && one.len() > 40);
     }
 

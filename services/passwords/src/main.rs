@@ -13,14 +13,15 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::objects::local;
+use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::uri::{decode, encode};
 use byo_kit::watch::Watch;
 use dialog::{Dialog, Kind};
 use kdbx::Key;
-use vault::{Change, Entry, Failure, Vault};
+use vault::{Change, Failure, Vault};
 use zeroize::Zeroizing;
 
 /// Who gets the requests
@@ -88,17 +89,6 @@ fn day(seconds: i64) -> String {
     let time = jiff::Timestamp::from_second(seconds).unwrap_or_default();
     let time = time.to_zoned(jiff::tz::TimeZone::system());
     time.strftime("%Y-%m-%dT%H:%M").to_string()
-}
-
-/// One value per line, for each of them
-fn lines(name: &str, all: &[Entry], f: impl Fn(&Entry) -> String) -> Prop {
-    let line = |e| f(e).replace(['\n', '\r'], " ");
-    val(name, all.iter().map(line).collect::<Vec<_>>().join("\n"))
-}
-
-/// The part of an ID that doesn't say whose it is
-fn own(id: &str) -> &str {
-    id.rsplit(':').next().unwrap_or(id)
 }
 
 /// `name=value` in each line, encoded like in a URL
@@ -407,7 +397,7 @@ impl Passwords {
 
     /// The file that it is about, or else the first one
     fn vault_id(&self, props: &[Prop]) -> Result<String, String> {
-        let id = get(props, "vault").map(|v| own(v).to_owned());
+        let id = get(props, "vault").map(|v| local(v).to_owned());
         let id = id.or_else(|| self.first());
         let id = id.filter(|id| self.files.contains_key(id));
         id.ok_or_else(|| "no-such-vault".to_owned())
@@ -637,7 +627,7 @@ impl Passwords {
                 return Ok(None);
             }
             "lock" => {
-                let id = get(props, "vault").map(own);
+                let id = get(props, "vault").map(local);
                 self.lock(id);
                 Vec::new()
             }
@@ -747,7 +737,7 @@ impl Passwords {
                 props,
                 ..
             } => {
-                let is_for = |id| targets.iter().any(|t| own(t) == id);
+                let is_for = |id| targets.iter().any(|t| local(t) == id);
                 if kind.as_str() == "paste" && is_for("copied") {
                     return self.paste(seq, &props);
                 }
@@ -768,7 +758,7 @@ impl Passwords {
                 props,
             } => {
                 let kind = kind.as_str();
-                let handled = self.event(kind, own(&id), &props);
+                let handled = self.event(kind, local(&id), &props);
                 let handled = [val("handled", handled.to_string())];
                 self.out.batch(|em| em.ack(kind, seq, &handled));
             }

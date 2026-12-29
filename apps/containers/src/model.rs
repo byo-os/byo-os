@@ -4,7 +4,10 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::Instant;
 
 use byo_kit::find::{compare_names, simplify};
+use byo_kit::formats;
 pub use byo_kit::formats::count;
+/// What others wrote, without what can't be seen, or turns the text around
+pub use byo_kit::plain::marked as shown;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum State {
@@ -537,21 +540,12 @@ pub fn short(id: &str) -> &str {
     id.get(..12).unwrap_or(id)
 }
 
-/// How long ago something was, both in seconds since 1970
+/// How long ago something was, both in seconds since 1970. 0 is never.
 pub fn ago(then: i64, now: i64) -> String {
-    if then <= 0 {
-        return String::new();
+    match then {
+        ..=0 => String::new(),
+        _ => formats::capital(&formats::ago(now, then)),
     }
-    let seconds = (now - then).max(0) as usize;
-    let (amount, unit) = match seconds {
-        0..60 => return "Just now".to_owned(),
-        60..3600 => (seconds / 60, "minute"),
-        3600..86400 => (seconds / 3600, "hour"),
-        86400..2_592_000 => (seconds / 86400, "day"),
-        2_592_000..31_536_000 => (seconds / 2_592_000, "month"),
-        _ => (seconds / 31_536_000, "year"),
-    };
-    format!("{} ago", count(amount, unit))
 }
 
 /// Seconds since 1970 of a time such as `2026-01-31T12:00:00.123Z`. One that never was, such as in the year 1, is 0.
@@ -570,17 +564,6 @@ pub fn safe(text: &str) -> String {
             format!("x{}", hex.collect::<String>())
         }
     }
-}
-
-/// What others wrote, without what can't be seen, or turns the text around
-pub fn shown(text: &str) -> String {
-    let is_odd = |c: char| {
-        c.is_control()
-            || matches!(c, '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{2069}')
-    };
-    text.chars()
-        .map(|c| if is_odd(c) { '\u{fffd}' } else { c })
-        .collect()
 }
 
 #[cfg(test)]

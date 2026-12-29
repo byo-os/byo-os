@@ -22,7 +22,7 @@ Someone may run Transmission for something else, and that one is never touched. 
 
 - its folder, `$XDG_DATA_HOME/byo-os/torrents/engine`, which nobody else may read
 - a free port on `127.0.0.1` for requests, a new one each time, and one for others on the internet that is random, too
-- a new password from `/dev/urandom` each time, which is in its `settings.json` and never on a command line
+- a new random password each time, which is in its `settings.json` and never on a command line
 - no scripts, and no folder that it takes torrents from
 
 Its `settings.json` is written anew before each start, in the names of version 4.0 and those of 4.1. The requests are those of

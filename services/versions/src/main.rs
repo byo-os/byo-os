@@ -22,7 +22,9 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::component::News;
-use byo_kit::out::{SharedOut, clean, val};
+use byo_kit::objects::local;
+use byo_kit::out::{self, SharedOut, val};
+use byo_kit::plain;
 use byo_kit::props::get;
 use byo_kit::watch::Watch;
 use jiff::Zoned;
@@ -128,11 +130,9 @@ struct Versions {
     copies: Copies,
 }
 
-/// One value per line, for each of them
+/// One value per line, for each of them. The name of a file shouldn't look like another one.
 fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
-    let one = |t: &T| f(t).replace(['\n', '\r'], "\u{fffd}");
-    let all: Vec<_> = all.iter().map(one).collect();
-    val(name, all.join("\n"))
+    out::lines(name, all, |t| f(t).replace(['\n', '\r'], "\u{fffd}"))
 }
 
 fn error(trouble: &Trouble) -> Vec<Prop> {
@@ -499,13 +499,10 @@ impl Versions {
                 seq,
                 targets,
                 props,
-            } => {
-                let is_ours = |t: &str| t.rsplit(':').next() == Some(ALL);
-                match targets.iter().any(|t| is_ours(t)) {
-                    true => self.request(kind.as_str(), seq, &props),
-                    false => self.respond(kind.as_str(), seq, &[val("error", "unhandled")]),
-                }
-            }
+            } => match targets.iter().any(|t| local(t) == ALL) {
+                true => self.request(kind.as_str(), seq, &props),
+                false => self.respond(kind.as_str(), seq, &[val("error", "unhandled")]),
+            },
             Command::Message { kind, props, .. } if kind.as_str() == "show" => {
                 if let Some(path) = get(&props, "path").filter(|p| p.starts_with('/')) {
                     let mut jobs = Vec::new();
@@ -519,7 +516,7 @@ impl Versions {
                 id,
                 props,
             } => {
-                let id = id.rsplit(':').next().unwrap_or_default();
+                let id = local(&id);
                 let mut jobs = Vec::new();
                 // Whether this still runs
                 let handled = kind.as_str() == "ping"
@@ -585,14 +582,14 @@ impl Versions {
 fn describe(known: &Known) -> Vec<Prop> {
     let mut props = vec![
         val("path", show(&known.repo.root)),
-        val("name", clean(&known.repo.name(), 200)),
+        val("name", plain::line(&known.repo.name(), 200)),
         val("kind", known.repo.tool.program()),
         val("version", known.version.to_string()),
     ];
     match &known.status {
         Some(Ok(status)) => {
             props.push(val("state", "ok"));
-            props.push(val("branch", clean(&status.branch, 200)));
+            props.push(val("branch", plain::line(&status.branch, 200)));
             props.push(val("changes", status.changes.len().to_string()));
             props.push(val("ahead", status.ahead.to_string()));
             props.push(val("behind", status.behind.to_string()));

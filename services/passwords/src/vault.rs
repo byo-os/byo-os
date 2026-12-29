@@ -7,9 +7,10 @@ use std::path::{Path, PathBuf};
 
 use base64::Engine;
 use base64::prelude::BASE64_STANDARD;
+use byo_kit::random;
 use zeroize::Zeroizing;
 
-use crate::kdbx::{Container, Error, Key, random};
+use crate::kdbx::{Container, Error, Key};
 use crate::xml::Node;
 
 /// Seconds from the first day of the year 1, which KeePass counts from, to 1970
@@ -130,7 +131,7 @@ fn read_time(text: &str) -> i64 {
 }
 
 fn new_id() -> String {
-    BASE64_STANDARD.encode(random::<16>())
+    BASE64_STANDARD.encode(random::bytes::<16>())
 }
 
 /// The ID as others get it. In the file, it is base64, which has characters that don't fit

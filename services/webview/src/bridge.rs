@@ -15,12 +15,13 @@ use std::ffi::{OsStr, OsString};
 use std::io::{self, Read, Write};
 use std::net::Shutdown;
 use std::os::unix::net::{UnixListener, UnixStream};
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
+use byo_kit::folders::{self, Temporary};
 use serde_json::{Value, json};
 
 use crate::{place, platform};
@@ -216,7 +217,7 @@ fn lock(link: &Link) -> MutexGuard<'_, Option<UnixStream>> {
 /// Our end of it. All of it ends when this is dropped.
 #[derive(Debug)]
 pub struct Bridge {
-    folder: PathBuf,
+    folder: Temporary,
     link: Link,
     is_over: Arc<AtomicBool>,
     /// Another thread writes, as the engine may take its time.
@@ -232,9 +233,7 @@ impl Bridge {
     }
 
     fn listen(tell: impl FnMut(News) + Send + 'static) -> io::Result<Self> {
-        static NEXT: AtomicU64 = AtomicU64::new(0);
-        let next = NEXT.fetch_add(1, Ordering::Relaxed);
-        let folder = place::temporary(&format!("bridge{next}"))?;
+        let folder = folders::temporary(place::TEMPORARY)?;
         let listener = UnixListener::bind(folder.join("s"))?;
         let (link, is_over) = (Link::default(), Arc::new(AtomicBool::new(false)));
         let (messages, to_send) = mpsc::channel();
@@ -275,7 +274,6 @@ impl Drop for Bridge {
         }
         // It may wait for someone.
         let _ = UnixStream::connect(self.folder.join("s"));
-        let _ = std::fs::remove_dir_all(&self.folder);
     }
 }
 

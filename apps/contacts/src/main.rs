@@ -19,7 +19,7 @@ use base64::prelude::BASE64_STANDARD;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::drags::Drags;
-use byo_kit::objects::{is, text};
+use byo_kit::objects::{is, local, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
@@ -220,7 +220,7 @@ struct Contacts {
 }
 
 fn index_of(id: &str, start: &str) -> Option<usize> {
-    let id = id.rsplit(':').next()?.strip_prefix(start)?;
+    let id = local(id).strip_prefix(start)?;
     id.split('-').next()?.parse().ok()
 }
 
@@ -544,7 +544,7 @@ impl Contacts {
         let service = service.map(|s| (s.id.clone(), text(s, "version").to_owned()));
         let books = self.tree.objects_of_type("address-book").into_iter();
         let books = books.map(|b| Book {
-            id: b.id.rsplit(':').next().unwrap_or_default().to_owned(),
+            id: local(&b.id).to_owned(),
             label: text(b, "label").to_owned(),
             order: text(b, "order").parse().unwrap_or(0.0),
             is_read_only: is(b, "read-only"),
@@ -1232,7 +1232,7 @@ impl Contacts {
 
     /// Someone wants what is copied or dragged. Returns nothing if they have to wait.
     fn give(&mut self, seq: u64, target: &str, props: &[Prop]) -> Option<Vec<Prop>> {
-        let id = target.rsplit(':').next().unwrap_or(target);
+        let id = local(target);
         let given = self.drags.iter_mut().map(|(_, g)| g);
         let mut given = given.chain(&mut self.copied);
         let Some(given) = given.find(|g| g.id == id) else {
@@ -1698,7 +1698,7 @@ impl Contacts {
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
         let target = get(props, "target").unwrap_or_default();
-        let target = target.rsplit(':').next().unwrap_or_default();
+        let target = local(target);
         let is_finding = target.starts_with("find-");
         let is_in_field = is_finding || index_of(target, "in").is_some() || target == "place-name";
         let key = get(props, "key").unwrap_or_default();

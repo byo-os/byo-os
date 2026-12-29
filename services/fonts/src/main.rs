@@ -28,6 +28,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
+use byo_kit::task::Task;
 use byo_kit::watch::Watch;
 use library::{Family, Folders, Library, Removed, Scanner};
 use pickers::Pickers;
@@ -103,9 +104,7 @@ enum Look {
 
 /// Fonts that are being installed
 struct Install {
-    count: usize,
-    start: Instant,
-    has_task: bool,
+    task: Task,
     stop: Arc<AtomicBool>,
 }
 
@@ -273,13 +272,8 @@ impl Fonts {
         if let Some(library) = done.library {
             self.set_library(library);
         }
-        if let Some(install) = done
-            .install
-            .and_then(|id| Some((id, self.installs.remove(&id)?)))
-            && install.1.has_task
-        {
-            let id = format!("install-{}", install.0);
-            self.out.batch(|em| em.destroy("task", &id));
+        if let Some(mut install) = done.install.and_then(|id| self.installs.remove(&id)) {
+            self.out.page(|page| install.task.end(page));
         }
         if let Some((kind, seq, result)) = done.answer {
             self.waiting -= 1;
@@ -289,27 +283,10 @@ impl Fonts {
 
     /// Show how far an installation is, if it takes long.
     fn progress(&mut self, seq: u64, count: usize) {
-        let Some(install) = self.installs.get_mut(&seq) else {
-            return;
-        };
-        let id = format!("install-{seq}");
-        let done = val("done", count.to_string());
-        if install.has_task {
-            return self.out.batch(|em| em.patch("task", &id, &[done]));
+        if let Some(install) = self.installs.get_mut(&seq) {
+            let done = val("done", count.to_string());
+            self.out.page(|page| install.task.patch(&[done], page));
         }
-        if install.start.elapsed() < PATIENCE {
-            return;
-        }
-        install.has_task = true;
-        let props = [
-            val("title", "Installing fonts"),
-            done,
-            val("total", install.count.to_string()),
-            val("unit", "files"),
-            val("app-id", APP),
-            val("can", "cancel"),
-        ];
-        self.out.batch(|em| em.upsert("task", &id, &props));
     }
 
     /// Do what someone asks for, or find out who does. `Ok(None)` is for what takes longer.
@@ -354,10 +331,16 @@ impl Fonts {
                     1..=MAX_INSTALL => return Err("The paths have to be absolute".into()),
                     _ => return Err(format!("Only {MAX_INSTALL} files can be installed at once")),
                 }
+                let props = [
+                    val("title", "Installing fonts"),
+                    val("total", files.len().to_string()),
+                    val("unit", "files"),
+                    val("app-id", APP),
+                    val("can", "cancel"),
+                ];
+                let task = Task::new(format!("install-{seq}"));
                 let install = Install {
-                    count: files.len(),
-                    start: Instant::now(),
-                    has_task: false,
+                    task: task.with(props).after(PATIENCE),
                     stop: Arc::default(),
                 };
                 let stop = install.stop.clone();

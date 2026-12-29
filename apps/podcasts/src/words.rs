@@ -1,6 +1,6 @@
 //! Dates and lengths, as people read them.
 
-use byo_kit::formats;
+use byo_kit::{dates, formats};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -14,24 +14,12 @@ pub fn length(seconds: f64) -> String {
     }
 }
 
-/// `Today`, `Yesterday`, `Dec 24`, or with the year if it is another one
 pub fn day(at: i64, now: i64, zone: &TimeZone) -> String {
     let date = |at: i64| Timestamp::from_second(at).map(|t| t.to_zoned(zone.clone()).date());
     let (Ok(date), Ok(today)) = (date(at), date(now)) else {
         return String::new();
     };
-    if date == today {
-        return "Today".into();
-    }
-    if date.tomorrow().is_ok_and(|d| d == today) {
-        return "Yesterday".into();
-    }
-    let usual = if date.year() == today.year() {
-        "%-d %b"
-    } else {
-        "%-d %b %Y"
-    };
-    date.strftime(&formats::shown(usual)).to_string()
+    dates::day(date, today)
 }
 
 pub fn clock(seconds: f64) -> String {

@@ -1029,11 +1029,11 @@ fn tasks() {
     let mut t = Test::new();
     t.app.learn(News::At(0, 14));
     assert!(!t.send("").contains("+task"), "it may be over soon");
-    t.app.loading.as_mut().unwrap().since = Instant::now() - SOON;
+    t.app.loading.as_mut().unwrap().at_once();
     t.app.learn(News::At(1, 14));
-    has_all(&t.send(""), &["+task loading done=1 total=14"]);
+    has_all(&t.send(""), &["+task loading", "done=1 total=14"]);
     t.app.learn(News::At(2, 14));
-    has_all(&t.send(""), &["@task loading done=2 total=14"]);
+    has_all(&t.send(""), &["@task loading done=2"]);
     t.send("!cancel 0 loading");
     assert!(t.app.stop.load(Ordering::Relaxed));
     t.app.learn(News::Done);

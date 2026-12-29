@@ -15,7 +15,8 @@ use std::time::Duration;
 use byo::{Command, Prop};
 use byo_kit::find::{rank, simplify};
 use byo_kit::findable::{Findable, Item};
-use byo_kit::out::{SharedOut, base64, flag, val};
+use byo_kit::objects::local;
+use byo_kit::out::{SharedOut, base64, flag, lines, val};
 use byo_kit::props::{get, number};
 use byo_kit::undo::History;
 use byo_kit::uri::{decode, encode};
@@ -48,15 +49,6 @@ struct Contacts {
     history: History,
 }
 
-/// One value per line, for each of them
-fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
-    let all: Vec<_> = all
-        .iter()
-        .map(|c| f(c).replace(['\n', '\r'], " "))
-        .collect();
-    val(name, all.join("\n"))
-}
-
 /// `mobile=%2B351%20912`: a label and a value in each line, in which anything can be
 fn show_entries(name: &str, all: &[Entry]) -> Prop {
     let line = |e: &Entry| {
@@ -87,7 +79,7 @@ fn ids(props: &[Prop]) -> Vec<String> {
 }
 
 fn book(props: &[Prop]) -> Option<&str> {
-    get(props, "book").map(|b| b.rsplit(':').next().unwrap_or_default())
+    get(props, "book").map(local)
 }
 
 /// Read what someone wants a contact to be like.
@@ -424,7 +416,7 @@ impl Contacts {
                 if self.findable.answer(kind.as_str(), seq, target, &props) {
                     return;
                 }
-                let is_ours = targets.iter().any(|t| t.rsplit(':').next() == Some(ALL));
+                let is_ours = targets.iter().any(|t| local(t) == ALL);
                 let answer = match is_ours {
                     true => self.request(kind.as_str(), &props),
                     false => Err("unhandled".into()),
@@ -439,7 +431,7 @@ impl Contacts {
                 props,
                 ..
             } if kind.as_str() == "set" => {
-                let id = target.rsplit(':').next().unwrap_or(&target).to_owned();
+                let id = local(&target).to_owned();
                 if let Some(label) = get(&props, "label") {
                     if let Err(e) = self.store.set_label(&id, label.trim()) {
                         tracing::warn!("can't rename {id}: {e}");

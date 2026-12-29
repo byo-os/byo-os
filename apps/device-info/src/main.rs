@@ -28,6 +28,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
 use byo_kit::share;
+use byo_kit::task::Task;
 
 use draw::{FIRST, Look};
 use gather::{Ask, Machine, News};
@@ -43,13 +44,6 @@ const PERIOD: Duration = Duration::from_secs(3);
 
 /// How long looking at everything takes before the panel shows it
 const SOON: Duration = Duration::from_millis(700);
-
-/// Everything is being asked.
-struct Loading {
-    since: Instant,
-    /// There is a `task` for it.
-    is_shown: bool,
-}
 
 /// A report that someone wants
 struct Report {
@@ -82,7 +76,8 @@ pub struct App {
     selected: String,
     /// Those that the list wants
     range: (usize, usize),
-    loading: Option<Loading>,
+    /// Everything is being asked.
+    loading: Option<Task>,
     /// Someone wants it before everything is known.
     report: Option<Report>,
     /// When to look at what changes again, unless that is being done
@@ -148,10 +143,14 @@ impl App {
             return;
         }
         self.stop.store(false, Ordering::Relaxed);
-        self.loading = Some(Loading {
-            since: Instant::now(),
-            is_shown: false,
-        });
+        let props = [
+            val("title", "Gathering information about this computer"),
+            val("unit", "sections"),
+            val("icon", "fd:computer"),
+            val("app-id", "byo-device-info"),
+            val("can", "cancel"),
+        ];
+        self.loading = Some(Task::new("loading").with(props).after(SOON));
         let _ = self.asks.send(Ask::Everything);
     }
 
@@ -573,32 +572,14 @@ impl App {
                 }
             }
             News::At(done, total) => {
-                let Some(loading) = &mut self.loading else {
-                    return;
-                };
-                if loading.since.elapsed() < SOON {
-                    return;
+                if let Some(loading) = &mut self.loading {
+                    self.out
+                        .page(|page| loading.at(done as u64, total as u64, page));
                 }
-                let mut props = vec![
-                    val("done", done.to_string()),
-                    val("total", total.to_string()),
-                ];
-                if std::mem::replace(&mut loading.is_shown, true) {
-                    return self.page(|page| page.patch("task", "loading", &props));
-                }
-                props.extend([
-                    val("title", "Gathering information about this computer"),
-                    val("unit", "sections"),
-                    val("icon", "fd:computer"),
-                    val("app-id", "byo-device-info"),
-                    val("can", "cancel"),
-                ]);
-                self.page(|page| page.put("task", "loading", &props));
             }
             News::Done => {
-                let loading = self.loading.take();
-                if loading.is_some_and(|l| l.is_shown) {
-                    self.page(|page| page.remove("task", "loading"));
+                if let Some(mut loading) = self.loading.take() {
+                    self.page(|page| loading.end(page));
                 }
                 if self.is_open {
                     self.stop.store(false, Ordering::Relaxed);

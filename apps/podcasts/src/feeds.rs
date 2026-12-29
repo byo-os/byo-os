@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_feeds::{Answer, Found, Problem, chapters, opml};
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
+use byo_kit::task::Task;
 
 use crate::consent::{Consent, Who};
 use crate::downloads::{Download, File, Loaded, Over, State, What as Load, end_of};
@@ -598,21 +599,21 @@ impl App {
 
     /// Say how far downloads are, for the panel. Short ones are over before this is first called.
     pub fn show_tasks(&mut self) {
-        let tasks = self.downloads.all.iter().map(|d| (d.number, task(d)));
-        let tasks: Vec<_> = tasks.collect();
-        self.page(|page| {
-            for (number, _) in &self.tasks {
-                if !tasks.iter().any(|(n, _)| n == number) {
-                    page.remove("task", &format!("task-{number}"));
+        let all = &self.downloads.all;
+        self.out.page(|page| {
+            self.tasks.retain(|number, task| {
+                let is_there = all.iter().any(|d| d.number == *number);
+                if !is_there {
+                    task.end(page);
                 }
-            }
-            for task in &tasks {
-                if !self.tasks.contains(task) {
-                    page.put("task", &format!("task-{}", task.0), &task.1);
-                }
+                is_there
+            });
+            for download in all {
+                let new = || Task::new(format!("task-{}", download.number));
+                let task = self.tasks.entry(download.number).or_insert_with(new);
+                task.set(about(download), page);
             }
         });
-        self.tasks = tasks;
     }
 
     pub fn task_event(&mut self, number: u64, kind: &str) -> bool {
@@ -670,7 +671,8 @@ pub fn forget(download: &Download) {
     }
 }
 
-fn task(download: &Download) -> Vec<Prop> {
+/// What the panel shows of one
+fn about(download: &Download) -> Vec<Prop> {
     let mut props = vec![
         val("title", format!("Downloading “{}”", download.title)),
         val("app-id", APP),

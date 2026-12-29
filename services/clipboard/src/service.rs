@@ -21,7 +21,7 @@ use byo_clipboard::settings::{self, KEYS, Settings};
 use byo_kit::floating::{self, Rect};
 use byo_kit::icons::{self, Picture};
 use byo_kit::keys::KeyStyle;
-use byo_kit::objects::text;
+use byo_kit::objects::{local, owner, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
@@ -110,10 +110,6 @@ pub struct Service {
     now: Instant,
     /// In seconds since 1970
     clock: i64,
-}
-
-fn local(id: &str) -> &str {
-    id.split_once(':').map_or(id, |(_, local)| local)
 }
 
 /// Makes small pictures of large ones, one after the other, without anyone waiting for it.
@@ -244,7 +240,7 @@ impl Service {
 
     /// Someone has copied something.
     fn copied(&mut self, id: &str, props: &[Prop]) {
-        let owner = id.split_once(':').map_or("", |(owner, _)| owner);
+        let owner = owner(id);
         // What other devices have copied is in their own history, and gone here after two minutes.
         if owner == self.client || has(props, "primary") || has(props, "remote") {
             return;

@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use byo_kit::files::write;
+use byo_kit::random;
 use jiff::civil::{Date, DateTime};
 use jiff::tz::{Offset, TimeZone};
 use jiff::{Span, Timestamp, ToSpan, Zoned};
@@ -561,19 +562,6 @@ fn write_all(path: &Path, roots: &[Component]) -> io::Result<()> {
     write(path, roots.iter().map(Component::write).collect::<String>())
 }
 
-/// An ID for something that nobody else has made
-fn new_id() -> String {
-    let mut bytes = [0; 16];
-    let read = std::fs::File::open("/dev/urandom").and_then(|mut f| {
-        use std::io::Read;
-        f.read_exact(&mut bytes)
-    });
-    if read.is_err() {
-        bytes = Timestamp::now().as_nanosecond().to_le_bytes();
-    }
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
 fn invalid(why: &str) -> io::Error {
     io::Error::new(io::ErrorKind::NotFound, why)
 }
@@ -968,7 +956,7 @@ impl Series {
     /// Those from this one on, as an event of its own
     fn split(&mut self, at: DateTime) -> io::Result<Self> {
         let start = self.start()?;
-        let id = new_id();
+        let id = random::id();
         let mut new = Self {
             main: self.main.clone(),
             others: self.others.clone(),
@@ -1267,7 +1255,7 @@ impl Store {
                 let name = if is_name && !id.is_empty() {
                     id.clone()
                 } else {
-                    new_id()
+                    random::id()
                 };
                 calendar.path.join(name + ".ics")
             }
@@ -1365,7 +1353,7 @@ impl Store {
             .time
             .ok_or_else(|| invalid("The event has no start time."))?;
         let calendar = self.writable(change.calendar.as_deref())?;
-        let id = new_id();
+        let id = random::id();
         let mut event = Component::new("VEVENT");
         event.set(Line::new("UID", &*id));
         let time = |at| Time {
@@ -1465,7 +1453,7 @@ impl Store {
                 .chain(event.others)
                 .cloned()
                 .collect();
-            let id = if id.is_empty() { new_id() } else { id };
+            let id = if id.is_empty() { random::id() } else { id };
             series
                 .iter_mut()
                 .for_each(|e| e.set(Line::text("UID", &id)));

@@ -11,6 +11,7 @@ use byo::Prop;
 
 use crate::out::{flag, val};
 use crate::page::Page;
+use crate::plain::marked;
 use crate::props::{get, has};
 
 #[must_use]
@@ -89,10 +90,10 @@ impl Alert {
 
 /// Names of files can have anything in them.
 fn clean(text: &str, has_lines: bool) -> String {
-    let is_odd = |c: char| c.is_control() && !(has_lines && c == '\n');
-    text.chars()
-        .map(|c| if is_odd(c) { '\u{fffd}' } else { c })
-        .collect()
+    match has_lines {
+        true => text.split('\n').map(marked).collect::<Vec<_>>().join("\n"),
+        false => marked(text),
+    }
 }
 
 /// What someone chose, from the props of `!press`

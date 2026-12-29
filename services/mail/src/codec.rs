@@ -3,6 +3,8 @@
 //! What comes from others can be broken in any way. There is always some result, and never more than
 //! what was there before.
 
+use byo_kit::plain::is_odd;
+pub use byo_kit::plain::line;
 use encoding_rs::{Encoding, UTF_8, WINDOWS_1252};
 
 /// Longer ones aren't words that anyone's program has made.
@@ -42,23 +44,9 @@ pub fn decode_text(data: &[u8], charset: &str) -> String {
     encoding.decode(data).0.into_owned()
 }
 
-/// Without what could change how the rest looks: control characters, and those that turn text around
+/// Whether it doesn't change how the rest looks. Some flags have tags in them.
 pub fn is_harmless(c: char) -> bool {
-    !(c.is_control()
-        || matches!(
-            c,
-            '\u{200b}' | '\u{200e}' | '\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}' | '\u{fffe}'
-        ))
-}
-
-/// A single line without any of that, and not longer than `most` letters
-pub fn line(text: &str, most: usize) -> String {
-    let text = text
-        .chars()
-        .map(|c| if c.is_whitespace() { ' ' } else { c });
-    let text: String = text.filter(|c| is_harmless(*c)).take(most * 4).collect();
-    let words: Vec<_> = text.split_whitespace().collect();
-    words.join(" ").chars().take(most).collect()
+    matches!(c, '\u{e0020}'..='\u{e007f}') || !is_odd(c)
 }
 
 /// Several lines, where only line breaks and tabs stay of what can't be seen

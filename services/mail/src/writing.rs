@@ -16,7 +16,7 @@ use crate::mime::{Headers, Message, Person};
 use crate::net::Trouble;
 use crate::smtp::Failure;
 use crate::store::{ANSWERED, FORWARDED};
-use crate::{Answer, Asked, Input, Mailer, bare, ids, lines, now, plain, split};
+use crate::{Answer, Asked, Input, Mailer, ids, lines, local, now, plain, split};
 
 /// How often a server may say “later” before that is too often. The last times are half an hour apart.
 const TRIES: u32 = 50;
@@ -87,7 +87,7 @@ impl Mailer {
 
     /// The account to write with: the one that is wanted, or else the first one
     fn account_for(&self, wanted: Option<&str>) -> Result<String, String> {
-        let wanted = wanted.map(bare).filter(|w| self.accounts.contains_key(*w));
+        let wanted = wanted.map(local).filter(|w| self.accounts.contains_key(*w));
         let first = || self.accounts.keys().next().map(String::as_str);
         let id = wanted
             .or_else(first)
@@ -195,7 +195,7 @@ impl Mailer {
         if let Some(is_rich) = get(props, "rich") {
             draft.is_rich = is_rich == "true";
         }
-        if let Some(account) = get(props, "account").map(bare)
+        if let Some(account) = get(props, "account").map(local)
             && self.accounts.contains_key(account)
         {
             account.clone_into(&mut draft.account);

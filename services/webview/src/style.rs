@@ -253,8 +253,7 @@ impl Theme {
 }
 
 fn name_of(id: &str) -> Option<&str> {
-    let own = id.rsplit(':').next()?;
-    own.strip_prefix("skin-")
+    byo_kit::objects::local(id).strip_prefix("skin-")
 }
 
 /// What a class such as `edge-raised` stands for, as in `system/compositor/src/style/edges.rs`
