@@ -853,7 +853,7 @@ impl Service {
         if !signs.is_empty() {
             let props = vec![
                 val("app-id", APP),
-                val("title", "Other Devices"),
+                val("title", signs[0].as_str()),
                 val("icon", "sf:rectangle.and.hand.point.up.left fd:input-mouse"),
                 val("status", "attention"),
                 val("tooltip", signs.join("\n")),

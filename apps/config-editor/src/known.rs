@@ -71,7 +71,7 @@ pub static DOMAINS: [(&str, &str); 67] = [
     ("task-manager", "Task Manager"),
     ("terminal", "Terminal"),
     ("text", "Text fields"),
-    ("together", "Other devices"),
+    ("together", "Shared between my devices"),
     ("toolbars", "Customized toolbars"),
     ("torrents", "Torrents"),
     ("trackpad", "Trackpad"),
