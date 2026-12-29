@@ -83,6 +83,8 @@ struct There {
     /// All that was sent with files in it
     sent: AtomicU64,
     ends: Mutex<Vec<UnixStream>>,
+    /// Why there are no streams to it
+    refusal: Mutex<Option<Error>>,
 }
 
 impl There {
@@ -96,6 +98,7 @@ impl There {
             budget: AtomicU64::new(u64::MAX),
             sent: AtomicU64::new(0),
             ends: Mutex::default(),
+            refusal: Mutex::default(),
         })
     }
 
@@ -115,6 +118,9 @@ struct Line(Arc<There>);
 impl Dial for Line {
     fn open(&self, _: &str, what: What) -> Result<UnixStream, Error> {
         let there = self.0.clone();
+        if let Some(error) = lock(&there.refusal).clone() {
+            return Err(error);
+        }
         let inbox = lock(&there.inbox).clone().ok_or(Error::Offline)?;
         let (ours, near) = UnixStream::pair()?;
         let (far, theirs) = UnixStream::pair()?;
@@ -248,6 +254,20 @@ fn files_and_folders() {
             .iter()
             .any(|v| v.got == [both.folder.at("got/plan 2.txt")])
     );
+}
+
+#[test]
+fn a_device_that_was_reported_as_lost() {
+    let both = Both::new(own_peer("Laptop"));
+    fs::write(both.folder.at("from/plan.txt"), "1.").unwrap();
+    *lock(&both.there.refusal) = Some(Error::ReportedLost);
+    let id = both.send(&["from/plan.txt"]);
+    both.wait(&id, |v| Error::of(&v.problem) == Error::ReportedLost);
+    assert_eq!(both.view(&id).phase, Phase::Sending);
+    // Someone has found it.
+    *lock(&both.there.refusal) = None;
+    both.is_done(&id);
+    assert_eq!(both.view(&id).problem, "");
 }
 
 #[test]

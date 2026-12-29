@@ -4,96 +4,47 @@
 //! device can't be reached, `byo-devices` seals a packet and puts it into its mailbox as a letter. Those of others are
 //! `mail-item` objects, which stay until we have taken them.
 
-use std::collections::HashMap;
 use std::io;
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::Arc;
+use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::thread;
 use std::time::Duration;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use byo::Prop;
 use byo_kit::out::{SharedOut, base64, val};
 use byo_kit::props::get;
-use byo_peers::{
-    Backoff, Class, Error, Incoming, LINK, Pass, Server, Stream, pass_props, serve_props,
-};
+use byo_peers::{Asker, Class, Error, Incoming, LINK, Limits, Stream};
 
 use crate::core;
 use crate::wire::{Answer, FEATURE, LONGEST, Packet, SERVICE};
 
-/// How long our own daemons may take to answer
-const PATIENCE: Duration = Duration::from_secs(20);
-/// The same for other devices
+/// How long other devices may take to answer
 const TAKING: Duration = Duration::from_secs(30);
 /// So long, a stream stays open after the last packet. It costs almost nothing.
 const KEPT: Duration = Duration::from_secs(60);
-/// How many streams others can have here, and each device of them
-const STREAMS: usize = 64;
-const STREAMS_EACH: usize = 4;
+/// How many streams others can have here
+const STREAMS: Limits = Limits { each: 4, all: 64 };
 
-fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
-    mutex.lock().expect("nobody panics with it")
+/// Asks our own daemons, in threads.
+pub fn asker(out: SharedOut) -> Asker {
+    Asker::new(move |kind, seq, to, props| out.batch(|em| em.request(kind, seq, to, props)))
 }
 
-/// What is asked of our own daemons by threads that wait for the answer
-pub struct Doors {
-    out: SharedOut,
-    next: AtomicU64,
-    waiting: Mutex<HashMap<u64, Sender<Vec<Prop>>>>,
+/// Get what is in a letter. It is nothing if that makes no sense.
+fn letter(asker: &Asker, id: &str) -> Result<Option<Packet>, Error> {
+    let answer = asker.ask("mail", LINK, &[val("id", id)])?;
+    if let Some(word) = get(&answer, "error") {
+        return Err(Error::of(word));
+    }
+    let data = get(&answer, "data").filter(|d| d.len() <= LONGEST * 2);
+    let data = data.and_then(|d| STANDARD.decode(d).ok());
+    Ok(data.and_then(|d| serde_json::from_slice(&d).ok()))
 }
 
-impl Doors {
-    pub fn new(out: SharedOut) -> Self {
-        Self {
-            out,
-            next: AtomicU64::new(1),
-            waiting: Mutex::default(),
-        }
-    }
-
-    /// Ask, and wait for the answer. Never call this from the main loop, which has to pass it on.
-    fn ask(&self, kind: &str, to: &str, props: &[Prop]) -> Result<Vec<Prop>, Error> {
-        let seq = self.next.fetch_add(1, Ordering::Relaxed);
-        let (sender, answer) = channel();
-        lock(&self.waiting).insert(seq, sender);
-        self.out.batch(|em| em.request(kind, seq, to, props));
-        let answer = answer.recv_timeout(PATIENCE);
-        lock(&self.waiting).remove(&seq);
-        answer.map_err(|_| Error::NotReady)
-    }
-
-    /// Ask for something without caring for the answer.
-    pub fn say(&self, kind: &str, to: &str, props: &[Prop]) {
-        let seq = self.next.fetch_add(1, Ordering::Relaxed);
-        self.out.batch(|em| em.request(kind, seq, to, props));
-    }
-
-    /// Get what is in a letter. It is nothing if that makes no sense.
-    fn letter(&self, id: &str) -> Result<Option<Packet>, Error> {
-        let answer = self.ask("mail", LINK, &[val("id", id)])?;
-        if let Some(word) = get(&answer, "error") {
-            return Err(Error::of(word));
-        }
-        let data = get(&answer, "data").filter(|d| d.len() <= LONGEST * 2);
-        let data = data.and_then(|d| STANDARD.decode(d).ok());
-        Ok(data.and_then(|d| serde_json::from_slice(&d).ok()))
-    }
-
-    /// Have a letter thrown away.
-    pub fn letter_done(&self, id: &str) {
-        self.out
-            .batch(|em| em.message("mail-done", LINK, &[val("id", id)]));
-    }
-
-    /// An answer has come, in the main loop.
-    pub fn answer(&self, seq: u64, props: Vec<Prop>) {
-        if let Some(sender) = lock(&self.waiting).remove(&seq) {
-            let _ = sender.send(props);
-        }
-    }
+/// Have a letter thrown away.
+pub fn letter_done(out: &SharedOut, id: &str) {
+    out.batch(|em| em.message("mail-done", LINK, &[val("id", id)]));
 }
 
 /// The way to other devices
@@ -103,10 +54,10 @@ pub trait Dial: Send + Sync {
     fn post(&self, device: &str, data: &[u8]) -> Result<(), Error>;
 }
 
-impl Dial for Doors {
+impl Dial for Asker {
     fn open(&self, device: &str) -> Result<Stream, Error> {
-        let props = self.ask("pass", LINK, &pass_props(device, FEATURE, SERVICE))?;
-        Pass::parse(&props)?.class(Class::Normal).open()
+        let pass = self.pass(device, FEATURE, SERVICE)?;
+        pass.class(Class::Normal).open()
     }
 
     fn post(&self, device: &str, data: &[u8]) -> Result<(), Error> {
@@ -211,14 +162,14 @@ pub fn lane(
 
 /// Get all letters whose IDs come, one after the other.
 pub fn fetch(
-    doors: Arc<Doors>,
+    asker: Asker,
     letters: Receiver<String>,
     take: impl Fn(String, Result<Option<Packet>, Error>) + Send + 'static,
 ) {
     thread::spawn(move || {
         for id in letters {
-            let letter = doors.letter(&id);
-            take(id, letter);
+            let packet = letter(&asker, &id);
+            take(id, packet);
         }
     });
 }
@@ -227,64 +178,28 @@ pub fn fetch(
 pub type Take = dyn Fn(core::Sender, Packet) -> Option<Answer> + Send + Sync;
 
 /// Take the streams of others, for as long as we run. Each has a thread.
-pub fn serve(doors: Arc<Doors>, take: Arc<Take>) {
-    thread::spawn(move || {
-        let mut backoff = Backoff::new();
-        let open: Arc<Mutex<HashMap<String, usize>>> = Arc::default();
-        loop {
-            let props = doors.ask("serve", LINK, &serve_props(SERVICE, &[FEATURE]));
-            match props.and_then(|p| Server::parse(&p)) {
-                Ok(mut server) => {
-                    backoff.connected();
-                    while let Some(incoming) = server.next_stream() {
-                        welcome(incoming, &open, &take);
-                    }
-                }
-                Err(e) => tracing::debug!("no streams for {SERVICE}: {e}"),
-            }
-            // It has to try again also if nobody has set up devices yet.
-            thread::sleep(backoff.next_pause().max(Duration::from_secs(1)));
-        }
+pub fn serve(asker: &Asker, take: Arc<Take>) {
+    asker.serve(SERVICE, &[FEATURE], STREAMS, move |incoming| {
+        welcome(incoming, &*take);
     });
 }
 
-fn welcome(incoming: Incoming, open: &Arc<Mutex<HashMap<String, usize>>>, take: &Arc<Take>) {
+fn welcome(incoming: Incoming, take: &Take) {
     let peer = incoming.peer().clone();
-    if peer.feature != FEATURE || peer.own != peer.person.is_empty() {
+    // Whoever is neither a contact nor one's own device
+    if peer.own != peer.person.is_empty() {
         incoming.refuse(Error::Denied);
         return;
     }
-    let has_room = {
-        let mut open = lock(open);
-        let all: usize = open.values().sum();
-        let count = open.entry(peer.device.clone()).or_default();
-        let has_room = all < STREAMS && *count < STREAMS_EACH;
-        *count += usize::from(has_room);
-        has_room
-    };
-    if !has_room {
-        incoming.refuse(Error::Busy);
-        return;
+    if let Ok(mut stream) = incoming.accept() {
+        let from = core::Sender {
+            device: peer.device,
+            person: peer.person,
+        };
+        if let Err(e) = answer_all(&mut stream, &from, take) {
+            tracing::debug!("a stream has ended: {e}");
+        }
     }
-    let (open, take) = (open.clone(), take.clone());
-    thread::spawn(move || {
-        if let Ok(mut stream) = incoming.accept() {
-            let from = core::Sender {
-                device: peer.device.clone(),
-                person: peer.person.clone(),
-            };
-            if let Err(e) = answer_all(&mut stream, &from, &*take) {
-                tracing::debug!("a stream has ended: {e}");
-            }
-        }
-        let mut open = lock(&open);
-        if let Some(count) = open.get_mut(&peer.device) {
-            *count -= 1;
-            if *count == 0 {
-                open.remove(&peer.device);
-            }
-        }
-    });
 }
 
 fn answer_all(stream: &mut Stream, from: &core::Sender, take: &Take) -> io::Result<()> {
@@ -302,7 +217,11 @@ fn answer_all(stream: &mut Stream, from: &core::Sender, take: &Take) -> io::Resu
 
 #[cfg(test)]
 mod tests {
+    use std::sync::mpsc::channel;
+    use std::time::Instant;
+
     use byo_peers::testing::{Daemon, own_peer};
+    use byo_peers::{Pass, Peer};
 
     use super::*;
 
@@ -373,5 +292,28 @@ mod tests {
             Trip::Failed(Error::Offline)
         ));
         assert!(matches!(trip("daway", 1, true)[0], Trip::Posted));
+    }
+
+    #[test]
+    fn only_contacts_and_own_devices() {
+        let daemon = Arc::new(Daemon::new());
+        let asker = daemon.asker(own_peer("dme"));
+        serve(&asker, Arc::new(|_, _| Some(Answer::default())));
+        let person = |own, person: &str| Peer {
+            own,
+            person: person.into(),
+            feature: FEATURE.into(),
+            ..own_peer("dother")
+        };
+        let end = Instant::now() + Duration::from_secs(10);
+        while daemon.open(SERVICE, &person(true, "")).is_err() {
+            assert!(Instant::now() < end, "nobody is there");
+            thread::sleep(Duration::from_millis(10));
+        }
+        assert!(daemon.open(SERVICE, &person(false, "aben")).is_ok());
+        for (own, who) in [(false, ""), (true, "aben")] {
+            let refused = daemon.open(SERVICE, &person(own, who));
+            assert_eq!(refused.unwrap_err(), Error::Denied);
+        }
     }
 }

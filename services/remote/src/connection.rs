@@ -10,6 +10,8 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use byo_peers::Backoff;
+
 use crate::entries::Listed;
 use crate::hosts::Computer;
 use crate::sftp::Sftp;
@@ -321,9 +323,11 @@ fn is_other_answer(line: &str) -> bool {
     line.starts_with(byo_remote_helper::ANSWER_START) && line != byo_remote_helper::ANSWER
 }
 
-/// How long to wait before the next try
-pub fn pause(tries: u32) -> Duration {
-    Duration::from_secs((1 << tries.min(5)).min(30))
+/// When to try again
+pub fn backoff() -> Backoff {
+    let backoff = Backoff::with(&[1, 2, 4, 8, 16, 30]);
+    // Tests say exactly what time it is.
+    if cfg!(test) { backoff.exact() } else { backoff }
 }
 
 #[cfg(test)]
@@ -332,7 +336,8 @@ mod tests {
 
     #[test]
     fn longer_each_time() {
-        let all: Vec<_> = (0..7).map(|n| pause(n).as_secs()).collect();
+        let mut backoff = backoff();
+        let all = [0; 7].map(|_| backoff.ended(Duration::ZERO).as_secs());
         assert_eq!(all, [1, 2, 4, 8, 16, 30, 30]);
     }
 

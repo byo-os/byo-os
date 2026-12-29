@@ -14,10 +14,11 @@ use std::{io, thread};
 use byo::Command;
 use byo_kit::out::SharedOut;
 use byo_kit::{component, folders};
+use byo_peers::Asker;
 use byo_remote::connection::{ASK, Change, Connection, Prepare};
 use byo_remote::hosts::{Computer, Store};
 use byo_remote::keys::{self, Files};
-use byo_remote::peers::Peers;
+use byo_remote::peers;
 use byo_remote::service::{Connect, Input, Links, Outside, Reach, Service};
 use byo_remote::source::Source;
 use byo_remote::ssh::{self, Why};
@@ -44,7 +45,7 @@ fn main() -> ExitCode {
     source.start();
     listen(&sender);
     let ways = Ways {
-        peers: Peers::new(out.clone()),
+        asker: peers::asker(out.clone()),
         files: Files::new(folders::state().join("byo-os/remote")),
         pipe: pipe_program(),
     };
@@ -59,10 +60,10 @@ fn main() -> ExitCode {
     }
     {
         let (sender, source, out) = (sender.clone(), source.clone(), out.clone());
-        let peers = ways.peers.clone();
+        let asker = ways.asker.clone();
         thread::spawn(move || {
             byo_kit::input::read(|mut commands| {
-                commands.retain(|c| !peers.hear(c));
+                commands.retain(|c| !asker.hear(c));
                 let rest = files(&source, &out, commands);
                 let _ = sender.send(Input::Commands(rest));
             });
@@ -105,7 +106,7 @@ fn main() -> ExitCode {
 /// How linked devices are reached
 #[derive(Clone)]
 struct Ways {
-    peers: Peers,
+    asker: Asker,
     files: Files,
     pipe: PathBuf,
 }
@@ -115,7 +116,7 @@ impl Ways {
     fn prepare(&self, device: &str, control: &Path) -> Prepare {
         let (ways, device, control) = (self.clone(), device.to_owned(), control.to_owned());
         Box::new(move |tell: &dyn Fn(Change)| {
-            let user = keys::meet(&ways.peers, &ways.files, &device, &|| tell(Change::Asking))?;
+            let user = keys::meet(&ways.asker, &ways.files, &device, &|| tell(Change::Asking))?;
             let options = ssh::linked(&device, &user, &ways.pipe, &ways.files);
             let options = options.ok_or(Why::Other)?;
             tell(Change::Known(user));
@@ -140,7 +141,7 @@ fn reacher(sender: Sender<Input>, ways: Ways) -> Reach {
         let device = computer.device.clone().unwrap_or_default();
         thread::spawn(move || {
             let asking = || drop(sender.send(Input::Asking(id.clone())));
-            let result = keys::meet(&ways.peers, &ways.files, &device, &asking);
+            let result = keys::meet(&ways.asker, &ways.files, &device, &asking);
             let _ = sender.send(Input::Reached(id, seq, result));
         });
     })

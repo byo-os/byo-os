@@ -3,13 +3,12 @@
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 
 use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
+use byo_peers::Asker;
 
-use crate::door::Doors;
 use crate::id::Id;
 use crate::wire::{File, MOST_FILES, file_name};
 
@@ -25,7 +24,7 @@ pub trait Files {
 }
 
 /// `byo-transfer`
-impl Files for Arc<Doors> {
+impl Files for Asker {
     fn send(&self, key: &str, path: &Path, devices: &[String]) {
         let Some(path) = path.to_str() else { return };
         let to: Vec<_> = devices.iter().map(|d| format!("device:{d}")).collect();

@@ -9,7 +9,7 @@ Press ⌘N, and enter the address, such as `ana@office.example.com`. Computers i
 
 ## Use your own devices
 
-Devices that you’ve linked in Devices are in the list by themselves, without an address or password. Choose *Connect*. The first time, you may have to confirm this device there, or enter the passphrase for remote access. The other device also needs an SSH server: install *OpenSSH Server* in Settings > Components there.
+Devices that you’ve linked in Devices are in the list by themselves, without an address or password. Choose *Connect*. The first time, you may have to confirm this device there. The other device also needs an SSH server: install *OpenSSH Server* in Settings > Components there.
 
 To use a device of someone else who has allowed it, press ⌘N, and choose *Add* next to it.
 

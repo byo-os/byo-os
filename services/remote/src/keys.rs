@@ -9,10 +9,9 @@ use std::time::Duration;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::{component, folders, programs};
-use byo_peers::{Error, Stream, read_message, write_message};
+use byo_peers::{Asker, Error, Stream, read_message, write_message};
 use serde::{Deserialize, Serialize};
 
-use crate::peers::Peers;
 use crate::ssh::Why;
 
 /// What `byo-devices` knows the services as. The first one is SSH itself, and the second one has the messages below.
@@ -173,9 +172,9 @@ impl Files {
 }
 
 /// Ask a device for its key, and give it ours, before each connection: either of them may have a new one. Returns who we are
-/// there. `asking` is called if people are asked for that, here or there, and it takes as long as they do. Before they have
+/// there. `asking` is called if people are asked for that there, and it takes as long as they do. Before they have
 /// agreed, the other device doesn't get our key.
-pub fn meet(peers: &Peers, files: &Files, device: &str, asking: &dyn Fn()) -> Result<String, Why> {
+pub fn meet(asker: &Asker, files: &Files, device: &str, asking: &dyn Fn()) -> Result<String, Why> {
     let key = own(&files.key()).map_err(|e| {
         tracing::error!("there is no key for linked devices: {e}");
         match e.kind() {
@@ -183,7 +182,7 @@ pub fn meet(peers: &Peers, files: &Files, device: &str, asking: &dyn Fn()) -> Re
             _ => Why::Other,
         }
     })?;
-    let stream = peers.pass(device, FEATURE, KEYS, asking);
+    let stream = asker.pass(device, FEATURE, KEYS);
     let stream = stream.and_then(|pass| pass.open_asking(asking));
     let welcome = stream.and_then(|stream| exchange(stream, &key));
     let welcome = welcome.map_err(|e| {

@@ -17,7 +17,7 @@ use byo_kit::out::{SharedOut, clean, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_peers::Error;
-use byo_remote::peers::{Peers, device_of, text_of};
+use byo_remote::peers::{self, device_of};
 use byo_remote::screens::{Choice, FromHost, FromViewer, LETTING_GO, is_input};
 use byo_remote_frames::clipboard::{Clips, Say};
 use byo_remote_frames::link::Link;
@@ -166,8 +166,8 @@ pub fn run(kind: Kind) -> io::Result<()> {
         }
     });
     let out = SharedOut::new(io::stdout());
-    let peers = Peers::new(out.clone());
-    let (commands, answers) = (sender.clone(), peers.clone());
+    let asker = peers::asker(out.clone());
+    let (commands, answers) = (sender.clone(), asker.clone());
     std::thread::spawn(move || {
         byo_kit::input::read(|all| {
             // Answers for threads don't have to wait for the main loop.
@@ -178,10 +178,10 @@ pub fn run(kind: Kind) -> io::Result<()> {
         });
         let _ = commands.send(Input::End);
     });
-    let call = links::caller(peers.clone(), sender.clone());
+    let call = links::caller(asker.clone(), sender.clone());
     let mut agent = Agent::new(kind, out, sender.clone(), call, folder.clone());
     if kind == Kind::Share {
-        links::serve(&peers, &sender);
+        links::serve(&asker, &sender);
     }
     while !agent.is_over {
         match inputs.recv_timeout(agent.wait(Instant::now())) {
@@ -604,7 +604,7 @@ impl Agent {
     fn begin(&mut self, number: u64, link: Link, name: String, door: Door, size: Size) {
         let source = match (self.kind, &door) {
             (Kind::Session, _) => SESSION.to_owned(),
-            (_, Door::There(device)) => match self.shows.began(device, number) {
+            (_, Door::There(device)) => match self.shows.began(device, number, Instant::now()) {
                 Some(source) => source,
                 // It has been ended in the meantime.
                 None => return link.close(),
@@ -875,7 +875,7 @@ impl Agent {
         }
         self.end_source(&ended.source);
         if let Some(why) = why {
-            let text = text_of(why, &self.name_of(device));
+            let text = why.text(&self.name_of(device));
             self.page(|page| signs::problem(&text, page));
         }
         self.show_signs();

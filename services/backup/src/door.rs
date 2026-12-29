@@ -144,7 +144,7 @@ impl Inner {
         let start = Instant::now();
         let mut backoff = Backoff::new();
         while !self.is_over() && start.elapsed() < PATIENCE {
-            let pause = Instant::now() + backoff.next_pause();
+            let pause = Instant::now() + backoff.ended(Duration::ZERO);
             while Instant::now() < pause && !self.is_over() {
                 thread::sleep(Duration::from_millis(50));
             }

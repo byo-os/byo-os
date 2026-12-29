@@ -28,8 +28,6 @@ pub enum News {
     Open(Box<Ours>),
     /// People there are asked, before anything else can come.
     Asking,
-    /// This device has to be confirmed first, here or there.
-    Confirming,
     /// Where keys and pointers go from now on, or why they can't
     Control(Result<Link, Error>),
     /// All that can be shown, and the ID of the one that is

@@ -7,12 +7,11 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 use std::{io, thread};
 
-use byo::Command;
 use byo_kit::folders;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use byo_transfer::desk::Desk;
-use byo_transfer::door::{Doors, LINK, Peer, What, serve};
+use byo_transfer::door::{self, Asker, LINK, Peer, What, serve};
 use byo_transfer::links::{Links, Server};
 use byo_transfer::localsend::{self, Local};
 use byo_transfer::outside::room;
@@ -91,12 +90,12 @@ impl Work for Real {
 }
 
 /// Whether nobody has to be asked before something of this device is received. If that isn't clear, someone is.
-fn is_allowed(doors: &Doors, peer: &Peer) -> bool {
+fn is_allowed(asker: &Asker, peer: &Peer) -> bool {
     if peer.own {
         return true;
     }
     let to = val("to", format!("device:{}", peer.device));
-    let answer = doors.ask("grants", LINK, &[to]).unwrap_or_default();
+    let answer = asker.ask("grants", LINK, &[to]).unwrap_or_default();
     let grants = get(&answer, "grants").unwrap_or_default();
     let grants: serde_json::Value = serde_json::from_str(grants).unwrap_or_default();
     let its = grants.as_array().into_iter().flatten();
@@ -108,7 +107,7 @@ fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let out = SharedOut::new(io::stdout());
-    let doors = Arc::new(Doors::new(out.clone()));
+    let asker = door::asker(out.clone());
     let state = folders::state().join("byo-os/transfer");
     for part in ["out", "in"] {
         if let Err(e) = folders::make_private(&state.join(part)) {
@@ -125,26 +124,20 @@ fn main() -> ExitCode {
     };
     // Before anything that asks others, as it hears their answers.
     {
-        let (sender, doors) = (sender.clone(), doors.clone());
+        let (sender, asker) = (sender.clone(), asker.clone());
         thread::spawn(move || {
-            byo_kit::input::read(|commands| {
-                let mut rest = Vec::new();
-                for command in commands {
-                    match command {
-                        Command::Response { seq, props, .. } => doors.answer(seq, props),
-                        other => rest.push(other),
-                    }
-                }
-                if !rest.is_empty() {
-                    let _ = sender.send(Input::Commands(rest));
+            byo_kit::input::read(|mut commands| {
+                commands.retain(|c| !asker.hear(c));
+                if !commands.is_empty() {
+                    let _ = sender.send(Input::Commands(commands));
                 }
             });
             let _ = sender.send(Input::End);
         });
     }
     let allows = {
-        let doors = doors.clone();
-        Box::new(move |peer: &Peer| is_allowed(&doors, peer))
+        let asker = asker.clone();
+        Box::new(move |peer: &Peer| is_allowed(&asker, peer))
     };
     let inbox = Arc::new(Inbox::open(
         state.join("in"),
@@ -153,12 +146,12 @@ fn main() -> ExitCode {
         Box::new(room),
         tell(&news),
     ));
-    let outbox = Outbox::open(state.join("out"), doors.clone(), tell(&news));
+    let outbox = Outbox::open(state.join("out"), Arc::new(asker.clone()), tell(&news));
     let _ = news.send(());
     let links = {
         let sender = sender.clone();
         let tell = move || drop(sender.send(Input::Look));
-        make_links(&state, doors.clone(), Box::new(tell))
+        make_links(&state, asker.clone(), Box::new(tell))
     };
     let links = links
         .inspect_err(|e| tracing::error!("there are no links: {e}"))
@@ -173,7 +166,7 @@ fn main() -> ExitCode {
         .ok();
     {
         let inbox = inbox.clone();
-        serve(doors, What::Offers, move |peer, stream| {
+        serve(&asker, What::Offers, move |peer, stream| {
             inbox.serve(&peer, stream)
         });
     }
@@ -208,10 +201,10 @@ fn main() -> ExitCode {
 
 fn make_links(
     state: &Path,
-    doors: Arc<Doors>,
+    asker: Asker,
     tell: Box<dyn Fn() + Send + Sync>,
 ) -> io::Result<Arc<Links>> {
-    let shelf = Server::new(doors, state.join("sealed"))?;
+    let shelf = Server::new(asker, state.join("sealed"))?;
     let to = folders::home().join("Downloads");
     Links::open(
         state.join("links"),

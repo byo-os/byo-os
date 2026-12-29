@@ -13,13 +13,16 @@ use byo::tree::ObjectTree;
 use byo_kit::folders;
 use byo_kit::objects::is;
 use byo_kit::out::{SharedOut, val};
-use byo_peers::{Error, Peer};
+use byo_peers::{Error, Limits, Peer};
 use byo_remote::keys::{self, FEATURE, KEYS, SHELL};
-use byo_remote::peers::{Peers, device_of};
+use byo_remote::peers::{self, device_of};
 use byo_remote::shell::Shell;
 
 /// How often to look whether devices aren't linked any more
 const LOOK: Duration = Duration::from_secs(60);
+
+/// How many connections there can be at once. For the keys, which are asked for before each, it is the same.
+const STREAMS: Limits = Limits { each: 8, all: 32 };
 
 /// What is shown if the device of someone else signs in
 const NOTE: &str = "signed-in";
@@ -36,44 +39,32 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
     };
-    let peers = Peers::new(out.clone());
+    let asker = peers::asker(out.clone());
     {
         let shell = shell.clone();
-        peers.serve(KEYS, &[FEATURE], move |incoming| {
+        asker.serve(KEYS, &[FEATURE], STREAMS, move |incoming| {
             let peer = incoming.peer().clone();
-            if peer.feature != FEATURE {
-                return incoming.refuse(Error::Denied);
+            let stream = incoming.accept();
+            let done = stream.and_then(|s| keys::answer(s, |key| shell.welcome(&peer, key)));
+            if let Err(e) = done {
+                tracing::info!("{} didn't ask for the key: {e}", peer.device);
             }
-            let shell = shell.clone();
-            thread::spawn(move || {
-                let stream = incoming.accept();
-                let done = stream.and_then(|s| keys::answer(s, |key| shell.welcome(&peer, key)));
-                if let Err(e) = done {
-                    tracing::info!("{} didn't ask for the key: {e}", peer.device);
-                }
-            });
         });
     }
     {
         let (shell, out) = (shell.clone(), out.clone());
-        peers.serve(SHELL, &[FEATURE], move |incoming| {
+        asker.serve(SHELL, &[FEATURE], STREAMS, move |incoming| {
             let peer = incoming.peer().clone();
-            if peer.feature != FEATURE || incoming.has_datagrams() {
+            if incoming.has_datagrams() {
                 return incoming.refuse(Error::Denied);
             }
-            let Some(place) = shell.place(&peer.device) else {
-                return incoming.refuse(Error::Busy);
-            };
-            let out = out.clone();
-            thread::spawn(move || {
-                let ended = incoming.accept().and_then(|stream| {
-                    tell(&out, &peer);
-                    place.run(stream)
-                });
-                if let Err(e) = ended {
-                    tracing::warn!("{} can't sign in: {e}", peer.device);
-                }
+            let ended = incoming.accept().and_then(|stream| {
+                tell(&out, &peer);
+                shell.run(stream)
             });
+            if let Err(e) = ended {
+                tracing::warn!("{} can't sign in: {e}", peer.device);
+            }
         });
     }
     let linked = Arc::new(Mutex::new(ObjectTree::new()));
@@ -97,7 +88,7 @@ fn main() -> ExitCode {
     out.batch(|em| em.observe("linked-device"));
     byo_kit::input::read(|commands| {
         for command in &commands {
-            peers.hear(command);
+            asker.hear(command);
         }
         let is_object = |c: &&Command| {
             matches!(

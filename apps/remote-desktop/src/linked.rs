@@ -5,8 +5,7 @@ use std::path::PathBuf;
 use std::thread;
 use std::time::Duration;
 
-use byo_peers::{Class, Error};
-use byo_remote::peers::Peers;
+use byo_peers::{Asker, Class, Error};
 use byo_remote::screens::{CONTROL, SCREEN};
 use byo_remote_frames::link::Link;
 use byo_remote_frames::messages::ToHost;
@@ -19,18 +18,15 @@ use crate::ssh::Why;
 const REACHING: Duration = Duration::from_secs(20);
 
 /// Look at the screen of a device. `token` is what [`control`] says as well.
-pub fn look(peers: Peers, device: String, token: String, start: ToHost, tell: Tell) {
+pub fn look(asker: Asker, device: String, token: String, start: ToHost, tell: Tell) {
     thread::spawn(move || {
         let asking = tell.clone();
-        let confirming = || tell(News::Confirming);
-        let opened = peers
-            .pass(&device, SCREEN, SCREEN, confirming)
-            .and_then(|pass| {
-                pass.class(Class::Live)
-                    .args(json!({ "token": token }))
-                    .wait(REACHING)
-                    .open_asking(|| asking(News::Asking))
-            });
+        let opened = asker.pass(&device, SCREEN, SCREEN).and_then(|pass| {
+            pass.class(Class::Live)
+                .args(json!({ "token": token }))
+                .wait(REACHING)
+                .open_asking(|| asking(News::Asking))
+        });
         match opened {
             Ok(stream) => Ours::over(stream.into_socket(), start, tell),
             Err(e) => tell(News::Gone(Why::Linked(e))),
@@ -39,16 +35,14 @@ pub fn look(peers: Peers, device: String, token: String, start: ToHost, tell: Te
 }
 
 /// Also do something there.
-pub fn control(peers: Peers, device: String, token: String, tell: Tell) {
+pub fn control(asker: Asker, device: String, token: String, tell: Tell) {
     thread::spawn(move || {
-        let opened = peers
-            .pass(&device, CONTROL, SCREEN, || ())
-            .and_then(|pass| {
-                pass.class(Class::Input)
-                    .args(json!({ "token": token }))
-                    .wait(REACHING)
-                    .open()
-            });
+        let opened = asker.pass(&device, CONTROL, SCREEN).and_then(|pass| {
+            pass.class(Class::Input)
+                .args(json!({ "token": token }))
+                .wait(REACHING)
+                .open()
+        });
         let link = opened.map(|stream| {
             let stream = stream.into_socket();
             let end = stream.try_clone();

@@ -28,7 +28,7 @@ use byo_kit::{component, web};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::door::{Doors, LINK, is_id, key_of, lock, new_id};
+use crate::door::{Asker, LINK, is_id, key_of, lock, new_id};
 use crate::landing::Landing;
 use crate::names::{is_possible, line};
 use crate::outside::RESERVE;
@@ -934,19 +934,19 @@ fn understand(status: u16, body: Vec<u8>) -> Result<Vec<u8>, Trouble> {
 
 /// `byo-devices` asks its server for a place, as that knows it. What is in it goes there with `curl`.
 pub struct Server {
-    doors: Arc<Doors>,
+    asker: Asker,
     /// For what is sent right now
     folder: PathBuf,
     next: AtomicU64,
 }
 
 impl Server {
-    pub fn new(doors: Arc<Doors>, folder: PathBuf) -> io::Result<Self> {
+    pub fn new(asker: Asker, folder: PathBuf) -> io::Result<Self> {
         // What was left by a crash
         let _ = fs::remove_dir_all(&folder);
         make_private(&folder)?;
         Ok(Self {
-            doors,
+            asker,
             folder,
             next: AtomicU64::new(0),
         })
@@ -973,7 +973,7 @@ impl Shelf for Server {
             props.push(flag("ask"));
         }
         let answer = self
-            .doors
+            .asker
             .ask("web-drop", LINK, &props)
             .map_err(|_| Trouble::NoServer)?;
         match get(&answer, "error") {

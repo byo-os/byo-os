@@ -28,7 +28,8 @@ use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_remote::peers::Peers;
+use byo_peers::Asker;
+use byo_remote::peers;
 
 use crate::computers::{Computer, Computers, Kind};
 use crate::devices::{Device, Devices};
@@ -877,10 +878,10 @@ fn own_name() -> String {
 fn run() -> io::Result<()> {
     let (sender, inputs) = mpsc::channel();
     let out = SharedOut::new(io::stdout());
-    let peers = Peers::new(out.clone());
+    let asker = peers::asker(out.clone());
     let env = Env {
         out,
-        peers: peers.clone(),
+        asker: asker.clone(),
         sender: sender.clone(),
         folder: ask::folder()?,
         client: std::env::var("BYO_CLIENT").unwrap_or_else(|_| "remote-desktop".to_owned()),
@@ -888,7 +889,7 @@ fn run() -> io::Result<()> {
         has_clipboard: true,
     };
     let folder = env.folder.clone();
-    read(sender, peers);
+    read(sender, asker);
     let mut app = App::new(env, computers::folder());
     match std::env::args().nth(1).as_deref() {
         // Nobody here has asked for the list.
@@ -910,11 +911,11 @@ fn run() -> io::Result<()> {
     std::fs::remove_dir_all(folder)
 }
 
-fn read(sender: Sender<Input>, peers: Peers) {
+fn read(sender: Sender<Input>, asker: Asker) {
     std::thread::spawn(move || {
         byo_kit::input::read(|mut commands| {
             // Threads wait for these.
-            commands.retain(|c| !peers.hear(c));
+            commands.retain(|c| !asker.hear(c));
             let _ = sender.send(Input::Commands(commands));
         });
         let _ = sender.send(Input::Gone);

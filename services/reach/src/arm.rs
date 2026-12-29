@@ -1,7 +1,10 @@
 //! From here to another device: a stream to it, and the hands of whoever controls it from here.
 
+use std::time::Duration;
+
 use byo::Prop;
 use byo_kit::props::{get, has, number};
+use byo_peers::Backoff;
 
 use crate::codes;
 use crate::messages::{About, Entry, Say, Why, encode};
@@ -10,9 +13,6 @@ use crate::peers::{Error, Info, Link, Service};
 use crate::receiver::LONGEST_LONG;
 use crate::sender::Sender;
 use crate::wire::{Desk, LARGE, LONGEST_TEXT, mods};
-
-/// Waiting between two tries, in milliseconds
-const PAUSES: [u64; 6] = [0, 1000, 2000, 5000, 15_000, 60_000];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum State {
@@ -73,7 +73,9 @@ pub struct Arm {
     pub missed: u32,
     error: Option<&'static str>,
     is_asking: bool,
-    tries: usize,
+    backoff: Backoff,
+    /// Since when there is a connection
+    since: Option<u64>,
     again: Option<u64>,
 }
 
@@ -92,7 +94,8 @@ impl Arm {
             missed: 0,
             error: None,
             is_asking: false,
-            tries: 0,
+            backoff: Backoff::new(),
+            since: None,
             again: None,
         }
     }
@@ -136,10 +139,10 @@ impl Arm {
         self.is_asking = true;
     }
 
-    pub fn open(&mut self, link: Link, about: About) {
+    pub fn open(&mut self, link: Link, about: About, now: u64) {
         self.link = Some(link);
         self.is_asking = false;
-        self.tries = 0;
+        self.since = Some(now);
         self.say(&Say::About(about));
     }
 
@@ -155,6 +158,7 @@ impl Arm {
         self.wanted = None;
         self.is_asking = false;
         self.info = Info::default();
+        let lasted = self.since.take().map_or(0, |s| now.saturating_sub(s));
         match error {
             Some(error) if !error.can_pass() => {
                 self.error = Some(match error {
@@ -167,9 +171,8 @@ impl Arm {
                 });
             }
             _ => {
-                let pause = PAUSES[self.tries.min(PAUSES.len() - 1)];
-                self.tries += 1;
-                self.again = Some(now + pause);
+                let pause = self.backoff.ended(Duration::from_millis(lasted));
+                self.again = Some(now + pause.as_millis() as u64);
             }
         }
     }
@@ -177,7 +180,7 @@ impl Arm {
     /// The device is there again, so there is no need to wait.
     pub fn hurry(&mut self, now: u64) {
         if self.again.is_some() {
-            self.tries = 0;
+            self.backoff.reset();
             self.again = Some(now);
         }
     }

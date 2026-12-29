@@ -3,6 +3,32 @@
 For daemons that do something with other devices, see [`CONNECTED.md`](../../services/devices/CONNECTED.md). It is blocking, has no async code, and
 only talks to `byo-devices` on this computer, over a socket. Nothing here has keys, and nothing has to check who someone is: that is done already.
 
+## Asking from threads
+
+Most services open and take streams in threads, while the main loop is the only one that hears answers. An `Asker` is between them:
+
+```rust
+let asker = Asker::new({
+    let out = out.clone();
+    move |kind, seq, to, props| out.batch(|em| em.request(kind, seq, to, props))
+});
+asker.hear(&command);                                   // for each command that comes. True if it was an answer for a thread
+
+let stream = asker.pass(&device, "send", "transfer")?.class(Class::Bulk).open()?;   // in a thread, never in the main loop
+let answer = asker.ask("grants", LINK, &props)?;        // the props of any answer. After 20 s, it is Error::NotReady
+asker.say("used", LINK, &props);                        // without waiting
+
+asker.serve("transfer", &["send"], Limits { each: 16, all: 64 }, move |incoming| { … });
+```
+
+`serve` asks for the streams of a service, has a thread for each, and asks again if `byo-devices` has ended. It refuses
+
+- streams with another feature than those that it was given, with `Denied`
+- more than `each` of one device, or `all` together, with `Busy`. The last quarter of `all` is only for one's own devices. A stream counts until the function
+  returns, so it has to stay there while it is used.
+
+The rest of this is what it does inside, and what those who ask from their main loop need.
+
 ## Opening a stream
 
 From the main loop, ask for a pass. The profile `peers` allows it.
@@ -87,21 +113,26 @@ An `Info` comes at once, and when something changes. Datagrams that there is no 
 
 `Error::Unconfirmed` means that nobody at the other device has confirmed yet that this one belongs to the same person.
 
-`Error::text("Ana’s laptop")` is for people, `word()` for programs. `can_pass()` says whether to try again without anyone asking for it, with `Backoff`:
+`Error::ReportedLost` (the word `lost`) means that someone has said that the device was lost or stolen, so it gets nothing until it is found.
+`Error::Lost` (`interrupted`) is only about the connection.
+
+`Error::text("Ana’s laptop")` is for people, `word()` for programs. `reason(word, "Ana’s laptop")` has a sentence for all words that `byo-devices` answers with in `error`,
+also those that aren't about streams. `can_pass()` says whether to try again without anyone asking for it, with `Backoff`:
 
 ```rust
 let mut backoff = Backoff::new();
 loop {
-    match open() {
-        Ok(stream) => { backoff.connected(); use_it(stream); }
+    let lasted = match open() {
+        Ok(stream) => { let began = Instant::now(); use_it(stream); began.elapsed() }
         Err(e) if !e.can_pass() => break,
-        Err(_) => {}
-    }
-    thread::sleep(backoff.next_pause());   // 0, 1, 2, 5, 15, 60 s, and a bit more or less
+        Err(_) => Duration::ZERO,
+    };
+    thread::sleep(backoff.ended(lasted));   // 0, 1, 2, 5, 15, 60 s, and a bit more or less
 }
 ```
 
-If `linked-device` says that the device is `online` again, call `backoff.reset()` and try at once.
+What has lasted for 10 seconds counts as success, and the pauses start over. `Backoff::with(&[1, 30])` has other pauses, and `.exact()` is for tests.
+If `linked-device` says that the device is `online` again, call `reset()` and try at once.
 
 ## Commands of another device
 
@@ -116,3 +147,4 @@ With the service `objects`, a stream is a client of the orchestrator there: writ
 - `Daemon::new()` stands for `byo-devices`: `serve("transfer")` and `pass("transfer", &peer)` are the props that the answers to `?serve` and `?pass` would have, and
   `server(…)` and `open(…)` do the rest, too. `cut()` ends all streams, `set_way`, `set_asking` and `set_refusal(Some(Error::Denied))` do what they say.
 - `own_peer("Laptop")` is a `Peer` that is one's own device.
+- `Arc<Daemon>` has `asker(from)`: an `Asker` whose `?pass` and `?serve` the daemon answers by itself.

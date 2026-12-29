@@ -379,6 +379,15 @@ fn what_cannot_be_reached() {
         .service
         .news(News::Gone(number, Some(Error::Offline)), now);
     has(&t.said(0), "?pass 2");
+    // One that ends at once is no success, so the next try is later.
+    t.send(".pass 2 socket=/a token=b");
+    t.connect();
+    t.said(0);
+    let number = t.cables.last().unwrap().numbers[0];
+    t.here.service.news(News::Gone(number, None), t.now);
+    has_not(&t.said(0), "?pass");
+    t.run(1500);
+    has(&t.said(0), "?pass 3");
 }
 
 #[test]

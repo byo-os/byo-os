@@ -12,11 +12,11 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has, number};
-use byo_peers::Error;
+use byo_peers::{Asker, Error};
 use serde_json::{Value, json};
 
 use crate::core::{self, Core};
-use crate::door::{self, Dial, Doors, Job, Trip, lane};
+use crate::door::{self, Dial, Job, Trip, lane};
 use crate::files::{self, Files, Transfer, key};
 use crate::id::line;
 use crate::people;
@@ -76,7 +76,7 @@ pub type Fetch = Box<dyn Fn(&str)>;
 pub struct Desk {
     out: SharedOut,
     pub core: Core,
-    doors: Arc<Doors>,
+    asker: Asker,
     files: Box<dyn Files>,
     start: Start,
     fetch: Fetch,
@@ -139,14 +139,14 @@ impl Desk {
     pub fn new(
         out: SharedOut,
         core: Core,
-        doors: Arc<Doors>,
+        asker: Asker,
         files: Box<dyn Files>,
         (start, fetch): (Start, Fetch),
     ) -> Self {
         Self {
             out,
             core,
-            doors,
+            asker,
             files,
             start,
             fetch,
@@ -174,12 +174,12 @@ impl Desk {
     }
 
     /// The real one, with threads that bring what they have to `input`
-    pub fn with_threads(out: SharedOut, core: Core, input: Sender<Input>) -> (Self, Arc<Doors>) {
-        let doors = Arc::new(Doors::new(out.clone()));
-        let dial: Arc<dyn Dial> = doors.clone();
+    pub fn with_threads(out: SharedOut, core: Core, input: Sender<Input>) -> (Self, Asker) {
+        let asker = door::asker(out.clone());
+        let dial: Arc<dyn Dial> = Arc::new(asker.clone());
         let (letters, receiver) = mpsc::channel();
         let found = input.clone();
-        door::fetch(doors.clone(), receiver, move |id, letter| {
+        door::fetch(asker.clone(), receiver, move |id, letter| {
             let _ = found.send(Input::Letter(id, letter));
         });
         let fetch: Fetch = Box::new(move |id| drop(letters.send(id.to_owned())));
@@ -189,9 +189,9 @@ impl Desk {
                 let _ = input.send(Input::Done(device.to_owned(), job, trip));
             });
         });
-        let files = Box::new(doors.clone());
-        let desk = Self::new(out, core, doors.clone(), files, (start, fetch));
-        (desk, doors)
+        let files = Box::new(asker.clone());
+        let desk = Self::new(out, core, asker.clone(), files, (start, fetch));
+        (desk, asker)
     }
 
     pub fn start(&mut self, now: i64) {
@@ -763,7 +763,7 @@ impl Desk {
                 let mut wish = vec![val("url", format!("byo-chat:{talk}"))];
                 wish.extend(opening::asked_by(props));
                 if let Some(opener) = &self.opener {
-                    self.doors.say("open", opener, &wish);
+                    self.asker.say("open", opener, &wish);
                 }
             }
             _ => {}
@@ -856,7 +856,10 @@ impl Desk {
                 if job.packet.writing.is_some() {
                     return;
                 }
-                if !job.is_letter && !matches!(error, Error::Busy | Error::NotReady) {
+                // One that was reported as lost gets nothing in its mailbox, either.
+                let has_mailbox =
+                    !matches!(error, Error::Busy | Error::NotReady | Error::ReportedLost);
+                if !job.is_letter && has_mailbox {
                     // Then the mailbox is next, at once.
                     lane.lost_until = now + pause(lane.tries);
                     lane.tries += 1;
@@ -913,7 +916,9 @@ impl Desk {
                     tracing::debug!("{} didn't work: {why}", kind.as_str());
                 }
             }
-            Command::Response { seq, props, .. } => self.doors.answer(seq, props),
+            answer @ Command::Response { .. } => {
+                self.asker.hear(&answer);
+            }
             Command::Event {
                 kind,
                 seq,
@@ -978,7 +983,7 @@ impl Desk {
             self.accept();
         }
         // Whoever has sent it still has all of it until we say that we got it. So nothing is lost, whatever went wrong.
-        self.doors.letter_done(id);
+        door::letter_done(&self.out, id);
     }
 
     pub fn take(&mut self, input: Input, now: i64) {

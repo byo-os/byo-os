@@ -163,22 +163,18 @@ impl Afar {
         let key = key(&device.now.id);
         let mut backoff = Backoff::new();
         while !device.is_over() {
-            let begin = Instant::now();
-            let error = self.session(device, &key);
+            let (lasted, result) = self.session(device, &key);
             lock(&device.stream).take();
             self.source.lose(&key);
-            // It has worked for a while, so the next try can be soon.
-            if begin.elapsed() > Duration::from_secs(10) {
-                backoff.reset();
-            }
-            if let Err(e) = error {
+            if let Err(e) = result {
                 tracing::debug!("no shared folders of {}: {e}", device.now.id);
-                if !e.can_pass() {
-                    // It is asked again when it comes back.
+                // It is asked again when it comes back. One that was reported as lost may be here all the time, and nothing
+                // says when it is found. Asking for it costs nothing, as the answer is from this computer.
+                if !e.can_pass() && e != Error::ReportedLost {
                     break;
                 }
             }
-            let pause = Instant::now() + backoff.next_pause();
+            let pause = Instant::now() + backoff.ended(lasted);
             while !device.is_over() && Instant::now() < pause {
                 thread::sleep(Duration::from_millis(200));
             }
@@ -197,8 +193,19 @@ impl Afar {
         }
     }
 
-    fn session(&self, device: &Device, key: &str) -> Result<(), Error> {
-        let mut stream = self.dial.open(&device.now.id, What::Shares)?;
+    /// Returns for how long there was a connection, too. Looking for the device doesn't count, which can also take long.
+    fn session(&self, device: &Device, key: &str) -> (Duration, Result<(), Error>) {
+        match self.dial.open(&device.now.id, What::Shares) {
+            Ok(stream) => {
+                let since = Instant::now();
+                let result = self.talk(device, key, stream);
+                (since.elapsed(), result)
+            }
+            Err(e) => (Duration::ZERO, Err(e)),
+        }
+    }
+
+    fn talk(&self, device: &Device, key: &str, mut stream: UnixStream) -> Result<(), Error> {
         door::write(&mut stream, &Want::News)?;
         *lock(&device.stream) = Some(stream.try_clone()?);
         if device.is_over() {
@@ -306,6 +313,88 @@ mod tests {
             });
             Ok(ours)
         }
+    }
+
+    /// Finds a device only the third time, and takes a while each time.
+    struct Far {
+        tries: Mutex<u32>,
+        ends: Mutex<Vec<UnixStream>>,
+    }
+
+    const WHILE: Duration = Duration::from_millis(50);
+
+    impl Dial for Far {
+        fn open(&self, _: &str, _: What) -> Result<UnixStream, Error> {
+            thread::sleep(WHILE);
+            let mut tries = lock(&self.tries);
+            *tries += 1;
+            if *tries < 3 {
+                return Err(Error::ReportedLost);
+            }
+            let (ours, theirs) = UnixStream::pair()?;
+            lock(&self.ends).push(theirs);
+            Ok(ours)
+        }
+    }
+
+    fn far() -> (Arc<Far>, Arc<Afar>) {
+        let far = Arc::new(Far {
+            tries: Mutex::default(),
+            ends: Mutex::default(),
+        });
+        let afar = Afar::new(source(test_out().0), far.clone(), Box::new(|_, _| ()));
+        (far, afar)
+    }
+
+    fn laptop() -> Online {
+        Online {
+            id: "laptop".into(),
+            name: "Laptop".into(),
+            latency: None,
+        }
+    }
+
+    #[test]
+    fn only_a_connection_counts_as_success() {
+        let (far, afar) = far();
+        let device = Device {
+            now: laptop(),
+            is_over: AtomicBool::new(false),
+            shown: Mutex::default(),
+            stream: Mutex::default(),
+        };
+        // It took a while to find out that it isn't there, which must not make the next pause a short one.
+        for _ in 0..2 {
+            let (lasted, result) = afar.session(&device, "dkey");
+            assert!(lasted.is_zero() && result == Err(Error::ReportedLost));
+        }
+        let ending = {
+            let far = far.clone();
+            thread::spawn(move || {
+                let begin = Instant::now();
+                while lock(&far.ends).is_empty() {
+                    assert!(begin.elapsed() < Duration::from_secs(10));
+                    thread::sleep(Duration::from_millis(5));
+                }
+                thread::sleep(WHILE);
+                lock(&far.ends).clear();
+            })
+        };
+        let (lasted, _) = afar.session(&device, "dkey");
+        assert!(lasted >= WHILE / 2, "{lasted:?}");
+        ending.join().unwrap();
+    }
+
+    #[test]
+    fn a_device_that_is_found_again() {
+        let (far, afar) = far();
+        afar.set_online(vec![laptop()]);
+        let begin = Instant::now();
+        while lock(&far.ends).is_empty() {
+            assert!(begin.elapsed() < Duration::from_secs(20));
+            thread::sleep(Duration::from_millis(20));
+        }
+        afar.set_online(Vec::new());
     }
 
     #[test]

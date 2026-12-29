@@ -41,7 +41,7 @@ pub fn serve_props(service: &str, features: &[&str]) -> Vec<Prop> {
     ]
 }
 
-fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+pub(crate) fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {
         Prop::Value { key, value } if key == name => Some(value.as_ref()),
         _ => None,

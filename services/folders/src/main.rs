@@ -21,7 +21,7 @@ use byo_kit::folders;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use byo_kit::watch::Watch;
-use byo_transfer::door::{Doors, LINK, What, serve};
+use byo_transfer::door::{Asker, LINK, What, asker, serve};
 
 struct Real {
     handle: Handle,
@@ -63,7 +63,7 @@ fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let out = SharedOut::new(io::stdout());
-    let doors = Arc::new(Doors::new(out.clone()));
+    let asker = asker(out.clone());
     let state = folders::data().join("byo-os/folders");
     if let Err(e) = folders::make_private(&state) {
         tracing::error!("can't make {}: {e}", state.display());
@@ -81,17 +81,18 @@ fn main() -> ExitCode {
     let shares = sender.clone();
     let afar = Afar::new(
         source,
-        doors.clone(),
+        Arc::new(asker.clone()),
         Box::new(move |device, all| {
             let _ = shares.send(Input::Shares(device.to_owned(), all));
         }),
     );
-    read(sender.clone(), doors.clone(), afar.clone());
+    read(sender.clone(), asker.clone(), afar.clone());
     let news = sender;
     let tell = Box::new(move |what| drop(news.send(Input::Tell(what))));
-    let (handle, thread) = manager::start(list.clone(), doors.clone(), state.clone(), tell);
+    let dial = Arc::new(asker.clone());
+    let (handle, thread) = manager::start(list.clone(), dial, state.clone(), tell);
     {
-        let (list, link) = (list.clone(), doors.clone());
+        let (list, link) = (list.clone(), asker.clone());
         let used = Used::new(move |device: &str| {
             link.say(
                 "used",
@@ -99,13 +100,13 @@ fn main() -> ExitCode {
                 &[val("device", device), val("feature", "shares")],
             );
         });
-        serve(doors.clone(), What::Shares, move |peer, stream| {
+        serve(&asker, What::Shares, move |peer, stream| {
             notices::answer(&peer, &list, &used, stream);
         });
     }
     for what in [What::Sync, What::Store] {
         let handle = handle.clone();
-        serve(doors.clone(), what, move |peer, stream| {
+        serve(&asker, what, move |peer, stream| {
             handle.answer(&peer, what, stream);
         });
     }
@@ -145,14 +146,13 @@ fn watch(config: &Path, list: &Arc<Folders>) -> Option<Watch> {
     Some(watch)
 }
 
-fn read(sender: Sender<Input>, doors: Arc<Doors>, afar: Arc<Afar>) {
+fn read(sender: Sender<Input>, asker: Asker, afar: Arc<Afar>) {
     thread::spawn(move || {
         byo_kit::input::read(|commands| {
             let mut rest = Vec::new();
             for command in commands {
-                match command {
-                    Command::Response { seq, props, .. } => doors.answer(seq, props),
-                    other => rest.extend(files(&afar, other)),
+                if !asker.hear(&command) {
+                    rest.extend(files(&afar, command));
                 }
             }
             if !rest.is_empty() {

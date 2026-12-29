@@ -12,8 +12,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
-use byo_peers::Error;
-use byo_remote::peers::{Peers, text_of};
+use byo_peers::{Asker, Backoff, Error};
 use byo_remote::screens::{Choice, HOLDING, new_token};
 use byo_remote_frames::clipboard::{Clips, Say};
 use byo_remote_frames::link::Link;
@@ -57,7 +56,7 @@ const MOST_TEXT: u64 = 1 << 20;
 pub struct Env {
     pub out: SharedOut,
     /// Linked devices
-    pub peers: Peers,
+    pub asker: Asker,
     pub sender: Sender<Input>,
     /// Where `ssh` asks for passwords
     pub folder: PathBuf,
@@ -148,7 +147,9 @@ pub struct Viewer {
     asked: Option<Asked>,
     /// Something was shown since the last time that someone connected by hand.
     was_shown: bool,
-    tries: u32,
+    backoff: Backoff,
+    /// Since when it is shown
+    since: Option<Instant>,
     retry: Option<Instant>,
     /// The other side lets us do something.
     is_allowed: bool,
@@ -227,7 +228,8 @@ impl Viewer {
             phase: Phase::New,
             asked: None,
             was_shown: false,
-            tries: 0,
+            backoff: Backoff::with(&[1, 2, 4, 8, 16, 30]),
+            since: None,
             retry: None,
             is_allowed: false,
             token: String::new(),
@@ -368,8 +370,8 @@ impl Viewer {
 
     /// Someone wants to have it, unlike [`Viewer::connect`], which is also for doing it again by itself.
     pub fn connect_now(&mut self, env: &Env) {
-        self.was_shown = false;
-        self.tries = 0;
+        (self.was_shown, self.since) = (false, None);
+        self.backoff.reset();
         self.connect(env);
     }
 
@@ -415,7 +417,7 @@ impl Viewer {
                     }
                 }
                 let token = self.token.clone();
-                linked::look(env.peers.clone(), device.clone(), token, start, tell);
+                linked::look(env.asker.clone(), device.clone(), token, start, tell);
             }
             Way::Here { path, .. } => linked::here(path.clone(), start, tell),
             _ => self.log_in(None, start, tell, env),
@@ -498,7 +500,7 @@ impl Viewer {
         let tell: ours::Tell = Arc::new(move |news| {
             let _ = sender.send(Input::News(n, epoch, News::Ours(news)));
         });
-        linked::control(env.peers.clone(), device.clone(), self.token.clone(), tell);
+        linked::control(env.asker.clone(), device.clone(), self.token.clone(), tell);
         self.asks_control = Some(is_wanted);
         self.draw(env);
     }
@@ -596,8 +598,8 @@ impl Viewer {
         }
         self.end_line(env);
         self.phase = Phase::Lost(format!("The connection to “{name}” was lost"));
-        self.retry = Some(Instant::now() + pause(self.tries));
-        self.tries += 1;
+        let lasted = self.since.take().map_or(Duration::ZERO, |s| s.elapsed());
+        self.retry = Some(Instant::now() + self.backoff.ended(lasted));
         self.draw(env);
     }
 
@@ -676,12 +678,6 @@ impl Viewer {
         match news {
             ours::News::Open(line) => self.line = Line::Ours(*line),
             ours::News::Asking => self.state(State::Asking, env),
-            ours::News::Confirming => {
-                if !matches!(self.phase, Phase::Lost(_)) {
-                    self.phase = Phase::Waiting("Waiting for confirmation…".to_owned());
-                    self.draw(env);
-                }
-            }
             ours::News::Control(control) => self.controls(control, env),
             ours::News::Screens(all, shown) => {
                 (self.screens, self.screen) = (all, shown);
@@ -765,7 +761,7 @@ impl Viewer {
     fn begin(&mut self, env: &Env) {
         self.phase = Phase::Shown;
         self.was_shown = true;
-        self.tries = 0;
+        self.since = Some(Instant::now());
         self.end_question(env);
         self.beat = Some(Instant::now());
         // The window may be larger now than when it was asked.
@@ -819,7 +815,7 @@ impl Viewer {
     fn tell_why(&mut self, why: &Error, env: &Env) {
         self.end_question(env);
         self.asked = Some(Asked::Note);
-        let text = text_of(why, self.computer.title());
+        let text = why.text(self.computer.title());
         let (id, window) = (self.id("ask"), self.id("w"));
         self.page(env, |page| {
             Alert::new("You can only view this screen")
@@ -1452,9 +1448,4 @@ impl Viewer {
             self.draw(env);
         }
     }
-}
-
-/// How long to wait before the next try
-fn pause(tries: u32) -> Duration {
-    Duration::from_secs((1 << tries.min(5)).min(30))
 }

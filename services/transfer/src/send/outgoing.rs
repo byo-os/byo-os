@@ -13,6 +13,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::files::store;
+use byo_peers::Backoff;
 use serde::{Deserialize, Serialize};
 
 use super::list::{List, Trouble, scan};
@@ -25,8 +26,6 @@ use crate::door::{self, Dial, Error, What, lock, new_id};
 const TRIES: u32 = 3;
 /// How often to begin again if the other side misses something that it should have
 const PASSES: u32 = 6;
-/// Pauses before the next try, in seconds. A device that comes back is tried at once.
-const PAUSES: [u64; 6] = [0, 1, 2, 5, 15, 60];
 /// If the disk there is full, it isn't better soon.
 const LONG_PAUSE: Duration = Duration::from_secs(300);
 /// More than that isn't sent over a metered network without asking.
@@ -414,7 +413,8 @@ impl Outbox {
     // -- One of them, in its thread -----------------------------------------------------------
 
     fn run(&self, outgoing: &Outgoing) {
-        let mut tries = 0;
+        // A device that comes back is tried at once.
+        let mut backoff = Backoff::new();
         let mut pause = Duration::ZERO;
         loop {
             let Some(device) = self.wait(outgoing, pause) else {
@@ -432,11 +432,10 @@ impl Outbox {
             let before = outgoing.done.load(Ordering::Relaxed);
             let end = self.try_once(outgoing, &device);
             if outgoing.done.load(Ordering::Relaxed) > before {
-                tries = 0;
+                backoff.reset();
             }
             lock(&outgoing.state).control = None;
-            pause = Duration::from_secs(PAUSES[tries.min(PAUSES.len() - 1)]);
-            tries += 1;
+            pause = backoff.ended(Duration::ZERO);
             tracing::debug!("a try to send {} has ended: {end:?}", outgoing.id);
             self.change(outgoing, |state| {
                 state.waits = None;
@@ -559,7 +558,11 @@ impl Outbox {
             return End::Stopped;
         }
         let stream = match self.dial.open(device, What::Offers) {
-            Ok(stream) => stream,
+            Ok(stream) => {
+                // Whatever was in the way before isn't any more.
+                lock(&outgoing.state).saved.problem.clear();
+                stream
+            }
             Err(e @ (Error::Denied | Error::Unanswered)) => {
                 return End::Denied(e.word().to_owned());
             }

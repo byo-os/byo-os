@@ -2,20 +2,15 @@
 //! device, see `services/devices/CONNECTED.md`. This only knows about `byo-devices` what is in `libs/peers/API.md`.
 
 use std::collections::BTreeMap;
+use std::time::Duration;
 
 use byo::Prop;
-use byo_peers::{Error, LINK, pass_props};
+use byo_peers::{Backoff, Error, LINK, pass_props};
 
 use crate::cx::{Cx, Feature, Link, Work};
 
-/// Milliseconds before each try
-const PAUSES: [u64; 6] = [0, 1000, 2000, 5000, 15_000, 60_000];
-
 /// If someone has said no, or the device there has nothing like it, nobody asks again soon.
 const LONG: u64 = 3_600_000;
-
-/// What has lasted for less than that doesn't count as success.
-const LASTING: u64 = 10_000;
 
 /// How long `byo-devices` may take to give a pass
 const PATIENCE: u64 = 30_000;
@@ -36,21 +31,26 @@ struct One {
     state: State,
     /// Which stream it is, as the last words of an old one may come later.
     number: u64,
-    tries: usize,
+    backoff: Backoff,
+}
+
+/// Tests say exactly what time it is.
+fn backoff() -> Backoff {
+    let backoff = Backoff::new();
+    if cfg!(test) { backoff.exact() } else { backoff }
 }
 
 impl One {
     fn fail(&mut self, now: u64, can_pass: bool) -> u64 {
-        if let State::Open { at } = self.state
-            && now >= at + LASTING
-        {
-            self.tries = 0;
-        }
+        let lasted = match self.state {
+            State::Open { at } => now.saturating_sub(at),
+            _ => 0,
+        };
+        let pause = self.backoff.ended(Duration::from_millis(lasted));
         let pause = match can_pass {
-            true => PAUSES[self.tries.min(PAUSES.len() - 1)],
+            true => pause.as_millis() as u64,
             false => LONG,
         };
-        self.tries += 1;
         let until = now + pause;
         self.state = State::Waiting { until };
         until
@@ -101,7 +101,7 @@ impl Links {
         for (_, one) in self.all.iter_mut().filter(|(l, _)| l.0 == device) {
             if let State::Waiting { until } = &mut one.state {
                 *until = now;
-                one.tries = 0;
+                one.backoff.reset();
             }
         }
     }
@@ -111,7 +111,7 @@ impl Links {
         let one = self.all.entry(link.clone()).or_insert(One {
             state: State::Waiting { until: now },
             number: 0,
-            tries: 0,
+            backoff: backoff(),
         });
         match one.state {
             State::Waiting { until } if until <= now => {

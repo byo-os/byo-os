@@ -33,7 +33,7 @@ fn test() -> Test<impl Fn() -> String> {
     let folder = std::env::temp_dir().join(name);
     std::fs::create_dir_all(&folder).unwrap();
     let env = Env {
-        peers: Peers::new(out.clone()),
+        asker: byo_remote::peers::asker(out.clone()),
         out,
         sender,
         folder: folder.clone(),
@@ -272,9 +272,7 @@ fn devices_are_in_the_list() {
 fn a_device_that_has_to_confirm_this_one() {
     let mut t = test();
     t.views(0);
-    let out = t.news(ours::News::Confirming);
-    assert!(out.contains("Waiting for confirmation…"), "{out}");
-    let why = Why::Linked(byo_peers::Error::Failed("unconfirmed".into()));
+    let why = Why::Linked(byo_peers::Error::Unconfirmed);
     let out = t.news(ours::News::Gone(why));
     assert!(out.contains("“TV” hasn’t confirmed this device."), "{out}");
     assert!(out.contains("Try Again"), "{out}");

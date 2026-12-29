@@ -8,7 +8,6 @@ use byo_peers::Error;
 
 use crate::hosts::Computer;
 use crate::keys::{Files, SHELL, host_of};
-use crate::peers::unconfirmed;
 
 /// Where people often put programs that a shell without a terminal doesn't find. We put the helper into the first one, and it
 /// has to count more than an older one elsewhere. Linked devices say in `BYO_PROGRAMS` where theirs are (`shell.rs`).
@@ -272,8 +271,10 @@ pub enum Why {
     /// Someone doesn't allow it there.
     Denied,
     Unanswered,
-    /// It doesn't know yet that this device is really ours. The passphrase for remote access would do if this is true.
-    Unconfirmed(bool),
+    /// It doesn't know yet that this device is really ours.
+    Unconfirmed,
+    /// Someone has said that it is lost, so it gets nothing.
+    ReportedLost,
     Locked,
     /// It is a linked device without this service.
     NoService,
@@ -288,12 +289,11 @@ pub enum Why {
 
 impl From<&Error> for Why {
     fn from(error: &Error) -> Self {
-        if let Some(has_passphrase) = unconfirmed(error) {
-            return Self::Unconfirmed(has_passphrase);
-        }
         match error {
             Error::Denied | Error::NotAllowed => Self::Denied,
             Error::Unanswered => Self::Unanswered,
+            Error::Unconfirmed => Self::Unconfirmed,
+            Error::ReportedLost => Self::ReportedLost,
             Error::Unknown => Self::NoService,
             Error::Locked => Self::Locked,
             Error::Offline | Error::Asleep => Self::Away,
@@ -363,13 +363,8 @@ impl Why {
                 "“{name}” doesn’t allow this. You can change that there, in Devices, with “Terminal, Apps and Files”."
             ),
             Self::Unanswered => format!("Nobody answered on “{name}”"),
-            Self::Unconfirmed(true) => format!(
-                "“{name}” hasn’t confirmed this device. Try again and enter the passphrase for remote access, or confirm \
-                 this device in Devices on “{name}”."
-            ),
-            Self::Unconfirmed(false) => format!(
-                "“{name}” hasn’t confirmed this device. Confirm it in Devices on “{name}”, then try again."
-            ),
+            Self::Unconfirmed => Error::Unconfirmed.text(name),
+            Self::ReportedLost => Error::ReportedLost.text(name),
             Self::Locked => format!("“{name}” is locked"),
             Self::NoService => format!("Remote Apps isn’t available on “{name}”"),
             Self::NoServer => format!(
@@ -390,6 +385,25 @@ mod tests {
     fn words(command: &Command) -> Vec<String> {
         let words = command.get_args().map(|a| a.to_string_lossy().into_owned());
         words.collect()
+    }
+
+    #[test]
+    fn nobody_is_asked_again_and_again() {
+        for error in [
+            Error::Denied,
+            Error::Unanswered,
+            Error::Unconfirmed,
+            Error::ReportedLost,
+            Error::Locked,
+            Error::Unknown,
+        ] {
+            assert!(!Why::from(&error).can_pass(), "{error}");
+        }
+        for error in [Error::Offline, Error::Lost, Error::NotReady] {
+            assert!(Why::from(&error).can_pass(), "{error}");
+        }
+        let text = Why::Unconfirmed.text("Laptop", "");
+        assert!(text.contains("in Devices on “Laptop”"), "{text}");
     }
 
     #[test]

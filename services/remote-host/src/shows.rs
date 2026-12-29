@@ -41,17 +41,19 @@ struct Show {
     attempt: u64,
     viewer: Option<u64>,
     stage: Stage,
+    /// Since when it is shown
+    since: Option<Instant>,
     lost: Option<Instant>,
     backoff: Backoff,
 }
 
 impl Show {
-    fn call(&mut self, device: &str, attempt: u64) -> Call {
+    fn call(&mut self, device: &str, attempt: u64, pause: Duration) -> Call {
         self.attempt = attempt;
         Call {
             device: device.to_owned(),
             attempt,
-            pause: self.backoff.next_pause(),
+            pause,
             is_extra: self.is_extra,
         }
     }
@@ -84,10 +86,11 @@ impl Shows {
             attempt,
             viewer: None,
             stage: Stage::Connecting,
+            since: None,
             lost: None,
             backoff: Backoff::new(),
         };
-        let call = show.call(device, attempt);
+        let call = show.call(device, attempt, Duration::ZERO);
         self.0.insert(device.to_owned(), show);
         call
     }
@@ -108,11 +111,10 @@ impl Shows {
     }
 
     /// The device shows it as this viewer. Returns the object with the pictures, if it is still wanted.
-    pub fn began(&mut self, device: &str, viewer: u64) -> Option<String> {
+    pub fn began(&mut self, device: &str, viewer: u64, now: Instant) -> Option<String> {
         let show = self.0.get_mut(device).filter(|s| s.viewer.is_none())?;
         show.viewer = Some(viewer);
-        (show.stage, show.lost) = (Stage::Shown, None);
-        show.backoff.connected();
+        (show.stage, show.since, show.lost) = (Stage::Shown, Some(now), None);
         Some(show.source.clone())
     }
 
@@ -144,7 +146,10 @@ impl Shows {
         // If it was never there, whoever waits for it wants to know at once.
         let lost = show.lost?;
         let is_over = now.saturating_duration_since(lost) > PATIENCE;
-        (why.can_pass() && !is_over).then(|| show.call(device, attempt))
+        (why.can_pass() && !is_over).then(|| {
+            let pause = show.backoff.ended(Duration::ZERO);
+            show.call(device, attempt, pause)
+        })
     }
 
     /// It was shown, and isn't any more.
@@ -154,7 +159,12 @@ impl Shows {
         show.stage = Stage::Lost;
         let since = *show.lost.get_or_insert(now);
         let is_over = now.saturating_duration_since(since) > PATIENCE;
-        (!is_over).then(|| show.call(device, attempt))
+        let shown = show.since.take();
+        let lasted = shown.map_or(Duration::ZERO, |s| now.saturating_duration_since(s));
+        (!is_over).then(|| {
+            let pause = show.backoff.ended(lasted);
+            show.call(device, attempt, pause)
+        })
     }
 
     pub fn end(&mut self, device: &str) -> Option<Ended> {
@@ -201,9 +211,9 @@ mod tests {
         shows.asking(1);
         assert_eq!(shows.stages().next(), Some(("tv", Stage::Asking)));
         assert_eq!(shows.device_of(1).as_deref(), Some("tv"));
-        assert_eq!(shows.began("tv", 5).as_deref(), Some("extra-1"));
+        assert_eq!(shows.began("tv", 5, now).as_deref(), Some("extra-1"));
         // Only one can show it.
-        assert!(shows.began("tv", 6).is_none() && shows.device_of(1).is_none());
+        assert!(shows.began("tv", 6, now).is_none() && shows.device_of(1).is_none());
         assert_eq!(shows.resize("tv", SIZE), Next::Make);
         assert_eq!(shows.resize("tv", SIZE), Next::Nothing);
 
@@ -211,7 +221,7 @@ mod tests {
         assert_eq!(shows.stages().next(), Some(("tv", Stage::Lost)));
         assert!(shows.failed("tv", &Error::Offline, 3, now).is_some());
         assert!(shows.device_of(2).is_none(), "that one is over");
-        assert!(shows.began("tv", 7).is_some());
+        assert!(shows.began("tv", 7, now).is_some());
         // The screen is still there.
         assert_eq!(shows.resize("tv", SIZE), Next::Nothing);
         let other = Size { width: 900, ..SIZE };
@@ -225,7 +235,7 @@ mod tests {
         assert_eq!(shows.words(), ("tv".into(), String::new()));
         // It was never there.
         assert!(shows.failed("tv", &Error::Offline, 2, now).is_none());
-        shows.began("tv", 5);
+        shows.began("tv", 5, now);
         assert_eq!(shows.resize("tv", SIZE), Next::Nothing);
         shows.lost("tv", 3, now);
         assert!(shows.failed("tv", &Error::Denied, 4, now).is_none());

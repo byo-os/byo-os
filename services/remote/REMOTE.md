@@ -75,7 +75,7 @@ There is no password, no address, and no question about a host key: `byo-devices
 keys over a stream of it, with the service `shell-keys` (`keys.rs`). `ssh` then accepts only that key (`StrictHostKeyChecking=yes`, with a file for each device), and reads nothing
 of `~/.ssh/config`.
 
-**Confirming.** A device that hasn't been confirmed gets nothing. While someone is asked, here for the passphrase or there, the `note` is “Waiting for confirmation…”, for as long as
+**Confirming.** A device that hasn't been confirmed gets nothing. While someone is asked there, the `note` is “Waiting for confirmation…”, for as long as
 `byo-devices` lets them. If it isn't confirmed, it says so and what to do, and doesn't ask again by itself. The key only goes over a stream with the feature `shell`, so the other
 device neither gets nor saves it before that.
 
@@ -88,12 +88,12 @@ device neither gets nor saves it before that.
   an `sshd` without a new grant. Keys of devices that aren't linked any more are deleted within two minutes.
 - Whoever signs in gets `XDG_RUNTIME_DIR`, the address of D-Bus and `XDG_DATA_DIRS` of the session, and in `BYO_PROGRAMS` the folder with our programs, where the helper is found.
 - `sshd -t` tests the config before the first key is given out. Without `sshd`, the other side hears `no-sshd` and explains what to install.
-- 8 connections for each device, 32 in all. A device of someone else shows a notification while it is signed in.
+- 8 connections for each device, 32 in all, of which the last 8 are only for one's own (`Limits` of `byo_peers`). A device of someone else shows a notification while it is signed in.
 
 What others may do can't be limited to certain apps: nearly every app has a dialog that shows all files, so that would only look safe. Whoever may use `shell` can do all that one
 can do oneself.
 
-`peers.rs` is the only file that knows how streams are asked for. `byo-remote-host` and `byo-remote-desktop` use it, too, and `screens.rs` has what those two say to each other.
+Streams are asked for and taken with the `Asker` of `byo_peers`, which `peers.rs` makes. `byo-remote-host` and `byo-remote-desktop` use it, too, and `screens.rs` has what those two say to each other.
 
 ### In any terminal
 

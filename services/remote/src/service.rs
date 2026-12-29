@@ -14,9 +14,10 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_peers::Backoff;
 use byo_remote_helper::{encode, is_token};
 
-use crate::connection::{Change, Connection, Helper, Line, pause};
+use crate::connection::{Change, Connection, Helper, Line, backoff};
 use crate::entries::{self, App, Entries};
 use crate::hosts::{self, Added, Computer, Device, Store};
 use crate::install::{Agreed, Outcome};
@@ -115,7 +116,9 @@ struct Host {
     latency: Option<u32>,
     helper: Helper,
     note: String,
-    tries: u32,
+    backoff: Backoff,
+    /// Since when it is connected
+    since: Option<Instant>,
     next_try: Option<Instant>,
     /// It is a linked device that isn't there. Once it is, there is another attempt.
     is_waiting: bool,
@@ -372,7 +375,8 @@ impl Service {
                         latency: None,
                         helper: Helper::Unknown,
                         note: String::new(),
-                        tries: 0,
+                        backoff: backoff(),
+                        since: None,
                         next_try: None,
                         is_waiting: false,
                         is_silent: false,
@@ -551,6 +555,7 @@ impl Service {
         host.is_waiting = false;
         host.attempt = self.attempts;
         host.by_hand = by_hand;
+        host.since = None;
         host.next_try = None;
         host.note.clear();
         if host.state != State::Lost {
@@ -588,7 +593,7 @@ impl Service {
         match change {
             Change::Up(line) => {
                 host.state = State::Connected;
-                host.tries = 0;
+                host.since = Some(now);
                 host.latency = None;
                 host.is_silent = false;
                 host.note.clear();
@@ -640,6 +645,8 @@ impl Service {
             Change::Apps(helper) => host.helper = helper,
             Change::Down(why) => {
                 let was_there = matches!(host.state, State::Connected | State::Lost);
+                let lasted = host.since.take();
+                let lasted = lasted.map_or(Duration::ZERO, |s| now.saturating_duration_since(s));
                 host.connection = None;
                 host.attempt = 0;
                 host.line = None;
@@ -664,10 +671,9 @@ impl Service {
                 };
                 if was_there && why.can_pass() && is_away {
                     host.is_waiting = true;
-                    host.tries = 0;
+                    host.backoff.reset();
                 } else if was_there && why.can_pass() {
-                    host.next_try = Some(now + pause(host.tries));
-                    host.tries += 1;
+                    host.next_try = Some(now + host.backoff.ended(lasted));
                 }
                 self.source.lose(id);
                 let is_waited_for = |s: &Session| s.computer == id && s.state == Shown::Waiting;
@@ -2045,7 +2051,7 @@ mod tests {
         let mut test = Test::new("unconfirmed");
         test.send(LAPTOP);
         test.send("?connect 2 remote:c-laptop");
-        tell(&mut test, "laptop", Change::Down(Why::Unconfirmed(false)));
+        tell(&mut test, "laptop", Change::Down(Why::Unconfirmed));
         test.has(&["state=failed", "“Laptop” hasn’t confirmed this device."]);
         // People aren't asked again unless someone here wants that.
         test.later(1000);

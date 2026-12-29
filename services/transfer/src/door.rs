@@ -1,27 +1,18 @@
 //! The connections to other devices, which `byo-devices` has. All that we need of `byo-peers` is here.
 
-use std::collections::HashMap;
 use std::io::{self, Read, Write};
 use std::os::unix::net::UnixStream;
-use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::mpsc::{Sender, channel};
-use std::sync::{Arc, Mutex, MutexGuard};
-use std::thread;
-use std::time::Duration;
+use std::sync::{Mutex, MutexGuard};
 
-use byo::Prop;
 use byo_kit::out::SharedOut;
-use byo_peers::{Backoff, Class, Pass, Server, pass_props, serve_props};
+use byo_peers::{Class, Limits};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
-pub use byo_peers::{Error, LINK, Peer};
+pub use byo_peers::{Asker, Error, LINK, Peer};
 
 /// Longer messages aren't read. Lists come in parts, so none of ours is longer.
 pub const LONGEST: usize = 4 * 1024 * 1024;
-
-/// How long our own daemons may take to answer
-const PATIENCE: Duration = Duration::from_secs(20);
 
 pub fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().expect("nobody panics with it")
@@ -52,6 +43,19 @@ impl What {
             Self::Store => ("store", "sync-store", Class::Bulk),
         }
     }
+
+    /// How many streams of it others can have here
+    fn limits(self) -> Limits {
+        let (each, all) = match self {
+            // One for each offer, also while it waits, and up to four for its files
+            Self::Offers | Self::Files => (48, 192),
+            // Two for as long as a device is connected. Those that were cut off may still be there for a while.
+            Self::Shares => (16, 256),
+            Self::Sync => (16, 256),
+            Self::Store => (16, 128),
+        };
+        Limits { each, all }
+    }
 }
 
 /// Opens streams to other devices. This can take long.
@@ -59,89 +63,28 @@ pub trait Dial: Send + Sync {
     fn open(&self, device: &str, what: What) -> Result<UnixStream, Error>;
 }
 
-/// What is asked of our own daemons by threads that wait for the answer
-pub struct Doors {
-    out: SharedOut,
-    next: AtomicU64,
-    waiting: Mutex<HashMap<u64, Sender<Vec<Prop>>>>,
+/// Asks our own daemons, in threads.
+pub fn asker(out: SharedOut) -> Asker {
+    Asker::new(move |kind, seq, to, props| out.batch(|em| em.request(kind, seq, to, props)))
 }
 
-impl Doors {
-    pub fn new(out: SharedOut) -> Self {
-        Self {
-            out,
-            next: AtomicU64::new(1),
-            waiting: Mutex::default(),
-        }
-    }
-
-    /// Ask, and wait for the answer. Never call this from the main loop, which has to pass it on.
-    pub fn ask(&self, kind: &str, to: &str, props: &[Prop]) -> Result<Vec<Prop>, Error> {
-        let seq = self.next.fetch_add(1, Ordering::Relaxed);
-        let (sender, answer) = channel();
-        lock(&self.waiting).insert(seq, sender);
-        self.out.batch(|em| em.request(kind, seq, to, props));
-        let answer = answer.recv_timeout(PATIENCE);
-        lock(&self.waiting).remove(&seq);
-        answer.map_err(|_| Error::NotReady)
-    }
-
-    /// Ask for something without caring for the answer.
-    pub fn say(&self, kind: &str, to: &str, props: &[Prop]) {
-        let seq = self.next.fetch_add(1, Ordering::Relaxed);
-        self.out.batch(|em| em.request(kind, seq, to, props));
-    }
-
-    /// An answer has come, in the main loop.
-    pub fn answer(&self, seq: u64, props: Vec<Prop>) {
-        if let Some(sender) = lock(&self.waiting).remove(&seq) {
-            let _ = sender.send(props);
-        }
-    }
-}
-
-impl Dial for Doors {
+impl Dial for Asker {
     fn open(&self, device: &str, what: What) -> Result<UnixStream, Error> {
         let (feature, service, class) = what.names();
-        let props = self.ask("pass", LINK, &pass_props(device, feature, service))?;
-        let stream = Pass::parse(&props)?.class(class).open()?;
+        let stream = self.pass(device, feature, service)?.class(class).open()?;
         Ok(stream.into_socket())
     }
 }
 
-/// Take the streams of others of this kind, for as long as we run. Each has a thread.
-pub fn serve(
-    doors: Arc<Doors>,
-    what: What,
-    handle: impl Fn(Peer, UnixStream) + Send + Sync + 'static,
-) {
-    let handle = Arc::new(handle);
+/// Take the streams of others of this kind, for as long as we run. Each has a thread, which `handle` has to use until its stream
+/// is over.
+pub fn serve(asker: &Asker, what: What, handle: impl Fn(Peer, UnixStream) + Send + Sync + 'static) {
     let (feature, service, _) = what.names();
-    thread::spawn(move || {
-        let mut backoff = Backoff::new();
-        loop {
-            let props = doors.ask("serve", LINK, &serve_props(service, &[feature]));
-            match props.and_then(|p| Server::parse(&p)) {
-                Ok(mut server) => {
-                    backoff.connected();
-                    while let Some(incoming) = server.next_stream() {
-                        let peer = incoming.peer().clone();
-                        // This is what was allowed, whatever the service is called.
-                        if peer.feature != feature {
-                            incoming.refuse(Error::Denied);
-                            continue;
-                        }
-                        let Ok(stream) = incoming.accept() else {
-                            continue;
-                        };
-                        let handle = handle.clone();
-                        thread::spawn(move || handle(peer, stream.into_socket()));
-                    }
-                }
-                Err(e) => tracing::debug!("no streams for {service}: {e}"),
-            }
-            // It has to try again also if nobody has set up devices yet.
-            thread::sleep(backoff.next_pause().max(Duration::from_secs(1)));
+    asker.serve(service, &[feature], what.limits(), move |incoming| {
+        let peer = incoming.peer().clone();
+        match incoming.accept() {
+            Ok(stream) => handle(peer, stream.into_socket()),
+            Err(e) => tracing::debug!("{} is gone already: {e}", peer.device),
         }
     });
 }
@@ -185,6 +128,12 @@ pub fn key_of(parts: &[&str]) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::sync::Arc;
+    use std::thread;
+    use std::time::{Duration, Instant};
+
+    use byo_peers::testing::{Daemon, own_peer};
+
     use super::*;
 
     #[test]
@@ -203,19 +152,34 @@ mod tests {
     }
 
     #[test]
-    fn answers_find_who_asked() {
-        let (out, take) = byo_kit::out::test_out();
-        let doors = Arc::new(Doors::new(out));
-        let asking = {
-            let doors = doors.clone();
-            thread::spawn(move || doors.ask("pass", LINK, &[]))
-        };
-        while !take().contains("?pass 1 devices:link") {
-            thread::sleep(Duration::from_millis(5));
+    fn a_stream_only_gets_to_what_it_is_for() {
+        let daemon = Arc::new(Daemon::new());
+        let asker = daemon.asker(own_peer("Laptop"));
+        for what in [What::Offers, What::Shares, What::Sync, What::Store] {
+            serve(&asker, what, move |peer, mut stream| {
+                write(&mut stream, &(peer.name, peer.feature)).unwrap();
+            });
         }
-        doors.answer(7, Vec::new());
-        doors.answer(1, vec![Prop::val("error", "offline")]);
-        let props = asking.join().unwrap().unwrap();
-        assert_eq!(Pass::parse(&props).unwrap_err(), Error::Offline);
+        for (what, feature) in [
+            (What::Offers, "send"),
+            (What::Files, "send"),
+            (What::Shares, "shares"),
+            (What::Sync, "sync"),
+            (What::Store, "store"),
+        ] {
+            let end = Instant::now() + Duration::from_secs(10);
+            // Nobody may be there yet.
+            let mut stream = loop {
+                match Dial::open(&asker, "abc", what) {
+                    Ok(stream) => break stream,
+                    Err(e) => assert!(e == Error::Unknown && Instant::now() < end, "{e}"),
+                }
+                thread::sleep(Duration::from_millis(10));
+            };
+            let said: (String, String) = read(&mut stream).unwrap();
+            assert_eq!(said, ("Laptop".into(), feature.into()));
+        }
+        let wrong = asker.pass("abc", "send", "folder").unwrap().open();
+        assert_eq!(wrong.unwrap_err(), Error::Denied);
     }
 }

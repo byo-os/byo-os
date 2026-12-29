@@ -6,7 +6,7 @@ use std::os::unix::net::UnixStream;
 use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::out::SharedOut;
@@ -142,19 +142,20 @@ impl Link {
                     thread::sleep(Duration::from_secs(1));
                     continue;
                 }
-                thread::sleep(backoff.next_pause());
                 let answer = link.ask("serve", &serve_props(SERVICE, &[FEATURE]));
                 let mut server = match answer.and_then(|props| Server::parse(&props)) {
                     Ok(server) => server,
                     Err(e) => {
                         tracing::debug!("storage can't be offered to other devices: {e}");
+                        thread::sleep(backoff.ended(Duration::ZERO));
                         continue;
                     }
                 };
-                backoff.connected();
+                let began = Instant::now();
                 while let Some(incoming) = server.next_stream() {
                     f(incoming);
                 }
+                thread::sleep(backoff.ended(began.elapsed()));
             }
         });
     }
@@ -163,7 +164,6 @@ impl Link {
 #[cfg(test)]
 pub mod tests {
     use std::io::{Read as _, Write as _};
-    use std::time::Instant;
 
     use byo::ResponseKind;
     use byo_kit::out::test_out;

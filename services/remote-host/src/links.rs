@@ -9,8 +9,8 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::out::clean;
-use byo_peers::{Class, Error, Incoming, Peer};
-use byo_remote::peers::{Peers, is_device};
+use byo_peers::{Asker, Class, Error, Incoming, Limits, Peer};
+use byo_remote::peers::is_device;
 use byo_remote::screens::{CONTROL, DISPLAY, PLAY, SCREEN, is_token};
 use byo_remote_frames::messages::greet;
 use serde_json::json;
@@ -23,6 +23,9 @@ const REACHING: Duration = Duration::from_secs(20);
 
 /// How long our app may take to start
 const STARTING: Duration = Duration::from_secs(30);
+
+/// How many streams can arrive at once. The agent has limits of its own for those that stay.
+const ARRIVING: Limits = Limits { each: 4, all: 16 };
 
 /// Who has opened a stream
 #[derive(Debug, Clone, PartialEq)]
@@ -61,23 +64,23 @@ pub struct Call {
 
 pub type Caller = Box<dyn Fn(Call)>;
 
-pub fn caller(peers: Peers, inputs: Sender<Input>) -> Caller {
+pub fn caller(asker: Asker, inputs: Sender<Input>) -> Caller {
     Box::new(move |call| {
-        let (peers, inputs) = (peers.clone(), inputs.clone());
+        let (asker, inputs) = (asker.clone(), inputs.clone());
         thread::spawn(move || {
             thread::sleep(call.pause);
-            let result = reach(&peers, &call, &inputs);
+            let result = reach(&asker, &call, &inputs);
             let _ = inputs.send(Input::Called(call.attempt, result));
         });
     })
 }
 
-fn reach(peers: &Peers, call: &Call, inputs: &Sender<Input>) -> Result<UnixStream, Error> {
+fn reach(asker: &Asker, call: &Call, inputs: &Sender<Input>) -> Result<UnixStream, Error> {
     let mode = if call.is_extra { "extend" } else { "mirror" };
-    // Someone may have to confirm this device first, or allow it there.
+    // Someone may have to allow it there.
     let asking = || drop(inputs.send(Input::Asking(call.attempt)));
-    let mut stream = peers
-        .pass(&call.device, PLAY, DISPLAY, asking)?
+    let mut stream = asker
+        .pass(&call.device, PLAY, DISPLAY)?
         .class(Class::Live)
         .args(json!({ "mode": mode }))
         .wait(REACHING)
@@ -87,14 +90,10 @@ fn reach(peers: &Peers, call: &Call, inputs: &Sender<Input>) -> Result<UnixStrea
 }
 
 /// Offer both services. `byo-devices` has asked people already, as far as they want that.
-pub fn serve(peers: &Peers, inputs: &Sender<Input>) {
+pub fn serve(asker: &Asker, inputs: &Sender<Input>) {
     let screens = inputs.clone();
-    peers.serve(SCREEN, &[SCREEN, CONTROL], move |incoming| {
-        let is_control = match incoming.peer().feature.as_str() {
-            SCREEN => false,
-            CONTROL => true,
-            _ => return incoming.refuse(Error::Denied),
-        };
+    asker.serve(SCREEN, &[SCREEN, CONTROL], ARRIVING, move |incoming| {
+        let is_control = incoming.peer().feature == CONTROL;
         let token = incoming.args()["token"].as_str().filter(|t| is_token(t));
         let Some(token) = token.map(str::to_owned) else {
             return incoming.refuse(Error::Unknown);
@@ -108,10 +107,7 @@ pub fn serve(peers: &Peers, inputs: &Sender<Input>) {
         });
     });
     let displays = inputs.clone();
-    peers.serve(DISPLAY, &[PLAY], move |incoming| {
-        if incoming.peer().feature != PLAY {
-            return incoming.refuse(Error::Denied);
-        }
+    asker.serve(DISPLAY, &[PLAY], ARRIVING, move |incoming| {
         let is_extra = match incoming.args()["mode"].as_str() {
             Some("mirror") => false,
             Some("extend") => true,

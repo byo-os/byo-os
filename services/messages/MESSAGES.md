@@ -95,7 +95,7 @@ in yet, it says `later`, and they try again. Letters like this are held for 7 da
 **Sending** (`door.rs`). There is a copy for each device of everyone, and for each other own device, which stays in the outbox until that device has confirmed
 it. If the device is there, it goes over a stream of the service `chat`, otherwise as a letter to its mailbox, with `?post` of
 `byo-devices`. There it is a `mail-item` until it was read. Whoever gets a letter confirms it, too. When a device comes
-back before that, it gets the message again directly, which does no harm, as everyone knows events by their IDs. After 30 days, a copy has failed.
+back before that, it gets the message again directly, which does no harm, as everyone knows events by their IDs. A device that was reported as lost gets nothing, not even letters, until it is found. After 30 days, a copy has failed.
 
 **Own devices** also ask each other for everything that is new since the last time, 200 events at once, and go on where they were cut off. This is how a new
 device gets what was there before. It is only for own devices that someone has confirmed.

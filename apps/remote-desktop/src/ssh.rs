@@ -7,7 +7,6 @@ use std::process::{ChildStderr, Command, Stdio};
 use std::sync::{Arc, Mutex};
 
 use byo_peers::Error;
-use byo_remote::peers::text_of;
 
 use crate::ask;
 use crate::computers::Computer;
@@ -261,7 +260,7 @@ impl Why {
             Self::NotTrusted => format!("The identity of “{name}” wasn’t confirmed"),
             Self::Rejected => format!("“{name}” rejected the user name, password or key"),
             Self::Vnc(why) | Self::Said(why, _) => why.clone(),
-            Self::Linked(e) => text_of(e, name),
+            Self::Linked(e) => e.text(name),
             Self::Other => format!("Can’t connect to “{name}”"),
         }
     }

@@ -28,7 +28,7 @@ If someone else’s device only lets you look, choose *Connection > Request Cont
 
 ## If a device hasn’t confirmed this one
 
-New devices can’t view or control others until they’re confirmed. Enter the passphrase for remote access when you’re asked, or confirm this device in Devices on the other one. Then choose *Try Again*.
+New devices can’t view or control others until they’re confirmed. Confirm this device in Devices on the other one. Then choose *Try Again*.
 
 ## Choose a screen
 

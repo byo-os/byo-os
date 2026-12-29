@@ -2,14 +2,13 @@
 //! nothing listens in the network, and nobody needs to be an administrator. `byo-devices` has already checked who is there and
 //! whether that is allowed. The key is a second lock: it is only good for the device that has told us it.
 
-use std::collections::HashMap;
 use std::io;
 use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
 use byo_kit::{component, files, folders, programs};
@@ -23,10 +22,8 @@ use crate::keys::{self, Welcome, is_key, is_user};
 use crate::peers::is_device;
 use crate::ssh::for_option;
 
-/// So many keys of devices are kept, and so many connections can be there at once.
+/// So many keys of devices are kept.
 const MOST_KEYS: usize = 64;
-const MOST: usize = 32;
-const MOST_EACH: usize = 8;
 
 /// How long it counts that `sshd` works, or that it doesn't
 const GOOD: Duration = Duration::from_secs(600);
@@ -63,7 +60,6 @@ pub struct Shell {
     user: String,
     known: Mutex<Vec<Known>>,
     tested: Mutex<Option<(Instant, Option<Fault>)>>,
-    places: Arc<Mutex<HashMap<String, usize>>>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -200,7 +196,6 @@ impl Shell {
             user: own_name()?,
             known: Mutex::new(known),
             tested: Mutex::default(),
-            places: Arc::default(),
         })
     }
 
@@ -327,48 +322,16 @@ impl Shell {
         Some(known.key.clone())
     }
 
-    /// Room for one more connection of a device, if there is any
-    pub fn place(self: &Arc<Self>, device: &str) -> Option<Place> {
-        let mut places = lock(&self.places);
-        let its = places.get(device).copied().unwrap_or_default();
-        if its >= MOST_EACH || places.values().sum::<usize>() >= MOST {
-            return None;
-        }
-        places.insert(device.to_owned(), its + 1);
-        Some(Place {
-            shell: self.clone(),
-            device: device.to_owned(),
-        })
-    }
-}
-
-/// One connection. Dropping it makes room for another one.
-pub struct Place {
-    shell: Arc<Shell>,
-    device: String,
-}
-
-impl Drop for Place {
-    fn drop(&mut self) {
-        let mut places = lock(&self.shell.places);
-        match places.get_mut(&self.device) {
-            Some(count) if *count > 1 => *count -= 1,
-            _ => drop(places.remove(&self.device)),
-        }
-    }
-}
-
-impl Place {
     /// Have `sshd` answer until the stream ends, also if that is because someone has taken back what they allowed.
-    pub fn run(self, stream: Stream) -> io::Result<()> {
+    pub fn run(&self, stream: Stream) -> io::Result<()> {
         let peer = stream.peer().clone();
         let socket = stream.into_socket();
         let program = sshd().ok_or(io::ErrorKind::NotFound)?;
         // Without a key, it says no, which `ssh` understands.
-        let key = self.shell.key_of(&peer.device);
+        let key = self.key_of(&peer.device);
         let keys = key.map_or_else(String::new, |key| authorized(&key));
-        let folder = Folder::new(&self.shell.running)?;
-        let config = self.shell.write_config(&folder, &keys)?;
+        let folder = Folder::new(&self.running)?;
+        let config = self.write_config(&folder, &keys)?;
         let log = folder.0.join("log");
         let mut child = {
             let (input, output) = (socket.try_clone()?, socket.try_clone()?);
@@ -442,6 +405,7 @@ mod tests {
     use crate::keys::tests::key;
     use byo_peers::testing::{Way, own_peer, pair};
     use std::io::{Read, Write};
+    use std::sync::Arc;
 
     #[test]
     fn what_sshd_is_told() {
@@ -527,19 +491,6 @@ mod tests {
     }
 
     #[test]
-    fn there_is_only_so_much_room() {
-        let (shell, home) = shell("room");
-        let mut all: Vec<Place> = (0..MOST_EACH).map(|_| shell.place("a").unwrap()).collect();
-        assert!(shell.place("a").is_none());
-        assert!(shell.place("b").is_some());
-        all.pop();
-        all.push(shell.place("a").unwrap());
-        drop(all);
-        assert!(lock(&shell.places).is_empty());
-        std::fs::remove_dir_all(home).unwrap();
-    }
-
-    #[test]
     fn someone_who_is_gone() {
         let (a, b) = UnixStream::pair().unwrap();
         assert!(!is_gone(&a));
@@ -614,8 +565,8 @@ mod tests {
         let run = |identity: &Path| {
             // The side that serves sees `Here`.
             let (here, there, cable) = pair(&Way::default());
-            let place = shell.place(&there.peer().device).unwrap();
-            let served = std::thread::spawn(move || place.run(there));
+            let serving = shell.clone();
+            let served = std::thread::spawn(move || serving.run(there));
             let proxy = join(&home, here);
             (
                 ssh(&shell, &home, &proxy, identity, "echo $((6*7)); cat"),

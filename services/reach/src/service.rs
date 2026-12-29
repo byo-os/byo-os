@@ -363,7 +363,7 @@ impl Service {
             News::Open(stream, _, link) => {
                 let about = self.about.clone();
                 match self.arm(stream) {
-                    Some(arm) => arm.open(link, about),
+                    Some(arm) => arm.open(link, about, now),
                     None => self.sounds.open(stream, link, with!(self, page, now)),
                 }
             }

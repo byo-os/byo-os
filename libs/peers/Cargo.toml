@@ -8,3 +8,4 @@ license.workspace = true
 byo.workspace = true
 serde.workspace = true
 serde_json = "1"
+tracing.workspace = true

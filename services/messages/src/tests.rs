@@ -9,7 +9,7 @@ use byo_kit::out::test_out;
 
 use crate::core::{Core, Sender, State};
 use crate::desk::{Desk, Input};
-use crate::door::{Doors, Job, Trip};
+use crate::door::{self, Job, Trip};
 use crate::files::Files;
 use crate::people::{Device, Group, Person, Roster};
 use crate::store::{Message, Part, Store};
@@ -1004,7 +1004,7 @@ impl Office {
         let desk = Desk::new(
             out.clone(),
             Core::new(Store::in_memory().unwrap()),
-            Arc::new(Doors::new(out)),
+            door::asker(out),
             Box::new(files.clone()),
             (
                 Box::new(start),
@@ -1191,6 +1191,20 @@ fn a_device_that_was_there() {
     // Once it is there again, it doesn't have to wait for its mailbox.
     office.send("@linked-device devices:dben1 state=offline");
     office.send("@linked-device devices:dben1 state=online");
+    let job = office.job("dben1").unwrap();
+    assert!(!job.is_letter && job.packet.events.len() == 1);
+}
+
+#[test]
+fn a_device_that_was_reported_as_lost() {
+    let mut office = Office::new();
+    office.send("?write 1 messages:all conversation=p-aben text=Hi");
+    let job = office.job("dben1").unwrap();
+    office.done("dben1", job, Trip::Failed(byo_peers::Error::ReportedLost));
+    // There is no letter to it, either.
+    assert!(office.job("dben1").is_none());
+    office.now += MINUTE;
+    office.turn();
     let job = office.job("dben1").unwrap();
     assert!(!job.is_letter && job.packet.events.len() == 1);
 }

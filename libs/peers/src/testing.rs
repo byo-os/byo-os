@@ -19,16 +19,17 @@ use std::os::unix::fs::DirBuilderExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, Ordering};
-use std::sync::mpsc::sync_channel;
+use std::sync::mpsc::{channel, sync_channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use byo::Prop;
+use byo::{Command, Prop, ResponseKind};
 
+use crate::asker::Asker;
 use crate::error::Error;
 use crate::framed::{DATAGRAM, INFO, Info, Splitter, encode};
-use crate::pass::Pass;
+use crate::pass::{Pass, get};
 use crate::server::Server;
 use crate::stream::Stream;
 use crate::wire::{Answer, Hello, LONGEST, Offer, Peer, Refusal, read_message, write_message};
@@ -266,6 +267,42 @@ impl Daemon {
 
     pub fn open(&self, service: &str, from: &Peer) -> Result<Stream, Error> {
         Pass::parse(&self.pass(service, from))?.open()
+    }
+
+    /// An [`Asker`] whose `?pass` and `?serve` are answered here. `from` is who opens streams with it, always with the feature that
+    /// it has asked for. All else is `unhandled`.
+    pub fn asker(self: &Arc<Self>, from: Peer) -> Asker {
+        let (sender, asked) = channel::<(String, u64, Vec<Prop>)>();
+        let asker = Asker::new(move |kind, seq, _, props| {
+            let _ = sender.send((kind.to_owned(), seq, props.to_vec()));
+        });
+        let (daemon, heard) = (Arc::downgrade(self), asker.clone());
+        thread::spawn(move || {
+            for (kind, seq, props) in asked {
+                let Some(daemon) = daemon.upgrade() else {
+                    return;
+                };
+                let of = |name| get(&props, name).unwrap_or_default();
+                let props = match &*kind {
+                    "serve" => daemon.serve(of("service")),
+                    "pass" => {
+                        let peer = Peer {
+                            feature: of("feature").into(),
+                            ..from.clone()
+                        };
+                        daemon.pass(of("service"), &peer)
+                    }
+                    _ => vec![Prop::val("error", "unhandled")],
+                };
+                heard.hear(&Command::Response {
+                    kind: ResponseKind::from_wire(kind),
+                    seq,
+                    props,
+                    body: None,
+                });
+            }
+        });
+        asker
     }
 
     /// For all streams from now on

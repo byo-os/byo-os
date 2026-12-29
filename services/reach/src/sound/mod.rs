@@ -7,12 +7,14 @@ mod jitter;
 pub mod run;
 
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
 
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_peers::Backoff;
 
 use crate::messages::{Codec, Tune, encode};
 use crate::outside::With;
@@ -32,8 +34,8 @@ const SILENT: u64 = 2000;
 const GONE: u64 = 30_000;
 /// How long someone has to answer whether their microphone may be used
 const ANSWERING: u64 = 60_000;
-/// Waiting between two tries
-const PAUSES: [u64; 5] = [0, 1000, 2000, 5000, 10_000];
+/// Seconds between two tries
+const PAUSES: [u64; 5] = [0, 1, 2, 5, 10];
 /// If the way takes so long, more has to be kept ready.
 const FAR: f64 = 50.0;
 
@@ -104,7 +106,9 @@ struct Tunnel {
     heard: u64,
     told: u64,
     lost: Option<u64>,
-    tries: usize,
+    backoff: Backoff,
+    /// Since when it works
+    since: Option<u64>,
     again: Option<u64>,
     until: Option<u64>,
     /// What we have paused, as nobody would have heard it
@@ -131,7 +135,8 @@ impl Tunnel {
             heard: now,
             told: now,
             lost: None,
-            tries: 0,
+            backoff: Backoff::with(&PAUSES),
+            since: None,
             again: None,
             until: None,
             paused: Vec::new(),
@@ -465,7 +470,7 @@ impl Sounds {
         let tunnel = &mut self.all[at];
         tunnel.state = State::On;
         tunnel.lost = None;
-        tunnel.tries = 0;
+        tunnel.since.get_or_insert(with.now);
         for player in std::mem::take(&mut tunnel.paused) {
             // Not one that has gone, or that someone has started again
             if with.world.is_there(&player) {
@@ -537,9 +542,10 @@ impl Sounds {
             return self.remove(at, Some(why), with.page, with.now);
         }
         tunnel.lose(with);
-        let pause = PAUSES[tunnel.tries.min(PAUSES.len() - 1)];
-        tunnel.tries += 1;
-        tunnel.again = Some(with.now + pause);
+        let since = tunnel.since.take();
+        let lasted = since.map_or(0, |s| with.now.saturating_sub(s));
+        let pause = tunnel.backoff.ended(Duration::from_millis(lasted));
+        tunnel.again = Some(with.now + pause.as_millis() as u64);
     }
 
     // -- People ---------------------------------------------------------------------------------

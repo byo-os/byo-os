@@ -20,6 +20,8 @@ pub enum Error {
     Asleep,
     /// The connection ended before there was an answer.
     Lost,
+    /// Someone has said that the device itself is lost, so nothing is sent to it.
+    ReportedLost,
     /// This program may not use other devices.
     NotAllowed,
     /// `byo-devices` isn't running here, or there is no account yet.
@@ -40,7 +42,8 @@ impl Error {
             Self::Busy => "busy",
             Self::Offline => "offline",
             Self::Asleep => "asleep",
-            Self::Lost => "lost",
+            Self::Lost => "interrupted",
+            Self::ReportedLost => "lost",
             Self::NotAllowed => "not-allowed",
             Self::NotReady => "not-ready",
             Self::Failed(_) => "failed",
@@ -57,7 +60,8 @@ impl Error {
             "busy" => Self::Busy,
             "offline" => Self::Offline,
             "asleep" => Self::Asleep,
-            "lost" => Self::Lost,
+            "interrupted" => Self::Lost,
+            "lost" => Self::ReportedLost,
             "not-allowed" => Self::NotAllowed,
             "not-ready" | "unhandled" => Self::NotReady,
             // Whatever another device writes doesn't belong into the interface.
@@ -73,23 +77,108 @@ impl Error {
         )
     }
 
-    /// For people. `device` is its name, such as “Ana’s laptop”.
+    /// For people. `device` is its name, such as “Ana’s laptop”, or nothing if it isn't known.
     pub fn text(&self, device: &str) -> String {
+        let (who, it): (String, String) = match device {
+            "" => ("The other device".into(), "the other device".into()),
+            name => (format!("“{name}”"), format!("“{name}”")),
+        };
         match self {
-            Self::Denied => format!("“{device}” doesn’t allow this."),
-            Self::Unconfirmed => format!("“{device}” hasn’t confirmed this device."),
-            Self::Unanswered => format!("Nobody answered on “{device}”."),
-            Self::Unknown => format!("“{device}” doesn’t support this."),
-            Self::Locked => format!("“{device}” is locked."),
-            Self::Busy => format!("“{device}” is busy."),
-            Self::Offline => format!("“{device}” is offline."),
-            Self::Asleep => format!("“{device}” is asleep."),
-            Self::Lost => format!("The connection to “{device}” was lost."),
+            Self::Denied => format!("{who} doesn’t allow this."),
+            Self::Unconfirmed => format!(
+                "{who} hasn’t confirmed this device. Confirm it in Devices on {it}, then try again."
+            ),
+            Self::Unanswered => format!("Nobody answered on {it}."),
+            Self::Unknown => format!("{who} doesn’t support this."),
+            Self::Locked => format!("{who} is locked."),
+            Self::Busy => format!("{who} is busy."),
+            Self::Offline => format!("{who} is offline."),
+            Self::Asleep => format!("{who} is asleep."),
+            Self::Lost => format!("The connection to {it} was lost."),
+            Self::ReportedLost => {
+                format!("{who} was reported as lost, so nothing is sent to it.")
+            }
             Self::NotAllowed => "This app isn’t allowed to use other devices.".into(),
             Self::NotReady => "Connected devices aren’t set up on this computer.".into(),
-            Self::Failed(why) => format!("Can’t connect to “{device}”: {why}"),
+            Self::Failed(why) => format!("Can’t connect to {it}: {why}"),
         }
     }
+}
+
+/// What a word of `byo-devices` in `error` means, for people. `device` is the name of the other one, or nothing. `None` if the word
+/// says nothing to them.
+pub fn reason(word: &str, device: &str) -> Option<String> {
+    let simple = match word {
+        "unhandled" => "The service for this isn’t running.",
+        "not-ready" => "This device isn’t ready for this yet. Try again in a moment.",
+        "unknown" | "not-found" => "This is no longer available.",
+        "not-allowed" => "The rules of your family or group don’t allow this.",
+        "expired" => "The code has expired. Create a new one on the other device.",
+        "used" => "This code was used already. Create a new one on the other device.",
+        "wrong" | "wrong-code" => "This code is incorrect. Check it, then try again.",
+        "void" | "too-many" => {
+            "The code was entered incorrectly too many times. Create a new one on the other device."
+        }
+        "wrong-purpose" => {
+            "This code is for something else. Codes for your own devices and for people are different."
+        }
+        "mismatch" => {
+            "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+        }
+        "cancelled" => "This was canceled on the other device.",
+        "known" => "You’re already connected with this device.",
+        "self" => "This code is from this device. Enter it on the other one.",
+        "both" => {
+            "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+        }
+        "neither" => {
+            "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+        }
+        "no-server" => {
+            "Short codes only work in the same network without a server. Use the QR code or its text."
+        }
+        "too-large" => "This is too large to be sent.",
+        "full" => "The server has no more room for this.",
+        "name" => "This name can’t be used. Choose another one.",
+        "taken" => "Someone else has this name. Choose another one.",
+        "invitation" => "This server requires an invitation. Ask the person who runs it.",
+        "no-address" => "Nobody has this address. Check it, then try again.",
+        "address-changed" => {
+            "This address leads to someone else than before. Ask the person whether that is right."
+        }
+        "not-trusted" => "This person hasn’t chosen you as a trusted person.",
+        "no-passphrase" => "Choose a passphrase for remote access first.",
+        "not-administrator" => "The person there isn’t an administrator of that device.",
+        "not-managed" => "This device doesn’t allow you to manage it.",
+        "asked" => "An adult has to allow this first. They have been asked.",
+        "weak" => "This password is too easy to guess. Choose a longer one.",
+        "wrong-password" => "The address or password is incorrect. Check both, then try again.",
+        "no-password" => "This server doesn’t let anyone sign in with a password.",
+        "last-organizer" => "You’re the only organizer. Make someone else an organizer first.",
+        "refused" => "One of your devices has refused this.",
+        "no-app" => "No app can open this.",
+        "version" => {
+            "The other device has a different version of BYO/OS. Update both, then try again."
+        }
+        "" | "failed" => "Something went wrong. Try again.",
+        "timeout" => match device {
+            "" => "The other device isn’t responding.",
+            name => return Some(format!("“{name}” isn’t responding.")),
+        },
+        _ => {
+            let error = Error::of(word);
+            let advice = match &error {
+                Error::Failed(_) => return None,
+                Error::Locked => " Unlock it, then try again.",
+                Error::Busy => " Try again in a moment.",
+                Error::Offline => " Make sure that it is on and connected to a network.",
+                Error::Lost | Error::Unanswered => " Try again.",
+                _ => "",
+            };
+            return Some(error.text(device) + advice);
+        }
+    };
+    Some(simple.to_owned())
 }
 
 impl fmt::Display for Error {
@@ -137,6 +226,7 @@ mod tests {
             Error::Offline,
             Error::Asleep,
             Error::Lost,
+            Error::ReportedLost,
             Error::NotAllowed,
             Error::NotReady,
         ];
@@ -144,5 +234,34 @@ mod tests {
             assert_eq!(Error::of(error.word()), error);
         }
         assert!(matches!(Error::of("\x1b_B"), Error::Failed(_)));
+    }
+
+    #[test]
+    fn a_lost_device_and_a_lost_connection() {
+        assert_eq!(Error::of("lost"), Error::ReportedLost);
+        // It stays so until someone has found it.
+        assert!(!Error::ReportedLost.can_pass() && Error::Lost.can_pass());
+        assert!(
+            Error::ReportedLost
+                .text("Phone")
+                .starts_with("“Phone” was reported as lost")
+        );
+        assert!(Error::Lost.text("Phone").contains("connection to “Phone”"));
+    }
+
+    #[test]
+    fn reasons() {
+        let of = |word| reason(word, "Laptop").unwrap();
+        assert_eq!(
+            of("locked"),
+            "“Laptop” is locked. Unlock it, then try again."
+        );
+        assert!(of("unconfirmed").contains("in Devices on “Laptop”"));
+        assert!(of("weak").contains("password"));
+        assert_eq!(
+            reason("busy", "").unwrap(),
+            "The other device is busy. Try again in a moment."
+        );
+        assert_eq!(reason("\x1b_B", "Laptop"), None);
     }
 }

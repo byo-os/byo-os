@@ -57,9 +57,9 @@ fn main() {
     };
     let (sender, inputs) = mpsc::channel();
     let out = SharedOut::new(io::stdout());
-    let (mut desk, doors) = Desk::with_threads(out, Core::new(store), sender.clone());
+    let (mut desk, asker) = Desk::with_threads(out, Core::new(store), sender.clone());
     desk.start(now());
-    serve(doors, Arc::new(taker(sender.clone())));
+    serve(&asker, Arc::new(taker(sender.clone())));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::End);
