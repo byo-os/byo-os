@@ -132,6 +132,51 @@ fn client_of(id: &str) -> &str {
     id.split_once(':').map_or("", |(client, _)| client)
 }
 
+/// Preserve existing sidebars settings. The historical primary key was
+/// the bare application ID, and secondary keys already used app/name.
+pub(crate) fn scope_name(props: &mut HashMap<String, String>, id: &str, menus: &Menus) {
+    if !props.contains_key("route") {
+        return;
+    } // legacy desktop clients
+    let Some(name) = props.get("name") else {
+        return;
+    };
+    let client = client_of(id);
+    let app = menus
+        .app_id(client)
+        .or_else(|| props.get("app-id").map(String::as_str))
+        .unwrap_or(client);
+    let key = sidebar_key(app, name);
+    props.insert("name".into(), key);
+}
+
+fn sidebar_key(app: &str, name: &str) -> String {
+    if app.is_empty() || name.is_empty() {
+        return String::new();
+    }
+    if name == "primary" || name == app {
+        return app.to_string();
+    }
+    if name
+        .strip_prefix(app)
+        .is_some_and(|suffix| suffix.starts_with('/'))
+    {
+        return name.to_string();
+    }
+    format!("{app}/{name}")
+}
+
+#[test]
+fn navigator_settings_are_app_scoped() {
+    assert_eq!(sidebar_key("org.a", "primary"), "org.a");
+    assert_eq!(sidebar_key("org.a", "inspector"), "org.a/inspector");
+    assert_eq!(sidebar_key("org.a", "org.a/inspector"), "org.a/inspector");
+    assert_ne!(
+        sidebar_key("org.a", "inspector"),
+        sidebar_key("org.b", "inspector")
+    );
+}
+
 fn local(id: &str) -> &str {
     id.rsplit(':').next().unwrap_or(id)
 }

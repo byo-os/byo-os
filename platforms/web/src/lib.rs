@@ -16,7 +16,10 @@ pub struct Web {
 impl Web {
     /// Project the final state of each changed object once per batch.
     pub fn apply(&mut self, commands: &[Command]) -> String {
-        let delta = self.runtime.apply(commands);
+        let delta = match self.runtime.try_apply(commands) {
+            Ok(delta) => delta,
+            Err(message) => return json!({"error":message,"nodes":[],"removed":[]}).to_string(),
+        };
         for id in &delta.removed {
             self.handles.remove(id);
         }
@@ -37,9 +40,11 @@ impl Web {
                 self.handles.remove(&id);
                 None
             };
+            let private = kind == "navigation-view" && byo_runtime::routes::is_private(node);
             let props: Value = node
                 .props
                 .iter()
+                .filter(|(key, _)| !private || !matches!(key.as_str(), "route" | "name"))
                 .map(|(key, value)| {
                     let value = match value {
                         PropValue::Flag => Value::Bool(true),
@@ -58,7 +63,7 @@ impl Web {
                        "compact":panes(false), "wide":panes(true)})
             });
             nodes.push(json!({
-                "navigation": navigation,
+                "navigation": navigation, "operation":delta.operations.get(&id),
                 "id": id, "kind": kind, "props": props, "handle": handle,
                 "children": node.children, "parent": node.parent,
             }));
@@ -94,6 +99,24 @@ pub fn render(batch: &str) {
 mod tests {
     use super::*;
     use byo::{EventKind, parser::parse};
+
+    #[test]
+    fn private_routes_never_cross_the_browser_bridge() {
+        let mut web = Web::default();
+        let batch =
+            web.apply(&parse("+navigation-view panel name=login route=secret private").unwrap());
+        assert!(!batch.contains("secret"));
+        assert!(!batch.contains("login"));
+        let data: Value = serde_json::from_str(&batch).unwrap();
+        let handle = data["nodes"][0]["handle"].as_u64().unwrap() as u32;
+        assert!(
+            web.control(handle, Action::Navigate("foreign".into()))
+                .is_none()
+        );
+        let invalid = web.apply(&parse("@navigation-view panel ~private").unwrap());
+        assert!(invalid.contains("error"));
+        assert!(!invalid.contains("secret"));
+    }
 
     #[test]
     fn handles_survive_patches_but_not_removal() {

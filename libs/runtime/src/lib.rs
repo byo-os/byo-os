@@ -12,6 +12,7 @@ use byo::{Command, EventKind, Prop};
 #[cfg(feature = "layout")]
 pub mod layout;
 pub mod navigation;
+pub mod routes;
 
 /// Decode arbitrary chunks from a pipe or embedded writer. Each complete BYO
 /// frame gets its own result, so a bad payload cannot swallow the next batch.
@@ -34,6 +35,7 @@ impl Frames {
 /// Lists have no ordering. Follow each parent's children for display order.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Changes {
+    pub operations: HashMap<String, String>,
     /// New or changed objects, including parents whose child order changed.
     pub changed: Vec<String>,
     pub removed: Vec<String>,
@@ -45,6 +47,7 @@ pub struct Runtime {
     tree: ObjectTree,
     previous: HashMap<String, ObjectState>,
     sequence: u64,
+    routes: routes::Routes,
 }
 
 impl Runtime {
@@ -54,10 +57,43 @@ impl Runtime {
 
     /// Apply a complete batch. The host can dispatch non-tree commands
     /// separately using the same input slice. Repeated writes coalesce.
+    ///
+    /// Panics on invalid navigation declarations. Use `try_apply` for external input.
     pub fn apply(&mut self, commands: &[Command]) -> Changes {
-        self.tree
-            .apply(&navigation::scope_slots(commands), str::to_owned, |_, _| ());
+        self.try_apply(commands)
+            .expect("invalid BYO navigation batch")
+    }
+
+    pub fn routes(&self) -> &routes::Routes {
+        &self.routes
+    }
+
+    /// Validate a routing batch before publishing either tree or stack changes.
+    pub fn try_apply(&mut self, commands: &[Command]) -> Result<Changes, String> {
+        let mut commands = navigation::scope_slots(commands);
         let mut changes = Changes::default();
+        let affected = commands.iter().any(|cmd| match cmd {
+            Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } => {
+                kind == "navigation-view"
+                    || self
+                        .tree
+                        .get(&id.to_string())
+                        .is_some_and(|n| n.kind.as_type() == Some("navigation-view"))
+            }
+            Command::Destroy { .. } => !self.tree.objects_of_type("navigation-view").is_empty(),
+            _ => false,
+        });
+        if affected {
+            let ops = routes::take_operations(&mut commands)?;
+            let mut next = self.tree.clone();
+            next.apply(&commands, str::to_owned, |_, _| ());
+            let mut routes = self.routes.clone();
+            changes.operations = routes.reconcile(&self.tree, &next, &ops)?;
+            self.tree = next;
+            self.routes = routes;
+        } else {
+            self.tree.apply(&commands, str::to_owned, |_, _| ());
+        }
         self.previous.retain(|id, _| {
             let present = self.tree.get(id).is_some();
             if !present {
@@ -66,18 +102,20 @@ impl Runtime {
             present
         });
         for node in self.tree.values() {
-            if self.previous.get(&node.id).is_some_and(|old| {
-                old.kind == node.kind
-                    && old.props == node.props
-                    && old.parent == node.parent
-                    && old.children == node.children
-            }) {
+            if !changes.operations.contains_key(&node.id)
+                && self.previous.get(&node.id).is_some_and(|old| {
+                    old.kind == node.kind
+                        && old.props == node.props
+                        && old.parent == node.parent
+                        && old.children == node.children
+                })
+            {
                 continue;
             }
             changes.changed.push(node.id.clone());
             self.previous.insert(node.id.clone(), node.clone());
         }
-        changes
+        Ok(changes)
     }
 
     /// Return a typed event for embedded delivery or framing with Emitter::commands.
@@ -125,7 +163,7 @@ impl Runtime {
             {
                 (EventKind::from_wire("back"), vec![])
             }
-            ("navigation-view", Action::Navigate(route)) if node.props.contains_key("route") => (
+            ("navigation-view", Action::Navigate(route)) if !routes::is_private(node) => (
                 EventKind::from_wire("byo.navigate"),
                 vec![Prop::val("route", route)],
             ),

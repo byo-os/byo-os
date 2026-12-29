@@ -185,29 +185,58 @@ function renderer(root, send) {
     };
 }
 
-// One opt-in route owner per document. Restoring history is synchronous
-// through the WASM adapter, so its resulting commit must not push again.
-function routeHistory(send) {
-    let current;
+// One history entry represents the final public destinations of a whole batch.
+// The primary path and query keys depend only on declared names.
+function routeHistory(send, pathMode = false) {
+    const views = new Map();
+    const owned = new Set();
     let restoring = false;
     let ready = false;
-    const read = () => {
-        try { return decodeURIComponent(location.hash.slice(1)); }
-        catch { return ""; }
-    };
-    const url = route => "#" + encodeURIComponent(route).replaceAll("%2F", "/");
-    function restore(initial = false) {
-        if (!current) return;
-        const route = read() || (initial ? current.route : "/");
-        if (current.route !== route) {
-            restoring = true;
-            try { send(current.handle, 6, route); }
-            finally { restoring = false; }
+
+    function read() {
+        const raw = pathMode ? location.pathname + location.search : location.hash.slice(1);
+        const [path, ...query] = raw.split("?");
+        let primary;
+        try { primary = decodeURIComponent(path); } catch { primary = "/"; }
+        return {primary, params:new URLSearchParams(query.join("?"))};
+    }
+
+    function address() {
+        const {primary, params} = read();
+        let path = primary || "/";
+        for (const key of owned) params.delete(key);
+        const sorted = [...views.values()].sort((a,b) => a.name < b.name ? -1 : 1);
+        for (const {name, route} of sorted) {
+            if (name === "primary") path = route;
+            else if (route !== "/") params.set(name, route);
         }
-        // Canonicalize unknown routes and initial deep links in place.
-        const stack = history.state?.byoRoutes;
-        if (!Array.isArray(stack) || stack.at(-1) !== current.route || read() !== current.route) {
-            history.replaceState({...history.state, byoRoutes:[current.route]}, "", url(current.route));
+        const query = params.toString();
+        const encoded = path.split("/").map(encodeURIComponent).join("/");
+        const target = (encoded.startsWith("/") ? encoded : "/" + encoded) + (query ? "?" + query : "");
+        // An absolute origin keeps a route beginning with // on this host.
+        return pathMode ? location.origin + target + location.hash : "#" + target;
+    }
+
+    const stack = () => Array.isArray(history.state?.byoRoutes) ? history.state.byoRoutes : [];
+    function replace(url, entries) {
+        history.replaceState({...history.state, byoRoutes:entries}, "", url);
+    }
+    function restore(initial = false) {
+        if (!views.size) return;
+        const {primary, params} = read();
+        restoring = true;
+        try {
+            for (const id of [...views.keys()]) {
+                const view = views.get(id);
+                if (!view) continue;
+                const fallback = initial && !primary ? view.route : "/";
+                const route = view.name === "primary" ? primary || fallback : params.get(view.name) ?? fallback;
+                if (view.route !== route) send(view.handle, 6, route);
+            }
+        } finally { restoring = false; }
+        const url = address();
+        if (stack().at(-1) !== url || new URL(url, location.href).href !== location.href) {
+            replace(url, [url]);
         }
     }
     return {
@@ -217,22 +246,36 @@ function routeHistory(send) {
             window.addEventListener("popstate", () => restore());
         },
         commit({nodes, removed}, back) {
-            if (current && removed.includes(current.id)) current = undefined;
-            for (const {id, navigation, handle, props} of nodes) {
-                if (id === current?.id && typeof props.route !== "string") current = undefined;
-                if (!navigation || typeof props.route !== "string") continue;
-                const previous = current;
-                current = {id, handle, route:props.route};
-                if (!ready || restoring || previous?.route === current.route) continue;
-                const stack = Array.isArray(history.state?.byoRoutes) ? history.state.byoRoutes : [];
-                if (back) {
-                    const index = stack.lastIndexOf(current.route);
-                    if (index >= 0 && index < stack.length - 1) history.go(index + 1 - stack.length);
-                    else history.replaceState({...history.state, byoRoutes:[current.route]}, "", url(current.route));
-                } else {
-                    history.pushState({byoRoutes:[...stack.slice(-49), current.route]}, "", url(current.route));
-                }
+            const operations = new Set();
+            for (const id of removed) {
+                if (views.delete(id)) operations.add("replace");
             }
+            for (const {id, navigation, handle, props, operation} of nodes) {
+                if (!navigation || typeof props.route !== "string") {
+                    if (views.delete(id)) operations.add("replace");
+                    continue;
+                }
+                const {name, route} = props;
+                if (name !== "primary") owned.add(name);
+                const previous = views.get(id);
+                views.set(id, {name, route, handle});
+                if (operation || previous?.route !== route) operations.add(operation ?? "navigate");
+            }
+            if (!ready || restoring || !operations.size) return;
+            const url = address();
+            const entries = stack();
+            const push = operations.has("push");
+            if (operations.has("reset")) return replace(url, [url]);
+            if (!push && operations.size === 1 && operations.has("replace")) {
+                return replace(url, [...entries.slice(0,-1), url]);
+            }
+            const pop = back || operations.has("pop") || operations.has("pop-to");
+            if (!push && !pop && entries.at(-1) === url) return;
+            // Never unwind another navigator to reach an earlier destination.
+            const index = entries.slice(0,-1).lastIndexOf(url);
+            if (!push && index >= 0) history.go(index + 1 - entries.length);
+            else if (!push && pop) replace(url, [...entries.slice(0,-1), url]);
+            else history.pushState({byoRoutes:[...entries.slice(-49), url]}, "", url);
         },
     };
 }
@@ -251,13 +294,14 @@ async function mount(root, wasm) {
         try { instance.exports.control(handle, code); }
         finally { back = false; }
     }
-    const routes = routeHistory(send);
+    const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:");
     const apply = renderer(root, send);
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
             commit(ptr, size) {
                 const bytes = new Uint8Array(instance.exports.memory.buffer, ptr, size);
                 const batch = JSON.parse(decoder.decode(bytes));
+                if (batch.error) throw new Error(batch.error);
                 apply(batch);
                 routes.commit(batch, back);
             },

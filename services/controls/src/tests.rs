@@ -932,6 +932,20 @@ fn innermost_page_goes_back() {
 }
 
 #[test]
+fn named_navigation_reuses_legacy_sidebar_settings() {
+    let mut t = Test::new();
+    let app = "kind=navigation-view app-id=org.a route=home panes=both sidebar-width=200";
+    let out = t.send(&format!("?expand 0 app:main {app} name=primary"));
+    has(&out, "domain=sidebars key=org.a ");
+    let out = t.send(&format!("?expand 0 app:info {app} name=inspector"));
+    has(&out, "domain=sidebars key=org.a/inspector ");
+    t.send("!change 0 controls:sides_-set-1 value=260");
+    let out = t.send("?expand 0 app:legacy kind=navigation-view name=\"org.a/inspector\" panes=both sidebar-width=200");
+    has(&out, "w-[260px]");
+    has_not(&out, "+setting");
+}
+
+#[test]
 fn sidebars_can_be_resized_and_closed() {
     let mut t = Test::new();
     let props = "kind=navigation-view name=org.a panes=both sidebar-width=200 collapsible";

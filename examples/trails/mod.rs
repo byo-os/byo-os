@@ -9,7 +9,7 @@ impl App {
         parse(
             r#"
         +app-window guide title="Trail guide" width=800 height=480 class="flex-col gap-4" {
-            +navigation-view trails showing=sidebar route="/" class="flex-1 gap-4" {
+            +navigation-view trails name=primary showing=sidebar route="/" class="flex-1 gap-4" {
                 ::sidebar {
                     +view index class="flex-col gap-3 flex-1 p-4" {
                         +text area content="NORTH COAST" class="text-left font-bold"
@@ -25,6 +25,13 @@ impl App {
                     +text note content="Select a walk to see the route." class="text-left wrap"
                 }
             }
+            +navigation-view tips name=tips route="/" panes=content can-go-back=false {
+                +view supplies class="flex-col gap-2 flex-1 p-4" {
+                    +button gear label="Packing list"
+                    +text items class="hidden text-left wrap" content="Water, windbreaker, trail map and a headlamp."
+                    +button close-gear class="hidden" label="Close packing list"
+                }
+            }
         }"#,
         )
         .expect("trail guide layout")
@@ -37,18 +44,24 @@ impl App {
         else {
             return vec![];
         };
-        let route = match (kind.as_str(), id.as_ref()) {
-            ("press", "cove") => "/cove",
-            ("press", "ridge") => "/ridge",
-            ("press", "dunes") => "/dunes",
-            ("back", "trails") => "/",
-            ("byo.navigate", "trails") => props
+        let target = || {
+            props
                 .iter()
                 .find_map(|prop| match prop {
                     Prop::Value { key, value } if key == "route" => Some(value.as_ref()),
                     _ => None,
                 })
-                .unwrap_or("/"),
+                .unwrap_or("/")
+        };
+        let route = match (kind.as_str(), id.as_ref()) {
+            ("press", "gear") => return tips(true),
+            ("press", "close-gear") => return tips(false),
+            ("byo.navigate", "tips") => return tips(target() == "gear"),
+            ("press", "cove") => "/cove",
+            ("press", "ridge") => "/ridge",
+            ("press", "dunes") => "/dunes",
+            ("back", "trails") => "/",
+            ("byo.navigate", "trails") => target(),
             _ => return vec![],
         };
         let (route, name, distance, note) = match route {
@@ -95,5 +108,18 @@ impl App {
             });
         }
         commands
+    }
+}
+
+fn tips(open: bool) -> Vec<Command> {
+    let route = if open { "gear" } else { "/" };
+    let collapsed = if open { "hidden" } else { "" };
+    let expanded = if open { "" } else { "hidden" };
+    let class = format!("text-left wrap {expanded}");
+    byo_vec! {
+        @navigation-view tips route={route}
+        @button gear class={collapsed}
+        @button close-gear class={expanded}
+        @text items class={class}
     }
 }

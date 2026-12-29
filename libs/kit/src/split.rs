@@ -71,8 +71,11 @@ fn draw<I>(
     rest: impl FnOnce(&mut Page<I>),
 ) {
     SAID.set(Some((Panes::Both, class)));
+    let (app, name) = app_id.split_once('/').unwrap_or((app_id, "primary"));
     let props = [
-        val("name", app_id),
+        val("name", name),
+        val("route", "/"),
+        val("app-id", app),
         val("sidebar-width", width.to_string()),
         val("panes", "both"),
         flag("collapsible"),
@@ -251,7 +254,7 @@ mod tests {
         );
         show(&mut page, Panes::of(false, true));
         let out = String::from_utf8(page.commands).unwrap();
-        assert!(out.contains("+navigation-view split name=org.a sidebar-width=200 panes=both"));
+        assert!(out.contains("+navigation-view split name=primary route=\"/\" app-id=org.a sidebar-width=200 panes=both"));
         assert!(out.find("::sidebar") < out.find("+view right"));
         assert!(out.contains("@navigation-view split panes=content"));
     }

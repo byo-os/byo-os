@@ -131,7 +131,53 @@ async function checkNavigation(browser) {
     await page.goto(url + "#/unknown");
     await route("#/");
     assert(await index.isVisible());
+    await page.locator("[data-id=ridge]").click();
+    await page.locator("[data-id=gear]").click();
+    await route("#/ridge?tips=gear");
+    await page.reload();
+    const items = page.locator("[data-id=items]");
+    await items.waitFor();
+    assert.equal(await title.textContent(), "Sunset Ridge");
+    await page.goBack();
+    await route("#/ridge");
+    assert(await items.isHidden());
+    assert.equal(await title.textContent(), "Sunset Ridge");
+    await page.goForward();
+    await route("#/ridge?tips=gear");
+    assert(await items.isVisible());
+    if (process.env.SCREENSHOTS) await page.screenshot({path:path.join(process.env.SCREENSHOTS,"trails-multi.png")});
+    await page.locator("[data-id=close-gear]").click();
+    await route("#/ridge");
     assert.deepEqual(errors, []);
+    await page.close();
+}
+
+async function checkPathHistory(browser) {
+    const page = await browser.newPage();
+    await page.context().setOffline(true);
+    await page.route("https://routes.test/**", req => req.fulfill({body:"<main></main>",contentType:"text/html"}));
+    await page.goto("https://routes.test/mail?lang=en");
+    await page.addScriptTag({content:readFileSync(path.join(__dirname,"dom.js"),"utf8")});
+    const result = await page.evaluate(() => {
+        const coordinator = routeHistory(() => {}, true);
+        const nav = (name, route, operation) => ({
+            id:name, navigation:{}, props:{name, route}, operation,
+        });
+        const batch = (...nodes) => coordinator.commit({nodes,removed:[]},false);
+        batch(nav("primary","/mail"), nav("chat","/"));
+        coordinator.start();
+        const before = history.length;
+        batch(nav("chat","alice & bob","push"),nav("primary","/mail/42","push"));
+        const url = location.pathname + location.search;
+        const pushed = history.length - before;
+        batch(nav("chat","alice","replace"));
+        const replaced = history.length - before;
+        batch(nav("chat","alice","push"));
+        const duplicate = history.length - before;
+        coordinator.commit({nodes:[],removed:["chat"]},false);
+        return {url, pushed, replaced, duplicate, remaining:location.search};
+    });
+    assert.deepEqual(result,{url:"/mail/42?lang=en&chat=alice+%26+bob",pushed:1,replaced:1,duplicate:2,remaining:"?lang=en"});
     await page.close();
 }
 
@@ -140,6 +186,7 @@ async function test() {
     try {
         await checkTree(browser);
         await checkNavigation(browser);
+        await checkPathHistory(browser);
         for (const width of [360, 1280]) {
             const page = await browser.newPage({viewport: {width, height: 780}});
             const errors = [];

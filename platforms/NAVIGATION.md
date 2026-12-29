@@ -19,18 +19,70 @@ of available navigation width they show both panes. Below that threshold
 `!back` and waits for the app to change the view. Ctrl+[ works with focus
 inside the view, and GTK accepts Alt+Left.
 
-On the web, opt one navigation-view into URL history by setting `route` to
-a stable path such as `/ridge`. The host uses the URL fragment so a single
-HTML file needs no server routing. On initial load and popstate the host
-sends `!byo.navigate` with a `route` property if selection must change.
-Validate the path and return the canonical route and selection together
-in the synchronous update. The example maps unknown paths to the index.
-History tracks up to 50 recent route keys per entry for in-app Back. If the
-parent is unknown the host replaces the entry instead of leaving the app.
+## Named navigators
 
-This first implementation assumes one route owner per page. It omits
-asynchronous vetoes, integrated toolbar titles, tab mode, animated gestures
-and mobile platform bindings. The following notes describe the broader design.
+Every portable `navigation-view` requires a stable `name` and a nonempty
+`route`. Names are unique within the mounted runtime. Use letters, digits,
+dots, underscores and hyphens. The view's object ID still addresses BYO
+commands. Moving the view, adding a sibling or switching panes does not
+change its URL.
+
+```byo
++navigation-view mail name=primary route="/mail/inbox/42"
++navigation-view messages name=chat route="alice"
++navigation-view auth name=authentication route="verify" private
+```
+
+The public URL is `#/mail/inbox/42?chat=alice`. Use an absolute path for
+`primary`. Other public names become query keys, with `/` representing the
+closed or default destination and omitted from the query. Reserve those
+keys for the navigator. The web host preserves unrelated query parameters.
+Set `data-routing="path"` on the mount for `/mail/inbox/42?chat=alice` when
+the server serves the app at every deep link. Local files use fragment URLs.
+
+A private navigator keeps a local stack. Its name and route are excluded
+from browser routing and browser restoration. This does not hide text
+rendered by the app. Treat all incoming routes as untrusted. Return the
+canonical route and selection together in response to `!byo.navigate`.
+The trail guide maps unknown paths to the index. Try `#/ridge?tips=gear`.
+
+## Choosing a history operation
+
+```byo
++navigation-view mail name=primary route="/mail" history=navigate
+@navigation-view mail route="/mail/42" operation=push
+@navigation-view mail route="/mail/43" operation=replace
+@navigation-view mail route="/mail"
+```
+
+`history` sets a default of `navigate`, `push` or `replace`. An explicit
+`operation` applies only to the route write in the same command. Each batch
+commits the last route write per view. Repainting the current destination
+without an operation is idempotent.
+
+| Operation | Logical stack effect |
+| --- | --- |
+| navigate (default) | Return to the nearest matching entry or push a new one |
+| push | Always allocate a distinct entry, even at the current route |
+| replace | Replace the top entry |
+| pop | Require the supplied route to be the preceding entry and remove the top |
+| pop-to | Return to the nearest matching entry, failing if absent |
+| reset | Start a new stack at the supplied route |
+
+`Runtime::try_apply` rejects invalid batches atomically. Inspect the logical
+stack with `runtime.routes().stack(name)`. The app owns page content and
+chooses the destination when handling `!back`. The hosts do not save
+arbitrary page data or scroll positions.
+
+One browser history entry represents all public destinations in a batch.
+Reset starts a new logical history by replacing the current browser entry.
+Browsers still allow Back to earlier entries. An all-replace batch replaces
+the current entry. Explicit push forces a new entry. Otherwise the host
+can traverse to a known matching snapshot without undoing changes to other
+navigators. The last 50 URL snapshots are tracked for this purpose. Browser
+Back and Forward restore destinations without pushing another entry.
+Asynchronous vetoes, integrated toolbar titles, tab mode, animated gestures
+and mobile bindings remain future work.
 
 ## Shared model
 
@@ -63,17 +115,3 @@ navigation view, respect `can-go-back`, and reconcile with the app's reply.
 Suppress callbacks caused by applying that reply. If the app declines the
 transition, restore the previous presentation. At the root let the system
 handle Back.
-
-## Browser design
-
-Seed the current entry with history.replaceState. Call history.pushState
-once per accepted forward destination. Use popstate to restore the target
-route for Back, Forward and multi-entry jumps without pushing again.
-For an in-app Back button traverse history only when the previous entry is
-known to belong to the app. A direct deep link can instead replace the
-current entry with its parent. Track entry indices within the app session
-so a rejected traversal can be reversed once without a feedback loop.
-Browser traversal has already happened when popstate fires.
-
-Test cancellation, nested Back, rotation, direct loads, Forward after Back,
-and choosing a different message after Back on each applicable host.

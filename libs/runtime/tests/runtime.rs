@@ -150,7 +150,7 @@ fn independent_sidebars_and_back_eligibility() {
         navigation::{Navigation, sidebar_id},
     };
     let mut host = Runtime::default();
-    host.apply(&parse("+navigation-view outer showing=content { ::sidebar { +text a } +navigation-view inner first=content showing=sidebar { ::sidebar { +text b } +text c } }").unwrap());
+    host.apply(&parse("+navigation-view outer name=primary route=home showing=content { ::sidebar { +text a } +navigation-view inner name=inner route=detail first=content showing=sidebar { ::sidebar { +text b } +text c } }").unwrap());
     for (id, child) in [("outer", "a"), ("inner", "b")] {
         assert_eq!(host.tree().get(&sidebar_id(id)).unwrap().children, [child]);
         let node = host.tree().get(&id.to_string()).unwrap();
@@ -165,4 +165,70 @@ fn independent_sidebars_and_back_eligibility() {
     for id in ["inner", "outer"] {
         assert!(host.control(id, Action::Back).is_none());
     }
+}
+
+#[test]
+fn navigation_validation_is_atomic() {
+    let mut host = Runtime::default();
+    for invalid in [
+        "+navigation-view a name=primary",
+        "+navigation-view a route=home",
+        "+navigation-view a name=chat route=x +navigation-view b name=chat route=y",
+        "+navigation-view a name=chat route=x private=maybe",
+        "+navigation-view a name=chat route=x history=invalid",
+    ] {
+        assert!(host.try_apply(&parse(invalid).unwrap()).is_err());
+        assert!(host.tree().values().next().is_none());
+    }
+    host.apply(&parse("+navigation-view nav name=primary route=\"/\"").unwrap());
+    for invalid in [
+        "name=other",
+        "~route",
+        "private",
+        "route=x operation=pop-to",
+        "operation=push",
+    ] {
+        assert!(
+            host.try_apply(&parse(&format!("@navigation-view nav {invalid}")).unwrap())
+                .is_err()
+        );
+        assert_eq!(host.routes().stack("primary")[0].route, "/");
+    }
+}
+
+#[test]
+fn one_shot_operations_and_distinct_duplicate_entries() {
+    let mut host = Runtime::default();
+    host.apply(&parse("+navigation-view a name=primary route=\"/\" +navigation-view b name=auth route=start private history=replace").unwrap());
+    for step in [
+        "route=\"/one\"",
+        "route=\"/two\"",
+        "route=\"/one\" operation=push",
+    ] {
+        host.apply(&parse(&format!("@navigation-view a {step}")).unwrap());
+    }
+    let stack = host.routes().stack("primary");
+    assert_eq!(stack.len(), 4);
+    assert_ne!(stack[1].id, stack[3].id);
+    host.apply(
+        &parse("@navigation-view a route=\"/two\" operation=pop @navigation-view b route=verify")
+            .unwrap(),
+    );
+    assert_eq!(host.routes().stack("auth").len(), 1);
+    host.apply(
+        &parse("@navigation-view a route=\"/one\" @navigation-view b route=confirm operation=push")
+            .unwrap(),
+    );
+    assert_eq!(host.routes().stack("primary").len(), 2);
+    host.apply(
+        &parse("@navigation-view a route=\"/\" operation=pop-to @navigation-view b route=done")
+            .unwrap(),
+    );
+    assert_eq!(host.routes().stack("primary").len(), 1);
+    assert_eq!(host.routes().stack("auth").len(), 2);
+    let delta = host.apply(&parse("@navigation-view a route=\"/\" operation=push").unwrap());
+    assert_eq!(delta.operations["a"], "push");
+    assert_eq!(host.routes().stack("primary").len(), 2);
+    host.apply(&parse("@navigation-view a route=\"/new\" operation=reset").unwrap());
+    assert_eq!(host.routes().stack("primary").len(), 1);
 }

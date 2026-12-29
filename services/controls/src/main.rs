@@ -338,6 +338,7 @@ impl StdinHandler {
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Sidebars::is_ours(k)) {
+            sidebars::scope_name(&mut prop_map, &source_qid, &self.menus);
             return self
                 .sidebars
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);

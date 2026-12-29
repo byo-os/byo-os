@@ -88,7 +88,7 @@ pub struct ObjectState<K = String, D = ()> {
 }
 
 /// A tree of objects with parent-child relationships.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ObjectTree<K = String, D = ()> {
     objects: HashMap<K, ObjectState<K, D>>,
     /// Those of each type, by their numbers

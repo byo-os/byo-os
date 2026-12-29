@@ -55,7 +55,13 @@ pub fn run(
 impl Host {
     fn apply(host: &Rc<RefCell<Self>>, app: &Application, commands: &[Command], web: bool) {
         let mut state = host.borrow_mut();
-        let changes = state.runtime.apply(commands);
+        let changes = match state.runtime.try_apply(commands) {
+            Ok(changes) => changes,
+            Err(error) => {
+                eprintln!("Rejected BYO batch: {error}");
+                return;
+            }
+        };
         let state = &mut *state;
         let mut present = vec![];
         for id in &changes.removed {
@@ -417,7 +423,7 @@ mod tests {
             );
             byo_vec! { @navigation-view nav panes=sidebar }
         });
-        let nav = byo::parser::parse("@app-window main { +navigation-view nav panes=content { ::sidebar { +text list } +text detail } }").unwrap();
+        let nav = byo::parser::parse("@app-window main { +navigation-view nav name=primary route=home panes=content { ::sidebar { +text list } +text detail } }").unwrap();
         Host::apply(&host, &app, &nav, true);
         let back = host.borrow().widgets["nav"]
             .first_child()

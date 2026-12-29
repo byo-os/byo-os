@@ -224,7 +224,7 @@ A `navigation-view` has a sidebar next to the content if there is space for both
 only one of the two, with a button to go back, as on a phone:
 
 ```
-+navigation-view mail title="Inbox" showing=content class="w-full h-full" {
++navigation-view mail name=primary route="/inbox" title="Inbox" showing=content class="w-full h-full" {
   ::sidebar { +list-view folders … }
   +list-view messages …
 }
@@ -299,7 +299,8 @@ People can drag the line between the two, and double-click it for the usual widt
 | `min-sidebar-width`, `max-sidebar-width` | 0.7 and 1.8 times that. It also leaves two fifths of the space to the content |
 | `content-width` | with `panes=both`, it is the content that has a width, and the sidebar gets the rest. Nobody can change it then |
 | `resizable=false` | nobody can change it |
-| `name` | what the width is remembered as, in the settings domain `sidebars`: the app ID, and something after a `/` if an app has several |
+| `name` | Stable navigator identity. The controls service remembers widths in `sidebars` under the app ID for `primary` or `app-id/name` for secondary views. Legacy clients without a route still supply the full settings key. |
+| `route` | Current logical destination. The [portable runtime](../../platforms/NAVIGATION.md) requires both name and route, and publishes routes by default unless `private` is set. |
 | `side=right` | it is at the other side |
 | `collapsed` | it is closed. As with others, this only counts when it changes |
 | `first=content` | people start with the content, and go back to it from the sidebar |
@@ -311,7 +312,7 @@ People can drag the line between the two, and double-click it for the usual widt
 A button that `toggles` it opens and closes it, without the app doing anything:
 
 ```
-+navigation-view split name=org.example.App panes=both collapsible { ::sidebar { … } … }
++navigation-view split name=primary route="/" app-id=org.example.App panes=both collapsible { ::sidebar { … } … }
 +button tb-side name=side icon="sf:sidebar.left fd:sidebar-show" label="Sidebar" toggles=split
 !change 0 split collapsed=true seat=compositor:seat
 ```
