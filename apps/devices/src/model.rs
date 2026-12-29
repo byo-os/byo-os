@@ -72,8 +72,6 @@ pub struct Device {
     pub computer: String,
     /// It was reported as lost: `waiting` until it is online, then `locked`
     pub lost: String,
-    /// Someone has allowed on it that it can be erased from elsewhere.
-    pub can_be_erased: bool,
     /// What this account may do there as an administrator
     pub tasks: Vec<String>,
     /// How it came in: `password`, `people` or `kit`
@@ -188,8 +186,6 @@ pub struct Account {
     pub has_passphrase: bool,
     /// When it is asked for: `once`, `month`, `always` or `here`
     pub passphrase_when: String,
-    /// Backups can't be opened without it.
-    pub has_locked_backups: bool,
     pub visible: Option<i64>,
     /// Until when anyone nearby can send something
     pub receiving: Option<i64>,
@@ -350,7 +346,6 @@ fn device(object: &Object) -> Device {
         has_not_rejoined: is_on(object, "not-rejoined"),
         computer: text(object, "computer").to_owned(),
         lost: text(object, "lost").to_owned(),
-        can_be_erased: is_on(object, "erasable"),
         tasks: words(text(object, "manage")),
         joined: text(object, "joined").to_owned(),
     }
@@ -464,7 +459,6 @@ fn account(object: &Object) -> Account {
         wait: time(object, "wait"),
         has_passphrase: is_on(object, "passphrase"),
         passphrase_when: text(object, "passphrase-when").to_owned(),
-        has_locked_backups: is_on(object, "passphrase-backups"),
         visible: time(object, "visible"),
         receiving: time(object, "receiving"),
         is_paused: is_on(object, "paused"),

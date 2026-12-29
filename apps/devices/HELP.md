@@ -118,8 +118,6 @@ Choose a device that allows it, and what to do, such as *Show Status* or *Restar
 
 Choose it on another one, and then *Lost Device…*. You can let it ring, lock it with a message, or sign it out, which also deletes everything that is synchronized there. If it isn’t online, that is done as soon as it is.
 
-To be able to erase a device entirely, turn on *Allow erasing it from your other devices* in *Management* on that device before you lose it.
-
 If you have another device, there is nothing else to do: it can add a new one.
 
 ## Be prepared to lose all devices

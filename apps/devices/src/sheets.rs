@@ -1408,7 +1408,7 @@ fn look_of_lost(app: &App, lost: &Lost) -> Look {
         true => "It is online.",
         false => "It isn’t online. What you choose is done as soon as it is.",
     };
-    let mut ways = vec![
+    let ways = vec![
         ("ring", "Ring", "", "Ring"),
         (
             "lock",
@@ -1423,10 +1423,6 @@ fn look_of_lost(app: &App, lost: &Lost) -> Look {
             "Sign Out…",
         ),
     ];
-    // Someone has to have allowed that on it before.
-    if device.is_some_and(|d| d.can_be_erased) {
-        ways.push(("erase", "Erase", "Deletes everything on it", "Erase…"));
-    }
     let mut parts = vec![
         text("sheet-note", note, TEXT),
         field(

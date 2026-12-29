@@ -446,11 +446,6 @@ fn a_passphrase_for_remote_access() {
     test.has(&["?remote-access ", "ask=always"]);
     test.event("change", "passphrase-when value=never");
     assert!(!(test.take)().contains("?remote-access"));
-    test.event("change", "lock-backups checked=true");
-    let out = test.has(&["nobody can open your backups any more"]);
-    assert!(!out.contains("?remote-access"), "{out}");
-    test.event("press", "ask button=yes");
-    test.has(&["?remote-access ", "backups=true"]);
     test.press("go-forget-passphrase");
     test.event("press", "ask button=yes");
     test.has(&[".forget-passphrase devices:link"]);

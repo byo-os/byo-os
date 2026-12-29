@@ -159,7 +159,6 @@ enum Question {
     RefuseChange(String),
     DeleteAccount,
     /// Backups can't be opened without the passphrase then.
-    LockBackups,
     /// Somebody else wants to get in to this account.
     RefuseRecovery,
     Note,
@@ -1114,7 +1113,6 @@ impl App {
                     self.run(task, devices, &name);
                 }
             }
-            Question::LockBackups => self.lock_backups(true),
             Question::RefuseRecovery => {
                 let title = "Can’t refuse the new device";
                 self.ask(LINK, "refuse-recover", &[], Asked::Other(title));
@@ -1771,15 +1769,6 @@ impl App {
                 );
                 let text = "It is no longer one of your devices. If you find it, you have to add it again.";
                 self.ask_first(Question::Lose(device, "sign-out"), &title, text, "Sign Out");
-            }
-            ("lost-erase", Some(Sheet::Lost(lost))) => {
-                let device = lost.device.clone();
-                let title = format!(
-                    "Erase “{}”?",
-                    self.model.device(&device).map_or("", |d| &*d.name)
-                );
-                let text = "Everything on it is deleted, and you can’t find it any more. You can’t undo this.";
-                self.ask_first(Question::Lose(device, "erase"), &title, text, "Erase");
             }
             ("again", Some(Sheet::Pair(_))) => self.invite(),
             ("copy", Some(sheet @ (Sheet::Pair(_) | Sheet::Pass { .. }))) => {
@@ -2871,26 +2860,6 @@ impl App {
         self.draw();
     }
 
-    /// Whether the passphrase is needed for backups, too
-    fn lock_backups(&mut self, is_on: bool) {
-        let props = [val("backups", is_on.to_string())];
-        self.ask(
-            LINK,
-            "remote-access",
-            &props,
-            Asked::Other("Can’t change what the passphrase is for"),
-        );
-    }
-
-    fn change_backups(&mut self, is_on: bool) {
-        if !is_on {
-            return self.lock_backups(false);
-        }
-        let title = "Also require the passphrase for backups?";
-        let text = "If you forget the passphrase, nobody can open your backups any more, also not with a recovery kit or trusted people. Without a device that still has your files, they are lost.";
-        self.ask_here(Question::LockBackups, title, text, "Require");
-    }
-
     fn pause(&mut self, is_on: bool) {
         let props = [val("on", is_on.to_string())];
         self.ask(LINK, "pause", &props, Asked::Other("Can’t change sharing"));
@@ -3195,7 +3164,6 @@ impl App {
         let is_on = get(props, "checked") == Some("true");
         match id {
             "pause" => self.pause(is_on),
-            "lock-backups" => self.change_backups(is_on),
             "passphrase-when" => {
                 if !draw::WHEN.iter().any(|w| w.0 == value) {
                     return false;
@@ -3241,12 +3209,6 @@ impl App {
                     pair.is_managed = is_on;
                 }
                 self.draw();
-            }
-            // The service asks for the password of this device.
-            "allow-erase" => {
-                let props = [val("on", is_on.to_string())];
-                let title = "Can’t change whether this device can be erased";
-                self.ask(LINK, "allow-erase", &props, Asked::Other(title));
             }
             "server-kind" => {
                 if let Some(Sheet::Server { has_one, error, .. }) = &mut self.sheet {

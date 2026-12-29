@@ -1165,23 +1165,7 @@ fn management(app: &App) -> Vec<Part> {
             }
         }
     });
-    let erase = Part::new("form-group", "erase", |id, page| {
-        form::card(id, "If this device is lost", page, |page| {
-            let note = "Your other devices can always make it ring, lock it, and sign it out.";
-            form::row(
-                "allow-erase",
-                "Allow erasing it from your other devices",
-                note,
-                page,
-                |page| {
-                    let is_on = app.model.this().is_some_and(|d| d.can_be_erased);
-                    form::switch("allow-erase", is_on, page);
-                },
-            );
-        });
-        page.patch("form-group", id, &[sheets::here()]);
-    });
-    vec![managers, erase, log]
+    vec![managers, log]
 }
 
 /// What an administrator can do, for the device that is shown or those that are selected
@@ -1314,16 +1298,6 @@ fn remote(account: &Account) -> Vec<Part> {
                 };
                 form::select_as_wide("passphrase-when", &options, value, "w-64", page);
             });
-            let note = "If you forget it, your backups are lost.";
-            form::row(
-                "lock-backups",
-                "Also require it for backups",
-                note,
-                page,
-                |page| {
-                    form::switch("lock-backups", account.has_locked_backups, page);
-                },
-            );
         });
         page.patch("form-group", id, &[sheets::here()]);
     });
