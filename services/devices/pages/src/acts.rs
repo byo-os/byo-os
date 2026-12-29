@@ -20,6 +20,7 @@ impl Pages {
         match name {
             "add-device" | "add-person" => model.account.is_some(),
             "recover" => model.account.is_some() && !is_ready,
+            "digits" => !is_ready && model.account.as_ref().is_some_and(|a| a.digits.is_some()),
             "account" | "back" | "invited" => true,
             "trust" | "print-kit" | "save-kit" => {
                 let account = model.account.as_ref();
@@ -211,6 +212,10 @@ impl Pages {
                 self.ask_first(Question::DeleteAccount, title, text, "Delete Account");
             }
             "recover" => self.open_sheet(Sheet::BackIn, seat),
+            "digits" => {
+                let digits = self.model.account.as_ref().and_then(|a| a.digits.clone());
+                self.open_sheet(Sheet::digits(digits.unwrap_or_default()), seat);
+            }
             "people" => self.turn_to(Place::People),
             "family" => self.turn_to(Place::Family),
             "account" => self.turn_to(Place::Account),

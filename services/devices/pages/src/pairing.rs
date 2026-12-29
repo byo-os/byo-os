@@ -321,6 +321,12 @@ impl Pages {
 
     /// The camera has seen a code, which anyone may have printed. Both sides are still asked about a device or a person.
     pub(crate) fn scanned(&mut self, text: &str) {
+        if let Some(Sheet::Kit {
+            is_scanning: true, ..
+        }) = &self.sheet
+        {
+            return self.scanned_kit(text.trim());
+        }
         let Some(Sheet::Pair(pair)) = &mut self.sheet else {
             return;
         };

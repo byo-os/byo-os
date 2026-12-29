@@ -272,6 +272,7 @@ pub enum Sheet {
     Kit {
         typed: String,
         server: String,
+        is_scanning: bool,
         error: String,
         is_busy: bool,
         is_opening: bool,
@@ -511,6 +512,17 @@ fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: 
 }
 
 impl Sheet {
+    /// For someone who is trusted, with those there are already
+    pub(crate) fn digits(digits: String) -> Self {
+        Self::Digits {
+            address: String::new(),
+            helper: String::new(),
+            digits,
+            error: String::new(),
+            is_busy: false,
+        }
+    }
+
     /// What went wrong, and whether an answer is still missing, for those that wait for one
     pub fn status(&mut self) -> Option<(&mut String, &mut bool)> {
         match self {
@@ -549,6 +561,9 @@ pub fn is_pass(text: &str) -> bool {
 pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
     match sheet {
         Sheet::Name { .. } | Sheet::Child(_) => "dp-in-name",
+        Sheet::Kit {
+            is_scanning: true, ..
+        } => "dp-sheet-body",
         Sheet::Kit { .. } => "dp-in-kit",
         Sheet::SignIn { .. } => "dp-in-address",
         Sheet::Digits { digits, .. } if digits.is_empty() => "dp-in-address",
@@ -566,6 +581,7 @@ pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
         Sheet::Pair(_) if is_on_phone => "dp-sheet-body",
         Sheet::Pair(_) => "dp-in-code",
         Sheet::Lost(_) => "dp-in-message",
+        Sheet::Server { invitation, .. } if invitation.is_some() => "dp-in-invitation",
         Sheet::Server { .. } => "dp-in-server",
         _ => "dp-sheet-body",
     }
@@ -806,10 +822,23 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
         Sheet::Kit {
             typed,
             server,
+            is_scanning,
             error,
             is_busy,
             ..
         } => {
+            if *is_scanning {
+                let note = "Hold the page in front of the camera.";
+                let mut parts = vec![text("dp-sheet-note", note, TEXT), scanner()];
+                parts.extend(is_busy.then(|| text("dp-sheet-busy", "Recovering…", NOTE)));
+                parts.extend(problem(error));
+                return Look {
+                    title: "Recovery Kit".to_owned(),
+                    parts,
+                    left: Some(("type", "Enter Words…", "", !is_busy)),
+                    right: vec![CANCEL],
+                };
+            }
             let note = "Open the file that you saved, or enter what is on the page.";
             let mut parts = vec![
                 text("dp-sheet-note", note, TEXT),
@@ -821,6 +850,9 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                     false,
                 ),
             ];
+            if app.has_camera.load(Ordering::Relaxed) {
+                parts.insert(1, scan_button(*is_busy));
+            }
             parts.extend(problem(error));
             let can = crate::paper::read(typed).is_some() && !server.trim().is_empty() && !is_busy;
             Look {
@@ -1644,15 +1676,7 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         let label = "Code from the other device";
         parts.push(field("code", label, "742163-guitar-orbit", false));
         if app.has_camera.load(Ordering::Relaxed) {
-            parts.push(Part::new("button", "dp-sheet-scan", |id, page| {
-                let mut props = vec![
-                    val("label", "Scan Code…"),
-                    val("size", "sm"),
-                    val("class", "self-start"),
-                ];
-                flag_if(&mut props, "disabled", is_waiting);
-                page.put("button", id, &props);
-            }));
+            parts.push(scan_button(is_waiting));
         }
     }
     if is_waiting {
@@ -1694,6 +1718,26 @@ pub fn text_of(invite: &Invite) -> &str {
     }
 }
 
+fn scan_button(is_disabled: bool) -> Part {
+    Part::new("button", "dp-sheet-scan", |id, page| {
+        let mut props = vec![
+            val("label", "Scan Code…"),
+            val("size", "sm"),
+            val("class", "self-start"),
+        ];
+        flag_if(&mut props, "disabled", is_disabled);
+        page.put("button", id, &props);
+    })
+}
+
+/// What the camera sees
+fn scanner() -> Part {
+    Part::new("code-scanner", "dp-scan", |id, page| {
+        let props = [val("kinds", "qr"), val("class", "w-full h-64 shrink-0")];
+        page.put("code-scanner", id, &props);
+    })
+}
+
 fn scan(title: &str, pair: &Pair) -> Look {
     let mut parts = vec![
         text(
@@ -1701,10 +1745,7 @@ fn scan(title: &str, pair: &Pair) -> Look {
             "Hold the code of the other device in front of the camera.",
             TEXT,
         ),
-        Part::new("code-scanner", "dp-scan", |id, page| {
-            let props = [val("kinds", "qr"), val("class", "w-full h-64 shrink-0")];
-            page.put("code-scanner", id, &props);
-        }),
+        scanner(),
     ];
     parts.extend(problem(&pair.error));
     Look {

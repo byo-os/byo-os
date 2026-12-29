@@ -184,13 +184,17 @@ impl Places {
     }
 
     /// An object is only in one place. If two have the same ID, such as a button in the toolbar and one on the page, it moves
-    /// from one to the other, and nobody knows why it is gone.
+    /// from one to the other, and nobody knows why it is gone. If it has another type there, it replaces the first one.
     fn check(&self) {
         let mut seen = std::collections::HashMap::new();
         for (kind, id, around) in &self.all {
-            let before = seen.insert((kind, id), around);
-            let is_moved = before.is_some_and(|b| b != around);
-            assert!(!is_moved, "{kind} {id} is in {before:?} and {around}");
+            if kind == "state" {
+                continue;
+            }
+            if let Some((other, before)) = seen.insert(id, (kind, around)) {
+                assert_eq!(before, around, "{kind} {id} is in two places");
+                assert_eq!(other, kind, "{id} has two types");
+            }
         }
     }
 }
@@ -587,7 +591,7 @@ mod tests {
     }
 
     #[test]
-    #[should_panic(expected = "button do-add is in Some(\"bar\") and page")]
+    #[should_panic(expected = "button do-add is in two places")]
     fn a_button_is_only_in_one_place() {
         let button = || Part::new("button", "do-add", |id, page| page.put("button", id, &[]));
         let mut page: Page = Page::new(());
@@ -596,6 +600,15 @@ mod tests {
         Parts::default().update("bar", vec![button()], &mut page);
         page.places.check();
         page.patch_with("view", "page", |page| button().draw(page));
+        page.places.check();
+    }
+
+    #[test]
+    #[should_panic(expected = "level has two types")]
+    fn an_id_is_only_for_one_thing() {
+        let mut page: Page = Page::new(());
+        page.put("form-group", "level", &[]);
+        page.put("select", "level", &[]);
         page.places.check();
     }
 

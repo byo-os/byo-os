@@ -2101,6 +2101,12 @@ fn asks_to_rejoin(node: &Node) -> Option<u64> {
 
 /// Two devices of one account, and what is needed to get back in to it with words
 fn two_with_a_kit(home: &Home) -> (Node, Node, [Prop; 2]) {
+    let (one, two, words, _) = two_with_a_page(home);
+    (one, two, words)
+}
+
+/// The same, and what is in the code on the page
+fn two_with_a_page(home: &Home) -> (Node, Node, [Prop; 2], Prop) {
     let (mut one, mut two) = (home.account("Laptop", "Ana"), home.node("Phone"));
     pair(&mut one, &mut two, "device");
     until(&mut [&mut one, &mut two], "all is there", |n| {
@@ -2116,7 +2122,10 @@ fn two_with_a_kit(home: &Home) -> (Node, Node, [Prop; 2]) {
         val("words", get(&kit, "words").unwrap()),
         val("server", get(&kit, "server").unwrap()),
     ];
-    (one, two, words)
+    // The code on it has both.
+    let text = get(&kit, "text").unwrap();
+    assert!(text.ends_with("/LOCALHOST"), "{text}");
+    (one, two, words, val("words", text))
 }
 
 /// What the new device sees of the backups of another one
@@ -2128,7 +2137,7 @@ fn source(new: &Node, of: &str) -> Option<String> {
 #[test]
 fn reading_backups_after_losing_everything() {
     let home = Home::new();
-    let (mut one, mut two, words) = two_with_a_kit(&home);
+    let (mut one, mut two, _, scanned) = two_with_a_page(&home);
     serve(&mut one, "store", &["store"]);
     let choice = |device: &str, days: &str| [val("device", device), val("days", days)];
     let holder = one.id();
@@ -2155,7 +2164,7 @@ fn reading_backups_after_losing_everything() {
     });
 
     let mut new = home.node("New");
-    new.ask("recover", &words);
+    new.ask("recover", &[scanned]);
     until(&mut [&mut one, &mut two, &mut new], "it is there", |n| {
         source(n[2], &holder).as_deref() == Some("possible")
             && source(n[2], &n[1].id()).as_deref() == Some("never")

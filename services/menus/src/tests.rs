@@ -137,6 +137,9 @@ fn those_that_someone_has_written() {
     // Dialogs have the same.
     let out = t.send("@window-info w:1 ~active +window-info w:2 window=n:d parent=n:main active");
     assert!(!out.contains("+menu"), "{out}");
+    // So do those of dialogs, such as one for choosing a file.
+    let out = t.send("@window-info w:2 ~active +window-info w:3 window=files:d parent=n:d active");
+    assert!(!out.contains("+menu"), "{out}");
 }
 
 #[test]

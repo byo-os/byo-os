@@ -492,14 +492,8 @@ impl Menus {
         let Some(active) = byo_kit::bar::active(&self.tree) else {
             return self.desktop(does);
         };
-        // A dialog has those of the window that it is about.
-        let parent = windows
-            .iter()
-            .find(|w| text(w, "window") == text(active, "parent"));
-        let window = parent
-            .filter(|p| is(p, "window"))
-            .copied()
-            .unwrap_or(active);
+        // A dialog has those of the window that it is about, also if that is one of a dialog.
+        let window = byo_kit::bar::owner(&self.tree, active);
         let standard = Standard::new(&self.tree, active, window);
         let app_id = text(window, "app-id");
         let target = text(window, "window");

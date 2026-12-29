@@ -14,6 +14,8 @@ impl Pages {
         self.before = devices.chain(people).cloned().collect();
         if let Sheet::Pair(pair) = &mut sheet {
             pair.is_new = !self.model.is_ready();
+        }
+        if let Sheet::Pair(_) | Sheet::Kit { .. } = &sheet {
             self.look_for_camera();
         }
         let field = sheets::first_field(&sheet, byo_kit::device::is_phone(&self.window));
@@ -339,19 +341,13 @@ impl Pages {
                 self.draw();
             }
             ("back-person", Some(Sheet::BackIn)) => {
-                let sheet = Sheet::Digits {
-                    address: String::new(),
-                    helper: String::new(),
-                    digits: String::new(),
-                    error: String::new(),
-                    is_busy: false,
-                };
-                self.open_sheet(sheet, seat);
+                self.open_sheet(Sheet::digits(String::new()), seat);
             }
             ("back-kit", Some(Sheet::BackIn)) => {
                 let sheet = Sheet::Kit {
                     typed: String::new(),
                     server: String::new(),
+                    is_scanning: false,
                     error: String::new(),
                     is_busy: false,
                     is_opening: false,
@@ -380,6 +376,20 @@ impl Pages {
             ("scan" | "type", Some(Sheet::Pair(pair))) => {
                 pair.is_scanning = name == "scan" && !pair.is_joining;
                 pair.error.clear();
+                self.draw();
+                self.focus_step();
+            }
+            (
+                "scan" | "type",
+                Some(Sheet::Kit {
+                    is_scanning,
+                    error,
+                    is_busy,
+                    ..
+                }),
+            ) => {
+                *is_scanning = name == "scan" && !*is_busy;
+                error.clear();
                 self.draw();
                 self.focus_step();
             }

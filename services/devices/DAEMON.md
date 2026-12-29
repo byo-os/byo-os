@@ -81,7 +81,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?lost device= do=ring\|lock\|sign-out\|found message=` | See below |
 | `?wake device=` | `offline` if no own device is in its network now |
 | `?delete-account` | See below |
-| `?trust person=`, `.distrust person=`, `?recovery-kit` | `text`, `words`, `server`. Those who trust each other hear the `address` of the other one, which is in `linked-person`, also with `trusts-me` |
+| `?trust person=`, `.distrust person=`, `?recovery-kit` | `text` (for a QR code, with the server after a `/`, which `?recover words=` takes, too), `words`, `server`. Those who trust each other hear the `address` of the other one, which is in `linked-person`, also with `trusts-me` |
 | `?set-password email= password=`, `.forget-password` | |
 | `?sign-in address= password=` | `digits` or `waiting`, and `invite`. Another device has to approve it, then `?confirm invite=` here |
 | `?recover way=password address= password=`, then `?sign-in-code code=` | `sent`, then nothing or `wait` |
@@ -171,6 +171,8 @@ that someone has opened a file from afar, which is only taken while that device 
   computer, and on the new device. Until then, neither gets anything from the other.
 - For the server, the account belongs to whoever got back in with the key that counted. Old keys, and the same one again, are refused.
 - The name before the `@` stays the same.
+- `linked-person` has `recovering` while someone who has chosen this account for it asks for help, and `confirmed` once their digits were entered here.
+  In `link-account` of the new device, `digits` are those to tell them, and `pieces` how many have helped, or whether the password was right.
 - `link-account` has `recovery-wait` in days, `recovery-wait-next` and `recovery-wait-from` if a shorter one counts later, and the flag `recovery-wait-fixed` if the server is an older one, which always takes 3 days. `?recovery-wait` then has
   the error `version` and `days=3`. Its other errors are `wrong`, `no-server`, `offline`, `not-ready`, `unconfirmed`, and `not-allowed` for a shared device. `recovering-until` says until when a recovery waits that someone has begun.
 

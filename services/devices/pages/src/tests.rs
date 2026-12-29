@@ -831,7 +831,21 @@ fn recovering_with_a_trusted_person() {
         "waiting",
     );
     test.send("@link-account devices:account digits=482915");
-    test.has(&["482 915", "You may have to wait"]);
+    test.has(&[
+        "482 915",
+        "You may have to wait",
+        "Waiting for a Trusted Person",
+        "Show Digits…",
+    ]);
+    // Who has closed it can see them again.
+    test.press("sheet-cancel");
+    test.press("go-digits");
+    test.has(&["482 915"]);
+    let wait = NOW + 86_400;
+    test.send(&format!(
+        "@link-account devices:account pieces=1 wait={wait}"
+    ));
+    test.has(&["You can use your account from", "label=Done"]);
     test.send("@link-account devices:account state=ready");
     test.has(&["-app-window dp-sheet"]);
 }
@@ -855,6 +869,8 @@ fn helping_someone_to_recover() {
     test.press("sheet-next");
     test.answer("help-recover", &[], "");
     test.has(&["-app-window dp-sheet", "You’ve helped “Bob”"]);
+    test.send("@linked-person devices:bob confirmed");
+    test.has(&["You’ve confirmed that it’s them", "-button dp-go-help"]);
 }
 
 #[test]
@@ -2070,7 +2086,33 @@ fn whoever_helps_finds_the_addresses() {
     );
     test.has(&[
         "You can help to recover this account",
-        "bob@example.org for the account",
-        "ana@example.org for you",
+        "their account (bob@example.org)",
+        "yours (ana@example.org)",
     ]);
+}
+
+#[test]
+fn a_kit_in_front_of_the_camera() {
+    let mut test = Test::empty(Home::Settings);
+    test.pages.has_camera.store(true, Ordering::Relaxed);
+    test.press("go-recover");
+    test.press("sheet-back-kit");
+    test.has(&["label=\"Scan Code…\""]);
+    test.press("sheet-scan");
+    test.has(&["+code-scanner dp-scan", "Hold the page"]);
+    test.event("found", "scan text=byo1:abc");
+    let out = test.has(&["This code is for something else."]);
+    assert!(!out.contains("?recover "), "{out}");
+    test.event("found", "scan text=BYO-RECOVERY1:ABC");
+    test.has(&["doesn’t say where your account is"]);
+    let code = "BYO-RECOVERY1:ABC/DEVICES.EXAMPLE.ORG";
+    test.event("found", &format!("scan text={code}"));
+    // It sees the same code many times.
+    test.event("found", &format!("scan text={code}"));
+    let asked = format!("words={code}");
+    let out = test.has(&[&asked]);
+    assert_eq!(out.matches("?recover ").count(), 1, "{out}");
+    let seq = Test::seq(&out, "recover");
+    test.send(&format!(".recover {seq} error=unknown"));
+    test.has(&["This server has no account"]);
 }

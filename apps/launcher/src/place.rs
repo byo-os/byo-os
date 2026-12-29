@@ -455,7 +455,7 @@ impl Launcher {
         self.leave_desktop(page);
         let place = &mut self.place;
         for number in place.places.keys() {
-            page.remove("dock-place", &format!("place-{number}"));
+            page.remove("dock-place", &format!("spot-{number}"));
         }
         for number in place.covers.keys() {
             page.remove("view", &format!("cover-{number}"));
@@ -701,12 +701,12 @@ impl Launcher {
                 let mut props = props.clone();
                 let takes = takes.filter(|_| props.iter().any(|p| p.key() == "shows"));
                 props.extend(takes.map(|ms| val("takes", ms.to_string())));
-                page.put("dock-place", &format!("place-{number}"), &props);
+                page.put("dock-place", &format!("spot-{number}"), &props);
             }
         }
         for number in self.place.places.keys() {
             if !places.contains_key(number) {
-                page.remove("dock-place", &format!("place-{number}"));
+                page.remove("dock-place", &format!("spot-{number}"));
             }
         }
         for number in self.place.covers.keys() {

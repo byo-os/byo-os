@@ -532,8 +532,14 @@ impl Service {
             .log
             .as_ref()
             .and_then(|l| l.state().servers.first().map(|s| s.host.clone()));
+        // The code on the page has all that one needs.
+        let mut text = key.text();
+        if let Some(server) = &server {
+            text.push('/');
+            text.push_str(&server.to_ascii_uppercase());
+        }
         let props = [
-            val("text", key.text().as_str()),
+            val("text", text.as_str()),
             val("words", key.words().as_str()),
             val("server", server.unwrap_or_default()),
         ];
@@ -689,7 +695,15 @@ impl Service {
         }
         if let Some(words) = get(props, "words") {
             let words = Zeroizing::new(words.to_owned());
-            let server = get(props, "server").or_else(|| get(props, "address"));
+            let (words, there) = match words.split_once('/') {
+                Some((words, there)) => {
+                    (Zeroizing::new(words.to_owned()), Some(there.to_lowercase()))
+                }
+                None => (words, None),
+            };
+            let server = get(props, "server")
+                .or_else(|| get(props, "address"))
+                .or(there.as_deref());
             let server = server.and_then(|s| host(s.rsplit('@').next().unwrap_or_default()));
             return self.recover_with_words(seq, words, server);
         }

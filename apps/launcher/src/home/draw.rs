@@ -537,10 +537,7 @@ impl Launcher {
             for id in &item.windows {
                 if let Some(window) = self.tree.get(id).map(|w| text(w, "window").to_owned()) {
                     let number = self.number(id);
-                    places.insert(
-                        format!("place-{number}"),
-                        place(area, val("window", window)),
-                    );
+                    places.insert(format!("spot-{number}"), place(area, val("window", window)));
                 }
             }
         }

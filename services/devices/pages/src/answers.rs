@@ -58,6 +58,7 @@ impl Pages {
         }
         if let (Some(Sheet::Server { invitation, .. }), "invitation") = (&mut self.sheet, why) {
             invitation.get_or_insert_default();
+            self.focus_step();
         }
         match asked {
             Asked::Created => match failed {

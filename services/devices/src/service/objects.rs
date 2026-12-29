@@ -107,6 +107,9 @@ impl Service {
                 "recovering",
                 self.kept.helping.contains_key(account),
             );
+            let holding = self.kept.holding.get(account);
+            let is_confirmed = holding.is_some_and(|h| h.told.is_some());
+            flag_if(&mut props, "confirmed", is_confirmed);
             flag_if(
                 &mut props,
                 "recovered",

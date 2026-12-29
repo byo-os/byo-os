@@ -153,4 +153,27 @@ impl Pages {
             self.tell("Can’t save the recovery kit", &format!("{e}."));
         }
     }
+
+    /// The camera has seen a code, while it looks for that of a recovery kit.
+    pub(crate) fn scanned_kit(&mut self, text: &str) {
+        const START: &str = "BYO-RECOVERY1:";
+        let Some(Sheet::Kit { error, is_busy, .. }) = &mut self.sheet else {
+            return;
+        };
+        if *is_busy {
+            return;
+        }
+        let is_kit = text.starts_with(START) && text.len() < 400;
+        // Those from before don't say where the account is.
+        *error = match is_kit && text.contains('/') {
+            true => String::new(),
+            false if is_kit => "This code doesn’t say where your account is. Enter the words and the address of your server.".to_owned(),
+            false => "This code is for something else.".to_owned(),
+        };
+        if error.is_empty() {
+            *is_busy = true;
+            self.ask(LINK, "recover", &[val("words", text)], Asked::Finished);
+        }
+        self.draw();
+    }
 }

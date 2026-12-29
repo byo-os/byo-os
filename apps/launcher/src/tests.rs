@@ -375,7 +375,7 @@ fn minimized_windows_in_the_dock() {
     let mut t = start();
     let out = t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One");
     // Windows know where their app is, before they need it.
-    has(&out, "+dock-place place-");
+    has(&out, "+dock-place spot-");
     has(&out, "window=x:1");
     assert!(!out.contains("shows"), "{out}");
     let number = t.launcher.number("w:1");
@@ -391,7 +391,7 @@ fn minimized_windows_in_the_dock() {
     has(&out, "width=44 height=44\n");
     has(
         &t.send("-window-info w:1"),
-        &format!("-dock-place place-{number}"),
+        &format!("-dock-place spot-{number}"),
     );
 }
 
@@ -473,7 +473,7 @@ fn how_the_dock_gets_larger() {
     has(&out, "shows takes=300");
     // At another side, everything is there at once.
     let out = t.send("!change 0 dock-position value=left");
-    has(&out, "+dock-place place-");
+    has(&out, "+dock-place spot-");
     assert!(!out.contains("takes="), "{out}");
     assert!(!out.contains("enter=\"h-0"), "{out}");
     assert!(!out.contains("left 300ms"), "{out}");

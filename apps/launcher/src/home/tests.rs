@@ -179,7 +179,7 @@ fn a_tap_opens_an_app_from_its_icon() {
     let number = t.id("w:1");
     has(
         &out,
-        &format!("+dock-place place-{number} window=x:1 x=27.8 y=58.0 "),
+        &format!("+dock-place spot-{number} window=x:1 x=27.8 y=58.0 "),
     );
     t.finger("pointerdown", at, 80);
     let out = t.finger("pointerup", at, 80);

@@ -90,6 +90,8 @@ pub struct Person {
     pub is_trusted: bool,
     /// They have lost their devices, and a new one asks for help.
     pub is_recovering: bool,
+    /// Someone has entered their digits here.
+    pub is_confirmed: bool,
     /// They have chosen us to help them with that.
     pub trusts_me: bool,
     /// They got back in, so it could be somebody else until the numbers were compared again.
@@ -186,6 +188,8 @@ pub struct Account {
     pub address: String,
     /// What a trusted person has to be told
     pub digits: Option<String>,
+    /// Someone who helps has confirmed it, or a password was right.
+    pub has_piece: bool,
     /// Until when someone who has signed in has to wait
     pub wait: Option<i64>,
     /// There is a passphrase for remote access.
@@ -384,6 +388,7 @@ fn person(object: &Object) -> Person {
         is_trusted: is_on(object, "trusted"),
         trusts_me: is_on(object, "trusts-me"),
         is_recovering: is_on(object, "recovering"),
+        is_confirmed: is_on(object, "confirmed"),
         was_recovered: is_on(object, "recovered") && !is_on(object, "verified"),
         state: text(object, "state").to_owned(),
         address: clean(text(object, "address")),
@@ -486,6 +491,7 @@ fn account(object: &Object) -> Account {
             .split(',')
             .next()
             .and_then(crate::sheets::six_digits),
+        has_piece: !matches!(text(object, "pieces"), "" | "0"),
         wait: time(object, "wait"),
         has_passphrase: is_on(object, "passphrase"),
         recovery_wait: recovery_wait(text(object, "recovery-wait")).unwrap_or(3),

@@ -56,7 +56,7 @@ With a server, you also choose how long a new device has to wait after recovery.
 
 ## Recover your account
 
-On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them. They can see the addresses that you need under *People and Groups* in Settings, and then need the digits that you see. With a Recovery Kit, open the file, or enter the words and the server that are on the page.
+On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them. They can see the addresses that you need under *People and Groups* in Settings, and then need the digits that you see. With a Recovery Kit, open the file, scan the code on the page with a camera, or enter the words and the server.
 
 Devices that you still have don’t share anything with the new one until you confirm it on each of them. If one of them says that a new device wants to use your account and it isn’t yours, press *Refuse…*.
 

@@ -29,6 +29,14 @@ pub(super) fn hosts(app: &Pages) -> Option<Part> {
 
 /// Before there is an account
 pub(super) fn begin(app: &Pages, account: &Account) -> Part {
+    if account.digits.is_some() && !account.has_piece {
+        return Empty::new("Waiting for a Trusted Person")
+            .icon(DEVICES)
+            .note("They have to enter digits that you tell them.")
+            .button("dp-go-digits", "Show Digits…", "primary")
+            .button("dp-go-recover", "Use Another Way…", "")
+            .part("dp-nothing");
+    }
     if let Some(wait) = account.wait.filter(|w| *w > app.now) {
         let title = format!("You Can Use Your Account From {}", words::at(wait));
         return Empty::new(title)

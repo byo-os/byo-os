@@ -140,6 +140,13 @@ impl Pages {
             *digits = new;
             *is_busy = false;
         }
+        // Someone has entered them there. It only takes a while now.
+        let until = account.filter(|a| a.has_piece).and_then(|a| a.wait);
+        if let (Some(Sheet::Digits { digits, .. }), Some(until)) = (&self.sheet, until)
+            && !digits.is_empty()
+        {
+            self.sheet = Some(Sheet::Wait { until });
+        }
         // It has worked, which nobody else says if it takes days.
         let is_back = matches!(
             &self.sheet,

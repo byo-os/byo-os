@@ -21,7 +21,7 @@ fn requests(app: &Pages) -> Vec<Request> {
     let people = model.people.iter().filter_map(|p| {
         let what = match &*p.state {
             "asks" => "Wants to connect",
-            "accepted" if p.is_recovering => "Needs help",
+            "accepted" if p.is_recovering && !p.is_confirmed => "Needs help",
             "accepted" if p.was_recovered => "Recovered",
             _ => return None,
         };
@@ -197,9 +197,14 @@ pub(super) fn person(app: &Pages, person: &Person) -> Vec<Part> {
             if person.is_recovering {
                 all.push(card("dp-needs-help", "", |page| {
                     let title = "Wants to recover their account";
-                    let note = "They have chosen you to confirm that it’s them.";
-                    icon_row("dp-needs-help", WARNING, title, note, page, |page| {
-                        small(app, "help", "Help…", page);
+                    let (icon, note) = match person.is_confirmed {
+                        true => (PEOPLE, "You’ve confirmed that it’s them. Their other devices can still refuse it."),
+                        false => (WARNING, "They have chosen you to confirm that it’s them."),
+                    };
+                    icon_row("dp-needs-help", icon, title, note, page, |page| {
+                        if !person.is_confirmed {
+                            small(app, "help", "Help…", page);
+                        }
                     });
                 }));
             }
@@ -257,7 +262,7 @@ fn person_head(app: &Pages, person: &Person) -> Part {
 /// Everything that this person may do, in one choice. The page Permissions has each thing on its own.
 fn level(app: &Pages) -> Option<Part> {
     let level = app.level()?;
-    Some(card("dp-level", "", |page| {
+    Some(card("dp-may", "", |page| {
         let options = LEVELS.map(|(name, label)| format!("{name}={label}"));
         form::wide_row("dp-level", "Permissions", "", page, |page| {
             form::select_as_wide("dp-level", &options.join("\n"), level, "w-64", page);
@@ -315,7 +320,7 @@ fn helping(app: &Pages, person: &Person) -> Option<Part> {
     Some(card("dp-helping", "", |page| {
         let title = "You can help to recover this account";
         let note = format!(
-            "“{}” then needs these addresses from you: {} for the account, and {} for you.",
+            "If {} loses all devices, tell them the address of their account ({}) and yours ({}).",
             person.name, person.address, own
         );
         form::wide_row("dp-helping", title, &note, page, |_| ());
