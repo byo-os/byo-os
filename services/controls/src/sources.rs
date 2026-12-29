@@ -160,6 +160,10 @@ impl Item {
     fn look(&self, list: Option<&List>) -> Prop {
         let row = "relative w-full shrink-0 flex-row items-center px-side-item";
         let shown = if self.is_hidden { "hidden" } else { "flex" };
+        if self.is("heading") && self.get("label").is_empty() && !self.can_close() {
+            // Only space between two groups
+            return class(format!("{shown} {row} h-3"));
+        }
         if self.is("heading") {
             // There is some space between a group and the one before it.
             let above = if self.index == 0 { "" } else { "mt-2" };

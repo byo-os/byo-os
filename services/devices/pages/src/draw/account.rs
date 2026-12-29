@@ -77,6 +77,7 @@ pub(super) fn account(app: &Pages, account: &Account) -> Vec<Part> {
         });
     }));
     all.extend(someone_wants_in(account));
+    all.extend(devices::review(app));
     all.push(card("dp-links", "", |page| {
         link("link-recovery", RECOVERY, "Sign-In and Recovery", "", page);
         link(
@@ -99,10 +100,9 @@ pub(super) fn account(app: &Pages, account: &Account) -> Vec<Part> {
             });
         }
         for (i, device) in devices::others(app).into_iter().enumerate() {
-            let icon = words::icon(&device.kind);
             show(
                 i,
-                icon,
+                devices::icon(device),
                 &device.name,
                 &devices::state(device, app.now),
                 page,

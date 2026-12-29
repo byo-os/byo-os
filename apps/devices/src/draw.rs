@@ -201,6 +201,8 @@ fn rows(pages: &Pages) -> Vec<Row> {
         let mut row = entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind));
         if d.is_unconfirmed {
             (row.icon, row.detail) = (WARNING, "Not confirmed");
+        } else if !d.lost.is_empty() {
+            row.detail = "Lost";
         }
         row
     });

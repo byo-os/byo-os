@@ -105,7 +105,7 @@ back to the content in a narrow window. With `focusable=controls`, pressing it d
 | `count`, `badge` | a number at the end, which is fainter, or stands out |
 | `action`, `action-icon` | a small button at the end, which sends `!press` for the item |
 | `level` | how far in it is, in a tree |
-| `heading` | only a title, which nobody can select |
+| `heading` | only a title, which nobody can select. Without a `label`, it is a bit of space between two groups |
 | `collapsible`, `collapsed` | of a `heading`: a press hides what is below it, up to the next one. The heading gets `!change collapsed=`, so an app can also leave out these items, if there are many |
 | `editing` | it doesn't look selected, as someone changes its name |
 | `highlighted` | what someone drags would go there |

@@ -63,10 +63,31 @@ pub(super) fn others(app: &Pages) -> Vec<&Device> {
 /// How a device is, in a word or two
 pub(super) fn state(device: &Device, now: i64) -> String {
     match () {
+        () if !device.lost.is_empty() => "Lost".to_owned(),
         () if device.is_unconfirmed => "Not confirmed".to_owned(),
         () if device.has_not_rejoined => "Not rejoined".to_owned(),
         () => words::state(device, now),
     }
+}
+
+/// Its own symbol, or a warning if it could be somebody else’s
+pub(super) fn icon(device: &Device) -> &'static str {
+    match device.is_unconfirmed {
+        true => WARNING,
+        false => words::icon(&device.kind),
+    }
+}
+
+/// A new device that is in the account. Nothing goes to it before someone has answered this.
+pub(super) fn review(app: &Pages) -> Option<Part> {
+    let device = app.model.unconfirmed().next()?;
+    Some(card("dp-review", "", |page| {
+        let title = format!("“{}” {}", device.name, words::joined(&device.joined));
+        let note = "It gets nothing from this device until you have confirmed it here.";
+        icon_row("dp-review", WARNING, &title, note, page, |page| {
+            small(app, "review", "Review…", page);
+        });
+    }))
 }
 
 const REJOIN: &str = "Confirm it there. Until then, it doesn’t share anything with this one.";
@@ -77,16 +98,7 @@ pub(super) fn this_device(app: &Pages, account: &Account) -> Vec<Part> {
         all.push(device_head(this, "This device"));
     }
     all.extend(super::account::someone_wants_in(account));
-    // Nothing goes to it before someone has answered this.
-    if let Some(device) = app.model.unconfirmed().next() {
-        all.push(card("dp-review", "", |page| {
-            let title = format!("“{}” {}", device.name, words::joined(&device.joined));
-            let note = "It gets nothing from this device until you have confirmed it here.";
-            icon_row("dp-review", WARNING, &title, note, page, |page| {
-                small(app, "review", "Review…", page);
-            });
-        }));
-    }
+    all.extend(review(app));
     let below = [("rename", "Rename…"), ("remove", "Remove This Device…")];
     all.extend(buttons(app, "dp-own", &below));
     all

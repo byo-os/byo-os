@@ -1993,3 +1993,21 @@ fn how_long_guests_stay() {
     );
     assert!(today >= NOW && today < tomorrow && tomorrow - NOW < 50 * 3600);
 }
+
+#[test]
+fn the_account_says_which_devices_need_attention() {
+    let mut test = Test::ready(Home::Settings);
+    test.go(Place::Account);
+    test.send(
+        "+linked-device devices:new name=\"New Laptop\" own state=online unconfirmed joined=password
+         @linked-device devices:nas lost=locked",
+    );
+    test.has(&[
+        "“New Laptop” was added with email and password",
+        "Not confirmed",
+        "Lost",
+    ]);
+    // Devices has the page of it.
+    test.press("go-review");
+    test.has(&["?open ", "url=byo-devices:new"]);
+}
