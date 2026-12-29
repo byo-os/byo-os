@@ -654,6 +654,27 @@ fn scroll_messages_stay_within_bounds() {
     assert!(output.take().contains("!scroll 1 a:v"));
 }
 
+/// See `third_party/bevy_ui.patch`.
+#[test]
+fn a_minimum_is_not_the_width_of_a_text() {
+    let mut app = app();
+    let words = "some words that need several lines ".repeat(4);
+    for (id, class) in [("a", "flex-1 min-w-0"), ("b", "flex-1 min-w-[20px]")] {
+        let text = format!(
+            "+view {id} class=\"absolute w-[300px] h-[200px] flex-col overflow-y-scroll\" {{
+                +view {id}-row class=\"w-full shrink-0 flex-row\" {{
+                    +text {id}-text content=\"{words}\" class=\"{class} break-words\"
+                }}
+            }}"
+        );
+        send(&mut app, &text);
+        let node = |id: &str| app.world().get::<ComputedNode>(find(&app, id).unwrap());
+        let (all, text) = (node(id).unwrap(), node(&format!("{id}-text")).unwrap());
+        assert!(text.size().y > 40.0);
+        assert_eq!(all.content_size().y, text.size().y);
+    }
+}
+
 #[test]
 fn views_scroll_even_if_nobody_is_told() {
     use crate::events::observers::Scrolling;

@@ -16,6 +16,12 @@ jobs:
       - run: rustup toolchain install # version pinned in rust-toolchain.toml
       - run: cargo fmt --check --all
 
+  patches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: third_party/patch.sh --check
+
   check:
     runs-on: ubuntu-latest
     steps:

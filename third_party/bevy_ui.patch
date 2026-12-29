@@ -1,0 +1,53 @@
+--- a/src/layout/ui_surface.rs
++++ b/src/layout/ui_surface.rs
+@@ -264,8 +264,15 @@
+                                     };
+                                     let buffer = get_text_buffer(
+                                         crate::widget::TextMeasure::needs_buffer(
+-                                            measure_args.resolve_width().effective,
+-                                            measure_args.resolve_height().effective,
++                                            // BYO/OS: see `ResolvedAxis::for_text`
++                                            measure_args
++                                                .resolve_width()
++                                                .for_text(known_dimensions.width)
++                                                .effective,
++                                            measure_args
++                                                .resolve_height()
++                                                .for_text(known_dimensions.height)
++                                                .effective,
+                                             available_space.width,
+                                         ),
+                                         ctx,
+--- a/src/measurement.rs
++++ b/src/measurement.rs
+@@ -48,6 +48,16 @@
+     pub effective: Option<f32>,
+ }
+ 
++impl ResolvedAxis {
++    // BYO/OS: A minimum isn't a size. With it, a text with `min-width: 0` was measured as if it had no width, so
++    // each letter was on a line of its own, and what is around it seemed to scroll.
++    /// The same for a text, which is only limited by a minimum
++    pub fn for_text(mut self, known_size: Option<f32>) -> Self {
++        self.effective = known_size.or(self.preferred.maybe_clamp(self.min, self.max));
++        self
++    }
++}
++
+ fn resolve_axis(
+     known_size: Option<f32>,
+     available_space: AvailableSpace,
+--- a/src/widget/text.rs
++++ b/src/widget/text.rs
+@@ -203,8 +203,9 @@
+ 
+ impl Measure for TextMeasure {
+     fn measure(&mut self, measure_args: MeasureArgs) -> Vec2 {
+-        let mut width = measure_args.resolve_width();
+-        let height = measure_args.resolve_height();
++        // BYO/OS: see `ResolvedAxis::for_text`
++        let mut width = measure_args.resolve_width().for_text(measure_args.known_width);
++        let height = measure_args.resolve_height().for_text(measure_args.known_height);
+ 
+         let MeasureArgs {
+             available_width,

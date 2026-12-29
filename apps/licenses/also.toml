@@ -13,6 +13,10 @@ name = "bevy_text"
 note = "This is a changed copy: a text with a glyph that has no picture is shown without that glyph. The change is marked with BYO/OS."
 
 [[crate]]
+name = "bevy_ui"
+note = "This is a changed copy: a minimum width or height of a text isn't taken for its size. The change is marked with BYO/OS."
+
+[[crate]]
 name = "wayland-protocols-plasma"
 license = "MIT AND LGPL-2.1-or-later AND MIT-CMU"
 note = "The Rust code has the MIT license. The descriptions of the protocols, which other code is made from, are by KDE and others, and have licenses of their own."

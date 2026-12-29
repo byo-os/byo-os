@@ -7,3 +7,11 @@ own licenses.
   for spaces of emoji fonts such as Nudge and Noto Color Emoji. Here, only that glyph is left out. The
   change is in `src/pipeline.rs`, marked with `BYO/OS`. It can go once Bevy does the same. Fonts that are
   made of pixels also stay at whole pixels after a character of another font there.
+- `bevy_ui` 0.20.1: a text with a minimum width or height was measured as if that were its size, so what scrolls
+  seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
+  `src/layout/ui_surface.rs`, marked with `BYO/OS`.
+
+Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,
+which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy,
+change the versions and checksums in `patch.sh`, and run it without anything: it stops where a patch doesn't fit any more.
+The copies are in the repository so that building doesn't need any of this.

@@ -197,3 +197,4 @@ overflow-checks = false
 # See third_party/README.md.
 [patch.crates-io]
 bevy_text = { path = "third_party/bevy_text" }
+bevy_ui = { path = "third_party/bevy_ui" }

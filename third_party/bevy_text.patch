@@ -1,0 +1,243 @@
+--- a/src/pipeline.rs
++++ b/src/pipeline.rs
+@@ -11,7 +11,7 @@
+ use bevy_reflect::{std_traits::ReflectDefault, Reflect};
+ use core::hash::BuildHasher;
+ use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
+-use parley::{Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
++use parley::{FontFamily, FontFamilyName, Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
+ use swash::FontRef;
+ 
+ use crate::{
+@@ -84,6 +84,7 @@
+         base_rem_size: RemSize,
+     ) -> Result<(), TextError> {
+         computed.entities.clear();
++        computed.struts.clear();
+         computed.needs_rerender = false;
+         computed.uses_rem_sizes = false;
+         computed.uses_viewport_sizes = false;
+@@ -209,6 +210,9 @@
+                 }
+             }
+ 
++            // BYO/OS: see `ComputedTextBlock::line_box`.
++            let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
++
+             let mut start = 0;
+             for section in sections.drain(..) {
+                 match section.text_item {
+@@ -229,6 +233,14 @@
+ 
+                         let resolved_family = text_font.font.resolve_font_family(fonts)?;
+ 
++                        // All fonts have the letters of ASCII.
++                        if !text.is_ascii()
++                            && let Some(first) = first_family(&resolved_family)
++                        {
++                            let index = section.index as u32;
++                            probes.push((index, first, section.logical_font_size, text_font));
++                        }
++
+                         builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
+                         builder.push(
+                             StyleProperty::Brush(TextBrush::new(
+@@ -282,6 +294,25 @@
+ 
+             builder.build_into(layout, text);
+             layout_with_bounds(layout, bounds, justify);
++            for (index, family, size, font) in probes {
++                let mut probe = Layout::new();
++                let mut builder =
++                    layout_cx
++                        .0
++                        .ranged_builder(&mut (*font_cx), " ", scale_factor, true);
++                builder.push_default(StyleProperty::FontFamily(family));
++                builder.push_default(StyleProperty::FontSize(size));
++                builder.push_default(StyleProperty::FontWeight(font.weight.into()));
++                builder.push_default(StyleProperty::FontWidth(font.width.into()));
++                builder.push_default(StyleProperty::FontStyle(font.style.into()));
++                builder.push_default(StyleProperty::FontVariations((&font.font_variations).into()));
++                builder.build_into(&mut probe, " ");
++                probe.break_all_lines(None);
++                if let Some(line) = probe.get(0) {
++                    let metrics = line.metrics();
++                    computed.struts.push((index, metrics.ascent, metrics.descent));
++                }
++            }
+             Ok(())
+         };
+ 
+@@ -354,11 +385,17 @@
+         computed.needs_rerender = false;
+         layout_info.clear();
+ 
+-        let layout = &mut computed.layout;
+-        layout_with_bounds(layout, bounds, justify);
++        layout_with_bounds(&mut computed.layout, bounds, justify);
++        let layout = &computed.layout;
+         layout_info.scale_factor = layout.scale();
+ 
+         for (line_index, line) in layout.lines().enumerate() {
++            // BYO/OS: letters of other fonts don't move the line.
++            let line_box = computed.line_box(line_index);
++            let line_shift = line_box.map_or(0.0, |b| b.baseline - line.metrics().baseline);
++            // Lines that are centered or at the right start at a whole pixel, too, so that they aren't blurred.
++            let start = line.metrics().offset;
++            let start_shift = start.round() - start;
+             for item in line.items() {
+                 match item {
+                     PositionedLayoutItem::GlyphRun(glyph_run) => {
+@@ -386,6 +423,17 @@
+ 
+                         let mut maybe_scaler = None;
+ 
++                        // BYO/OS: glyphs that are all whole pixels wide are those of a font that is made of
++                        // pixels. After one of another font, they would be between two of them, and blurred.
++                        let is_whole = |x: f32| (x - x.round()).abs() < 0.01;
++                        let mut glyphs = glyph_run.positioned_glyphs();
++                        let has_pixels = glyphs.all(|g| is_whole(g.advance));
++                        let run_start = glyph_run.offset() + start_shift;
++                        let run_shift = match has_pixels {
++                            true => start_shift + run_start.round() - run_start,
++                            false => start_shift,
++                        };
++
+                         for glyph in glyph_run.positioned_glyphs() {
+                             let Ok(glyph_id) = u16::try_from(glyph.id) else {
+                                 continue;
+@@ -413,17 +461,22 @@
+                                                 .build(),
+                                         );
+                                     }
+-                                    add_glyph_to_atlas(
++                                    let added = add_glyph_to_atlas(
+                                         font_atlases,
+                                         textures,
+                                         maybe_scaler.as_mut().unwrap(),
+                                         font_smoothing,
+                                         glyph_id,
+-                                    )?
++                                    );
++                                    match added {
++                                        // BYO/OS: fonts with pictures have none for their space.
++                                        Err(TextError::FailedToGetGlyphImage(_)) => continue,
++                                        added => added?,
++                                    }
+                                 }
+                             };
+ 
+-                            let glyph_pos = Vec2::new(glyph.x, glyph.y);
++                            let glyph_pos = Vec2::new(glyph.x + run_shift, glyph.y + line_shift);
+                             let size = atlas_info.rect.size();
+ 
+                             layout_info.glyphs.push(PositionedGlyph {
+@@ -448,10 +501,10 @@
+                                 glyph_run.offset() + glyph_run.advance(),
+                                 line.metrics().block_max_coord,
+                             ),
+-                            strikethrough_y: glyph_run.baseline()
++                            strikethrough_y: glyph_run.baseline() + line_shift
+                                 - run.metrics().strikethrough_offset,
+                             strikethrough_thickness: run.metrics().strikethrough_size,
+-                            underline_y: glyph_run.baseline() - run.metrics().underline_offset,
++                            underline_y: glyph_run.baseline() + line_shift - run.metrics().underline_offset,
+                             underline_thickness: run.metrics().underline_size,
+                         });
+                     }
+@@ -476,6 +529,19 @@
+     }
+ }
+ 
++/// BYO/OS: the font that a text is meant to have, without those for the letters that are missing in it
++fn first_family(family: &FontFamily<'_>) -> Option<FontFamily<'static>> {
++    let name = match family {
++        FontFamily::Single(name) => name,
++        FontFamily::List(all) => all.first()?,
++        FontFamily::Source(_) => return None,
++    };
++    Some(FontFamily::Single(match name {
++        FontFamilyName::Named(name) => FontFamilyName::Named(name.clone().into_owned().into()),
++        FontFamilyName::Generic(generic) => FontFamilyName::Generic(*generic),
++    }))
++}
++
+ /// Render information for a corresponding text block.
+ ///
+ /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
+--- a/src/text.rs
++++ b/src/text.rs
+@@ -66,6 +66,65 @@
+     // Used by dependents to determine if they should update a text block on changes to
+     // the rem size.
+     pub(crate) uses_rem_sizes: bool,
++    // BYO/OS: ascent and descent of the first font of sections, which may have letters from other fonts.
++    pub(crate) struts: SmallVec<[(u32, f32, f32); 1]>,
++}
++
++/// BYO/OS: where a line is, as its own fonts say
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub struct LineBox {
++    /// The top
++    pub min: f32,
++    /// The bottom
++    pub max: f32,
++    /// What letters stand on
++    pub baseline: f32,
++}
++
++impl ComputedTextBlock {
++    /// BYO/OS: where a line is. Letters that come from another font, as the first one of a text doesn't have them, make no
++    /// difference, as in CSS. Parley moves everything if those are higher, so lines would jump while someone types.
++    pub fn line_box(&self, line: usize) -> Option<LineBox> {
++        let line = self.layout.get(line)?;
++        let metrics = line.metrics();
++        let as_it_is = LineBox {
++            min: metrics.block_min_coord,
++            max: metrics.block_max_coord,
++            baseline: metrics.baseline,
++        };
++        if self.struts.is_empty() {
++            return Some(as_it_is);
++        }
++        let (mut ascent, mut descent, mut is_other) = (0.0f32, 0.0f32, false);
++        for item in line.items() {
++            // What is in a box may need the space.
++            let parley::PositionedLayoutItem::GlyphRun(run) = item else {
++                return Some(as_it_is);
++            };
++            let section = run.style().brush.section_index;
++            let strut = self.struts.iter().find(|s| s.0 == section);
++            is_other |= strut.is_some();
++            let own = run.run().metrics();
++            let (_, up, down) = strut.copied().unwrap_or((section, own.ascent, own.descent));
++            (ascent, descent) = (ascent.max(up), descent.max(down));
++        }
++        if !is_other {
++            return Some(as_it_is);
++        }
++        // The same as in Parley, which rounds them
++        let above = |ascent: f32, descent: f32| {
++            let leading = metrics.line_height - (ascent.round() + descent.round());
++            ((leading * 0.5).floor(), leading.round() - (leading * 0.5).floor())
++        };
++        let top = metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
++        let (over, under) = above(ascent, descent);
++        let baseline = top + over + ascent.round();
++        Some(LineBox {
++            min: baseline - ascent.round() - over.max(0.0),
++            max: baseline + descent.round() + under.max(0.0),
++            baseline,
++        })
++    }
+ }
+ 
+ impl Debug for ComputedTextBlock {
+@@ -116,6 +175,7 @@
+             entities: SmallVec::default(),
+             needs_rerender: true,
+             uses_rem_sizes: false,
++            struts: SmallVec::default(),
+             uses_viewport_sizes: false,
+         }
+     }
