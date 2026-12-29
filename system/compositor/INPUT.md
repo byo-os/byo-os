@@ -507,6 +507,12 @@ the search field. The `!focus` of what is on top has the flag `over`.
 
 The same is good for menus, dialogs and command palettes.
 
+## Focus instead of something
+
+As long as a view with `focus-instead=<id>` is there, nothing in the view with that ID gets the focus, whether someone presses it or a
+program asks for it. Both have to be from the same client. `byo-windows` uses it for modal dialogs, so an app that answers `!activate` of its window
+a bit late doesn't take the focus from the dialog that it has opened in the meantime.
+
 ## Trust
 
 An `ime` sees what is typed, and `.text` and `.focus` put things where they don't belong. So

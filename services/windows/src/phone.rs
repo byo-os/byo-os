@@ -522,6 +522,7 @@ impl Window {
             self.matte(),
         ];
         root.extend(self.accent_prop());
+        root.extend(self.waits());
         root.extend(on.place.frame.props());
         match self.is_wrapped() {
             true => root.push(val("pointer-events", "auto")),

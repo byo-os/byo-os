@@ -668,11 +668,7 @@ fn a_minimum_is_not_the_width_of_a_text() {
             }}"
         );
         send(&mut app, &text);
-        // Fonts load in the background.
-        for _ in 0..60 {
-            std::thread::sleep(Duration::from_millis(10));
-            app.update();
-        }
+        wait_for_fonts(&mut app, &format!("{id}-text"));
         let node = |id: &str| app.world().get::<ComputedNode>(find(&app, id).unwrap());
         let (all, text) = (node(id).unwrap(), node(&format!("{id}-text")).unwrap());
         assert!(text.size().y > 40.0);
@@ -2381,6 +2377,27 @@ fn focus_over_keeps_the_focus_below() {
 }
 
 #[test]
+fn nothing_has_the_focus_instead_of_a_dialog() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    let dialog = "+view a:dialog focus-instead=root {
+            +view a:name width=50 height=50 focusable events=\"focus,blur\"
+        }";
+    send(&mut app, &format!("{dialog} .focus a:name .focus a:one"));
+    assert_eq!(deliver(&mut app, &output, unhandled), ["focus a:name"]);
+    // It can also be in what waits for it, and others can't do this to anyone.
+    send(&mut app, "-view a:dialog");
+    send(
+        &mut app,
+        &format!("@view a:root {{ {dialog} }} .focus a:name"),
+    );
+    send(&mut app, "+view b:any focus-instead=root");
+    assert_eq!(deliver(&mut app, &output, unhandled), ["focus a:name"]);
+    send(&mut app, "-view a:dialog .focus a:one");
+    assert_eq!(deliver(&mut app, &output, unhandled), ["focus a:one"]);
+}
+
+#[test]
 fn autofocus_never_takes_the_focus_away() {
     let (mut app, output) = app_with_output();
     let events = "events=\"focus,blur\"";
@@ -2956,6 +2973,21 @@ fn reveal_waits_for_a_size() {
     assert_eq!(at(&app), 20.0);
 }
 
+/// Fonts load in the background. Until then, a text has no height.
+fn wait_for_fonts(app: &mut App, text: &str) {
+    let text = find(app, text).unwrap();
+    for _ in 0..1000 {
+        app.update();
+        if app.world().get::<ComputedNode>(text).unwrap().size().y > 0.0 {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    // What is around it follows.
+    app.update();
+    app.update();
+}
+
 #[test]
 fn a_caret_stays_in_sight_when_the_keyboard_comes() {
     for content in ["Name", "''"] {
@@ -2979,6 +3011,7 @@ fn caret_stays_in_sight(content: &str, scale: f32) {
         ),
     );
     app.update();
+    wait_for_fonts(&mut app, "t");
     let v = find(&app, "v").unwrap();
     let at = |app: &App| app.world().get::<ScrollPosition>(v).unwrap().y;
     send(&mut app, ".reveal t index=0");

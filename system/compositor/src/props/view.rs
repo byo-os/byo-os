@@ -143,6 +143,8 @@ pub struct ViewProps {
     // Tab goes to only one of the controls in it, and arrows to the others
     pub focus_group: bool,
     pub focus_over: bool,
+    // Nothing in the view with that ID gets the focus as long as this is there
+    pub focus_instead: Option<String>,
     // Get how far the mouse moves instead of where it is
     pub pointer_lock: bool,
     // As long as it has the mouse, shortcuts of others don't take keys from it, unless they are for `always`

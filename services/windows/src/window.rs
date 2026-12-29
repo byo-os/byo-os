@@ -1334,6 +1334,13 @@ impl Window {
     }
 
     /// Where the frame of a window is drawn that isn't a sheet
+    /// Nothing in the window that waits for a modal dialog gets the focus.
+    pub fn waits(&self) -> Option<Prop> {
+        let parent = self.parent.as_ref().filter(|_| self.modal)?;
+        let root = format!("{}-root", id_prefix(parent));
+        Some(Prop::val("focus-instead", root))
+    }
+
     fn moves(&self) -> Vec<Prop> {
         let mut props = self.shift.props().to_vec();
         props.retain(|p| p.key() != "transition");
@@ -1595,6 +1602,7 @@ impl Window {
         if self.is_dialog {
             root.push(Prop::val("pointer-events", "auto"));
         }
+        root.extend(self.waits());
         // What is around a dialog says it for that.
         root.extend(self.device().filter(|_| !self.is_wrapped()));
         root.extend(self.accent_prop());

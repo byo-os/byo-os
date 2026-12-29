@@ -98,7 +98,8 @@ fn dialogs_that_come_before_their_window() {
 fn a_modal_dialog_has_the_focus_of_its_window() {
     let mut t = Test::new();
     t.open("a", "width=600 height=400");
-    t.open("b", "width=400 height=300 parent=a modal");
+    let out = t.open("b", "width=400 height=300 parent=a modal");
+    has(&out, " focus-instead=app_-a-root");
     t.open("c", "width=400 height=300");
     has(&t.send(".activate app:a"), "!activate 3 app:b");
     assert!(t.window("b").active && t.window("a").order > t.window("c").order);

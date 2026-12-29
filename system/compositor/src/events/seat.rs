@@ -370,6 +370,31 @@ impl Run<'_> {
         self.entity(id).is_none_or(|e| is_usable(self.world, e))
     }
 
+    /// Whether an object is in a view that waits for another one, see `focus-instead`.
+    fn is_waiting(&self, id: &str) -> bool {
+        let Some(mut views) = self.world.try_query::<(Entity, &ViewProps)>() else {
+            return false;
+        };
+        let blocking = views.iter(self.world);
+        let mut blocking = blocking
+            .filter_map(|(e, v)| {
+                let client = crate::events::shortcut::client_of(self.id(e)?);
+                let waits = format!("{client}:{}", v.focus_instead.as_ref()?);
+                Some((e, waits))
+            })
+            .peekable();
+        if blocking.peek().is_none() {
+            return false;
+        }
+        let path: Vec<Entity> = self
+            .entity(id)
+            .map_or(Vec::new(), |e| self.path(e).collect());
+        blocking.any(|(e, waits)| {
+            let at = path.iter().position(|p| self.id(*p) == Some(&*waits));
+            at.is_some_and(|at| !path[..at].contains(&e))
+        })
+    }
+
     fn view(&self, entity: Entity) -> Option<&ViewProps> {
         self.world.get::<ViewProps>(entity)
     }
@@ -543,6 +568,10 @@ impl Run<'_> {
         };
         if !self.is_usable(target) {
             debug!("can't focus {target:?} while the screen is locked");
+            return;
+        }
+        if self.is_waiting(target) {
+            debug!("can't focus {target:?}, as it waits for something else");
             return;
         }
         let stack = &self.state(seat).focus;
