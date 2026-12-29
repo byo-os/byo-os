@@ -13,8 +13,8 @@ window-buttons = "left"
 window-title = "center"
 window-signs = "beads"
 titlebar-height = 22
-window-button-width = 14
-window-button-height = 14
+window-button-width = 13
+window-button-height = 13
 # Larger windows aren't better: the green one makes them as large as what is in them.
 window-zoom = "fit"
 sheet-look = "sheet"

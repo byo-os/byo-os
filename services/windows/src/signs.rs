@@ -320,7 +320,7 @@ impl Signs {
             Self::Squares | Self::Wedges => 0.0,
             Self::Flat => 4.0,
             Self::Boxes => 3.0,
-            Self::Beads => 7.0,
+            Self::Beads => 8.0,
             Self::Arrows | Self::Blocks | Self::Strip => 0.0,
         }
     }

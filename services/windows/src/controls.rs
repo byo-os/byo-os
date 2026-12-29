@@ -835,6 +835,8 @@ impl Window {
     fn side_inset(&self) -> f64 {
         match self.bar() > 0.0 || self.has_full_bar() {
             true if self.look.signs == Signs::Boxes => 4.0,
+            // Twice as far from the side as from the top. Those of 2002 were 9 pixels wide of it, and those of 2003 8.
+            true if self.look.signs == Signs::Beads => (self.inset() * 2.0).max(6.0),
             // Small buttons in a high title bar would leave no space for the title otherwise.
             true => self.inset().min(MOST_ASIDE),
             false => self.inset(),
