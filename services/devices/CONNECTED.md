@@ -2,7 +2,7 @@
 
 `byo-devices` connects the devices of a person with each other, and with those of friends and family. Everything else that
 goes between devices, such as the clipboard, files and backups, uses its connections. (What *kind* of device a screen is, a phone or a
-desktop, is in [`../DEVICES.md`](../DEVICES.md).)
+desktop, is in [`../DEVICES.md`](../DEVICES.md).) Which situations this was made for, and what each needs, is in [`USES.md`](USES.md).
 
 Four rules that everything here follows:
 
@@ -167,6 +167,8 @@ they were invited as, for the same reason as devices of an account. All members 
   all adults are.
 - Joining and becoming a `child` need that person's own `accept`, which names the group and the role. All other changes of roles are up to an organizer, and
   count at once.
+- Each member chooses which of their devices a group knows (all, for a family). It learns the keys of these, and of others only that they exist. Names and kinds in the log of an account are encrypted for
+  the account, and given to contacts only for the devices they may know.
 - Joining makes contacts of all members. They count as verified by the one who invited, and the app says so: “Verified by Ana”.
 - A group has a key that all members have, as an account does, for what it shares: folders, calendars and lists. A new one is made when someone leaves.
 - A team is the same with the roles `organizer`, `administrator` (may manage devices that allow it) and `member`.
@@ -227,13 +229,24 @@ until = 2027-01-15
 
 The columns say what these people may do on my device. A household or team is like friends, except that `print` is `always`.
 
-Everyone else can only ask to be a contact. A **shared device**, such as a TV or a printer server, can belong to a family instead of an account. It then counts as
-an adult of it without any say, also for its owner.
+`shell` for others always names another user of the computer (`as = "guest"` in the grant), never that of its owner.
+
+Everyone else can only ask to be a contact, or use one of these, which end by themselves and make nobody a contact:
+
+- **Receive from Anyone Nearby**, for 10 minutes: only `send`, always asked, and both see the same digits.
+- **Guest pass** (`?invite purpose=guest features= until=`): a QR code or digits for `play`, `print` or `send` on this device, at most until the end of the next day.
+
+A **shared device**, such as a TV or a printer server, can belong to a family instead of an account. It then counts as an adult of it without any say. Its members may always use `play`, `media`, `print`, `send`,
+`shares` and `sync` there, and `control` a TV. Everything else is up to the organizers, who can answer for it from their own devices.
+
+A device without a screen can't ask anybody. What is `ask` there is asked on the confirmed devices of its owner, and what is `once` can be answered with the passphrase.
+
+A device is one *user on a computer*. If several people use one, each has their own `byo-devices`, keys and account. `computer` in `linked-device` is the same for them.
 
 No grant can change these: clipboards that are `secret`, passwords, `permissions.toml`, `rules.toml` and `devices.toml` never leave a device. A peer can't press what
 has `only-people`, nor answer questions of `byo-permissions`. Nothing that is received is opened by itself.
 
-If a grant changes, open streams that it no longer allows are closed. After two refusals within an hour, a peer isn't asked about again.
+If a grant changes, open streams that it no longer allows are closed. After two refusals within an hour, a peer isn't asked about again for an hour. Devices lists who was refused, with *Allow…*.
 
 ### New devices, and the passphrase
 
@@ -252,7 +265,11 @@ Being in the account isn't enough to control other devices. Each device decides 
   groups, she stays a member, but isn't an organizer until another one confirms that.
 
 *In person* means at the device: the question is `only-people`, can't be pressed with the pointer or keyboard of someone who is connected from elsewhere, isn't in pictures of the screen for them, and asks for the password (or
-whatever unlocks the screen) of this device. One without a screen has the command `byo-devices confirm`, which only works for whoever may administer it.
+whatever unlocks the screen) of this device. If it has no password, a button has to be held for three seconds. If it has no keyboard, such as a TV, it
+shows digits that are entered on a device next to it: whoever can read them is there. One without a screen has the command `byo-devices confirm`, which only works for whoever may administer it.
+
+Some things ask for the password of the device one is *at*, so that somebody who has picked up an unlocked phone can't do them: removing other devices, ways to get back in, roles in groups, who may manage something,
+and the passphrase. New ways to get back in count after a day, and any other device can refuse them until then.
 
 The **passphrase for remote access** is a way to answer from afar what is `once`, for devices that were approved. It is optional, offered when someone turns on remote access, and is one for all devices of the account. So even if somebody
 takes over the server and gets a device into the account, they can't log in to a computer, see its screen or type on it.
@@ -261,9 +278,15 @@ takes over the server and gets a device into the account, they can't log in to a
   connection). So a device that only pretends to be the computer learns nothing.
 - Each device keeps what it needs to check it in its keyring, with a salt of its own. It gets that from a confirmed device, never from the account, so a device that isn't confirmed can't
   try out passphrases by itself.
-- After 5 wrong ones, nobody can try for an hour, then twice as long each time, and all devices are told. One can always answer at the computer itself.
+- After 5 wrong ones, that device can't try for an hour, then twice as long each time, and all devices are told. One can always answer at the computer itself.
 - By default it is asked once for each device. “Every time” and “after 30 days” are possible, as is “only at the computer itself”.
 - It isn't the password of the account or the computer, and one that is the same as that of the account is refused. If it is forgotten, a confirmed device sets a new one.
+
+**Reading backups after losing everything:** a place for backups can be allowed in advance to give a recovered account its own encrypted backups, only for reading, after 3 days and if none of the other devices refuses. This is
+off, and asked about when the first backup goes to a place where nobody is. Otherwise, that device has to be confirmed there first, like any other.
+
+**Lost devices:** any own device can let another one ring, lock it with a message, and sign it out, which deletes its keys and everything that is synchronized there as soon as it is online. To erase it entirely has to have been
+allowed on it before. `?replace-device old=` gives a new device the grants, folders and backups of an old one, which is removed.
 
 What it doesn't protect: backups and folders stored elsewhere are opened by the recovery key, as they would be lost otherwise. “Also require it for backups” changes that, with a clear
 warning that they are lost with the passphrase.
@@ -277,8 +300,9 @@ to allow at the device first.
 
 1. Whoever needs help chooses *Get Help…*, and a person or a short code. That gives `screen`, and `control` if they want.
 2. If the helper meets something that needs more, they press *Request Administrator Access*. The person sees “Allow Sam to make administrator changes?”, with *Only This Once*, *For This Session* and *Don't Allow*,
-   and enters the password of the device. The helper never sees or gets that password.
+   and enters the password of the device. The helper never sees or gets that password. If they aren't an administrator of the device themselves, someone who may manage it agrees on their own device instead.
 3. While it lasts, the frame of the screen is colored, and the menu bar says “Sam can make changes”, with *Stop*. It ends with the session, when the screen locks, or after an hour.
+   With *Go On After a Restart*, the helper can come back once within 30 minutes.
 
 **Management**, without anyone there, for one's own servers, a parent's computer or those of a team:
 
@@ -286,6 +310,7 @@ to allow at the device first.
   In a team, someone with that role can also hand out a code to enter when a device is set up.
 - It allows a session with administrator rights, also at the login screen and while the device is locked (the screen then shows only that it is being managed), and a list of tasks without a screen: `status`, `updates`,
   `restart`, `install`, `setting`, `logs`, `lock` and `command`. `byo-devices manage <device> <task>` does them for scripts and several devices at once.
+- Setting up a child's device asks whether the adults may manage it, and suggests it. The tasks `status` and `updates` can be allowed for scripts, without anyone there. All others need a session.
 - Each session needs the passphrase for remote access, or a security key at the device of the administrator. It is valid for 15 minutes without use.
 - The device shows who manages it, in Devices and on the login screen, and that can be ended there by an administrator of the device.
 
@@ -322,7 +347,7 @@ A conversation is with a person or a shared group, whose members are always thos
 - Someone who isn't a contact can't write. A child can write with members of the family, and with people an adult has allowed.
 - What someone writes is data, never commands. The server only knows which mailbox got how much, and when.
 
-It only reaches people who use BYO/OS.
+It only reaches people who use BYO/OS. All others can get and send files with a link in a browser, see `byo-transfer`.
 
 ## Connections
 
@@ -331,9 +356,12 @@ changes from Wi-Fi to a mobile network without a stream noticing. We add:
 
 - **Sleep**: iroh doesn't notice it. If the clock that goes on during sleep is ahead of the one that doesn't, the endpoint is made anew. The same if it says it is
   online, but reaches nobody for 10 s.
-- **Local network**: devices are found with mDNS, and advertised only in networks that someone calls home, or for 10 minutes. Both dial, which opens firewalls on both sides.
+- **Local network**: devices are found with mDNS, and advertised with their name only in networks that someone calls home, or for 10 minutes. In all others, only with tags that
+  contacts and own devices can recognize (a hash of a secret that both have and the time, new every 15 minutes). Both dial, which opens firewalls on both sides.
 - **Trying again** after 0, 1, 2, 5, 15 and 60 s, and at once if the network changes.
-- **Metered networks**: nothing of the class `bulk` without asking.
+- **Metered networks**: nothing of the class `bulk` without asking. One can allow it for a network, with a limit for each month.
+- **Sleep of others**: `?wake device=` has another own device in the same network send Wake-on-LAN.
+- **Proxies**: the way to a relay or server is only a tube. It uses the proxy of the system, and may have any TLS 1.3. The rules for algorithms are for the connection between devices, which is inside.
 
 ### Streams
 
