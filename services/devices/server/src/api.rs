@@ -34,6 +34,9 @@ pub const REL: &str = "https://byo.org/ns/device-account";
 pub struct About {
     pub key: TransportId,
     pub relay: String,
+    /// New accounts need an invitation.
+    #[serde(default)]
+    pub is_invited: bool,
 }
 
 /// How to reach a server

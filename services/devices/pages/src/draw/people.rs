@@ -220,6 +220,7 @@ pub(super) fn person(app: &Pages, person: &Person) -> Vec<Part> {
             }
             all.extend(level(app));
             all.push(about(app, person));
+            all.extend(helping(app, person));
             all.extend(in_groups(app, person));
             all.extend(lists(app, person));
             all.extend(devices_of(app, person));
@@ -303,6 +304,22 @@ fn about(app: &Pages, person: &Person) -> Part {
             small(app, "contact", "Choose Contact…", page);
         });
     })
+}
+
+/// What they need from us if they lose all of their devices
+fn helping(app: &Pages, person: &Person) -> Option<Part> {
+    let own = app.model.account.as_ref().map(|a| &*a.address)?;
+    if !person.trusts_me || own.is_empty() || person.address.is_empty() {
+        return None;
+    }
+    Some(card("dp-helping", "", |page| {
+        let title = "You can help to recover this account";
+        let note = format!(
+            "“{}” then needs these addresses from you: {} for the account, and {} for you.",
+            person.name, person.address, own
+        );
+        form::wide_row("dp-helping", title, &note, page, |_| ());
+    }))
 }
 
 /// The shared groups that someone is in. Organizers choose here what they are in it.

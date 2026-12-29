@@ -21,11 +21,15 @@ impl Pages {
             "add-device" | "add-person" => model.account.is_some(),
             "recover" => model.account.is_some() && !is_ready,
             "account" | "back" | "invited" => true,
+            "trust" | "print-kit" | "save-kit" => {
+                let account = model.account.as_ref();
+                is_ready && account.is_some_and(|a| !a.server.is_empty())
+            }
             "children" => self.children().is_some(),
             "review" => model.unconfirmed().next().is_some(),
-            "new-list" | "change-server" | "pause" | "recovery" | "people" | "family" | "trust"
-            | "print-kit" | "save-kit" | "passphrase" | "help-someone" | "allow-management"
-            | "setup-code" | "rename-account" | "sign-out" | "allowed-own" => is_ready,
+            "new-list" | "change-server" | "pause" | "recovery" | "people" | "family"
+            | "passphrase" | "help-someone" | "allow-management" | "setup-code"
+            | "rename-account" | "sign-out" | "allowed-own" => is_ready,
             // One at a time
             "get-help" => is_ready && !model.help.iter().any(|h| h.is_active),
             // Whom a child lets in is up to the adults, and they need one to leave their family.
@@ -374,10 +378,11 @@ impl Pages {
                 }
             }
             "change-server" => {
-                let server = self.model.account.as_ref().map(|a| a.server.clone());
+                let account = self.model.account.as_ref();
+                let is_uninvited = account.is_some_and(|a| a.server_state == "uninvited");
                 let sheet = Sheet::Server {
-                    has_one: server.is_some_and(|s| !s.is_empty()),
                     address: String::new(),
+                    invitation: is_uninvited.then(String::new),
                     error: String::new(),
                     is_busy: false,
                 };

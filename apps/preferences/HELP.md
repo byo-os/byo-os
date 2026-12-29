@@ -44,9 +44,9 @@ To stop all sharing for a while, turn on *Pause all sharing*.
 
 ## Be prepared to lose all devices
 
-If you have another device, it can add a new one. If you lose all of them, you can only get back in if you have set up one of these in [Sign-In and Recovery](byo-settings:recovery):
+If you have another device, it can add a new one. If you lose all of them, you can only get back in if you use a server, and have set up one of these in [Sign-In and Recovery](byo-settings:recovery):
 
-- **Trusted people** confirm that it’s you. They can’t see your files, or use your account. Two of them together, or one and whoever runs your server, could take it over while all of your devices are off, so choose people that you trust. Without a server, you need two.
+- **Trusted people** confirm that it’s you. They can’t see your files, or use your account. Two of them together, or one and whoever runs your server, could take it over while all of your devices are off, so choose people that you trust.
 - **An email address and a password**, if your server offers that. Whoever runs the server could try to guess the password, so choose a long one that you don’t use anywhere else.
 - **A Recovery Kit** is a page with a code. Print or save it, and keep it in a safe place. Anyone who has it can take over your account.
 
@@ -56,7 +56,7 @@ With a server, you also choose how long a new device has to wait after recovery.
 
 ## Recover your account
 
-On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them, and tell them the digits that you see.
+On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them. They can see the addresses that you need under *People and Groups* in Settings, and then need the digits that you see. With a Recovery Kit, open the file, or enter the words and the server that are on the page.
 
 Devices that you still have don’t share anything with the new one until you confirm it on each of them. If one of them says that a new device wants to use your account and it isn’t yours, press *Refuse…*.
 

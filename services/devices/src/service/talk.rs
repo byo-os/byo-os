@@ -301,6 +301,10 @@ impl Service {
                 } else {
                     Vec::new()
                 },
+                address: match !who.own && self.is_helper(&who.person) {
+                    true => self.own_address().unwrap_or_default(),
+                    false => String::new(),
+                },
             },
             relay: self.relay(),
             // Where someone is only matters to those who may know whether they are there.
@@ -441,6 +445,9 @@ impl Service {
         about.cards.truncate(MOST_CARDS);
         if !is_full || !backups::is_choice(&about.backup_recovery) {
             about.backup_recovery.clear();
+        }
+        if super::letters::split_address(&about.address).is_none() {
+            about.address.clear();
         }
         about.name = plain_name(&about.name);
         about.system = plain_name(&about.system);

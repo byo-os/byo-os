@@ -41,7 +41,11 @@ impl Pages {
             (Some(Sheet::Child(naming)), "name") => naming.name = value,
             (Some(Sheet::Kit { typed, .. }), "kit")
             | (Some(Sheet::Help { typed, .. }), "digits") => *typed = value,
-            (Some(Sheet::SignIn { address, .. }), "address") => *address = value,
+            (Some(Sheet::SignIn { address, .. } | Sheet::Digits { address, .. }), "address") => {
+                *address = value
+            }
+            (Some(Sheet::Server { invitation, .. }), "invitation") => *invitation = Some(value),
+            (Some(Sheet::Digits { helper, .. }), "helper") => *helper = value,
             (Some(Sheet::Password { email, .. }), "email") => *email = value,
             (
                 Some(Sheet::SignIn { password, .. } | Sheet::Password { password, .. }),
@@ -51,7 +55,9 @@ impl Pages {
             (Some(Sheet::Code { typed, .. }), "mail-code") => *typed = value,
             (Some(Sheet::GiveHelp { typed, .. }), "help-code")
             | (Some(Sheet::Setup { typed, .. }), "setup-code") => *typed = value,
-            (Some(Sheet::Server { address, .. }), "server") => *address = value,
+            (Some(Sheet::Server { address: at, .. } | Sheet::Kit { server: at, .. }), "server") => {
+                *at = value
+            }
             (Some(Sheet::Pair(pair)), "code") => pair.typed = value,
             (Some(Sheet::Pair(pair)), "name") => pair.name = value,
             (Some(Sheet::Contact { typed, found, .. }), "find") => {
@@ -92,17 +98,36 @@ impl Pages {
             }
             Some(Sheet::Kit {
                 typed,
+                server,
                 error,
                 is_busy,
                 ..
             }) => {
-                let Some(words) = paper::read(typed).filter(|_| !*is_busy) else {
+                let server = server.trim();
+                let words = paper::read(typed).filter(|_| !*is_busy && !server.is_empty());
+                let Some(words) = words else {
                     return;
                 };
                 *is_busy = true;
                 error.clear();
-                let props = [val("words", words.join(" "))];
+                let props = [val("words", words.join(" ")), val("server", server)];
                 self.ask(LINK, "recover", &props, Asked::Finished);
+            }
+            Some(Sheet::Digits {
+                address,
+                helper,
+                digits,
+                error,
+                is_busy,
+            }) => {
+                let (address, helper) = (address.trim(), helper.trim());
+                if *is_busy || !digits.is_empty() || address.is_empty() || helper.is_empty() {
+                    return;
+                }
+                *is_busy = true;
+                error.clear();
+                let props = [val("address", address), val("person", helper)];
+                self.ask(LINK, "recover", &props, Asked::Digits);
             }
             Some(Sheet::Help {
                 person,
@@ -254,24 +279,25 @@ impl Pages {
                 };
             }
             Some(Sheet::Server {
-                has_one,
                 address,
+                invitation,
                 error,
                 is_busy,
             }) => {
-                let address = if *has_one { address.trim() } else { "" }.to_owned();
-                if *has_one && !is_server(&address) {
+                let address = address.trim();
+                if !is_server(address) {
                     *error = "Enter an address such as devices.example.org.".to_owned();
                 } else if !*is_busy {
                     *is_busy = true;
                     error.clear();
-                    self.ask(LINK, "server", &[val("address", address)], Asked::Server);
+                    let mut props = vec![val("address", address)];
+                    props.extend(invitation.as_ref().map(|i| val("invitation", i.trim())));
+                    self.ask(LINK, "server", &props, Asked::Server);
                 }
             }
             Some(
                 Sheet::Contact { .. }
                 | Sheet::BackIn
-                | Sheet::Digits { .. }
                 | Sheet::Approve { .. }
                 | Sheet::Wait { .. }
                 | Sheet::GetHelp(_)
@@ -314,15 +340,18 @@ impl Pages {
             }
             ("back-person", Some(Sheet::BackIn)) => {
                 let sheet = Sheet::Digits {
+                    address: String::new(),
+                    helper: String::new(),
                     digits: String::new(),
                     error: String::new(),
+                    is_busy: false,
                 };
                 self.open_sheet(sheet, seat);
-                self.ask(LINK, "recover", &[], Asked::Digits);
             }
             ("back-kit", Some(Sheet::BackIn)) => {
                 let sheet = Sheet::Kit {
                     typed: String::new(),
+                    server: String::new(),
                     error: String::new(),
                     is_busy: false,
                     is_opening: false,
@@ -420,7 +449,7 @@ pub(crate) fn end_of_day(now: i64, is_tomorrow: bool) -> Option<i64> {
 }
 
 /// Whether it can be the address of a server. If there is one, the service says so.
-fn is_server(address: &str) -> bool {
+pub(crate) fn is_server(address: &str) -> bool {
     let name = address.strip_prefix("https://").unwrap_or(address);
     let is_fine = |c: char| c.is_alphanumeric() || matches!(c, '.' | '-' | ':' | '/' | '[' | ']');
     !name.is_empty() && name.len() < 254 && name.chars().all(is_fine)

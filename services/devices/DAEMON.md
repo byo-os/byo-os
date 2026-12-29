@@ -64,7 +64,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 
 | | |
 |---|---|
-| `?create-account name=`, `?rename-account name=`, `?server address= name= invitation=` | |
+| `?create-account name=`, `?rename-account name=`, `?server address= name= invitation=` | `error=invitation` if there is none and new accounts need one there. Someone who has one there already can send an empty one |
 | `?receive-nearby seconds=` → `until` | For 10 minutes at most, 0 ends it. `link-account` has `receiving` then, and others see that flag at our `nearby-device`. `?pass device=near-<key> feature=send` leads there |
 | `?visible seconds=`, `?pause on=` | |
 | `?invite purpose=device\|person\|child way=text\|code\|near\|compare person= groups= shared` | `invite` |
@@ -81,7 +81,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?lost device= do=ring\|lock\|sign-out\|found message=` | See below |
 | `?wake device=` | `offline` if no own device is in its network now |
 | `?delete-account` | See below |
-| `?trust person=`, `.distrust person=`, `?recovery-kit` | `text`, `words` |
+| `?trust person=`, `.distrust person=`, `?recovery-kit` | `text`, `words`, `server`. Those who trust each other hear the `address` of the other one, which is in `linked-person`, also with `trusts-me` |
 | `?set-password email= password=`, `.forget-password` | |
 | `?sign-in address= password=` | `digits` or `waiting`, and `invite`. Another device has to approve it, then `?confirm invite=` here |
 | `?recover way=password address= password=`, then `?sign-in-code code=` | `sent`, then nothing or `wait` |

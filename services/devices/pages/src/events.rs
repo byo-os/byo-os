@@ -112,13 +112,6 @@ impl Pages {
                 }
                 self.draw();
             }
-            "server-kind" => {
-                if let Some(Sheet::Server { has_one, error, .. }) = &mut self.sheet {
-                    *has_one = value == "server";
-                    error.clear();
-                }
-                self.draw();
-            }
             _ => {
                 if let Some(feature) = id.strip_prefix("grant-") {
                     return self.choose_grant(feature, value);

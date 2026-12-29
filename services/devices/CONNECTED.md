@@ -97,13 +97,13 @@ Nobody has to write anything down. Setting up an account shows no words and no c
 | Another device | Nothing. Each device of the account can add a new one and remove a lost one. This is what almost everybody needs |
 | Trusted people | Chooses one or two in Settings. If all devices are lost, a new one shows six digits, which one tells them on the phone or in person, and they enter them |
 | Email and password | Chooses a password at the server where the account is. If all devices are lost, signs in with the address and password, and enters a code that comes by email |
-| Recovery Kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand. This is an option, not a step |
+| Recovery Kit | Prints or saves a page with a QR code, which is scanned later. The same key is on it as 24 words, for those who want to keep it by hand, and the server where the account is. This is an option, not a step |
 
 Whichever way someone gets back in, the devices they still have need to be confirmed one by one, see [below](#new-devices-and-the-passphrase).
 
 Behind these is a *recovery key*, which the account knows the public part of. With trusted people, it is split into pieces, any two of which are
 enough, and a single one says nothing (Shamir's scheme). Each person has one, and so does the server if there is one. So one person and the server are enough,
-or two people without a server. The server only gives its piece after the [waiting time](#the-waiting-time), and tells all devices at once, any of which can refuse. The app of a
+or two people, but nothing asks two people yet. Without a server, nobody could find the account, so there is no way at all then. The server only gives its piece after the [waiting time](#the-waiting-time), and tells all devices at once, any of which can refuse. The app of a
 trusted person tells them, too, before it gives anything. Pieces are sealed for their holder, and made anew if someone is removed as a trusted person.
 
 With **email and password**, both pieces are at the server, one of them encrypted with the password. The device makes a key of it with Argon2id, sends half of that to

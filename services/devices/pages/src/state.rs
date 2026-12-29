@@ -129,6 +129,17 @@ impl Pages {
         if is_helped && matches!(&self.sheet, Some(Sheet::GetHelp(_))) {
             self.close_sheet();
         }
+        let account = self.model.account.as_ref();
+        if let (
+            Some(Sheet::Digits {
+                digits, is_busy, ..
+            }),
+            Some(new),
+        ) = (&mut self.sheet, account.and_then(|a| a.digits.clone()))
+        {
+            *digits = new;
+            *is_busy = false;
+        }
         // It has worked, which nobody else says if it takes days.
         let is_back = matches!(
             &self.sheet,

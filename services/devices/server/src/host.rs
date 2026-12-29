@@ -434,6 +434,7 @@ pub async fn start(settings: &Settings, answers: Answers) -> Result<Host, String
     let about = About {
         key: answers.keys().transport.id(),
         relay: relay.to_string(),
+        is_invited: settings.accounts == crate::settings::Accounts::Invited,
     };
 
     let rules = Rules {

@@ -71,6 +71,7 @@ pub fn server(account: &Account) -> &'static str {
     match (&*account.server, &*account.server_state) {
         ("", _) => "Local network only",
         (_, "online" | "connected" | "ready") => "Connected",
+        (_, "uninvited") => "Can’t connect without a valid invitation",
         (_, "offline" | "failed" | "error" | "denied") => "Can’t connect",
         _ => "Connecting…",
     }
@@ -153,7 +154,7 @@ pub fn reason(name: &str) -> Option<&'static str> {
         "full" => "The server has no more room for this.",
         "name" => "This name can’t be used. Choose another one.",
         "taken" => "Someone else has this name. Choose another one.",
-        "invitation" => "This server requires an invitation. Ask the person who runs it.",
+        "invitation" => "This server requires an invitation. Ask the person who runs it for one.",
         "no-address" => "Nobody has this address. Check it, then try again.",
         "address-changed" => {
             "This address leads to someone else than before. Ask the person whether that is right."

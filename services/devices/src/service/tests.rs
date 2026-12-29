@@ -2370,6 +2370,13 @@ fn helped(home: &Home) -> [Node; 3] {
         n[1].service.kept.holding.contains_key(&person) && n.iter().all(|n| n.is_settled())
     });
 
+    // The one who helps can say both addresses.
+    until(&mut [&mut one, &mut friend], "it has them", |n| {
+        let service = &n[1].service;
+        service.said_address(&person).as_deref() == Some("ana@localhost")
+            && service.own_address().as_deref() == Some("ben@localhost")
+    });
+
     let mut new = home.node("New");
     new.ask(
         "recover",

@@ -40,6 +40,25 @@ impl Pages {
             // There is no code.
             failed = Some("This address can’t be used. Check it, then try again.".to_owned());
         }
+        let why = get(props, "error").unwrap_or_default();
+        let recovering = match (&self.sheet, why) {
+            (Some(Sheet::Kit { .. }), "wrong") => {
+                Some("These words are incorrect. Check them, then try again.")
+            }
+            (Some(Sheet::Kit { .. }), "unknown" | "no-server" | "no-address") => Some(
+                "This server has no account for this recovery kit. Check its address, then try again.",
+            ),
+            (Some(Sheet::Digits { .. }), "wrong" | "unknown" | "no-server" | "no-address") => {
+                Some("One of these addresses can’t be found. Check them, then try again.")
+            }
+            _ => None,
+        };
+        if let (true, Some(why)) = (is_for_sheet, recovering) {
+            failed = Some(why.to_owned());
+        }
+        if let (Some(Sheet::Server { invitation, .. }), "invitation") = (&mut self.sheet, why) {
+            invitation.get_or_insert_default();
+        }
         match asked {
             Asked::Created => match failed {
                 None => return self.open_pair(true, ""),
@@ -52,14 +71,20 @@ impl Pages {
                 Some(why) => self.tell("Can’t make a recovery kit", &why),
             },
             Asked::Digits => {
-                if let Some(Sheet::Digits { digits, error }) = &mut self.sheet {
+                if let Some(Sheet::Digits {
+                    digits,
+                    error,
+                    is_busy,
+                    ..
+                }) = &mut self.sheet
+                {
                     let new = get(props, "digits").and_then(sheets::six_digits);
-                    *error = match (&new, failed) {
-                        (_, Some(why)) => why,
-                        (None, None) => words::error(""),
-                        _ => String::new(),
-                    };
-                    *digits = new.filter(|_| error.is_empty()).unwrap_or_default();
+                    // If they take longer, the account says them later.
+                    *is_busy = failed.is_none() && new.is_none();
+                    *error = failed.unwrap_or_default();
+                    if let Some(new) = new.filter(|_| error.is_empty()) {
+                        *digits = new;
+                    }
                 }
             }
             Asked::Helped(name) => match failed {

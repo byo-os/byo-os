@@ -18,6 +18,8 @@ const NOTES: [&str; 4] = [
 pub const FOLDER: &str = "byo-recovery-kit";
 /// A line with this has the words again, so that the file can be opened.
 const MARK: &str = "words: ";
+/// The same for where the account is, without which the words are of no use
+const SERVER: &str = "server: ";
 /// Files that we have made are much smaller.
 const LONGEST: u64 = 1 << 20;
 
@@ -27,6 +29,7 @@ pub struct Kit {
     /// For the QR code
     pub text: String,
     pub words: Vec<String>,
+    pub server: String,
 }
 
 /// Twenty-four words, which can be numbered. `None` if it is something else, as what is on a page has to be like that.
@@ -38,8 +41,8 @@ pub fn read(words: &str) -> Option<Vec<String>> {
     (all.len() == 24 && all.iter().all(is_word)).then_some(all)
 }
 
-/// The words in a file that someone has saved
-pub fn open(path: &Path) -> Option<Vec<String>> {
+/// The words in a file that someone has saved, and the server, which isn't in older ones
+pub fn open(path: &Path) -> Option<(Vec<String>, String)> {
     // Reading others could take forever.
     if !fs::metadata(path).ok()?.is_file() {
         return None;
@@ -48,9 +51,14 @@ pub fn open(path: &Path) -> Option<Vec<String>> {
     let file = File::open(path).ok()?;
     file.take(LONGEST).read_to_end(&mut data).ok()?;
     let data = String::from_utf8_lossy(&data);
-    let mark = format!("%{MARK}");
-    let marked = data.lines().find_map(|line| line.strip_prefix(&*mark));
-    read(marked.unwrap_or(&data))
+    let marked = |mark: &str| {
+        let mark = format!("%{mark}");
+        data.lines().find_map(|line| line.strip_prefix(&*mark))
+    };
+    let server = marked(SERVER).map_or("", str::trim);
+    let server = Some(server).filter(|s| crate::steps::is_server(s));
+    let words = read(marked(MARK).unwrap_or(&data))?;
+    Some((words, server.unwrap_or_default().to_owned()))
 }
 
 pub fn pdf(kit: &Kit) -> Vec<u8> {
@@ -65,6 +73,11 @@ pub fn pdf(kit: &Kit) -> Vec<u8> {
         paper.text(Font::Fixed, 9, place, &line);
     }
     paper.comment(&format!("{MARK}{}", kit.words.join(" ")));
+    if !kit.server.is_empty() {
+        paper.text(Font::Plain, 9, (LEFT, 222.0), "Server of the account:");
+        paper.text(Font::Fixed, 9, (LEFT + 150.0, 222.0), &kit.server);
+        paper.comment(&format!("{SERVER}{}", kit.server));
+    }
     paper.pdf()
 }
 
@@ -81,6 +94,7 @@ mod tests {
         Kit {
             text: "byo1:abc".into(),
             words: read(&"abandon ".repeat(24)).unwrap(),
+            server: "devices.example.org".into(),
         }
     }
 
@@ -101,7 +115,7 @@ mod tests {
         let path = kept.path().to_owned();
         let page = String::from_utf8(fs::read(&path).unwrap()).unwrap();
         assert!(page.contains("(24. abandon) Tj") && page.contains(" re f\n"));
-        assert_eq!(open(&path), Some(kit().words));
+        assert_eq!(open(&path), Some((kit().words, kit().server)));
         fs::write(&path, b"\xff something else").unwrap();
         assert_eq!(open(&path), None);
         assert_eq!(open(path.parent().unwrap()), None);

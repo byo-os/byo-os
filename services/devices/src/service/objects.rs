@@ -84,8 +84,14 @@ impl Service {
                 val("state", state),
             ];
             props.extend(person.contact.map(|c| val("contact", c)));
-            props.extend(person.address.map(|a| val("address", a)));
             let account = &person.account;
+            let address = person.address.or_else(|| self.said_address(account));
+            props.extend(address.map(|a| val("address", a)));
+            flag_if(
+                &mut props,
+                "trusts-me",
+                self.kept.holding.contains_key(account),
+            );
             flag_if(
                 &mut props,
                 "verified",
@@ -169,6 +175,16 @@ impl Service {
             all.insert(format!("m{number}"), ("mail-item", props));
         }
         all
+    }
+
+    /// The one that a device of someone has told us
+    pub(super) fn said_address(&self, person: &AccountId) -> Option<String> {
+        let mut devices = self.people.log(person)?.state().devices.values();
+        let said = devices.find_map(|d| {
+            let address = &self.kept.abouts.get(&d.transport)?.address;
+            super::letters::split_address(address).map(|(name, host)| format!("{name}@{host}"))
+        });
+        said.filter(|_| self.is_helper(person))
     }
 
     pub(super) fn device_props(
@@ -282,6 +298,7 @@ impl Service {
         props.extend(self.receiving.map(|r| val("receiving", r.to_string())));
         if let Some(server) = about.servers.first() {
             let state = match () {
+                () if self.server.is_uninvited => "uninvited",
                 () if self.server.is_denied => "denied",
                 () if self.server.is_there => "ready",
                 () => "offline",

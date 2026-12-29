@@ -143,13 +143,19 @@ pub(super) fn recovery(app: &Pages, account: &Account) -> Vec<Part> {
 
 /// One row for each way, which says how it is
 fn ways(app: &Pages, account: &Account) -> Part {
+    // Someone without any devices has to ask one for the account.
+    if account.server.is_empty() {
+        return card("dp-ways", "Ways to recover your account", |page| {
+            let title = "Not available without a server";
+            let note = "If you lose all of your devices, you can’t recover your account.";
+            form::row("dp-back-none", title, note, page, |_| ());
+        });
+    }
     let has = |way: &str| account.recovery.iter().any(|w| w == way);
     let people = app.model.trusted();
     let names: Vec<&str> = people.iter().map(|p| &*p.name).collect();
-    // One alone can't do anything without a server.
     let people = match names[..] {
         [] => "Off".to_owned(),
-        [one] if account.server.is_empty() => format!("{one}. Choose a second person."),
         _ => names.join(", "),
     };
     card("dp-ways", "Ways to recover your account", |page| {

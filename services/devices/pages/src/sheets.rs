@@ -228,8 +228,12 @@ pub enum Sheet {
     BackIn,
     /// The numbers for a trusted person, once they are there
     Digits {
+        address: String,
+        /// The address of that person
+        helper: String,
         digits: String,
         error: String,
+        is_busy: bool,
     },
     /// Recover it with an address and a password
     SignIn {
@@ -267,6 +271,7 @@ pub enum Sheet {
     },
     Kit {
         typed: String,
+        server: String,
         error: String,
         is_busy: bool,
         is_opening: bool,
@@ -330,8 +335,9 @@ pub enum Sheet {
         invite: String,
     },
     Server {
-        has_one: bool,
         address: String,
+        /// Some servers want one for a new account.
+        invitation: Option<String>,
         error: String,
         is_busy: bool,
     },
@@ -491,7 +497,7 @@ fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: 
             ];
             let purpose = match name {
                 "password" | "again" => "password",
-                "email" | "address" => "email",
+                "email" | "address" | "helper" => "email",
                 _ => "",
             };
             props.extend((!purpose.is_empty()).then(|| val("purpose", purpose)));
@@ -510,6 +516,7 @@ impl Sheet {
         match self {
             Self::Name { error, is_busy, .. }
             | Self::Kit { error, is_busy, .. }
+            | Self::Digits { error, is_busy, .. }
             | Self::SignIn { error, is_busy, .. }
             | Self::Approve { error, is_busy, .. }
             | Self::Code { error, is_busy, .. }
@@ -544,6 +551,7 @@ pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
         Sheet::Name { .. } | Sheet::Child(_) => "dp-in-name",
         Sheet::Kit { .. } => "dp-in-kit",
         Sheet::SignIn { .. } => "dp-in-address",
+        Sheet::Digits { digits, .. } if digits.is_empty() => "dp-in-address",
         Sheet::Code { .. } => "dp-in-mail-code",
         Sheet::Password { .. } => "dp-in-email",
         Sheet::Help { .. } => "dp-in-digits",
@@ -558,7 +566,7 @@ pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
         Sheet::Pair(_) if is_on_phone => "dp-sheet-body",
         Sheet::Pair(_) => "dp-in-code",
         Sheet::Lost(_) => "dp-in-message",
-        Sheet::Server { has_one: true, .. } => "dp-in-server",
+        Sheet::Server { .. } => "dp-in-server",
         _ => "dp-sheet-body",
     }
 }
@@ -656,7 +664,16 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                 right: vec![CANCEL],
             }
         }
-        Sheet::Digits { digits, error } => look_of_digits(digits, error),
+        Sheet::Digits {
+            address,
+            helper,
+            digits,
+            error,
+            is_busy,
+        } => {
+            let is_filled = address.contains('@') && helper.contains('@');
+            look_of_digits(digits, error, is_filled, *is_busy)
+        }
         Sheet::SignIn {
             address,
             password,
@@ -788,17 +805,24 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
         }
         Sheet::Kit {
             typed,
+            server,
             error,
             is_busy,
             ..
         } => {
-            let note = "Open the file that you saved, or enter the 24 words that are on the page.";
+            let note = "Open the file that you saved, or enter what is on the page.";
             let mut parts = vec![
                 text("dp-sheet-note", note, TEXT),
-                field("kit", "Words", "", true),
+                field("kit", "24 words", "", true),
+                field(
+                    "server",
+                    "Server of the account",
+                    "devices.example.org",
+                    false,
+                ),
             ];
             parts.extend(problem(error));
-            let can = crate::paper::read(typed).is_some() && !is_busy;
+            let can = crate::paper::read(typed).is_some() && !server.trim().is_empty() && !is_busy;
             Look {
                 title: "Recovery Kit".to_owned(),
                 parts,
@@ -919,37 +943,24 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
         } => look_of_guest(features, *is_tomorrow, error, *is_busy),
         Sheet::Pass { invite } => look_of_pass(app, invite),
         Sheet::Server {
-            has_one,
             address,
+            invitation,
             error,
             is_busy,
         } => {
-            let choices = Part::new("radio-group", "dp-server-kind", |id, page| {
-                let value = if *has_one { "server" } else { "local" };
-                let props = [
-                    val("options", "local=Local network only\nserver=Use a server"),
-                    val("value", value),
-                    val("events", "change"),
-                ];
-                page.put("radio-group", id, &props);
-            });
-            let note = match has_one {
-                false => {
-                    "Your devices only find each other in the same network. Nothing is sent to anyone else."
-                }
-                true => {
-                    "Your devices also find each other elsewhere. The server sees their network addresses, which of them \
-                     connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever \
-                     runs it guesses a password that you have set for your account."
-                }
-            };
-            let mut parts = vec![choices, text("dp-sheet-note", note, NOTE)];
-            if *has_one {
-                let hint = "devices.example.org";
-                parts.push(field("server", "Address of the server", hint, false));
+            let note = "Your devices also find each other elsewhere. The server sees their network addresses, which of them \
+                 connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever \
+                 runs it guesses a password that you have set for your account.";
+            let hint = "devices.example.org";
+            let mut parts = vec![
+                text("dp-sheet-note", note, NOTE),
+                field("server", "Address of the server", hint, false),
+            ];
+            if invitation.is_some() {
+                parts.push(field("invitation", "Invitation", "", false));
             }
             parts.extend(problem(error));
-            let can = (!has_one || !address.trim().is_empty()) && !is_busy;
+            let can = !address.trim().is_empty() && !is_busy;
             Look {
                 title: "Server".to_owned(),
                 parts,
@@ -1004,24 +1015,45 @@ const WAYS_BACK: [(&str, &str); 3] = [
 ];
 
 /// What someone tells a trusted person
-fn look_of_digits(digits: &str, error: &str) -> Look {
+/// First the addresses, and then the digits, once a device of the other person has answered
+fn look_of_digits(digits: &str, error: &str, is_filled: bool, is_busy: bool) -> Look {
     let mut parts = Vec::new();
     if !digits.is_empty() {
         let what = "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you.";
         let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
-        let long = "If two people help, this device is added right away. If only one does, you may have to wait. Your other devices are told, and can refuse it.";
+        let long =
+            "You may have to wait after that. Your other devices are told, and can refuse it.";
         parts.push(text("dp-sheet-note", what, TEXT));
         parts.push(text("dp-back-digits", &words::digits(digits), class));
         parts.push(text("dp-back-long", long, NOTE));
-    } else if error.is_empty() {
-        parts.push(middle("One moment…"));
+    } else {
+        let note = "The person you trust finds both addresses in Settings: they choose People and Groups, and then you.";
+        parts.push(text("dp-sheet-note", note, TEXT));
+        let own = "Address of your account";
+        parts.push(field("address", own, "ana@example.org", false));
+        let theirs = "Address of the person you trust";
+        parts.push(field("helper", theirs, "ben@example.org", false));
+        if is_busy {
+            parts.push(text(
+                "dp-sheet-busy",
+                "Waiting for one of their devices to answer…",
+                NOTE,
+            ));
+        }
     }
     parts.extend(problem(error));
+    let right = match digits.is_empty() {
+        true => vec![
+            CANCEL,
+            ("next", "Continue", "primary", is_filled && !is_busy),
+        ],
+        false => vec![("cancel", "Close", "", true)],
+    };
     Look {
         title: "Trusted Person".to_owned(),
         parts,
         left: None,
-        right: vec![("cancel", "Close", "", true)],
+        right,
     }
 }
 

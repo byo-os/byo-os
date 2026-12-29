@@ -199,6 +199,8 @@ struct Dirty {
 struct ServerState {
     is_there: bool,
     is_denied: bool,
+    /// That is because there was no invitation, or a wrong one.
+    is_uninvited: bool,
     /// Whether there is a question for new messages on its way
     is_asking: bool,
     failures: usize,

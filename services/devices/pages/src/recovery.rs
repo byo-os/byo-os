@@ -14,6 +14,10 @@ impl Pages {
         let kit = paper::Kit {
             text: get(props, "text").unwrap_or_default().to_owned(),
             words,
+            server: Some(get(props, "server").unwrap_or_default())
+                .filter(|s| crate::steps::is_server(s))
+                .unwrap_or_default()
+                .to_owned(),
         };
         let parent = val("parent", self.parent());
         if !is_printed {
@@ -48,21 +52,38 @@ impl Pages {
     /// Someone has chosen the file with their kit, or none.
     pub(crate) fn open_kit(&mut self, path: &str) {
         self.end_opening();
-        let Some(Sheet::Kit { error, is_busy, .. }) = &mut self.sheet else {
+        let Some(Sheet::Kit {
+            typed,
+            server,
+            error,
+            is_busy,
+            ..
+        }) = &mut self.sheet
+        else {
             return;
         };
         if path.is_empty() || *is_busy {
             return;
         }
         let words = Some(path).filter(|p| p.starts_with('/'));
-        let Some(words) = words.and_then(|p| paper::open(p.as_ref())) else {
+        let Some((words, place)) = words.and_then(|p| paper::open(p.as_ref())) else {
             *error = "This file isn’t a recovery kit, or was changed. Enter the words instead."
                 .to_owned();
             return self.draw();
         };
+        *typed = words.join(" ");
+        if !place.is_empty() {
+            *server = place;
+        }
+        if server.trim().is_empty() {
+            *error =
+                "This file doesn’t say where your account is. Enter the address of your server."
+                    .to_owned();
+            return self.draw();
+        }
         *is_busy = true;
         error.clear();
-        let props = [val("words", words.join(" "))];
+        let props = [val("words", &**typed), val("server", server.trim())];
         self.ask(LINK, "recover", &props, Asked::Finished);
         self.draw();
     }

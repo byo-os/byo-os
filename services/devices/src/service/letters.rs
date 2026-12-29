@@ -112,14 +112,20 @@ fn get(web: &dyn Fetch, url: &str) -> Result<Vec<u8>, &'static str> {
 
 /// Ask a website whether there is a server. This waits.
 pub(super) fn find_server(web: &dyn Fetch, host: &str) -> Result<Server, &'static str> {
+    ask_about(web, host).map(|(server, _)| server)
+}
+
+/// The same, and whether new accounts need an invitation there
+pub(super) fn ask_about(web: &dyn Fetch, host: &str) -> Result<(Server, bool), &'static str> {
     let body = get(web, &format!("https://{host}{}", api::ABOUT))?;
     let about: api::About = serde_json::from_slice(&body).map_err(|_| "no-server")?;
     let is_fine = about.relay.starts_with("https://") && about.relay.len() <= 300;
-    Ok(Server {
+    let server = Server {
         host: host.to_owned(),
         relay: Some(about.relay).filter(|_| is_fine),
         key: Some(about.key),
-    })
+    };
+    Ok((server, about.is_invited))
 }
 
 /// Ask with WebFinger who has an address. This waits.
@@ -216,6 +222,8 @@ impl Service {
         };
         self.ask_own(request, move |service, answer| {
             service.server.is_denied = matches!(answer, Ok(Reply::Refused { .. }));
+            service.server.is_uninvited =
+                matches!(&answer, Ok(Reply::Refused { why }) if why == refusals::INVITATION);
             service.dirty.shown = true;
             match answer {
                 Ok(Reply::Done) => {
@@ -252,8 +260,11 @@ impl Service {
         self.refill_prekeys(false);
         self.give_server_piece();
         // Nobody finds the address otherwise.
+        let has_helpers = !self.kept.holding.is_empty() || !self.kept.ways.people.is_empty();
         if !self.kept.ways.name.is_empty() {
             self.claim_name(|_, _| {}, 0);
+        } else if has_helpers {
+            self.have_address();
         }
     }
 
@@ -824,6 +835,7 @@ mod tests {
         let about = api::About {
             key,
             relay: "https://devices.example.org/".into(),
+            is_invited: false,
         };
         let web = Web(vec![
             (

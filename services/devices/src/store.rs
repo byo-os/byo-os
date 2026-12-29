@@ -81,6 +81,8 @@ pub struct About {
     pub backup_recovery: String,
     /// What its network cards are called, so that another one of ours can wake it. Only our own devices tell each other.
     pub cards: Vec<Mac>,
+    /// Such as `ana@example.org`. Those who help each other to get back in tell each other, as a new device needs both.
+    pub address: String,
 }
 
 /// What someone has said about a device of theirs that is lost, or was found. All their other devices have the same, and the

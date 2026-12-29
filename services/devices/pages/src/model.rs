@@ -90,6 +90,8 @@ pub struct Person {
     pub is_trusted: bool,
     /// They have lost their devices, and a new one asks for help.
     pub is_recovering: bool,
+    /// They have chosen us to help them with that.
+    pub trusts_me: bool,
     /// They got back in, so it could be somebody else until the numbers were compared again.
     pub was_recovered: bool,
     pub state: String,
@@ -180,6 +182,10 @@ pub struct Account {
     pub has_passwords: bool,
     /// The address for that, if one was set
     pub email: String,
+    /// Our own such as `ana@example.org`
+    pub address: String,
+    /// What a trusted person has to be told
+    pub digits: Option<String>,
     /// Until when someone who has signed in has to wait
     pub wait: Option<i64>,
     /// There is a passphrase for remote access.
@@ -376,6 +382,7 @@ fn person(object: &Object) -> Person {
         contact: text(object, "contact").to_owned(),
         is_verified: is_on(object, "verified"),
         is_trusted: is_on(object, "trusted"),
+        trusts_me: is_on(object, "trusts-me"),
         is_recovering: is_on(object, "recovering"),
         was_recovered: is_on(object, "recovered") && !is_on(object, "verified"),
         state: text(object, "state").to_owned(),
@@ -474,6 +481,11 @@ fn account(object: &Object) -> Account {
         is_recovering: is_on(object, "recovering"),
         has_passwords: is_on(object, "passwords"),
         email: clean(text(object, "email")),
+        address: clean(text(object, "address")),
+        digits: text(object, "digits")
+            .split(',')
+            .next()
+            .and_then(crate::sheets::six_digits),
         wait: time(object, "wait"),
         has_passphrase: is_on(object, "passphrase"),
         recovery_wait: recovery_wait(text(object, "recovery-wait")).unwrap_or(3),
@@ -709,9 +721,12 @@ impl Model {
 
     /// Nothing would bring the account back if this device is lost.
     pub fn is_at_risk(&self) -> bool {
+        // Without a server, there are no other ways at all, and the page says so.
         let is_way = |w: &String| matches!(&**w, "devices" | "people" | "password" | "kit");
         let account = self.account.as_ref();
-        account.is_some_and(|a| a.state == "ready" && !a.recovery.iter().any(is_way))
+        account.is_some_and(|a| {
+            a.state == "ready" && !a.server.is_empty() && !a.recovery.iter().any(is_way)
+        })
     }
 
     pub fn question(&self, id: &str) -> Option<&Question> {

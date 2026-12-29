@@ -684,8 +684,14 @@ fn others_never_open_a_sheet() {
 fn a_recovery_kit() {
     let mut test = Test::ready(Home::Settings);
     test.go(Place::Recovery);
+    // Nobody could say what belongs to the account then.
+    let out = test.has(&["Not available without a server"]);
+    assert!(!out.contains("Recovery Kit"), "{out}");
+    test.act("save-kit");
+    test.has_no(&["?recovery-kit"]);
+    test.send("@link-account devices:account server=devices.example.org server-state=ready");
     test.has(&["Trusted people", "Recovery Kit", "note=Off"]);
-    let kit = format!("text=byo1:kit words=\"{WORDS}\"");
+    let kit = format!("text=byo1:kit server=devices.example.org words=\"{WORDS}\"");
     test.press("go-print-kit");
     test.answer("recovery-kit", &["?recovery-kit "], &kit);
     let out = test.has(&["+print-dialog dp-print path="]);
@@ -718,11 +724,15 @@ fn a_recovery_kit() {
     new.press("sheet-open");
     new.has(&["+file-dialog dp-kit mode=open"]);
     new.event("select", &format!("kit paths=\"{}\"", saved.display()));
-    let words = format!("words=\"{WORDS}\"");
+    let words = format!("words=\"{WORDS}\" server=devices.example.org");
     new.answer("recover", &["-file-dialog dp-kit", &words], "error=offline");
     new.has(&["can’t be reached"]);
     let typed = WORDS.to_uppercase();
     new.event("input", &format!("in-kit value=\"{typed}\""));
+    new.event("input", "in-server value=\"\"");
+    new.press("sheet-next");
+    new.has_no(&["?recover "]);
+    new.event("input", "in-server value=devices.example.org");
     new.press("sheet-next");
     new.answer("recover", &["words=\"abandon ability"], "");
     new.has(&["-app-window dp-sheet"]);
@@ -732,6 +742,7 @@ fn a_recovery_kit() {
 #[test]
 fn a_kit_that_makes_no_sense() {
     let mut test = Test::ready(Home::Settings);
+    test.send("@link-account devices:account server=devices.example.org server-state=ready");
     test.act("save-kit");
     test.answer("recovery-kit", &[], "words=\"one two\"");
     test.has(&["Can’t make a recovery kit"]);
@@ -745,7 +756,7 @@ fn a_kit_that_makes_no_sense() {
 #[test]
 fn trusted_people() {
     let mut test = Test::ready(Home::Settings);
-    test.send("@link-account devices:account recovery=none -linked-device devices:phone -linked-device devices:nas");
+    test.send("@link-account devices:account server=devices.example.org recovery=none -linked-device devices:phone -linked-device devices:nas");
     // The first page says nothing about it.
     test.has_no(&["This is your only device"]);
     test.go(Place::Recovery);
@@ -757,7 +768,7 @@ fn trusted_people() {
     test.press("trust-0");
     test.has(&["?trust ", "person=bob", "-app-window dp-sheet"]);
     test.send("@linked-person devices:bob trusted @link-account devices:account recovery=people");
-    test.has(&["Bob. Choose a second person.", "-text dp-risk"]);
+    test.has(&["note=Bob", "-text dp-risk"]);
     test.press("distrust-0");
     test.has(&[".distrust devices:link person=bob"]);
 }
@@ -803,8 +814,24 @@ fn recovering_with_a_trusted_person() {
     let mut test = Test::empty(Home::Settings);
     test.press("go-recover");
     test.press("sheet-back-person");
-    test.answer("recover", &["?recover "], "digits=482915");
-    test.has(&["482 915", "you may have to wait"]);
+    test.has(&["The person you trust finds both addresses", "dp-in-helper"]);
+    test.event("input", "in-address value=\"ana@example.org\"");
+    test.press("sheet-next");
+    test.has_no(&["?recover "]);
+    test.event("input", "in-helper value=\"ben@example.org \"");
+    test.press("sheet-next");
+    let asked = "address=ana@example.org person=ben@example.org";
+    test.answer("recover", &[asked], "error=unknown");
+    test.has(&["One of these addresses can’t be found"]);
+    test.press("sheet-next");
+    // It can take until they turn their device on.
+    test.answer(
+        "recover",
+        &[asked, "Waiting for one of their devices"],
+        "waiting",
+    );
+    test.send("@link-account devices:account digits=482915");
+    test.has(&["482 915", "You may have to wait"]);
     test.send("@link-account devices:account state=ready");
     test.has(&["-app-window dp-sheet"]);
 }
@@ -942,7 +969,7 @@ fn an_email_address_and_a_password() {
     test.go(Place::Recovery);
     // Only if the server can do it
     test.has_no(&["+button dp-go-password"]);
-    test.send("@link-account devices:account passwords");
+    test.send("@link-account devices:account server=devices.example.org passwords");
     test.press("go-password");
     test.has(&["+button dp-go-password", "could try to guess the password"]);
     test.event("input", "in-email value=ana@example.org");
@@ -994,7 +1021,6 @@ fn a_server() {
     test.has(&["No server", "Use a Server…"]);
     assert!(!test.act("remove-server"));
     test.press("go-change-server");
-    test.event("change", "server-kind value=server");
     test.has(&["It can’t read what they send"]);
     test.event("input", "in-server value=\"not a server\"");
     test.press("sheet-next");
@@ -1002,7 +1028,16 @@ fn a_server() {
     assert!(!out.contains("?server"), "{out}");
     test.event("input", "in-server value=devices.example.org");
     test.press("sheet-next");
-    test.answer("server", &["address=devices.example.org"], "");
+    test.answer(
+        "server",
+        &["address=devices.example.org"],
+        "error=invitation",
+    );
+    test.has(&["This server requires an invitation", "dp-in-invitation"]);
+    test.event("input", "in-invitation value=maple");
+    test.press("sheet-next");
+    let asked = "address=devices.example.org invitation=maple";
+    test.answer("server", &[asked], "");
     test.has(&["-app-window dp-sheet"]);
     test.send("@link-account devices:account server=devices.example.org server-state=online");
     test.has(&["label=devices.example.org", "note=Connected"]);
@@ -2022,4 +2057,20 @@ fn the_account_says_which_devices_need_attention() {
     // Devices has the page of it.
     test.press("go-review");
     test.has(&["?open ", "url=byo-devices:new"]);
+}
+
+#[test]
+fn whoever_helps_finds_the_addresses() {
+    let mut test = Test::ready(Home::Settings);
+    test.go(Place::Person("bob".into()));
+    test.has_no(&["You can help to recover this account"]);
+    test.send(
+        "@link-account devices:account address=ana@example.org
+         @linked-person devices:bob trusts-me address=bob@example.org",
+    );
+    test.has(&[
+        "You can help to recover this account",
+        "bob@example.org for the account",
+        "ana@example.org for you",
+    ]);
 }

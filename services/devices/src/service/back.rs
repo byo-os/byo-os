@@ -19,7 +19,7 @@ use byo_link::recover::{Asking, Helping};
 use byo_link::{AccountId, DeviceId, OpHash, TransportId, plain_name};
 use zeroize::Zeroizing;
 
-use super::letters::{Letter, address_of, find_address, find_server, host, trouble};
+use super::letters::{Letter, address_of, ask_about, find_address, find_server, host, trouble};
 use super::questions::{About, InPerson};
 use super::talk::Say;
 use super::{Service, now, pair};
@@ -249,6 +249,7 @@ impl Service {
             .take(200)
             .collect();
         let name = get(props, "name").map(str::to_ascii_lowercase);
+        let has_invitation = get(props, "invitation").is_some();
         if address.is_empty() {
             let result = self
                 .log
@@ -266,10 +267,14 @@ impl Service {
         };
         let web = self.outside.web.clone();
         self.work(move || {
-            let server = find_server(&*web, &host);
+            let server = ask_about(&*web, &host);
             move |service: &mut Self| {
                 let server = match server {
-                    Ok(server) => server,
+                    // Someone who has an account there already doesn't need one, and can say so with an empty one.
+                    Ok((_, true)) if !has_invitation => {
+                        return service.fail("server", seq, "invitation");
+                    }
+                    Ok((server, _)) => server,
                     Err("unknown") => return service.fail("server", seq, "no-server"),
                     Err(why) => return service.fail("server", seq, why),
                 };
@@ -447,6 +452,18 @@ impl Service {
         });
     }
 
+    /// Whether one of both could help the other one to get back in
+    pub(super) fn is_helper(&self, person: &AccountId) -> bool {
+        self.kept.holding.contains_key(person) || self.kept.ways.people.contains_key(person)
+    }
+
+    /// To get back in with a person, one says both addresses, so each of them needs one.
+    pub(super) fn have_address(&mut self) {
+        if self.kept.ways.name.is_empty() && self.own_server().is_some() {
+            self.claim_name(|service, _| service.greet_all(), 0);
+        }
+    }
+
     /// Someone trusts us with a piece of theirs.
     pub(super) fn take_piece(&mut self, person: &AccountId, sealed: &[u8]) {
         let Some(log) = self.people.log(person) else {
@@ -461,6 +478,9 @@ impl Service {
                         .holding
                         .insert(*person, Holding { piece, told: None });
                     self.dirty.kept = true;
+                    self.dirty.shown = true;
+                    self.have_address();
+                    self.greet_all();
                 }
             }
             Ok(_) => {}
@@ -481,10 +501,8 @@ impl Service {
             .ok_or("busy")?;
         self.kept.ways.people.insert(person, number);
         self.ways_changed();
-        // To get back in, one says whose account it is.
-        if self.kept.ways.name.is_empty() {
-            self.claim_name(|_, _| {}, 0);
-        }
+        self.have_address();
+        self.greet_all();
         self.give_all_pieces();
         let devices: Vec<TransportId> = self.lines.keys().copied().collect();
         for device in devices {
