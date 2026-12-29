@@ -225,6 +225,8 @@ struct Tab {
     asked: u64,
     then: Then,
     is_saving: bool,
+    /// The version of others is loaded, as nothing was changed here.
+    is_following: bool,
     /// The panel with fonts is about this text.
     has_fonts: bool,
     /// Another font was chosen since it was saved last. That isn't part of the content.
@@ -274,6 +276,7 @@ impl Tab {
             asked: 0,
             then: Then::Nothing,
             is_saving: false,
+            is_following: false,
             has_fonts: false,
             has_new_font: false,
             is_lost: false,
@@ -507,6 +510,33 @@ impl Editor {
         self.draw(n);
         self.mark(n);
         self.focus(n);
+        self.write_draft(n);
+    }
+
+    /// Show what others have made of the file, in the same field. So the caret stays, as does the focus, and it can be undone.
+    fn follow(&mut self, n: u64, document: Document) {
+        let Some(tab) = self.tabs.get_mut(&n) else {
+            return;
+        };
+        let old = &tab.document.content.text;
+        let change = text::difference(old, &document.content.text);
+        let is_same = *old == document.content.text;
+        let fits = !document.is_large() && !document.is_rich() && !tab.seat.is_empty();
+        match change {
+            _ if is_same && fits => tab.document = document,
+            // The rest comes with the event for it.
+            Some(change) if fits => {
+                let (from, to) = tab.selection;
+                let (from, to) = (text::moved(from, &change), text::moved(to, &change));
+                tab.document = document;
+                let (start, end, text) = change;
+                let props = vec![val("ranges", format!("{start}-{end}")), val("text", text)];
+                self.tell(n, "replace", props, "");
+                self.select(n, from, to, "");
+            }
+            _ => return self.replace(n, document),
+        }
+        self.draw(n);
         self.write_draft(n);
     }
 
@@ -829,7 +859,7 @@ impl Editor {
         };
         let document = &mut tab.document;
         // Large ones are often written to all the time, and nothing can be lost.
-        if tab.is_saving || tab.ask.is_some() || document.is_large() {
+        if tab.is_saving || tab.is_following || tab.ask.is_some() || document.is_large() {
             return;
         }
         let (Some(path), Some(known)) = (&document.path, document.stamp) else {
@@ -841,12 +871,18 @@ impl Editor {
         let was_gone = document.is_gone;
         document.is_gone = stamp.is_none();
         let is_new = stamp.filter(|s| *s != known);
+        // Rich text would need a new field.
+        let is_asked = document.is_changed() || document.is_rich();
+        tab.is_following = is_new.is_some() && !is_asked;
         if document.is_gone != was_gone {
             tab.is_drafted = false;
             self.draw(n);
         }
-        if let Some(stamp) = is_new {
-            self.ask(n, Ask::Changed(stamp));
+        match is_new {
+            Some(stamp) if is_asked => self.ask(n, Ask::Changed(stamp)),
+            // Without changes of one's own, there is nothing to ask.
+            Some(_) => self.reload(n),
+            None => {}
         }
     }
 
@@ -1291,15 +1327,22 @@ impl Editor {
                 match *done {
                     Done::Opened(path, result) => self.opened(path, result),
                     Done::Reloaded(n, before, Ok(document)) => {
+                        let tab = self.tabs.get_mut(&n);
+                        let is_following = tab.is_some_and(|t| std::mem::take(&mut t.is_following));
+                        let tab = self.tabs.get(&n);
                         // Someone may have gone on typing.
-                        match self.tabs.get(&n) {
-                            Some(tab) if tab.document.content != before => {
-                                self.ask(n, Ask::Revert);
-                            }
-                            _ => self.replace(n, document),
+                        match tab.is_some_and(|t| t.document.content != before) {
+                            // This asks which version it should be.
+                            true if is_following => self.check(n),
+                            true => self.ask(n, Ask::Revert),
+                            false if is_following => self.follow(n, document),
+                            false => self.replace(n, document),
                         }
                     }
                     Done::Reloaded(n, _, Err(why)) => {
+                        if let Some(tab) = self.tabs.get_mut(&n) {
+                            tab.is_following = false;
+                        }
                         let title = "The file couldn’t be opened".to_owned();
                         self.ask(n, Ask::Error(title, why));
                     }

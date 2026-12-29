@@ -252,6 +252,38 @@ pub fn counts(text: &str) -> Counts {
     counts
 }
 
+/// What has to be replaced with what for one text to become the other, in characters. There is at least one in the range, as the
+/// field can't replace nothing. `None` if there is nothing to replace, or nothing to do.
+pub fn difference(old: &str, new: &str) -> Option<(usize, usize, String)> {
+    let old: Vec<char> = old.chars().collect();
+    let new: Vec<char> = new.chars().collect();
+    if old.is_empty() || old == new {
+        return None;
+    }
+    let same = |(a, b): &(&char, &char)| a == b;
+    let mut start = old.iter().zip(&new).take_while(same).count();
+    let (old_rest, new_rest) = (&old[start..], &new[start..]);
+    let ends = old_rest.iter().rev().zip(new_rest.iter().rev());
+    let mut end = ends.take_while(same).count();
+    if start + end == old.len() {
+        match start {
+            0 => end -= 1,
+            _ => start -= 1,
+        }
+    }
+    let text = new[start..new.len() - end].iter().collect();
+    Some((start, old.len() - end, text))
+}
+
+/// Where a place is after such a replacement
+pub fn moved(at: usize, (from, to, text): &(usize, usize, String)) -> usize {
+    match at {
+        _ if at <= *from => at,
+        _ if at >= *to => at - (to - from) + text.chars().count(),
+        _ => at.min(from + text.chars().count()),
+    }
+}
+
 /// The part from one character to another
 pub fn slice(text: &str, from: usize, to: usize) -> &str {
     let mut places = text.char_indices().map(|(i, _)| i);
@@ -341,5 +373,20 @@ mod tests {
         };
         assert_eq!(of(""), (1, 0, 0));
         assert_eq!(of("It’s well-known – yes\n\n2 é"), (3, 5, 24));
+    }
+
+    #[test]
+    fn differences() {
+        let to = |a: usize, b: usize, text: &str| Some((a, b, text.to_owned()));
+        assert_eq!(difference("a b c", "a x c"), to(2, 3, "x"));
+        assert_eq!(difference("a", "a\nb"), to(0, 1, "a\nb"));
+        assert_eq!(difference("b", "ab"), to(0, 1, "ab"));
+        assert_eq!(difference("aaa", "aaaa"), to(2, 3, "aa"));
+        assert_eq!(difference("aäb", "ab"), to(1, 2, ""));
+        assert_eq!(difference("abc", ""), to(0, 3, ""));
+        assert_eq!(difference("a", "a"), None);
+        assert_eq!(difference("", "a"), None);
+        let change = difference("one two", "one and two").unwrap();
+        assert_eq!((moved(2, &change), moved(7, &change)), (2, 11));
     }
 }

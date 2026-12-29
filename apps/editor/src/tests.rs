@@ -331,7 +331,7 @@ fn others_change_a_file_of_another_tab() {
     t.editor.tick(Instant::now());
     has_not(&t.wait(), "+app-window");
     let out = t.send(&format!("!select 0 tab{w}-{n}"));
-    has(&out, "“a.txt” was changed by another app");
+    has(&out, "value=newer");
 }
 
 #[test]
@@ -366,6 +366,25 @@ fn others_change_the_file() {
     let path = t.file("a.txt", "old");
     t.open(&path);
     let n = t.only();
+    // Nothing was changed here, so it only follows.
+    t.send(&format!(
+        "!selection 0 text{n}-0 from=3 to=3 caret=3 seat=gpu:s"
+    ));
+    t.send(&format!("!focus 0 text{n}-0 seat=gpu:s"));
+    t.file("a.txt", "older");
+    t.editor.tick(Instant::now());
+    let out = t.wait();
+    has_not(&out, "+alert");
+    has_not(&out, "+text-field");
+    has(
+        &out,
+        &format!(".replace text{n}-0 ranges=2-3 text=der seat=gpu:s"),
+    );
+    has(&out, &format!(".select text{n}-0 from=5 to=5 seat=gpu:s"));
+    t.send(&format!("!input 0 text{n}-0 value=older"));
+    assert!(!t.editor.tabs[&n].document.is_changed());
+
+    t.send(&format!("!input 1 text{n}-0 value=mine"));
     t.file("a.txt", "newer");
     t.editor.tick(Instant::now());
     let out = t.wait();
