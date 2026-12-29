@@ -1,0 +1,208 @@
+# Connected devices
+
+`byo-devices` connects the devices of a person with each other, and with those of friends and family. Everything else that
+goes between devices, such as the clipboard, files and backups, uses its connections. (What *kind* of device a screen is, a phone or a
+desktop, is in [`../DEVICES.md`](../DEVICES.md).)
+
+Four rules that everything here follows:
+
+- **The device that gives something decides.** It checks who asks, every time, by the key of the connection. No server, no contact
+  and no message can give a right.
+- **State instead of events.** After a lost connection, both sides compare what *is*. Nothing is replayed.
+- **Offers first, data when it is wanted.**
+- **Nothing is sent to anyone unasked.** Until someone chooses a server, only the local network is used.
+
+## Parts
+
+| Part | What |
+|---|---|
+| `libs/link` (`byo-link`) | Accounts, pairing, grants and the messages between devices. No network, no clock, no files, so everything can be tested |
+| `services/devices` (`byo-devices`) | The daemon: keys, connections (QUIC, with [iroh](https://github.com/n0-computer/iroh)), and the objects for others |
+| `libs/peers` (`byo-peers`) | What other daemons use: open and take streams, over a local socket. No async code, few dependencies |
+| `services/devices/server` (`byo-devices-server`) | For those who want to be reachable everywhere: relay, mailbox and addresses such as `ana@example.org` |
+| `apps/devices` (`byo-device-center`, “Devices”) | The window: devices, people, what they may do, and pairing |
+
+What is built on it:
+
+| Daemon | What |
+|---|---|
+| `services/continuity` | Clipboard, notifications, players, handoff, settings and themes, printers |
+| `services/transfer` | Sending files, shared folders, synchronized folders |
+| `services/backup` | Backups, and storing those of others |
+| `services/remote`, `services/remote-host` | Terminals, apps, files and screens of other computers |
+| `services/reach` | Pointer and keyboard across devices, sound |
+| `services/search`, `services/assistant` | Answer own devices, too |
+
+## Accounts
+
+Each device makes three keys, which never leave it: `sign` (Ed25519) is who it is, `transport` (Ed25519) is that of its connections and
+can be exchanged, `box` (X25519) is for what others encrypt for it.
+
+An account is a log of signed operations. The hash (BLAKE3) of the first one is the ID of the account:
+
+```
+genesis { recovery, device, time }
+add { device }  remove { device, last }  update { device }  servers { … }  key { generation, wrapped }  recovery { … }
+```
+
+Each has the hashes of those before it, its author and a signature. What comes out only depends on the set of operations, never on when or in
+which order they arrive:
+
+1. The recovery key beats everything.
+2. Removing beats whatever the removed device did in the meantime. `last` is its last operation that counts. If two remove each other, both
+   are gone, as a thief could have either.
+3. If two change the same thing at once, the lower hash counts.
+
+Whoever adds a device has it sign the ID of the account as well, so nobody can claim the key of another one. A removal comes with a new
+key of the account, encrypted for the remaining devices.
+
+**Recovery**: 24 words, shown once when the account is made. Whoever has them can add a device and remove all others. Without them and without
+a device, the account is lost. A server can't reset it, as that would be a back door.
+
+Servers only store the log. As devices compare the newest hashes each time they connect, one that holds something back is noticed.
+
+## Pairing
+
+There are two kinds, with different windows and codes: a device of one's own, which may do nearly everything, and a person. A link never
+begins the first.
+
+| Way | How | Protection |
+|---|---|---|
+| QR code or text | `byo1:…` has the purpose, the transport key, addresses and 16 random bytes. For 5 minutes, once | The secret proves who has read it |
+| Short code | `7421-guitar-orbit`: a mailbox at the server or in the local network, and two words for SPAKE2 | One guess per try, void after 3 wrong ones |
+| Local network | Both show the same 6 digits, which are fixed by a commitment before either side knows the other's part | One try in a million |
+| Address | `ana@example.org`, for people only, with WebFinger | Says “not verified” until both compare the digits |
+
+For a device of one's own, the one that is already in the account asks (with a button that only people can press), and says what it gives. All others are told.
+
+People are tied to a contact by hand; `byo-contacts` only gives names and pictures. Its group “Family” is a suggestion, never a right.
+
+## Groups and grants
+
+`own` are the devices of the account. Others are people, in groups: `family`, `friends` and those that someone makes. Groups are private notes: they
+are synchronized between one's own devices, and never sent to anyone else.
+
+Each *feature* is given `always`, `once` (asked the first time for each device), `ask` or `never`, for a group, person or device, also with an
+end. The closest one counts: device, person, group, then the table. Between equals, the stricter one does. They are in
+`~/.config/byo-os/devices.toml`:
+
+```toml
+[[grant]]
+to = "group:family"      # or person:<id>, device:<id>
+feature = "print"
+answer = "always"
+until = 2027-01-15
+```
+
+| Feature | What | Own | Family | Friends |
+|---|---|---|---|---|
+| `presence` | See that I'm online | always | always | always |
+| `clipboard` | Shared clipboard | always | never | never |
+| `send` | Send me files, links and text | always | ask | ask |
+| `handoff` | What I'm working on | always | never | never |
+| `notifications` | Show and answer them | once | never | never |
+| `settings` | Settings and themes | once | never | never |
+| `print` | My printers | always | always | ask |
+| `shares` | Folders shared with them | always | always | always |
+| `sync` | Synchronized folders shared with them | always | always | always |
+| `media` | See and control what is playing | always | ask | never |
+| `play` | Play sound and videos here | always | ask | ask |
+| `screen` | See my screen | once | ask | ask |
+| `control` | Pointer and keyboard | once | ask | ask |
+| `app` | Use an app together | always | ask | ask |
+| `shell` | Terminal, apps and all files | once | never | never |
+| `agents` | Agents | once | never | never |
+| `search` | Search my files | once | never | never |
+| `store` | Keep their backups here | always | ask | ask |
+
+Everyone else can only ask to be a contact. A **shared device**, such as a TV, counts as `family`, also for its owner.
+
+No grant can change these: clipboards that are `secret`, passwords, `permissions.toml`, `rules.toml` and `devices.toml` never leave a device. A peer can't press what
+has `only-people`, nor answer questions of `byo-permissions`. Nothing that is received is opened by itself.
+
+If a grant changes, open streams that it no longer allows are closed. After two refusals within an hour, a peer isn't asked about again.
+
+### The firewall
+
+What a peer asks daemons goes through the orchestrator like anything else. A stream of the service `objects` is an ordinary client of it, a process called
+`peer-<feature>.<group>.<device>` that `byo-devices` starts, and its profile `peer-<feature>` only has the rules for this
+feature. So Firewall shows it, people can add rules such as `[[match]] process = "peer-*.friends.*"`, and
+a mistake in `byo-devices` doesn't open more than one feature. The process (`byo-devices-pipe`) also leaves out what is `secret`, and answers `!ping`.
+
+A daemon that wants something from another device writes ordinary commands into such a stream, such as `#observe notification`, and gets what is there now, also
+after each new connection.
+
+## Connections
+
+One QUIC connection for each pair of devices, however many things use it. iroh finds a direct way through routers, or goes over a relay on port 443, and
+changes from Wi-Fi to a mobile network without a stream noticing. We add:
+
+- **Sleep**: iroh doesn't notice it. If the clock that goes on during sleep is ahead of the one that doesn't, the endpoint is made anew. The same if it says it is
+  online, but reaches nobody for 10 s.
+- **Local network**: devices are found with mDNS, and advertised only in networks that someone calls home, or for 10 minutes. Both dial, which opens firewalls on both sides.
+- **Trying again** after 0, 1, 2, 5, 15 and 60 s, and at once if the network changes.
+- **Metered networks**: nothing of the class `bulk` without asking.
+
+### Streams
+
+The first frame of a stream is a header, all frames are a length (`u32`, big endian) and JSON:
+
+```
+→ {"v":1,"feature":"clipboard","service":"objects","class":"normal","args":{}}
+← {"asking":true}                         (only while someone is asked)
+← {"ok":true}   or   {"error":"denied"}   (unknown, locked, busy, offline, asleep)
+```
+
+After that, it is up to the service. Unknown fields are ignored. `class` is the priority: `input`, `live`, `normal` or `bulk`.
+
+### For daemons
+
+Whoever wants to use this asks for a pass first, so the firewall decides who may:
+
+- `?pass 0 devices:link device=<id> feature=clipboard service=objects` → `socket=<path> token=…`, which opens one stream.
+- `?serve 0 devices:link service=transfer` → `socket=<path> token=…`, which gets all streams of this service, as long as the connection to the socket lives.
+
+`byo_peers` has the rest: `Pass::open()` gives a socket that can be read and written, `Server::next()` the next stream, with who it is from: device, person,
+group, feature, and whether it is one's own. With `datagrams`, a stream is made of frames instead: a kind (`u8`), a length (`u32`), then the data. Kinds are 0
+for bytes that arrive in order, 1 for datagrams, which may be lost, and 2 for what is known about the way there: `{"rtt":23,"loss":0.01,"rate":8000000,"largest":1150,"relayed":false}`.
+
+Programs that only know files and pipes use `byo-devices-pipe <device> <service>`, such as `ssh` with `ProxyCommand`. This way only leads to `shell`, which
+asks for a key of its own.
+
+## Objects
+
+- `linked-device <id>`: `name`, `kind` (`laptop`, `desktop`, `phone`, `tablet`, `tv`, `server`), `system`, `own`, `this`, `shared`, `person`, `state` (`online`, `asleep`,
+  `offline`), `way` (`local`, `direct`, `relayed`), `rtt`, `seen` (seconds since 1970), `services` (those that it has).
+- `linked-person <id>`: `name`, `groups`, `contact`, `verified`, `state` (`asked`, `asks`, `accepted`, `blocked`), `address`.
+- `linked-group <id>`: `name`.
+- `link-account account`: `state` (`none`, `ready`, `removed`), `name`, `server`, `server-state`, `words` (whether they have been saved), `visible` (until when).
+- `link-invite <id>`: while pairing: `purpose` (`device`, `person`), `way`, `code`, `text`, `digits`, `name`, `state` (`waiting`, `compare`, `asks`, `done`, `failed`), `error`, `until`.
+
+Requests to `devices:link`, only for programs with the profile `devices`:
+
+- `?create-account name=` → `words`. `?words` after asking for the password.
+- `?invite purpose= way=` → `invite=<id>`. `?join text=|code=|device=` → `invite=<id>`. `?confirm invite=` and `?cancel invite=`.
+- `?remove device=|person=`, `?rename device= name=`, `?block person=`
+- `?group name= id=`, `?put person= groups= contact=`
+- `?grants to=` → `grants` (JSON), `?grant to= feature= answer= until=`
+- `?server address=`, `?visible seconds=`, `?pause on=`
+
+## Networks go away
+
+What each service has to do by itself, as a connection only survives about 30 s without a network:
+
+| | |
+|---|---|
+| Files, backups | Go on where they were, also after both have restarted |
+| Clipboard, handoff | Are gone. Nothing older is pasted instead |
+| Notifications, settings | Are compared on the next connection |
+| Pointer and keys | Everything is released after 500 ms without news |
+| Sound, video | Late parts are left out. Players pause after 2 s, and go on if it is back within 30 s |
+| Terminals, apps | The far side keeps them, as `byo-remote` already does |
+
+What is waiting always says for what: “Waiting for Ana’s laptop”, never just “Waiting”.
+
+## What a server can see
+
+Addresses, which keys talk to each other, when and how much. It can hold back messages. It can't read anything, or add a device. Whoever takes over
+its name can give the wrong account to a *new* contact, which is why these say “not verified”, but never changes an existing one.
