@@ -26,7 +26,7 @@ What is built on it:
 
 | Daemon | What |
 |---|---|
-| `services/continuity` | Clipboard, notifications, players, handoff, settings and themes, printers |
+| `services/together` (`byo-together`) | Clipboard, notifications, players, going on elsewhere, settings and themes, printers |
 | `services/transfer` (`byo-transfer`) | Sending files, links and text once |
 | `services/folders` (`byo-folders`) | Folders that several devices or people have: opened from afar, synchronized, or stored encrypted for others |
 | `services/backup` | Backups, and storing those of others |
@@ -127,7 +127,7 @@ until = 2027-01-15
 | `presence` | See that I'm online | always | always | always |
 | `clipboard` | Shared clipboard | always | never | never |
 | `send` | Send me files, links and text | always | ask | ask |
-| `handoff` | What I'm working on | always | never | never |
+| `continue` | What I'm working on, to go on with it there | always | never | never |
 | `notifications` | Show and answer them | once | never | never |
 | `settings` | Settings and themes | once | never | never |
 | `print` | My printers | always | always | ask |
@@ -222,7 +222,7 @@ What each service has to do by itself, as a connection only survives about 30 s 
 | | |
 |---|---|
 | Files, backups | Go on where they were, also after both have restarted |
-| Clipboard, handoff | Are gone. Nothing older is pasted instead |
+| Clipboard, what can be continued | Are gone. Nothing older is pasted instead |
 | Notifications, settings | Are compared on the next connection |
 | Pointer and keys | Everything is released after 500 ms without news |
 | Sound, video | Late parts are left out. Players pause after 2 s, and go on if it is back within 30 s |

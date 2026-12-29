@@ -114,7 +114,7 @@ const NOTIFICATIONS: Own = Own(
 );
 const SPACES: Own = Own(
     "spaces",
-    "Spaces",
+    "Workspaces",
     "sf:rectangle.split.3x1 fd:preferences-desktop",
     Mode::Needed,
 );

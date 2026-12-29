@@ -287,7 +287,7 @@ const LABELS: [(&str, &str); 145] = [
     ("shelf-side", "Shelf Position"),
     ("windows-buttons", "Button Position"),
     ("windows-handle", "Gesture Bar"),
-    ("windows-spaces", "Spaces"),
+    ("windows-spaces", "Workspaces"),
     ("windows-corner-top-left", "Hot Corners"),
     ("windows-corner-top-right", "Hot Corners"),
     ("windows-corner-bottom-left", "Hot Corners"),

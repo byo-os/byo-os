@@ -52,7 +52,7 @@ Hold ⇧ while you move to select text.
 | ⌃⌘Q | Lock the screen |
 | ⌃F7 | Let Tab also go to buttons and other controls, or only to text fields and lists |
 
-For windows, see [Windows and spaces](help:windows#switch-between-windows).
+For windows, see [Windows and workspaces](help:windows#switch-between-windows).
 
 ## Use Ctrl instead of ⌘
 

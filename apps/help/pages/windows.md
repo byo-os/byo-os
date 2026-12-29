@@ -1,7 +1,7 @@
-<!-- 2 | sf:rectangle.on.rectangle fd:preferences-system-windows | spaces, tile, snap, full screen, minimize, maximize, desktop, shelf, hot corners -->
-# Windows and spaces
+<!-- 2 | sf:rectangle.on.rectangle fd:preferences-system-windows | workspaces, spaces, tile, snap, full screen, minimize, maximize, desktop, shelf, hot corners -->
+# Windows and workspaces
 
-Arrange windows next to each other, and spread them over several spaces.
+Arrange windows next to each other, and spread them over several workspaces.
 
 ## Move and resize
 
@@ -17,7 +17,7 @@ While text is read aloud, the panel for speaking also shows how fast that is. Pr
 
 ## Use the full screen
 
-- To have a window fill the whole screen, press its green button. The window gets a space of its own.
+- To have a window fill the whole screen, press its green button. The window gets a workspace of its own.
 - To leave the full screen, move the pointer to the top of the screen, and press the green button again. Or press ⌃⌘F.
 - To maximize the window instead, hold ⌥ while you press the button, or press the title bar twice.
 
@@ -54,11 +54,11 @@ The title of a window about a file or folder has its icon.
 | ⌘H | Minimize all windows of the app |
 | ⌃⌘F | Enter or leave full screen |
 
-## Use spaces
+## Use workspaces
 
-A space is a desktop with its own windows. Press ⌃← or ⌃→ to go to the previous or next one. To move the active window along, press ⌃⌥⌘← or ⌃⌥⌘→.
+A workspace is a desktop with its own windows. Press ⌃← or ⌃→ to go to the previous or next one. To move the active window along, press ⌃⌥⌘← or ⌃⌥⌘→.
 
-With several displays, each one has its own spaces. To have all of them switch together, choose “Shared” next to “Spaces” in [Display](byo-settings:display). To see which display is which, choose Identify there.
+With several displays, each one has its own workspaces. To have all of them switch together, choose “Shared” next to “Workspaces” in [Display](byo-settings:display). To see which display is which, choose Identify there.
 
 ## Hold something on the shelf
 

@@ -34,6 +34,9 @@ what one can see anyway.
 - Quotes are “ ”, apostrophes ’ in what people read. A name of a file or item is in quotes in a sentence.
 - Numbers as digits, with the right plural: “1 item”, “2 items”. A space before units: “12 MB”; none before %. “Wi-Fi”, “Bluetooth”, “email”.
 - Don't write “click” or “tap”: “choose”, “select” and “press” are right with a mouse and with a finger.
+- No trademarks of others for things of ours, also not in identifiers and names of programs: “Continue on Other Devices” (not Handoff), “Workspaces”
+  (not Spaces), “Show Screen” (not AirPlay), “Send” (not AirDrop), “Backups” (not Time Machine), “Search” (not Spotlight). Apple has
+  [a list](https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html). Naming what others make is fine: “an AirPrint printer”.
 - No colon after labels. No “e.g.”, “etc.” or slashes for “or”.
 
 ## Messages

@@ -229,7 +229,7 @@ impl Displays {
                 });
                 row(
                     "windows-spaces-r",
-                    "Spaces",
+                    "Workspaces",
                     "Shared ones switch on all displays at once",
                     page,
                     |page| {
