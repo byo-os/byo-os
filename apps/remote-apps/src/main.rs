@@ -13,15 +13,16 @@ use std::sync::mpsc;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::linked::{self, Device};
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 
 const APP: &str = "org.byo.RemoteApps";
-const SERVICE: &str = "remote:all";
+const SERVICE: &str = linked::COMPUTERS;
 /// What we look at of others
-const TYPES: [&str; 4] = ["remote", "remote-computer", "remote-app", "linked-device"];
+const TYPES: [&str; 4] = ["remote", linked::COMPUTER, "remote-app", linked::DEVICE];
 
 /// A computer, as `byo-remote` describes it
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -46,13 +47,6 @@ struct Computer {
     /// Nothing has come from it for a while.
     is_silent: bool,
     has_files: bool,
-}
-
-/// The device of someone else, which can be added
-#[derive(Debug, Clone, PartialEq)]
-struct Device {
-    object: String,
-    name: String,
 }
 
 /// An app that could be opened
@@ -113,7 +107,7 @@ struct App {
     is_linked: bool,
     has_terminals: bool,
     computers: Vec<Computer>,
-    /// Those that could be added
+    /// Those of others that let one sign in, and can be added
     devices: Vec<Device>,
     running: Vec<Running>,
     /// The ID of the one that is shown
@@ -280,19 +274,11 @@ impl App {
         let old = std::mem::take(&mut self.computers);
         self.computers = computers.collect();
         self.computers.sort_by_key(|c| c.name.to_lowercase());
-        let devices = self.tree.objects_of_type("linked-device").into_iter();
-        let devices = devices.filter(|d| {
-            let id = d.id.rsplit(':').next().unwrap_or_default();
-            let mut services = text(d, "services").split([',', ' ', '\n']);
-            let is_here = self.computers.iter().any(|c| c.device == id);
-            !is(d, "own") && !is(d, "this") && !is_here && services.any(|s| s == "shell")
+        self.devices = linked::read(&self.tree);
+        self.devices.retain(|d| {
+            let is_here = self.computers.iter().any(|c| c.device == d.id);
+            !d.is_own && !d.is_this && !is_here && d.offers(linked::SHELL)
         });
-        let devices = devices.map(|d| Device {
-            object: d.id.clone(),
-            name: text(d, "name").to_owned(),
-        });
-        self.devices = devices.collect();
-        self.devices.sort_by_key(|d| d.name.to_lowercase());
         let running = self.tree.objects_of_type("remote-app").into_iter();
         let running = running.map(|r| Running {
             object: r.id.clone(),
@@ -667,8 +653,8 @@ impl App {
                     let Some(device) = self.devices.get(at) else {
                         return false;
                     };
-                    let device = val("device", &*device.object);
-                    self.ask(SERVICE, "add", &[device], Asked::Added);
+                    let props = linked::add(&device.id);
+                    self.ask(SERVICE, "add", &props, Asked::Added);
                     return true;
                 }
                 if let Some(at) = index_of(id, "again-") {

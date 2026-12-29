@@ -4,7 +4,7 @@ use std::fs::File;
 use std::path::Path;
 
 use byo::tree::ObjectTree;
-use byo_kit::objects::{is, text};
+use byo_kit::objects;
 
 /// No disk has room for more.
 pub const LARGEST: u64 = 1 << 50;
@@ -15,11 +15,7 @@ pub const HIDDEN: &str = ".byo-incoming-";
 
 /// Whether all that goes over the network may cost something, from the `network` objects
 pub fn is_metered(tree: &ObjectTree) -> bool {
-    let all = tree.objects_of_type("network").into_iter();
-    // A VPN goes over another one, which knows what it costs.
-    let all = all.filter(|n| text(n, "state") == "connected" && text(n, "kind") != "vpn");
-    let all: Vec<_> = all.collect();
-    !all.is_empty() && all.iter().all(|n| is(n, "metered"))
+    objects::is_metered(tree.objects_of_type("network"))
 }
 
 /// Say that a file is from someone else, so that the system asks before it is opened as a program.

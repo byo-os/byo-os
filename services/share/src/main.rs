@@ -7,7 +7,7 @@ mod jobs;
 mod sheet;
 mod target;
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, Sender};
@@ -19,7 +19,8 @@ use byo::tree::{ObjectState, ObjectTree};
 use byo::{Command, Prop};
 use byo_kit::device;
 use byo_kit::find::simplify;
-use byo_kit::objects::{Object, is, text};
+use byo_kit::linked;
+use byo_kit::objects::{Object, is, local, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
@@ -126,10 +127,6 @@ fn whole(id: &str, object: &str) -> String {
         (false, Some((client, _))) => format!("{client}:{id}"),
         _ => id.to_owned(),
     }
-}
-
-fn local(id: &str) -> &str {
-    id.split_once(':').map_or(id, |(_, local)| local)
 }
 
 fn is_address(text: &str) -> bool {
@@ -269,47 +266,33 @@ impl Share {
     /// Connected devices of one's own, and other people with one, as long as they can be reached
     fn linked(&self) -> Vec<Target> {
         let mut all = Vec::new();
-        let mut people = Vec::new();
-        for device in self.tree.objects_of_type("linked-device") {
-            let mut services = text(device, "services").split([',', ' ', '\n']);
-            let can_send = services.any(|s| s == "send");
-            if is(device, "this") || text(device, "state") != "online" || !can_send {
+        let mut people = BTreeSet::new();
+        for device in linked::read(&self.tree) {
+            if device.is_this || !device.is_usable() || !device.offers(linked::SEND) {
                 continue;
             }
-            let (id, name, icon) = match text(device, "person") {
+            let (id, name, icon) = match &device.person {
+                None if device.is_own => (
+                    format!("device:{}", device.id),
+                    device.name.clone(),
+                    device.icon(),
+                ),
                 // Guests and devices that one manages for others are nobody's own.
-                "" if !is(device, "own") => continue,
-                "" => {
-                    let icon = match text(device, "kind") {
-                        "phone" => "sf:iphone fd:phone",
-                        "tablet" => "sf:ipad fd:tablet",
-                        "laptop" => "sf:laptopcomputer fd:computer-laptop",
-                        _ => "sf:desktopcomputer fd:computer",
-                    };
-                    (
-                        format!("device:{}", local(&device.id)),
-                        text(device, "name"),
-                        icon,
-                    )
-                }
-                person => {
-                    let known = self.tree.objects_of_type("linked-person").into_iter();
-                    let mut known = known.filter(|p| local(&p.id) == local(person));
-                    let Some(known) = known.next().filter(|p| !people.contains(&p.id)) else {
+                None => continue,
+                Some(person) => {
+                    let Some(name) = linked::person_name(&self.tree, person) else {
                         continue;
                     };
-                    people.push(known.id.clone());
-                    let id = format!("person:{}", local(person));
-                    (
-                        id,
-                        text(known, "name"),
-                        "sf:person.crop.circle fd:avatar-default",
-                    )
+                    if !people.insert(person.clone()) {
+                        continue;
+                    }
+                    let icon = "sf:person.crop.circle fd:avatar-default";
+                    (format!("person:{person}"), name, icon)
                 }
             };
             all.push(Target {
                 id: format!("send:{id}"),
-                name: byo_kit::out::clean(name, 60),
+                name,
                 icon: icon.to_owned(),
                 types: ["*/*", FOLDER, byo_kit::types::TEXT, LINK]
                     .map(str::to_owned)
@@ -331,11 +314,6 @@ impl Share {
             .map(|d| (d, ""))
             .chain(others.into_iter().map(|d| (d, "LocalSend")));
         let target = |(device, more): (&ObjectState, &str)| {
-            let icon = match text(device, "kind") {
-                "phone" => "sf:iphone fd:phone",
-                "tablet" => "sf:ipad fd:tablet",
-                _ => "sf:desktopcomputer fd:computer",
-            };
             let name = byo_kit::out::clean(text(device, "name"), 60);
             let more = match more {
                 "" => "Nearby",
@@ -345,7 +323,7 @@ impl Share {
             Target {
                 id: format!("send:{}", device.id),
                 name: format!("{name} ({more})"),
-                icon: icon.to_owned(),
+                icon: linked::icon_of(text(device, "kind")).to_owned(),
                 types: ["*/*", FOLDER, byo_kit::types::TEXT, LINK]
                     .map(str::to_owned)
                     .to_vec(),

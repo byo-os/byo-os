@@ -222,7 +222,7 @@ fn names_with_numbers() {
 
 const DEVICES: &str =
     "+linked-device devices:tv name=TV own state=online services=\"screen display shell\"
-    +linked-device devices:ben name=Ben state=online services=screen
+    +linked-device devices:ben name=Ben state=online services=screen may=screen
     +remote-computer remote:c-tv device=tv state=off
     +screen-host remote-host:host mirrored=\"\" extended=\"\"";
 

@@ -5,21 +5,16 @@ use std::path::PathBuf;
 
 use byo::Command;
 use byo::tree::ObjectTree;
-use byo_kit::objects::{is, text};
+use byo_kit::linked::{self, COMPUTER, DEVICE, SCREEN, SHELL};
+use byo_kit::objects::text;
 use byo_kit::out::clean;
-use byo_remote::keys::SHELL;
-use byo_remote::peers::device_of;
-use byo_remote::screens::{DISPLAY, SCREEN};
+use byo_remote::peers::is_device;
+use byo_remote::screens::DISPLAY;
 
 use crate::computers::{Computer, Kind};
 
 /// What to observe
-pub const TYPES: [&str; 4] = [
-    "linked-device",
-    "remote-computer",
-    "screen-host",
-    "incoming-screen",
-];
+pub const TYPES: [&str; 4] = [DEVICE, COMPUTER, "screen-host", "incoming-screen"];
 
 /// IDs of their cards start with this. No saved computer has a dash in its ID.
 const CARD: &str = "device-";
@@ -29,8 +24,8 @@ pub struct Device {
     pub id: String,
     pub name: String,
     pub is_own: bool,
-    /// `online`, `asleep` or `offline`
-    pub state: String,
+    /// Why it can't be reached now, for people
+    pub away: Option<&'static str>,
     /// It lets others see its screen.
     pub has_screen: bool,
     /// It can show a screen of this computer.
@@ -54,17 +49,16 @@ impl Device {
     }
 
     pub fn is_online(&self) -> bool {
-        self.state == "online"
+        self.away.is_none()
     }
 
     /// How it is, for people
     pub fn status(&self) -> &'static str {
-        match self.state.as_str() {
+        match self.away {
             _ if self.is_extra => "Used as second display",
             _ if self.is_mirror => "Shows this screen",
-            "online" => "Linked device",
-            "asleep" => "Asleep",
-            _ => "Offline",
+            Some(away) => away,
+            None => "Linked device",
         }
     }
 }
@@ -99,7 +93,7 @@ impl Devices {
         is_about
     }
 
-    /// Those that have something to do with screens, by name
+    /// Those that have something to do with screens, in the usual order
     pub fn all(&self) -> Vec<Device> {
         let host = self.tree.objects_of_type("screen-host");
         let shown = |name| {
@@ -107,37 +101,24 @@ impl Devices {
             all.split(' ').collect::<Vec<_>>()
         };
         let (mirrored, extended) = (shown("mirrored"), shown("extended"));
-        let shells = self.tree.objects_of_type("remote-computer");
-        let mut all = Vec::new();
-        for object in self.tree.objects_of_type("linked-device") {
-            let Some(id) = device_of(&object.id).filter(|_| !is(object, "this")) else {
-                continue;
-            };
-            let services = text(object, "services").split([',', ' ', '\n']);
-            let services: Vec<&str> = services.collect();
-            let shell = shells.iter().find(|s| text(s, "device") == id);
-            let shell = shell.filter(|_| services.contains(&SHELL));
-            let name = clean(&text(object, "name").replace('\n', " "), 60);
-            let device = Device {
-                id: id.to_owned(),
-                name: match name.trim() {
-                    "" => "Another device".to_owned(),
-                    name => name.to_owned(),
-                },
-                is_own: is(object, "own"),
-                state: text(object, "state").to_owned(),
-                has_screen: services.contains(&SCREEN),
-                has_display: services.contains(&DISPLAY),
-                shell: shell.map(|s| s.id.clone()),
-                is_mirror: mirrored.contains(&id),
-                is_extra: extended.contains(&id),
-            };
-            if device.has_screen || device.has_display {
-                all.push(device);
-            }
-        }
-        all.sort_by_key(|d| (!d.is_own, d.name.to_lowercase(), d.id.clone()));
-        all
+        let shells = self.tree.objects_of_type(COMPUTER);
+        let all = linked::read(&self.tree).into_iter();
+        let all = all.filter(|d| !d.is_this && is_device(&d.id));
+        let all = all.map(|d| Device {
+            has_screen: d.offers(SCREEN),
+            has_display: d.has(DISPLAY),
+            shell: shells
+                .iter()
+                .find(|s| d.has(SHELL) && text(s, "device") == d.id)
+                .map(|s| s.id.clone()),
+            is_mirror: mirrored.contains(&&*d.id),
+            is_extra: extended.contains(&&*d.id),
+            away: d.away(),
+            is_own: d.is_own,
+            id: d.id,
+            name: d.name,
+        });
+        all.filter(|d| d.has_screen || d.has_display).collect()
     }
 
     /// The one with this card
@@ -188,7 +169,8 @@ mod tests {
             &mut devices,
             "+linked-device devices:me name=Me own this state=online services=\"screen\"
              +linked-device devices:nas name=NAS own state=online services=\"shell\"
-             +linked-device devices:ben name=\"Ben’s PC\" state=offline services=\"screen,display\"
+             +linked-device devices:ben name=\"Ben’s PC\" state=offline services=\"screen,display\" may=screen
+             +linked-device devices:eve name=Eve state=online services=screen may=\"\"
              +linked-device devices:tv name=TV own state=online services=\"screen display shell\"
              +remote-computer remote:c-tv device=tv state=off
              +screen-host remote-host:host mirrored=tv extended=\"\"",

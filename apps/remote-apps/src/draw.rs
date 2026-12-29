@@ -2,11 +2,12 @@
 
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::linked::Device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{form, split};
 
-use super::{APP, App, Computer, Device, Entry, Running};
+use super::{APP, App, Computer, Entry, Running};
 
 /// A `navigation-view` has only one of its two parts below that.
 pub const NARROW: f64 = 672.0;

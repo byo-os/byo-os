@@ -81,18 +81,6 @@ fn number_of(id: &str) -> Option<u64> {
     number.or(id.strip_prefix(RULES))?.parse().ok()
 }
 
-/// What stands for a device
-fn picture_of(kind: &str) -> &'static str {
-    match kind {
-        "laptop" => "sf:laptopcomputer fd:computer-laptop fd:computer",
-        "phone" => "sf:iphone fd:phone fd:computer",
-        "tablet" => "sf:ipad fd:input-tablet fd:computer",
-        "server" => "sf:server.rack fd:network-server fd:computer",
-        "tv" => "sf:tv fd:video-television fd:video-display",
-        _ => "sf:desktopcomputer fd:computer",
-    }
-}
-
 impl Asker {
     fn new(out: SharedOut, login: Login) -> Self {
         out.batch(|em| em.observe_many(&OBSERVED));
@@ -179,7 +167,7 @@ impl Asker {
             name: byo_kit::out::clean(name, 200),
             picture: picture.filter(|p| !p.is_empty()),
             icon: match is_device {
-                true => picture_of(text(of, "kind")),
+                true => byo_kit::linked::icon_of(text(of, "kind")),
                 false => text(of, "icon"),
             },
             question,

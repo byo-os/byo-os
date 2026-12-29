@@ -12,6 +12,7 @@ use byo::{Command, Prop};
 use crate::objects::{Object, is, text};
 use crate::out::val;
 use crate::page::shorten;
+use crate::plain::line;
 use crate::props::get;
 
 pub const DEVICE: &str = "linked-device";
@@ -40,6 +41,17 @@ pub enum State {
     Online,
     Asleep,
     Offline,
+}
+
+impl State {
+    /// As in objects
+    pub fn word(self) -> &'static str {
+        match self {
+            Self::Online => "online",
+            Self::Asleep => "asleep",
+            Self::Offline => "offline",
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -80,7 +92,9 @@ impl Device {
             id: id_in(&object.id, "devices:")?.to_owned(),
             name: name_of(text(object, "name")),
             kind: text(object, "kind").to_owned(),
-            person: Some(text(object, "person").to_owned()).filter(|p| is_id(p)),
+            person: Some(plain_id(text(object, "person")))
+                .filter(|p| is_id(p))
+                .map(str::to_owned),
             is_own: is(object, "own"),
             is_this: is(object, "this"),
             is_guest: is(object, "guest"),
@@ -135,6 +149,12 @@ impl Device {
         has(&self.services) && self.may.as_deref().map_or(self.is_own, has)
     }
 
+    /// Whether it has a service at all. This is for those whose feature has another name, as [`Self::offers`] looks for the
+    /// same word in both.
+    pub fn has(&self, service: &str) -> bool {
+        self.services.iter().any(|w| w == service)
+    }
+
     /// Whether nobody there is asked about it
     pub fn has_granted(&self, service: &str) -> bool {
         self.granted.iter().any(|w| w == service)
@@ -176,8 +196,7 @@ pub fn read(tree: &ObjectTree) -> Vec<Device> {
 
 /// What the person of a device is called. For that, [`PERSON`] has to be observed, too.
 pub fn person_name(tree: &ObjectTree, id: &str) -> Option<String> {
-    let id = id.strip_prefix("devices:").unwrap_or(id);
-    let person = tree.get(&format!("devices:{id}"))?;
+    let person = tree.get(&format!("devices:{}", plain_id(id)))?;
     let name = line(text(person, "name"), 200);
     (person.kind.to_string() == PERSON && !name.is_empty()).then(|| shorten(&name, 40))
 }
@@ -230,19 +249,16 @@ impl Computer {
     }
 }
 
-/// One line without what can't be seen, or what turns the text around it
-fn line(text: &str, most: usize) -> String {
-    let turns = |c: char| matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}');
-    let text = text.replace('\n', " ");
-    let shown = text.chars().filter(|c| !c.is_control() && !turns(*c));
-    shown.take(most).collect::<String>().trim().to_owned()
-}
-
 fn name_of(text: &str) -> String {
     match line(text, 200) {
         name if name.is_empty() => "Unnamed Device".to_owned(),
         name => shorten(&name, 40),
     }
+}
+
+/// The ID in that of an object of `byo-devices`, if it is one
+fn plain_id(id: &str) -> &str {
+    id.strip_prefix("devices:").unwrap_or(id)
 }
 
 /// Whether it can be the ID of a device or a computer. They are in places and commands.
@@ -431,7 +447,8 @@ mod tests {
             ("local", Some(1.5), None)
         );
         assert_eq!(all[2].person.as_deref(), Some("ana"));
-        assert_eq!(all[3].person, None);
+        assert_eq!(all[3].person.as_deref(), Some("ana"));
+        assert!(all[2].has("play") && all[1].has(SEND) && !all[3].has(SEND));
         assert_eq!(person_name(linked.tree(), "ana").as_deref(), Some("Ana"));
         assert_eq!(person_name(linked.tree(), "a"), None);
         assert_eq!((word_of("tv"), word_of("toaster")), ("TV", "Device"));

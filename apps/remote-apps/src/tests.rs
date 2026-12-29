@@ -199,7 +199,10 @@ fn commands_and_removing() {
 #[test]
 fn linked_devices() {
     let mut test = Test::new();
-    test.send("+linked-device devices:d2 name=\"Ben’s PC\" services=\"send,shell\"");
+    test.send(
+        "+linked-device devices:d2 name=\"Ben’s PC\" services=\"send,shell\" may=\"send,shell\"",
+    );
+    test.send("+linked-device devices:d3 name=\"Eve’s PC\" services=\"send,shell\" may=send");
     test.send("+linked-device devices:d1 name=Laptop own services=shell");
     test.send("@remote remote:all linked");
     test.send(
@@ -218,9 +221,10 @@ fn linked_devices() {
     test.send("!activate 1 menu-terminals");
     test.has(&["?ssh-config ", " remote:all to=off"]);
     test.send("!press 2 do-add");
-    test.has(&["Devices of other people", "Ben’s PC", "add-device-0"]);
+    let out = test.has(&["Devices of other people", "Ben’s PC", "add-device-0"]);
+    assert!(!out.contains("Eve"), "{out}");
     test.send("!press 3 add-device-0");
-    test.has(&["?add ", " remote:all device=devices:d2"]);
+    test.has(&["?add ", " remote:all device=d2"]);
 }
 
 #[test]

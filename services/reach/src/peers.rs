@@ -1,6 +1,5 @@
 //! Streams to and from other devices. This is all that knows `byo_peers`.
 
-use std::collections::HashSet;
 use std::net::Shutdown;
 use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, SyncSender, sync_channel};
@@ -305,9 +304,4 @@ pub fn args(kind: &str) -> Value {
 /// The devices of `linked-device` objects have a prefix for those who observe them.
 pub fn device_of(id: &str) -> &str {
     id.strip_prefix("devices:").unwrap_or(id)
-}
-
-/// Services that a device says it has
-pub fn services(list: &str) -> HashSet<&str> {
-    list.split([' ', ',']).filter(|s| !s.is_empty()).collect()
 }

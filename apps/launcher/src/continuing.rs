@@ -4,6 +4,7 @@
 
 use byo::Prop;
 use byo_kit::bar;
+use byo_kit::linked::icon_of;
 use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
@@ -12,16 +13,6 @@ use crate::{Launcher, Object, draw, is, text};
 
 /// Its view, also in the taskbar
 pub const VIEW: &str = "continuing";
-
-/// The small device at the corner of its icon
-fn sign_of(kind: &str) -> &'static str {
-    match kind {
-        "laptop" => "sf:laptopcomputer fd:computer-laptop fd:computer",
-        "tablet" => "sf:ipad fd:tablet",
-        "desktop" => "sf:desktopcomputer fd:computer",
-        _ => "sf:iphone fd:phone",
-    }
-}
 
 impl Launcher {
     /// A `window-info` on the phone, or else a `continue-item`
@@ -71,13 +62,16 @@ impl Launcher {
         let pictured = app.filter(with_icon).or(window.filter(with_icon));
         // Whole pixels, and large enough to see what it is
         let sign = if size > 32.0 { 24 } else { 15 };
+        // A window is on the phone next to this screen, and only says so by being there.
+        let kind = window.map_or("", |w| text(w, "from-kind"));
+        let kind = if kind.is_empty() { "phone" } else { kind };
         let class = format!("relative shrink-0 w-[{size}px] h-[{size}px]");
         page.view(&format!("{id}-box"), &class, |page| {
             let class = format!("w-[{size}px] h-[{size}px] {round}");
             draw::icon(&format!("{id}-icon"), pictured, &class, page);
             let class = format!("absolute right-[-7px] bottom-[-3px] w-[{sign}px] h-[{sign}px]");
             let props = [
-                val("name", sign_of(window.map_or("", |w| text(w, "from-kind")))),
+                val("name", icon_of(kind)),
                 val("size", sign.to_string()),
                 val("class", class),
             ];

@@ -392,3 +392,27 @@ fn nothing_to_share() {
     has_all(&out, &["!close 0 app-x:s"]);
     lacks(&out, "+app-window");
 }
+
+#[test]
+fn linked_devices() {
+    let mut t = Test::new("linked");
+    t.send(
+        "+linked-device devices:here name=Here own this state=online services=send
+         +linked-device devices:l name=Laptop kind=laptop own state=online services=\"send shell\" may=\"send shell\"
+         +linked-device devices:off name=Off own state=offline services=send may=send
+         +linked-device devices:lost name=Lost own state=online services=send may=send lost=locked
+         +linked-device devices:new name=New own state=online services=send may=send unconfirmed
+         +linked-device devices:a1 name=One person=ana state=online services=send may=send
+         +linked-device devices:a2 name=Two person=ana state=online services=send may=send
+         +linked-device devices:b name=Ben person=ben state=online services=send may=\"\"
+         +linked-device devices:g name=Guest guest state=online services=send may=send
+         +linked-person devices:ana name=Ana +linked-person devices:ben name=Ben",
+    );
+    let all = t.share.linked();
+    let all: Vec<_> = all.iter().map(|t| (&*t.id, &*t.name)).collect();
+    assert_eq!(
+        all,
+        [("send:device:l", "Laptop"), ("send:person:ana", "Ana")]
+    );
+    assert!(t.share.linked()[0].icon.contains("laptop"));
+}

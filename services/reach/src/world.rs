@@ -3,10 +3,11 @@
 use byo::Command;
 use byo::screens::{Place, Screens};
 use byo::tree::ObjectTree;
-use byo_kit::objects::{Object, is, text};
+use byo_kit::linked::{self, Device};
+use byo_kit::objects::{self, Object, is, text};
 
 use crate::messages::{About, VERSION};
-use crate::peers::{Service, device_of, services};
+use crate::peers::device_of;
 use crate::side::reachable;
 
 pub const OBSERVED: [&str; 9] = [
@@ -20,45 +21,6 @@ pub const OBSERVED: [&str; 9] = [
     "network",
     "remote-control",
 ];
-
-/// A device that is connected with this one, or was before
-#[derive(Debug, Clone, PartialEq)]
-pub struct Device {
-    pub id: String,
-    pub name: String,
-    pub kind: String,
-    pub is_own: bool,
-    pub state: String,
-    pub way: String,
-    pub rtt: Option<f64>,
-    pub has_input: bool,
-    pub has_sound: bool,
-}
-
-impl Device {
-    pub fn is_online(&self) -> bool {
-        self.state == "online"
-    }
-
-    fn new(object: &Object) -> Self {
-        let has = services(text(object, "services"));
-        let one = |name: &str| byo_kit::out::clean(&text(object, name).replace('\n', " "), 60);
-        Self {
-            id: device_of(&object.id).to_owned(),
-            name: one("name"),
-            kind: one("kind"),
-            is_own: is(object, "own"),
-            state: one("state"),
-            way: one("way"),
-            rtt: text(object, "rtt")
-                .parse()
-                .ok()
-                .filter(|r: &f64| r.is_finite()),
-            has_input: has.contains(Service::Input.name()),
-            has_sound: has.contains(Service::Sound.name()),
-        }
-    }
-}
 
 pub struct World {
     tree: ObjectTree,
@@ -82,10 +44,9 @@ impl World {
 
     /// All but this one
     pub fn devices(&self) -> Vec<Device> {
-        let all = self.tree.objects_of_type("linked-device");
-        let others = all.into_iter().filter(|d| !is(d, "this"));
-        let known = others.filter(|d| crate::side::is_id(device_of(&d.id)));
-        known.map(Device::new).collect()
+        let mut all = linked::read(&self.tree);
+        all.retain(|d| !d.is_this && crate::side::is_id(&d.id));
+        all
     }
 
     pub fn device(&self, id: &str) -> Option<Device> {
@@ -137,9 +98,7 @@ impl World {
 
     /// Whether what goes over the network may cost something
     pub fn is_metered(&self) -> bool {
-        let all = self.tree.objects_of_type("network");
-        let mut on = all.iter().filter(|n| text(n, "state") == "connected");
-        on.any(|n| is(n, "metered"))
+        objects::is_metered(self.tree.objects_of_type("network"))
     }
 
     /// Whether this is where sound goes now

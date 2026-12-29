@@ -12,7 +12,7 @@ use byo_kit::copied::Copied;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
-use byo_kit::{folders, formats, opening};
+use byo_kit::{folders, formats, linked, opening};
 
 use crate::door::{Error, LINK, Peer};
 use crate::names::line;
@@ -442,12 +442,12 @@ impl<W: Work> Service<W> {
 
     fn look_around(&mut self) {
         let mut around = Around::default();
-        for device in self.tree.objects_of_type("linked-device") {
-            if text(device, "state") == "online" && !is(device, "this") {
-                let person = id_of(text(device, "person")).to_owned();
-                around.online.insert(id_of(&device.id).to_owned(), person);
-            }
-        }
+        // Whatever is for one that is lost fails, with the reason, instead of waiting for it.
+        let online = linked::read(&self.tree).into_iter();
+        let online = online.filter(|d| d.is_online() && !d.is_this);
+        around.online = online
+            .map(|d| (d.id, d.person.unwrap_or_default()))
+            .collect();
         for device in self.tree.objects_of_type("nearby-device") {
             let id = id_of(&device.id);
             if is(device, "receiving") && is_near(id) {

@@ -10,7 +10,8 @@ use std::time::{Duration, Instant};
 use byo::tree::{ObjectTree, PropValue};
 use byo::{Command, Prop};
 use byo_kit::formats::Formats;
-use byo_kit::objects::{Object, is, text};
+use byo_kit::linked;
+use byo_kit::objects::{Object, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has, number};
 use byo_peers::{Error, LINK, Server, pass_props, serve_props};
@@ -769,19 +770,15 @@ impl Service {
     fn ask_devices(&mut self, number: u64, now: Instant) {
         self.refused
             .retain(|_, at| now.duration_since(*at) < REFUSED);
-        let all = self.tree.objects_of_type("linked-device").into_iter();
-        let there = all.filter(|d| {
-            let has_service = text(d, "services")
-                .split([' ', '\n', ','])
-                .any(|s| s == peers::SERVICE);
-            is(d, "own") && !is(d, "this") && text(d, "state") == "online" && has_service
-        });
+        let all = linked::read(&self.tree).into_iter();
+        let there =
+            all.filter(|d| d.is_own && !d.is_this && d.is_usable() && d.has(peers::SERVICE));
         let there =
             there.filter(|d| !self.busy.contains(&d.id) && !self.refused.contains_key(&d.id));
-        let there: Vec<String> = there.map(|d| d.id.clone()).take(8).collect();
+        let there: Vec<String> = there.map(|d| d.id).take(8).collect();
         for device in there {
             let seq = self.number();
-            let props = pass_props(local(&device), peers::FEATURE, peers::SERVICE);
+            let props = pass_props(&device, peers::FEATURE, peers::SERVICE);
             self.out.batch(|em| em.request("pass", seq, LINK, &props));
             self.busy.insert(device.clone());
             if let Some(round) = self.rounds.get_mut(&number) {
@@ -916,7 +913,8 @@ impl Service {
             return;
         };
         round.passes.remove(&seq);
-        let Some(object) = self.tree.get(&device) else {
+        let mut known = linked::read(&self.tree).into_iter();
+        let Some(known) = known.find(|d| d.id == device) else {
             self.busy.remove(&device);
             return;
         };
@@ -924,17 +922,17 @@ impl Service {
             text: round.text.trim().to_owned(),
             limit: round.limit.min(peers::MOST),
             // Only where it costs nothing
-            snippets: text(object, "way") == "local",
+            snippets: known.way == "local",
         };
         round.devices.insert(device.clone());
-        let name = text(object, "name").to_owned();
+        let name = known.name;
         let (ask, sender, props) = (
             self.outside.ask.clone(),
             self.sender.clone(),
             props.to_vec(),
         );
         std::thread::spawn(move || {
-            let result = ask(&props, &question, local(&device), &name);
+            let result = ask(&props, &question, &device, &name);
             let _ = sender.send(Input::Device(number, device, result));
         });
     }

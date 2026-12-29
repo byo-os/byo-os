@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use byo::{Command, Prop};
 use byo_kit::keys::KeyStyle;
+use byo_kit::linked::Device;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -17,7 +18,7 @@ use crate::peers::{self, LINK, News, device_of, serve_props};
 use crate::side::{Neighbor, Side};
 use crate::sound::run::Event;
 use crate::sound::{APP, Kind, Sounds};
-use crate::world::{Device, OBSERVED, World};
+use crate::world::{OBSERVED, World};
 
 const NOTHING: [Prop; 0] = [];
 
@@ -158,9 +159,10 @@ impl Service {
         self.settle(page, now);
     }
 
+    /// Those that streams can be opened to, so none that is lost
     fn online(&self) -> BTreeSet<String> {
         let all = self.world.devices().into_iter();
-        all.filter(Device::is_online).map(|d| d.id).collect()
+        all.filter(Device::is_usable).map(|d| d.id).collect()
     }
 
     fn command(&mut self, command: &Command, page: &mut Page, now: u64) {
@@ -794,19 +796,21 @@ impl Service {
     fn show(&mut self, page: &mut Page) {
         let mut new: BTreeMap<(&'static str, String), Vec<Prop>> = BTreeMap::new();
         for device in self.world.devices() {
-            if !(device.has_input || device.has_sound) {
+            let has_input = device.has(peers::Service::Input.name());
+            let has_sound = device.has(peers::Service::Sound.name());
+            if !(has_input || has_sound) {
                 continue;
             }
             let mut props = vec![
                 val("device", device.id.as_str()),
                 val("name", device.name.as_str()),
                 val("kind", device.kind.as_str()),
-                val("state", device.state.as_str()),
+                val("state", device.state.word()),
             ];
             let flags = [
                 ("own", device.is_own),
-                ("control", device.has_input),
-                ("sound", device.has_sound),
+                ("control", has_input),
+                ("sound", has_sound),
             ];
             props.extend(
                 flags
