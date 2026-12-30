@@ -78,6 +78,7 @@ members = [
     "libs/runtime",
     "platforms/web",
     "platforms/gtk",
+    "platforms/win32",
     "platforms/qt",
     "platforms/native",
     "libs/byo-macros",

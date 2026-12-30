@@ -4248,6 +4248,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-win32"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-calculator",
+ "byo-runtime",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "byo-windows"
 version = "0.1.0"
 dependencies = [
