@@ -121,6 +121,22 @@ impl Machine {
     /// Answer until nobody asks any more.
     pub fn run(mut self, asks: &Receiver<Ask>, stop: &Arc<AtomicBool>, mut tell: impl FnMut(News)) {
         while let Ok(ask) = asks.recv() {
+            if cfg!(target_os = "wasi") {
+                let group = Group::new("Browser sandbox")
+                    .row("Runtime", "WASIX".to_owned())
+                    .row("Architecture", std::env::consts::ARCH.to_owned())
+                    .row("BYO/OS", env!("CARGO_PKG_VERSION").to_owned())
+                    .row("Language", std::env::var("LANG").ok());
+                match ask {
+                    Ask::Everything => {
+                        tell(News::Found("overview", vec![group]));
+                        tell(News::Done);
+                    }
+                    Ask::Section("overview") => tell(News::Found("overview", vec![group])),
+                    Ask::Section(section) => tell(News::Found(section, vec![])),
+                }
+                continue;
+            }
             match ask {
                 Ask::Section(section) => {
                     self.refresh(section, stop);

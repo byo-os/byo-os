@@ -1,5 +1,5 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
-function renderer(root: HTMLElement, send: Send, decide: Decide, preview: ReturnType<typeof browserServices>["preview"], icon: IconService) {
+function renderer(root: HTMLElement, send: Send, decide: Decide, preview: ReturnType<typeof browserServices>["preview"], icon: IconService, graphics = kittyGraphics()) {
     const elements = new Map<string,HostElement>();
     function element(id: string) {
         const el = elements.get(id);
@@ -35,6 +35,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const value = props[key];
             if (typeof value === "string" && /^-?\d+(?:\.\d+)?(?:px|%)$/.test(value))
                 el.style[key] = value;
+            else if (root.hasAttribute("data-app") && el.dataset.kind !== "app-window" && typeof value === "string" && /^-?\d+(?:\.\d+)?$/.test(value))
+                el.style[key] = value+"px";
         }
         for (const token of el.classList) {
             const match = /^(gap|p|px|py|pt|pb|w|h|text)-(?:\[(\d+(?:\.\d+)?)px\]|(\d+(?:\.\d+)?))$/.exec(token);
@@ -174,7 +176,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     }
 
     function viewInput(el: HostElement, {handle,props}: RenderNode) {
-        const events = new Set((props.events || "").split(","));
+        const events = new Set((props.events || "").split(",").map(s=>s.trim()));
         if (events.has("resize")) {
             el.reportViewSize = () => {
                 const dimensions: ViewSize = [el.clientWidth,el.clientHeight,el.scrollWidth,el.scrollHeight];
@@ -190,8 +192,22 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             delete el.reportViewSize;
             delete el.lastSize;
         }
-        const clickable = events.has("pointerdown") && props.cursor === "pointer";
-        el.onclick = clickable ? () => send(handle,0) : null;
+        const clickable = events.has("click") || (events.has("pointerdown") && props.cursor === "pointer");
+        const pointer = (e:MouseEvent) => {
+            const clicked = (e.target as Element).closest('[role="button"]');
+            if (clicked && clicked !== el) return;
+            if (!events.has(e.type) || e.defaultPrevented || (e.target as Element).closest("button,input,select,textarea")) return;
+            if (e instanceof PointerEvent && e.type==="pointerdown" && events.has("pointermove")) el.setPointerCapture(e.pointerId);
+            const rect=el.getBoundingClientRect();
+            const mods = +e.ctrlKey + 2*Number(e.shiftKey) + 4*Number(e.altKey) + 8*Number(e.metaKey);
+            send(handle,26,[e.type,Math.round(e.clientX-rect.left),Math.round(e.clientY-rect.top),
+                Math.round(e.clientX),Math.round(e.clientY),e.button,mods]);
+            e.stopPropagation();
+        };
+        const direct = root.hasAttribute("data-app") && events.has("pointerdown");
+        el.onpointerdown = el.onpointermove = el.onpointerup = el.onpointercancel = el.onpointerleave = el.ondblclick = direct ? pointer : null;
+        if (direct && events.has("pointermove")) el.style.touchAction = "none";
+        el.onclick = clickable ? e => { if (!direct || !e.detail || events.has("click")) { e.stopPropagation(); send(handle,0); } } : null;
         if (clickable) el.setAttribute("role","button");
         else el.removeAttribute("role");
         if (clickable || props.focusable) el.tabIndex = 0;
@@ -207,6 +223,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if ((e.target as Element).closest("button") && ["Enter"," "].includes(e.key)) return;
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v" && !e.altKey) return;
             if (e.key.length === 1 || ["Backspace","Delete","Enter","Escape"].includes(e.key)) e.preventDefault();
+            if (events.has("textinput") && e.key.length === 1 && !(e.ctrlKey || e.altKey || e.metaKey)) {
+                if (e.type === "keydown") send(handle,2,e.key);
+                return;
+            }
             const mods = +e.ctrlKey + 2*Number(e.shiftKey) + 4*Number(e.altKey) + 8*Number(e.metaKey);
             send(handle, e.type === "keydown" ? 7 : 8, [e.key,e.code,mods]);
         };
@@ -674,6 +694,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const next = document.createElement(tag);
             next.dataset.kind = kind;
             next.dataset.id = id;
+            if (previous) graphics.bind(previous);
             dispose(previous);
             previous?.replaceWith(next);
             elements.set(id, next);
@@ -689,10 +710,12 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         el.style.cssText = "";
         if (kind === "scroll-view") scrollView(el,node);
         geometry(el, props);
+        graphics.bind(el,props["background-image"]);
         el.toggleAttribute("data-dense",el.classList.contains("absolute") && parseFloat(props.width ?? "") <= 10);
         el.hidden = flag(props.hidden);
         if (kind === "app-window" && !props.parent) {
             el.style.setProperty("--window-width", Math.max(240,Number(props.width) || 480)+"px");
+            if (root.dataset.app) el.style.setProperty("--window-height",Math.max(240,Number(props.height)||560)+"px");
             el.toggleAttribute("data-fixed",!!props.fixed);
         }
         const disabled = flag(props.disabled);
@@ -709,16 +732,27 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (!layouts.has(el)) {
                 layouts.set(el, navigationLayout(el, () => send(handle, 5), decide));
             }
+        } else if (kind === "tty") {
+            el.tabIndex = 0;
+            el.setAttribute("role","log");
+            el.reportViewSize = () => {
+                if (el.isConnected && el.clientWidth && el.clientHeight)
+                    send(handle,18,[el.clientWidth,el.clientHeight,0,0]);
+            };
+            observer.observe(el);
         } else if (kind === "view") {
             viewInput(el,node);
         } else if (kind === "select" || kind === "segmented" || kind === "radio-group") {
             choices(el,node,disabled);
         } else if (["image-picker","annotation-view","print-dialog"].includes(kind)) {
             preview?.(el,node);
+        } else if (kind === "font" && root.dataset.app==="font-book") {
+            el.hidden=true;
+            preview?.(el,node);
         } else if (kind === "font-dialog") {
             fontPanel(el,node,send,disabled);
         } else if (kind === "web-view") {
-            offlineDocument(el,props);
+            offlineDocument(el,props,root.hasAttribute("data-allow-links"));
         } else if (kind === "window-sample") {
             windowSample(el,props);
         } else if (kind === "share-bar") {
@@ -880,6 +914,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             }
         } else if (kind === "text") {
             el.textContent = props.content ?? "";
+            const family=props["font-family"];
+            const font=typeof family==="string" && /^\$font\((font[0-9]+)\)/.exec(family);
+            if(root.dataset.app==="font-book") el.style.fontFamily=font?"BYO-"+font[1]+", sans-serif":"";
             const size = Number(props["font-size"]);
             if (Number.isFinite(size)) el.style.fontSize = Math.min(512, Math.max(1, size)) + "px";
         } else if (kind === "alert") {
@@ -1021,6 +1058,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 try { sessionStorage.removeItem(root.dataset.storage+".draft"); } catch {}
             }
             if (el instanceof HTMLDialogElement && el.open) el.close();
+            if (el) graphics.bind(el);
             dispose(el);
             el?.remove();
             elements.delete(id);
@@ -1209,7 +1247,7 @@ function routeHistory(send: Send, pathMode = false, reinstate: (token:number) =>
     };
 }
 
-async function mount(root: HTMLElement, wasm: BufferSource) {
+async function mount(root: HTMLElement, wasm: BufferSource, pipes?: GuestPipes) {
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
     let back = false;
@@ -1228,8 +1266,26 @@ async function mount(root: HTMLElement, wasm: BufferSource) {
     const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:",
         token => !!api.restore_checkpoint(token));
     if (root.dataset.theme) applyTheme(root);
+    const graphics = kittyGraphics();
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
+            launch(ptr:number,size:number) {
+                pipes?.launch(decoder.decode(new Uint8Array(api.memory.buffer,ptr,size)));
+            },
+            capture() { pipes?.capture(); },
+            graphics(ptr:number,size:number) {
+                graphics.receive(decoder.decode(new Uint8Array(api.memory.buffer,ptr,size)));
+            },
+            theme_changed(ptr:number,size:number) {
+                const name=decoder.decode(new Uint8Array(api.memory.buffer,ptr,size));
+                if (root.dataset.daemon==="settings" && Object.hasOwn(themes,name)) root.dataset.theme=name;
+            },
+            daemon_stdin(ptr:number,size:number) {
+                pipes?.daemon?.write(new Uint8Array(api.memory.buffer,ptr,size).slice());
+            },
+            stdin(ptr: number, size: number) {
+                pipes?.write(new Uint8Array(api.memory.buffer,ptr,size).slice());
+            },
             commit(ptr: number, size: number) {
                 const bytes = new Uint8Array(api.memory.buffer, ptr, size);
                 const batch: Batch = JSON.parse(decoder.decode(bytes));
@@ -1242,9 +1298,9 @@ async function mount(root: HTMLElement, wasm: BufferSource) {
     });
     api = instance.exports as WebAssembly.Exports & WebExports;
     const icon = iconService(root,api);
-    const services = browserServices(root, send, icon);
-    const apply = renderer(root, send, (...args) => api.back_drag(...args), services.preview, icon);
-    if (api.initialize) {
+    const services = browserServices(root, send, icon, pipes?.files, pipes?.pixels, pipes?.live);
+    const apply = renderer(root, send, (...args) => api.back_drag(...args), services.preview, icon, graphics);
+    if (api.initialize && (!pipes || pipes.characters)) {
         let saved = "", draft = "";
         try { draft = sessionStorage.getItem(root.dataset.storage+".draft") || ""; } catch {}
         try { saved = localStorage.getItem(root.dataset.storage ?? "") || ""; } catch {}
@@ -1255,4 +1311,44 @@ async function mount(root: HTMLElement, wasm: BufferSource) {
     }
     api.main(0, 0);
     routes.start();
+    if (pipes) {
+        if (!api.stdout_chunk) throw new Error("The bridge has no APC input");
+        async function pump(stream: AsyncIterable<Uint8Array>, consume: () => void) {
+            for await (const bytes of stream) {
+                const offset = api.input_buffer(bytes.length);
+                new Uint8Array(api.memory.buffer, offset, bytes.length).set(bytes);
+                consume();
+            }
+        }
+        if (root.dataset.daemon === "settings") api.use_settings?.();
+        if (root.dataset.daemon === "clipboard" && api.import_text) {
+            const panel = document.createElement("section");
+            const field = document.createElement("textarea");
+            field.placeholder = "Paste text to add to this session";
+            const add = document.createElement("button");
+            add.textContent = "Add to History";
+            add.onclick = () => {
+                const bytes = encoder.encode(field.value);
+                if (bytes.length > 65536) {
+                    field.setCustomValidity("Text is limited to 64 KiB.");
+                    field.reportValidity();
+                    return;
+                }
+                field.setCustomValidity("");
+                const offset = api.input_buffer(bytes.length);
+                new Uint8Array(api.memory.buffer, offset, bytes.length).set(bytes);
+                api.import_text!();
+                field.value = "";
+            };
+            panel.append(field, add);
+            root.before(panel);
+        }
+        const app = pump(pipes.stdout, api.stdout_chunk);
+        if (pipes.daemon && api.daemon_chunk) {
+            const service = pump(pipes.daemon.stdout, api.daemon_chunk).then(() => {
+                throw Error("The app’s local service stopped.");
+            });
+            await Promise.race([app, service]);
+        } else await app;
+    }
 }

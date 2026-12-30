@@ -14,7 +14,7 @@ function windowSample(el: HostElement, props: Props) {
 
 // Mail sends untrusted documents. Parse in an inert template and copy only
 // text and structural tags. No attributes, links, scripts, CSS or subresources.
-function offlineDocument(el: HostElement, props: Props) {
+function offlineDocument(el: HostElement, props: Props, links=false) {
     if (!el.body) {
         el.body = document.createElement("div");
         el.append(el.body,document.createElement("article"));
@@ -25,6 +25,19 @@ function offlineDocument(el: HostElement, props: Props) {
     article.hidden = !el.body.hidden;
     if (html === undefined) {
         article.textContent = props.url ? "External pages are unavailable in this offline view." : "";
+        if (links && props.url) {
+            article.textContent = "Enter an HTTP or HTTPS address.";
+            try {
+                const url = new URL(props.url);
+                if (["https:","http:"].includes(url.protocol) && !url.username && !url.password) {
+                    const link = document.createElement("a");
+                    link.href = url.href;
+                    link.rel = "noreferrer";
+                    link.textContent = "Open " + url.href;
+                    article.replaceChildren(link);
+                }
+            } catch { /* Keep the address hint. */ }
+        }
         delete el.lastHTML;
         return;
     }

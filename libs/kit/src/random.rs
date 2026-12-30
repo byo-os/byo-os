@@ -28,3 +28,22 @@ mod tests {
         assert_ne!(a, b);
     }
 }
+
+// The Wasmer target has no WASI preview number. Supply getrandom's custom
+// backend so dependencies (including zip) use the same WASI random source.
+#[cfg(all(target_os = "wasi", target_env = ""))]
+#[unsafe(no_mangle)]
+unsafe extern "Rust" fn __getrandom_v03_custom(
+    ptr: *mut u8,
+    len: usize,
+) -> Result<(), getrandom::Error> {
+    #[link(wasm_import_module = "wasi_snapshot_preview1")]
+    unsafe extern "C" {
+        fn random_get(ptr: *mut u8, len: usize) -> u32;
+    }
+    // SAFETY: getrandom provides len writable bytes.
+    match unsafe { random_get(ptr, len) } {
+        0 => Ok(()),
+        _ => Err(getrandom::Error::UNEXPECTED),
+    }
+}

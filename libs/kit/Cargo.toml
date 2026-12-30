@@ -31,13 +31,15 @@ encoding_rs = { version = "0.8", optional = true }
 getrandom = { version = "0.4", optional = true }
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"], optional = true }
 jiff = { version = "0.2", optional = true }
-notify = { version = "8", optional = true }
 qrcode = { version = "0.15", default-features = false, optional = true }
 resvg = { version = "0.51", default-features = false, optional = true }
-rustix = { version = "1", features = ["fs", "process"], optional = true }
 serde_json = { version = "1", optional = true }
 spellbook = { version = "0.4.2", optional = true }
 toml = { workspace = true, optional = true }
 tracing.workspace = true
 ttf-parser = { version = "0.25", optional = true }
 unicode-segmentation = { version = "1.12", optional = true }
+
+[target.'cfg(not(target_os = "wasi"))'.dependencies]
+notify = { version = "8", optional = true }
+rustix = { version = "1", features = ["fs", "process"], optional = true }

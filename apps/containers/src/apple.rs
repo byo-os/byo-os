@@ -555,6 +555,7 @@ impl Alive {
     fn new(process: u32, stop: &Stop) -> Self {
         let own = Self(Arc::new(Mutex::new(Some(process))));
         let alive = own.clone();
+        #[cfg(not(target_os = "wasi"))]
         stop.with(move || {
             let process = *alive.0.lock().expect("nobody panics with it");
             if let Some(process) = process {

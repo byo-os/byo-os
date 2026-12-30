@@ -5,11 +5,13 @@
 //! This is not for what asks people for a password, or works as long as there is something to do.
 
 use std::io::{self, Read};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::CommandExt;
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
 
+#[cfg(not(target_os = "wasi"))]
 use rustix::process::{Pid, Signal, kill_process_group};
 
 /// More than that is an error.
@@ -54,14 +56,18 @@ pub fn run(command: &mut Command, patience: Duration) -> io::Result<Done> {
 /// The same, for what may say up to `largest` bytes. If it says more, the error is `FileTooLarge`.
 pub fn run_up_to(command: &mut Command, patience: Duration, largest: usize) -> io::Result<Done> {
     command.stdin(Stdio::null());
+    #[cfg(not(target_os = "wasi"))]
+    command.process_group(0);
     let mut child = command
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .process_group(0)
         .spawn()?;
     let done = listen(&mut child, Instant::now() + patience, largest);
     if done.is_err() {
         // With all that it has started
+        #[cfg(target_os = "wasi")]
+        let _ = child.kill();
+        #[cfg(not(target_os = "wasi"))]
         let _ = kill_process_group(Pid::from_child(&child), Signal::KILL);
         let _ = child.wait();
     }

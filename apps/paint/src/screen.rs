@@ -7,8 +7,10 @@ use std::io;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+#[cfg(not(target_os = "wasi"))]
 use byo::memory::Shared;
 use byo_kit::out::val;
+#[cfg(not(target_os = "wasi"))]
 use memmap2::{MmapMut, MmapOptions};
 
 use crate::pixels::{Area, Image, mix};
@@ -188,11 +190,27 @@ pub struct Look {
 }
 
 struct Canvas {
+    #[cfg(target_os = "wasi")]
+    pixels: Vec<u8>,
+    #[cfg(not(target_os = "wasi"))]
     memory: Shared,
+    #[cfg(not(target_os = "wasi"))]
     pixels: MmapMut,
 }
 
 impl Canvas {
+    #[cfg(target_os = "wasi")]
+    fn new(area: Area) -> io::Result<Self> {
+        let length = area.count() * 4;
+        if length > 64 * 1024 * 1024 {
+            return Err(io::ErrorKind::InvalidInput.into());
+        }
+        Ok(Self {
+            pixels: vec![0; length],
+        })
+    }
+
+    #[cfg(not(target_os = "wasi"))]
     fn new(area: Area) -> io::Result<Self> {
         let length = area.count() * 4;
         if length == 0 {
@@ -216,6 +234,8 @@ pub enum News {
 
 #[derive(Default)]
 pub struct Screen {
+    #[cfg(target_os = "wasi")]
+    pub uploaded: Option<byo_kit::out::Image>,
     canvas: Option<Canvas>,
     /// What others may still read, and up to which frame
     old: Vec<(u64, Canvas)>,
@@ -233,6 +253,30 @@ pub struct Screen {
 }
 
 impl Screen {
+    // WASIX has no compositor-visible file descriptor. Send the visible
+    // region as a Kitty upload and release the copy immediately.
+    #[cfg(target_os = "wasi")]
+    pub fn upload(&mut self, out: &byo_kit::out::SharedOut) -> Prop {
+        let mut rgba = self.canvas.as_ref().unwrap().pixels.clone();
+        for pixel in rgba.chunks_exact_mut(4) {
+            pixel.swap(0, 2);
+        }
+        let picture = byo_kit::icons::Picture {
+            rgba,
+            width: self.part.width() as u32,
+            height: self.part.height() as u32,
+        };
+        let mut out = out.lock();
+        if let Some(old) = self.uploaded.take() {
+            out.forget(old);
+        }
+        let id = out.upload(&picture);
+        let prop = id.prop("background-image");
+        self.uploaded = Some(id);
+        self.release(self.frame);
+        prop
+    }
+
     /// All up to this frame was read.
     pub fn release(&mut self, frame: u64) {
         self.released = self.released.max(frame);
@@ -356,6 +400,7 @@ impl Screen {
         self.look = look;
         self.dirty = Area::default();
         let props = vec![
+            #[cfg(not(target_os = "wasi"))]
             self.canvas
                 .as_ref()
                 .map_or_else(|| val("path", ""), |c| c.memory.prop()),

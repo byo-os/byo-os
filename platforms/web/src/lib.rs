@@ -19,7 +19,12 @@ thread_local! {
 
 /// Consume the UTF-8 bytes supplied with a synchronous control or initialization.
 pub fn take_input() -> Option<String> {
-    INPUT.with_borrow_mut(|buf| String::from_utf8(std::mem::take(buf)).ok())
+    String::from_utf8(take_bytes()).ok()
+}
+
+/// APC chunks may end halfway through a UTF-8 character.
+pub fn take_bytes() -> Vec<u8> {
+    INPUT.with_borrow_mut(std::mem::take)
 }
 
 // SAFETY: the browser links one host per module. JS copies exactly

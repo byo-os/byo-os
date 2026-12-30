@@ -8,7 +8,7 @@ use std::io::{self, Read, Write};
 use std::os::fd::AsRawFd;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
-use std::process::{Command, ExitStatus, Stdio};
+use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Condvar, Mutex};
@@ -34,39 +34,7 @@ const LONGEST: Duration = Duration::from_millis(8);
 /// How much is on its way, and what to do once some of it has arrived
 type Flow = Arc<(Mutex<usize>, Condvar)>;
 
-pub enum Output {
-    Data(Vec<u8>),
-    /// `None` if it can't be known
-    Ended(Option<ExitStatus>),
-}
-
-/// What to run. Without a command, it is the shell of this person, or the one that is set.
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct Program {
-    pub command: Vec<String>,
-    pub folder: Option<PathBuf>,
-    /// Not a program of ours, but the console of one that runs already
-    pub console: Option<Console>,
-    /// Or a shell on another device
-    pub there: Option<There>,
-}
-
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct Console {
-    pub process: String,
-    /// The `application` that it is, and what that is called
-    pub app: String,
-    pub name: String,
-}
-
-/// A device to have a shell on
-#[derive(Debug, Clone, PartialEq)]
-pub struct There {
-    pub id: String,
-    pub name: String,
-    /// The names of its symbol
-    pub icon: &'static str,
-}
+pub use super::program::*;
 
 pub struct Pty {
     file: File,

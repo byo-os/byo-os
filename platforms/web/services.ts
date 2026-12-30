@@ -1,6 +1,6 @@
 // One broker per mount. A path is a session-local capability, never a system
 // pathname. Open handles cannot be written, even after a successful read.
-function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
+function browserServices(root: HTMLElement, send: Send, icon?: IconService, guest?: GuestFiles, pixels?: GuestPipes["pixels"], live?: GuestPipes["live"]) {
     const files = new Map<string,Grant>();
     const dialogs = new Map<string,AbortController>();
     const limit = 8 * 1024 * 1024;
@@ -43,10 +43,24 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
         });
     }
 
-    async function choose(props: Props, signal: AbortSignal): Promise<Reply> {
+    async function choose(props: Props, signal: AbortSignal, continued=false): Promise<Reply> {
         if (!enabled("files")) return {error:"denied"};
-        if (!active()) return {error:"gesture-required"};
         const {mode = "open"} = props;
+        if (guest && !continued && (!active() || !root.querySelector('[data-kind="app-window"]'))) {
+            return new Promise((resolve,reject) => {
+                const button = document.createElement("button");
+                button.textContent = mode === "folder" ? "Import Folder…" : mode === "open" ? "Open File…" : "Save a Copy…";
+                button.onclick = () => {
+                    if (!active()) return;
+                    button.remove();
+                    choose(props,signal,true).then(resolve,reject);
+                };
+                signal.addEventListener("abort",()=>{button.remove();resolve({});},{once:true});
+                button.dataset.kind = "button";
+                root.append(button);
+            });
+        }
+        if (!active()) return {error:"gesture-required"};
         const {label, types, accept} = formats(props);
         const multiple = yes(props.multiple);
         let chosen: FileChoice[]|undefined;
@@ -64,6 +78,11 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
             chosen = [await window.showDirectoryPicker({mode:"read"})];
         } else if (mode === "save") {
             const suggestedName = validName(props.name) ? props.name : "Untitled";
+            if (guest) {
+                const name = window.prompt("Save in Session Files", suggestedName);
+                if (name === null) return {};
+                return validName(name) ? {paths:await guest.savePath(name),filter:label} : {error:"invalid-name"};
+            }
             if (window.showSaveFilePicker) {
                 try { chosen = [await window.showSaveFilePicker({suggestedName, types})]; }
                 catch (e) {
@@ -80,7 +99,23 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
         if (signal.aborted || !chosen.length) return {};
         if (chosen.length + files.size > 128) return {error:"too-many-files"};
         if (chosen.some(file => !validName(file.name))) return {error:"invalid-name"};
-        const paths = chosen.map(file => grant(file,mode));
+        const paths = [];
+        for (const file of chosen) {
+            if (!guest) paths.push(grant(file,mode));
+            else if ("kind" in file && file.kind === "directory") {
+                if (!confirm("Copy this folder and its subfolders into the app? Hidden files are skipped. The limit is 1,024 entries and 64 MiB.")) return {};
+                const path = await guest.importFolder(file,(path,data)=>{
+                    if (root.dataset.app==="photos") files.set(path,{file:data,mode:"open"});
+                });
+                files.set(path,{file,mode:"folder"});
+                paths.push(path);
+            } else if (file instanceof File || "getFile" in file) {
+                const data = file instanceof File ? file : await file.getFile();
+                const path = await guest.importFile(data);
+                files.set(path,{file:data,mode:"open"});
+                paths.push(path);
+            }
+        }
         return {paths:paths.join("\n"), filter:label};
     }
 
@@ -103,6 +138,113 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
         files.delete(path);
         for (const dispose of entry.previews ?? []) dispose();
         for (const [child,record] of files) if (record.parent === path) release(child);
+    }
+
+    // Explorer can only navigate the copy selected in this view. The path
+    // stack is built from the sandbox listing, never from a guest prop.
+    function explorer(el: HostElement, handle: Handle, workspace: GuestFiles) {
+        function makeButton(text: string) {
+            const button = document.createElement("button");
+            button.textContent = text;
+            return button;
+        }
+        if (el.preview) return;
+        const panel = document.createElement("section");
+        const header = document.createElement("header");
+        const chooseRoot = makeButton("Import Folder…");
+        const up = makeButton("Up");
+        up.disabled = true;
+        const title = document.createElement("strong");
+        const status = document.createElement("p");
+        status.role = "status";
+        const list = document.createElement("div");
+        list.className = "file-list";
+        header.append(chooseRoot, up, title);
+        panel.append(header, status, list);
+        el.append(panel);
+        const controller = new AbortController();
+        el.preview = {
+            dispose() {
+                controller.abort();
+                panel.remove();
+                delete el.preview;
+            },
+        };
+        const stack: string[] = [];
+        async function show() {
+            const path = stack.at(-1);
+            if (!path) return;
+            up.disabled = stack.length <= 1;
+            title.textContent = path.split("/").pop()!;
+            list.replaceChildren();
+            status.textContent = "";
+            try {
+                const files = await workspace.list(path);
+                if (controller.signal.aborted || stack.at(-1) !== path) return;
+                if (!files.length) status.textContent = "This folder is empty.";
+                for (const { name, directory } of files) {
+                    const line = document.createElement("div");
+                    const button = makeButton(name);
+                    if (icon) button.prepend(icon("", {}, directory ? "/" : name));
+                    const child = path + "/" + name;
+                    button.onclick = () => {
+                        if (directory) {
+                            stack.push(child);
+                            send(handle, 21, ["navigate", child, name]);
+                            void show();
+                        } else send(handle, 21, ["select", child, ""]);
+                    };
+                    line.append(button);
+                    if (!directory) {
+                        const rename = makeButton("Rename…");
+                        rename.onclick = async () => {
+                            const next = prompt("Rename the session copy", name);
+                            if (next === null || next === name) return;
+                            if (!validName(next)) {
+                                status.textContent = "Invalid file name.";
+                                return;
+                            }
+                            rename.disabled = true;
+                            try {
+                                await workspace.rename(path, name, next);
+                                await show();
+                            } catch {
+                                status.textContent = "Couldn’t rename the copy. Choose an unused file name.";
+                            } finally {
+                                rename.disabled = false;
+                            }
+                        };
+                        line.append(rename);
+                    }
+                    list.append(line);
+                }
+            } catch {
+                status.textContent = "Couldn’t read the session folder.";
+            }
+        }
+        up.onclick = () => {
+            if (stack.length <= 1) return;
+            stack.pop();
+            const path = stack.at(-1)!;
+            send(handle, 21, ["navigate", path, path.split("/").pop()!]);
+            void show();
+        };
+        chooseRoot.onclick = async () => {
+            chooseRoot.disabled = true;
+            try {
+                const result = await choose({ mode: "folder" }, controller.signal, true);
+                if (result.paths) {
+                    stack.splice(0, stack.length, result.paths);
+                    await show();
+                } else if (result.error)
+                    status.textContent = "Folder selection is unavailable in this browser.";
+            } catch (error) {
+                if (!(error instanceof DOMException && error.name === "AbortError"))
+                    status.textContent = "Couldn’t import the folder. Check access and the size limit.";
+            } finally {
+                chooseRoot.disabled = false;
+            }
+        };
     }
 
     // Enumerating a folder doesn't allocate a grant for every file. Only
@@ -291,9 +433,26 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
 
     let pictures: ReturnType<typeof pictureService>|undefined;
     async function run({target,kind,props,id}: ServiceRequest, signal: AbortSignal): Promise<Reply> {
+        if (target === "web:capture" && kind === "pixels" && pixels)
+            return pixels(Number(props.size),Number(props.x),Number(props.y));
         if (target === "icons:all" && icon) return icon.request(kind,props);
         if (kind === "save" && target && pictures) return pictures.save(target,props);
         if (kind === "file-dialog" && id !== undefined) return choose(props, signal);
+        if (guest && kind === "write" && target && typeof props.data === "string") {
+            const tty = root.querySelector<HTMLElement>(`[data-kind="tty"][data-id="${CSS.escape(target)}"]`);
+            if (!tty || props.data.length > 1024*1024) return {error:"invalid-data"};
+            const data = Uint8Array.from(atob(props.data),c=>c.charCodeAt(0));
+            const text = new TextDecoder().decode(data).replaceAll("\r","");
+            let result = tty.textContent || "";
+            for (const part of text.split(/(\x1b\[2J|\x08)/)) {
+                if (part === "\x1b[2J") result = "";
+                else if (part === "\b") result = result.slice(0,-1);
+                else result += part;
+            }
+            tty.textContent = result.slice(-262144);
+            tty.scrollTop = tty.scrollHeight;
+            return {};
+        }
         if (target === "host:files") return fileAction(kind,props);
         if (target === "apps:opener" && kind === "open") {
             if (!enabled("links")) return {error:"denied"};
@@ -320,10 +479,49 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
             pictures ??= pictureService({files,grant,enabled,send,limit,fileAction});
             return pictures.mount(el,node);
         }
+        if (kind==="file-browser" && guest && root.dataset.app==="explorer") return explorer(el,handle,guest);
         if (kind === "file-view" || kind === "file-browser") return folder(el,node);
+        if (kind === "file-preview") {
+            const turn=Number(props.turn);
+            el.style.transform=[90,180,270].includes(turn) ? "rotate("+turn+"deg)" : "";
+        }
         const thumb = kind === "thumbnail";
         const media = kind === "media-view";
+        if (media && live && props.capture && (
+            root.dataset.app === "camera" && props.capture === "camera" ||
+            root.dataset.app === "audio-recorder" && props.capture === "microphone")) {
+            el.preview ??= live(el,props.capture);
+            return;
+        }
         const entry = enabled("files") ? files.get(props.path ?? "") : undefined;
+        if (kind === "font") {
+            el.preview?.dispose();
+            if (entry?.mode !== "open" || !(entry.file instanceof File) || !/^font[0-9]+$/.test(node.id))
+                return;
+            let face: FontFace | undefined,
+                disposed = false;
+            el.preview = {
+                dispose() {
+                    disposed = true;
+                    if (face) document.fonts.delete(face);
+                    delete el.preview;
+                },
+            };
+            entry.file
+                .arrayBuffer()
+                .then(async (bytes) => {
+                    if (disposed) return;
+                    face = new FontFace("BYO-" + node.id, bytes);
+                    document.fonts.add(face);
+                    await face.load();
+                })
+                .catch(() => {
+                    if (disposed) return;
+                    el.hidden = false;
+                    el.textContent = "The browser couldn’t display this font.";
+                });
+            return;
+        }
         const previous = el.preview;
         if (previous?.update && previous.path === props.path && previous.modified === props.modified && previous.entry === entry) {
             previous.update(props);
@@ -416,7 +614,12 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService) {
             if (!media && /^image\/(png|jpeg|gif|webp|avif|bmp|x-icon)$/.test(file.type)) {
                 const image = new Image();
                 image.alt = file.name;
-                image.onload = () => { if (!disposed) reveal(); };
+                image.onload = () => {
+                    if (disposed) return;
+                    reveal();
+                    if (kind === "file-preview" && current.events?.split(",").includes("load"))
+                        send(handle,23,[file.type,image.naturalWidth,image.naturalHeight,""]);
+                };
                 image.onerror = () => fail("The browser couldn’t decode this image.");
                 image.src = url = URL.createObjectURL(file);
                 content.append(image);

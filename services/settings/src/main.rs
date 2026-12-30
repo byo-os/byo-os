@@ -9,9 +9,10 @@ mod themes;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
+#[cfg(any(test, not(target_os = "wasi")))]
 use std::path::PathBuf;
 use std::process::ExitCode;
-use std::sync::mpsc::{self, Sender};
+use std::sync::mpsc;
 use std::time::Duration;
 
 use byo::screens::{self, Screen, Screens, Wanted};
@@ -20,6 +21,7 @@ use byo_kit::formats::{self, Formats};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::watch::Watch;
 
 use store::{Domain, Edit, Setting, Store, kind_of};
@@ -54,6 +56,7 @@ const NAVIGATION: &str = "keyboard-navigation";
 enum Input {
     Commands(Vec<Command>),
     /// Someone has written to a file.
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     Changed,
 }
 
@@ -706,7 +709,8 @@ impl Settings {
     }
 }
 
-fn watch(folders: [&[PathBuf]; 2], sender: Sender<Input>) -> Option<Watch> {
+#[cfg(not(target_os = "wasi"))]
+fn watch(folders: [&[PathBuf]; 2], sender: mpsc::Sender<Input>) -> Option<Watch> {
     let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     // Those of the person are the first ones. Something can be put there later.
     for folder in folders.iter().filter_map(|f| f.first()) {
@@ -722,6 +726,7 @@ fn run(mut store: Store) {
     }
     let (sender, inputs) = mpsc::channel();
     let themes = Themes::new(Themes::usual_folders());
+    #[cfg(not(target_os = "wasi"))]
     let _watcher = watch([store.folders(), themes.folders()], sender.clone());
     let mut settings = Settings::new(SharedOut::new(io::stdout()), store, themes);
     settings.start();

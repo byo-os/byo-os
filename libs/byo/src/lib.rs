@@ -19,6 +19,12 @@ pub mod props;
 pub mod protocol;
 #[cfg(unix)]
 pub mod pty;
+#[cfg(any(unix, target_os = "wasi"))]
+mod terminal_size;
+#[cfg(target_os = "wasi")]
+pub mod pty {
+    pub use crate::terminal_size::Size;
+}
 pub mod scanner;
 pub mod screens;
 pub mod tree;

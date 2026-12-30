@@ -53,6 +53,9 @@ a port is blocked. No entry claims that the app compiles on any given target.
 
 ## Browser fallback plan
 
+The [WASIX host](../web/wasix/README.md) builds the apps as separate worker
+processes. See [workflow evidence](flows.md) for tested operations.
+
 1. Preserve the app's BYO protocol. For files, use user-selected data and
    origin-scoped storage. Never treat a browser filename as a trusted host path.
    For media, check supported formats and handle permission denial and cancellation.

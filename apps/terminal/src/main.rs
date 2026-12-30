@@ -5,6 +5,11 @@
 //! See `system/compositor/TERMINAL.md`.
 
 mod keys;
+mod program;
+#[cfg(not(target_os = "wasi"))]
+mod pty;
+#[cfg(target_os = "wasi")]
+#[path = "shell.rs"]
 mod pty;
 mod remote;
 mod settings;

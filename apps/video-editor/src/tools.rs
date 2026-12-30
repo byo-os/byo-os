@@ -196,6 +196,11 @@ impl Control {
         self.with(|child| drop(child.kill()));
     }
 
+    #[cfg(target_os = "wasi")]
+    pub fn pause(&self, _: bool) { /* No external encoder in the browser. */
+    }
+
+    #[cfg(not(target_os = "wasi"))]
     pub fn pause(&self, is_paused: bool) {
         let signal = if is_paused {
             libc::SIGSTOP

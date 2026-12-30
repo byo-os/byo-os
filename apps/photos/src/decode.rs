@@ -43,12 +43,16 @@ struct Scratch(PathBuf);
 
 impl Scratch {
     fn new() -> std::io::Result<Self> {
+        #[cfg(not(target_os = "wasi"))]
         use std::os::unix::fs::DirBuilderExt as _;
         use std::sync::atomic::{AtomicU32, Ordering};
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let number = NEXT.fetch_add(1, Ordering::Relaxed);
         let name = format!("byo-photos-{}-{number}", std::process::id());
         let folder = std::env::temp_dir().join(name);
+        #[cfg(target_os = "wasi")]
+        std::fs::create_dir(&folder)?;
+        #[cfg(not(target_os = "wasi"))]
         std::fs::DirBuilder::new().mode(0o700).create(&folder)?;
         Ok(Self(folder))
     }

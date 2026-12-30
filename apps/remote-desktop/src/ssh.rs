@@ -1,6 +1,7 @@
 //! How `ssh` is started, and what it says. It is the one of the system, so keys, agents and `~/.ssh/config` work as in a terminal.
 
 use std::io::Read;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::CommandExt as _;
 use std::path::Path;
 use std::process::{ChildStderr, Command, Stdio};
@@ -86,9 +87,10 @@ pub fn prepare(command: &mut Command, door: &Path) {
         .env("SSH_ASKPASS_REQUIRE", "force")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        // ⌃C in our terminal isn't meant for it.
-        .process_group(0);
+        .stderr(Stdio::piped());
+    // ⌃C in our terminal isn't meant for it.
+    #[cfg(not(target_os = "wasi"))]
+    command.process_group(0);
     if let Ok(own) = std::env::current_exe() {
         command.env("SSH_ASKPASS", own);
     }

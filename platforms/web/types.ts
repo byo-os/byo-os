@@ -34,6 +34,7 @@ type Control =
     | [code: 23, loaded: [type: string, width: number, height: number, error: string]]
     | [code: 24, picked: [path: string, type: string, width: number, height: number]]
     | [code: 25, marks: [data: string, undo: boolean, redo: boolean]]
+    | [code: 26, pointer: [event:string,x:number,y:number,clientX:number,clientY:number,button:number,mods:number]]
     | [code: 40, reply: Reply];
 type Send = (handle: Handle, ...action: Control) => void;
 type Decide = (width: number, dx: number, dy: number) => number;
@@ -69,6 +70,10 @@ interface WebExports {
     back_drag: Decide;
     restore_checkpoint(token: number): number;
     initialize?(): void;
+    stdout_chunk?(): void;
+    daemon_chunk?(): void;
+    import_text?(): void;
+    use_settings?(): void;
     main(argc: number, argv: number): number;
 }
 interface HostElement extends HTMLElement {

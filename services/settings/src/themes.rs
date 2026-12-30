@@ -1687,6 +1687,7 @@ impl Themes {
         all
     }
 
+    #[cfg(not(target_os = "wasi"))]
     pub fn folders(&self) -> &[PathBuf] {
         &self.folders
     }

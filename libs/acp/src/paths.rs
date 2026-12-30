@@ -2,6 +2,7 @@
 
 use std::fs::{self, File};
 use std::io::{self, Read};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Component, Path, PathBuf};
 
@@ -95,6 +96,7 @@ pub fn place(folder: &Path, path: &Path) -> io::Result<Place> {
     })
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn open(path: &Path) -> io::Result<File> {
     // The path was looked at already, so a link there now is a new one.
     let mut options = File::options();
@@ -104,6 +106,11 @@ fn open(path: &Path) -> io::Result<File> {
         true => Ok(file),
         false => Err(io::Error::other("it isn’t a file")),
     }
+}
+
+#[cfg(target_os = "wasi")]
+fn open(_: &Path) -> io::Result<File> {
+    Err(io::ErrorKind::Unsupported.into())
 }
 
 /// The text of a file, or some of its lines. `line` is the first one, from 1.

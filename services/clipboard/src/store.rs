@@ -3,6 +3,7 @@
 
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write as _};
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::{Path, PathBuf};
 
@@ -40,7 +41,9 @@ pub fn save(folder: &Path, entry: &Entry) -> io::Result<()> {
     // Nobody sees a file that is only half there.
     let new = folder.join(format!("{}.new", entry.id));
     let mut options = OpenOptions::new();
-    options.write(true).create(true).truncate(true).mode(0o600);
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    options.mode(0o600);
     let mut file = options.open(&new)?;
     writeln!(file, "{head}")?;
     for form in &entry.forms {

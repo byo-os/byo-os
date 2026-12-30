@@ -14,8 +14,12 @@ mod keys;
 mod link;
 mod logs;
 mod model;
+#[allow(dead_code)]
+#[path = "../../terminal/src/program.rs"]
+mod program;
 #[allow(dead_code)] // Only the terminal wants to know what runs in one.
-#[path = "../../terminal/src/pty.rs"]
+#[cfg_attr(not(target_os = "wasi"), path = "../../terminal/src/pty.rs")]
+#[cfg_attr(target_os = "wasi", path = "../../terminal/src/shell.rs")]
 mod pty;
 mod settings;
 mod sheets;

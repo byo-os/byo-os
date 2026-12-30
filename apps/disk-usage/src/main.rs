@@ -1,3 +1,4 @@
+#![cfg_attr(all(target_os = "wasi", target_env = ""), feature(wasi_ext))]
 //! Shows what takes how much space on a disk: as a list of folders, as a map on which each file is as large as its
 //! share, and by the kind of files.
 //!
@@ -168,6 +169,8 @@ struct App {
     frame: u64,
     /// The last one that the compositor has read
     released: u64,
+    #[cfg(target_os = "wasi")]
+    uploaded: Option<byo_kit::out::Image>,
     is_painting: bool,
     is_due: bool,
     /// Where the pointer is on the map, in logical pixels
@@ -227,6 +230,8 @@ impl App {
             spare: None,
             frame: 0,
             released: 0,
+            #[cfg(target_os = "wasi")]
+            uploaded: None,
             is_painting: false,
             is_due: false,
             pointer: None,
@@ -539,7 +544,20 @@ impl App {
         self.cursor = None;
         self.set_kinds(picture.kinds);
         let mut page = Page::new(());
+        #[cfg(target_os = "wasi")]
+        {
+            let mut out = self.out.lock();
+            if let Some(old) = self.uploaded.take() {
+                out.forget(old);
+            }
+            let id = out.upload(&picture.canvas.picture());
+            page.patch("view", "map-picture", &[id.prop("background-image")]);
+            self.uploaded = Some(id);
+            self.released = self.frame;
+        }
+        #[cfg(not(target_os = "wasi"))]
         page.put("buffer", "tiles", &picture.canvas.props(self.frame));
+        #[cfg(not(target_os = "wasi"))]
         if self.frame == 1 {
             let props = [val("background-image", "$buf(tiles)")];
             page.patch("view", "map-picture", &props);

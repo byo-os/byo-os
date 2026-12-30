@@ -199,6 +199,7 @@ impl Store {
         all.map(|f| f.join("byo-os/settings")).collect()
     }
 
+    #[cfg(not(target_os = "wasi"))]
     pub fn folders(&self) -> &[PathBuf] {
         &self.folders
     }

@@ -9,7 +9,7 @@ mod store;
 use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
 
 use byo::{Command, Prop};
@@ -19,6 +19,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::props::{get, has};
 use byo_kit::undo::History;
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::watch::Watch;
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::TimeZone;
@@ -36,6 +37,7 @@ const AHEAD: i64 = 32;
 enum Input {
     Commands(Vec<Command>),
     /// Something in the folder
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     Changed,
     End,
 }
@@ -901,7 +903,8 @@ impl Calendars {
     }
 }
 
-fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
+#[cfg(not(target_os = "wasi"))]
+fn watch(root: &Path, sender: mpsc::Sender<Input>) -> Option<Watch> {
     let _ = std::fs::create_dir_all(root);
     let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     watch.tree(root);
@@ -912,7 +915,10 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
     let store = Store::new(Store::folder());
+    #[cfg(not(target_os = "wasi"))]
     let _watcher = watch(store.root(), sender.clone());
+    #[cfg(target_os = "wasi")]
+    let _ = std::fs::create_dir_all(store.root());
     let mut calendars = Calendars::new(SharedOut::new(io::stdout()), store, Zoned::now());
     calendars.start();
     calendars.remember(Kept::path());

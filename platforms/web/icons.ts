@@ -63,7 +63,22 @@ function iconService(root: HTMLElement, api: WebExports) {
         return indexes.get(group)!;
     }
 
+    // A desktop guest can publish a whole catalogue in one batch. Bound
+    // concurrent decodes, and keep sharing a request until it finishes.
+    let loading = 0;
+    const waiting: (()=>void)[] = [];
     async function load(file: string) {
+        if (loading >= 8) await new Promise<void>(resume=>waiting.push(resume));
+        else loading++;
+        try { return await decode(file); }
+        finally {
+            const resume = waiting.shift();
+            if (resume) resume();
+            else loading--;
+        }
+    }
+
+    async function decode(file: string) {
         const image = new Image();
         if (file.startsWith("data:")) image.src = file;
         else {
@@ -102,8 +117,10 @@ function iconService(root: HTMLElement, api: WebExports) {
                 if (!Object.hasOwn(entries,name)) continue;
                 const file = entries[name].startsWith("data:") ? entries[name] : group+"/"+entries[name];
                 if (!images.has(file)) {
-                    images.set(file,load(file).catch(() => null));
-                    if (images.size > 256) images.delete(images.keys().next().value!);
+                    images.set(file,load(file).catch(() => null).then(image => {
+                        if (images.size > 256 || !image) images.delete(file);
+                        return image;
+                    }));
                 }
                 const image = await images.get(file);
                 if (image) return {key,theme,file,image};

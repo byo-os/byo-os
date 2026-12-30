@@ -3,10 +3,14 @@
 use std::io;
 use std::sync::Arc;
 
+#[cfg(not(target_os = "wasi"))]
 use byo::Prop;
+#[cfg(not(target_os = "wasi"))]
 use byo::memory::Shared;
 use byo_kit::formats;
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::out::val;
+#[cfg(not(target_os = "wasi"))]
 use memmap2::{MmapMut, MmapOptions};
 
 use crate::kinds::{COUNT, Kind};
@@ -55,13 +59,43 @@ pub struct Picture {
 
 /// Pixels that the compositor shows
 pub struct Canvas {
+    #[cfg(target_os = "wasi")]
+    pixels: Vec<u8>,
+    #[cfg(not(target_os = "wasi"))]
     memory: Shared,
+    #[cfg(not(target_os = "wasi"))]
     pixels: MmapMut,
     width: usize,
     height: usize,
 }
 
 impl Canvas {
+    #[cfg(target_os = "wasi")]
+    fn new(width: usize, height: usize) -> io::Result<Self> {
+        let length = width * height * 4;
+        if length == 0 || length > 64 * 1024 * 1024 {
+            return Err(io::ErrorKind::InvalidInput.into());
+        }
+        Ok(Self {
+            width,
+            height,
+            pixels: vec![0; length],
+        })
+    }
+    #[cfg(target_os = "wasi")]
+    pub fn picture(&self) -> byo_kit::icons::Picture {
+        let mut rgba = self.pixels.clone();
+        for pixel in rgba.chunks_exact_mut(4) {
+            pixel.swap(0, 2);
+        }
+        byo_kit::icons::Picture {
+            width: self.width as u32,
+            height: self.height as u32,
+            rgba,
+        }
+    }
+
+    #[cfg(not(target_os = "wasi"))]
     fn new(width: usize, height: usize) -> io::Result<Self> {
         let length = width * height * 4;
         if length == 0 {
@@ -78,6 +112,7 @@ impl Canvas {
         })
     }
 
+    #[cfg(not(target_os = "wasi"))]
     pub fn props(&self, frame: u64) -> [Prop; 6] {
         [
             self.memory.prop(),

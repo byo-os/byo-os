@@ -69,6 +69,15 @@ impl Services {
             // No shell, process or filesystem passthrough. Drop unknown payloads
             // before they cross the bridge and report unsupported to the caller.
             let fields: &[&str] = match (target, kind.as_str()) {
+                (_, "write")
+                    if runtime
+                        .tree()
+                        .get(&target.to_owned())
+                        .is_some_and(|n| n.kind.as_type() == Some("tty")) =>
+                {
+                    &["data"]
+                }
+                ("web:capture", "pixels") => &["size", "x", "y"],
                 ("icons:all", "icons") => &["set"],
                 ("icons:all", "icon") => &["name"],
                 ("icons:all", "picture") => &["name", "size", "accent"],
@@ -131,6 +140,7 @@ impl Services {
             Pending::Request(kind, seq) => {
                 if !take("error") {
                     let keys: &[&str] = match kind.as_str() {
+                        "pixels" => &["pixels", "x", "y", "time"],
                         "icons" => &["text", "count", "themes"],
                         "icon" => &["name", "theme", "found", "file", "files", "same"],
                         "picture" => &["type", "data", "width", "height"],

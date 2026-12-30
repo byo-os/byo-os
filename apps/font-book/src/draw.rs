@@ -21,12 +21,17 @@ pub const WIDE: f64 = 880.0;
 
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
+const ADD: &str = if cfg!(target_os = "wasi") {
+    "Preview Fonts…"
+} else {
+    "Install Fonts…"
+};
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("add", "Install Fonts…", "Ctrl+O"),
+            ("add", ADD, "Ctrl+O"),
             ("install", "Install Opened Fonts", "Ctrl+I"),
             LINE,
             ("show", "Show in Files", "Ctrl+Shift+R"),
@@ -164,7 +169,7 @@ pub fn file_dialog(page: &mut Page) {
     let props = [
         val("mode", "open"),
         flag("multiple"),
-        val("title", "Install Fonts"),
+        val("title", ADD.trim_end_matches('…')),
         val("filters", "Fonts:*.ttf *.otf *.ttc *.otc"),
         val("parent", "w"),
     ];
@@ -210,6 +215,9 @@ pub fn is_possible(book: &Book, name: &str) -> bool {
 
 /// Whether there are files that can be installed
 fn is_new(book: &Book) -> bool {
+    if cfg!(target_os = "wasi") {
+        return false;
+    }
     let is_file = matches!(book.chosen, Some(Chosen::File(_)));
     let is_there = book.details.as_ref().is_some_and(|d| d.is_installed);
     is_file && book.details.is_some() && (!is_there || book.files.len() > 1)
@@ -351,7 +359,11 @@ fn bar(book: &Book) -> Vec<Part> {
     all.push(icon("remove", "sf:trash fd:edit-delete", "Move to Trash"));
     all.push(icon("show", "sf:folder fd:folder", "Show in Files"));
     all.push(share::button("do-share", is_possible(book, "share")));
-    all.push(icon("add", "sf:plus fd:list-add", "Install Fonts"));
+    all.push(icon(
+        "add",
+        "sf:plus fd:list-add",
+        ADD.trim_end_matches('…'),
+    ));
     all
 }
 
@@ -459,7 +471,7 @@ fn top(book: &Book) -> Vec<Part> {
         all.push(own_text("own-list", &book.own_shown[0]));
     }
     if book.is_narrow() {
-        all.push(button("add-too", "Install Fonts…", "default", false));
+        all.push(button("add-too", ADD, "default", false));
     }
     all
 }
@@ -786,7 +798,7 @@ fn empty(book: &Book) -> Vec<Part> {
     };
     let empty = Empty::new(title)
         .icon("sf:textformat fd:preferences-desktop-font")
-        .button("do-add-too-2", "Install Fonts…", "primary");
+        .button("do-add-too-2", ADD, "primary");
     vec![empty.part("nothing")]
 }
 

@@ -58,7 +58,8 @@ struct Test {
 impl Test {
     /// With these cameras. Also returns what it says until they are known.
     fn with(name: &str, fake: Fake) -> (Self, String) {
-        let folder = std::env::temp_dir().join(format!("byo-camera-{name}-{}", std::process::id()));
+        let folder =
+            std::env::temp_dir().join(format!("byo-camera-app-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(&folder).unwrap();
         let (out, take) = test_out();
@@ -79,6 +80,7 @@ impl Test {
             "!change 0 preference-folder value=\"{to}\" !resize 0 body width=900 height=680 \
              !resize 0 stage width=640 height=480"
         ));
+        assert_eq!(test.app.folder(), test.folder);
         out += &test.wait(|i| matches!(i, Input::Cameras(..)));
         (test, out)
     }

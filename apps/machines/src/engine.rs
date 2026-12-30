@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io;
 use std::os::unix::net::UnixStream;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::{CommandExt as _, ExitStatusExt as _};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -340,6 +341,7 @@ impl Engine {
         result
     }
 
+    #[cfg(not(target_os = "wasi"))]
     fn launch(&self, folder: &Path, machine: &Machine, program: &Program) -> Result<(), String> {
         qemu::check(machine, folder)?;
         let sockets = sockets(folder).map_err(|e| e.to_string())?;
@@ -395,7 +397,13 @@ impl Engine {
         Ok(())
     }
 
+    #[cfg(target_os = "wasi")]
+    fn launch(&self, _: &Path, _: &Machine, _: &Program) -> Result<(), String> {
+        Err("QEMU needs a BYO host.".into())
+    }
+
     /// Say why it ended, if that was a mistake.
+    #[cfg(not(target_os = "wasi"))]
     fn wait(&self, folder: &Path, log: &Path, child: &Mutex<Child>) {
         let status = loop {
             // Not while it is locked, as someone else may want to end it.
@@ -413,7 +421,13 @@ impl Engine {
     }
 }
 
+#[cfg(target_os = "wasi")]
+fn kill_other(_: &Path) {
+    tracing::warn!("QEMU needs a BYO host");
+}
+
 /// End a QEMU that isn't a child of ours, but listens where the machine should.
+#[cfg(not(target_os = "wasi"))]
 fn kill_other(folder: &Path) {
     let socket = sockets(folder).and_then(|s| UnixStream::connect(s.join(CONTROL)));
     match socket.and_then(|s| listener(&s)) {
@@ -424,6 +438,7 @@ fn kill_other(folder: &Path) {
 }
 
 /// The process that has made a socket that we have connected to
+#[cfg(not(target_os = "wasi"))]
 fn listener(socket: &UnixStream) -> io::Result<libc::pid_t> {
     use std::os::fd::AsRawFd as _;
     #[cfg(target_os = "linux")]
@@ -499,6 +514,7 @@ fn explain(why: &str) -> String {
 }
 
 /// Each machine has its own memory for the firmware, which begins as a copy.
+#[cfg(not(target_os = "wasi"))]
 fn make_firmware(folder: &Path, program: &Program) -> io::Result<()> {
     use std::os::unix::fs::PermissionsExt as _;
     let to = folder.join(FIRMWARE);

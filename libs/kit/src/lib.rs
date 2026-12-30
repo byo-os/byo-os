@@ -112,9 +112,12 @@ pub mod undo;
 pub mod uri;
 #[cfg(feature = "desktop")]
 pub mod wallpaper;
-#[cfg(feature = "watch")]
+#[cfg(all(feature = "watch", not(target_os = "wasi")))]
 pub mod watch;
 #[cfg(feature = "desktop")]
 pub mod weather;
 #[cfg(feature = "desktop")]
 pub mod web;
+
+#[cfg(all(target_os = "wasi", feature = "desktop"))]
+pub mod web_capture;

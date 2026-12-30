@@ -1,6 +1,7 @@
 //! Which engines there are on this computer, and how to start them.
 
 use std::collections::HashSet;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::FileTypeExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -230,8 +231,14 @@ impl Here {
     }
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn is_socket(path: &Path) -> bool {
     std::fs::metadata(path).is_ok_and(|m| m.file_type().is_socket())
+}
+
+#[cfg(target_os = "wasi")]
+fn is_socket(_: &Path) -> bool {
+    false
 }
 
 fn is_same(a: &Place, b: &Place) -> bool {

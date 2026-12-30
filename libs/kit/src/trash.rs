@@ -4,6 +4,7 @@
 use std::fs::{self, File};
 use std::io::{self, Write as _};
 use std::os::unix::ffi::OsStrExt as _;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::MetadataExt as _;
 use std::path::{Component, Path, PathBuf};
 
@@ -16,7 +17,14 @@ pub fn put(path: &Path) -> io::Result<PathBuf> {
     put_with(&folders::trash_folder(), path)
 }
 
+#[cfg(target_os = "wasi")]
+pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
+    make_private(own)?;
+    put_into(own, path, None)
+}
+
 /// The same with another folder as the trash of the person, which tests need
+#[cfg(not(target_os = "wasi"))]
 pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
     let info = fs::symlink_metadata(path)?;
     make_private(own)?;

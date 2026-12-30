@@ -6,7 +6,6 @@ use std::ffi::OsStr;
 use std::fs::{self, File};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, BufReader};
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -101,6 +100,7 @@ impl Folders {
     }
 
     /// Where fonts can come and go
+    #[cfg(not(target_os = "wasi"))]
     pub fn all(&self) -> impl Iterator<Item = &Path> {
         let mine = [self.user.as_path(), self.disabled.as_path()];
         mine.into_iter()
@@ -201,7 +201,7 @@ fn walk(
             let path = entry.path();
             // These aren't meant to be seen, and names of the others have to fit in one line.
             let name = entry.file_name();
-            let is_usable = !name.as_bytes().starts_with(b".")
+            let is_usable = !name.as_encoded_bytes().starts_with(b".")
                 && path.to_str().is_some_and(|p| !p.contains(char::is_control));
             if !is_usable || found.len() >= MAX_FILES {
                 continue;
@@ -403,7 +403,7 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
         };
         name.push(ending);
     }
-    if name.as_bytes().starts_with(b".") {
+    if name.as_encoded_bytes().starts_with(b".") {
         return Err("Files with names that start with a dot can’t be installed".into());
     }
     fs::create_dir_all(&folders.user).map_err(text)?;

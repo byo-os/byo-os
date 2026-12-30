@@ -334,6 +334,10 @@ impl Meter {
         let id = format!("copy{}", self.clips);
         let mut props = vec![val("types", data.types().join(","))];
         props.extend(seat_prop(seat));
+        #[cfg(target_os = "wasi")]
+        if let Copied::Text(text) = &data {
+            props.push(val("text", text.as_str()));
+        }
         let clip = Clip {
             id: id.clone(),
             data,

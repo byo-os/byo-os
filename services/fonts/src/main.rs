@@ -29,6 +29,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use byo_kit::task::Task;
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::watch::Watch;
 use library::{Family, Folders, Library, Removed, Scanner};
 use pickers::Pickers;
@@ -58,6 +59,7 @@ const MAX_WAITING: usize = 200;
 enum Input {
     Commands(Vec<Command>),
     /// Something in one of the folders
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     Changed,
     /// So many files of an installation are done.
     Progress(u64, usize),
@@ -413,6 +415,7 @@ impl Fonts {
 }
 
 /// Watch the folders with fonts. Those that come later are found when something else changes.
+#[cfg(not(target_os = "wasi"))]
 fn watch(folders: &Folders, sender: Sender<Input>) -> Option<Watch> {
     // One that isn't there can't be watched. A component can come at any time.
     let of_components = byo_kit::component::list::own_folder().join("fonts");
@@ -446,6 +449,7 @@ fn main() {
     let (sender, inputs) = mpsc::channel();
     let (jobs, job_list) = mpsc::channel();
     let (looks, look_list) = mpsc::channel();
+    #[cfg(not(target_os = "wasi"))]
     let _watcher = watch(&folders, sender.clone());
     let out = SharedOut::new(io::stdout());
     let mut fonts = Fonts::new(out, folders.user.clone(), jobs.clone(), looks);

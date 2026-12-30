@@ -2,6 +2,7 @@
 
 use std::fs::{File, OpenOptions};
 use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -165,13 +166,12 @@ pub fn save(from: &mut dyn Read, path: &Path, size: u64, tell: &Tell) -> Result<
     let mut name = path.file_name().unwrap_or_default().to_owned();
     name.push(format!(".{}.part", std::process::id()));
     let part = path.with_file_name(name);
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        // All files of everyone can be in it.
-        .mode(0o600)
-        .open(&part)
-        .map_err(|e| write_error(&e))?;
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    // All files of everyone can be in it.
+    #[cfg(not(target_os = "wasi"))]
+    options.mode(0o600);
+    let mut file = options.open(&part).map_err(|e| write_error(&e))?;
     let mut unfinished = Unfinished(Some(part.clone()));
     let is_done = pump(from, size, tell, |block| {
         // What is empty needs no space in the file.

@@ -84,6 +84,10 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
             let (data, undo, redo) = serde_json::from_str(&value()?).ok()?;
             Some(Action::Marks(data, undo, redo))
         }
+        26 => {
+            let (event, x, y, cx, cy, button, mods) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Pointer(event, x, y, cx, cy, button, mods))
+        }
         40 => value().map(Action::Service),
         _ => None,
     }
@@ -101,6 +105,14 @@ pub struct Bridge {
 }
 
 impl Bridge {
+    /// Desktop navigation views use names as layout preference keys and
+    /// may switch them at runtime. They don't participate in URL history.
+    pub fn desktop() -> Self {
+        let mut bridge = Self::default();
+        bridge.runtime.desktop_navigation = true;
+        bridge
+    }
+
     /// Project the final state of each changed object once per batch.
     pub fn apply(&mut self, commands: &[Command]) -> String {
         let delta = match self.runtime.try_apply(commands) {
@@ -120,6 +132,7 @@ impl Bridge {
             let handle = if matches!(
                 kind,
                 "navigation-view"
+                    | "tty"
                     | "button"
                     | "menu-item"
                     | "text-field"
@@ -136,6 +149,7 @@ impl Bridge {
                     | "grid-view"
                     | "source-list"
                     | "source-item"
+                    | "file-preview"
                     | "file-view"
                     | "file-browser"
                     | "media-view"
@@ -162,7 +176,8 @@ impl Bridge {
                 self.handles.remove(&id);
                 None
             };
-            let private = kind == "navigation-view" && crate::routes::is_private(node);
+            let private = kind == "navigation-view"
+                && (self.runtime.desktop_navigation || crate::routes::is_private(node));
             if kind == "navigation-view" && !private {
                 record |= self.public.insert(id.clone()) || delta.operations.contains_key(&id);
             } else {
@@ -507,5 +522,20 @@ mod tests {
         web.apply(&parse("-button b").unwrap());
         web.apply(&parse("+button b").unwrap());
         assert!(web.press(handle).is_none());
+    }
+}
+
+#[test]
+fn desktop_navigation_has_no_history() {
+    let mut bridge = Bridge::desktop();
+    for frame in [
+        "+navigation-view nav name=app/lists",
+        "@navigation-view nav name=app/list showing=content",
+        "+navigation-view pages",
+    ] {
+        let json = bridge.apply(&byo::parser::parse(frame).unwrap());
+        assert!(!json.contains("error"), "{json}");
+        assert!(json.contains("sidebar"));
+        assert!(!json.contains("app/"));
     }
 }

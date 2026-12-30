@@ -1,5 +1,11 @@
 # BYO Web
 
+Use the [WASIX host](wasix/README.md) to run application binaries in browser
+workers with stdin, stdout, threads and a private filesystem. The examples
+below embed a controller in a single HTML file.
+
+## Embedded examples
+
 Tally is a Rust counter running in WebAssembly. The browser renders semantic
 HTML and uses CSS flex layout. Build from the workspace root with Python 3.11 or newer
 and the repository's Rust toolchain, Node.js and npm.
@@ -45,7 +51,7 @@ tuples. A press or edit runs synchronously through `control` and `byo.commit`.
 The host copies bytes before the next WASM call. Browser services start
 during the event, when a user gesture may still be required, and send
 their results on a later turn using action 40 and a one-use ticket.
-The current build runs on the UI thread. Long CPU work needs a Worker
+The embedded build runs on the UI thread. Long CPU work needs a Worker
 adapter. Rust [does not implement thread spawning on this target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html).
 
 ## Icon directory

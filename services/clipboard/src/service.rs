@@ -240,6 +240,27 @@ impl Service {
 
     /// Someone has copied something.
     fn copied(&mut self, id: &str, props: &[Prop]) {
+        // The browser only contributes text explicitly pasted into this
+        // session. It never observes changes to the system clipboard.
+        #[cfg(target_os = "wasi")]
+        if id == "web:selection"
+            && self.settings.is_on()
+            && let Some(text) = get(props, "text")
+        {
+            let source = Source {
+                app: "Browser".into(),
+                icon: String::new(),
+            };
+            let form = Form {
+                kind: TEXT.to_owned(),
+                data: text.as_bytes().to_vec(),
+            };
+            if let Some(entry) = Entry::new(vec![form], source, self.clock) {
+                self.add(entry);
+                self.changed();
+            }
+            return;
+        }
         let owner = owner(id);
         // What other devices have copied is in their own history, and gone here after two minutes.
         if owner == self.client || has(props, "primary") || has(props, "remote") {

@@ -2,6 +2,7 @@
 
 use std::fs::{self, DirBuilder};
 use std::io;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::{DirBuilderExt as _, MetadataExt as _};
 use std::path::{Path, PathBuf};
 
@@ -34,6 +35,7 @@ pub fn speed(arch: Arch) -> Speed {
 }
 
 /// A folder that nobody else may look into, for sockets. Their paths can only have about a hundred characters.
+#[cfg(not(target_os = "wasi"))]
 pub fn runtime_folder() -> io::Result<PathBuf> {
     // SAFETY: It can't fail.
     let user = unsafe { libc::getuid() };
@@ -47,6 +49,7 @@ pub fn runtime_folder() -> io::Result<PathBuf> {
 }
 
 /// Make it, or make sure that it is ours. Somebody else could have made it before.
+#[cfg(not(target_os = "wasi"))]
 fn private_folder(folder: &Path, user: u32) -> io::Result<()> {
     match DirBuilder::new().mode(0o700).create(folder) {
         Err(e) if e.kind() != io::ErrorKind::AlreadyExists => return Err(e),
@@ -62,9 +65,23 @@ fn private_folder(folder: &Path, user: u32) -> io::Result<()> {
 }
 
 /// The same inside of one that is ours
+#[cfg(not(target_os = "wasi"))]
 pub fn private_subfolder(folder: &Path) -> io::Result<()> {
     // SAFETY: It can't fail.
     private_folder(folder, unsafe { libc::getuid() })
+}
+
+#[cfg(target_os = "wasi")]
+pub fn runtime_folder() -> io::Result<PathBuf> {
+    Err(io::Error::new(
+        io::ErrorKind::Unsupported,
+        "QEMU needs a BYO host.",
+    ))
+}
+
+#[cfg(target_os = "wasi")]
+pub fn private_subfolder(folder: &Path) -> io::Result<()> {
+    fs::create_dir_all(folder)
 }
 
 #[cfg(target_os = "macos")]

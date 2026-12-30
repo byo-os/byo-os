@@ -5,6 +5,7 @@ use std::collections::{HashMap, HashSet};
 use std::fs::{self, DirBuilder};
 use std::io;
 use std::net::TcpListener;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::DirBuilderExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -162,6 +163,9 @@ impl Daemon {
         if let Some(old) = Self::left_over(folder) {
             return Ok(old);
         }
+        #[cfg(target_os = "wasi")]
+        std::fs::create_dir_all(folder)?;
+        #[cfg(not(target_os = "wasi"))]
         DirBuilder::new()
             .recursive(true)
             .mode(0o700)

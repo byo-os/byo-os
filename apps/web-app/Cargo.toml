@@ -12,3 +12,7 @@ byo-webview = { path = "../../services/webview" }
 serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true
+
+[target.'cfg(target_os = "wasi")'.dependencies]
+byo.workspace = true
+byo-kit.workspace = true

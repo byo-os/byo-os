@@ -5,14 +5,7 @@ use std::fs::File;
 use std::io;
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Size {
-    pub cols: u16,
-    pub rows: u16,
-    /// In pixels, or 0
-    pub width: u16,
-    pub height: u16,
-}
+pub use crate::terminal_size::Size;
 
 /// The result of a call that sets `errno`.
 pub fn check(result: libc::c_int) -> io::Result<libc::c_int> {

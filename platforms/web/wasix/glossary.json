@@ -1,0 +1,22 @@
+{
+    "accessibility": "Designing software so that people with different abilities can use it, including with assistive technology.",
+    "application": "A program that helps someone perform a task, such as editing a document.",
+    "clipboard": "Temporary storage that lets you copy or cut content in one place and paste it in another.",
+    "compositor": "A program that draws the surfaces of applications together on a screen.",
+    "daemon": "A program that runs in the background and provides a service to other programs.",
+    "directory": "A folder in a filesystem. A directory can contain files and other directories.",
+    "filesystem": "The way files and folders are named, stored and retrieved.",
+    "font": "A set of letterforms and other glyphs that a program uses to display text.",
+    "gesture": "A movement, such as a swipe or pinch, that a device recognizes as an instruction.",
+    "icon": "A small image representing an object, application or action.",
+    "kernel": "The part of an operating system that manages resources such as memory and processor time.",
+    "orchestrator": "In BYO/OS, the program that starts other programs and routes their messages.",
+    "permission": "A grant of access to a particular resource or operation.",
+    "process": "A running instance of a program with its own execution state.",
+    "protocol": "An agreed set of rules for exchanging messages.",
+    "sandbox": "An isolated environment that limits which resources a program can access.",
+    "terminal": "An interface for interacting with programs through text and control sequences.",
+    "theme": "A set of design choices that controls how an interface looks.",
+    "thread": "A sequence of instructions that can run independently within a process.",
+    "window": "An area on a screen that displays an application or document."
+}

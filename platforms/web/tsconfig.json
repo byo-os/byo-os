@@ -12,5 +12,5 @@
     "module": "none",
     "outFile": "../../target/web-host.js"
   },
-  "files": ["types.ts", "theme.ts", "navigation.ts", "panels.ts", "pictures.ts", "services.ts", "icons.ts", "dom.ts", "start.ts"]
+  "files": ["wasix/pipes.d.ts", "types.ts", "theme.ts", "navigation.ts", "panels.ts", "pictures.ts", "services.ts", "icons.ts", "graphics.ts", "dom.ts", "start.ts"]
 }

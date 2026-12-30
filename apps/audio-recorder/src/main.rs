@@ -1,3 +1,4 @@
+#![cfg_attr(all(target_os = "wasi", target_env = ""), feature(wasi_ext))]
 //! Records speech and sound, and keeps it: a list of recordings, which can be listened to, cut and given to
 //! others.
 
@@ -1103,6 +1104,10 @@ fn export_path(path: &Path, filter: &str) -> PathBuf {
 }
 
 fn main() {
+    if cfg!(target_os = "wasi") {
+        #[cfg(target_os = "wasi")]
+        return byo_kit::web_capture::open("Audio Recorder", "microphone");
+    }
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "audio-recorder".into());
     let (sender, inputs) = channel();

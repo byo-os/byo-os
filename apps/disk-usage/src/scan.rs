@@ -257,6 +257,9 @@ fn read(
         let is_link = info.is_symlink();
         let is_hard = info.is_file() && info.nlink() > 1 && info.ino() != 0;
         let kind = match info.is_file() {
+            #[cfg(target_os = "wasi")]
+            true => kinds.of(name, false),
+            #[cfg(not(target_os = "wasi"))]
             true => kinds.of(name, info.mode() & 0o111 != 0),
             false => Kind::Other,
         };
@@ -264,6 +267,9 @@ fn read(
             flags: if is_link { SYMLINK } else { 0 } | if is_hard { HARD } else { 0 },
             kind,
             // Always in units of 512 bytes, whatever those of the volume are
+            #[cfg(target_os = "wasi")]
+            allocated: info.len(),
+            #[cfg(not(target_os = "wasi"))]
             allocated: info.blocks().saturating_mul(512),
             length: if info.is_file() || is_link {
                 info.len()

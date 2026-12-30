@@ -1119,6 +1119,10 @@ fn newest(folder: &Path) -> Option<PathBuf> {
 }
 
 fn main() {
+    if cfg!(target_os = "wasi") {
+        #[cfg(target_os = "wasi")]
+        return byo_kit::web_capture::open("Camera", "camera");
+    }
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let commands = sender.clone();

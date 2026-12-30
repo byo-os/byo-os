@@ -6,10 +6,9 @@ use std::fs::File;
 use std::io::{self, Read, Write};
 use std::os::fd::OwnedFd;
 use std::path::Path;
-use std::sync::{LazyLock, Mutex};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-use byo_kit::component::{Component, list};
 use futures_util::StreamExt as _;
 use rustix::fs::OFlags;
 use tokio::runtime::{Builder, Runtime};
@@ -19,8 +18,6 @@ use zbus::{Connection, MatchRule, Message, MessageStream, OwnedObjectPath, Owned
 use crate::around::{self, Around};
 use crate::model::{Abilities, Disk, FORMATS, Format, Health, Lock, MIB, Place, Scheme, Volume};
 use crate::work::{Secret, Sink, System, Trouble};
-
-pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("udisks"));
 
 const NAME: &str = "org.freedesktop.UDisks2";
 const ROOT: &str = "/org/freedesktop/UDisks2";

@@ -27,9 +27,7 @@ use crate::sandbox::Sandbox;
 /// How long to keep reading the output of a child that has exited.
 const DRAIN_TIMEOUT: Duration = Duration::from_secs(1);
 
-/// Unique identifier for a managed process.
-#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
-pub struct ProcessId(pub u32);
+include!("process_id.rs");
 
 /// How a child process has ended.
 #[derive(Debug)]

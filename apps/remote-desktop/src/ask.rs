@@ -4,6 +4,7 @@
 use std::fs::DirBuilder;
 use std::io::{self, Read, Write};
 use std::net::Shutdown;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::DirBuilderExt as _;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
@@ -44,6 +45,9 @@ pub fn folder() -> io::Result<PathBuf> {
     let name = format!("byo-rd-{}-{time}", std::process::id());
     let path = session.unwrap_or_else(std::env::temp_dir).join(name);
     // If someone else has made it before, this is an error.
+    #[cfg(target_os = "wasi")]
+    DirBuilder::new().create(&path)?;
+    #[cfg(not(target_os = "wasi"))]
     DirBuilder::new().mode(0o700).create(&path)?;
     Ok(path)
 }

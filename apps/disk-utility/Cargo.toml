@@ -7,11 +7,13 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
-futures-util = { version = "0.3", default-features = false }
 roxmltree = "0.21"
-rustix = { version = "1", features = ["fs"] }
 serde.workspace = true
-tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+
+[target.'cfg(not(target_os = "wasi"))'.dependencies]
+futures-util = { version = "0.3", default-features = false }
+rustix = { version = "1", features = ["fs"] }
 zbus = { version = "6.8", default-features = false, features = ["tokio", "proxy", "service"] }
+tokio.workspace = true

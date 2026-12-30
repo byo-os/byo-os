@@ -306,6 +306,12 @@ fn encode(program: &Path, way: Way, setup: &Setup, wake: Wake) -> io::Result<Pro
     Process::start(&mut command, (MOST_RAW, 64), wake, read_flv)
 }
 
+#[cfg(target_os = "wasi")]
+fn decode(_: &Path, _: (usize, usize), _: Wake) -> io::Result<Process> {
+    Err(io::ErrorKind::Unsupported.into())
+}
+
+#[cfg(not(target_os = "wasi"))]
 fn decode(program: &Path, (width, height): (usize, usize), wake: Wake) -> io::Result<Process> {
     let mut command = Command::new(program);
     command
@@ -326,6 +332,7 @@ fn decode(program: &Path, (width, height): (usize, usize), wake: Wake) -> io::Re
 }
 
 /// It can't write any file, and has only few open.
+#[cfg(not(target_os = "wasi"))]
 fn limit(command: &mut Command) {
     use std::os::unix::process::CommandExt as _;
     let set = || {

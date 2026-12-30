@@ -4,6 +4,7 @@
 
 use std::collections::VecDeque;
 use std::io::{self, BufRead, BufReader, Read, Write};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::PathBuf;
 use std::process::{Child, Command, ExitStatus, Stdio};
@@ -136,6 +137,7 @@ pub struct Connection {
     has_ended: Arc<AtomicBool>,
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn describe(status: io::Result<ExitStatus>) -> String {
     match status {
         Ok(status) => match (status.code(), status.signal()) {
@@ -161,6 +163,7 @@ fn read_line(reader: &mut impl BufRead, line: &mut Vec<u8>) -> io::Result<bool> 
 
 impl Connection {
     /// `tell` gets what it says. It returns whether anyone still wants it.
+    #[cfg(not(target_os = "wasi"))]
     pub fn start(
         launch: &Launch,
         tell: impl Fn(Event) -> bool + Clone + Send + 'static,
@@ -239,6 +242,17 @@ impl Connection {
         }
     }
 
+    #[cfg(target_os = "wasi")]
+    pub fn start(
+        _: &Launch,
+        _: impl Fn(Event) -> bool + Clone + Send + 'static,
+    ) -> io::Result<Self> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "External agents need a BYO host.",
+        ))
+    }
+
     pub fn request(&mut self, method: &str, params: Value) -> u64 {
         self.next += 1;
         let id = self.next;
@@ -283,6 +297,7 @@ fn pass_on(stdout: impl Read, tell: &impl Fn(Event) -> bool) -> Option<String> {
 
 /// Wait until it ends, and say what was wrong if there was something. Others that it has started can still have
 /// its stdout open then. One that has closed that can't say anything any more, so it has to go after a moment.
+#[cfg(not(target_os = "wasi"))]
 fn wait(
     mut child: Child,
     group: i32,
@@ -322,6 +337,7 @@ fn wait(
     }
 }
 
+#[cfg(not(target_os = "wasi"))]
 impl Drop for Connection {
     fn drop(&mut self) {
         // This closes its stdin, which is how it knows.

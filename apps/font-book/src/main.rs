@@ -776,8 +776,12 @@ impl Book {
             }
             ("ask", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", "ask"));
-                let files: Vec<_> = paths.lines().map(str::to_owned).collect();
-                self.install(&files);
+                if cfg!(target_os = "wasi") {
+                    self.open_files(paths);
+                } else {
+                    let files: Vec<_> = paths.lines().map(str::to_owned).collect();
+                    self.install(&files);
+                }
             }
             (_, "range") => {
                 let at = |name| number(props, name).unwrap_or(0.0) as usize;

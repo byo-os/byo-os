@@ -172,6 +172,7 @@ impl Sandbox {
     }
 
     /// Have a command run in it. This has to come after its variables.
+    #[cfg(not(target_os = "wasi"))]
     pub fn apply(&self, command: &mut tokio::process::Command) {
         for name in WAYS_OUT {
             command.env_remove(name);
@@ -544,6 +545,7 @@ mod linux {
     }
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, command: &mut tokio::process::Command) {
             let inner = Arc::clone(&self.0);
             // SAFETY: It only makes system calls, with what is in memory already.
@@ -722,6 +724,7 @@ mod mac {
     pub struct Ready;
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, _command: &mut tokio::process::Command) {}
     }
 
@@ -830,6 +833,7 @@ mod none {
     pub struct Ready;
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, _command: &mut tokio::process::Command) {}
     }
 

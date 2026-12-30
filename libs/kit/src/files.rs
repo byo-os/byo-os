@@ -5,11 +5,14 @@ use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, Metadata, OpenOptions};
 use std::io::{self, Seek as _, Write};
 use std::os::unix::ffi::{OsStrExt as _, OsStringExt as _};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::{MetadataExt as _, OpenOptionsExt as _};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
+#[cfg(not(target_os = "wasi"))]
 use rustix::fs::{CWD, OFlags, RenameFlags, renameat_with};
+#[cfg(not(target_os = "wasi"))]
 use rustix::io::Errno;
 
 // -- Writing --------------------------------------------------------------------------------------
@@ -68,7 +71,32 @@ pub fn write_unlinked(path: &Path, data: impl AsRef<[u8]>) -> io::Result<()> {
     finish(&mut file, &new, path, data)
 }
 
+// WASIX has no Unix ownership metadata or O_NOFOLLOW. For existing
+// files preserve hard links by updating the open file in the private VFS.
+#[cfg(target_os = "wasi")]
+fn can_replace(_: &File, _: &Metadata) -> bool {
+    false
+}
+
+#[cfg(target_os = "wasi")]
+fn open_unlinked(path: &Path) -> io::Result<File> {
+    if !fs::symlink_metadata(path)?.is_file() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    OpenOptions::new().write(true).open(path)
+}
+
+#[cfg(target_os = "wasi")]
+pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
+    match fs::symlink_metadata(to) {
+        Ok(_) => Err(io::ErrorKind::AlreadyExists.into()),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => fs::rename(from, to),
+        Err(e) => Err(e),
+    }
+}
+
 /// Another file couldn't have the same owner, or wouldn't be the one that other names lead to.
+#[cfg(not(target_os = "wasi"))]
 fn can_replace(file: &File, old: &Metadata) -> bool {
     let is_same = |new: Metadata| (new.uid(), new.gid()) == (old.uid(), old.gid());
     old.nlink() <= 1 && file.metadata().is_ok_and(is_same)
@@ -87,7 +115,11 @@ fn new_next_to(path: &Path, mode: u32) -> io::Result<(File, PathBuf)> {
     // One that is left from a crash could have other permissions.
     let _ = fs::remove_file(&new);
     let mut options = OpenOptions::new();
-    let file = options.write(true).create_new(true).mode(mode).open(&new)?;
+    #[cfg(not(target_os = "wasi"))]
+    options.mode(mode);
+    #[cfg(target_os = "wasi")]
+    let _ = mode;
+    let file = options.write(true).create_new(true).open(&new)?;
     Ok((file, new))
 }
 
@@ -100,6 +132,7 @@ fn finish(file: &mut File, new: &Path, path: &Path, data: &[u8]) -> io::Result<(
     })
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn open_unlinked(path: &Path) -> io::Result<File> {
     let flags = (OFlags::NOFOLLOW | OFlags::NONBLOCK).bits();
     let mut options = OpenOptions::new();
@@ -160,6 +193,7 @@ pub fn free(folder: &Path, name: impl AsRef<OsStr>) -> PathBuf {
 }
 
 /// Give a file or folder another name or place on the same disk. Nothing is replaced: it is an error if something is there.
+#[cfg(not(target_os = "wasi"))]
 pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
     match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
         // Not every kind of disk can do that.

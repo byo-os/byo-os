@@ -169,3 +169,36 @@ dialog[data-kind=alert][open] { display:flex; flex-direction:column; gap:12px; w
     vertical-align:-.13em; background:center / contain no-repeat; pointer-events:none;
 }
 .byo-icon:not([data-icon]), :is([data-kind=icon],[data-kind=file-icon]) > .byo-icon[data-icon] + div { display:none; }
+
+[data-app] [data-kind=tty] {
+    min-height: 18em; height: 60vh; white-space: pre-wrap; overflow: auto;
+    overflow-wrap: anywhere; background: #191b20; color: #eee; padding: 12px;
+    font: 13px/18px ui-monospace, monospace;
+}
+.session-files { font: 14px system-ui; padding: 8px; }
+.session-files summary { cursor: pointer; }
+.session-files button { margin: 4px; }
+.wasix-bar { display:flex; align-items:center; gap:1rem; padding:10px 14px; font:14px system-ui;
+    background:light-dark(#f6f8fc,#17191e); color:light-dark(#323946,#eee); color-scheme:light dark; }
+.wasix-bar a { color:light-dark(#184a9f,#94bcff); font-weight:600; }
+[data-app] .pointer-events-none { pointer-events:none; }
+[data-app] .pointer-events-auto { pointer-events:auto; }
+[data-app] .inset-0 { inset:0; }
+
+/* The spacer represents every possible row. It must never make the
+   viewport as tall as the whole collection. */
+[data-app] :is([data-kind=grid-view],[data-kind=list-view]) { max-height:100dvh; min-height:0; }
+[data-app] [data-kind=view] { min-height:0; }
+[data-app] [data-kind=layer] { max-width:100%; }
+/* A percentage-height stage needs a definite window height, including
+   before the browser has decoded a media track. */
+[data-app] [data-kind=view]:not(.absolute) { position:relative; }
+[data-app] > section[data-kind=app-window]:has(> .h-full) {
+    height: min(90dvh, var(--window-height));
+    min-height: 240px;
+}
+[data-app] [data-kind=media-view] > section { display:flex; flex-direction:column; gap:12px; padding:16px; }
+[data-app] [data-kind=media-view] > section > section { display:grid; gap:8px; }
+[data-app] [data-kind=media-view] > section audio { height:54px; }
+/* An item's drag target fills only its own row. */
+[data-app] [data-kind=source-item] { position:relative; }

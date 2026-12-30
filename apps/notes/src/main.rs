@@ -26,6 +26,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::watch::Watch;
 use jiff::{Timestamp, Zoned};
 
@@ -1695,6 +1696,7 @@ enum Input {
     End,
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
     let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     watch.tree(root);
@@ -1705,6 +1707,7 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
     let store = Store::new(Store::folder());
+    #[cfg(not(target_os = "wasi"))]
     let _watcher = watch(store.root(), sender.clone());
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "notes".into());
     let mut notes = Notes::new(SharedOut::new(io::stdout()), client, store, Zoned::now());

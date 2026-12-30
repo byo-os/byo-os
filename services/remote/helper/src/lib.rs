@@ -1,10 +1,15 @@
 //! What is on the other computer: a small program that finds the apps there, and keeps them running while the
 //! connection is lost. `byo-remote-run` uses the same [`link`] at our end. See `services/remote/REMOTE.md`.
 
+#[cfg(not(target_os = "wasi"))]
 pub mod apps;
+#[cfg(not(target_os = "wasi"))]
 pub mod folder;
+#[cfg(not(target_os = "wasi"))]
 pub mod keeper;
+#[cfg(not(target_os = "wasi"))]
 pub mod link;
+#[cfg(not(target_os = "wasi"))]
 pub mod system;
 
 /// If it is another one, the two ends don't understand each other. It is also in [`HELLO`] and [`ANSWER`].

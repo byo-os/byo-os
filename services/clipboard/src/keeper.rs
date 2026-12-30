@@ -308,6 +308,11 @@ impl Keeper {
         }
         let id = thing.id.clone();
         let mut props = thing.props();
+        #[cfg(target_os = "wasi")]
+        if let Some((_, Data::Text(text))) = thing.data.iter().find(|(kind, _)| kind == mime::TEXT)
+        {
+            props.push(Prop::val("text", text.as_str()));
+        }
         props.push(Prop::val("seat", seat.to_owned()));
         let old = self.kept.insert(seat.to_owned(), vec![thing]);
         self.out.batch(|em| {

@@ -1,13 +1,19 @@
 //! Shows disks and what is on them, and checks, erases, partitions and copies them. See `DISK-UTILITY.md`.
 
+#[cfg(not(target_os = "wasi"))]
 mod around;
 mod draw;
 mod guard;
 mod image;
+#[cfg(any(test, target_os = "wasi"))]
+mod images;
+#[cfg(not(target_os = "wasi"))]
 mod linux;
+#[cfg(not(target_os = "wasi"))]
 mod mac;
 mod model;
 mod plan;
+#[cfg(not(target_os = "wasi"))]
 mod plist;
 mod words;
 mod work;
@@ -187,7 +193,7 @@ impl App {
         Self {
             out,
             wishes,
-            installer: Installer::new(&linux::COMPONENT, APP),
+            installer: Installer::new(byo_kit::component::list::component("udisks"), APP),
             is_open: false,
             is_ending: false,
             width: 0.0,
@@ -1206,6 +1212,12 @@ impl App {
 }
 
 /// What does the work here
+#[cfg(target_os = "wasi")]
+fn system() -> io::Result<Arc<dyn System>> {
+    Ok(Arc::new(images::Images::default()))
+}
+
+#[cfg(not(target_os = "wasi"))]
 fn system() -> io::Result<Arc<dyn System>> {
     let system: Arc<dyn System> = match cfg!(target_os = "macos") {
         true => Arc::new(mac::Mac::default()),

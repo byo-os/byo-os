@@ -1,5 +1,8 @@
 # Standalone browser coverage
 
+For the worker-based [WASIX host](wasix/README.md), see the
+[per-app workflows](../compatibility/flows.md) and [provider limits](wasix/catalog.py).
+
 The [inventory](../compatibility/apps.md) lists 47 daemon object kinds used
 by one or more of 60 crates. Each has a browser implementation for at least
 one operation, including a linked Rust service for Character Map. The table

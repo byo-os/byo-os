@@ -1376,6 +1376,12 @@ impl Launcher {
 }
 
 /// What people call themselves, or else their login
+#[cfg(target_os = "wasi")]
+fn user_name() -> String {
+    std::env::var("USER").unwrap_or_default()
+}
+
+#[cfg(not(target_os = "wasi"))]
 fn user_name() -> String {
     use std::os::unix::fs::MetadataExt;
     // It isn't always in the environment.

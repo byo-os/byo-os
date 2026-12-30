@@ -72,6 +72,12 @@ impl Picture {
     }
 }
 
+#[cfg(target_os = "wasi")]
+fn open(_: &[Prop]) -> io::Result<File> {
+    Err(io::ErrorKind::Unsupported.into())
+}
+
+#[cfg(not(target_os = "wasi"))]
 fn open(props: &[Prop]) -> io::Result<File> {
     if let Some(path) = get(props, "path") {
         return byo::memory::open(path);

@@ -55,6 +55,7 @@ pub struct Runtime {
     previous: HashMap<String, ObjectState>,
     sequence: u64,
     routes: routes::Routes,
+    desktop_navigation: bool,
 }
 
 impl Runtime {
@@ -90,7 +91,7 @@ impl Runtime {
             Command::Destroy { .. } => !self.tree.objects_of_type("navigation-view").is_empty(),
             _ => false,
         });
-        if affected {
+        if affected && !self.desktop_navigation {
             let ops = routes::take_operations(&mut commands)?;
             let mut next = self.tree.clone();
             next.apply(&commands, str::to_owned, |_, _| ());
@@ -178,6 +179,7 @@ pub enum Action {
     Open(usize),
     Done,
     Context(String, i32, i32),
+    Pointer(String, i32, i32, i32, i32, i16, u8),
 }
 
 fn image_size(mime: &str, w: u32, h: u32) -> bool {
@@ -257,6 +259,19 @@ impl Runtime {
                     ],
                 )
             }
+            ("tty", Action::Resize(w, h, _, _)) if w > 0 && h > 0 => (
+                EventKind::from_wire("grid"),
+                vec![
+                    Prop::val("cols", (w / 8).clamp(1, 4096).to_string()),
+                    Prop::val("rows", (h / 18).clamp(1, 4096).to_string()),
+                    Prop::val("cell-width", "8"),
+                    Prop::val("cell-height", "18"),
+                ],
+            ),
+            ("view", Action::Input(text)) if listens("textinput") && text.len() <= 65536 => (
+                EventKind::from_wire("textinput"),
+                vec![Prop::val("text", text)],
+            ),
             ("view", Action::Resize(w, h, _, _)) if listens("resize") => (
                 EventKind::Resize,
                 vec![
@@ -318,6 +333,38 @@ impl Runtime {
                     ],
                 )
             }
+            ("view", Action::Pointer(event, x, y, cx, cy, button, mods))
+                if matches!(
+                    event.as_str(),
+                    "pointerdown"
+                        | "pointerup"
+                        | "pointermove"
+                        | "pointercancel"
+                        | "pointerleave"
+                        | "dblclick"
+                ) && listens(&event) =>
+            {
+                let mut props = vec![
+                    Prop::val("x", x.to_string()),
+                    Prop::val("y", y.to_string()),
+                    Prop::val("client-x", cx.to_string()),
+                    Prop::val("client-y", cy.to_string()),
+                    Prop::val("button", button.to_string()),
+                ];
+                for (bit, name) in ["mod-ctrl", "mod-shift", "mod-alt", "mod-meta"]
+                    .iter()
+                    .enumerate()
+                {
+                    if mods & (1 << bit) != 0 {
+                        props.push(Prop::flag(*name));
+                    }
+                }
+                (EventKind::from_wire(event), props)
+            }
+            ("view", Action::Press) if listens("click") => (
+                EventKind::from_wire("click"),
+                vec![Prop::val("button", "0")],
+            ),
             ("view", Action::Press) if listens("pointerdown") => (
                 EventKind::from_wire("pointerdown"),
                 vec![Prop::val("button", "0")],
@@ -408,6 +455,32 @@ impl Runtime {
                 (EventKind::from_wire("close"), vec![])
             }
             ("tab-view", Action::Press) if enabled("new") => (EventKind::from_wire("new"), vec![]),
+            ("file-preview", Action::ImageLoaded(mime, w, h, error)) if listens("load") => {
+                let props = if !error.is_empty() {
+                    vec![Prop::val("error", error)]
+                } else if w > 0
+                    && h > 0
+                    && matches!(
+                        mime.as_str(),
+                        "image/png"
+                            | "image/jpeg"
+                            | "image/gif"
+                            | "image/webp"
+                            | "image/avif"
+                            | "image/bmp"
+                            | "image/x-icon"
+                    )
+                {
+                    vec![
+                        Prop::val("type", mime),
+                        Prop::val("pages", "1"),
+                        Prop::val("sizes", format!("{w}x{h}")),
+                    ]
+                } else {
+                    return None;
+                };
+                (EventKind::from_wire("load"), props)
+            }
             ("annotation-view", Action::ImageLoaded(_, _, _, error)) if !error.is_empty() => (
                 EventKind::from_wire("load"),
                 vec![Prop::val("error", error)],

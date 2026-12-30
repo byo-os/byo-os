@@ -6,6 +6,7 @@
 use std::collections::VecDeque;
 use std::fs::File;
 use std::io::{self, Read, Write};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::process::{ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -14,6 +15,9 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 use byo::Prop;
+#[cfg(target_os = "wasi")]
+use byo::pty::Size;
+#[cfg(not(target_os = "wasi"))]
 use byo::pty::{Size, check, open, set_size};
 use byo_kit::props::{get, has};
 use serde::{Deserialize, Serialize};
@@ -48,6 +52,7 @@ pub struct Exit {
     pub signal: Option<i32>,
 }
 
+#[cfg(not(target_os = "wasi"))]
 impl From<ExitStatus> for Exit {
     fn from(status: ExitStatus) -> Self {
         Self {
@@ -82,6 +87,10 @@ impl Flow {
 }
 
 /// A program that runs in one. It ends when this is dropped.
+#[cfg(target_os = "wasi")]
+pub enum Pty {}
+
+#[cfg(not(target_os = "wasi"))]
 pub struct Pty {
     file: File,
     input: SyncSender<Vec<u8>>,
@@ -90,6 +99,7 @@ pub struct Pty {
     flow: Arc<Flow>,
 }
 
+#[cfg(not(target_os = "wasi"))]
 impl Pty {
     /// `tell` gets what it writes. It returns whether anyone still wants it.
     pub fn start(
@@ -187,10 +197,37 @@ impl Pty {
     }
 }
 
+#[cfg(not(target_os = "wasi"))]
 impl Drop for Pty {
     fn drop(&mut self) {
         self.kill();
         self.flow.change(|c| c.1 = true);
+    }
+}
+
+#[cfg(target_os = "wasi")]
+impl Pty {
+    pub fn start(
+        _: &Launch,
+        _: Size,
+        _: impl Fn(Output) -> bool + Clone + Send + 'static,
+    ) -> io::Result<Self> {
+        Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "Agent terminals need a BYO host.",
+        ))
+    }
+    pub fn write(&self, _: Vec<u8>) {
+        match *self {}
+    }
+    pub fn arrived(&self, _: usize) {
+        match *self {}
+    }
+    pub fn resize(&self, _: u16, _: u16) {
+        match *self {}
+    }
+    pub fn kill(&self) {
+        match *self {}
     }
 }
 

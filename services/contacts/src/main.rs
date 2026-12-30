@@ -9,7 +9,7 @@ mod vcard;
 use std::collections::BTreeMap;
 use std::io;
 use std::path::Path;
-use std::sync::mpsc::{self, Sender};
+use std::sync::mpsc;
 use std::time::Duration;
 
 use byo::{Command, Prop};
@@ -20,6 +20,7 @@ use byo_kit::out::{SharedOut, base64, flag, lines, val};
 use byo_kit::props::{get, number};
 use byo_kit::undo::History;
 use byo_kit::uri::{decode, encode};
+#[cfg(not(target_os = "wasi"))]
 use byo_kit::watch::Watch;
 use contact::{Change, Contact, Day, Entry, TEXTS};
 use jiff::civil::Date;
@@ -34,6 +35,7 @@ const LARGEST_PHOTO: u64 = 64 << 20;
 enum Input {
     Commands(Vec<Command>),
     /// Something in the folder
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     Changed,
     End,
 }
@@ -494,7 +496,8 @@ fn finds(contact: &Contact, text: &str) -> bool {
     places.any(|p| rank(&[&p], text).is_some())
 }
 
-fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
+#[cfg(not(target_os = "wasi"))]
+fn watch(root: &Path, sender: mpsc::Sender<Input>) -> Option<Watch> {
     let _ = std::fs::create_dir_all(root);
     let mut watch = Watch::new(move |_| drop(sender.send(Input::Changed)))?;
     watch.tree(root);
@@ -505,7 +508,10 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
     let store = Store::new(Store::folder());
+    #[cfg(not(target_os = "wasi"))]
     let _watcher = watch(store.root(), sender.clone());
+    #[cfg(target_os = "wasi")]
+    let _ = std::fs::create_dir_all(store.root());
     let mut contacts = Contacts::new(SharedOut::new(io::stdout()), store);
     contacts.start();
     std::thread::spawn(move || {

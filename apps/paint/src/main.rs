@@ -341,8 +341,14 @@ impl App {
             let news = window.screen.update(now, &window.lens, image, dirty, look);
             match news {
                 Ok(Some(News::Memory(props, [left, top, width, height]))) => {
+                    #[cfg(not(target_os = "wasi"))]
                     page.put("buffer", &format!("pixels{n}"), &props);
+                    #[cfg(target_os = "wasi")]
+                    let _ = props;
                     let place = [
+                        #[cfg(target_os = "wasi")]
+                        window.screen.upload(&self.out),
+                        #[cfg(not(target_os = "wasi"))]
                         val("background-image", format!("$buf(pixels{n})")),
                         val("left", left.to_string()),
                         val("top", top.to_string()),
@@ -352,7 +358,17 @@ impl App {
                     page.patch("view", &format!("pic{n}"), &place);
                 }
                 Ok(Some(News::Frame(props))) => {
+                    #[cfg(not(target_os = "wasi"))]
                     page.patch("buffer", &format!("pixels{n}"), &props);
+                    #[cfg(target_os = "wasi")]
+                    {
+                        let _ = props;
+                        page.patch(
+                            "view",
+                            &format!("pic{n}"),
+                            &[window.screen.upload(&self.out)],
+                        );
+                    }
                 }
                 Ok(None) => {}
                 Err(e) => tracing::error!("can't show an image: {e}"),
@@ -793,6 +809,11 @@ impl App {
             }
             page.remove("menu", &format!("menu{n}"));
             page.remove("app-window", &format!("w{n}"));
+            #[cfg(target_os = "wasi")]
+            if let Some(id) = window.screen.uploaded {
+                self.out.lock().forget(id);
+            }
+            #[cfg(not(target_os = "wasi"))]
             if window.screen.is_there() {
                 page.remove("buffer", &format!("pixels{n}"));
             }

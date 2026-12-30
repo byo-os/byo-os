@@ -1,13 +1,18 @@
 //! Folders that mean the same to all programs.
 
-use std::fs::{self, DirBuilder, Permissions};
+#[cfg(not(target_os = "wasi"))]
+use std::fs::Permissions;
+use std::fs::{self, DirBuilder};
 use std::io;
 use std::ops::Deref;
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::fs::{DirBuilderExt as _, MetadataExt as _, PermissionsExt as _};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
+#[cfg(not(target_os = "wasi"))]
 use rustix::io::Errno;
+#[cfg(not(target_os = "wasi"))]
 use rustix::process::{Pid, getuid, test_kill_process};
 
 /// The path of a socket has to be shorter than 104 bytes on a Mac. The names of folders and sockets in it come after this.
@@ -78,13 +83,41 @@ pub fn cache() -> PathBuf {
     of_user("XDG_CACHE_HOME", ".cache")
 }
 
+// Each WASIX process gets a private sandbox. Its filesystem has no Unix
+// users or permission bits, and goes away with the sandbox.
+#[cfg(target_os = "wasi")]
+pub fn make_private(folder: &Path) -> io::Result<()> {
+    fs::create_dir_all(folder)
+}
+
+#[cfg(target_os = "wasi")]
+pub fn keep_private(folder: &Path) -> io::Result<()> {
+    make_private(folder)?;
+    if !fs::symlink_metadata(folder)?.is_dir() {
+        return Err(io::ErrorKind::NotADirectory.into());
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "wasi")]
+pub fn runtime(name: &str) -> io::Result<PathBuf> {
+    let folder = place_of_temporary().join(name);
+    keep_private(&folder)?;
+    Ok(folder)
+}
+
+#[cfg(target_os = "wasi")]
+fn tidy_in(_: &Path, _: &str) {}
+
 /// Make a folder that only this person can look into, if it isn't there yet.
+#[cfg(not(target_os = "wasi"))]
 pub fn make_private(folder: &Path) -> io::Result<()> {
     DirBuilder::new().recursive(true).mode(0o700).create(folder)
 }
 
 /// The same, and nobody else can look into one that is there already. A link isn't followed for that, as whoever made it
 /// may share the folder that it leads to.
+#[cfg(not(target_os = "wasi"))]
 pub fn keep_private(folder: &Path) -> io::Result<()> {
     make_private(folder)?;
     let old = fs::symlink_metadata(folder)?;
@@ -104,6 +137,7 @@ fn of_session() -> Option<PathBuf> {
 
 /// A folder for sockets and so on, which stays the same as long as someone is logged in. Nobody else can look into it, and its path is
 /// short enough for that.
+#[cfg(not(target_os = "wasi"))]
 pub fn runtime(name: &str) -> io::Result<PathBuf> {
     let user = getuid().as_raw();
     let folder = match of_session() {
@@ -115,6 +149,7 @@ pub fn runtime(name: &str) -> io::Result<PathBuf> {
 }
 
 /// Make it, and see that it is really ours: anyone can make things in `/tmp`.
+#[cfg(not(target_os = "wasi"))]
 fn claim(folder: &Path, user: u32) -> io::Result<()> {
     keep_private(folder)?;
     let found = fs::symlink_metadata(folder)?;
@@ -175,7 +210,11 @@ fn temporary_in(place: &Path, name: &str) -> io::Result<Temporary> {
     for _ in 0..100 {
         let next = NEXT.fetch_add(1, Ordering::Relaxed);
         let path = place.join(format!("{name}-{}-{next}", std::process::id()));
-        match DirBuilder::new().mode(0o700).create(&path) {
+        #[cfg(not(target_os = "wasi"))]
+        let made = DirBuilder::new().mode(0o700).create(&path);
+        #[cfg(target_os = "wasi")]
+        let made = DirBuilder::new().create(&path);
+        match made {
             Ok(()) => return Ok(Temporary(path)),
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
             Err(e) => return Err(e),
@@ -190,6 +229,7 @@ pub fn tidy(name: &str) {
     tidy_in(&place_of_temporary(), name);
 }
 
+#[cfg(not(target_os = "wasi"))]
 fn tidy_in(place: &Path, name: &str) {
     for entry in fs::read_dir(place).into_iter().flatten().flatten() {
         let file = entry.file_name();
@@ -208,6 +248,7 @@ fn tidy_in(place: &Path, name: &str) {
 }
 
 /// The process that has made a temporary folder with this name
+#[cfg(not(target_os = "wasi"))]
 fn maker(file: &str, name: &str) -> Option<i32> {
     let rest = file.strip_prefix(name)?.strip_prefix('-')?;
     let (process, number) = rest.split_once('-')?;

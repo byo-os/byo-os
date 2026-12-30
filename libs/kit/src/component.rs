@@ -11,6 +11,7 @@ pub mod items;
 pub mod list;
 
 use std::io::{BufRead as _, BufReader, Read, Result};
+#[cfg(not(target_os = "wasi"))]
 use std::os::unix::process::CommandExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -34,6 +35,7 @@ const FOLDERS: [&str; 8] = [
 ];
 
 /// Where the system has its own programs. What gets the rights of an administrator is only looked for here.
+#[cfg(not(target_os = "wasi"))]
 const SYSTEM_FOLDERS: [&str; 4] = ["/usr/bin", "/usr/sbin", "/bin", "/sbin"];
 
 /// Our program for PackageKit, see `services/dbus/src/install.rs`, and what tells D-Bus how to start that
@@ -58,7 +60,19 @@ pub fn program(name: &str) -> Option<PathBuf> {
         .find(|path| is_program(path))
 }
 
+// A file in the browser sandbox isn't an installed executable.
+#[cfg(target_os = "wasi")]
+pub fn is_program(_: &Path) -> bool {
+    false
+}
+
+#[cfg(target_os = "wasi")]
+pub fn system_program(_: &str) -> Option<PathBuf> {
+    None
+}
+
 /// Whether it is a file that can be started
+#[cfg(not(target_os = "wasi"))]
 pub fn is_program(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt as _;
     let found = std::fs::metadata(path);
@@ -66,6 +80,7 @@ pub fn is_program(path: &Path) -> bool {
 }
 
 /// A program that nobody but the system itself could have put there
+#[cfg(not(target_os = "wasi"))]
 pub fn system_program(name: &str) -> Option<PathBuf> {
     use std::os::unix::fs::MetadataExt as _;
     let mut paths = SYSTEM_FOLDERS.iter().map(|f| Path::new(f).join(name));
@@ -382,11 +397,12 @@ impl Job {
         command: &mut Command,
         mut tell: impl FnMut(What) + Send + 'static,
     ) -> Result<Self> {
+        #[cfg(not(target_os = "wasi"))]
+        command.process_group(0);
         let mut child = command
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
-            .process_group(0)
             .spawn()?;
         let (said, errors) = (child.stdout.take(), child.stderr.take());
         let job = Self(child.id());

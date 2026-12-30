@@ -8,6 +8,7 @@ pub mod framed;
 mod pass;
 mod server;
 mod stream;
+#[cfg(not(target_os = "wasi"))]
 pub mod testing;
 pub mod wire;
 

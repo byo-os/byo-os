@@ -2,10 +2,13 @@
   "name": "byo-web",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p wasix --noEmit",
     "build": "python3 build.py"
   },
   "devDependencies": {
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@wasmer/sdk": "0.19.1"
   }
 }
