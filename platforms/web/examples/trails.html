@@ -21,7 +21,6 @@ button[aria-pressed=true], button:hover, button:focus-visible { background:#174e
 <main aria-label="Trail guide" data-screen="web"></main>
 <script type="module">
 /* DOM_JS */
-const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
-await mount(document.querySelector("main"), bytes);
+await start("trails","WASM_BASE64");
 </script>
 </html>

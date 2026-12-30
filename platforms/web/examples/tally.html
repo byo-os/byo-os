@@ -69,17 +69,6 @@ dialog::backdrop { background: #17232166; }
 <main aria-label="Tally counter"></main>
 <script type="module">
 /* DOM_JS */
-const root = document.querySelector("main");
-root.dataset.screen = new URLSearchParams(location.search).get("screen") === "desktop" ? "desktop" : "web";
-try {
-    const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
-    await mount(root, bytes);
-    root.querySelector("[data-id=count]").setAttribute("aria-live", "polite");
-    root.querySelector("[data-id=minus]").setAttribute("aria-label", "Decrease");
-    root.querySelector("[data-id=plus]").setAttribute("aria-label", "Increase");
-} catch (error) {
-    root.textContent = "Tally could not start. Open this file in a browser with WebAssembly enabled.";
-    throw error;
-}
+await start("tally","WASM_BASE64");
 </script>
 </html>

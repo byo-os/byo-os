@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,17 @@ import inventory
 
 
 class InventoryTests(unittest.TestCase):
+    def test_web_coverage_documents_every_used_daemon_kind(self):
+        data = inventory.inventory()
+        used = {name for app in data["apps"].values()
+                for name in app["evidence"].get("objects", {})
+                if name in data["providers"]}
+        coverage = inventory.ROOT / "platforms/web/COVERAGE.md"
+        rows = coverage.read_text(encoding="utf-8").splitlines()
+        documented = [name for row in rows if row.startswith("| ")
+                      for name in re.findall(r"`([a-z0-9-]+)`", row.split("|")[1])]
+        self.assertCountEqual(documented, used)
+
     def test_service_registrations(self):
         kinds = inventory.providers()
         self.assertEqual(kinds["select"], "controls")

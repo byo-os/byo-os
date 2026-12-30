@@ -9,10 +9,6 @@
 <main data-theme="standard" aria-label="Calculator" data-storage="org.byo.Calculator" data-allow-clipboard data-screen="web"></main>
 <script type="module">
 /* DOM_JS */
-const root = document.querySelector("main");
-if (new URLSearchParams(location.search).get("screen") === "desktop") root.dataset.screen = "desktop";
-const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
-await mount(root, bytes);
-root.querySelector("[data-id=result]").setAttribute("aria-live", "polite");
+await start("calculator","WASM_BASE64");
 </script>
 </html>

@@ -86,7 +86,6 @@ pub mod qr;
 pub mod random;
 #[cfg(feature = "desktop")]
 pub mod ranges;
-#[cfg(feature = "desktop")]
 pub mod same_icons;
 #[cfg(feature = "desktop")]
 pub mod scrolls;
@@ -97,7 +96,6 @@ pub mod share;
 pub mod slide;
 #[cfg(feature = "desktop")]
 pub mod spelling;
-#[cfg(feature = "desktop")]
 pub mod split;
 #[cfg(feature = "desktop")]
 pub mod task;
@@ -107,7 +105,6 @@ pub mod text_tools;
 pub mod titles;
 #[cfg(feature = "desktop")]
 pub mod trash;
-#[cfg(feature = "desktop")]
 pub mod types;
 #[cfg(feature = "desktop")]
 pub mod undo;

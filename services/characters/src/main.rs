@@ -3,13 +3,9 @@
 //! It owns `character-view`, a grid of them, which the app `byo-character-map` shows. It also has a small one
 //! itself, which appears where someone types.
 
-mod categories;
-mod data;
-mod details;
 mod picker;
-mod search;
-mod used;
-mod view;
+
+use byo_characters::{categories, data, details, search, text_of, used, view};
 
 use std::collections::HashMap;
 use std::io;
@@ -26,7 +22,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::data::{DATA, Item, LAST, codes, from_codes};
+use crate::data::{DATA, Item, LAST, codes};
 use crate::picker::{COLUMNS, Picker, REFRESH, ROWS};
 use crate::used::Used;
 use crate::view::{Settings, Told, View};
@@ -86,13 +82,6 @@ struct Characters {
 
 fn local(id: &str) -> &str {
     id.split_once(':').map_or(id, |(_, local)| local)
-}
-
-/// What a message or request is about: `text`, or `code` for what can't be written
-fn text_of(props: &[Prop]) -> Option<String> {
-    let text = get(props, "text").filter(|t| !t.is_empty());
-    text.map(str::to_owned)
-        .or_else(|| from_codes(get(props, "code")?))
 }
 
 fn item_of(props: &[Prop]) -> Option<Item> {
@@ -873,25 +862,7 @@ impl Characters {
     fn request(&self, kind: &str, target: &str, props: &[Prop]) -> Vec<Prop> {
         match (kind, local(target)) {
             ("paste", id) => self.paste(id, get(props, "type").unwrap_or("*/*")),
-            ("categories", SELF) => {
-                let all = categories::all();
-                let lines = |of: fn(&categories::Category) -> &str| {
-                    all.iter().map(of).collect::<Vec<_>>().join("\n")
-                };
-                vec![
-                    val("ids", lines(|c| &c.id)),
-                    val("labels", lines(|c| &c.label)),
-                    val("groups", lines(|c| c.group)),
-                    val("glyphs", lines(|c| &c.glyph)),
-                ]
-            }
-            ("character", SELF) => {
-                let text = text_of(props).unwrap_or_default();
-                let code = get(props, "code").filter(|_| text.is_empty());
-                let code = code.and_then(|c| u32::from_str_radix(c, 16).ok());
-                let details = details::details(&text, code, &self.used);
-                details.unwrap_or_else(|| vec![val("error", "not-found")])
-            }
+            ("categories" | "character", SELF) => byo_characters::request(kind, props, &self.used),
             _ => vec![val("error", "unhandled")],
         }
     }

@@ -72,6 +72,7 @@ Each command below builds an independent download under `target/`.
 ```sh
 python3 platforms/bundle.py gtk
 python3 platforms/bundle.py qt
+npm ci --prefix platforms/web
 python3 platforms/web/build.py trails
 python3 platforms/web/build.py gallery
 python3 platforms/web/build.py filepad

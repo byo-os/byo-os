@@ -1,6 +1,8 @@
 //! What people have used lately, and what they like. It is there the next time, too.
 
+#[cfg(feature = "desktop")]
 use std::io;
+#[cfg(feature = "desktop")]
 use std::path::{Path, PathBuf};
 
 use crate::data::{TONES, codes, from_codes};
@@ -17,6 +19,7 @@ pub struct Used {
     pub tone: usize,
 }
 
+#[cfg(feature = "desktop")]
 pub fn path() -> PathBuf {
     byo_kit::folders::data().join("byo-os/characters/used.txt")
 }
@@ -67,6 +70,7 @@ impl Used {
         used
     }
 
+    #[cfg(feature = "desktop")]
     pub fn load(path: &Path) -> Self {
         match std::fs::read_to_string(path) {
             Ok(text) => Self::read(&text),
@@ -79,6 +83,7 @@ impl Used {
         }
     }
 
+    #[cfg(feature = "desktop")]
     pub fn store(&self, path: &Path) -> io::Result<()> {
         byo_kit::files::store(path, self.write())
     }

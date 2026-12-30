@@ -241,6 +241,67 @@ pub fn of(full: &str) -> Vec<String> {
     others.map(whole).collect()
 }
 
+/// The names of our apps, which few themes have, and what is nearly the same in all others
+const APPS: [(&str, &str); 40] = [
+    ("org.byo.Agents", "applications-development"),
+    ("org.byo.AudioRecorder", "audio-input-microphone"),
+    ("org.byo.Camera", "camera-photo"),
+    ("org.byo.CharacterMap", "accessories-character-map"),
+    ("org.byo.Chat", "internet-chat"),
+    ("org.byo.Clipboard", "edit-paste"),
+    ("org.byo.ColorMeter", "applications-graphics"),
+    // Of the panel with colors
+    ("org.byo.ColorPicker", "applications-graphics"),
+    ("org.byo.ConfigEditor", "preferences-other"),
+    ("org.byo.Trackpad", "input-touchpad"),
+    ("org.byo.Contacts", "x-office-address-book"),
+    ("org.byo.Containers", "package-x-generic"),
+    ("org.byo.DeviceInfo", "computer"),
+    ("org.byo.Backups", "document-open-recent"),
+    ("org.byo.Devices", "computer-laptop"),
+    ("org.byo.Dictionary", "accessories-dictionary"),
+    ("org.byo.DiskUtility", "drive-harddisk"),
+    ("org.byo.Feedback", "tools-report-bug"),
+    ("org.byo.Mail", "internet-mail"),
+    ("org.byo.Maps", "applications-internet"),
+    ("org.byo.Minefield", "applications-games"),
+    ("org.byo.Mixer", "multimedia-volume-control"),
+    ("org.byo.Notes", "accessories-text-editor"),
+    ("org.byo.Paint", "applications-graphics"),
+    ("org.byo.Passwords", "dialog-password"),
+    ("org.byo.Photos", "multimedia-photo-manager"),
+    ("org.byo.Podcasts", "audio-headphones"),
+    ("org.byo.Reader", "application-epub+zip"),
+    ("org.byo.Reminders", "appointment-soon"),
+    ("org.byo.RemoteApps", "network-server"),
+    (
+        "org.byo.RemoteDesktop",
+        "preferences-desktop-remote-desktop",
+    ),
+    ("org.byo.Rules", "security-high"),
+    ("org.byo.Screenshot", "applets-screenshooter"),
+    ("org.byo.Solitaire", "applications-games"),
+    ("org.byo.Stocks", "x-office-spreadsheet"),
+    ("org.byo.Torrents", "folder-download"),
+    ("org.byo.Translate", "preferences-desktop-locale"),
+    ("org.byo.VideoEditor", "video-x-generic"),
+    ("org.byo.Viewer", "image-x-generic"),
+    ("org.byo.Weather", "weather-few-clouds"),
+];
+
+/// Theme lookup order shared by the filesystem and browser catalogues.
+pub fn theme_names(name: &str) -> Vec<&str> {
+    // The start of a name is the name of something more general.
+    let mut names = vec![name];
+    let base = name.trim_end_matches("-symbolic");
+    names.extend(base.match_indices('-').rev().map(|(i, _)| &base[..i]));
+    names.insert(1, base);
+    // Only if there is nothing with its own name
+    let usual = APPS.iter().filter(|(app, _)| *app == name);
+    names.extend(usual.map(|(_, icon)| *icon));
+    names
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

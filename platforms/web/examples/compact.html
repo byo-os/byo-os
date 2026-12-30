@@ -54,9 +54,6 @@ dialog::backdrop { background:#15252150; }
 <main aria-label="Calculator" data-screen="web"></main>
 <script type="module">
 /* DOM_JS */
-const root = document.querySelector("main");
-const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
-await mount(root, bytes);
-root.querySelector("[data-id=result]").setAttribute("aria-live", "polite");
+await start("compact","WASM_BASE64");
 </script>
 </html>

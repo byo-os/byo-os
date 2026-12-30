@@ -3,6 +3,7 @@
 //! This goes by the shared MIME database of freedesktop.org, or by a short table without it.
 
 use std::collections::HashMap;
+#[cfg(feature = "desktop")]
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
@@ -113,6 +114,7 @@ fn database() -> &'static Database {
                 all.add(0, kind, &format!("*.{end}"));
             }
         }
+        #[cfg(feature = "desktop")]
         for root in data_folders().iter().rev() {
             let read = |name| std::fs::read_to_string(root.join("mime").join(name));
             all.read(
@@ -125,6 +127,7 @@ fn database() -> &'static Database {
 }
 
 /// Where programs put data for others, the most important last.
+#[cfg(feature = "desktop")]
 pub fn data_folders() -> Vec<PathBuf> {
     let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
     let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
@@ -134,6 +137,7 @@ pub fn data_folders() -> Vec<PathBuf> {
 }
 
 impl Database {
+    #[cfg(any(test, feature = "desktop"))]
     fn read(&mut self, globs: &str, generic: &str) {
         for line in globs.lines().filter(|l| !l.starts_with('#')) {
             let mut parts = line.splitn(4, ':');
@@ -264,7 +268,11 @@ pub fn is_text(start: &[u8]) -> bool {
 pub fn with_parents(kind: &str) -> Vec<String> {
     static PARENTS: OnceLock<HashMap<String, Vec<String>>> = OnceLock::new();
     let parents = PARENTS.get_or_init(|| {
+        #[cfg(not(feature = "desktop"))]
+        let parents = HashMap::new();
+        #[cfg(feature = "desktop")]
         let mut parents: HashMap<String, Vec<String>> = HashMap::new();
+        #[cfg(feature = "desktop")]
         for root in data_folders() {
             let lines = std::fs::read_to_string(root.join("mime/subclasses")).unwrap_or_default();
             for (kind, parent) in lines.lines().filter_map(|l| l.split_once(' ')) {

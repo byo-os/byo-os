@@ -6,7 +6,10 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-icons = { path = "../../services/icons", default-features = false }
 byo-runtime = { path = "../../libs/runtime", features = ["bridge"] }
 
 [dev-dependencies]
 byo-calculator = { path = "../../apps/calculator", default-features = false }
+byo-character-map = { path = "../../apps/character-map", default-features = false }
+byo-characters = { path = "../../services/characters", default-features = false }

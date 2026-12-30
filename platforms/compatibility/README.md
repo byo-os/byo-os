@@ -3,7 +3,7 @@
 Start with the [app inventory](apps.md) to find controls or services worth
 porting. Then choose a [user operation](flows.md) to test on each host.
 The inventory measures demand. Only an executed test can demonstrate that
-an operation works.
+an operation works. See [standalone browser coverage](../web/COVERAGE.md) for implemented subsets and evidence.
 
 ## Reproduce
 

@@ -4,9 +4,114 @@ const path = require("node:path");
 const {readFileSync} = require("node:fs");
 const {chromium} = require("playwright");
 
+async function checkCollections(browser) {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(3000);
+    await page.addStyleTag({path:path.join(__dirname,"dom.css")});
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
+    const wasm = path.resolve(process.env.CARGO_TARGET_DIR || "target","wasm32-unknown-unknown/release/examples/tally.wasm");
+    await page.evaluate(async data => {
+        const {instance} = await WebAssembly.instantiate(Uint8Array.from(atob(data),c=>c.charCodeAt(0)),{byo:{commit(){}}});
+        window.events = [];
+        window.apply = renderer(document.body,(...args) => events.push(args),null,null,iconService(document.body,instance.exports));
+        window.node = (kind,id,props={},parent=null,children=[]) => ({kind,id,props,parent,children,handle:id});
+        apply({removed:[],nodes:[
+            node("web-view","mail",{html:'<h2 onclick="alert(1)">Title</h2><script>window.bad=true</script><img src="https://invalid.test/"><a href="file:///abc">Link</a>'}),
+            node("window-sample","sample",{title:"Preview",width:"240"},null,["sample-text"]),
+            node("text","sample-text",{content:"Inside"},"sample"),
+            node("file-icon","image-icon",{type:"image/png"}),
+            node("icon","symbol",{name:"not-found emoji:🦆"}),
+            node("document-title","doc",{path:"/file.txt",edited:true}),
+            {...node("share-bar","parts",{selectable:true,total:"100",legend:true}),options:[["a","25 blue Images"]]},
+            {...node("tabs","sections",{},null,["/slot/sections/a","/slot/sections/b"]),options:[["a","General"],["b","Info"]]},
+            node("view","/slot/sections/a",{},"sections"),
+            node("view","/slot/sections/b",{},"sections"),
+            node("source-list","places",{count:"4"},null,["heading","home","locked","inbox"]),
+            node("source-item","heading",{index:"0",heading:true,collapsible:true,label:"Places"},"places"),
+            node("source-item","home",{index:"1",label:"Home",detail:"Local"},"places"),
+            node("source-item","locked",{index:"2",disabled:true,label:"Locked"},"places"),
+            node("source-item","inbox",{index:"3",label:"Inbox",action:"Eject",badge:"12"},"places"),
+            node("grid-view","grid",{width:"300px",height:"100px",count:"100","item-width":"100","item-height":"50"},null,["cell"]),
+            node("list-item","cell",{index:"4"},"grid"),
+            node("form-group","settings",{title:"Account",footer:"Private"},null,["row"]),
+            node("form-row","row",{label:"Password",note:"Account credentials"},"settings",["pw"]),
+            node("text-field","pw",{purpose:"password","default-value":"abc","read-only":true},"row"),
+            node("button-group","edit",{},null,["one","two","three"]),
+            node("button","one",{label:"One"},"edit"),
+            node("button","two",{label:"Two",disabled:true},"edit"),
+            node("button","three",{label:"Three"},"edit"),
+            node("tab-view","docs",{new:true},null,["first","second"]),
+            node("tab","first",{label:"First",fixed:true},"docs"),
+            node("tab","second",{label:"Second"},"docs"),
+            node("color-well","ink",{value:"#22446680",alpha:true}),
+            node("color-dialog","colors",{title:"Colors"}),
+        ]});
+    },readFileSync(wasm,"base64"));
+    const item = id => page.locator('[data-id="'+id+'"]');
+    const last = () => page.evaluate(() => events.at(-1));
+    assert.deepEqual(await page.evaluate(() => events.find(e => e[0]==="places")),["places",12,[0,3]]);
+    assert.deepEqual(await page.evaluate(() => events.find(e => e[0]==="grid")),["grid",12,[0,14]]);
+    await item("colors").getByText("Close").click();
+    assert.deepEqual(await last(),["colors",1]);
+    await page.evaluate(() => apply({removed:["colors"],nodes:[]}));
+    assert.equal(await item("mail").locator("article").innerHTML(),"<h2>Title</h2>Link");
+    assert.equal(await item("sample").textContent(),"PreviewInside");
+    assert(await item("sample").evaluate(el => el.inert));
+    await page.evaluate(() => apply({removed:[],nodes:[node("font-dialog","fonts",{modal:true,size:"18"})]}));
+    await page.getByLabel("Font Family").selectOption("monospace");
+    await page.getByLabel("Font Style").selectOption("Bold Italic");
+    await page.getByRole("button",{name:"Choose",exact:true}).click();
+    assert.deepEqual(await last(),["fonts",22,["select","monospace",18,700,true]]);
+    await page.evaluate(() => apply({removed:["fonts"],nodes:[]}));
+    await item("image-icon").locator('[data-icon="fd:image-x-generic"]').waitFor();
+    assert.equal(await item("symbol").textContent(),"🦆");
+    assert.equal(await item("doc").textContent(),"file.txtEdited");
+    assert.equal(await item("parts").locator(".share-track > button").evaluate(el => el.style.width),"25%");
+    await item("parts").getByText("Images").click();
+    assert.deepEqual(await last(),["parts",3,"a"]);
+    await item("sections").getByRole("tab",{name:"Info"}).click();
+    assert.deepEqual(await last(),["sections",3,"b"]);
+    assert(await item("/slot/sections/a").evaluate(el => el.hidden));
+    assert(!(await item("/slot/sections/b").evaluate(el => el.hidden)));
+    await item("home").click();
+    await item("places").press("ArrowDown");
+    assert.deepEqual(await last(),["places",13,"3"]);
+    await item("inbox").getByText("Eject").click();
+    assert.deepEqual(await last(),["inbox",0]);
+    await item("heading").getByText("Places").click();
+    assert.deepEqual(await last(),["heading",3,"true"]);
+    assert(await item("home").isHidden());
+    assert.deepEqual(await item("cell").evaluate(el => [el.offsetTop,el.offsetLeft,el.offsetWidth]),[50,100,100]);
+    await item("cell").click();
+    await item("grid").press("ArrowUp");
+    assert.deepEqual(await last(),["grid",13,"1"]);
+    await item("grid").press("Enter");
+    assert.deepEqual(await last(),["grid",14,"1"]);
+    await item("grid").evaluate(el => el.style.width = "200px");
+    await page.waitForFunction(() => document.querySelector("[data-id=cell]").offsetTop === 100);
+    assert.equal(await item("pw").getAttribute("type"),"password");
+    assert.equal(await item("pw").inputValue(),"abc");
+    assert(!(await item("pw").isEditable()));
+    assert.match(await item("settings").textContent(),/AccountPasswordAccount credentialsPrivate/);
+    await item("one").press("ArrowRight");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.id),"three");
+    await page.getByRole("tab",{name:"First"}).press("ArrowRight");
+    assert.deepEqual(await last(),["second",0]);
+    assert(await item("first").isHidden());
+    await page.getByRole("button",{name:"Close Second"}).click();
+    assert.deepEqual(await last(),["second",1]);
+    await page.getByRole("button",{name:"New Tab"}).click();
+    assert.deepEqual(await last(),["docs",0]);
+    await page.evaluate(() => apply({removed:["second"],nodes:[node("tab-view","docs",{},null,["first"])]}));
+    assert.equal(await item("first").evaluate(el => el.hidden),false);
+    await item("ink").locator("input[type=color]").fill("#abcdef");
+    assert.deepEqual(await last(),["ink",3,"#abcdef80"]);
+    await page.close();
+}
+
 async function checkTree(browser) {
     const page = await browser.newPage();
-    await page.addScriptTag({content: readFileSync(path.join(__dirname, "dom.js"), "utf8")});
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
     const result = await page.evaluate(() => {
         const root = document.body;
         const apply = renderer(root, () => {});
@@ -24,7 +129,7 @@ async function checkTree(browser) {
     await page.addStyleTag({content: readFileSync(path.join(__dirname, "dom.css"), "utf8")});
     await page.evaluate(() => {
         window.events = [];
-        window.renderPage = renderer(document.body, (handle,code,data) => events.push([handle,code,JSON.parse(data)]));
+        window.renderPage = renderer(document.body, (handle,code,data) => events.push([handle,code,data]));
         window.scroller = {id:"page",handle:9,kind:"scroll-view",props:{class:"w-40 h-20 flex-col","default-scroll-y":"25"},parent:null,children:["long"]};
         renderPage({nodes:[scroller,{id:"long",kind:"view",props:{class:"h-80"},parent:"page",children:[]}],removed:[]});
     });
@@ -259,7 +364,7 @@ async function checkPathHistory(browser) {
     await page.context().setOffline(true);
     await page.route("https://routes.test/**", req => req.fulfill({body:"<main></main>",contentType:"text/html"}));
     await page.goto("https://routes.test/mail?lang=en");
-    await page.addScriptTag({content:readFileSync(path.join(__dirname,"dom.js"),"utf8")});
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
     const result = await page.evaluate(() => {
         let checkpoint = 0;
         const coordinator = routeHistory(() => {}, true, token => {
@@ -336,7 +441,7 @@ async function checkGestures(browser) {
     assert.equal(await deck.locator("[data-preview]").count(),0);
     await drag(155);
     await page.setViewportSize({width:880,height:720});
-    await page.waitForSelector("[data-id=index]");
+    await deck.locator(":scope > [data-sidebar]:not([data-preview])").waitFor();
     await page.mouse.up();
     assert.equal(await animations(),0);
     await page.setViewportSize({width:375,height:720});
@@ -368,6 +473,7 @@ async function checkGestures(browser) {
 async function test() {
     const browser = await chromium.launch({executablePath: process.env.CHROMIUM});
     try {
+        await checkCollections(browser);
         await checkGestures(browser);
         await checkTree(browser);
         await checkNavigation(browser);

@@ -165,6 +165,12 @@ pub enum Action {
         phone: bool,
     },
     Answer(String, String, bool),
+    ImageLoaded(String, u32, u32, String),
+    ImagePicked(String, String, u32, u32),
+    Marks(String, bool, bool),
+    Font(String, String, f64, u16, bool),
+    Files(String, String, String),
+    Media(String, f64, f64, String),
     Scroll(i32, i32),
     Resize(u32, u32, u32, u32),
     Range(usize, usize),
@@ -172,6 +178,13 @@ pub enum Action {
     Open(usize),
     Done,
     Context(String, i32, i32),
+}
+
+fn image_size(mime: &str, w: u32, h: u32) -> bool {
+    matches!(mime, "image/png" | "image/jpeg" | "image/webp")
+        && (1..=8192).contains(&w)
+        && (1..=8192).contains(&h)
+        && w * h <= 16_777_216
 }
 
 impl Runtime {
@@ -192,7 +205,23 @@ impl Runtime {
             _ => "",
         };
         let listens = |event| text("events").split(',').any(|e| e.trim() == event);
-        let in_list = |i: usize| text("count").parse::<usize>().is_ok_and(|n| i < n);
+        let in_list = |i: usize| {
+            let count = text("count").parse::<usize>().ok();
+            if node.kind.as_type() != Some("source-list") {
+                return count.is_some_and(|n| i < n);
+            }
+            count.is_none_or(|n| i < n) && node.children.iter().any(|child| {
+                self.tree.get(child).is_some_and(|row| {
+                    row.kind.as_type() == Some("source-item")
+                        && matches!(row.props.get("index"), Some(PropValue::Str(v)) if v.parse() == Ok(i))
+                        && ["heading", "disabled", "hidden"].iter().all(|key| match row.props.get(*key) {
+                            None => true,
+                            Some(PropValue::Str(v)) => matches!(v.as_str(), "false" | "0"),
+                            _ => false,
+                        })
+                })
+            })
+        };
         let option = |v: &str| {
             controls::options(text("options"))
                 .iter()
@@ -209,7 +238,12 @@ impl Runtime {
                 EventKind::from_wire("byo.navigate"),
                 vec![Prop::val("route", route)],
             ),
-            ("select" | "radio-group" | "segmented", Action::Change(v)) if option(&v) => {
+            ("share-bar", Action::Change(v))
+                if enabled("selectable") && (v.is_empty() || option(&v)) =>
+            {
+                (EventKind::Change, vec![Prop::val("value", v)])
+            }
+            ("select" | "radio-group" | "segmented" | "tabs", Action::Change(v)) if option(&v) => {
                 (EventKind::Change, vec![Prop::val("value", v)])
             }
             ("scroll-view", Action::Scroll(x, y))
@@ -223,6 +257,13 @@ impl Runtime {
                     ],
                 )
             }
+            ("view", Action::Resize(w, h, _, _)) if listens("resize") => (
+                EventKind::Resize,
+                vec![
+                    Prop::val("width", w.to_string()),
+                    Prop::val("height", h.to_string()),
+                ],
+            ),
             ("scroll-view", Action::Resize(w, h, cw, ch))
                 if !node.props.contains_key("events") || listens("resize") =>
             {
@@ -262,7 +303,7 @@ impl Runtime {
                 let item = self.tree.get(&target)?;
                 let list = self.tree.get(item.parent.as_ref()?)?;
                 if item.kind.as_type() != Some("list-item")
-                    || list.kind.as_type() != Some("list-view")
+                    || !matches!(list.kind.as_type(), Some("list-view" | "grid-view"))
                     || list.parent.as_deref() != Some(id)
                 {
                     return None;
@@ -324,24 +365,181 @@ impl Runtime {
                     Prop::val("device", if phone { "phone" } else { "web" }),
                 ],
             ),
-            ("list-view", Action::Range(first, last)) if first <= last && in_list(last) => (
-                EventKind::from_wire("range"),
-                vec![
-                    Prop::val("first", first.to_string()),
-                    Prop::val("last", last.to_string()),
-                ],
-            ),
-            ("list-view", Action::Select(i)) if in_list(i) => (
-                EventKind::from_wire("select"),
-                vec![
-                    Prop::val("current", i.to_string()),
-                    Prop::val("selected", i.to_string()),
-                ],
-            ),
-            ("list-view", Action::Open(i)) if in_list(i) => (
+            ("source-list" | "grid-view" | "list-view", Action::Range(first, last))
+                if first <= last && text("count").parse::<usize>().is_ok_and(|n| last < n) =>
+            {
+                (
+                    EventKind::from_wire("range"),
+                    vec![
+                        Prop::val("first", first.to_string()),
+                        Prop::val("last", last.to_string()),
+                    ],
+                )
+            }
+            ("list-view" | "grid-view" | "source-list", Action::Select(i))
+                if in_list(i) && text("selection") != "none" =>
+            {
+                (
+                    EventKind::from_wire("select"),
+                    vec![
+                        Prop::val("current", i.to_string()),
+                        Prop::val("selected", i.to_string()),
+                    ],
+                )
+            }
+            ("list-view" | "grid-view" | "source-list", Action::Open(i)) if in_list(i) => (
                 EventKind::from_wire("open"),
                 vec![Prop::val("index", i.to_string())],
             ),
+            ("source-item", Action::Press)
+                if !text("action").is_empty() || !text("action-icon").is_empty() =>
+            {
+                (EventKind::Press, vec![])
+            }
+            ("source-item", Action::Change(v))
+                if enabled("heading")
+                    && enabled("collapsible")
+                    && matches!(v.as_str(), "true" | "false") =>
+            {
+                (EventKind::Change, vec![Prop::val("collapsed", v)])
+            }
+            ("tab", Action::Press) => (EventKind::from_wire("select"), vec![]),
+            ("tab", Action::Close) if !enabled("fixed") && !enabled("pinned") => {
+                (EventKind::from_wire("close"), vec![])
+            }
+            ("tab-view", Action::Press) if enabled("new") => (EventKind::from_wire("new"), vec![]),
+            ("annotation-view", Action::ImageLoaded(_, _, _, error)) if !error.is_empty() => (
+                EventKind::from_wire("load"),
+                vec![Prop::val("error", error)],
+            ),
+            ("annotation-view", Action::ImageLoaded(mime, w, h, _)) if image_size(&mime, w, h) => (
+                EventKind::from_wire("load"),
+                vec![
+                    Prop::val("kind", mime),
+                    Prop::val("pages", "1"),
+                    Prop::val("width", w.to_string()),
+                    Prop::val("height", h.to_string()),
+                ],
+            ),
+            ("image-picker", Action::ImagePicked(path, mime, w, h))
+                if image_size(&mime, w, h)
+                    && path.starts_with("byo-file://")
+                    && !path.chars().any(char::is_control) =>
+            {
+                (
+                    EventKind::from_wire("select"),
+                    vec![
+                        Prop::val("path", path),
+                        Prop::val("type", mime),
+                        Prop::val("width", w.to_string()),
+                        Prop::val("height", h.to_string()),
+                    ],
+                )
+            }
+            ("annotation-view", Action::Marks(data, undo, redo))
+                if !enabled("read-only") && data.len() <= 8 * 1024 * 1024 =>
+            {
+                let mut props = vec![Prop::val("data", data)];
+                if undo {
+                    props.push(Prop::flag("undo"));
+                }
+                if redo {
+                    props.push(Prop::flag("redo"));
+                }
+                (EventKind::Change, props)
+            }
+            ("print-dialog" | "image-picker" | "font-dialog" | "color-dialog", Action::Close) => {
+                (EventKind::from_wire("close"), vec![])
+            }
+            ("color-well" | "color-dialog", action @ (Action::Input(_) | Action::Change(_))) => {
+                let (event, v) = match action {
+                    Action::Input(v) => (EventKind::from_wire("input"), v),
+                    Action::Change(v) => (EventKind::Change, v),
+                    _ => unreachable!(),
+                };
+                let hex = v.strip_prefix('#')?;
+                if !matches!(hex.len(), 6 | 8) || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    return None;
+                }
+                (event, vec![Prop::val("value", v)])
+            }
+            ("font-dialog", Action::Font(kind, family, size, weight, italic))
+                if size.is_finite()
+                    && (1.0..=512.0).contains(&size)
+                    && matches!(weight, 400 | 700)
+                    && (if enabled("modal") {
+                        kind == "select"
+                    } else {
+                        matches!(kind.as_str(), "input" | "change")
+                    }) =>
+            {
+                let has_part = |part| {
+                    !node.props.contains_key("parts")
+                        || text("parts").split_whitespace().any(|p| p == part)
+                };
+                let mut props = vec![Prop::val("family", family)];
+                if has_part("size") {
+                    props.push(Prop::val("size", size.to_string()));
+                }
+                if has_part("style") {
+                    props.push(Prop::val("weight", weight.to_string()));
+                    if italic {
+                        props.push(Prop::flag("italic"));
+                    }
+                    let style = match (weight, italic) {
+                        (700, true) => "Bold Italic",
+                        (700, false) => "Bold",
+                        (_, true) => "Italic",
+                        _ => "Regular",
+                    };
+                    props.push(Prop::val("style", style));
+                }
+                (EventKind::from_wire(kind), props)
+            }
+            ("file-view" | "file-browser", Action::Files(kind, paths, name)) => {
+                let valid =
+                    |s: &str| s.starts_with("byo-file://") && !s.chars().any(char::is_control);
+                let props = match kind.as_str() {
+                    "open" if valid(&paths) => vec![Prop::val("path", paths)],
+                    "navigate" if valid(&paths) => {
+                        vec![Prop::val("path", paths), Prop::val("name", name)]
+                    }
+                    "select"
+                        if (paths.is_empty() || paths.split('\n').all(valid))
+                            && (enabled("multiple") || !paths.contains('\n')) =>
+                    {
+                        vec![Prop::val("paths", paths)]
+                    }
+                    _ => return None,
+                };
+                (EventKind::from_wire(kind), props)
+            }
+            ("media-view", Action::Media(state, position, duration, error))
+                if position.is_finite()
+                    && position >= 0.
+                    && duration.is_finite()
+                    && duration >= 0. =>
+            {
+                let mut props = vec![Prop::val("position", position.to_string())];
+                if state == "position" && listens("position") {
+                    (EventKind::from_wire("position"), props)
+                } else if listens("state")
+                    && matches!(
+                        state.as_str(),
+                        "loading" | "playing" | "paused" | "ended" | "error"
+                    )
+                {
+                    if state == "error" {
+                        props.push(Prop::val("error", error));
+                    }
+                    props.push(Prop::val("state", state));
+                    props.push(Prop::val("duration", duration.to_string()));
+                    props.push(Prop::val("path", text("path")));
+                    (EventKind::from_wire("state"), props)
+                } else {
+                    return None;
+                }
+            }
             ("share", Action::Done) => (EventKind::from_wire("done"), vec![]),
             ("button", Action::Press) => (EventKind::Press, vec![]),
             ("menu-item", Action::Press) => (EventKind::from_wire("activate"), vec![]),
@@ -367,6 +565,9 @@ impl Runtime {
                     EventKind::Change,
                     vec![Prop::val("value", amount.to_string())],
                 )
+            }
+            ("text-field", Action::Input(_) | Action::Change(_)) if enabled("read-only") => {
+                return None;
             }
             ("slider" | "text-field", Action::Input(v)) => {
                 (EventKind::Input, vec![Prop::val("value", v)])

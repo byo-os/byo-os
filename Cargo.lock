@@ -4215,6 +4215,9 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-calculator",
+ "byo-character-map",
+ "byo-characters",
+ "byo-icons",
  "byo-runtime",
 ]
 

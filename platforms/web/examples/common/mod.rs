@@ -6,13 +6,12 @@ use std::cell::RefCell;
 
 thread_local! {
     static APP: RefCell<(App, Web)> = RefCell::default();
-    static INPUT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
 #[allow(dead_code)]
 pub fn initialize(make: impl FnOnce(&str) -> App) {
-    let input = INPUT.with_borrow_mut(std::mem::take);
-    APP.with_borrow_mut(|(app, _)| *app = make(std::str::from_utf8(&input).unwrap_or_default()));
+    let input = byo_web::take_input().unwrap_or_default();
+    APP.with_borrow_mut(|(app, _)| *app = make(&input));
 }
 
 pub fn start() {
@@ -35,20 +34,9 @@ fn dispatch(action: Option<(u32, Action)>) {
     }
 }
 
-// SAFETY: each example defines the two exports once. JS copies exactly
-// len bytes before calling control and discards the pointer immediately.
-#[unsafe(no_mangle)]
-pub extern "C" fn input_buffer(len: usize) -> *mut u8 {
-    INPUT.with_borrow_mut(|buf| {
-        buf.resize(len, 0);
-        buf.as_mut_ptr()
-    })
-}
-
 #[unsafe(no_mangle)]
 pub extern "C" fn control(key: u32, code: u32) {
-    let value = || INPUT.with_borrow_mut(|buf| String::from_utf8(std::mem::take(buf)).ok());
-    let Some(action) = byo_runtime::bridge::action(code, value) else {
+    let Some(action) = byo_runtime::bridge::action(code, byo_web::take_input) else {
         return;
     };
     dispatch(Some((key, action)));

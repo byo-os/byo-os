@@ -2,21 +2,25 @@
 
 Tally is a Rust counter running in WebAssembly. The browser renders semantic
 HTML and uses CSS flex layout. Build from the workspace root with Python 3.11 or newer
-and the repository's Rust toolchain.
+and the repository's Rust toolchain, Node.js and npm.
 
 ```sh
 rustup target add wasm32-unknown-unknown
+npm ci --prefix platforms/web
 python3 platforms/web/build.py
 python3 platforms/web/build.py calculator
 python3 platforms/web/build.py trails
 python3 platforms/web/build.py compact
 python3 platforms/web/build.py gallery
 python3 platforms/web/build.py filepad
+python3 platforms/web/build.py characters
 ```
 
 Open `target/trails.html`, `target/calculator.html` or `target/tally.html` in a browser that permits local scripts, or serve
-that file over HTTP. It contains the WASM, JavaScript and CSS and makes no
-network requests. The source HTML is a template.
+that file over HTTP. By default it contains the WASM, compiled TypeScript,
+core icons and CSS and needs no network connection. Each build runs the
+local TypeScript compiler with [strict checking](tsconfig.json) before
+bundling. Run `npm run typecheck --prefix platforms/web` to check just the host.
 
 The default web screen fills the viewport. Append `?screen=desktop` to the
 URL to use the compact preview. Press Reset after adding a step to try
@@ -31,10 +35,53 @@ See [navigation](../NAVIGATION.md) for the Trail guide and URL history.
 - [Web](src/lib.rs) applies each batch to a single-app runtime and sends
   changed records and removed IDs as JSON. A record contains the final props
   and ordered children. Interactive controls and dialogs receive numeric callback handles.
-- [The DOM host](dom.js) reads the batch synchronously from WASM memory,
+- [The DOM host](dom.ts) reads the batch synchronously from WASM memory,
   updates elements by ID and links their children. Clicks and keyboard
   activations call the control export. Rust checks the handle and
   dispatches the corresponding BYO event. The module entry point runs once per mount.
+
+The [host types](types.ts) describe the WASM exports, records and callback
+tuples. A press or edit runs synchronously through `control` and `byo.commit`.
+The host copies bytes before the next WASM call. Browser services start
+during the event, when a user gesture may still be required, and send
+their results on a later turn using action 40 and a one-use ticket.
+The current build runs on the UI thread. Long CPU work needs a Worker
+adapter. Rust [does not implement thread spawning on this target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html).
+
+## Icon directory
+
+The [icon service](icons.ts) resolves names as they appear. It shares
+[name lookup and tinting](../../services/icons/src/lib.rs), MIME types
+and theme aliases with the desktop. A small [licensed set](icons/LICENSE)
+covers the standalone controls and example apps. To serve the full Nudge
+sets locally, run these commands from the repository root after setup.
+
+```sh
+assets/nudge/fetch.sh
+python3 platforms/web/icons.py target/web-icons
+python3 platforms/web/build.py characters --icon-base ./web-icons
+python3 -m http.server 8000 --directory target --bind 127.0.0.1
+```
+
+Open [Character Map](http://127.0.0.1:8000/characters.html). The first step
+downloads the pinned upstream archives and can be skipped if Nudge is
+already installed in the checkout. The exporter resolves symlinks, shares
+identical images by hash and writes per-theme indexes and licenses. Use
+`python3 platforms/web/icons.py --refresh-core` when updating bundled icons.
+
+For a hosted deployment, publish the exported directory on a static
+host such as GitHub Pages. Pass its URL to `--icon-base` or set
+`data-icon-base` on the mount before startup. Cross-origin hosting requires
+CORS for the indexes and images. Relative paths resolve against the page.
+Use HTTP(S) for the directory. The bundle never downloads the archives.
+An app cannot supply a URL through an icon name or file path.
+
+The first lookup outside the core set loads the corresponding index,
+then only the requested images. Failed lookups advance to the next name,
+including explicit `emoji:` text, then to the object's child content.
+Paper uses monochrome symbols in the current text color and flat file
+icons. Other bundled palettes use Nudge. See [icon requests](SERVICES.md#icons)
+for the standalone protocol boundary.
 
 ## Controls and themes
 
@@ -83,7 +130,19 @@ Sharing falls back to copying text if Web Share is unavailable.
 `compact.html` retains the earlier [compact frontend](../../apps/calculator/src/portable.rs)
 used by the GTK and Qt examples. It exercises text fields, sliders and dialogs.
 
+## Character Map
+
+Open `target/characters.html`, search for `U+2192` or `snowman`, and
+choose Copy. Add a favorite and reload the page. This bundle links the
+[desktop controller](../../apps/character-map/src/lib.rs) and the
+[Unicode service](../../services/characters/src/embedded.rs) into WASM.
+The service expands its grid into ordinary BYO objects. The browser stores
+recent characters and favorites under the app ID when storage is available.
+
 ## Host coverage
+
+See [browser coverage](COVERAGE.md) for the supported operations, tests
+and remaining gaps for every daemon object used in the app inventory.
 
 The browser supports windows, dialogs, alerts, layers, views, text, buttons,
 text fields, switches, checkboxes, sliders, selects, segmented controls,
@@ -103,13 +162,16 @@ arbitrary desktop daemon requests remain outside the browser host.
 ## Checks
 
 ```sh
-cargo test -p byo-web -p byo-runtime --all-features
+npm run typecheck --prefix platforms/web
+cargo test -p byo-icons -p byo-web -p byo-runtime -p byo-character-map -p byo-characters --all-features
 node platforms/web/test.cjs
 node platforms/web/gallery.test.cjs
 node platforms/web/services.test.cjs
+node platforms/web/characters.test.cjs
+node platforms/web/icons.test.cjs
 ```
 
-The browser checks require all six generated HTML files, Node.js and Playwright with
+The browser checks require all seven generated HTML files, Node.js and Playwright with
 Chromium. Set `CHROMIUM` to use an installed browser. The test loads the
 HTML offline at phone and desktop widths and also exercises DOM moves,
 replacement and literal text handling.

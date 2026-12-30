@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmitOnError": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "types": [],
+    "module": "none",
+    "outFile": "../../target/web-host.js"
+  },
+  "files": ["types.ts", "theme.ts", "navigation.ts", "panels.ts", "pictures.ts", "services.ts", "icons.ts", "dom.ts", "start.ts"]
+}

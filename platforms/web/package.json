@@ -1,0 +1,11 @@
+{
+  "name": "byo-web",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "python3 build.py"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

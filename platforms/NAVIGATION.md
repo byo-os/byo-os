@@ -7,6 +7,7 @@ Run the [shared trail guide](../examples/trails/mod.rs) from the workspace root.
 ```sh
 cargo run -p byo-gtk --features gtk --example trails-gtk
 cargo run -p byo-qt --features qt --example trails-qt
+npm ci --prefix platforms/web
 python3 platforms/web/build.py trails
 ```
 

@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
+use byo_icons::{Tint, names_of};
 use byo_kit::icons::{self, Picture};
 use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, flag_if};
@@ -16,16 +17,11 @@ use byo_kit::props::{get, has};
 mod apps;
 mod list;
 mod tiles;
-mod tint;
 
 use apps::Apps;
-use tint::Tint;
 
 /// So many pictures stay in memory that nobody shows now.
 const SPARE: usize = 200;
-
-/// Names after that aren't looked for.
-const MOST_NAMES: usize = 16;
 
 const OBSERVED: [&str; 2] = ["appearance", apps::KIND];
 
@@ -106,12 +102,6 @@ fn color_of(class: &str) -> &str {
         .split_whitespace()
         .filter_map(|c| c.strip_prefix("text-"));
     colors.next_back().unwrap_or("fg")
-}
-
-/// The names without those that can't be right
-fn names_of(text: &str) -> Vec<String> {
-    let names = text.split_whitespace().take(MOST_NAMES);
-    names.map(str::to_owned).collect()
 }
 
 /// Those of apps and files look the same everywhere.

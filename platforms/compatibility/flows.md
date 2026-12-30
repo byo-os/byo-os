@@ -16,7 +16,7 @@ When adding tests, link the evidence from this table and distinguish simulated s
 | browser | Follow a link, then navigate Back | Browser navigation for external content. Cross-origin content may forbid embedding or inspection. |
 | calculator | Calculate, reuse history and toggle a bit | [Chromium checks](../web/test.cjs) exercise the embedded controller, with mock clipboard and sharing. |
 | camera | Capture a photo and export it | getUserMedia with explicit camera permission and canvas encoding. |
-| character-map | Search for a character and copy it | Bundled Unicode data and a user-initiated clipboard write. |
+| character-map | Search for a character and copy it | [Offline Chromium checks](../web/characters.test.cjs) exercise the embedded controller, Unicode search, mock clipboard and favorite persistence. |
 | chat | Read a conversation and send a test message | Authenticated messaging service with a test recipient. |
 | clipboard-history | Reuse an earlier copy | Keep app-local history with consent. System clipboard monitoring is outside a page's reach. |
 | color-meter | Sample a known color and copy its value | EyeDropper when supported, or sample an imported image. |

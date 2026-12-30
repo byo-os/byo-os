@@ -29,6 +29,7 @@ impl Services {
 
     pub fn project(
         &mut self,
+        runtime: &Runtime,
         commands: &[Command],
         nodes: &[Value],
         removed: &[String],
@@ -68,7 +69,18 @@ impl Services {
             // No shell, process or filesystem passthrough. Drop unknown payloads
             // before they cross the bridge and report unsupported to the caller.
             let fields: &[&str] = match (target, kind.as_str()) {
+                ("icons:all", "icons") => &["set"],
+                ("icons:all", "icon") => &["name"],
+                ("icons:all", "picture") => &["name", "size", "accent"],
                 ("apps:opener", "open") => &["url"],
+                (_, "save")
+                    if runtime
+                        .tree()
+                        .get(&target.to_owned())
+                        .is_some_and(|n| n.kind.as_type() == Some("annotation-view")) =>
+                {
+                    &["to", "data", "format"]
+                }
                 ("host:files", "read") => &["path", "encoding"],
                 ("host:files", "write") => &["path", "text", "base64"],
                 ("host:files", "release") => &["path"],
@@ -79,6 +91,11 @@ impl Services {
                 .filter_map(|prop| match prop {
                     Prop::Value { key, value } if fields.contains(&key.as_ref()) => {
                         Some((key.to_string(), Value::String(value.to_string())))
+                    }
+                    Prop::Boolean { key }
+                        if fields.contains(&key.as_ref()) && key.as_ref() == "accent" =>
+                    {
+                        Some(("accent".to_owned(), Value::Bool(true)))
                     }
                     _ => None,
                 })
@@ -113,9 +130,22 @@ impl Services {
             }
             Pending::Request(kind, seq) => {
                 if !take("error") {
-                    for key in ["text", "base64", "name", "type", "size", "app", "download"] {
+                    let keys: &[&str] = match kind.as_str() {
+                        "icons" => &["text", "count", "themes"],
+                        "icon" => &["name", "theme", "found", "file", "files", "same"],
+                        "picture" => &["type", "data", "width", "height"],
+                        "save" => &["path", "name", "download"],
+                        _ => &["text", "base64", "name", "type", "size", "app", "download"],
+                    };
+                    for key in keys {
                         take(key);
                     }
+                }
+                if kind.as_str() == "save"
+                    && fields.get("flattened") == Some(&Value::Bool(true))
+                    && !props.iter().any(|p| p.key() == "error")
+                {
+                    props.push(Prop::flag("flattened"));
                 }
                 Some(Command::Response {
                     kind,
@@ -163,6 +193,28 @@ mod tests {
         assert_eq!(seq, 9007199254740993);
         assert_eq!(props, [Prop::val("app", "browser")]);
         assert!(b.control(ticket(0), Action::Service("{}".into())).is_none());
+    }
+
+    #[test]
+    fn icon_requests_use_inline_data_and_keep_the_original_sequence() {
+        let mut b = Bridge::default();
+        let result = apply(
+            &mut b,
+            "?picture 19 icons:all name=sf:star size=24 accent path=secret",
+        );
+        let task = &result["services"][0];
+        assert_eq!(
+            task["props"],
+            serde_json::json!({"name":"sf:star","size":"24","accent":true})
+        );
+        let reply = Action::Service(r#"{"data":"abc","path":"ignored","seq":"88"}"#.into());
+        let Some(Command::Response { seq, props, .. }) =
+            b.control(task["ticket"].as_u64().unwrap() as u32, reply)
+        else {
+            panic!()
+        };
+        assert_eq!(seq, 19);
+        assert_eq!(props, [Prop::val("data", "abc")]);
     }
 
     #[test]

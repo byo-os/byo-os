@@ -60,7 +60,7 @@ body { margin:0; }
 [data-theme] :is(button,summary,select):hover { background-color:var(--control-hover); }
 [data-theme] button:enabled:active { box-shadow:var(--skin-button-pressed-shadow,none);
     border-radius:var(--skin-button-pressed-radius,var(--control-radius)); filter:brightness(.9); }
-[data-theme] :is(input[type=text],textarea,select) {
+[data-theme] :is([data-kind=text-field],textarea,select) {
     background-color:var(--skin-field-background,var(--field)); border:1px solid var(--skin-field-border,var(--line));
     padding:0 var(--field-padding); border-radius:var(--skin-field-radius,var(--control-radius));
     box-shadow:var(--skin-field-shadow,none); min-height:var(--control-size);
@@ -129,7 +129,7 @@ body { margin:0; }
 [data-theme] summary { list-style:none; align-content:center; }
 [data-theme] summary::-webkit-details-marker { display:none; }
 [data-theme] [data-kind=menu] > summary { font-size:0; padding:0; text-align:center; width:34px; }
-[data-theme] [data-kind=menu] > summary::after { content:"•••"; font:bold 15px system-ui; }
+[data-theme] [data-kind=menu] > summary > .byo-icon { font-size:18px; }
 [data-theme] [data-kind=menu] > div, [data-theme] [data-kind=popup]:popover-open {
     right:0; min-width:216px; background:var(--skin-menu-background,var(--raised)); z-index:10;
     color:var(--fg); border:1px solid var(--skin-menu-border,var(--line-faint));
@@ -140,8 +140,8 @@ body { margin:0; }
     background:none; border:0; padding:0 12px; font-weight:400; border-radius:var(--item-radius); box-shadow:none;
 }
 [data-theme] [data-kind=menu-item] > summary { font-weight:600; }
-[data-theme] [data-kind=menu-item] > summary::after { content:"›"; float:right; color:var(--fg-muted); }
-[data-theme] [data-kind=menu-item][open] > summary::after { transform:rotate(90deg); }
+[data-theme] [data-kind=menu-item] > summary > .byo-icon { float:right; color:var(--fg-muted); }
+[data-theme] [data-kind=menu-item][open] > summary > .byo-icon { transform:rotate(90deg); }
 [data-theme] [data-kind=menu-item] > div { padding-left:10px; }
 [data-theme] button[data-kind=menu-item]:enabled:hover,
 [data-theme] [data-kind=menu-item] > summary:hover { background:var(--selected); }

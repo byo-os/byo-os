@@ -328,8 +328,8 @@ mod tests {
         }
         assert!(items("what-ever", &Used::default()).is_empty());
         assert!(items("block-xyz", &Used::default()).is_empty());
-        let names = DATA.groups.iter().map(|(name, _)| *name);
-        assert_eq!(names.last(), Some("Flags"), "as many as in EMOJI");
+        let last = DATA.groups.last().map(|(name, _)| *name);
+        assert_eq!(last, Some("Flags"), "as many as in EMOJI");
         assert_eq!(DATA.groups.len(), EMOJI.len());
     }
 

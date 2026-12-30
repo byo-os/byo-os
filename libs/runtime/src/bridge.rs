@@ -60,6 +60,30 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
             let (button, field, checked) = serde_json::from_str(&value()?).ok()?;
             Some(Action::Answer(button, field, checked))
         }
+        20 => {
+            let (state, position, duration, error) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Media(state, position, duration, error))
+        }
+        21 => {
+            let (kind, paths, name) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Files(kind, paths, name))
+        }
+        22 => {
+            let (kind, family, size, weight, italic) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Font(kind, family, size, weight, italic))
+        }
+        23 => {
+            let (mime, w, h, error) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::ImageLoaded(mime, w, h, error))
+        }
+        24 => {
+            let (path, mime, w, h) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::ImagePicked(path, mime, w, h))
+        }
+        25 => {
+            let (data, undo, redo) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Marks(data, undo, redo))
+        }
         40 => value().map(Action::Service),
         _ => None,
     }
@@ -109,6 +133,22 @@ impl Bridge {
                     | "alert"
                     | "scroll-view"
                     | "list-view"
+                    | "grid-view"
+                    | "source-list"
+                    | "source-item"
+                    | "file-view"
+                    | "file-browser"
+                    | "media-view"
+                    | "share-bar"
+                    | "tabs"
+                    | "tab-view"
+                    | "tab"
+                    | "color-well"
+                    | "color-dialog"
+                    | "font-dialog"
+                    | "image-picker"
+                    | "print-dialog"
+                    | "annotation-view"
                     | "popup"
                     | "share"
                     | "app-window"
@@ -149,8 +189,11 @@ impl Bridge {
                 json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH, "edge":BACK_EDGE, "duration":SLIDE_MS, "reverse":props["first"]=="content",
                        "compact":panes(false), "wide":panes(true)})
             });
-            let options = matches!(kind, "select" | "segmented" | "radio-group")
-                .then(|| byo::controls::options(props["options"].as_str().unwrap_or_default()));
+            let options = matches!(
+                kind,
+                "select" | "segmented" | "radio-group" | "tabs" | "share-bar"
+            )
+            .then(|| byo::controls::options(props["options"].as_str().unwrap_or_default()));
             let needs_menu = options
                 .as_ref()
                 .is_some_and(|o| byo::controls::needs_menu(o));
@@ -216,8 +259,42 @@ impl Bridge {
             }
             _ => None,
         });
-        let services = self.services.project(commands, &nodes, &delta.removed);
-        json!({"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
+        let list_messages: Vec<_> = commands
+            .iter()
+            .filter_map(|cmd| {
+                let Command::Message {
+                    kind,
+                    target,
+                    props,
+                    ..
+                } = cmd
+                else {
+                    return None;
+                };
+                let key = match kind.as_str() {
+                    "select" => "selected",
+                    "reveal" => "index",
+                    _ => return None,
+                };
+                let node = self.runtime.tree().get(&target.to_string())?;
+                if !matches!(
+                    node.kind.as_type(),
+                    Some("source-list" | "list-view" | "grid-view")
+                ) {
+                    return None;
+                }
+                props.iter().find_map(|prop| match prop {
+                    byo::Prop::Value { key: k, value } if k == key => Some(
+                        json!({"id":target.as_ref(),"kind":kind.as_str(),"value":value.as_ref()}),
+                    ),
+                    _ => None,
+                })
+            })
+            .collect();
+        let services = self
+            .services
+            .project(&self.runtime, commands, &nodes, &delta.removed);
+        json!({"listMessages":list_messages,"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
             "checkpoint": record.then_some(self.serial)})
         .to_string()
     }
@@ -256,6 +333,122 @@ impl Bridge {
 mod tests {
     use super::*;
     use byo::{EventKind, parser::parse};
+
+    #[test]
+    fn browser_controls_validate_callbacks_against_live_props() {
+        let mut web = Bridge::default();
+        let batch = web.apply(
+            &parse(
+                r#"
+            +source-list places {
+                +source-item h index=0 heading collapsible
+                +source-item a index=1 disabled
+                +source-item b index=2 action=Eject
+            }
+            +grid-view grid count=20
+            +tab-view docs new { +tab fixed fixed +tab page }
+            +tabs sections options="a=A\nb=B" { ::a { +text title } ::b {} }
+            +color-well ink
+            +color-dialog colors
+            +share-bar parts selectable options="apps=3 blue Apps"
+            +media-view film path=movie events=state
+            +text-field name read-only
+            +file-browser files multiple
+            +file-view folder
+            +font-dialog fonts modal
+            +image-picker crop
+            +annotation-view marks
+            +print-dialog print
+            .select grid selected=3 .reveal grid index=4
+        "#,
+            )
+            .unwrap(),
+        );
+        let data: Value = serde_json::from_str(&batch).unwrap();
+        let node = |id: &str| {
+            data["nodes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|n| n["id"] == id)
+                .unwrap()
+        };
+        assert_eq!(node("sections")["children"][0], "/slot/sections/a");
+        assert_eq!(data["listMessages"][0]["value"], "3");
+        assert_eq!(data["listMessages"][1]["value"], "4");
+        assert_eq!(node("parts")["options"][0][0], "apps");
+        let mut call = |id: &str, code, value: &str| {
+            let handle = node(id)["handle"].as_u64().unwrap() as u32;
+            let event = web.control(handle, action(code, || Some(value.into()))?)?;
+            let Command::Event {
+                kind, id: target, ..
+            } = event
+            else {
+                panic!()
+            };
+            assert_eq!(target, id);
+            Some(kind.as_str().to_owned())
+        };
+        for (id, code, value, event) in [
+            (
+                "files",
+                21,
+                r#"["navigate","byo-file://token/notes","notes"]"#,
+                "navigate",
+            ),
+            (
+                "folder",
+                21,
+                r#"["open","byo-file://token/file",""]"#,
+                "open",
+            ),
+            ("fonts", 22, r#"["select","serif",13,400,false]"#, "select"),
+            ("marks", 23, r#"["image/png",40,52,""]"#, "load"),
+            (
+                "crop",
+                24,
+                r#"["byo-file://token/file","image/png",40,52]"#,
+                "select",
+            ),
+            ("marks", 25, r#"["+page _ number=1",false,true]"#, "change"),
+            ("print", 1, "", "close"),
+            ("places", 13, "2", "select"),
+            ("b", 0, "", "press"),
+            ("h", 3, "true", "change"),
+            ("grid", 12, "[0,19]", "range"),
+            ("grid", 14, "19", "open"),
+            ("docs", 0, "", "new"),
+            ("page", 1, "", "close"),
+            ("page", 0, "", "select"),
+            ("sections", 3, "b", "change"),
+            ("ink", 2, "#abc123ff", "input"),
+            ("colors", 1, "", "close"),
+            ("parts", 3, "apps", "change"),
+            ("film", 20, r#"["playing",1.0,5.5,""]"#, "state"),
+        ] {
+            assert_eq!(call(id, code, value).as_deref(), Some(event), "{id}");
+        }
+        for (id, code, value) in [
+            ("files", 21, r#"["open","/a/file",""]"#),
+            ("fonts", 22, r#"["change","serif",13,400,false]"#),
+            ("crop", 24, r#"["byo-file://token/file","image/png",0,52]"#),
+            ("marks", 23, r#"["text/plain",2,52,""]"#),
+            ("places", 13, "0"),
+            ("places", 13, "1"),
+            ("places", 13, "3"),
+            ("b", 3, "true"),
+            ("grid", 12, "[0,20]"),
+            ("fixed", 1, ""),
+            ("sections", 3, "c"),
+            ("parts", 3, "foreign"),
+            ("ink", 3, "#zz1234"),
+            ("film", 20, r#"["position",1,2,""]"#),
+            ("film", 20, r#"["playing",-1,2,""]"#),
+            ("name", 2, "forged"),
+        ] {
+            assert_eq!(call(id, code, value), None, "{id}");
+        }
+    }
 
     #[test]
     fn duplicate_urls_restore_distinct_entries_without_rewinding_private_navigation() {

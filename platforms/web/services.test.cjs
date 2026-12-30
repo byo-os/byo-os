@@ -8,13 +8,13 @@ async function broker(browser) {
     const page = await browser.newPage();
     await page.context().setOffline(true);
     await page.setContent("<main></main>");
-    await page.addScriptTag({content:readFileSync(path.join(__dirname,"services.js"),"utf8")});
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
     const answer = await page.evaluate(async () => {
         const root = document.querySelector("main");
         let resolve;
         const service = browserServices(root,(ticket,code,payload) => {
             if (code !== 40 || ticket !== 8) throw new Error("Wrong reply ticket");
-            resolve(JSON.parse(payload));
+            resolve(payload);
         });
         const ask = (kind,props,target = "host:files",id) => new Promise(done => {
             resolve = done;
@@ -56,6 +56,148 @@ async function broker(browser) {
         twice:{error:"no-such-file"},
         malformed:{error:"invalid-data"}, replay:{error:"no-such-file"},cancelled:{},
     });
+    await page.close();
+}
+
+async function folders(browser) {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(3000);
+    await page.context().setOffline(true);
+    await page.setContent("<main data-allow-files></main>");
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
+    await page.evaluate(async () => {
+        const root = document.querySelector("main");
+        let resolve;
+        window.events = [];
+        const send = (_,code,data) => code === 40 ? resolve(data) : events.push(data);
+        const service = browserServices(root,send);
+        const apply = renderer(root,send,null,service.preview);
+        window.ask = (kind,path) => new Promise(done => {
+            resolve = done;
+            service({services:[{ticket:1,kind,target:"host:files",props:{mode:"folder",path},id:kind==="file-dialog" ? "folder" : undefined}]});
+        });
+        const file = name => ({name,kind:"file",getFile:async()=>new File(["abc"],name)});
+        const folder = (name,entries) => ({kind:"directory",name,async *values(){yield* entries;}});
+        window.showDirectoryPicker = async () => folder("Top",[
+            file(".hidden"),file("skip.png"),folder("Notes",[file("1.txt"),file("2.txt")]),
+        ]);
+        window.topGrant = (await ask("file-dialog")).paths;
+        window.showGrid = () => apply({nodes:[{id:"grid",kind:"file-view",props:{path:topGrant,view:"grid","only-folders":true},
+            handle:2,parent:null,children:[]}],removed:["files"]});
+        apply({nodes:[{id:"files",kind:"file-browser",props:{path:topGrant,filter:"*.txt",multiple:true},
+            handle:1,parent:null,children:[]}],removed:[]});
+    });
+    const button = name => page.getByRole("button",{name,exact:true});
+    await button("Notes").waitFor();
+    assert.equal(await page.locator(".file-list button").count(),1);
+    await button("Notes").dblclick();
+    await button("1.txt").click();
+    await button("2.txt").click({modifiers:["ControlOrMeta"]});
+    const [a,b] = await page.evaluate(() => events.at(-1)[1].split("\n"));
+    assert.ok(a && b && a !== b);
+    await button("1.txt").press("Enter");
+    assert.deepEqual(await page.evaluate(() => events.at(-1)),["open",a,""]);
+    assert.equal(await page.evaluate(async p => (await ask("read",p)).text,a),"abc");
+    await button("Up").click();
+    await button("Notes").waitFor();
+    assert(await button("Up").isDisabled());
+    await page.evaluate(() => showGrid());
+    await button("Notes").waitFor();
+    assert.equal(await page.locator(".file-list[data-grid] button").count(),1);
+    await page.evaluate(() => ask("release",topGrant));
+    assert.equal(await page.locator(".file-list").count(),0);
+    assert.deepEqual(await page.evaluate(p => ask("read",p),b),{error:"no-such-file"});
+    await page.close();
+}
+
+async function previews(browser) {
+    const page = await browser.newPage();
+    await page.context().setOffline(true);
+    page.setDefaultTimeout(3000);
+    await page.setContent("<main data-allow-files></main>");
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
+    await page.evaluate(async () => {
+        const root = document.querySelector("main");
+        window.events = [];
+        let resolve;
+        const send = (ticket,code,data) => code === 40 ? resolve(data) : events.push(data ? data : [code]);
+        const service = browserServices(root,send);
+        window.apply = renderer(root,send,null,service.preview);
+        window.ask = (kind,props,target="host:files") => new Promise(done => {
+            resolve = done;
+            service({services:[{ticket:1,kind,props,target,id:kind==="file-dialog" ? "d" : undefined}]});
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = 7;
+        canvas.height = 7;
+        const png = await new Promise(done => canvas.toBlob(done));
+        // One second of unsigned 8-bit mono silence.
+        const wav = new Uint8Array(8044).fill(128);
+        const view = new DataView(wav.buffer);
+        for (const [i,s] of [[0,"RIFF"],[8,"WAVEfmt "],[36,"data"]]) wav.set(new TextEncoder().encode(s),i);
+        for (const [i,n] of [[4,8036],[16,16],[24,8000],[28,8000],[40,8000]]) view.setUint32(i,n,true);
+        for (const [i,n] of [[20,1],[22,1],[32,1],[34,8]]) view.setUint16(i,n,true);
+        const files = [new File([png],"image.png",{type:"image/png"}),
+            new File(["<b>literal</b>"],"name.txt",{type:"text/plain"}),
+            new File([wav],"silence.wav",{type:"audio/wav"})];
+        window.showOpenFilePicker = async () => files.map(file => ({name:file.name,getFile:async()=>file}));
+        window.paths = (await ask("file-dialog",{multiple:true})).paths.split("\n");
+        window.node = (kind,id,path,props={}) => ({kind,id,props:{path,...props},handle:1,parent:null,children:[]});
+        apply({removed:[],nodes:[
+            node("thumbnail","photo",paths[0]),node("file-preview","text",paths[1]),
+            node("media-view","sound",paths[2],{events:"state",controls:true,volume:"0.4"}),
+            node("file-preview","foreign","https://example.invalid/image.png"),
+        ]});
+    });
+    await page.waitForFunction(() => document.querySelector("img")?.naturalWidth === 7);
+    assert.equal(await page.locator("pre").textContent(),"<b>literal</b>");
+    assert.equal(await page.locator("[data-id=foreign] img").count(),0);
+    await page.waitForFunction(() => events.some(([state,,duration]) => state === "paused" && duration === 1));
+    assert.equal(await page.locator("audio").evaluate(el => el.volume),0.4);
+    await page.evaluate(() => apply({removed:[],nodes:[
+        node("media-view","sound",paths[2],{playing:true,events:"state",controls:true}),
+    ]}));
+    await page.waitForFunction(() => events.some(([state]) => state === "playing"));
+    await page.evaluate(() => apply({removed:[],nodes:[
+        node("image-picker","crop",paths[0],{width:"32",height:"32",format:"png"}),
+    ]}));
+    await page.getByRole("button",{name:"Choose"}).click();
+    await page.waitForFunction(() => events.some(e => e[1]==="image/png"));
+    const [cropped,type,width,height] = await page.evaluate(() => events.find(e => e[1]==="image/png"));
+    assert.deepEqual([type,width,height],["image/png",32,32]);
+    await page.evaluate(path => apply({removed:["crop"],nodes:[
+        node("annotation-view","marks",path,{tools:true}),
+    ]}),cropped);
+    await page.waitForFunction(() => events.some(([type]) => type==="image/png"));
+    const rect = await page.locator("canvas").boundingBox();
+    await page.mouse.move(rect.x+3,rect.y+3);
+    await page.mouse.down();
+    await page.mouse.move(rect.x+28,rect.y+28,{steps:5});
+    await page.mouse.up();
+    const data = await page.evaluate(() => events.find(e => e[1]===true)[0]);
+    assert.match(data,/\+pen _ at=/);
+    await page.getByText("Undo",{exact:true}).click();
+    assert.deepEqual(await page.evaluate(() => events.find(e => e[2]===true)),["+page _ number=1",false,true]);
+    await page.getByText("Redo",{exact:true}).click();
+    const saved = await page.evaluate(data => ask("save",{data},"marks"),data);
+    assert(saved.flattened);
+    await page.evaluate(path => apply({removed:["marks"],nodes:[
+        node("print-dialog","print",path),
+    ]}),saved.path);
+    await page.getByText("Print…",{exact:true}).waitFor();
+    const pixel = await page.frameLocator("iframe").locator("canvas").evaluate(canvas =>
+        canvas.getContext("2d").getImageData(15,15,1,1).data[3]);
+    assert.equal(pixel,255);
+    await page.evaluate(() => {
+        document.querySelector("iframe").contentWindow.print = () => { window.printed = true; };
+    });
+    await page.getByText("Print…",{exact:true}).click();
+    assert(await page.evaluate(() => window.printed));
+    await page.evaluate(() => apply({removed:["print"],nodes:[]}));
+    await page.evaluate(async () => {
+        for (const path of paths) await ask("release",{path});
+    });
+    assert.equal(await page.locator("img,pre,audio").count(),0);
     await page.close();
 }
 
@@ -117,6 +259,10 @@ async function fallback(browser) {
     try {
         await broker(browser);
         console.log("File capability checks passed");
+        await folders(browser);
+        console.log("Read-only folder checks passed");
+        await previews(browser);
+        console.log("Granted image, text and audio checks passed");
         await fallback(browser);
         console.log("Offline Filepad import, cancellation and download passed");
     } finally { await browser.close(); }

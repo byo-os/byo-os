@@ -8,6 +8,7 @@ state and action sequences.
 ```sh
 cargo run -p byo-gtk --features gtk --example gallery-gtk
 cargo run -p byo-qt --features qt --example gallery-qt
+npm ci --prefix platforms/web
 python3 platforms/web/build.py gallery
 cargo build -p byo-runtime --example gallery-desktop
 cargo test -p byo-runtime --example gallery-desktop

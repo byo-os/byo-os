@@ -851,54 +851,6 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 /// Folders with icons, and their size.
 pub type Folders = Vec<(PathBuf, u32)>;
 
-/// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 40] = [
-    ("org.byo.Agents", "applications-development"),
-    ("org.byo.AudioRecorder", "audio-input-microphone"),
-    ("org.byo.Camera", "camera-photo"),
-    ("org.byo.CharacterMap", "accessories-character-map"),
-    ("org.byo.Chat", "internet-chat"),
-    ("org.byo.Clipboard", "edit-paste"),
-    ("org.byo.ColorMeter", "applications-graphics"),
-    // Of the panel with colors
-    ("org.byo.ColorPicker", "applications-graphics"),
-    ("org.byo.ConfigEditor", "preferences-other"),
-    ("org.byo.Trackpad", "input-touchpad"),
-    ("org.byo.Contacts", "x-office-address-book"),
-    ("org.byo.Containers", "package-x-generic"),
-    ("org.byo.DeviceInfo", "computer"),
-    ("org.byo.Backups", "document-open-recent"),
-    ("org.byo.Devices", "computer-laptop"),
-    ("org.byo.Dictionary", "accessories-dictionary"),
-    ("org.byo.DiskUtility", "drive-harddisk"),
-    ("org.byo.Feedback", "tools-report-bug"),
-    ("org.byo.Mail", "internet-mail"),
-    ("org.byo.Maps", "applications-internet"),
-    ("org.byo.Minefield", "applications-games"),
-    ("org.byo.Mixer", "multimedia-volume-control"),
-    ("org.byo.Notes", "accessories-text-editor"),
-    ("org.byo.Paint", "applications-graphics"),
-    ("org.byo.Passwords", "dialog-password"),
-    ("org.byo.Photos", "multimedia-photo-manager"),
-    ("org.byo.Podcasts", "audio-headphones"),
-    ("org.byo.Reader", "application-epub+zip"),
-    ("org.byo.Reminders", "appointment-soon"),
-    ("org.byo.RemoteApps", "network-server"),
-    (
-        "org.byo.RemoteDesktop",
-        "preferences-desktop-remote-desktop",
-    ),
-    ("org.byo.Rules", "security-high"),
-    ("org.byo.Screenshot", "applets-screenshooter"),
-    ("org.byo.Solitaire", "applications-games"),
-    ("org.byo.Stocks", "x-office-spreadsheet"),
-    ("org.byo.Torrents", "folder-download"),
-    ("org.byo.Translate", "preferences-desktop-locale"),
-    ("org.byo.VideoEditor", "video-x-generic"),
-    ("org.byo.Viewer", "image-x-generic"),
-    ("org.byo.Weather", "weather-few-clouds"),
-];
-
 fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     static FOLDERS: OnceLock<Folders> = OnceLock::new();
     if name.is_empty() || name.contains('/') || name.starts_with('.') {
@@ -907,23 +859,17 @@ fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     let own = own.map(own_folders).unwrap_or_default();
     let shared = FOLDERS.get_or_init(shared_folders);
     let chosen: Vec<_> = chain().iter().map(|t| theme(t)).collect();
-    // The start of a name is the name of something more general.
-    let mut names = vec![name];
-    let base = name.trim_end_matches("-symbolic");
-    names.extend(base.match_indices('-').rev().map(|(i, _)| &base[..i]));
-    names.insert(1, base);
-    // Only if there is nothing with its own name
-    let usual = APPS.iter().filter(|(app, _)| *app == name);
-    names.extend(usual.map(|(_, icon)| *icon));
-    names.into_iter().find_map(|name| {
-        find_in(name, &own, size)
-            .or_else(|| chosen.iter().find_map(|t| find_in(name, t, size)))
-            .or_else(|| find_in(name, shared, size))
-            .or_else(|| {
-                let symbolic = format!("{name}-symbolic");
-                find_in(&symbolic, shared, size)
-            })
-    })
+    crate::same_icons::theme_names(name)
+        .into_iter()
+        .find_map(|name| {
+            find_in(name, &own, size)
+                .or_else(|| chosen.iter().find_map(|t| find_in(name, t, size)))
+                .or_else(|| find_in(name, shared, size))
+                .or_else(|| {
+                    let symbolic = format!("{name}-symbolic");
+                    find_in(&symbolic, shared, size)
+                })
+        })
 }
 
 fn find_in(name: &str, folders: &Folders, size: u32) -> Option<PathBuf> {
