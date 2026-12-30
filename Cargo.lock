@@ -4251,9 +4251,11 @@ dependencies = [
 name = "byo-win32"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "byo",
  "byo-calculator",
  "byo-runtime",
+ "windows",
  "windows-sys 0.61.2",
 ]
 

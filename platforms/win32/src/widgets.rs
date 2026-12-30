@@ -54,6 +54,7 @@ pub(super) fn measure(n: &Node, owner: HWND, font: HFONT, scale: f32) -> Size<f3
     let text = prop(n, "content");
     let label = prop(n, "label");
     let (width, height) = match kind(n) {
+        "text" if class(n, "wrap") => (0., font_size(n) * 4.6),
         "text" => (width_of(text) + 4., font_size(n) * 1.45),
         "menu-item" => (54., 34.),
         "button" if class(n, "flex-1") => (26., 32.),
@@ -68,6 +69,8 @@ pub(super) fn measure(n: &Node, owner: HWND, font: HFONT, scale: f32) -> Size<f3
 }
 enum Binding {
     Passive,
+    Back,
+    Rows,
     Press,
     Edit,
     Check,
@@ -108,6 +111,16 @@ pub(super) fn parts(n: &Node, tree: &ObjectTree) -> Vec<Spec> {
     let label = prop(n, "label");
     let value = prop(n, "value");
     let single = match kind(n) {
+        "list-view" => spec(
+            "LISTBOX",
+            WS_TABSTOP
+                | WS_VSCROLL
+                | WS_BORDER
+                | (LBS_NODATA | LBS_OWNERDRAWFIXED | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT) as u32,
+            "",
+            Binding::Rows,
+        ),
+        "navigation-view" if yes(n, "win-back") => button("← Back", 0, Binding::Back, false),
         "text" => {
             let alignment = if class(n, "text-right") {
                 SS_RIGHT
@@ -118,7 +131,13 @@ pub(super) fn parts(n: &Node, tree: &ObjectTree) -> Vec<Spec> {
             };
             spec(
                 "STATIC",
-                alignment | SS_CENTERIMAGE | SS_NOPREFIX | SS_ENDELLIPSIS,
+                alignment
+                    | SS_NOPREFIX
+                    | if class(n, "wrap") {
+                        0
+                    } else {
+                        SS_CENTERIMAGE | SS_ENDELLIPSIS
+                    },
                 prop(n, "content"),
                 Binding::Passive,
             )
@@ -232,11 +251,17 @@ pub(super) struct Widget {
 impl Drop for Widget {
     fn drop(&mut self) {
         unsafe {
+            if self.class == "LISTBOX" {
+                lists::remove(self.handle);
+            }
             DestroyWindow(self.handle);
         }
     }
 }
 impl Widget {
+    pub fn is_back(&self) -> bool {
+        matches!(self.binding, Binding::Back)
+    }
     pub fn new(owner: HWND, s: &Spec) -> Self {
         let handle = unsafe {
             CreateWindowExW(
@@ -274,6 +299,7 @@ impl Widget {
             let send = |msg, w, l| SendMessageW(h, msg, w, l);
             send(WM_SETFONT, font as usize, 1);
             match &s.binding {
+                Binding::Rows => {}
                 Binding::List(items) => {
                     if !matches!(&self.binding,Binding::List(old) if old==items) {
                         send(CB_RESETCONTENT, 0, 0);
@@ -344,6 +370,14 @@ impl Widget {
     pub fn action(&self, msg: u32, code: u32) -> Option<(Option<String>, Action)> {
         let h = self.handle;
         let action = match &self.binding {
+            Binding::Rows if matches!(code, LBN_SELCHANGE | LBN_DBLCLK) => {
+                let i = usize::try_from(unsafe { SendMessageW(h, LB_GETCURSEL, 0, 0) }).ok()?;
+                if code == LBN_DBLCLK {
+                    Action::Open(i)
+                } else {
+                    Action::Select(i)
+                }
+            }
             Binding::Edit if code == EN_CHANGE => Action::Input(caption(h)),
             Binding::Edit if code == 0 => Action::Enter(caption(h)),
             Binding::List(items) if code == CBN_SELCHANGE => {
@@ -385,6 +419,7 @@ impl Widget {
                 let (id, _) = items.get((chosen as usize).checked_sub(1)?)?;
                 return Some((Some(id.clone()), Action::Press));
             },
+            Binding::Back => Action::Back,
             Binding::Press => Action::Press,
             Binding::Check => {
                 Action::Change((unsafe { SendMessageW(h, BM_GETCHECK, 0, 0) } == 0).to_string())

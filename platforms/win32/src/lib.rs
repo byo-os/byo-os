@@ -22,6 +22,10 @@ use windows_sys::Win32::{
 };
 use windows_sys::core::w;
 
+mod files;
+mod layers;
+mod lists;
+mod navigation;
 mod widgets;
 use widgets::*;
 
@@ -62,6 +66,37 @@ struct Notice(HWND, u32, usize, isize);
 thread_local! {static QUEUE: RefCell<Option<Vec<Notice>>> = const {RefCell::new(None)};}
 unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: usize, lp: isize) -> isize {
     match msg {
+        WM_PAINT if layers::paint(hwnd) => 0,
+        WM_TIMER if layers::tick(hwnd, wp) => 0,
+        WM_NCDESTROY => unsafe {
+            layers::remove(hwnd);
+            DefWindowProcW(hwnd, msg, wp, lp)
+        },
+        WM_DRAWITEM if lp != 0 => unsafe {
+            let item = &*(lp as *const DRAWITEMSTRUCT);
+            if item.CtlType == ODT_LISTBOX {
+                lists::draw(item);
+                return 1;
+            }
+            DefWindowProcW(hwnd, msg, wp, lp)
+        },
+        WM_DPICHANGED => unsafe {
+            // Windows owns the suggested rectangle only during this callback.
+            if lp != 0 {
+                let r = *(lp as *const RECT);
+                SetWindowPos(
+                    hwnd,
+                    null_mut(),
+                    r.left,
+                    r.top,
+                    r.right - r.left,
+                    r.bottom - r.top,
+                    SWP_NOZORDER | SWP_NOACTIVATE,
+                );
+            }
+            PostMessageW(hwnd, WM_APP + WM_SIZE, 0, 0);
+            0
+        },
         // Sent messages may arrive inside GetMessage or a system sizing loop.
         // A posted notification always reaches the outer dispatch loop.
         WM_SIZE | WM_CLOSE => unsafe {
@@ -82,6 +117,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, wp: usize, lp: isize) 
 
 struct Host {
     runtime: Runtime,
+    files: files::Files,
     windows: HashMap<String, HWND>,
     widgets: HashMap<(String, usize), Widget>,
     fonts: HashMap<(i32, bool), HFONT>,
@@ -93,6 +129,7 @@ impl Host {
         Self {
             fullscreen,
             runtime: Runtime::default(),
+            files: files::Files::default(),
             windows: HashMap::new(),
             widgets: HashMap::new(),
             fonts: HashMap::new(),
@@ -117,14 +154,19 @@ impl Host {
             WS_OVERLAPPEDWINDOW
         };
         unsafe {
-            let scale = GetDpiForSystem() as f64 / 96.;
+            let dpi = if owner.is_null() {
+                GetDpiForSystem()
+            } else {
+                GetDpiForWindow(owner)
+            };
+            let scale = dpi as f64 / 96.;
             let mut rect = RECT {
                 left: 0,
                 top: 0,
                 right: (number(node, "width").unwrap_or(400.) * scale) as i32,
                 bottom: (number(node, "height").unwrap_or(400.) * scale) as i32,
             };
-            AdjustWindowRect(&mut rect, style, 0);
+            AdjustWindowRectExForDpi(&mut rect, style, 0, 0, dpi);
             let mut area = RECT {
                 left: 0,
                 top: 0,
@@ -206,7 +248,8 @@ impl Host {
                 width: (rect.right as f32 / scale - 2. * margin).max(1.),
                 height: (rect.bottom as f32 / scale - 2. * margin).max(1.),
             };
-            let tree = self.runtime.tree();
+            let layout_tree = navigation::project(self.runtime.tree(), size.width);
+            let tree = layout_tree.as_ref();
             let boxes = layout::compute(tree, &root.id, size, |node, _, _| {
                 let key = (
                     (font_size(node) * scale).round() as i32,
@@ -216,7 +259,8 @@ impl Host {
                 measure(node, hwnd, f, scale)
             })
             .expect("valid window layout");
-            let mut todo = vec![(root, margin, margin)];
+            let mut layers = Vec::new();
+            let mut todo = vec![(tree.get(&root.id).unwrap(), margin, margin)];
             while let Some((node, x, y)) = todo.pop() {
                 let b = &boxes[&node.id];
                 let mut x = x + b.location.x;
@@ -249,6 +293,14 @@ impl Host {
                     );
                 }
                 let px = |v: f32| (v * scale).round() as i32;
+                if matches!(kind(node), "view" | "layer")
+                    && let Some(layer) = layers::Layer::new(
+                        node,
+                        [px(x), px(y), px(b.size.width), px(b.size.height)],
+                    )
+                {
+                    layers.push(layer);
+                }
                 let specs = parts(node, tree);
                 let count = specs.len() as f32;
                 for (i, spec) in specs.into_iter().enumerate() {
@@ -256,12 +308,16 @@ impl Host {
                     live.insert(key.clone());
                     let start = x + b.size.width * i as f32 / count;
                     let end = x + b.size.width * (i + 1) as f32 / count;
-                    let bounds = [
+                    let mut bounds = [
                         px(start),
                         px(y),
                         px(end) - px(start),
                         px(y + b.size.height) - px(y),
                     ];
+                    if kind(node) == "navigation-view" {
+                        bounds[2] = px(100.);
+                        bounds[3] = px(32.);
+                    }
                     let mut size = font_size(node);
                     if spec.class == "BUTTON" && end - start < 46. {
                         size = size.min(12.);
@@ -278,8 +334,13 @@ impl Host {
                         .entry(key)
                         .or_insert_with(|| Widget::new(hwnd, &spec));
                     widget.refresh(node, spec, bounds, font);
+                    if kind(node) == "list-view" {
+                        let source = self.runtime.tree();
+                        lists::refresh(widget.handle, source, source.get(&node.id).unwrap(), scale);
+                    }
                 }
             }
+            layers::update(hwnd, layers);
         }
         self.widgets.retain(|key, _| live.contains(key));
         unsafe {
@@ -339,8 +400,7 @@ impl Host {
             (target.unwrap_or_else(|| id.clone()), action)
         };
         if let Some(event) = self.runtime.control(&id, action) {
-            self.runtime.apply(&update(event));
-            self.render();
+            self.apply(update(event), update);
         }
         !self.windows.is_empty()
     }
@@ -364,7 +424,7 @@ impl Drop for Host {
 
 fn register() {
     unsafe {
-        SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
+        SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         InitCommonControlsEx(&INITCOMMONCONTROLSEX {
             dwSize: size_of::<INITCOMMONCONTROLSEX>() as u32,
             dwICC: ICC_WIN95_CLASSES,
@@ -392,10 +452,21 @@ pub fn run(
     register();
     unsafe {
         let mut host = Host::new(fullscreen);
-        host.runtime.apply(&initial);
-        host.render();
+        host.apply(initial, &mut update);
         let mut message = MSG::default();
         while !host.windows.is_empty() && GetMessageW(&mut message, null_mut(), 0, 0) > 0 {
+            if message.message == lists::RANGE {
+                if let Some(((id, _), _)) = host
+                    .widgets
+                    .iter()
+                    .find(|(_, w)| w.handle == message.hwnd && w.class == "LISTBOX")
+                    && let Some(action) = lists::range(message.hwnd)
+                    && let Some(event) = host.runtime.control(id, action)
+                {
+                    host.apply(update(event), &mut update);
+                }
+                continue;
+            }
             if message.message == WM_APP + WM_SIZE || message.message == WM_APP + WM_CLOSE {
                 if !host.handle(
                     Notice(message.hwnd, message.message - WM_APP, 0, 0),
@@ -412,8 +483,25 @@ pub fn run(
             let combo = focused.is_some_and(|w| {
                 w.class == "COMBOBOX" && SendMessageW(w.handle, CB_GETDROPPEDSTATE, 0, 0) != 0
             });
+            if message.message == WM_SYSKEYDOWN
+                && key == VK_LEFT
+                && let Some(back) = host
+                    .widgets
+                    .values()
+                    .find(|w| w.owner == active && w.is_back())
+            {
+                SendMessageW(back.handle, BM_CLICK, 0, 0);
+                message.message = WM_NULL;
+            }
             let enter = message.message == WM_KEYDOWN && key == VK_RETURN;
-            if enter && focused.is_some_and(|w| w.class == "EDIT") {
+            if enter && focused.is_some_and(|w| w.class == "LISTBOX") {
+                SendMessageW(
+                    active,
+                    WM_COMMAND,
+                    (LBN_DBLCLK as usize) << 16,
+                    message.hwnd as isize,
+                );
+            } else if enter && focused.is_some_and(|w| w.class == "EDIT") {
                 SendMessageW(active, WM_COMMAND, 0, message.hwnd as isize);
             } else if enter && focused.is_some_and(|w| w.class == "BUTTON") {
                 SendMessageW(message.hwnd, BM_CLICK, 0, 0);
@@ -441,3 +529,9 @@ pub fn run(
 mod gallery;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod lines;
+#[cfg(test)]
+#[path = "../../../examples/trails/mod.rs"]
+mod trails;
