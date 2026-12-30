@@ -305,3 +305,54 @@ fn validate_options_ranges_and_event_targets() {
             .is_none()
     );
 }
+
+#[test]
+fn portable_form_and_scroll_events_are_validated() {
+    use byo_runtime::Action;
+    let mut host = Runtime::default();
+    host.apply(&parse(r#"+radio-group ink options="a=One\nb=Two" +stepper copies min=1 max=5 +switch duplex +scroll-view page events=scroll"#).unwrap());
+    for (id, valid, invalid) in [
+        ("ink", "a", "One"),
+        ("copies", "5", "6"),
+        ("copies", "2", "NaN"),
+        ("duplex", "false", "off"),
+    ] {
+        assert!(host.control(id, Action::Change(valid.into())).is_some());
+        assert!(host.control(id, Action::Change(invalid.into())).is_none());
+    }
+    assert!(host.control("page", Action::Scroll(0, 50)).is_some());
+    assert!(
+        host.control("page", Action::Resize(20, 20, 20, 100))
+            .is_none()
+    );
+    host.apply(&parse("@scroll-view page ~events").unwrap());
+    assert!(
+        host.control("page", Action::Resize(20, 20, 20, 100))
+            .is_some()
+    );
+}
+
+#[test]
+fn alert_defaults_and_answers_follow_the_declared_actions() {
+    use byo_runtime::{Action, controls};
+    let ask = controls::alert("delete=Delete\nkeep=Keep", "delete", "", "keep");
+    assert_eq!((ask.primary, ask.escape), ("keep", "keep"));
+    let mut host = Runtime::default();
+    host.apply(&parse(r#"+alert save field="" required check="Keep a copy""#).unwrap());
+    let answer = |button: &str, field: &str| Action::Answer(button.into(), field.into(), true);
+    assert!(host.control("save", answer("remove", "a")).is_none());
+    assert!(host.control("save", answer("ok", "  ")).is_none());
+    let Some(Command::Event { kind, props, .. }) = host.control("save", answer("ok", "name"))
+    else {
+        panic!("missing answer")
+    };
+    assert_eq!(kind, EventKind::Press);
+    assert_eq!(
+        props,
+        vec![
+            Prop::val("button", "ok"),
+            Prop::val("text", "name"),
+            Prop::flag("checked")
+        ]
+    );
+}

@@ -21,6 +21,7 @@ fn text<'a>(obj: &'a ObjectState, key: &str) -> &'a str {
     }
 }
 
+mod choices;
 mod navigation;
 
 struct Host {
@@ -94,6 +95,7 @@ impl Host {
                 drop(state);
                 Host::apply(&host, &app, &commands, web);
             };
+            let choice = emit.clone();
             let make = || -> Widget {
                 match kind {
                     "text" => Label::new(None).upcast(),
@@ -110,6 +112,46 @@ impl Host {
                         });
                         field.upcast()
                     }
+                    "select" => {
+                        let picker = gtk4::DropDown::from_strings(&[]);
+                        let target = id.clone();
+                        let weak = Rc::downgrade(host);
+                        picker.connect_selected_notify(move |dropdown| {
+                            let Some(host) = weak.upgrade() else { return };
+                            let value = {
+                                let Ok(state) = host.try_borrow() else { return };
+                                let Some(node) = state.runtime.tree().get(&target) else {
+                                    return;
+                                };
+                                byo_runtime::controls::options(text(node, "options"))
+                                    .get(dropdown.selected() as usize)
+                                    .map(|(value, _)| value.to_string())
+                            };
+                            if let Some(value) = value {
+                                emit(Action::Change(value));
+                            }
+                        });
+                        picker.upcast()
+                    }
+                    "switch" => {
+                        let row = Row::new(Orientation::Horizontal, 8);
+                        let switch = gtk4::Switch::new();
+                        switch.set_valign(gtk4::Align::Center);
+                        switch.connect_active_notify(move |s| {
+                            emit(Action::Change(s.is_active().to_string()))
+                        });
+                        row.append(&switch);
+                        row.append(&Label::new(None));
+                        row.upcast()
+                    }
+                    "stepper" => {
+                        let spin = gtk4::SpinButton::with_range(0., 100., 1.);
+                        spin.connect_value_changed(move |spin| {
+                            emit(Action::Change(spin.value().to_string()))
+                        });
+                        spin.upcast()
+                    }
+                    "progress-bar" => gtk4::ProgressBar::new().upcast(),
                     "checkbox" => {
                         let check = CheckButton::new();
                         check.connect_toggled(move |c| {
@@ -120,7 +162,16 @@ impl Host {
                     "slider" => {
                         let scale = Scale::with_range(Orientation::Horizontal, 0., 100., 1.);
                         scale.connect_value_changed(move |s| {
-                            let value = s.value().to_string();
+                            let adjustment = s.adjustment();
+                            let step = adjustment.step_increment();
+                            let min = adjustment.lower();
+                            let value = (min + ((s.value() - min) / step).round() * step)
+                                .clamp(min, adjustment.upper());
+                            if value != s.value() {
+                                s.set_value(value);
+                                return;
+                            }
+                            let value = value.to_string();
                             emit(Action::Input(value.clone()));
                             emit(Action::Change(value));
                         });
@@ -174,6 +225,9 @@ impl Host {
             };
             let widget = state.widgets.entry(id.clone()).or_insert_with(make);
             style(widget, obj);
+            if matches!(kind, "radio-group" | "segmented") {
+                choices::update(widget.downcast_ref::<Row>().unwrap(), obj, choice);
+            }
         }
         // Parents may arrive after their children in a batch.
         for id in &changes.changed {
@@ -267,7 +321,71 @@ fn style(widget: &Widget, obj: &ObjectState) {
     widget.set_sensitive(!obj.props.contains_key("disabled"));
     widget.set_hexpand(has("flex-1") || has("w-full") || obj.props.contains_key("flexible"));
     widget.set_vexpand(has("flex-1") || has("h-full"));
-    if let Some(entry) = widget.downcast_ref::<Entry>() {
+    let number = |key, fallback| {
+        text(obj, key)
+            .parse::<f64>()
+            .ok()
+            .filter(|n| n.is_finite())
+            .unwrap_or(fallback)
+    };
+    if let Some(picker) = widget.downcast_ref::<gtk4::DropDown>() {
+        let options = byo_runtime::controls::options(text(obj, "options"));
+        let labels = options.iter().map(|(_, label)| *label).collect::<Vec<_>>();
+        let unchanged = picker
+            .model()
+            .and_then(|m| m.downcast::<gtk4::StringList>().ok())
+            .is_some_and(|model| {
+                model.n_items() as usize == labels.len()
+                    && labels
+                        .iter()
+                        .enumerate()
+                        .all(|(i, l)| model.string(i as u32).as_deref() == Some(*l))
+            });
+        if !unchanged {
+            picker.set_model(Some(&gtk4::StringList::new(&labels)));
+        }
+        picker.set_selected(
+            options
+                .iter()
+                .position(|(value, _)| *value == text(obj, "value"))
+                .map_or(gtk4::INVALID_LIST_POSITION, |n| n as u32),
+        );
+        picker.set_tooltip_text(Some(text(obj, "label")));
+    } else if let Some(spin) = widget.downcast_ref::<gtk4::SpinButton>() {
+        let min = number("min", 0.);
+        let step = number("step", 1.).max(f64::EPSILON);
+        let digits = |key| {
+            text(obj, key)
+                .split_once('.')
+                .map_or(0, |(_, s)| s.len() as u32)
+        };
+        spin.set_digits(digits("step").max(digits("min")).min(6));
+        spin.set_range(min, number("max", 100.).max(min));
+        spin.set_increments(step, step * 10.);
+        spin.set_value(number("value", min));
+        spin.set_tooltip_text(Some(text(obj, "label")));
+    } else if let Some(progress) = widget.downcast_ref::<gtk4::ProgressBar>() {
+        if obj.props.contains_key("value") {
+            let max = number("max", 1.).max(f64::EPSILON);
+            progress.set_fraction((number("value", 0.) / max).clamp(0., 1.));
+        } else {
+            progress.pulse();
+        }
+        progress.set_show_text(!text(obj, "label").is_empty());
+        progress.set_text(Some(text(obj, "label")));
+    } else if obj.kind.as_type() == Some("switch") {
+        let switch = widget
+            .first_child()
+            .unwrap()
+            .downcast::<gtk4::Switch>()
+            .unwrap();
+        let label = widget.last_child().unwrap().downcast::<Label>().unwrap();
+        label.set_label(text(obj, "label"));
+        switch.set_active(
+            obj.props.contains_key("checked") && !matches!(text(obj, "checked"), "false" | "0"),
+        );
+        switch.update_property(&[gtk4::accessible::Property::Label(text(obj, "label"))]);
+    } else if let Some(entry) = widget.downcast_ref::<Entry>() {
         entry.set_placeholder_text(Some(text(obj, "placeholder")));
         let v = text(obj, "value");
         if entry.text() != v {
@@ -279,13 +397,6 @@ fn style(widget: &Widget, obj: &ObjectState) {
             obj.props.contains_key("checked") && !matches!(text(obj, "checked"), "false" | "0"),
         );
     } else if let Some(scale) = widget.downcast_ref::<Scale>() {
-        let number = |key, fallback| {
-            text(obj, key)
-                .parse::<f64>()
-                .ok()
-                .filter(|v| v.is_finite())
-                .unwrap_or(fallback)
-        };
         let min = number("min", 0.);
         let max = number("max", 100.).max(min);
         let step = number("step", 1.).max(f64::EPSILON);
@@ -350,6 +461,7 @@ fn style(widget: &Widget, obj: &ObjectState) {
         for class in classes.split_whitespace() {
             match class {
                 "font-bold" => attrs.insert(AttrInt::new_weight(Weight::Bold)),
+                "text-xs" => attrs.insert(AttrFloat::new_scale(0.82)),
                 "text-xl" => attrs.insert(AttrFloat::new_scale(1.25)),
                 "text-3xl" => attrs.insert(AttrFloat::new_scale(2.0)),
                 "text-8xl" => attrs.insert(AttrFloat::new_scale(6.0)),

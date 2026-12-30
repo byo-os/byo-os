@@ -33,6 +33,14 @@ Item {
         if (result) apply(JSON.parse(result))
     }
 
+    function options(raw) {
+        return (raw || "").split("\n").filter(line => line.length).map(line => {
+            const at = line.indexOf("=")
+            return at < 0 ? {value:line, label:line} :
+                {value:line.slice(0, at), label:line.slice(at + 1)}
+        })
+    }
+
     Component { id: frame; GridLayout {} }
     Component {
         id: window
@@ -93,6 +101,79 @@ Item {
             onMoved: host.send(this, 2, value)
             onPressedChanged: if (!pressed) host.send(this, 3, value)
         }
+    }
+    Component {
+        id: toggle
+        Switch { onClicked: host.send(this, 3, checked) }
+    }
+    Component {
+        id: picker
+        ComboBox {
+            property string raw: ""
+            textRole: "label"
+            valueRole: "value"
+            model: host.options(raw)
+            onActivated: host.send(this, 3, currentValue)
+        }
+    }
+    Component {
+        id: choices
+        GridLayout {
+            id: group
+            property string raw: ""
+            property string value: ""
+            property bool radio: false
+            columnSpacing: radio ? 12 : 0
+            Repeater {
+                model: host.options(group.raw)
+                Loader {
+                    id: choice
+                    required property var modelData
+                    Layout.fillWidth: !group.radio
+                    Layout.preferredWidth: group.radio ? -1 : 1
+                    sourceComponent: group.radio ? radioOption : segment
+                    Component {
+                        id: radioOption
+                        RadioButton {
+                            text: choice.modelData.label
+                            autoExclusive: false
+                            checked: group.value === choice.modelData.value
+                            onClicked: {
+                                checked = Qt.binding(() => group.value === choice.modelData.value)
+                                host.send(group, 3, choice.modelData.value)
+                            }
+                        }
+                    }
+                    Component {
+                        id: segment
+                        Button {
+                            text: choice.modelData.label
+                            checked: group.value === choice.modelData.value
+                            highlighted: checked
+                            onClicked: host.send(group, 3, choice.modelData.value)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Component {
+        id: stepper
+        SpinBox {
+            // Qt's SpinBox is integer based. Scale its model for fractional steps.
+            property int factor: 1
+            property int digits: 0
+            property string unit: ""
+            editable: true
+            textFromValue: (n, locale) => Number(n / factor).toLocaleString(locale, "f", digits) + unit
+            valueFromText: (text, locale) => Math.round(Number.fromLocaleString(locale,
+                unit && text.endsWith(unit) ? text.slice(0, -unit.length) : text) * factor)
+            onValueModified: host.send(this, 3, value / factor)
+        }
+    }
+    Component {
+        id: progress
+        ProgressBar {}
     }
     Component {
         id: navigator
@@ -201,6 +282,11 @@ Item {
         case "text": return label
         case "text-field": return field
         case "checkbox": return check
+        case "switch": return toggle
+        case "select": return picker
+        case "radio-group": case "segmented": return choices
+        case "stepper": return stepper
+        case "progress-bar": return progress
         case "slider": return range
         default: return frame
         }
@@ -254,7 +340,7 @@ Item {
             item.verticalAlignment = Text.AlignVCenter
             item.font.bold = has(p,"font-bold")
             item.font.pixelSize = Number(p["font-size"]) ||
-                (has(p,"text-8xl") ? 96 : has(p,"text-3xl") ? 30 : has(p,"text-xl") ? 20 : 15)
+                (has(p,"text-8xl") ? 96 : has(p,"text-3xl") ? 30 : has(p,"text-xl") ? 20 : has(p,"text-xs") ? 12 : 15)
             break
         case "button":
             item.highlighted = flag(p.primary) || flag(p.selected)
@@ -263,6 +349,42 @@ Item {
             break
         case "menu": item.text = (p.label || "Menu") + "  ▾"; break
         case "menu-item": item.text = p.label || ""; break
+        case "switch":
+            item.text = p.label || ""
+            item.checked = flag(p.checked)
+            break
+        case "select":
+            item.Accessible.name = p.label || node.id
+            item.raw = p.options || ""
+            item.currentIndex = item.model.findIndex(option => option.value === p.value)
+            if (item.currentIndex < 0) item.displayText = p.placeholder || ""
+            else item.displayText = Qt.binding(() => item.currentText)
+            break
+        case "segmented": case "radio-group":
+            item.Accessible.name = p.label || node.id
+            item.radio = kind === "radio-group"
+            item.raw = p.options || ""
+            item.value = p.value || ""
+            item.columns = item.radio && !flag(p.inline) ? 1 : Math.max(1, options(item.raw).length)
+            break
+        case "stepper": {
+            item.Accessible.name = p.label || node.id
+            const decimals = value => ((value || "").split(".")[1] || "").length
+            item.digits = Math.min(6, Math.max(decimals(p.step),decimals(p.min)))
+            item.factor = 10 ** item.digits
+            item.unit = p.unit || ""
+            item.from = Math.round(Number(p.min || 0) * item.factor)
+            item.to = Math.round(Number(p.max || 100) * item.factor)
+            item.stepSize = Math.max(1, Math.round(Number(p.step || 1) * item.factor))
+            item.value = p.value === undefined ? item.from : Math.round(Number(p.value) * item.factor)
+            break
+        }
+        case "progress-bar":
+            item.Accessible.name = p.label || p.detail || node.id
+            item.to = Number(p.max || 1)
+            item.indeterminate = p.value === undefined
+            item.value = Number(p.value || 0)
+            break
         case "checkbox":
             item.text = p.label || ""
             item.checkState = p.checked === "mixed" ? Qt.PartiallyChecked :

@@ -63,7 +63,8 @@ the per-display setting.
 
 ### Standalone apps
 
-Tally, Calculator and [Trail Guide](platforms/NAVIGATION.md) run on
+Tally, Calculator, [Trail Guide](platforms/NAVIGATION.md) and the
+[control gallery](examples/gallery) run on
 [GTK4](platforms/gtk), [Qt Quick](platforms/qt) and in a [browser](platforms/web)
 without starting the desktop. Follow the linked toolkit setup first.
 Each command below builds an independent download under `target/`.
@@ -72,12 +73,19 @@ Each command below builds an independent download under `target/`.
 python3 platforms/bundle.py gtk
 python3 platforms/bundle.py qt
 python3 platforms/web/build.py trails
+python3 platforms/web/build.py gallery
+python3 platforms/web/build.py filepad
 ```
 
-The native Linux archives include the [runtime](libs/runtime), three
+The native Linux archives include the [runtime](libs/runtime), four
 executables, toolkit instructions and checksums. They dynamically link to
 the system toolkit. The HTML file includes its own WebAssembly and works
 offline. To embed an app in another UI toolkit, see the [C interface](platforms/native).
+
+The gallery compares the same print settings on all three hosts and the
+BYO desktop. [Filepad](platforms/web/SERVICES.md) exercises browser file
+access. See the [app inventory](platforms/compatibility) for the workflows
+and platform dependencies being tracked.
 
 ### On a Mac
 

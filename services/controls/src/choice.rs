@@ -9,19 +9,7 @@ use super::{Em, Form, class, text};
 use crate::expand::{control_height, control_text};
 use crate::phone;
 
-/// How much space there surely is next to each other on a phone
-const SPACE: f64 = 340.0;
-
-/// About how wide a letter is, and what is around the label of an option
-const LETTER: f64 = 8.2;
-const AROUND: f64 = 24.0;
-
-/// Whether options are too wide, which has to be known before anyone has measured them. Otherwise, one would
-/// see them become a menu.
-fn is_too_wide(options: &[(&str, &str)]) -> bool {
-    let width = |(_, label): &(&str, &str)| label.chars().count() as f64 * LETTER + AROUND;
-    options.iter().map(width).sum::<f64>() > SPACE
-}
+use byo::controls::needs_menu as is_too_wide;
 
 impl Form {
     pub(super) fn wants_menu(&self) -> bool {

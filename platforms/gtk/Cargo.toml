@@ -26,3 +26,7 @@ required-features = ["gtk"]
 [[example]]
 name = "trails-gtk"
 required-features = ["gtk"]
+
+[[example]]
+name = "gallery-gtk"
+required-features = ["gtk"]

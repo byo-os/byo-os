@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control gallery · BYO/OS</title>
+<style>
+/* DOM_CSS */
+</style>
+<main aria-label="Control gallery" data-theme="standard" data-theme-picker data-screen="web"></main>
+<script type="module">
+/* DOM_JS */
+const bytes = Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0));
+await mount(document.querySelector("main"), bytes);
+</script>
+</html>

@@ -131,45 +131,36 @@ impl Alert {
         }
     }
 
-    /// As the app says them
+    fn actions(&self) -> byo::controls::Alert<'_> {
+        byo::controls::alert(
+            self.get("buttons"),
+            self.get("danger"),
+            self.get("default"),
+            self.cancel(),
+        )
+    }
+
     fn buttons(&self) -> Vec<Button> {
-        let mut lines: Vec<&str> = self.get("buttons").lines().collect();
-        lines.retain(|l| !l.is_empty());
-        if lines.is_empty() {
-            lines.push("ok=OK");
-        }
         let dangers: Vec<&str> = self.get("danger").split_whitespace().collect();
-        let buttons = lines.into_iter().enumerate().map(|(number, line)| {
-            let (name, label) = line.split_once('=').unwrap_or((line, line));
-            Button {
+        self.actions()
+            .buttons
+            .into_iter()
+            .enumerate()
+            .map(|(number, (name, label))| Button {
                 number,
                 name: name.to_owned(),
                 label: label.to_owned(),
                 is_danger: dangers.contains(&name),
-            }
-        });
-        buttons.collect()
+            })
+            .collect()
     }
 
-    /// The button that Enter means. It is only a dangerous one if the app says so.
     fn main(&self) -> String {
-        let buttons = self.buttons();
-        let is_there = |name: &str| buttons.iter().any(|b| b.name == name);
-        let said = self.get("default");
-        if is_there(said) {
-            return said.to_owned();
-        }
-        let is_usual = |b: &&Button| !b.is_danger && b.name != self.cancel();
-        let usual = buttons.iter().find(is_usual).map(|b| b.name.clone());
-        usual.unwrap_or_else(|| self.way_out())
+        self.actions().primary.to_owned()
     }
 
-    /// What Escape means. If there is only one button, it is that.
     fn way_out(&self) -> String {
-        match &self.buttons()[..] {
-            [only] => only.name.clone(),
-            _ => self.cancel().to_owned(),
-        }
+        self.actions().escape.to_owned()
     }
 
     /// Whether it can be closed without an answer, such as by pulling it down on a phone. That is the same as “Cancel”,

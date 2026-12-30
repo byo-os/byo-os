@@ -3,6 +3,7 @@ function renderer(root, send, decide) {
     const elements = new Map();
     const layouts = new Map();
     function dispose(el) {
+        el?.scrollObserver?.disconnect();
         layouts.get(el)?.dispose();
         layouts.delete(el);
         if (el) { observer.unobserve(el); resize.unobserve(el); }
@@ -13,7 +14,7 @@ function renderer(root, send, decide) {
     const tags = new Map([
         ["select", "select"], ["app-window", "section"], ["text", "span"], ["button", "button"],
         ["menu", "details"], ["menu-item", "button"], ["toolbar", "div"],
-        ["text-field", "input"], ["slider", "input"], ["checkbox", "label"],
+        ["text-field", "input"], ["slider", "input"], ["checkbox", "label"], ["switch","label"],
         ["view", "div"], ["layer", "div"],
     ]);
 
@@ -42,33 +43,110 @@ function renderer(root, send, decide) {
         }
     }
 
+    let groups = 0;
     function choices(el, node, disabled) {
         const {props,handle,kind} = node;
-        const select = kind === "select";
+        const select = el.localName === "select";
+        const radio = kind === "radio-group";
+        const options = node.options || [];
+        const value = props.value ?? el.localChoice ?? props["default-value"] ??
+            (kind === "segmented" ? options[0]?.[0] : "");
+        const choose = next => {
+            if (props.value === undefined) el.localChoice = next;
+            choices(el,node,disabled);
+            send(handle,3,next);
+        };
         el.setAttribute("aria-label", props.label || node.id);
-        if (el.dataset.options !== props.options) {
-            el.dataset.options = props.options;
+        const signature = JSON.stringify([options,props.placeholder]);
+        if (el.optionSignature !== signature) {
+            el.optionSignature = signature;
             el.replaceChildren();
-            for (const line of (props.options || "").split("\n")) {
-                const split = line.indexOf("=");
-                const option = document.createElement(select ? "option" : "button");
-                option.value = split < 0 ? line : line.slice(0,split);
-                option.textContent = line.slice(split + 1);
-                el.append(option);
+            const group = "byo-radio-" + (++groups);
+            if (select && props.placeholder) {
+                const placeholder = new Option(props.placeholder,"");
+                placeholder.disabled = true;
+                el.add(placeholder);
+            }
+            for (const [key,label] of options) {
+                if (radio) {
+                    const row = document.createElement("label");
+                    const input = document.createElement("input");
+                    input.type = "radio";
+                    input.name = group;
+                    input.value = key;
+                    row.append(input,label);
+                    el.append(row);
+                } else {
+                    const option = document.createElement(select ? "option" : "button");
+                    option.value = key;
+                    option.textContent = label;
+                    el.append(option);
+                }
             }
         }
         if (select) {
             el.disabled = disabled;
-            el.value = props.value;
-            el.onchange = () => send(handle, 3, el.value);
+            el.value = value;
+            el.onchange = () => choose(el.value);
+        } else if (radio) {
+            el.setAttribute("role","radiogroup");
+            el.toggleAttribute("data-inline",!!props.inline);
+            for (const input of el.querySelectorAll("input")) {
+                input.disabled = disabled;
+                input.checked = input.value === value;
+                input.onchange = () => choose(input.value);
+            }
         } else {
             el.setAttribute("role","group");
             for (const option of el.children) {
                 option.disabled = disabled;
-                option.setAttribute("aria-pressed", String(option.value === props.value));
-                option.onclick = () => send(handle, 3, option.value);
+                option.setAttribute("aria-pressed", String(option.value === value));
+                option.onclick = () => choose(option.value);
             }
         }
+    }
+
+    function stepper(el, node, disabled) {
+        const {props,handle,id} = node;
+        const name = props.label || id;
+        if (!el.firstChild) {
+            const minus = document.createElement("button");
+            const plus = document.createElement("button");
+            minus.textContent = "−";
+            plus.textContent = "+";
+            el.append(minus,document.createElement("output"),plus);
+        }
+        const [minus, output, plus] = el.children;
+        const min = Number(props.min ?? -Number.MAX_VALUE);
+        const max = Math.max(min, Number(props.max ?? Number.MAX_VALUE));
+        const value = Number(props.value ?? el.localChoice ?? props["default-value"] ?? props.min ?? 0);
+        const increment = Number(props.step) > 0 ? Number(props.step) : 1;
+        output.textContent = value + (props.unit || "");
+        output.hidden = !!props.plain;
+        for (const [button, direction] of [[minus,-1],[plus,1]]) {
+            button.setAttribute("aria-label",(direction > 0 ? "Increase " : "Decrease ") + name);
+            const next = node.steps?.[direction < 0 ? 0 : 1] ?? Math.min(max,Math.max(min,value+direction*increment));
+            button.disabled = disabled || next === value;
+            button.onclick = () => {
+                if (props.value === undefined) {
+                    el.localChoice = next;
+                    stepper(el,node,disabled);
+                }
+                send(handle,3,String(next));
+            };
+        }
+    }
+
+    function progress(el, {props,id}) {
+        if (!el.firstChild) el.append(document.createElement("span"),document.createElement("progress"),document.createElement("span"));
+        const [label,bar,detail] = el.children;
+        label.textContent = props.label || "";
+        detail.textContent = props.detail || "";
+        bar.max = Number(props.max) || 1;
+        if (props.value === undefined) bar.removeAttribute("value");
+        else bar.value = Number(props.value);
+        bar.setAttribute("aria-label",props.label || id);
+        bar.dataset.state = props.state || "";
     }
 
     function viewInput(el, {handle,props}) {
@@ -165,11 +243,111 @@ function renderer(root, send, decide) {
         for (const row of el.children) row.setAttribute("aria-selected",String(row.dataset.index === el.dataset.selected));
     }
 
+    function scrollView(el, {props,handle}) {
+        if (!el.scrollBody) {
+            el.scrollBody = document.createElement("div");
+            el.append(el.scrollBody);
+            el.scrollObserver = new ResizeObserver(() => {
+                if (!el.isConnected || !el.reportResize) return;
+                const size = JSON.stringify([el.clientWidth,el.clientHeight,el.scrollWidth,el.scrollHeight]);
+                if (size !== el.reportedSize) {
+                    el.reportedSize = size;
+                    send(handle,18,size);
+                }
+            });
+            el.scrollObserver.observe(el);
+            el.scrollObserver.observe(el.scrollBody);
+        }
+        const events = String(props.events ?? "scroll,resize").split(",").map(s=>s.trim());
+        el.onscroll = events.includes("scroll") ? () => {
+            if (el.isConnected) send(handle,17,JSON.stringify([Math.round(el.scrollLeft), Math.round(el.scrollTop)]));
+        } : null;
+        if (!el.reportResize && events.includes("resize")) {
+            el.reportedSize = undefined;
+            el.scrollObserver.observe(el);
+        }
+        el.reportResize = events.includes("resize");
+        el.dataset.direction = props.direction || "vertical";
+        el.style.overflowX = ["both","horizontal"].includes(props.direction) ? "auto" : "hidden";
+        el.style.overflowY = props.direction === "horizontal" ? "hidden" : "auto";
+        if (props.scrollbar === "none") el.style.scrollbarWidth = "none";
+        const inner = el.scrollBody;
+        inner.className = "";
+        inner.style.cssText = "";
+        for (const token of Array.from(el.classList)) {
+            if (/^(flex-(row|col|wrap)|gap-|items-|justify-|p[xybt]?-)/.test(token)) {
+                inner.classList.add(token);
+                el.classList.remove(token);
+            }
+        }
+        geometry(inner,{});
+    }
+
+    function alertDialog(el, {props,handle,alert}) {
+        if (!el.firstChild) {
+            const label = document.createElement("label");
+            const check = document.createElement("input");
+            check.type = "checkbox";
+            label.append(check,document.createElement("span"));
+            el.append(document.createElement("strong"),document.createElement("span"),
+                document.createElement("input"),label,document.createElement("footer"));
+        }
+        const [title,description,field,label,actions] = el.children;
+        const check = label.firstChild;
+        title.textContent = props.title || "";
+        el.setAttribute("aria-label",title.textContent);
+        description.textContent = props.text || "";
+        description.hidden = !props.text;
+        field.hidden = props.field === undefined;
+        field.type = props.purpose === "password" ? "password" : "text";
+        field.placeholder = props.placeholder || "";
+        field.setAttribute("aria-label",field.placeholder || title.textContent);
+        if (el.lastField !== props.field) field.value = typeof props.field === "string" ? props.field : "";
+        el.lastField = props.field;
+        label.hidden = !props.check;
+        label.lastChild.textContent = props.check || "";
+        if (el.lastCheck !== props.checked) check.checked = [true,"true"].includes(props.checked);
+        el.lastCheck = props.checked;
+        const danger = new Set(String(props.danger || "").split(/\s+/));
+        const byName = new Map();
+        const rank = name => danger.has(name) ? 0 : name === alert.primary ? 3 : name === alert.escape ? 2 : 1;
+        actions.replaceChildren();
+        for (const [key,text] of [...alert.buttons].sort(([a],[b]) => rank(a)-rank(b))) {
+            const button = document.createElement("button");
+            button.textContent = text;
+            button.toggleAttribute("data-primary",key === alert.primary);
+            button.toggleAttribute("data-danger",danger.has(key));
+            button.onclick = () => send(handle,19,JSON.stringify([key,field.value,check.checked]));
+            actions.append(button);
+            byName.set(key,button);
+        }
+        const primary = byName.get(alert.primary);
+        field.oninput = () => {
+            if (primary) primary.disabled = !!props.required && !field.value.trim();
+        };
+        field.oninput();
+        field.autofocus = !field.hidden;
+        if (primary) primary.autofocus = field.hidden;
+        else if (field.hidden) { el.tabIndex = -1; el.autofocus = true; }
+        el.oncancel = e => { e.preventDefault(); byName.get(alert.escape)?.click(); };
+        el.onkeydown = e => {
+            if (e.isComposing) return;
+            if (e.key === "Enter" || (e.metaKey && e.key === ".")) {
+                e.preventDefault();
+                if (e.repeat) return;
+                if (e.key === ".") byName.get(alert.escape)?.click();
+                else (e.target.localName === "button" ? e.target : primary)?.click();
+            }
+        };
+    }
+
     function update(node) {
         const {id,kind,props,handle,navigation,children} = node;
         let el = elements.get(id);
         const submenu = kind === "menu-item" && children.length;
-        const tag = submenu ? "details" : kind === "menu-item" && props.type === "separator" ? "hr" : kind === "app-window" && props.parent ? "dialog" : tags.get(kind) ?? "div";
+        const tag = kind === "alert" ? "dialog" : kind === "text-field" && props.multiline ? "textarea" :
+            kind === "segmented" && node.needsMenu && root.clientWidth < 600 ? "select" :
+            submenu ? "details" : kind === "menu-item" && props.type === "separator" ? "hr" : kind === "app-window" && props.parent ? "dialog" : tags.get(kind) ?? "div";
         if (el?.dataset.kind !== kind || el.localName !== tag) {
             const next = document.createElement(tag);
             next.dataset.kind = kind;
@@ -185,8 +363,14 @@ function renderer(root, send, decide) {
         el.className = props.class ?? "";
         // Only accept numeric spacing utilities. Never copy arbitrary CSS or HTML.
         el.style.cssText = "";
+        if (kind === "scroll-view") scrollView(el,node);
         geometry(el, props);
+        el.toggleAttribute("data-dense",el.classList.contains("absolute") && parseFloat(props.width) <= 10);
         el.hidden = Boolean(props.hidden);
+        if (kind === "app-window" && !props.parent) {
+            el.style.setProperty("--window-width", Math.max(240,Number(props.width) || 480)+"px");
+            el.toggleAttribute("data-fixed",!!props.fixed);
+        }
         const disabled = "disabled" in props && !["false", "0"].includes(props.disabled);
         if (navigation) {
             if (!el.firstChild) {
@@ -201,8 +385,12 @@ function renderer(root, send, decide) {
             }
         } else if (kind === "view") {
             viewInput(el,node);
-        } else if (kind === "select" || kind === "segmented") {
+        } else if (kind === "select" || kind === "segmented" || kind === "radio-group") {
             choices(el,node,disabled);
+        } else if (kind === "stepper") {
+            stepper(el,node,disabled);
+        } else if (kind === "progress-bar") {
+            progress(el,node);
         } else if (kind === "list-view") {
             list(el,node);
         } else if (kind === "list-item") {
@@ -225,21 +413,31 @@ function renderer(root, send, decide) {
             el.setAttribute("role", "toolbar");
         } else if (kind === "toolbar-space" && props.flexible) {
             el.style.flex = "1";
-        } else if (kind === "checkbox") {
+        } else if (kind === "checkbox" || kind === "switch") {
             if (!el.firstChild) {
                 const input = document.createElement("input");
                 input.type = "checkbox";
                 el.append(input, document.createTextNode(""));
             }
             const input = el.firstChild;
-            input.checked = props.checked === true || props.checked === "true";
+            if (kind === "switch") input.setAttribute("role","switch");
+            const checked = props.checked ?? el.localChoice ?? props["default-checked"];
+            input.checked = checked === true || checked === "true";
             input.indeterminate = props.checked === "mixed";
             input.disabled = disabled;
-            input.onchange = () => send(handle, 3, String(input.checked));
+            input.onchange = () => {
+                const next = input.checked;
+                if (props.checked === undefined) el.localChoice = next;
+                else {
+                    input.checked = checked === true || checked === "true";
+                    input.indeterminate = checked === "mixed";
+                }
+                send(handle,3,String(next));
+            };
             el.lastChild.nodeValue = props.label ?? "";
         } else if (kind === "text-field" || kind === "slider") {
             const slider = kind === "slider";
-            el.type = slider ? "range" : "text";
+            if (!props.multiline) el.type = slider ? "range" : "text";
             el.disabled = disabled;
             el.setAttribute("aria-label", props.label ?? props.placeholder ?? id);
             el.placeholder = props.placeholder ?? "";
@@ -252,7 +450,7 @@ function renderer(root, send, decide) {
             el.oninput = () => send(handle, 2, el.value);
             el.onchange = () => send(handle, 3, el.value);
             el.onkeydown = e => {
-                if (!slider && e.key === "Enter" && !e.isComposing) {
+                if (!slider && !props.multiline && e.key === "Enter" && !e.isComposing) {
                     e.preventDefault();
                     send(handle, 4, el.value);
                 }
@@ -278,6 +476,8 @@ function renderer(root, send, decide) {
             el.textContent = props.content ?? "";
             const size = Number(props["font-size"]);
             if (Number.isFinite(size)) el.style.fontSize = Math.min(512, Math.max(1, size)) + "px";
+        } else if (kind === "alert") {
+            alertDialog(el,node);
         } else if (kind === "app-window") {
             el.setAttribute("aria-label", props.title ?? "");
             if (tag === "dialog") {
@@ -384,6 +584,7 @@ function renderer(root, send, decide) {
 
     function container(id) {
         const el = elements.get(id);
+        if (el?.scrollBody) return el.scrollBody;
         return el?.localName === "details" || layouts.has(el) ? el.lastChild : el;
     }
 
@@ -418,6 +619,13 @@ function renderer(root, send, decide) {
         }
         for (const {id,kind,props} of nodes) {
             const el = elements.get(id);
+            if (kind === "scroll-view") {
+                for (const [axis,key] of [["x","scrollLeft"],["y","scrollTop"]]) {
+                    const offset = props["scroll-"+axis] ?? (el.positioned ? undefined : props["default-scroll-"+axis]);
+                    if (offset !== undefined && Number.isFinite(Number(offset))) el[key] = Number(offset);
+                }
+                el.positioned = true;
+            }
             if (kind === "list-view") markRows(el);
             if (kind === "list-item" && el.parentElement) markRows(el.parentElement);
             if (kind === "menu" && props.window) {
@@ -441,7 +649,7 @@ function renderer(root, send, decide) {
         for (const {id, props} of nodes) {
             const el = elements.get(id);
             if (el instanceof HTMLDialogElement && !el.open) {
-                if ("sheet" in props || "modal" in props) el.showModal();
+                if (el.dataset.kind === "alert" || "sheet" in props || "modal" in props) el.showModal();
                 else el.show();
             }
         }
@@ -570,6 +778,8 @@ async function mount(root, wasm) {
     }
     const routes = routeHistory(send, root.dataset.routing === "path" && location.protocol !== "file:",
         token => instance.exports.restore_checkpoint(token));
+    if (root.dataset.theme) applyTheme(root);
+    const services = browserServices(root, send);
     const apply = renderer(root, send, (...args) => instance.exports.back_drag(...args));
     const {instance} = await WebAssembly.instantiate(wasm, {
         byo: {
@@ -579,6 +789,7 @@ async function mount(root, wasm) {
                 if (batch.error) throw new Error(batch.error);
                 apply(batch);
                 routes.commit(batch, back);
+                services(batch);
             },
         },
     });

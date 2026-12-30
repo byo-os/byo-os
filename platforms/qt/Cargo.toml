@@ -29,3 +29,7 @@ required-features = ["qt"]
 [[example]]
 name = "calculator-qt"
 required-features = ["qt"]
+
+[[example]]
+name = "gallery-qt"
+required-features = ["qt"]

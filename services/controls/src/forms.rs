@@ -198,8 +198,7 @@ impl Form {
 
     /// The values and what they are called
     fn options(&self) -> Vec<(&str, &str)> {
-        let lines = self.get("options").lines().filter(|l| !l.is_empty());
-        lines.map(|l| l.split_once('=').unwrap_or((l, l))).collect()
+        byo::controls::options(self.get("options"))
     }
 
     fn value(&self) -> &str {
@@ -208,8 +207,7 @@ impl Form {
 
     /// Which option it is. In `segmented` and `tabs`, there always is one.
     fn chosen(&self) -> Option<usize> {
-        let at = self.options().iter().position(|(v, _)| *v == self.value());
-        at.or_else(|| matches!(self.kind.as_str(), "segmented" | "tabs").then_some(0))
+        byo::controls::chosen(&self.kind, &self.options(), self.value())
     }
 
     fn number(&self, name: &str) -> Option<f64> {
@@ -222,11 +220,13 @@ impl Form {
 
     /// Where a stepper is after `steps` more, if that is somewhere else
     fn stepped(&self, steps: f64) -> Option<f64> {
-        let step = self.number("step").filter(|s| *s > 0.0).unwrap_or(1.0);
-        let min = self.number("min").unwrap_or(f64::MIN);
-        let max = self.number("max").unwrap_or(f64::MAX).max(min);
-        let new = (self.amount() + steps * step).clamp(min, max);
-        (new != self.amount()).then_some(new)
+        byo::controls::stepped(
+            self.amount(),
+            steps,
+            self.number("min"),
+            self.number("max"),
+            self.number("step"),
+        )
     }
 
     /// What shows that it has the focus

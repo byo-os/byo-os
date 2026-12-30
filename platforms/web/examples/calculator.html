@@ -5,62 +5,8 @@
 <title>Calculator · BYO/OS</title>
 <style>
 /* DOM_CSS */
-:root { color-scheme:light dark; --accent:light-dark(#1662d4,#6aa5ff); --ink:light-dark(#191c24,#f5f6fa);
-    --panel:light-dark(#eff0f4,#22242a); --key:light-dark(#fff,#454850); --quiet:light-dark(#dce0e8,#34373f); }
-body { margin:0; background:light-dark(#e1e4eb,#14161c); color:var(--ink); font:15px system-ui,sans-serif; }
-main { display:grid; place-items:center; min-height:100dvh; }
-main > section[data-kind=app-window] { background:var(--panel); height:100dvh; overflow:auto; }
-main[data-screen=desktop] > section[data-kind=app-window] { border-radius:20px; box-shadow:0 14px 44px #0002; }
-@media(min-width:600px) {
-    main[data-screen=web] > section[data-kind=app-window] { max-width:clamp(362px,calc(73.6dvh - 82px),551px); height:min(92dvh,790px); min-height:420px; border-radius:26px; }
-    main[data-screen=web] > section:has([data-id=side]:not(.hidden)) { max-width:780px; }
-    main[data-screen=web] > section:has([data-id=key-sin]) { max-width:920px; height:min(90dvh,540px); }
-    main[data-screen=web] > section:has([data-id=key-and]) { max-width:800px; height:min(92dvh,760px); min-height:600px; }
-}
-main[data-screen=desktop] [data-kind=toolbar] { padding:4px; gap:2px; font-size:12px; }
-main[data-screen=desktop] [data-raised][data-size=xl] { font-size:21px; }
-[data-kind=toolbar] { padding:8px 12px; gap:6px; }
-button, select, summary { font:inherit; border:0; border-radius:24px; color:inherit; background:var(--key);
-    min-height:32px; padding:0 12px; cursor:pointer; touch-action:manipulation; }
-summary { list-style:none; align-content:center; }
-[data-kind=menu] > summary { font-size:0; padding:0; text-align:center; width:34px; }
-[data-kind=menu] > summary::after { content:"•••"; font:bold 15px system-ui; }
-[data-kind=menu] > div { right:0; min-width:205px; background:var(--panel); z-index:10; }
-[data-kind=menu-item], details[data-kind=menu-item] summary { background:none; }
-details[data-kind=menu-item] > summary { font-weight:600; }
-details[data-kind=menu-item] > summary::after { content:"⌄"; float:right; }
-[data-kind=segmented] button { padding:0 8px; border-radius:8px; }
-[aria-pressed=true], .bg-selected-inactive { background:var(--quiet); }
-[data-kind=segmented] [aria-pressed=true] { background:var(--accent); color:white; }
-[data-variant=bubble][data-raised] { border-radius:999px; padding:0; min-height:0; font-size:clamp(16px,2.8vw,26px);
-    box-shadow:inset 0 1px #ffffff40,0 2px 4px #0001,0 1px 1px #0001; }
-[data-raised][data-size=xl] { font-size:clamp(23px,6vw,38px); }
-[data-raised][data-size=sm] { font-size:clamp(10px,2.7vw,16px); }
-[data-tone=quiet] { background:var(--quiet); }
-[data-tone=accent], [data-raised][aria-pressed=true] { background:var(--accent); color:light-dark(white,#101725); }
-[data-raised]:active, [data-pressed] { transform:scale(.94); filter:brightness(.86); }
-button:disabled { opacity:.4; cursor:default; }
-button:enabled:hover, summary:hover, [role=button]:hover { filter:brightness(.95); }
-.text-fg-muted,.text-fg-faint { opacity:.7; }
-.text-accent { color:var(--accent); }
-.text-danger { color:#cd4242; }
-[data-id=side] { border-left:1px solid #8883; }
-[data-id=body]:focus { outline:none; }
-[data-id=display] { font-variant-numeric:tabular-nums; }
-[data-id=words] { margin-block:5px; }
-[data-id=around-pad], [data-id=tape-buttons] { padding-bottom:max(10px,env(safe-area-inset-bottom)); }
-[data-compact] .phone\:h-6 { height:24px !important; }
-[data-compact] .phone\:h-9 { height:36px !important; }
-@media(max-width:420px) {
-    [data-kind=toolbar] { padding:6px; gap:3px; }
-    [data-kind=toolbar] :is(button,select) { padding-inline:6px; font-size:13px; }
-    [data-id=panel] { padding-inline:6px !important; }
-    [data-id=words] { gap:5px !important; }
-    [data-id^=bit-][role=button], [data-id^=nibble-] > div { width:4.5vw !important; }
-    [data-id=pad]:has([data-id=key-sin]) > div { padding:1px !important; }
-}
 </style>
-<main aria-label="Calculator" data-storage="org.byo.Calculator" data-allow-clipboard data-screen="web"></main>
+<main data-theme="standard" aria-label="Calculator" data-storage="org.byo.Calculator" data-allow-clipboard data-screen="web"></main>
 <script type="module">
 /* DOM_JS */
 const root = document.querySelector("main");

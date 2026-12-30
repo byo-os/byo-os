@@ -48,6 +48,19 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
             let (target, x, y) = serde_json::from_str(&value()?).ok()?;
             Some(Action::Context(target, x, y))
         }
+        17 => {
+            let (x, y) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Scroll(x, y))
+        }
+        18 => {
+            let (w, h, cw, ch) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Resize(w, h, cw, ch))
+        }
+        19 => {
+            let (button, field, checked) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Answer(button, field, checked))
+        }
+        40 => value().map(Action::Service),
         _ => None,
     }
 }
@@ -55,6 +68,7 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
 #[derive(Default)]
 pub struct Bridge {
     runtime: Runtime,
+    services: crate::services::Services,
     handles: HashMap<String, u32>,
     next: u32,
     public: std::collections::HashSet<String>,
@@ -89,6 +103,11 @@ impl Bridge {
                     | "slider"
                     | "select"
                     | "segmented"
+                    | "switch"
+                    | "radio-group"
+                    | "stepper"
+                    | "alert"
+                    | "scroll-view"
                     | "list-view"
                     | "popup"
                     | "share"
@@ -130,11 +149,53 @@ impl Bridge {
                 json!({"sidebar":sidebar_id(&id), "split":SPLIT_WIDTH, "edge":BACK_EDGE, "duration":SLIDE_MS, "reverse":props["first"]=="content",
                        "compact":panes(false), "wide":panes(true)})
             });
-            nodes.push(json!({
+            let options = matches!(kind, "select" | "segmented" | "radio-group")
+                .then(|| byo::controls::options(props["options"].as_str().unwrap_or_default()));
+            let needs_menu = options
+                .as_ref()
+                .is_some_and(|o| byo::controls::needs_menu(o));
+            let mut record_node = json!({
                 "navigation": navigation, "operation":delta.operations.get(&id),
                 "id": id, "kind": kind, "props": props, "handle": handle,
                 "children": node.children, "parent": node.parent,
-            }));
+            });
+            if let Some(options) = options {
+                record_node["options"] = json!(options);
+                record_node["needsMenu"] = json!(needs_menu);
+            }
+            if kind == "alert" {
+                let text = |key: &str| props[key].as_str().unwrap_or_default();
+                let alert = byo::controls::alert(
+                    text("buttons"),
+                    text("danger"),
+                    text("default"),
+                    text("cancel"),
+                );
+                record_node["alert"] =
+                    json!({"buttons":alert.buttons,"primary":alert.primary,"escape":alert.escape});
+            }
+            if kind == "stepper" {
+                let number = |key: &str| {
+                    props[key]
+                        .as_str()?
+                        .parse::<f64>()
+                        .ok()
+                        .filter(|n| n.is_finite())
+                };
+                if let Some(value) = number("value") {
+                    record_node["steps"] = json!([-1., 1.].map(|delta| {
+                        byo::controls::stepped(
+                            value,
+                            delta,
+                            number("min"),
+                            number("max"),
+                            number("step"),
+                        )
+                        .unwrap_or(value)
+                    }));
+                }
+            }
+            nodes.push(record_node);
         }
         if record && let Some(checkpoint) = self.runtime.routes.checkpoint(self.runtime.tree()) {
             self.serial = self.serial.checked_add(1).expect("history exhausted");
@@ -155,7 +216,8 @@ impl Bridge {
             }
             _ => None,
         });
-        json!({"nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
+        let services = self.services.project(commands, &nodes, &delta.removed);
+        json!({"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
             "checkpoint": record.then_some(self.serial)})
         .to_string()
     }
@@ -174,6 +236,9 @@ impl Bridge {
     }
 
     pub fn control(&mut self, handle: u32, action: Action) -> Option<Command> {
+        if let Action::Service(payload) = action {
+            return self.services.reply(&mut self.runtime, handle, &payload);
+        }
         let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
         self.runtime.control(id, action)
     }

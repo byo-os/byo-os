@@ -67,3 +67,13 @@ details[data-kind=menu-item] > div { display:grid; }
     border-radius:14px; border:1px solid #8884; box-shadow:0 8px 28px #14161a29; }
 dialog[aria-label="Customize toolbar"] { border:1px solid #8885; border-radius:18px; padding:20px; }
 dialog[aria-label="Customize toolbar"] label { display:block; margin:12px 0; }
+[data-kind=file-dialog] { display:none; }
+[data-kind="scroll-view"] { min-height: 0; }
+[data-kind="scroll-view"] > div { display: flex; box-sizing: border-box; }
+[data-kind="scroll-view"]:not([data-direction=horizontal]) > div:not(.flex-row) { flex-direction: column; }
+[data-kind="scroll-view"]:is([data-direction=horizontal],[data-direction=both]) > div { width: max-content; min-width: 100%; }
+[data-kind="scroll-view"] > .flex-wrap { flex-wrap: wrap; }
+dialog[data-kind=alert][open] { display:flex; flex-direction:column; gap:12px; width:min(92vw,420px); }
+[data-kind=alert] > span { white-space:pre-wrap; }
+[data-kind=alert] > footer { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+[data-kind=alert] > footer > button[data-danger] { margin-inline-end:auto; color:var(--danger,FireBrick); }

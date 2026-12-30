@@ -15,6 +15,9 @@ pub mod bridge;
 pub mod layout;
 #[cfg(feature = "links")]
 pub mod links;
+#[cfg(feature = "bridge")]
+pub mod services;
+pub use byo::controls;
 pub mod navigation;
 pub mod routes;
 
@@ -139,6 +142,8 @@ impl Runtime {
 
 /// User actions translated by the native and browser adapters.
 pub enum Action {
+    #[cfg(feature = "bridge")]
+    Service(String),
     Press,
     Back,
     Navigate(String),
@@ -159,6 +164,9 @@ pub enum Action {
         height: u32,
         phone: bool,
     },
+    Answer(String, String, bool),
+    Scroll(i32, i32),
+    Resize(u32, u32, u32, u32),
     Range(usize, usize),
     Select(usize),
     Open(usize),
@@ -186,10 +194,11 @@ impl Runtime {
         let listens = |event| text("events").split(',').any(|e| e.trim() == event);
         let in_list = |i: usize| text("count").parse::<usize>().is_ok_and(|n| i < n);
         let option = |v: &str| {
-            text("options")
-                .lines()
-                .any(|o| o.split('=').next() == Some(v))
+            controls::options(text("options"))
+                .iter()
+                .any(|(k, _)| *k == v)
         };
+        let number = |name| text(name).parse::<f64>().ok().filter(|n| n.is_finite());
         let (kind, props) = match (node.kind.as_type()?, action) {
             ("navigation-view", Action::Back)
                 if navigation::Navigation::for_view(node, false).back =>
@@ -200,8 +209,53 @@ impl Runtime {
                 EventKind::from_wire("byo.navigate"),
                 vec![Prop::val("route", route)],
             ),
-            ("select" | "segmented", Action::Change(v)) if option(&v) => {
+            ("select" | "radio-group" | "segmented", Action::Change(v)) if option(&v) => {
                 (EventKind::Change, vec![Prop::val("value", v)])
+            }
+            ("scroll-view", Action::Scroll(x, y))
+                if !node.props.contains_key("events") || listens("scroll") =>
+            {
+                (
+                    EventKind::Scroll,
+                    vec![
+                        Prop::val("scroll-x", x.to_string()),
+                        Prop::val("scroll-y", y.to_string()),
+                    ],
+                )
+            }
+            ("scroll-view", Action::Resize(w, h, cw, ch))
+                if !node.props.contains_key("events") || listens("resize") =>
+            {
+                (
+                    EventKind::Resize,
+                    vec![
+                        Prop::val("width", w.to_string()),
+                        Prop::val("height", h.to_string()),
+                        Prop::val("content-width", cw.to_string()),
+                        Prop::val("content-height", ch.to_string()),
+                    ],
+                )
+            }
+            ("alert", Action::Answer(button, field, checked)) => {
+                let alert = controls::alert(
+                    text("buttons"),
+                    text("danger"),
+                    text("default"),
+                    text("cancel"),
+                );
+                if !alert.buttons.iter().any(|(name, _)| *name == button)
+                    || (button == alert.primary && enabled("required") && field.trim().is_empty())
+                {
+                    return None;
+                }
+                let mut answer = vec![Prop::val("button", button)];
+                if node.props.contains_key("field") {
+                    answer.push(Prop::val("text", field));
+                }
+                if checked && node.props.contains_key("check") {
+                    answer.push(Prop::flag("checked"));
+                }
+                (EventKind::Press, answer)
             }
             ("popup", Action::Close) => (EventKind::from_wire("close"), vec![]),
             ("view", Action::Context(target, x, y)) if listens("pointerdown") => {
@@ -297,8 +351,22 @@ impl Runtime {
             {
                 (EventKind::from_wire("close"), vec![])
             }
-            ("checkbox", Action::Change(v)) if matches!(v.as_str(), "true" | "false") => {
+            ("checkbox" | "switch", Action::Change(v))
+                if matches!(v.as_str(), "true" | "false") =>
+            {
                 (EventKind::Change, vec![Prop::val("checked", v)])
+            }
+            ("stepper", Action::Change(v)) => {
+                let amount = v.parse::<f64>().ok().filter(|n| n.is_finite())?;
+                let min = number("min").unwrap_or(f64::MIN);
+                let max = number("max").unwrap_or(f64::MAX).max(min);
+                if !(min..=max).contains(&amount) {
+                    return None;
+                }
+                (
+                    EventKind::Change,
+                    vec![Prop::val("value", amount.to_string())],
+                )
             }
             ("slider" | "text-field", Action::Input(v)) => {
                 (EventKind::Input, vec![Prop::val("value", v)])

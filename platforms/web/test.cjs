@@ -21,6 +21,25 @@ async function checkTree(browser) {
         return [moved, replaced, original.textContent, original.childElementCount];
     });
     assert.deepEqual(result, [true, true, "<b>literal</b>", 0]);
+    await page.addStyleTag({content: readFileSync(path.join(__dirname, "dom.css"), "utf8")});
+    await page.evaluate(() => {
+        window.events = [];
+        window.renderPage = renderer(document.body, (handle,code,data) => events.push([handle,code,JSON.parse(data)]));
+        window.scroller = {id:"page",handle:9,kind:"scroll-view",props:{class:"w-40 h-20 flex-col","default-scroll-y":"25"},parent:null,children:["long"]};
+        renderPage({nodes:[scroller,{id:"long",kind:"view",props:{class:"h-80"},parent:"page",children:[]}],removed:[]});
+    });
+    await page.waitForFunction(() => events.some(([,code])=>code===18) && events.some(([,code])=>code===17),null,{timeout:3000});
+    assert.deepEqual(await page.evaluate(() => events.find(([,code])=>code===17)),[9,17,[0,25]]);
+    assert.equal(await page.evaluate(() => events.find(([,code])=>code===18)[2][3]),320);
+    assert.deepEqual(await page.evaluate(() => {
+        const el = document.querySelector('[data-id="page"]');
+        el.scrollTop = 80;
+        renderPage({nodes:[scroller],removed:[]});
+        const kept = el.scrollTop;
+        scroller.props["scroll-y"] = "12";
+        renderPage({nodes:[scroller],removed:[]});
+        return [kept,el.scrollTop];
+    }),[80,12]);
     await page.close();
 }
 

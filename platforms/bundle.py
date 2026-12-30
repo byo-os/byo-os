@@ -11,7 +11,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = ("calculator", "tally", "trails")
+APPS = ("calculator", "tally", "trails", "gallery")
 
 
 def build(host, folder):
@@ -69,6 +69,7 @@ needed to run the examples. From this extracted directory run
 
 ```sh
 ./tally-{host}
+./gallery-{host}
 ./calculator-{host} --web
 ./trails-{host} '--route=/ridge?tips=gear'
 ```

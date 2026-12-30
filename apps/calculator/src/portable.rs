@@ -136,6 +136,7 @@ impl App {
             ("close", "options") | ("press", "done") => return byo_vec! { -app-window options },
             ("change", "grouping") => {
                 self.calc.style.group = (value("checked") == "true").then_some(',');
+                out.extend(byo_vec! { @checkbox grouping checked={self.calc.style.group.is_some().to_string()} });
             }
             ("input" | "change", "size") => {
                 if let Ok(n) = value("value").parse::<u32>() {
