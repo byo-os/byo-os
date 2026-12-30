@@ -208,7 +208,12 @@ dialog[data-kind=alert][open] { display:flex; flex-direction:column; gap:12px; w
 }
 [data-kind=thumbnail][data-fill] img { object-fit:cover; }
 [data-kind=file-preview] pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:auto; }
-[data-sidebar]:has(~ :not([hidden])) { flex:var(--sidebar-width,1); }
+[data-split] > [data-sidebar] { flex:0 0 var(--sidebar-width); min-width:0; }
+[data-right] > [data-sidebar] { order:1; }
+.byo-divider { position:absolute; top:0; bottom:0; left:calc(var(--sidebar-width) - 5px); width:10px; z-index:2; cursor:col-resize; touch-action:none; user-select:none; }
+[data-right] > .byo-divider { left:auto; right:calc(var(--sidebar-width) - 5px); }
+.byo-divider::after { content:""; display:block; height:100%; width:1px; margin:auto; background:currentColor; opacity:.16; }
+.byo-divider:is(:hover,:focus-visible,[data-shut])::after { opacity:.7; width:2px; }
 /* Project the source-list slots into one row, replacing only the
    corresponding fallback. The default slot can contain a drag target. */
 [data-kind=source-item] > div { display:contents; }

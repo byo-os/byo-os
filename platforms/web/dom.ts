@@ -829,10 +829,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 el.append(back, document.createElement("div"));
                 observer.observe(el);
             }
-            const sideWidth = Number(props["sidebar-width"]);
-            if (sideWidth > 0) el.style.setProperty("--sidebar-width","0 0 "+sideWidth+"px");
             if (!layouts.has(el)) {
-                layouts.set(el, navigationLayout(el, () => send(handle, 5), decide));
+                layouts.set(el, navigationLayout(root,el, () => send(handle, 5), decide));
             }
         } else if (kind === "tty") {
             el.tabIndex = 0;
@@ -1247,8 +1245,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (target?.rich) target.rich.focus();
             else target?.focus({preventScroll:true});
         }
-        const configs = new Map(nodes.filter(n => n.navigation).map(n => [element(n.id), n.navigation ?? undefined]));
-        for (const [el, layout] of layouts) layout(configs.get(el));
+        const configs = new Map(nodes.filter(n => n.navigation).map(n => [element(n.id), n]));
+        for (const [el, layout] of layouts) layout(configs.get(el)?.navigation ?? undefined, configs.get(el)?.props);
         placeMenus();
         toolbars.fitAll();
         corners.schedule();

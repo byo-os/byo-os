@@ -48,6 +48,9 @@ class PropertyAuditTests(unittest.TestCase):
         self.assertEqual(rows['button', 'always'], 'Mapped')
         self.assertEqual(rows['toolbar-item', 'sample'], 'Partial')
         self.assertEqual(rows['popup', 'at'], 'Partial')
+        self.assertEqual(rows['navigation-view', 'side'], 'Mapped')
+        self.assertEqual(rows['navigation-view', 'min-sidebar-width'], 'Mapped')
+        self.assertEqual(rows['navigation-view', 'collapsible'], 'Partial')
         self.assertEqual(rows['setting', 'key'], 'Service')
 
     def test_literal_arrays_stop_at_their_own_closing_bracket(self):

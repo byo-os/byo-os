@@ -233,7 +233,7 @@ form-group title note footer plain disabled
 form-row label note disabled ~stacked
 tab-view active order new orientation ~bar
 tab label fixed pinned edited ~icon
-navigation-view showing first panes can-go-back ~sidebar-width ~route ~private ~name
+navigation-view showing first panes can-go-back ~route ~private ~name
 toolbar-space flexible
 toolbar-item flexible ~min-width
 menu label ~window
@@ -262,6 +262,10 @@ character-view ~category ~text ~size ~picks ~can-share
 """
 # Checked in platforms/web/layout.test.cjs. Partial marks effects for which
 # browser compositing or the portable grammar differs from the desktop.
+NAVIGATION = """
+navigation-view sidebar-width min-sidebar-width max-sidebar-width side resizable collapsed ~collapsible ~content-width ~app-id
+"""
+
 TOOLBARS = """
 toolbar name ~window ~place ~solid
 toolbar-item ~sample ~icon ~field
@@ -329,7 +333,8 @@ def property_rows(observed, emitted=None):
     safe = rules(SAFE)
     typography = rules(TYPOGRAPHY)
     bars = rules(TOOLBARS)
-    review = rules() | layout | safe | typography | bars
+    panes = rules(NAVIGATION)
+    review = rules() | layout | safe | typography | bars | panes
     specs = manuals()
     specs.update(compositor())
     for kinds, keys in EXTRA.items():
@@ -364,6 +369,8 @@ def property_rows(observed, emitted=None):
                 via = 'platforms/web/layout.ts'
             if pair in typography:
                 via = 'platforms/web/text.ts'
+            if pair in panes:
+                via = 'platforms/web/navigation.ts'
             if pair in bars:
                 via = 'platforms/web/toolbars.ts'
             if pair in safe:

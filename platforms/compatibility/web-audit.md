@@ -10,7 +10,7 @@ piece of window metadata can rank higher than a broken button.
 | Area | Evidence from the WASIX suite | Next behavior to check |
 | --- | --- | --- |
 | Window sizing and safe areas | 49 apps send minimum dimensions. 45 send a bar height. 47 use `rounded-concentric`. | Resize Config Editor across the sidebar breakpoint. Check toolbar clearance, nested corners, bottom insets and the last row at phone widths. Keep the page usable when desktop minimums exceed the viewport. |
-| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. Navigation still needs a dedicated collapse and resize pass. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
+| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. Compact tabs and shared toolbar titles remain open. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
 | Text editing | 28 apps specify `text-field.spelling`. The browser now receives spelling preferences, line wrapping, rows and text styles. | Exercise long lines, soft wrapping, spellcheck, keyboard submission and read-only fields. Test formatting commands separately from property updates. |
 | Lists and files | Five apps request list sections. Five supply `file-dialog.accept` for the action label. The file picker derives extensions from `filters`. | Check section headings and selection across virtual ranges. Validate file restrictions with both picker implementations. |
 | Service boundaries | Settings, notifications, screen capabilities and process state have separate providers or require a host. | Use the [workflow inventory](flows.md) and [provider catalog](../web/wasix/catalog.py) to distinguish sandbox support from operations requiring a host. |
@@ -51,6 +51,14 @@ A keyboard can ignore a hint. Automatic textarea growth uses CSS
 the requested row count. Styled runs implement a subset of the compositor
 classes. The browser may shape text differently at run boundaries. Font
 objects still depend on access to a file granted to the app.
+
+### Navigation sizing
+
+`platforms/web/navigation.test.cjs` checks the divider with the keyboard and
+pointer, including right-side placement, limits, reset, fixed content width,
+disabled resizing, remembered app widths, collapse and a phone breakpoint.
+Widths use local storage. A drag past the collapse threshold closes the
+sidebar on release. The browser has no animated collapse preview.
 
 ### Toolbars and popups
 

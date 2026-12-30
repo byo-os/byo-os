@@ -17,7 +17,7 @@ doesn't establish parity for a kind or an app.
 | `button`, `button-group`, `toolbar`, `toolbar-item`, `toolbar-space` | Press, disabled state, grouped arrow navigation, flexible space, priority overflow and saved toolbar order and visibility | Embedded fields have no More command. Menu gestures and preview styling are partial |
 | `text-field` | Plain, multiline, password, initial value, read-only, row sizing, tabs, wrapping and keyboard hints | No rich-text daemon, external editing commands or multi-seat state |
 | `icon`, `file-icon` | [Nudge catalogues](README.md#icon-directory), ordered fallbacks, emoji, MIME and filename lookup, inline icon requests | No OS registry, app tiles or content sniffing |
-| `scroll-view`, `navigation-view` | Offsets, scroll and resize events, sidebar width and toggle, history and gestures | No pull-to-refresh or compact sidebar tabs |
+| `scroll-view`, `navigation-view` | Offsets, scroll and resize events, resizable sidebars, saved widths, collapse and toggle, history and gestures | No pull-to-refresh or compact sidebar tabs |
 | `alert` | Buttons, field, checkbox, Enter and Escape | No trusted input or seat routing |
 | `select`, `segmented`, `radio-group`, `stepper`, `checkbox`, `switch`, `slider` | Choices, numeric stepping, checked state and input events | Browser layout, keyboard and focus conventions |
 | `form-group`, `form-row` | Headings, labels, notes, footer, stacked and disabled rows | No movable rows |

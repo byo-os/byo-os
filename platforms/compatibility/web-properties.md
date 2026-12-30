@@ -6,9 +6,9 @@ See the [findings and reproduction steps](web-audit.md) before interpreting the 
 
 | Finding | Inventory | Observed pairs |
 | --- | ---: | ---: |
-| Mapped | 314 | 115 |
-| Partial | 284 | 135 |
-| Gap | 383 | 82 |
+| Mapped | 320 | 120 |
+| Partial | 286 | 136 |
+| Gap | 375 | 76 |
 | Review | 0 | 0 |
 | Service | 274 | 37 |
 
@@ -20,8 +20,6 @@ Counts use distinct pages in the trace. A shared component can account for many 
 | --- | ---: | --- |
 | `app-window.app-id` | 51 | about, agenda, agents, backup |
 | `menu-item.standard` | 43 | agenda, agents, backup, calculator |
-| `navigation-view.collapsible` | 33 | agenda, agents, backup, character-map |
-| `navigation-view.app-id` | 22 | agenda, agents, character-map, chat |
 | `app-window.path` | 17 | agents, config-editor, disk-usage, disk-utility |
 | `navigation-view.title` | 16 | backup, contacts, containers, devices |
 | `navigation-view.sidebar-title` | 15 | backup, contacts, containers, devices |
@@ -34,11 +32,9 @@ Counts use distinct pages in the trace. A shared component can account for many 
 | `list-view.draggable` | 4 | contacts, mail, notes, reminders |
 | `list-view.swipe` | 4 | mail, notes, reader, reminders |
 | `navigation-view.compact` | 4 | containers, photos, podcasts, reminders |
-| `navigation-view.resizable` | 4 | font-book, icon-browser, licenses, reminders |
 | `view.focus-over` | 4 | commands, editor, launcher, notes |
 | `app-window.keep-size` | 3 | color-meter, solitaire, terminal |
 | `navigation-view.inside` | 3 | contacts, mail, notes |
-| `navigation-view.min-sidebar-width` | 3 | contacts, mail, notes |
 | `tab-view.detachable` | 3 | editor, explorer, terminal |
 | `tab-view.overview` | 3 | editor, explorer, terminal |
 | `tab-view.variant` | 3 | editor, explorer, terminal |
@@ -101,7 +97,7 @@ Mapped means a specific code path exists. Partial means limited semantics or sty
 | `media-view` | `controls` `loop` `muted` | `autoplay` `capture` `class` `events` `height` `path` `playing` `position` `speed` `volume` `width` | `buttons` `lazy` `order` `resume` `show-title` `window` | — | — |
 | `menu` | `label` | `window` | `app-id` `bar` `desktop` `priority` `standard` | — | — |
 | `menu-item` | `checked` `disabled` `label` | `icon` `shortcut` `type` | `alternate` `standard` | — | — |
-| `navigation-view` | `can-go-back` `first` `panes` `showing` | `class` `name` `private` `route` `sidebar-width` | `app-id` `collapsed` `collapsible` `compact` `content-width` `inside` `max-sidebar-width` `min-sidebar-width` `resizable` `side` `sidebar-title` `tabs` `title` `toolbar` | — | — |
+| `navigation-view` | `can-go-back` `collapsed` `first` `max-sidebar-width` `min-sidebar-width` `panes` `resizable` `showing` `side` `sidebar-width` | `app-id` `class` `collapsible` `content-width` `name` `private` `route` | `compact` `inside` `sidebar-title` `tabs` `title` `toolbar` | — | — |
 | `notification` | — | — | — | — | `app` `body` `category` `default` `from-device` `icon` `image` `progress` `quiet` `same` `sensitive` `summary` `timeout` `transient` `urgency` |
 | `popup` | — | `at` `x` `y` | `app-items` `bar` `choice` `closes` `from-y` `menu` `min-width` `seat` `stays` `title` `titles` `window` | — | — |
 | `print-dialog` | `title` | `path` `paths` | `page` `parent` | — | — |

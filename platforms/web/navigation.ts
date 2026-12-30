@@ -1,7 +1,121 @@
+// Keep pointer movement local to the host, as in services/controls/src/sidebars.rs.
+function sidebarSizer(root: HTMLElement, el: HTMLElement, deck: HTMLElement, refresh: () => void) {
+    const grip = document.createElement("span");
+    grip.className = "byo-divider";
+    grip.setAttribute("role","separator");
+    grip.setAttribute("aria-orientation","vertical");
+    grip.setAttribute("aria-label","Sidebar width");
+    grip.tabIndex = 0;
+    grip.hidden = true;
+    deck.append(grip);
+    let key = "", saved: number|undefined, told: boolean|undefined;
+    let min = 0, max = 0, width = 0, direction = 1;
+    let drag: {id:number, x:number, initial:number, wanted:number}|undefined;
+    function remember(value?: number) {
+        saved = value;
+        if (!key) return;
+        try {
+            if (value === undefined) localStorage.removeItem(key);
+            else localStorage.setItem(key,String(value));
+        } catch { /* Storage can be disabled for embedded pages. */ }
+    }
+    function cancel() {
+        const id = drag?.id;
+        drag = undefined;
+        if (id !== undefined && grip.hasPointerCapture(id)) grip.releasePointerCapture(id);
+    }
+    function update(props: Props, panes: Panes) {
+        const collapsed = flag(props.collapsed);
+        if (collapsed !== told) {
+            el.toggleAttribute("data-collapsed",collapsed);
+            told = collapsed;
+        }
+        const name = props.name;
+        const app = props["app-id"];
+        let identity = name;
+        if (name && typeof app === "string" && app && props.route !== undefined) {
+            if (name === "primary") identity = app;
+            else if (name !== app && !name.startsWith(app+"/")) identity = app+"/"+name;
+        }
+        const next = name ? (root.dataset.storage || "byo.web")+".sidebar."+identity : "";
+        if (key !== next) {
+            cancel();
+            key = next;
+            saved = undefined;
+            try {
+                const value = key && Number(localStorage.getItem(key));
+                if (value && Number.isFinite(value) && value > 0) saved = value;
+            } catch { /* Session only. */ }
+        }
+        const positive = (key: string) => {
+            const n = layoutNumber(props[key]);
+            return n && n > 0 ? n : undefined;
+        };
+        const usual = positive("sidebar-width") ?? 240;
+        const total = deck.clientWidth;
+        min = positive("min-sidebar-width") ?? usual * .7;
+        max = Math.max(min,Math.min(positive("max-sidebar-width") ?? usual * 1.8,Math.max(usual,total * .6)));
+        const fixed = props.panes === "both" && positive("content-width");
+        const split = panes.sidebar && panes.content && !el.hasAttribute("data-collapsed");
+        const right = props.side === "right";
+        direction = right ? -1 : 1;
+        grip.hidden = !split || !!fixed || props.resizable === "false" || props.resizable === "0";
+        if (grip.hidden) cancel();
+        const wanted = drag?.wanted ?? saved;
+        width = fixed ? Math.max(0,total-fixed-(parseFloat(getComputedStyle(deck).columnGap)||0))
+            : Math.round(wanted === undefined ? usual : Math.max(min,Math.min(max,wanted)));
+        deck.toggleAttribute("data-split",split);
+        deck.toggleAttribute("data-right",right);
+        deck.style.setProperty("--sidebar-width",width+"px");
+        grip.setAttribute("aria-valuemin",String(Math.round(min)));
+        grip.setAttribute("aria-valuemax",String(Math.round(max)));
+        grip.setAttribute("aria-valuenow",String(width));
+        grip.toggleAttribute("data-shut",!!drag && flag(props.collapsible) && drag.wanted < min*.6);
+    }
+    grip.onpointerdown = e => {
+        if (drag || e.button !== 0 || !e.isPrimary) return;
+        e.stopPropagation();
+        grip.setPointerCapture(e.pointerId);
+        drag = {id:e.pointerId,x:e.clientX,initial:width,wanted:width};
+    };
+    grip.onpointermove = e => {
+        if (drag?.id !== e.pointerId) return;
+        drag.wanted = drag.initial + direction*(e.clientX-drag.x);
+        refresh();
+    };
+    grip.onpointerup = e => {
+        if (drag?.id !== e.pointerId) return;
+        if (grip.hasAttribute("data-shut")) el.setAttribute("data-collapsed","");
+        else if (width !== drag.initial) remember(width);
+        cancel();
+        refresh();
+    };
+    grip.onlostpointercapture = grip.onpointercancel = () => {
+        if (drag) { cancel(); refresh(); }
+    };
+    grip.ondblclick = () => { remember(); refresh(); };
+    grip.onkeydown = e => {
+        if (e.key === "Escape") cancel();
+        else if (e.key === "Home") remember(min);
+        else if (e.key === "End") remember(max);
+        else if (e.key === "Enter") remember();
+        else if (e.key === "ArrowLeft" || e.key === "ArrowRight")
+            remember(Math.max(min,Math.min(max,width+direction*(e.key==="ArrowRight"?10:-10))));
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+        refresh();
+    };
+    return {grip,update,cancel};
+}
+
 // Keep the app's actual elements alive through transitions. The preview pane is
 // inert until the app accepts Back. Resizing never starts a transition.
-function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide) {
+function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => void, decide: Decide) {
     const [back,deck] = hostChildren(el);
+    const sizer = sidebarSizer(root,el,deck,() => layout());
+    const pages = () => hostChildren(deck).filter(child => child !== sizer.grip);
+    let props: Props = {};
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let config: PaneLayout, previous: Panes|undefined, width: number;
     interface Drag {
@@ -44,10 +158,12 @@ function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide)
         }
     }
 
-    function layout(next?: PaneLayout) {
+    function layout(next?: PaneLayout, updated?: Props) {
+        if (updated) props = updated;
         if (next) config = next;
         const size = el.clientWidth;
         const panes = size >= config.split ? config.wide : config.compact;
+        sizer.update(props,panes);
         const changed = previous && (previous.sidebar !== panes.sidebar || previous.content !== panes.content);
         const slide = previous && changed && size === width && el.getClientRects().length
             && previous.sidebar !== previous.content && panes.sidebar !== panes.content;
@@ -59,7 +175,7 @@ function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide)
         const inside = el.contains(active);
         back.hidden = !panes.back;
         deck.toggleAttribute("data-can-back", panes.back);
-        for (const child of hostChildren(deck)) {
+        for (const child of pages()) {
             const side = child.dataset.id === config.sidebar;
             child.toggleAttribute("data-sidebar", side);
             if (drag?.claimed) continue;
@@ -108,8 +224,8 @@ function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide)
             if (!d.claimed) {
                 if (state === 0) return;
                 stop();
-                d.front = hostChildren(deck).filter(c => !c.hidden);
-                d.preview = hostChildren(deck).filter(c => c.hidden);
+                d.front = pages().filter(c => !c.hidden);
+                d.preview = pages().filter(c => c.hidden);
                 deck.setPointerCapture(d.id);
                 d.claimed = true;
                 if (!motion.matches) {
@@ -141,6 +257,6 @@ function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide)
             if (e.key === "Escape") cancel(true);
         }, options);
     };
-    layout.dispose = () => { stop(); cancel(); };
+    layout.dispose = () => { sizer.cancel(); stop(); cancel(); };
     return layout;
 }
