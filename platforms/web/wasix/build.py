@@ -47,6 +47,15 @@ def host():
     shutil.copyfile(sdk / "LICENSE", site / "sdk/LICENSE")
     for project, flag, file in [(web, "--outFile", site / "runtime.js"), (here, "--outDir", site)]:
         subprocess.run(["node", web / "node_modules/typescript/bin/tsc", "-p", project, flag, file], check=True)
+    # Only pages with editable rich text load this bundle.
+    modules = web / "node_modules"
+    licenses = [p / "LICENSE" for p in sorted(modules.glob("prosemirror-*"))]
+    licenses.extend(modules / name / "LICENSE" for name in ("orderedmap", "rope-sequence", "w3c-keyname"))
+    (site / "rich.LICENSE.txt").write_text("\n".join(f"{p.parent.name}\n{p.read_text()}" for p in licenses))
+    subprocess.run(["node", "-e", """require('esbuild').buildSync({
+        entryPoints:['wasix/rich.ts'],bundle:true,minify:true,outfile:process.argv[1],
+        banner:{js:'/*! ProseMirror and dependencies: see rich.LICENSE.txt */'}
+    })""", site / "rich.js"], cwd=web, check=True)
     subprocess.run(["cargo", "build", "--locked", "--release", "-p", "byo-web",
                     "--target", "wasm32-unknown-unknown", "--example", "pipe"], check=True)
     shutil.copyfile(target / "wasm32-unknown-unknown/release/examples/pipe.wasm", site / "pipe.wasm")
@@ -74,6 +83,8 @@ def page(name, icon_base):
 <title>{title} · BYO/OS</title>
 <main aria-label="{title}" data-theme="standard" data-screen="web" data-allow-files data-allow-clipboard></main>
 '''
+    if name in ("notes", "editor", "mail"):
+        source += '<script src="rich.js"></script>\n'
     if name in daemons:
         source = source.replace("<main ", f'<main data-daemon="{daemons[name]}" ')
     if name in ("browser", "web-app"):

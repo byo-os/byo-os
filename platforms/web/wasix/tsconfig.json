@@ -7,5 +7,5 @@
         "outFile": null,
         "outDir": "../../../target/web-wasix"
     },
-    "files": ["pipes.d.ts","host.ts"]
+    "files": ["pipes.d.ts","host.ts","rich.ts"]
 }

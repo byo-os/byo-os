@@ -7,6 +7,7 @@ const { writeFileSync, existsSync, readdirSync } = require("node:fs");
 
 async function test(browser, url, name) {
     const page = await browser.newPage({ viewport: { width: 1080, height: 760 } });
+    if (process.env.BYO_WEB_TRACE) await require("./audit.cjs").trace(page, url);
     page.setDefaultTimeout(8000);
     const errors = [];
     let fatal;
@@ -258,6 +259,38 @@ async function test(browser, url, name) {
         if (name === "config-editor") {
             check = "restore setting";
             await main.getByText("Continue", { exact: true }).click();
+            const treeRoot = main.locator("[data-id=t-0]");
+            if ((await treeRoot.innerText()).trim() !== "Computer") throw Error("Duplicate sidebar label");
+            const table = main.locator("[data-kind=list-view][data-table]").first();
+            await table.locator("[data-slot=data]").first().waitFor();
+            await table.evaluate((list) => {
+                const header = list.querySelector("header");
+                const row = list.querySelector("[data-kind=list-item]");
+                const titles = Array.from(header.children);
+                if (titles.length !== 3) throw Error("Expected three column headings");
+                for (const [index, slot] of ["name", "kind", "data"].entries()) {
+                    const cell = row.querySelector(`[data-slot=${slot}]`).getBoundingClientRect();
+                    const title = titles[index].getBoundingClientRect();
+                    if (cell.width < 60 || Math.abs(cell.x - title.x) > 1 || cell.top < title.bottom)
+                        throw Error("Misaligned Config Editor column " + slot);
+                }
+            });
+            // A range reply replaces the visible rows. The viewport must stay
+            // at the requested end after the guest delivers the new children.
+            const lastIndex = await table.evaluate((list) => {
+                const row = list.querySelector("[data-kind=list-item]");
+                const height = row.getBoundingClientRect().height;
+                const header = list.querySelector("header").getBoundingClientRect().height;
+                list.scrollTop = list.scrollHeight;
+                return Math.round((list.scrollHeight - header) / height) - 1;
+            });
+            await table.locator(`[data-index="${lastIndex}"]`).waitFor();
+            if (
+                !(await table.evaluate((list) => list.scrollTop + list.clientHeight >= list.scrollHeight - 1))
+            )
+                throw Error("Config Editor jumped back to the top");
+            await table.evaluate((list) => (list.scrollTop = 0));
+            await table.locator('[data-index="0"]').waitFor();
             const open = async () => {
                 const address = main.locator("input[data-id^=address-]").first();
                 await address.fill("appearance");
@@ -461,6 +494,25 @@ async function test(browser, url, name) {
         if (name === "disk-utility" || name === "editor") {
             check = name === "disk-utility" ? "inspect MBR" : "save and reopen text";
             const editor = name === "editor";
+            if (editor) {
+                const documentField = main.locator("textarea:visible").first();
+                const pane = await documentField.locator("..").boundingBox();
+                if (!pane || pane.height < 200) throw Error("Missing document pane");
+                await page.mouse.click(pane.x + 20, pane.y + pane.height - 20);
+                await documentField.evaluate((field) => {
+                    const style = getComputedStyle(field);
+                    const pane = field.parentElement;
+                    if (
+                        field !== document.activeElement ||
+                        field.offsetHeight !== pane.clientHeight ||
+                        field.offsetWidth !== pane.clientWidth ||
+                        style.resize !== "none" ||
+                        style.borderWidth !== "0px" ||
+                        style.boxShadow !== "none"
+                    )
+                        throw Error("Plain text area must fill its pane without a frame or resize handle");
+                });
+            }
             const file = Buffer.alloc(1024 * 1024);
             file[510] = 0x55;
             file[511] = 0xaa;
@@ -577,17 +629,43 @@ async function test(browser, url, name) {
         if (name === "notes") {
             check = "restore note";
             await main.getByRole("button", { name: "New Note", exact: true }).first().click();
-            const note = main.locator("textarea:visible").first();
-            await note.fill("Notes in WASIX");
+            const note = main.locator(".ProseMirror:visible").first();
+            const tool = (id) => main.locator('[data-id="do-' + id + '"]');
+            await note.click();
+            await page.keyboard.insertText("Notes in WASIX");
+            await page.keyboard.press("Enter");
+            await tool("bullets").click();
+            await note.locator("[data-block=bullet]").waitFor();
+            await page.keyboard.insertText("First");
+            await page.keyboard.press("Enter");
+            await page.keyboard.insertText("Second");
+            await note.locator("[data-block=bullet]").nth(1).waitFor();
+            await tool("numbers").click();
+            await note.locator("[data-block=number]").waitFor();
+            await tool("numbers").click();
+            await note.locator("[data-block=number]").waitFor({ state: "detached" });
+            await tool("numbers").click();
+            await note.locator("[data-block=number]").waitFor();
+            for (let i = 0; i < 6; i++) await page.keyboard.press("Shift+ArrowLeft");
+            await tool("link").click();
+            const link = main.getByPlaceholder("Link address");
+            await link.fill("example.org");
+            await main.locator("[data-id=link-card]").evaluate((card) => {
+                const [cancel, add] = card.querySelectorAll("button");
+                if (
+                    getComputedStyle(card).backgroundColor === "rgba(0, 0, 0, 0)" ||
+                    add.getBoundingClientRect().left - cancel.getBoundingClientRect().right < 7
+                )
+                    throw Error("Missing popup background or action spacing");
+            });
+            await tool("link-set").click();
+            const linked = note.locator('[data-link="https://example.org"]');
+            if ((await linked.innerText()) !== "Second") throw Error("Incorrect linked range");
             await page.waitForTimeout(1800);
             await saveAndReload();
-            await page.waitForFunction(
-                () =>
-                    document.querySelector("main")?.innerText.includes("Notes in WASIX") ||
-                    Array.from(document.querySelectorAll("textarea")).some((el) =>
-                        el.value.includes("Notes in WASIX"),
-                    ),
-            );
+            await main.locator("[data-kind=list-item]").filter({ hasText: "Notes in WASIX" }).first().click();
+            await note.locator("[data-block=bullet]").waitFor();
+            await note.locator("[data-block=number] [data-link]").waitFor();
         }
         if (name === "about") {
             check = "version label";
@@ -759,6 +837,7 @@ async function test(browser, url, name) {
                 console.log(name, JSON.stringify(report[name]));
                 if (!report[name].ok) process.exitCode = 1;
             }
+            if (process.env.BYO_WEB_TRACE) require("./audit.cjs").save(process.env.BYO_WEB_TRACE);
             const passed = Object.values(report).filter((result) => result.ok);
             const exercised = passed.filter((result) => result.check !== "launch");
             console.log(

@@ -150,6 +150,8 @@ pub enum Action {
     Navigate(String),
     Close,
     Input(String),
+    RichInput(String, String, String),
+    Format(String, Vec<String>, String),
     Change(String),
     Enter(String),
     Key {
@@ -638,6 +640,29 @@ impl Runtime {
                     EventKind::Change,
                     vec![Prop::val("value", amount.to_string())],
                 )
+            }
+            ("text-field", Action::RichInput(value, spans, paragraphs))
+                if enabled("rich") && !enabled("read-only") =>
+            {
+                (
+                    EventKind::Input,
+                    vec![
+                        Prop::val("value", value),
+                        Prop::val("spans", spans),
+                        Prop::val("paragraphs", paragraphs),
+                    ],
+                )
+            }
+            ("text-field", Action::Format(paragraph, styles, link))
+                if enabled("rich") && listens("format") =>
+            {
+                let mut props = vec![Prop::val("paragraph", paragraph), Prop::val("link", link)];
+                for name in ["bold", "italic", "underline", "strike", "code"] {
+                    if styles.iter().any(|style| style == name) {
+                        props.push(Prop::flag(name));
+                    }
+                }
+                (EventKind::from_wire("format"), props)
             }
             ("text-field", Action::Input(_) | Action::Change(_)) if enabled("read-only") => {
                 return None;

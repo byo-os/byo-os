@@ -6,9 +6,16 @@
     "build": "python3 build.py"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@wasmer/sdk": "0.19.1"
+    "@wasmer/sdk": "0.19.1",
+    "prosemirror-commands": "1.7.3",
+    "prosemirror-history": "1.5.3",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.26.0",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-view": "1.46.0"
   }
 }

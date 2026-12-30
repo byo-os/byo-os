@@ -106,6 +106,31 @@ async function checkCollections(browser) {
     assert.equal(await item("first").evaluate(el => el.hidden),false);
     await item("ink").locator("input[type=color]").fill("#abcdef");
     assert.deepEqual(await last(),["ink",3,"#abcdef80"]);
+
+    // Missing and out-of-order cells must stay under their own headers.
+    await page.evaluate(() => apply({removed:[],nodes:[
+        node("list-view","table",{columns:"name=File Name 240\nkind=Type 100\nsize=Size 80 right",
+            count:"10",height:"120px",class:"w-full"},null,["row1"]),
+        node("list-item","row1",{index:"1"},"table",["/slot/row1/size","/slot/row1/name"]),
+        node("view","/slot/row1/size",{},"row1"),
+        node("view","/slot/row1/name",{},"row1"),
+    ]}));
+    assert.deepEqual(await item("table").locator("header span").allTextContents(),["File Name","Type","Size"]);
+    const size = item("/slot/row1/size");
+    assert.equal(await size.evaluate(el => el.offsetLeft),340);
+    assert.equal(await size.evaluate(el => getComputedStyle(el).justifyContent),"flex-end");
+    assert.equal(await item("row1").evaluate(el => el.offsetTop),58);
+    await page.setViewportSize({width:360,height:640});
+    await page.locator("[data-table][data-folded]").waitFor();
+    assert(await item("table").locator("header").isHidden());
+    assert.equal(await item("row1").evaluate(el => el.offsetTop),60);
+    assert(await size.evaluate(el => el.offsetTop > 0));
+    await item("table").evaluate(el => el.style.height = "317px");
+    await page.waitForFunction(() => document.querySelector("[data-id=row1]").offsetTop === 63);
+    assert.equal(await item("table").evaluate(el => el.scrollHeight),634);
+    await page.setViewportSize({width:960,height:640});
+    await item("table").locator("header").waitFor();
+    assert.equal(await size.evaluate(el => el.offsetLeft),340);
     await page.close();
 }
 

@@ -70,7 +70,7 @@ function navigationLayout(el: HTMLElement, sendBack: () => void, decide: Decide)
             }
         }
         if (inside && active?.closest("[hidden]")) {
-            const target = back.hidden
+            const target = back.hidden || !back.getClientRects().length
                 ? deck.querySelector<HTMLElement>(":scope > :not([hidden]) button:enabled")
                 : back;
             target?.focus({preventScroll:true});

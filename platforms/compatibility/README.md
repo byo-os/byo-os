@@ -5,6 +5,8 @@ porting. Then choose a [user operation](flows.md) to test on each host.
 The inventory measures demand. Only an executed test can demonstrate that
 an operation works. See [standalone browser coverage](../web/COVERAGE.md) for implemented subsets and evidence.
 
+For property-level gaps, see the [web audit](web-audit.md) and [generated matrix](web-properties.md).
+
 ## Reproduce
 
 From the repository root with Python 3.11 or newer, using only its standard library:

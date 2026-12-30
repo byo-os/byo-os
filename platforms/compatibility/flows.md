@@ -48,7 +48,7 @@ an explicit IndexedDB snapshot unless it downloads and reopens a file.
 | maps | Pan a map and search for a place | Fetch permitted map tiles and provider data. Use canvas or WebGPU for drawing. |
 | minefield | Reveal and flag cells and restart | Flags and reveals cells, then restarts the game. [Test][wasix] |
 | mixer | Adjust a stream's volume and verify gain | Web Audio for streams owned by the app. System mixing requires host access. |
-| notes | Edit a note in a folder and reopen it | Restores a new note from an explicit IndexedDB snapshot after reload. Folder changes are untested. [Test][wasix] |
+| notes | Edit a note in a folder and reopen it | Toggles lists, adds a link and restores the formatted note from IndexedDB after reload. Folder changes are untested. [Test][wasix] |
 | paint | Draw a stroke, undo it and export the image | Draws, undoes and redoes a stroke, then checks the PNG signature. [Test][wasix] |
 | panel | Show the clock and switch between running apps | App registry inside a web workspace. OS status needs a host. |
 | photos | Import images, open an album and inspect a photo | Imports a simulated folder and opens an image. Album creation is untested. [Test][wasix] |

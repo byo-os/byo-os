@@ -116,6 +116,18 @@ on the index and review the distribution terms before publishing.
   backend. Browser support varies by API and codec. The [catalog](catalog.py)
   lists boundaries for individual apps.
 
+## Rich text
+
+Notes, Editor and Mail load a local ProseMirror bundle (about 215 KiB minified
+before compression). The build includes dependency licenses in `rich.LICENSE.txt`.
+[The adapter](rich.ts) translates between BYO character offsets and browser
+positions, keeps list markers out of the saved text, and exchanges format
+commands and selection state through the runtime. It handles flat paragraphs
+and a subset of inline marks. Links are editable metadata and do not navigate.
+Plain fields continue to use browser inputs and textareas.
+
+See the [property audit](../../compatibility/web-audit.md) for gaps and trace instructions.
+
 ## Verify
 
 Install Playwright and its Chromium browser for the integration suite.

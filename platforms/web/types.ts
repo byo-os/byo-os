@@ -35,6 +35,8 @@ type Control =
     | [code: 24, picked: [path: string, type: string, width: number, height: number]]
     | [code: 25, marks: [data: string, undo: boolean, redo: boolean]]
     | [code: 26, pointer: [event:string,x:number,y:number,clientX:number,clientY:number,button:number,mods:number]]
+    | [code: 27, input: RichValue]
+    | [code: 28, format: RichFormat]
     | [code: 40, reply: Reply];
 type Send = (handle: Handle, ...action: Control) => void;
 type Decide = (width: number, dx: number, dy: number) => number;
@@ -57,6 +59,7 @@ type ServiceRequest = {ticket: number; props: Props} & (
 interface Batch {
     nodes: RenderNode[]; removed: string[]; error?: string;
     focus?: string|null; customize?: string|null; checkpoint?: number|null;
+    formats?: FormatMessage[];
     listMessages?: {id:string; kind:string; value:string}[];
     services?: ServiceRequest[];
 }
@@ -77,12 +80,15 @@ interface WebExports {
     main(argc: number, argv: number): number;
 }
 interface HostElement extends HTMLElement {
+    rich?: RichField;
     body?: HTMLElement; scrollBody?: HTMLElement; scrollObserver?: ResizeObserver;
     preview?: {dispose(): void; path?: string; modified?: Prop; entry?: Grant; update?(props: Props): void};
     popupListeners?: AbortController; lastHTML?: string; localChoice?: string|boolean|number;
     optionSignature?: string; showPage?(): void; reportViewSize?(): void; lastSize?: string;
     heading?: boolean; unavailable?: boolean; itemHidden?: Prop; lastCollapsed?: Prop;
     collapsed?: boolean; lastSelected?: string; columns?: number; layoutColumns?: number;
+    tableHeader?: HTMLElement;
+    tableColumns?: {name:string; title:string; width:number; right:boolean}[];
     reveal?(value:string): void; requestRows?(): void;
     tabNode?: RenderNode; current?: string; tabButton?: HTMLButtonElement;
     closeButton?: HTMLButtonElement; addButton?: HTMLButtonElement;

@@ -88,6 +88,14 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
             let (event, x, y, cx, cy, button, mods) = serde_json::from_str(&value()?).ok()?;
             Some(Action::Pointer(event, x, y, cx, cy, button, mods))
         }
+        27 => {
+            let (text, spans, paragraphs) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::RichInput(text, spans, paragraphs))
+        }
+        28 => {
+            let (paragraph, styles, link) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Format(paragraph, styles, link))
+        }
         40 => value().map(Action::Service),
         _ => None,
     }
@@ -274,6 +282,17 @@ impl Bridge {
             }
             _ => None,
         });
+        let formats: Vec<_> = commands.iter().filter_map(|command| {
+            let Command::Message { kind, target, props, .. } = command else { return None };
+            if kind.as_str() != "format" || self.runtime.tree().get(&target.to_string())?.kind.as_type() != Some("text-field") {
+                return None;
+            }
+            props.iter().find_map(|prop| match prop {
+                byo::Prop::Value {key, value} if matches!(key.as_ref(), "paragraph" | "style" | "link") =>
+                    Some(json!({"id":target.as_ref(), "key":key.as_ref(), "value":value.as_ref()})),
+                _ => None,
+            })
+        }).collect();
         let list_messages: Vec<_> = commands
             .iter()
             .filter_map(|cmd| {
@@ -309,7 +328,7 @@ impl Bridge {
         let services = self
             .services
             .project(&self.runtime, commands, &nodes, &delta.removed);
-        json!({"listMessages":list_messages,"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
+        json!({"formats":formats,"listMessages":list_messages,"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
             "checkpoint": record.then_some(self.serial)})
         .to_string()
     }
@@ -368,6 +387,9 @@ mod tests {
             +share-bar parts selectable options="apps=3 blue Apps"
             +media-view film path=movie events=state
             +text-field name read-only
+            +text-field note rich events="input,format"
+            .format note paragraph=bullet
+            .format grid style=bold
             +file-browser files multiple
             +file-view folder
             +font-dialog fonts modal
@@ -391,6 +413,10 @@ mod tests {
         assert_eq!(node("sections")["children"][0], "/slot/sections/a");
         assert_eq!(data["listMessages"][0]["value"], "3");
         assert_eq!(data["listMessages"][1]["value"], "4");
+        assert_eq!(
+            data["formats"],
+            json!([{"id":"note","key":"paragraph","value":"bullet"}])
+        );
         assert_eq!(node("parts")["options"][0][0], "apps");
         let mut call = |id: &str, code, value: &str| {
             let handle = node(id)["handle"].as_u64().unwrap() as u32;
@@ -404,7 +430,10 @@ mod tests {
             assert_eq!(target, id);
             Some(kind.as_str().to_owned())
         };
+        assert!(call("name", 27, r#"["x","",""]"#).is_none());
         for (id, code, value, event) in [
+            ("note", 27, r#"["x","0-1 bold","0 number"]"#, "input"),
+            ("note", 28, r#"["number",["bold"],""]"#, "format"),
             (
                 "files",
                 21,

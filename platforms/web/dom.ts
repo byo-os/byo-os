@@ -9,6 +9,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     const layouts = new Map<HostElement,ReturnType<typeof navigationLayout>>();
     function dispose(el?: HostElement) {
         if (!el) return;
+        el.rich?.destroy();
         el?.preview?.dispose();
         el?.popupListeners?.abort();
         el?.scrollObserver?.disconnect();
@@ -39,13 +40,20 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 el.style[key] = value+"px";
         }
         for (const token of el.classList) {
-            const match = /^(gap|p|px|py|pt|pb|w|h|text)-(?:\[(\d+(?:\.\d+)?)px\]|(\d+(?:\.\d+)?))$/.exec(token);
+            const match = /^(gap|p|px|py|pt|pb|pl|pr|w|h|max-w|text|rounded)-(?:\[(\d+(?:\.\d+)?)px\]|(\d+(?:\.\d+)?))$/.exec(token);
             if (!match) continue;
             const utilities = {gap:"gap",p:"padding",px:"paddingInline",py:"paddingBlock",
-                pt:"paddingTop",pb:"paddingBottom",w:"width",h:"height",text:"fontSize"} as const;
+                pt:"paddingTop",pb:"paddingBottom",pl:"paddingLeft",pr:"paddingRight","max-w":"maxWidth",
+                w:"width",h:"height",text:"fontSize",rounded:"borderRadius"} as const;
             const key = utilities[match[1] as keyof typeof utilities];
             el.style[key] = (match[2] ? Number(match[2]) : Number(match[3]) * 4) + "px";
         }
+        if (props["pointer-events"] === "none") el.style.pointerEvents = "none";
+        const color = props["background-color"], gradient = props["background-gradient"];
+        if (typeof color === "string" && /^#[0-9a-f]{3,8}$/i.test(color)) el.style.backgroundColor = color;
+        // Only plain color stops. Never let a guest supply an image URL.
+        if (typeof gradient === "string" && /^conic-gradient\(#[a-f0-9]{6}(?:,\s*#[a-f0-9]{6})+\)$/i.test(gradient))
+            el.style.backgroundImage = gradient;
         for (const key of ["variant","tone","size","pressed","raised"]) {
             if (props[key] === undefined) delete el.dataset[key];
             else el.dataset[key] = String(props[key]);
@@ -196,7 +204,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const pointer = (e:MouseEvent) => {
             const clicked = (e.target as Element).closest('[role="button"]');
             if (clicked && clicked !== el) return;
-            if (!events.has(e.type) || e.defaultPrevented || (e.target as Element).closest("button,input,select,textarea")) return;
+            if (!events.has(e.type) || e.defaultPrevented || (e.target as Element).closest("button,input,select,textarea,[contenteditable]")) return;
             if (e instanceof PointerEvent && e.type==="pointerdown" && events.has("pointermove")) el.setPointerCapture(e.pointerId);
             const rect=el.getBoundingClientRect();
             const mods = +e.ctrlKey + 2*Number(e.shiftKey) + 4*Number(e.altKey) + 8*Number(e.metaKey);
@@ -208,12 +216,14 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         el.onpointerdown = el.onpointermove = el.onpointerup = el.onpointercancel = el.onpointerleave = el.ondblclick = direct ? pointer : null;
         if (direct && events.has("pointermove")) el.style.touchAction = "none";
         el.onclick = clickable ? e => { if (!direct || !e.detail || events.has("click")) { e.stopPropagation(); send(handle,0); } } : null;
+        if (props["aria-label"]) el.setAttribute("aria-label",String(props["aria-label"]));
+        else el.removeAttribute("aria-label");
         if (clickable) el.setAttribute("role","button");
         else el.removeAttribute("role");
         if (clickable || props.focusable) el.tabIndex = 0;
         else el.removeAttribute("tabindex");
         const key = (e: KeyboardEvent) => {
-            if (e.isComposing || e.defaultPrevented || (e.target as Element).closest("select,input,textarea,summary")) return;
+            if (e.isComposing || e.defaultPrevented || (e.target as Element).closest("select,input,textarea,summary,[contenteditable]")) return;
             if (clickable && ["Enter"," "].includes(e.key)) {
                 e.preventDefault();
                 if (e.type === "keydown") el.click();
@@ -349,10 +359,54 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
     }
 
+    // LISTS.md encodes cells by slot name. The order of the slots may
+    // differ from the columns, and an empty cell may be absent entirely.
+    function table(el: HostElement, props: Props) {
+        const columns = String(props.columns || "").split("\n").filter(line => line.trim()).map(line => {
+            const split = line.indexOf("=");
+            const name = split < 0 ? line : line.slice(0,split);
+            const rest = line.slice(split+1);
+            const right = rest.endsWith(" right");
+            const title = right ? rest.slice(0,-6) : rest;
+            const size = / (\d+(?:\.\d+)?)$/.exec(title);
+            return {name,right,title:size ? title.slice(0,size.index) : title,
+                width:size ? Math.max(40,Number(size[1])) : 120};
+        });
+        el.tableColumns = columns;
+        el.toggleAttribute("data-table",!!columns.length);
+        if (!columns.length) {
+            el.tableHeader?.remove();
+            el.removeAttribute("data-folded");
+            return columns;
+        }
+        const header = el.tableHeader ??= document.createElement("header");
+        header.replaceChildren(...columns.map(column => {
+            const sorted = column.name === props.sort;
+            const cell = label("span",column.title + (sorted ? flag(props.descending) ? " ↓" : " ↑" : ""));
+            cell.toggleAttribute("data-right",column.right);
+            return cell;
+        }));
+        el.append(header);
+        // The first track yields space to the remaining fixed widths.
+        // The last takes any surplus, even when the first requests 4000px.
+        const others = columns.slice(1).reduce((sum,c) => sum+c.width,0);
+        const tracks = columns.map(({width},i) => i === columns.length-1 ? "minmax(40px,1fr)" :
+            i === 0 ? `clamp(100px,100% - ${others}px,${width}px)` : width+"px");
+        el.style.setProperty("--tracks",tracks.join(" "));
+        el.style.setProperty("--table-min",(columns.length > 1 ? 100+others : 40)+"px");
+        return columns;
+    }
+
     function list(el: HostElement, {kind,handle,props}: RenderNode, disabled: boolean) {
         const source = kind === "source-list", grid = kind === "grid-view";
         const count = Number(props.count);
-        const height = Math.max(1,Number(props["item-height"]) || (grid ? 112 : 28));
+        const fields = kind === "list-view" ? table(el,props) : [];
+        // Keep the name, type and value together across phone widths.
+        const typed = fields.length === 3 && fields[0].name === "name" && fields[1].name === "kind";
+        el.toggleAttribute("data-typed",typed);
+        const fullWidth = fields.reduce((sum,c) => sum+c.width,0);
+        const itemHeight = Math.max(1,Number(props["item-height"]) || (grid ? 112 : 28));
+        let height = itemHeight, headerHeight = 0;
         const width = Math.max(1,Number(props["item-width"]) || 112);
         if (el.lastSelected !== props.selected || el.dataset.selected === undefined) {
             el.lastSelected = props.selected;
@@ -364,6 +418,18 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         el.inert = disabled;
         const request = () => {
             if (!el.isConnected || el.requestRows !== request) return;
+            if (fields.length) {
+                const folded = fields.length > 1 && root.clientWidth < 600 && (typed || el.clientWidth < fullWidth);
+                el.toggleAttribute("data-folded",folded);
+                // Distribute the remaining space over whole phone rows so the
+                // footer doesn't split a title from its value at either end.
+                const minimum = Math.max(60,itemHeight);
+                const rows = Math.floor(el.clientHeight/minimum);
+                height = !folded ? itemHeight : rows >= 4 ? el.clientHeight/rows : minimum;
+                headerHeight = folded ? 0 : 30;
+                el.style.setProperty("--row",height+"px");
+                el.style.setProperty("--header-height",headerHeight+"px");
+            }
             el.columns = grid ? Math.max(1,Math.floor(el.clientWidth/width)) : 1;
             if (!source) el.style.setProperty("--extent",Math.ceil(count/el.columns)*height+"px");
             if (el.layoutColumns !== el.columns) {
@@ -372,7 +438,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             }
             if (disabled || !count || (!source && !el.clientHeight)) return;
             const first = source ? 0 : Math.max(0,Math.floor(el.scrollTop/height)-2)*el.columns;
-            const last = source ? count-1 : Math.min(count-1,(Math.ceil((el.scrollTop+el.clientHeight)/height)+3)*el.columns-1);
+            const last = source ? count-1 : Math.min(count-1,(Math.ceil((el.scrollTop+el.clientHeight-headerHeight)/height)+3)*el.columns-1);
             const range = JSON.stringify([first,last]);
             if (first <= last && el.dataset.range !== range) {
                 el.dataset.range = range;
@@ -388,7 +454,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             send(handle,13,index);
         };
         el.onclick = event => {
-            if ((event.target as Element).closest("button,input,select,textarea")) return;
+            if ((event.target as Element).closest("button,input,select,textarea,[contenteditable]")) return;
             const row = (event.target as Element).closest<HostElement>("[data-index]");
             if (!row || row.parentElement !== el || row.heading || row.unavailable) return;
             const index = row.dataset.index!;
@@ -420,7 +486,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             } else {
                 const top = Math.floor(i/columns)*height;
                 if (top < el.scrollTop) el.scrollTop = top;
-                else if (top+height > el.scrollTop+el.clientHeight) el.scrollTop = top+height-el.clientHeight;
+                else if (top+height > el.scrollTop+el.clientHeight-headerHeight) el.scrollTop = top+height+headerHeight-el.clientHeight;
                 select(String(i));
             }
         };
@@ -432,7 +498,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 const columns = grid ? Math.max(1,Math.floor(el.clientWidth/width)) : 1;
                 const top = Math.floor(Number(value)/columns)*height;
                 if (top < el.scrollTop) el.scrollTop = top;
-                else if (top+height > el.scrollTop+el.clientHeight) el.scrollTop = top+height-el.clientHeight;
+                else if (top+height > el.scrollTop+el.clientHeight-headerHeight) el.scrollTop = top+height+headerHeight-el.clientHeight;
             }
         };
         el.requestRows = request;
@@ -449,9 +515,17 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             } else if (row.dataset.kind === "list-item") {
                 const columns = el.columns || 1;
                 const index = Number(row.dataset.index);
-                row.style.top = "calc(var(--row) * "+Math.floor(index/columns)+")";
+                row.style.top = "calc(var(--header-height,0px) + var(--row) * "+Math.floor(index/columns)+")";
                 row.style.left = (index%columns)*100/columns+"%";
                 row.style.width = 100/columns+"%";
+                if (el.tableColumns) for (const cell of hostChildren(row)) {
+                    const i = el.tableColumns.findIndex(c => c.name === cell.dataset.slot);
+                    cell.style.setProperty("--column",i < 0 ? "" : String(i+1));
+                    cell.dataset.column = String(i+1);
+                    cell.toggleAttribute("data-right",!!el.tableColumns[i]?.right);
+                }
+            } else if (row === el.tableHeader) {
+                continue;
             }
             row.setAttribute("aria-selected",String(row.dataset.index === el.dataset.selected));
         }
@@ -687,7 +761,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const {id,kind,props,handle,navigation,children} = node;
         let previous = elements.get(id);
         const submenu = kind === "menu-item" && children.length;
-        const tag = ["alert","color-dialog","font-dialog","image-picker","print-dialog"].includes(kind) ? "dialog" : kind === "text-field" && flag(props.multiline) && props.purpose !== "password" ? "textarea" :
+        const rich = kind === "text-field" && flag(props.rich) && flag(props.multiline) &&
+            props.purpose !== "password" && !flag(props["read-only"]) && window.byoRichField;
+        const tag = rich ? "div" : ["alert","color-dialog","font-dialog","image-picker","print-dialog"].includes(kind) ? "dialog" : kind === "text-field" && flag(props.multiline) && props.purpose !== "password" ? "textarea" :
             kind === "segmented" && node.needsMenu && root.clientWidth < 600 ? "select" :
             submenu ? "details" : kind === "menu-item" && props.type === "separator" ? "hr" : kind === "app-window" && props.parent ? "dialog" : tags.get(kind) ?? "div";
         if (previous?.dataset.kind !== kind || previous.localName !== tag) {
@@ -707,7 +783,12 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         if (id.startsWith("/slot/")) el.dataset.slot = id.split("/").at(-1);
         el.className = props.class ?? "";
         // Only accept numeric spacing utilities. Never copy arbitrary CSS or HTML.
+        // A range reply can replace all the visible rows. Keep the spacer
+        // sized until requestRows measures the new viewport, otherwise a
+        // layout read in this batch clamps scrollTop back to zero.
+        const extent = el.style.getPropertyValue("--extent");
         el.style.cssText = "";
+        if (extent) el.style.setProperty("--extent",extent);
         if (kind === "scroll-view") scrollView(el,node);
         geometry(el, props);
         graphics.bind(el,props["background-image"]);
@@ -835,8 +916,12 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             };
         } else if (kind === "toolbar") {
             el.setAttribute("role", "toolbar");
-        } else if (kind === "toolbar-space" && props.flexible) {
+        } else if ((kind === "toolbar-space" || kind === "toolbar-item") && flag(props.flexible)) {
             el.style.flex = "1";
+            if (kind === "toolbar-item") {
+                const minimum = Math.max(0,Number(props["min-width"]) || 100);
+                el.style.minWidth = "min("+minimum+"px, 28%)";
+            }
         } else if (kind === "checkbox" || kind === "switch") {
             if (!el.firstChild) {
                 const input = document.createElement("input");
@@ -859,6 +944,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 send(handle,3,String(next));
             };
             el.lastChild!.nodeValue = props.label ?? "";
+        } else if (rich) {
+            const value: RichValue = [props.value ?? "",String(props.spans || ""),String(props.paragraphs || "")];
+            el.rich ??= rich(el,value,data => send(handle,27,data),data => send(handle,28,data));
+            el.rich.update(value,disabled,props.label || props.placeholder || id);
         } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
             const slider = kind === "slider";
             if (el instanceof HTMLInputElement) el.type = slider ? "range" :
@@ -892,9 +981,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             el.title = props.shortcut || props.tooltip || (props.icon ? props.label || "" : "");
             el.type = "button";
             el.disabled = disabled;
-            el.toggleAttribute("data-primary",flag(props.primary));
+            el.toggleAttribute("data-primary",flag(props.primary) || props.variant === "primary");
             el.textContent = props.label ?? "";
             el.dataset.label = props.label || props.tooltip || props.icon || id;
+            el.toggleAttribute("data-back",props.name === "back");
             if (props.icon) el.prepend(icon(props.icon,props));
             if (!props.label && props.icon) el.setAttribute("aria-label",props.tooltip || props.icon);
             else el.removeAttribute("aria-label");
@@ -1051,7 +1141,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         return el?.localName === "details" || layouts.has(el) ? el.lastElementChild as HTMLElement : el;
     }
 
-    return ({nodes, removed, focus, customize, listMessages = []}: Batch) => {
+    return ({nodes, removed, focus, customize, formats = [], listMessages = []}: Batch) => {
         for (const id of removed) {
             const el = elements.get(id);
             if (el?.dataset.kind === "state" && id === "draft" && root.dataset.storage) {
@@ -1085,6 +1175,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         for (const {id,parent} of nodes) {
             for (const key of [id,parent]) {
                 const group = key && elements.get(key);
+                if (group && group.dataset.kind === "list-item" && group.parentElement?.hasAttribute("data-table"))
+                    groups.add(group.parentElement);
                 if (group && ["source-list","grid-view","list-view","tabs","tab-view","button-group"].includes(group.dataset.kind ?? ""))
                     groups.add(group);
             }
@@ -1127,7 +1219,19 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             root.replaceChildren(reopen);
         }
         if (customize && elements.has(customize)) toolbarSettings(element(customize));
-        if (focus) elements.get(focus)?.focus({preventScroll:true});
+        // Formatting may send input back to the guest. Let the current WASM
+        // commit return before making another call through its input buffer.
+        for (const message of formats) {
+            const field = elements.get(message.id)?.rich;
+            if (field) queueMicrotask(() => {
+                if (elements.get(message.id)?.rich === field) field.format(message);
+            });
+        }
+        if (focus) {
+            const target = elements.get(focus);
+            if (target?.rich) target.rich.focus();
+            else target?.focus({preventScroll:true});
+        }
         const configs = new Map(nodes.filter(n => n.navigation).map(n => [element(n.id), n.navigation ?? undefined]));
         for (const [el, layout] of layouts) layout(configs.get(el));
         // Mount all the content before letting the browser choose initial focus.
