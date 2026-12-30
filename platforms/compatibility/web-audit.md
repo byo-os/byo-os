@@ -10,10 +10,63 @@ piece of window metadata can rank higher than a broken button.
 | Area | Evidence from the WASIX suite | Next behavior to check |
 | --- | --- | --- |
 | Window sizing and safe areas | 49 apps send minimum dimensions. 45 send a bar height. 47 use `rounded-concentric`. | Resize Config Editor across the sidebar breakpoint. Check toolbar clearance, nested corners, bottom insets and the last row at phone widths. Keep the page usable when desktop minimums exceed the viewport. |
-| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. The browser supports some manual visibility preferences but lacks the desktop priority algorithm. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
-| Text editing | 28 apps specify `text-field.spelling`. The adapter leaves browser defaults in effect. Field-level `wrap`, `rows` and `text-class` also need handling. | Exercise long lines, soft wrapping, spellcheck, keyboard submission and read-only fields. Test formatting commands separately from property updates. |
-| Lists and files | Five apps request list sections. Five supply `file-dialog.accept`. The file picker derives extensions from `filters`. | Check section headings and selection across virtual ranges. Validate file restrictions with both picker implementations. |
+| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. Navigation still needs a dedicated collapse and resize pass. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
+| Text editing | 28 apps specify `text-field.spelling`. The browser now receives spelling preferences, line wrapping, rows and text styles. | Exercise long lines, soft wrapping, spellcheck, keyboard submission and read-only fields. Test formatting commands separately from property updates. |
+| Lists and files | Five apps request list sections. Five supply `file-dialog.accept` for the action label. The file picker derives extensions from `filters`. | Check section headings and selection across virtual ranges. Validate file restrictions with both picker implementations. |
 | Service boundaries | Settings, notifications, screen capabilities and process state have separate providers or require a host. | Use the [workflow inventory](flows.md) and [provider catalog](../web/wasix/catalog.py) to distinguish sandbox support from operations requiring a host. |
+
+### Layout and window regression tests
+
+[The layout suite](../web/layout.test.cjs) sends batches directly to the web
+renderer. It checks computed geometry, stacking, transform matrices, paint,
+controlled and initial scroll positions, nested corner radii, safe insets and
+menu placement when resizing. It changes and removes props and checks that
+invalid declarations cannot load arbitrary image URLs. Run with Chromium and
+Playwright installed as for the WASIX tests.
+
+```sh
+python3 platforms/web/build.py tally
+node platforms/web/layout.test.cjs
+```
+
+The browser clamps window minimums to the available host pane. An overlay
+reserves the requested bar height on desktop. Phones rely on actual safe
+insets supplied by the guest. Browser shadows, clip paths and 3D transforms
+approximate compositor effects. The layout checks do not verify a native
+window manager, PBR materials, arbitrary transforms of clipped ancestors,
+or the compositor’s pixel output.
+
+### Text and field regression tests
+
+Run `node platforms/web/text.test.cjs` after building both tally and the
+WASIX host. The test covers label typography, overlapping Unicode ranges,
+carets, marks, event delivery, removing styles, preserving an edit during a
+patch, password spelling defaults, Tab, Enter, Shift+Enter, placeholders
+and growing multiline fields. Runtime bridge tests check the callback handles
+and event subscriptions separately.
+
+Spelling and keyboard hints use the browser's language and input facilities.
+A keyboard can ignore a hint. Automatic textarea growth uses CSS
+`field-sizing: content`. On engines without that property the textarea keeps
+the requested row count. Styled runs implement a subset of the compositor
+classes. The browser may shape text differently at run boundaries. Font
+objects still depend on access to a file granted to the app.
+
+### Toolbars and popups
+
+`platforms/web/toolbars.test.cjs` exercises priority overflow, pinned items,
+grouped actions, keyboard focus, popup positioning and customization. Named
+toolbars store visibility and order in browser storage. Test embedded fields
+separately because they have no equivalent command in the More menu.
+Window placement and menu gestures still need desktop parity checks.
+
+### File dialogs
+
+The [service suite](../web/services.test.cjs) checks parent blocking,
+cancellation, modeless behavior, directory grants, preferred filters and
+the custom action label separately. See [browser service limits](../web/SERVICES.md).
+The desktop manual also documents `modeless` outside its property tables.
+This pass adds it to the inventory alongside the original audit entries.
 
 ### Notes regression
 
@@ -46,7 +99,7 @@ that check.
   tokens on the way into the renderer. Reads are observed through JS property
   access. Rust can consume properties earlier. Screenshot uses a browser capture
   page and does not supply a render tree. Only use synthetic test fixtures.
-- Class matches include CSS selectors and the numeric grammar in `geometry`.
+- Class matches include CSS selectors and numeric utilities, concentric corners and safe-area classes.
   An inherited default can already provide the intended result. A selector
   can also miss an element because of its parent, theme, state or viewport.
   Desktop class candidates include literal match arms, utility prefixes and skins.

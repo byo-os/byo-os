@@ -3,6 +3,7 @@
 function browserServices(root: HTMLElement, send: Send, icon?: IconService, guest?: GuestFiles, pixels?: GuestPipes["pixels"], live?: GuestPipes["live"]) {
     const files = new Map<string,Grant>();
     const dialogs = new Map<string,AbortController>();
+    const waiting = new WeakMap<HTMLElement,{count:number,wasInert:boolean}>();
     const limit = 8 * 1024 * 1024;
     const enabled = (name: string) => root.hasAttribute("data-allow-" + name);
     const active = () => navigator.userActivation?.isActive === true;
@@ -43,30 +44,82 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
         });
     }
 
+    // A picker may outlive its requesting window or be replaced before
+    // completion. Only block the specified parent, and release it on abort
+    // even if the OS still has a native picker open.
+    async function fileDialog(props:Props, signal:AbortSignal):Promise<Reply> {
+        const parent = typeof props.parent === "string" && !flag(props.modeless)
+            ? root.querySelector<HTMLElement>(`[data-kind=app-window][data-id="${CSS.escape(props.parent)}"]`) : null;
+        if (!parent) return choose(props,signal);
+        const state = waiting.get(parent) ?? {count:0,wasInert:parent.inert};
+        state.count++;
+        waiting.set(parent,state);
+        parent.inert = true;
+        let done = false;
+        const release = () => {
+            if (done) return;
+            done = true;
+            if (--state.count === 0) {
+                parent.inert = state.wasInert;
+                waiting.delete(parent);
+            }
+        };
+        signal.addEventListener("abort",release,{once:true});
+        try { return await choose(props,signal); }
+        finally { signal.removeEventListener("abort",release); release(); }
+    }
+
     async function choose(props: Props, signal: AbortSignal, continued=false): Promise<Reply> {
         if (!enabled("files")) return {error:"denied"};
         const {mode = "open"} = props;
         if (guest && !continued && (!active() || !root.querySelector('[data-kind="app-window"]'))) {
             return new Promise((resolve,reject) => {
+                const dialog = document.createElement("dialog");
+                const title = document.createElement("h3");
+                title.textContent = props.title || (mode === "folder" ? "Choose Folder" : mode === "open" ? "Choose File" : "Save File");
+                dialog.setAttribute("aria-label",title.textContent);
                 const button = document.createElement("button");
-                button.textContent = mode === "folder" ? "Import Folder…" : mode === "open" ? "Open File…" : "Save a Copy…";
+                const cancel = document.createElement("button");
+                cancel.textContent = "Cancel";
+                button.textContent = props.accept || (mode === "folder" ? "Import Folder…" : mode === "open" ? "Open File…" : "Save a Copy…");
+                const dismiss = () => {
+                    signal.removeEventListener("abort",close);
+                    dialog.close();
+                    dialog.remove();
+                };
+                const close = () => { dismiss(); resolve({}); };
+                cancel.onclick = close;
+                dialog.onkeydown = e => { if (e.key === "Escape") close(); };
                 button.onclick = () => {
                     if (!active()) return;
-                    button.remove();
+                    dismiss();
                     choose(props,signal,true).then(resolve,reject);
                 };
-                signal.addEventListener("abort",()=>{button.remove();resolve({});},{once:true});
-                button.dataset.kind = "button";
-                root.append(button);
+                signal.addEventListener("abort",close,{once:true});
+                button.dataset.kind = cancel.dataset.kind = "button";
+                button.dataset.primary = "";
+                const actions=document.createElement("div");
+                actions.className="gap-buttons";
+                actions.style.display="flex";
+                actions.style.justifyContent="end";
+                actions.append(cancel,button);
+                dialog.append(title,actions);
+                root.append(dialog);
+                dialog.show();
+                button.focus();
             });
         }
         if (!active()) return {error:"gesture-required"};
+        // The guest can suggest a previously granted directory, never a
+        // filesystem path or a handle from another session.
+        const folder=typeof props.folder==="string" ? files.get(props.folder) : undefined;
+        const start=folder?.mode==="folder" ? {startIn:folder.file} : {};
         const {label, types, accept} = formats(props);
         const multiple = yes(props.multiple);
         let chosen: FileChoice[]|undefined;
         if (mode === "open") {
             if (window.showOpenFilePicker) {
-                try { chosen = await window.showOpenFilePicker({multiple, types}); }
+                try { chosen = await window.showOpenFilePicker({multiple, types,...start}); }
                 catch (e) {
                     if (!(e instanceof Error) || e.name !== "SecurityError" && e.name !== "NotSupportedError") throw e;
                 }
@@ -75,7 +128,7 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
             chosen ??= await inputFiles(accept, multiple, signal);
         } else if (mode === "folder") {
             if (!window.showDirectoryPicker) return {error:"unsupported"};
-            chosen = [await window.showDirectoryPicker({mode:"read"})];
+            chosen = [await window.showDirectoryPicker({mode:"read",...start})];
         } else if (mode === "save") {
             const suggestedName = validName(props.name) ? props.name : "Untitled";
             if (guest) {
@@ -84,7 +137,7 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
                 return validName(name) ? {paths:await guest.savePath(name),filter:label} : {error:"invalid-name"};
             }
             if (window.showSaveFilePicker) {
-                try { chosen = [await window.showSaveFilePicker({suggestedName, types})]; }
+                try { chosen = [await window.showSaveFilePicker({suggestedName, types,...start})]; }
                 catch (e) {
                     if (!(e instanceof Error) || e.name !== "SecurityError" && e.name !== "NotSupportedError") throw e;
                 }
@@ -437,7 +490,7 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
             return pixels(Number(props.size),Number(props.x),Number(props.y));
         if (target === "icons:all" && icon) return icon.request(kind,props);
         if (kind === "save" && target && pictures) return pictures.save(target,props);
-        if (kind === "file-dialog" && id !== undefined) return choose(props, signal);
+        if (kind === "file-dialog" && id !== undefined) return fileDialog(props, signal);
         if (guest && kind === "write" && target && typeof props.data === "string") {
             const tty = root.querySelector<HTMLElement>(`[data-kind="tty"][data-id="${CSS.escape(target)}"]`);
             if (!tty || props.data.length > 1024*1024) return {error:"invalid-data"};

@@ -1,14 +1,34 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
 function renderer(root: HTMLElement, send: Send, decide: Decide, preview: ReturnType<typeof browserServices>["preview"], icon: IconService, graphics = kittyGraphics()) {
     const elements = new Map<string,HostElement>();
+    const toolbars = toolbarManager(root,icon,elements);
+    const corners = cornerLayout(root);
+    const safe = safeLayout(root);
     function element(id: string) {
         const el = elements.get(id);
         if (!el) throw new Error("Missing render node " + id);
         return el;
     }
     const layouts = new Map<HostElement,ReturnType<typeof navigationLayout>>();
+    // A window can have a phone-only sidebar toolbar and a detail toolbar.
+    // Re-evaluate after navigation, even if the menu itself was not patched.
+    const windowMenus = new Set<HTMLElement>();
+    function placeMenus() {
+        for (const menu of windowMenus) {
+            const frame = elements.get(menu.dataset.window!);
+            if (!frame) continue;
+            const bars = frame.querySelectorAll<HTMLElement>('[data-kind=toolbar]');
+            const bar = [...bars].find(el => !el.closest("[inert]") && el.getClientRects().length);
+            const target = bar ?? root;
+            if (menu.parentElement !== target) target.append(menu);
+        }
+    }
     function dispose(el?: HostElement) {
         if (!el) return;
+        windowMenus.delete(el);
+        toolbars.remove(el);
+        safe.remove(el);
+        corners.remove(el);
         el.rich?.destroy();
         el?.preview?.dispose();
         el?.popupListeners?.abort();
@@ -22,6 +42,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const el = target as HostElement;
             layouts.get(el)?.(); el.requestRows?.(); el.reportViewSize?.();
         }
+        placeMenus();
     });
     const tags = new Map([
         ["select", "select"], ["app-window", "section"], ["text", "span"], ["button", "button"],
@@ -49,11 +70,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             el.style[key] = (match[2] ? Number(match[2]) : Number(match[3]) * 4) + "px";
         }
         if (props["pointer-events"] === "none") el.style.pointerEvents = "none";
-        const color = props["background-color"], gradient = props["background-gradient"];
-        if (typeof color === "string" && /^#[0-9a-f]{3,8}$/i.test(color)) el.style.backgroundColor = color;
-        // Only plain color stops. Never let a guest supply an image URL.
-        if (typeof gradient === "string" && /^conic-gradient\(#[a-f0-9]{6}(?:,\s*#[a-f0-9]{6})+\)$/i.test(gradient))
-            el.style.backgroundImage = gradient;
+        compositorPaint(el.style,props);
         for (const key of ["variant","tone","size","pressed","raised"]) {
             if (props[key] === undefined) delete el.dataset[key];
             else el.dataset[key] = String(props[key]);
@@ -184,7 +201,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     }
 
     function viewInput(el: HostElement, {handle,props}: RenderNode) {
-        const events = new Set((props.events || "").split(",").map(s=>s.trim()));
+        const events = new Set((props.events || "").split(",").map(s=>s.trim().split(/\s+/)[0]));
         if (events.has("resize")) {
             el.reportViewSize = () => {
                 const dimensions: ViewSize = [el.clientWidth,el.clientHeight,el.scrollWidth,el.scrollHeight];
@@ -212,7 +229,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 Math.round(e.clientX),Math.round(e.clientY),e.button,mods]);
             e.stopPropagation();
         };
-        const direct = root.hasAttribute("data-app") && events.has("pointerdown");
+        const direct = root.hasAttribute("data-app") && [...events].some(name=>name.startsWith("pointer") || name==="dblclick");
         el.onpointerdown = el.onpointermove = el.onpointerup = el.onpointercancel = el.onpointerleave = el.ondblclick = direct ? pointer : null;
         if (direct && events.has("pointermove")) el.style.touchAction = "none";
         el.onclick = clickable ? e => { if (!direct || !e.detail || events.has("click")) { e.stopPropagation(); send(handle,0); } } : null;
@@ -791,9 +808,13 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         if (extent) el.style.setProperty("--extent",extent);
         if (kind === "scroll-view") scrollView(el,node);
         geometry(el, props);
+        corners.update(el,props);
+        safe.update(el,props);
+        toolbars.update(el,node);
         graphics.bind(el,props["background-image"]);
         el.toggleAttribute("data-dense",el.classList.contains("absolute") && parseFloat(props.width ?? "") <= 10);
         el.hidden = flag(props.hidden);
+        if (kind === "app-window") windowLimits(el,props);
         if (kind === "app-window" && !props.parent) {
             el.style.setProperty("--window-width", Math.max(240,Number(props.width) || 480)+"px");
             if (root.dataset.app) el.style.setProperty("--window-height",Math.max(240,Number(props.height)||560)+"px");
@@ -821,8 +842,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                     send(handle,18,[el.clientWidth,el.clientHeight,0,0]);
             };
             observer.observe(el);
-        } else if (kind === "view") {
+        } else if (kind === "view" || kind === "layer" || kind === "window") {
             viewInput(el,node);
+            compositorLayout(el,props);
+            if (kind === "window" && props.title) el.title = props.title;
         } else if (kind === "select" || kind === "segmented" || kind === "radio-group") {
             choices(el,node,disabled);
         } else if (["image-picker","annotation-view","print-dialog"].includes(kind)) {
@@ -882,6 +905,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         } else if (kind === "button-group") {
             el.setAttribute("role","group");
             el.toggleAttribute("data-separators",flag(props.separators));
+            el.toggleAttribute("data-outline",disabled);
+            if (props.label) el.setAttribute("aria-label",props.label);
+            else el.removeAttribute("aria-label");
         } else if (kind === "color-dialog" || kind === "color-well") {
             color(el,node,disabled);
         } else if (kind === "tab-view") {
@@ -911,17 +937,16 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (kind === "menu-item") summary.append(icon("sf:chevron.right"));
             else if (root.dataset.theme) summary.prepend(icon(props.icon || "sf:ellipsis",props));
             if (props.window) el.dataset.window = props.window;
+            else delete el.dataset.window;
+            if (kind === "menu" && props.window) windowMenus.add(el);
+            else windowMenus.delete(el);
             el.onkeydown = e => {
                 if (e.key === "Escape") { el.open = false; (el.firstElementChild as HTMLElement).focus(); }
             };
         } else if (kind === "toolbar") {
-            el.setAttribute("role", "toolbar");
+            observer.observe(el);
         } else if ((kind === "toolbar-space" || kind === "toolbar-item") && flag(props.flexible)) {
             el.style.flex = "1";
-            if (kind === "toolbar-item") {
-                const minimum = Math.max(0,Number(props["min-width"]) || 100);
-                el.style.minWidth = "min("+minimum+"px, 28%)";
-            }
         } else if (kind === "checkbox" || kind === "switch") {
             if (!el.firstChild) {
                 const input = document.createElement("input");
@@ -945,9 +970,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             };
             el.lastChild!.nodeValue = props.label ?? "";
         } else if (rich) {
-            const value: RichValue = [props.value ?? "",String(props.spans || ""),String(props.paragraphs || "")];
-            el.rich ??= rich(el,value,data => send(handle,27,data),data => send(handle,28,data));
-            el.rich.update(value,disabled,props.label || props.placeholder || id);
+            const value: RichValue = [props.value ?? props["default-value"] ?? "",String(props.spans || ""),String(props.paragraphs || "")];
+            el.rich ??= rich(el,value,data => send(handle,27,data),data => send(handle,28,data),value => send(handle,4,value));
+            el.rich.update(value,disabled,flag(props.tabs),flag(props.submit));
+            fieldOptions(el,props,id);
         } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
             const slider = kind === "slider";
             if (el instanceof HTMLInputElement) el.type = slider ? "range" :
@@ -965,11 +991,22 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 el.max = props.max ?? "100";
                 el.step = props.step ?? "1";
             }
-            if (props.value !== undefined && el.value !== props.value) el.value = props.value;
+            // An unrelated patch repeats the last guest value. Keep local edits
+            // until the guest actually changes the value.
+            if (props.value !== undefined && (slider || props.value !== previous.lastGuestValue) && el.value !== props.value)
+                el.value = props.value;
+            previous.lastGuestValue = props.value;
+            if (!slider) fieldOptions(el,props,id);
             el.oninput = () => send(handle, 2, el.value);
             el.onchange = () => send(handle, 3, el.value);
             el.onkeydown = e => {
-                if (!slider && tag === "input" && e.key === "Enter" && !e.isComposing) {
+                if (slider || e.isComposing || disabled || el.readOnly) return;
+                if (el instanceof HTMLTextAreaElement && e.key === "Tab" && flag(props.tabs) &&
+                    !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) {
+                    e.preventDefault();
+                    el.setRangeText("\t",el.selectionStart,el.selectionEnd,"end");
+                    el.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"insertText",data:"\t"}));
+                } else if (e.key === "Enter" && (tag === "input" || (flag(props.submit) && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey))) {
                     e.preventDefault();
                     send(handle, 4, el.value);
                 }
@@ -985,10 +1022,23 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             el.textContent = props.label ?? "";
             el.dataset.label = props.label || props.tooltip || props.icon || id;
             el.toggleAttribute("data-back",props.name === "back");
-            if (props.icon) el.prepend(icon(props.icon,props));
-            if (!props.label && props.icon) el.setAttribute("aria-label",props.tooltip || props.icon);
+            const sign = !props.tone && !flag(props.primary) && props.variant!=="primary" && props.variant!=="danger" &&
+                (props.sign==="close" || props.sign==="add") ? props.sign : undefined;
+            if (sign) el.textContent = sign==="close" ? "×" : "+";
+            else if (props.icon) el.prepend(icon(props.icon,props));
+            const accessible = props["aria-label"] || (sign && (props.label || (sign==="close"?"Close":"Add"))) ||
+                (!props.label && (props.tooltip || props.icon));
+            if (accessible) el.setAttribute("aria-label",String(accessible));
             else el.removeAttribute("aria-label");
-            el.onclick = () => {
+            el.toggleAttribute("data-solid",flag(props.solid));
+            const opens = flag(props["opens-menu"]);
+            if (opens) el.setAttribute("aria-haspopup","menu");
+            else el.removeAttribute("aria-haspopup");
+            el.onpointerdown = opens ? e => {
+                if (e.button===0 && !el.disabled) { e.stopPropagation(); send(handle,0); }
+            } : null;
+            el.onclick = e => {
+                if (opens && e.detail) return;
                 const target = props.toggles && elements.get(props.toggles);
                 if (target && layouts.has(target)) {
                     target.toggleAttribute("data-collapsed");
@@ -1000,15 +1050,11 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 send(handle, 0);
             };
             if ("selected" in props || el.hasAttribute("aria-pressed")) {
-                el.setAttribute("aria-pressed", String("selected" in props));
+                el.setAttribute("aria-pressed", String(flag(props.selected)));
             }
         } else if (kind === "text") {
-            el.textContent = props.content ?? "";
-            const family=props["font-family"];
-            const font=typeof family==="string" && /^\$font\((font[0-9]+)\)/.exec(family);
-            if(root.dataset.app==="font-book") el.style.fontFamily=font?"BYO-"+font[1]+", sans-serif":"";
-            const size = Number(props["font-size"]);
-            if (Number.isFinite(size)) el.style.fontSize = Math.min(512, Math.max(1, size)) + "px";
+            renderLabel(el,props);
+            viewInput(el,node);
         } else if (kind === "alert") {
             alertDialog(el,node);
         } else if (kind === "app-window") {
@@ -1020,40 +1066,6 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 };
             }
         }
-    }
-
-    function toolbarSettings(bar: HTMLElement) {
-        const dialog = document.createElement("dialog");
-        dialog.setAttribute("aria-label","Customize toolbar");
-        const title = document.createElement("h3");
-        title.textContent = "Customize toolbar";
-        dialog.append(title);
-        for (const button of bar.querySelectorAll<HTMLButtonElement>(":scope > button")) {
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.checked = !button.hidden;
-            checkbox.onchange = () => {
-                button.hidden = !checkbox.checked;
-                toolbarOverrides.set(button.dataset.id!,button.hidden);
-                if (root.dataset.storage) {
-                    try { localStorage.setItem(root.dataset.storage+".toolbar",JSON.stringify([...toolbarOverrides])); } catch {}
-                }
-            };
-            const label = document.createElement("label");
-            label.append(checkbox,button.dataset.label ?? "");
-            dialog.append(label);
-        }
-        const done = document.createElement("button");
-        done.textContent = "Done";
-        done.onclick = () => dialog.close();
-        dialog.onclose = () => dialog.remove();
-        dialog.append(done);
-        root.append(dialog);
-        dialog.showModal();
-    }
-    let toolbarOverrides = new Map<string,boolean>();
-    if (root.dataset.storage) {
-        try { toolbarOverrides = new Map(JSON.parse(localStorage.getItem(root.dataset.storage+".toolbar") ?? "[]")); } catch {}
     }
 
     const lastSize = new WeakMap<Element,string>();
@@ -1088,8 +1100,6 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         if (kind === "state" && root.dataset.storage && id === "draft") {
             try { sessionStorage.setItem(root.dataset.storage+".draft",props.text ?? ""); } catch {}
         }
-        if (kind === "button" && el.parentElement?.dataset.kind === "toolbar" && toolbarOverrides.has(id))
-            el.hidden = !!toolbarOverrides.get(id);
         if (kind === "popup") {
             // A native light-dismiss popover can be dismissed by the pointerup
             // of the right-click that just opened it. Dismiss on the next press.
@@ -1114,8 +1124,13 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             };
             el.onclick = () => el.hidePopover();
             el.showPopover();
-            el.style.left = Math.max(0, Math.min(Number(props.x),innerWidth-el.offsetWidth))+"px";
-            el.style.top = Math.max(0, Math.min(Number(props.y),innerHeight-el.offsetHeight))+"px";
+            const target = typeof props.at==="string" ? elements.get(props.at) : undefined;
+            const anchor = target && toolbars.anchor(target);
+            if (anchor) placePopup(el,anchor);
+            else {
+                el.style.left = Math.max(0, Math.min(Number(props.x)||0,innerWidth-el.offsetWidth))+"px";
+                el.style.top = Math.max(0, Math.min(Number(props.y)||0,innerHeight-el.offsetHeight))+"px";
+            }
         }
         if (["clipboard","paste-request","share"].includes(kind) && !root.hasAttribute("data-allow-clipboard")) return;
         if (kind === "clipboard" && props.text != null) copy(props.text);
@@ -1171,6 +1186,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 if (el.children[i] !== child) el.insertBefore(child, el.children[i] ?? null);
             });
         }
+        safe.resolve();
         const groups = new Set<HostElement>();
         for (const {id,parent} of nodes) {
             for (const key of [id,parent]) {
@@ -1184,21 +1200,20 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         for (const group of groups) {
             if (group.showPage) group.showPage();
             else if (group.dataset.kind === "tab-view") tabs(group);
-            else if (group.dataset.kind === "button-group") groupKeys(group,":scope > button");
+            else if (group.dataset.kind === "button-group") {
+                if (group.parentElement?.dataset.kind==="toolbar") group.onkeydown=null;
+                else groupKeys(group,":scope > button");
+            }
             else markRows(group);
         }
         for (const {id,kind,props} of nodes) {
             const el = element(id);
-            if (kind === "scroll-view") {
+            if (kind === "scroll-view" || kind === "view" || kind === "layer") {
                 for (const [axis,key] of [["x","scrollLeft"],["y","scrollTop"]] as const) {
                     const offset = props["scroll-"+axis] ?? (el.positioned ? undefined : props["default-scroll-"+axis]);
                     if (offset !== undefined && Number.isFinite(Number(offset))) el[key] = Number(offset);
                 }
                 el.positioned = true;
-            }
-            if (kind === "menu" && props.window) {
-                const toolbar = elements.get(props.window)?.querySelector('[data-kind=toolbar]');
-                if (toolbar) toolbar.append(el);
             }
             if (props.autofocus && document.activeElement === document.body) el.focus({preventScroll:true});
         }
@@ -1218,7 +1233,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             reopen.onclick = () => location.reload();
             root.replaceChildren(reopen);
         }
-        if (customize && elements.has(customize)) toolbarSettings(element(customize));
+        if (customize && elements.has(customize)) toolbars.customize(element(customize));
         // Formatting may send input back to the guest. Let the current WASM
         // commit return before making another call through its input buffer.
         for (const message of formats) {
@@ -1234,6 +1249,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
         const configs = new Map(nodes.filter(n => n.navigation).map(n => [element(n.id), n.navigation ?? undefined]));
         for (const [el, layout] of layouts) layout(configs.get(el));
+        placeMenus();
+        toolbars.fitAll();
+        corners.schedule();
         // Mount all the content before letting the browser choose initial focus.
         for (const {id, props} of nodes) {
             const el = element(id);

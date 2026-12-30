@@ -174,7 +174,9 @@ function createState(value: RichValue) {
     });
 }
 
-window.byoRichField = (element, initial, input, format) => {
+window.byoRichField = (element, initial, input, format, entered) => {
+    let tabs = false,
+        submit = false;
     let previous = initial,
         disabled = false,
         lastFormat = "";
@@ -196,6 +198,18 @@ window.byoRichField = (element, initial, input, format) => {
         state: createState(initial),
         attributes: { role: "textbox", "aria-multiline": "true" },
         editable: () => !disabled,
+        handleKeyDown(editor, event) {
+            if (disabled || event.isComposing || event.shiftKey) return false;
+            if (event.key === "Tab" && tabs && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                editor.dispatch(editor.state.tr.insertText("\t").scrollIntoView());
+                return true;
+            }
+            if (event.key === "Enter" && submit && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                entered(encode(editor.state.doc)[0]);
+                return true;
+            }
+            return false;
+        },
         dispatchTransaction(tr) {
             const state = view.state.apply(tr);
             view.updateState(state);
@@ -212,7 +226,10 @@ window.byoRichField = (element, initial, input, format) => {
         },
     });
     return {
-        update(value, locked, label) {
+        element: view.dom,
+        update(value, locked, acceptsTabs, submits) {
+            tabs = acceptsTabs;
+            submit = submits;
             if (value.some((v, i) => v !== previous[i])) {
                 previous = value;
                 const current = encode(view.state.doc);
@@ -222,7 +239,6 @@ window.byoRichField = (element, initial, input, format) => {
                 disabled = locked;
                 view.setProps({ editable: () => !disabled });
             }
-            view.dom.setAttribute("aria-label", label);
         },
         format({ key, value }) {
             if (disabled) return;

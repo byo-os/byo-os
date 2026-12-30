@@ -25,7 +25,8 @@ type RichValue = [text: string, spans: string, paragraphs: string];
 type RichFormat = [paragraph: string, styles: string[], link: string];
 type FormatMessage = { id: string; key: "paragraph" | "style" | "link"; value: string };
 interface RichField {
-    update(value: RichValue, disabled: boolean, label: string): void;
+    readonly element: HTMLElement;
+    update(value: RichValue, disabled: boolean, tabs: boolean, submit: boolean): void;
     format(message: FormatMessage): void;
     focus(): void;
     destroy(): void;
@@ -36,5 +37,6 @@ interface Window {
         value: RichValue,
         input: (data: RichValue) => void,
         format: (data: RichFormat) => void,
+        entered: (text: string) => void,
     ): RichField;
 }

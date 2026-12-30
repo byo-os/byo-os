@@ -295,3 +295,44 @@ body > main[data-app][data-screen=web] > section[data-kind=app-window]:has(> .h-
 [data-app] [data-kind=media-view] > section audio { height:54px; }
 /* An item's drag target fills only its own row. */
 [data-app] [data-kind=source-item] { position:relative; }
+[data-kind][hidden] { display:none !important; }
+[data-kind=text] > .byo-caret {
+    position:absolute; width:2px; height:1em; background-color:currentColor; pointer-events:none;
+}
+[data-kind=text-field][data-variant=inline] {
+    border-radius:2px; padding:0 2px; min-height:1lh;
+}
+.ProseMirror[data-placeholder]:has(> p:only-child > br:only-child)::before {
+    content:attr(data-placeholder); position:absolute; color:var(--fg-muted, GrayText); pointer-events:none;
+}
+
+/* Overflow stays in the original tree, with callable proxies in the popover. */
+[data-kind=toolbar][role=toolbar] { flex-wrap:nowrap; min-width:0; }
+[data-kind=toolbar] > [data-kind=toolbar-item] { flex-shrink:0; }
+[data-kind=toolbar] > [data-kind=toolbar-space] { flex:0 0 16px; }
+[data-kind=toolbar] > [data-kind=toolbar-separator] { flex:none; }
+[data-kind=toolbar] > [data-kind=menu] { order:2147483647; flex:none; }
+[data-kind=toolbar] > .byo-more { order:2147483646; flex:none; border-radius:999px; padding-inline:9px; }
+[data-kind=toolbar] > [data-overflowed], [data-kind=toolbar] > .byo-more[hidden] { display:none !important; }
+[data-kind=toolbar][data-bottom] {
+    order:2147483647; width:100%; height:auto !important; flex-shrink:0;
+    padding:6px 12px calc(6px + env(safe-area-inset-bottom)) !important;
+}
+[data-kind=toolbar][data-tight] { flex-wrap:wrap; height:auto !important; }
+.byo-overflow {
+    margin:0; inset:auto; min-width:min(190px,92vw); max-width:92vw;
+    padding:5px; border-radius:var(--menu-radius,12px); background:var(--raised,Canvas);
+    color:var(--fg,CanvasText); border:1px solid var(--line-faint,#8885); box-shadow:0 8px 24px #0003;
+    max-height:75dvh; overflow:auto;
+}
+.byo-overflow > [role=group] { border-block:1px solid var(--line-faint,#8885); padding-block:3px; }
+.byo-overflow > [role=group] + [role=group] { border-top:0; }
+.byo-overflow > div > button[role=menuitem] {
+    width:100%; display:flex; align-items:center; text-align:start; gap:8px; background:transparent;
+    border:0; box-shadow:none; padding:6px 10px; border-radius:7px;
+}
+.byo-overflow > div > button[role=menuitem]:is(:focus-visible,:hover) { background:var(--selected,#8883); }
+dialog[aria-label="Customize toolbar"] { max-height:85dvh; overflow:auto; }
+dialog[aria-label="Customize toolbar"] [draggable] { display:flex; align-items:center; gap:6px; }
+dialog[aria-label="Customize toolbar"] [draggable] label { display:flex; gap:6px; align-items:center; flex:1; }
+dialog[aria-label="Customize toolbar"] [data-field] { padding:4px 8px; border:1px solid var(--line,#888); border-radius:6px; }

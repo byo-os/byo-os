@@ -208,7 +208,11 @@ impl Runtime {
             Some(PropValue::Str(s)) => s.as_str(),
             _ => "",
         };
-        let listens = |event| text("events").split(',').any(|e| e.trim() == event);
+        let listens = |event| {
+            text("events")
+                .split(',')
+                .any(|e| e.split_whitespace().next() == Some(event))
+        };
         let in_list = |i: usize| {
             let count = text("count").parse::<usize>().ok();
             if node.kind.as_type() != Some("source-list") {
@@ -274,13 +278,17 @@ impl Runtime {
                 EventKind::from_wire("textinput"),
                 vec![Prop::val("text", text)],
             ),
-            ("view", Action::Resize(w, h, _, _)) if listens("resize") => (
-                EventKind::Resize,
-                vec![
-                    Prop::val("width", w.to_string()),
-                    Prop::val("height", h.to_string()),
-                ],
-            ),
+            ("view" | "layer" | "window" | "text", Action::Resize(w, h, _, _))
+                if listens("resize") =>
+            {
+                (
+                    EventKind::Resize,
+                    vec![
+                        Prop::val("width", w.to_string()),
+                        Prop::val("height", h.to_string()),
+                    ],
+                )
+            }
             ("scroll-view", Action::Resize(w, h, cw, ch))
                 if !node.props.contains_key("events") || listens("resize") =>
             {
@@ -335,16 +343,18 @@ impl Runtime {
                     ],
                 )
             }
-            ("view", Action::Pointer(event, x, y, cx, cy, button, mods))
-                if matches!(
-                    event.as_str(),
-                    "pointerdown"
-                        | "pointerup"
-                        | "pointermove"
-                        | "pointercancel"
-                        | "pointerleave"
-                        | "dblclick"
-                ) && listens(&event) =>
+            (
+                "view" | "layer" | "window" | "text",
+                Action::Pointer(event, x, y, cx, cy, button, mods),
+            ) if matches!(
+                event.as_str(),
+                "pointerdown"
+                    | "pointerup"
+                    | "pointermove"
+                    | "pointercancel"
+                    | "pointerleave"
+                    | "dblclick"
+            ) && listens(&event) =>
             {
                 let mut props = vec![
                     Prop::val("x", x.to_string()),
@@ -363,16 +373,16 @@ impl Runtime {
                 }
                 (EventKind::from_wire(event), props)
             }
-            ("view", Action::Press) if listens("click") => (
+            ("view" | "layer" | "window" | "text", Action::Press) if listens("click") => (
                 EventKind::from_wire("click"),
                 vec![Prop::val("button", "0")],
             ),
-            ("view", Action::Press) if listens("pointerdown") => (
+            ("view" | "layer" | "window" | "text", Action::Press) if listens("pointerdown") => (
                 EventKind::from_wire("pointerdown"),
                 vec![Prop::val("button", "0")],
             ),
             (
-                "view",
+                "view" | "layer" | "window" | "text",
                 Action::Key {
                     down,
                     key,
@@ -394,7 +404,9 @@ impl Runtime {
                     props,
                 )
             }
-            ("view", Action::Blur) if listens("blur") => (EventKind::from_wire("blur"), vec![]),
+            ("view" | "layer" | "window" | "text", Action::Blur) if listens("blur") => {
+                (EventKind::from_wire("blur"), vec![])
+            }
             ("view", Action::Paste(text)) if listens("paste") && text.len() <= 65536 => {
                 (EventKind::from_wire("paste"), vec![Prop::val("text", text)])
             }

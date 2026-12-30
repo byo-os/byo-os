@@ -14,8 +14,8 @@ doesn't establish parity for a kind or an app.
 | Objects | Available in a standalone bundle | Limits |
 | --- | --- | --- |
 | `app-window`, `window-sample`, `document-title` | Window content, dialogs, inert theme samples and file titles with edits | No desktop window manager, file dragging or system title menu |
-| `button`, `button-group`, `toolbar`, `toolbar-item`, `toolbar-space` | Press, disabled state, grouped arrow navigation, flexible space and toolbar visibility preferences | Limited customization and overflow behavior |
-| `text-field` | Plain, multiline, password, initial value and read-only fields | No rich-text daemon, external editing commands or multi-seat state |
+| `button`, `button-group`, `toolbar`, `toolbar-item`, `toolbar-space` | Press, disabled state, grouped arrow navigation, flexible space, priority overflow and saved toolbar order and visibility | Embedded fields have no More command. Menu gestures and preview styling are partial |
+| `text-field` | Plain, multiline, password, initial value, read-only, row sizing, tabs, wrapping and keyboard hints | No rich-text daemon, external editing commands or multi-seat state |
 | `icon`, `file-icon` | [Nudge catalogues](README.md#icon-directory), ordered fallbacks, emoji, MIME and filename lookup, inline icon requests | No OS registry, app tiles or content sniffing |
 | `scroll-view`, `navigation-view` | Offsets, scroll and resize events, sidebar width and toggle, history and gestures | No pull-to-refresh or compact sidebar tabs |
 | `alert` | Buttons, field, checkbox, Enter and Escape | No trusted input or seat routing |
@@ -23,7 +23,7 @@ doesn't establish parity for a kind or an app.
 | `form-group`, `form-row` | Headings, labels, notes, footer, stacked and disabled rows | No movable rows |
 | `progress-bar`, `share-bar` | Progress, colored parts, legend, selection and deselection | Browser palette and sizes |
 | `source-list`, `source-item` | Sidebar selections, headings, collapse, details, badges and actions | No drag targets or full slot layout |
-| `list-view`, `grid-view`, `list-item` | Virtual ranges, responsive columns, single selection, opening, keyboard navigation and reveal | No range selection, table headers or swipe actions |
+| `list-view`, `grid-view`, `list-item` | Virtual ranges, responsive columns, single selection, opening, keyboard navigation and reveal | No range selection or swipe actions |
 | `tab-view`, `tab` | Active and ordered documents, keyboard switching, close and new events | No drag reorder, detachment or overview |
 | `color-well`, `color-dialog`, `font-dialog` | RGB, optional opacity, browser font families, size, style and preview | No system font enumeration or desktop picker panels |
 | `file-dialog`, `file-view`, `file-browser` | Open, save and read-only folder grants, list and grid browsing, filtering and selection | [Grant limits](SERVICES.md), no host paths, watchers or file management |

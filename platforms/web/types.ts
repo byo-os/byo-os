@@ -92,7 +92,7 @@ interface HostElement extends HTMLElement {
     reveal?(value:string): void; requestRows?(): void;
     tabNode?: RenderNode; current?: string; tabButton?: HTMLButtonElement;
     closeButton?: HTMLButtonElement; addButton?: HTMLButtonElement;
-    initialized?: boolean; lastColor?: string; reportResize?: boolean; reportedSize?: string;
+    initialized?: boolean; lastGuestValue?: string; lastColor?: string; reportResize?: boolean; reportedSize?: string;
     lastField?: Prop; lastCheck?: Prop; positioned?: boolean; rootPath?: string; directory?: string;
 }
 function hostChildren(el: Element): HostElement[] {
@@ -116,7 +116,7 @@ type Grant = {parent?: string; previews?: Set<() => void>} & (
 interface Reply { [key: string]: Prop; paths?: string; error?: string }
 type PickerTypes = {description:string; accept:Record<string,string[]>}[];
 interface Window {
-    showOpenFilePicker?(options: {multiple:boolean; types:PickerTypes}): Promise<FileSystemFileHandle[]>;
-    showSaveFilePicker?(options: {suggestedName:string; types:PickerTypes}): Promise<FileSystemFileHandle>;
-    showDirectoryPicker?(options: {mode:"read"}): Promise<FileSystemDirectoryHandle>;
+    showOpenFilePicker?(options: {multiple:boolean; types:PickerTypes; startIn?:FileSystemDirectoryHandle}): Promise<FileSystemFileHandle[]>;
+    showSaveFilePicker?(options: {suggestedName:string; types:PickerTypes; startIn?:FileSystemDirectoryHandle}): Promise<FileSystemFileHandle>;
+    showDirectoryPicker?(options: {mode:"read"; startIn?:FileSystemDirectoryHandle}): Promise<FileSystemDirectoryHandle>;
 }

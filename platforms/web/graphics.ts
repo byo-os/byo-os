@@ -3,13 +3,15 @@
 function kittyGraphics() {
     const images = new Map<string, { url: string; size: number }>();
     const views = new Map<HTMLElement, string>();
+    const gradients = new WeakMap<HTMLElement,string>();
     const limit = 64 * 1024 * 1024;
     let used = 0;
     let partial: { id: string; width: number; height: number; chunks: string[]; length: number } | undefined;
 
     function paint(el: HTMLElement, id: string) {
         const image = images.get(id);
-        el.style.backgroundImage = image ? 'url("' + image.url + '")' : "";
+        const gradient = gradients.get(el) || "";
+        el.style.backgroundImage = image ? 'url("' + image.url + '")' + (gradient ? ", " + gradient : "") : gradient;
         el.style.backgroundSize = "100% 100%";
         el.style.backgroundRepeat = "no-repeat";
     }
@@ -17,6 +19,7 @@ function kittyGraphics() {
     function bind(el: HTMLElement, value?: Prop) {
         const match = typeof value === "string" && /^\$img\((\d+)(?:\s+@[\d.]+x)?\)$/.exec(value);
         if (match) {
+            gradients.set(el,el.style.backgroundImage);
             views.set(el, match[1]);
             paint(el, match[1]);
         } else views.delete(el);

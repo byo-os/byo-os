@@ -272,3 +272,12 @@ body { margin:0; }
 .ProseMirror [data-block=code], .ProseMirror code { font-family:monospace; background:var(--control); }
 .ProseMirror [data-link] { color:var(--accent); text-decoration:underline; }
 .ProseMirror-hideselection *::selection { background:transparent; }
+[data-theme] [data-kind=toolbar][role=toolbar] { flex-wrap:nowrap; }
+[data-theme] [data-kind=toolbar][role=toolbar][data-tight] { flex-wrap:wrap; }
+[data-theme] [data-kind=toolbar][data-solid] button, [data-theme] button[data-solid] {
+    background-color:var(--control); opacity:1;
+}
+[data-theme] [data-kind=button-group][data-outline] { border:1px solid var(--line); border-radius:999px; }
+[data-theme] [data-kind=button-group][data-outline] > button { background:transparent; border-color:transparent; box-shadow:none; }
+[data-theme] [data-kind=button-group][data-size=sm] > button > .byo-icon[data-icon] { font-size:14px; }
+[data-theme] [data-kind=button][data-pressed]:not([data-pressed=false],[data-pressed="0"]) { background:var(--selected); }

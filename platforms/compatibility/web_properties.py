@@ -58,7 +58,7 @@ EXTRA = {
     'select':'icons placeholder', 'radio-group':'inline',
     'form-group':'title footer plain class hidden order', 'form-row':'icon label note stacked disabled class movable with hidden',
     'navigation-view':'showing panes private class',
-    'file-dialog':'mode accept filters filter multiple folder name title parent',
+    'file-dialog':'mode accept filters filter multiple folder name title parent modeless',
     'thumbnail':'path modified fill size', 'file-icon':'path type size',
     'menu-item':'label icon type checked disabled shortcut standard alternate',
     'clipboard':'text types seat version', 'alert':'field placeholder required check buttons danger default cancel',
@@ -203,14 +203,16 @@ def locations():
 # Source review. An explicit entry means there is a path for this kind.
 # Prefix ~ for a weaker interpretation. Do not infer support from a read.
 HANDLERS = """
-view aria-label focusable ~cursor ~events ~enter ~transition ~background-color ~background-image ~background-gradient
-layer ~transition ~background-color ~background-image ~background-gradient ~enter
-text content font-size ~font-family
+view aria-label focusable ~events tooltip
+view layer: ~transition ~background-image ~enter
+window ~title ~transition
+text layer window: ~events
+text-field tabs submit
 app-window ~title ~width ~height ~parent ~sheet ~modal ~fixed
 window-sample title width height active left top
 document-title title edited note ~path
-button disabled label selected ~variant ~size ~name ~icon ~raised ~tone ~pressed ~toggles ~tooltip ~primary
-button-group separators
+button aria-label ~sign ~opens-menu ~solid disabled label selected ~variant ~size ~name ~icon ~raised ~tone ~pressed ~toggles ~tooltip ~primary
+button-group ~disabled ~size separators
 checkbox switch: label checked default-checked disabled
 radio-group inline
 radio-group segmented tabs select: label value default-value disabled ~options
@@ -236,12 +238,12 @@ toolbar-space flexible
 toolbar-item flexible ~min-width
 menu label ~window
 menu-item label disabled checked ~type ~shortcut ~icon
-popup ~x ~y
+popup ~at ~x ~y
 text-field value default-value multiline read-only disabled ~placeholder ~purpose ~rich ~spans ~paragraphs ~variant ~events
 icon size ~name ~accent ~icon-theme ~symbol-theme
 file-icon size ~type ~path
 file-browser file-view: multiple only-folders show-hidden ~descending ~filter ~view ~path
-file-dialog multiple ~mode ~filter ~filters ~name ~title
+file-dialog multiple ~mode ~filter ~filters ~name ~title ~parent ~folder ~accept ~modeless
 file-preview ~events ~path ~modified ~turn
 thumbnail size fill ~path ~modified
 media-view controls loop muted ~path ~events ~capture ~volume ~speed ~position ~playing ~autoplay
@@ -258,6 +260,30 @@ clipboard ~text
 share ~text ~title ~url
 character-view ~category ~text ~size ~picks ~can-share
 """
+# Checked in platforms/web/layout.test.cjs. Partial marks effects for which
+# browser compositing or the portable grammar differs from the desktop.
+TOOLBARS = """
+toolbar name ~window ~place ~solid
+toolbar-item ~sample ~icon ~field
+toolbar-item button-group toolbar-space toolbar-separator: label name
+toolbar-item button-group button toolbar-space toolbar-separator: always hidden
+toolbar-item button-group button: priority
+"""
+
+TYPOGRAPHY = """
+text content font-size ~font-family ~color font-weight font-style font-stretch font-variation-settings lang line-height line-through underline text-align ~text-shadow ~white-space ~marks ~spans pointer-events
+text-field aria-label capitals enter ~font-family ~grow lang menu rows ~spelling ~text-class wrap
+"""
+SAFE = """
+app-window ~min-width ~min-height ~max-width ~max-height ~fit-height ~decorations ~bar-height
+view layer: safe-area safe-corners ~device
+"""
+LAYOUT = """
+view layer: align-items align-self backdrop-blur backdrop-saturate ~background-color ~background-gradient ~border-color ~border-radius border-width bottom ~box-shadow ~clip-corners column-gap default-scroll-x default-scroll-y display ~drop-shadow flex-basis flex-direction flex-grow flex-shrink flex-wrap gap justify-content left margin max-height max-width min-height min-width opacity ~outline overflow overflow-x overflow-y padding position right row-gap scroll-x scroll-y top ~touch-action ~cursor
+view layer window: width height ~order pointer-events rotate scale scale-x scale-y translate-x translate-y
+layer window: ~rotate-x ~rotate-y ~rotate-z ~scale-z ~translate-z
+layer ~transform-style
+"""
 HOST = set('application command action remote-control state timer display shared-folder conversation transfer repository activity app appearance buffer commands desktop-picture media-player notification reserve screen search-source setting shortcut system-menu task tray-entry'.split())
 COMMON = set('class width height left top pointer-events autofocus'.split())
 # Qualify implementations that run outside dom.ts.
@@ -271,9 +297,9 @@ SOURCE = {
 }
 
 
-def rules():
+def rules(handlers=HANDLERS):
     result = {}
-    for row in HANDLERS.strip().splitlines():
+    for row in handlers.strip().splitlines():
         names, _, keys = row.partition(':')
         if not keys:
             names,keys = row.split(' ',1)
@@ -299,7 +325,11 @@ def traces():
 
 
 def property_rows(observed, emitted=None):
-    review = rules()
+    layout = rules(LAYOUT)
+    safe = rules(SAFE)
+    typography = rules(TYPOGRAPHY)
+    bars = rules(TOOLBARS)
+    review = rules() | layout | safe | typography | bars
     specs = manuals()
     specs.update(compositor())
     for kinds, keys in EXTRA.items():
@@ -313,8 +343,9 @@ def property_rows(observed, emitted=None):
         visits = observed.get(pair,{})
         status = review.get(pair)
         if not status:
-            if pair in {('button-group','disabled'),('tab-view','variant'),('share-bar','size')}:
-                # Generic reads in geometry and disabled checks have no widget effect.
+            if pair in {('tab-view','variant'),('share-bar','size'),
+                        ('window-sample','decorations')}:
+                # Generic layout reads do not implement these widget-specific behaviors.
                 status = 'Gap'
             elif kind in HOST:
                 status = 'Service'
@@ -329,6 +360,14 @@ def property_rows(observed, emitted=None):
             via = 'platforms/web/dom.ts' if key in COMMON else SOURCE.get(kind,'platforms/web/dom.ts')
             if kind=='text-field' and key not in ('rich','spans','paragraphs'):
                 via = 'platforms/web/dom.ts'
+            if pair in layout and not key.startswith(('scroll-', 'default-scroll-')):
+                via = 'platforms/web/layout.ts'
+            if pair in typography:
+                via = 'platforms/web/text.ts'
+            if pair in bars:
+                via = 'platforms/web/toolbars.ts'
+            if pair in safe:
+                via = 'platforms/web/safe.ts'
         yield (kind,key,status,specs.get(pair,''),via,visits)
 
 
@@ -358,6 +397,13 @@ def desktop_classes():
             yield token,f'{path.relative_to(ROOT)}#L{text.count(chr(10),0,match.start(1))+1}'
 
 
+SAFE_CLASS = re.compile(
+    r'(?:(?:phone|desktop):)?(?:[pm][xytrbl]?|inset(?:-[xy])?|top|right|bottom|left|h|min-h|max-h)'
+    r'-safe(?:-(?:top|bottom))?(?:-(?:offset|or)-(?:toolbar(?:-sm|-md)?|px|[0-9.]+|\[[0-9.]+px\]))?'
+)
+DEVICE_CLASS = re.compile(r'(?:phone|desktop):(?:hidden|[wh]-(?:auto|full|control|[0-9.]+)|py-\d+)')
+
+
 def class_rows(candidates, utilities):
     css = css_handlers()
     desktop = dict(desktop_classes())
@@ -365,6 +411,10 @@ def class_rows(candidates, utilities):
         via = css.get(token,'')
         if NUMERIC.fullmatch(token):
             via = 'platforms/web/dom.ts'
+        elif re.fullmatch(r'rounded-(?:(?:tl|tr|br|bl|l|b|r|t)-)?concentric(?:-[a-z0-9-]+)?',token):
+            via = 'platforms/web/layout.ts'
+        elif SAFE_CLASS.fullmatch(token) or DEVICE_CLASS.fullmatch(token):
+            via = 'platforms/web/safe.ts'
         elif token == 'hidden':
             via = 'platforms/web/dom.css'
         refs = dict(candidates.get(token,{}))
@@ -412,7 +462,7 @@ def report(rows, tokens, props, readers):
     for kind in sorted(bykind.keys() | providers().keys()):
         out.append(f'| `{kind}` | ' + ' | '.join(chain(bykind[kind][s]) for s in statuses)+' |')
     out += ['', '## Class tokens','',
-            f'Of {len(calls)} observed tokens, {len(unsupported)} have no direct CSS selector or numeric utility match. '
+            f'Of {len(calls)} observed tokens, {len(unsupported)} have no direct CSS selector or utility handler match. '
             'Matching a selector does not establish that it wins the cascade or applies in this context. '
             'A token can also describe a default style, or need a desktop theme.','',
             '| Missing direct match | Apps |','| --- | ---: |']

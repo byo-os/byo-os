@@ -174,7 +174,8 @@ impl Bridge {
                     | "popup"
                     | "share"
                     | "app-window"
-            ) || (kind == "view" && node.props.contains_key("events"))
+            ) || (matches!(kind, "view" | "text" | "layer" | "window")
+                && node.props.contains_key("events"))
             {
                 Some(*self.handles.entry(id.clone()).or_insert_with(|| {
                     self.next = self.next.checked_add(1).expect("control handle exhausted");
@@ -386,6 +387,9 @@ mod tests {
             +color-dialog colors
             +share-bar parts selectable options="apps=3 blue Apps"
             +media-view film path=movie events=state
+            +text caption content=Label events="click verbose"
+            +layer surface events=pointerdown
+            +window frame events=resize
             +text-field name read-only
             +text-field note rich events="input,format"
             .format note paragraph=bullet
@@ -432,6 +436,14 @@ mod tests {
         };
         assert!(call("name", 27, r#"["x","",""]"#).is_none());
         for (id, code, value, event) in [
+            ("caption", 0, "", "click"),
+            (
+                "surface",
+                26,
+                r#"["pointerdown",0,0,0,0,0,0]"#,
+                "pointerdown",
+            ),
+            ("frame", 18, "[300,200,0,0]", "resize"),
             ("note", 27, r#"["x","0-1 bold","0 number"]"#, "input"),
             ("note", 28, r#"["number",["bold"],""]"#, "format"),
             (

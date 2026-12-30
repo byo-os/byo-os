@@ -59,6 +59,54 @@ async function broker(browser) {
     await page.close();
 }
 
+async function pickerOptions(browser) {
+    const page=await browser.newPage();
+    page.setDefaultTimeout(3000);
+    await page.setContent('<main data-allow-files><section data-kind="app-window" data-id="w"></section><section data-kind="app-window" data-id="other"></section></main>');
+    await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR || "target","web-runtime.js")});
+    await page.evaluate(()=>{
+        const main=document.querySelector("main");
+        const parent=main.firstElementChild;
+        const other=main.lastElementChild;
+        const folder={kind:"directory",name:"Top"};
+        window.showDirectoryPicker=async()=>folder;
+        window.dialogReplies=[];
+        const service=browserServices(main,(_,code,payload)=>{if(code===40) dialogReplies.push(payload);});
+        window.openDialog=(id,props)=>service({services:[{ticket:8,kind:"file-dialog",id,props}]});
+        window.removeDialog=id=>service({removed:[id]});
+        window.showOpenFilePicker=async options=>{
+            window.checks=[options.startIn===folder,options.multiple,options.types[0].description,
+                options.types[0].accept["application/octet-stream"],parent.inert,other.inert];
+            return new Promise(resolve=>{ window.finishPicker=()=>resolve([]); });
+        };
+        openDialog("folder",{mode:"folder"});
+    });
+    await page.waitForFunction(()=>dialogReplies.length===1);
+    await page.evaluate(()=>openDialog("pick",{parent:"w",folder:dialogReplies[0].paths,multiple:true,
+        filter:"Pictures",filters:"Text:*.txt;Pictures:*.jpg *.png",accept:"Add"}));
+    assert.deepEqual(await page.evaluate(()=>checks),[true,true,"Pictures",[".jpg",".png"],true,false]);
+    await page.evaluate(()=>{removeDialog("pick");finishPicker();});
+    assert.equal(await page.locator("section").first().evaluate(el=>el.inert),false);
+    await page.evaluate(()=>openDialog("pick",{parent:"w",modeless:true,folder:"/not/granted",filters:"Images:*.png"}));
+    assert.deepEqual(await page.evaluate(()=>checks),[false,false,"Images",[".png"],false,false]);
+    await page.evaluate(()=>finishPicker());
+    await page.waitForFunction(()=>dialogReplies.length===2);
+    await page.evaluate(()=>{
+        Object.defineProperty(navigator,"userActivation",{value:{isActive:false}});
+        const main=document.querySelector("main");
+        const service=browserServices(main,(_,code,payload)=>{if(code===40) dialogReplies.push(payload);},undefined,{});
+        service({services:[{ticket:9,kind:"file-dialog",id:"scan",props:{parent:"w",mode:"folder",title:"Select Folder",accept:"Scan"}}]});
+    });
+    const dialog=page.getByRole("dialog",{name:"Select Folder"});
+    await dialog.getByRole("button",{name:"Scan"}).waitFor();
+    assert.equal(await page.locator("section").first().evaluate(el=>el.inert),true);
+    await dialog.getByRole("button",{name:"Cancel"}).click();
+    await page.waitForFunction(()=>dialogReplies.length===3);
+    assert.deepEqual(await page.evaluate(()=>dialogReplies[2]),{});
+    assert.equal(await page.locator("section").first().evaluate(el=>el.inert),false);
+    await page.close();
+}
+
 async function folders(browser) {
     const page = await browser.newPage();
     page.setDefaultTimeout(3000);
@@ -259,6 +307,8 @@ async function fallback(browser) {
     try {
         await broker(browser);
         console.log("File capability checks passed");
+        await pickerOptions(browser);
+        console.log("Dialog labels, parenting, aborts and directory grants passed");
         await folders(browser);
         console.log("Read-only folder checks passed");
         await previews(browser);

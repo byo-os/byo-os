@@ -80,9 +80,17 @@ A reply containing `download=true` only acknowledges the download request.
 The browser can still cancel the download. Filepad leaves its unsaved edit
 guard in place in that case. File sizes are limited to 8 MiB per transfer
 and 128 live grants per mount. Filters are hints for the preferred filter,
-and the browser controls the actual picker. Modeless pickers,
-native path access and direct `std::fs` calls are unavailable. Existing
+and the browser controls the actual picker. A `folder` hint must refer
+to a directory handle already granted to this mount. Native paths and
+direct `std::fs` calls are unavailable in the embedded runtime. Existing
 apps using OS paths need to route their reads and writes through this API.
+
+The WASIX host can ask for a fresh user gesture with a dialog. It uses
+`title` and `accept` for the heading and action label. Native picker labels
+remain under browser control. A waiting `parent` is inert until the request
+finishes or is cancelled. With `modeless` the parent stays interactive
+during the gesture prompt. An OS picker can still block the browser, and
+the guest must request another dialog for another selection.
 
 ## Folders
 
