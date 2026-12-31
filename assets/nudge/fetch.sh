@@ -61,11 +61,23 @@ if [ -n "$data" ]; then
   exit
 fi
 
+# extract <file> <folder>
+extract() {
+  case $(uname -s) in
+    MINGW* | MSYS*)
+      # Links are copies there, which can only be made once there is what they are of, and that can be a link, too.
+      tar -xJf "$1" -C "$2" --no-same-owner 2>/dev/null || tar -xJf "$1" -C "$2" --no-same-owner 2>/dev/null ||
+        tar -xJf "$1" -C "$2" --no-same-owner
+      ;;
+    *) tar -xJf "$1" -C "$2" --no-same-owner ;;
+  esac
+}
+
 # unpack <file> <version> <folder> <something that is in it>
 unpack() {
   rm -rf "$dir/$3.new"
   mkdir -p "$dir/$3.new"
-  tar -xJf "$1" -C "$dir/$3.new" --no-same-owner
+  extract "$1" "$dir/$3.new"
   [ -f "$dir/$3.new/Nudge/$4" ]
   # Which one it is, so that it isn't fetched again
   echo "$2" >"$dir/$3.new/version"
@@ -80,7 +92,7 @@ unpack_part() {
   new=$dir/$3.new
   rm -rf "$new"
   mkdir -p "$new"
-  tar -xJf "$1" -C "$new" --no-same-owner
+  extract "$1" "$new"
   found=$(find "$new" -path "*/$4" | head -n 1)
   [ -n "$found" ]
   found=${found%"/$4"}
@@ -100,7 +112,7 @@ unpack_theme() {
   new=$dir/themes.new
   rm -rf "$new"
   mkdir -p "$new/redmond-blue"
-  tar -xJf "$1" -C "$new" --no-same-owner
+  extract "$1" "$new"
   cp -R "$new/Meadow/byo/blue/." "$new/Meadow/byo/olive" "$new/Meadow/byo/silver" \
     "$new/Meadow/wallpaper.jpg" "$new/Meadow/LICENSE" "$new/redmond-blue/"
   rm -rf "$new/Meadow" "$dir/themes"
@@ -115,7 +127,7 @@ unpack_flat() {
   new=$dir/flat.new
   rm -rf "$new"
   mkdir -p "$new/icons" "$new/symbols/NudgeFlat" "$new/symbols/NudgeMonochrome"
-  tar -xJf "$1" -C "$new" --no-same-owner
+  extract "$1" "$new"
   sed 's/^Name=NudgeFlat$/Name=Nudge Flat/' "$new/NudgeFlat/index.theme" >"$new/index"
   mv "$new/index" "$new/NudgeFlat/index.theme"
   mv "$new/NudgeFlat" "$new/icons/"
