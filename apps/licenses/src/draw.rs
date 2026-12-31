@@ -228,12 +228,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if !app.is_wide() && app.can("back") {
-        all.push(button(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Back",
-            false,
-        ));
+        all.push(split::back("tb-back"));
     }
     let title = place_label(app, app.filter.place);
     let mut note = number_of(app.shown.len(), "package");

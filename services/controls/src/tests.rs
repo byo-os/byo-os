@@ -1615,7 +1615,7 @@ fn button_group() {
 fn round_buttons_go_back_and_forward() {
     let mut t = Test::new();
     t.send("?expand 0 app:past kind=button-group separators");
-    let out = t.send("?expand 1 app:back kind=button in=app:past icon='sf:x fd:go-previous'");
+    let out = t.send("?expand 1 app:back kind=button in=app:past icon='sf:x' role=back");
     has(&out, "skin-bubble-back skin-group-back skin-group-only");
     let out = t.send("?expand 2 app:on kind=button in=app:past icon='fd:go-next' disabled");
     has(&out, "skin-bubble-back skin-group-back skin-group-last");

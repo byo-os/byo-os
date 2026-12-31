@@ -18,7 +18,8 @@
         ["File", "A", "B", "B", "Actions", "C", "D", "E", "F", "G", "Run"].enumerated().map {
           index, title in
           Node([
-            "id": String(index), "kind": "menu-item", "props": ["label": title],
+            "id": String(index), "kind": "menu-item",
+            "props": ["label": title, "standard": title == "File" ? "file" : ""],
             "children": title == "Run" ? [] : ["child"],
           ])
         })
@@ -135,6 +136,15 @@
       press(.return)
       guard await wait({ host.nodes["result"]?["content"] == "17" }) else {
         return "keyboard calculation " + (host.nodes["result"]?["content"] ?? "")
+      }
+      // Checks have a pasteboard of their own.
+      press("c", "c", .command)
+      guard await wait({ NativeClipboard.text == "17" }) else { return "keyboard copy" }
+      press(.escape)
+      NativeClipboard.write("450")
+      press("v", "v", .command)
+      guard await wait({ host.nodes["result"]?["content"] == "450" }) else {
+        return "keyboard paste " + (host.nodes["result"]?["content"] ?? "")
       }
       press("2", "2", .command)
       guard await wait({ host.nodes["mode"]?["value"] == "scientific" }) else {

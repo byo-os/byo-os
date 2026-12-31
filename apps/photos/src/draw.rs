@@ -417,7 +417,7 @@ fn tools_of_all(app: &App) -> Vec<Part> {
         .into_iter()
         .collect();
     if app.period.is_some() {
-        all.push(tool("back", BACK, "Back", &[flag("always")]));
+        all.push(split::back("do-back"));
     }
     match app.is_narrow() && app.period.is_none() {
         // The name is there already.
@@ -461,7 +461,7 @@ fn tools_of_one(app: &App) -> Vec<Part> {
     flag_if(&mut info, "selected", app.has_info);
     let detail = photo.taken.strftime(&formats::shown("%H:%M")).to_string();
     let mut all = vec![
-        tool("back", BACK, "Back", &[flag("always")]),
+        split::back("do-back"),
         titles::item("w", Some(&photo.path), &words::day(photo.taken), &detail),
         usual(app, "previous", BACK, "Previous"),
         usual(app, "next", FORWARD, "Next"),

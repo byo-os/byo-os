@@ -40,7 +40,11 @@ impl Style {
     pub fn of_system() -> Self {
         let names = ["LC_ALL", "LC_NUMERIC", "LANG"];
         let set = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
-        Self::of_place(&names.into_iter().find_map(set).unwrap_or_default())
+        let place = names.into_iter().find_map(set);
+        // On a Mac, apps don't get these variables.
+        #[cfg(feature = "desktop")]
+        let place = place.or_else(|| Some(byo_kit::formats::system().locale.clone()));
+        Self::of_place(&place.unwrap_or_default())
     }
 
     /// For a place such as `de_CH.UTF-8`

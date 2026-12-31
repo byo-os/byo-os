@@ -494,24 +494,23 @@ struct Field: View {
 
 extension Node {
   var menuSection: String {
-    if ["edit", "window", "help"].contains(self["standard"]) { return self["standard"] }
-    // The system always has these two, and the protocol has no `standard` for
-    // them, so there is only the title to go by.
-    let name = title.lowercased()
-    return ["file", "view"].contains(name) ? name : "actions"
+    let name = self["standard"]
+    return ["file", "edit", "view", "window", "help"].contains(name) ? name : "actions"
   }
 }
 
 // CommandsBuilder has no dynamic ForEach. Keep excess headings and loose
 // commands reachable together, in their original order.
 struct MenuHeadings {
+  /// The menu with the rest. There can't be two of one name.
+  static let overflow = "Actions"
   var standalone: [Node] = []
   var actions: [Node] = []
 
   init(_ items: [Node]) {
     for item in items where item.menuSection == "actions" {
       if standalone.count < 6, !item.children.isEmpty, !item.title.isEmpty,
-        item.title != "Actions",
+        item.title != Self.overflow,
         !standalone.contains(where: { $0.title == item.title })
       {
         standalone.append(item)

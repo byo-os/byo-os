@@ -45,7 +45,7 @@ enum Asked {
     Details,
 }
 
-struct Map {
+pub struct Map {
     out: SharedOut,
     is_open: bool,
     width: f64,
@@ -94,6 +94,14 @@ fn code_of(url: &str) -> Option<String> {
 }
 
 impl Map {
+    /// Open the window, with the character that a URL is about, if there is one.
+    pub fn start(out: SharedOut, url: Option<&str>) -> Self {
+        let mut map = Self::new(out);
+        map.wanted = url.and_then(code_of);
+        map.open();
+        map
+    }
+
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
             em.observe("characters")?;
@@ -569,7 +577,8 @@ impl Map {
     }
 
     /// Returns whether to go on.
-    fn update(&mut self, command: Command) -> bool {
+    /// Returns whether to go on.
+    pub fn update(&mut self, command: Command) -> bool {
         match command {
             Command::Event {
                 kind,
@@ -609,22 +618,6 @@ impl Map {
     }
 }
 
-#[cfg(feature = "desktop")]
-pub fn run() {
-    use std::{io, sync::mpsc};
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let (sender, inputs) = mpsc::channel();
-    let mut map = Map::new(SharedOut::new(io::stdout()));
-    map.wanted = std::env::args().nth(1).as_deref().and_then(code_of);
-    map.open();
-    std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
-    for commands in inputs {
-        if !commands.into_iter().all(|c| map.update(c)) {
-            break;
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests;
 
@@ -638,10 +631,8 @@ pub struct Embedded {
 impl Default for Embedded {
     fn default() -> Self {
         let (out, drain) = SharedOut::capture();
-        let mut map = Map::new(out);
-        map.open();
         Self {
-            map,
+            map: Map::start(out, None),
             drain: Box::new(drain),
         }
     }

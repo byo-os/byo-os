@@ -7,7 +7,7 @@ typedef struct Session Session;
 Session *apple_new(void);
 void apple_free(Session *);
 const char *apple_exchange(Session *, bool, const unsigned char *, size_t);
-bool apple_run(const char *, const char *, const char *, int, int);
+bool apple_run(const char *, const char *, int, int);
 // Styles include the parent. Sizes are native ideal dimensions, in points.
 typedef struct { double x, y, width, height; } AppleBox;
 typedef struct FlexTree FlexTree;

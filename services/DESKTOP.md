@@ -261,6 +261,10 @@ Keys still go to the app, as `shortcut` only says what to show. A title with the
 gets `!open-menu` before it is shown. `!activate` has the `window` that the menu was shown for, so an app with several of them can have
 one menu bar for all.
 
+Titles that apps have in common say which one they are with `standard`: `file`, `edit`, `view`, `window` or `help`. What
+[Edit, Window](#edit-and-window) and Help do with that is below. `file` and `view` are for systems with a menu bar that has these anyway, so that there aren't two. In
+Rust, `byo_kit::bar::title` does all of this.
+
 Where menu bars are is up to people and themes, with these keys of `appearance`. Apps do nothing for it:
 
 | Key | |

@@ -213,7 +213,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() && !app.is_empty() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("do-back"));
     }
     // The first one is where it is, the others show parts of it or the same again.
     let volume = app.volume().filter(|_| app.trouble.is_none());

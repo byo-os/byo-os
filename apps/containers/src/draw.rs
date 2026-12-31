@@ -353,7 +353,7 @@ fn bar(app: &App) -> Vec<Part> {
         })
     };
     if app.open.is_some() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("do-back"));
     }
     if is_simple(app) {
         all.push(Part::new("toolbar-space", "space", |id, page| {

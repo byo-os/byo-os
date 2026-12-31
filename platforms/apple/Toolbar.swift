@@ -146,8 +146,7 @@ struct WindowBar: ToolbarContent {
     #endif
   }
   func isBack(_ item: Node) -> Bool {
-    item.kind == "button" && ["return", "back"].contains(item["name"])
-      && item.symbol == "chevron.left"
+    item.kind == "button" && item["role"] == "back"
   }
   /// iOS shows this field by itself, see `searchable`.
   func holdsSearch(_ node: Node) -> Bool {

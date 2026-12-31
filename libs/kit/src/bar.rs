@@ -39,10 +39,10 @@ const TABS: [&str; 5] = [
 const APP: [&str; 3] = ["about", "settings", "quit"];
 
 /// The props of a title in the menu bar of an app. Edit, Window and Help are the standard ones, which the
-/// items of the app are added to.
+/// items of the app are added to. File and View only say what they are, for systems that have these anyway.
 pub fn title(label: &str) -> Vec<Prop> {
     let mut props = vec![val("label", label)];
-    if let "Edit" | "Window" | "Help" = label {
+    if let "File" | "Edit" | "View" | "Window" | "Help" = label {
         props.push(val("standard", label.to_lowercase()));
     }
     props
@@ -285,7 +285,10 @@ fn arranged<'a>(
         match own.iter().position(|t| is_for(t, "edit")) {
             Some(at) => own[at] = edit,
             // After File, or whatever the first one is called
-            None => own.insert(own.len().min(1), edit),
+            None => {
+                let file = own.iter().position(|t| is_for(t, "file"));
+                own.insert((file.unwrap_or(0) + 1).min(own.len()), edit);
+            }
         }
     }
     let first = standard("app").into_iter();
@@ -381,6 +384,32 @@ mod tests {
             Some(val("standard", "settings"))
         );
         assert_eq!(standard("File", "copy"), None);
+    }
+
+    #[test]
+    fn edit_comes_after_file() {
+        let is = |label, name| title(label).contains(&val("standard", name));
+        assert!(is("File", "file") && is("View", "view"));
+        assert_eq!(title("Memory"), [val("label", "Memory")]);
+        let edit = "+menu m:edit window=a:w standard=edit label=Edit";
+        let ids = |titles_of_app: &str| -> Vec<String> {
+            let all = tree(&format!(
+                "+menu a:bar window=w {{ {titles_of_app} }} {edit}"
+            ));
+            titles(&all).iter().map(|t| t.id.clone()).collect()
+        };
+        let game = "+menu-item a:game label=Game";
+        // Whatever language it is in
+        let file = "+menu-item a:file label=Datei standard=file";
+        assert_eq!(
+            ids(&format!("{game} {file}")),
+            ["a:game", "a:file", "m:edit"]
+        );
+        assert_eq!(
+            ids(&format!("{game} +menu-item a:x label=X")),
+            ["a:game", "m:edit", "a:x"]
+        );
+        assert_eq!(ids(""), ["m:edit"]);
     }
 
     #[test]

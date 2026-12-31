@@ -10,3 +10,4 @@ weather weather weather-place
 dictionary dictionary
 fonts font-library
 clipboard clipboard-history
+characters characters

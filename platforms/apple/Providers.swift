@@ -5,6 +5,8 @@ import Foundation
 /// calendar windows may both have request 1 pending at the same time.
 @MainActor final class Provider {
   static var running: [String: Provider] = [:]
+  /// What a service has is something else now. The object is its name.
+  static let changed = Notification.Name("BYOProviderChanged")
   static func disconnect(_ channel: Channel) {
     for provider in running.values {
       for (id, current) in provider.clients where current === channel {
@@ -152,6 +154,7 @@ import Foundation
         channel.write(bytes)
       } else if to == UInt32.max {
         for client in clients.values { client.write(bytes) }
+        NotificationCenter.default.post(name: Provider.changed, object: daemon.name)
       } else {
         clients[to]?.write(bytes)
         if isSettings, let clipboard = Provider.running["clipboard"],

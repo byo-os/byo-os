@@ -1,6 +1,15 @@
 import ImageIO
 import SwiftUI
 
+/// The only two apps that the host knows by name. BYO/OS shows websites with
+/// an engine of its own, and here the system has another one: the browser is a
+/// window of the host, and websites that are apps are chosen from a list if
+/// there is no shortcut. See `WEB` in build.py.
+enum WebShell: String {
+  case browser
+  case site = "web-app"
+}
+
 /// Web App normally starts with an installed ID from a desktop shortcut.
 /// A native launch without an ID needs a way to choose one.
 @MainActor final class SiteLibrary: ObservableObject {
@@ -75,7 +84,7 @@ struct SiteChooser: View {
   var body: some View {
     List(catalog.sites) { site in
       Button {
-        library.open("web-app", arguments: [site.id])
+        library.open(WebShell.site.rawValue, arguments: [site.id])
       } label: {
         Label {
           VStack(alignment: .leading) {

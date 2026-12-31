@@ -135,12 +135,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() && app.chosen.is_some() {
-        all.push(icon(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Back",
-            false,
-        ));
+        all.push(split::back("do-back"));
     }
     all.push(Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);

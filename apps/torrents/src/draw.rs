@@ -193,12 +193,7 @@ fn bar(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
     let one = app.torrent();
     if app.is_narrow() && one.is_some() {
-        all.push(button(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Back",
-            false,
-        ));
+        all.push(split::back("do-back"));
     }
     let path = one.and_then(App::path_of);
     let name = one.map_or(String::new(), |t| cut(&shown(&t.name), 200));

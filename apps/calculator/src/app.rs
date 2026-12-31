@@ -32,8 +32,10 @@ const APP: &str = "org.byo.Calculator";
 /// More than this isn't a calculation that someone wants to paste.
 const LARGEST_PASTE: u64 = 64 * 1024;
 
-struct App {
+pub struct App {
     embedded: bool,
+    /// Whether its window was closed
+    is_closed: bool,
     out: SharedOut,
     calculator: Calculator,
     /// Where to keep things, if they are kept
@@ -83,6 +85,12 @@ struct App {
 }
 
 impl App {
+    /// With what was there the last time, in a file
+    #[cfg(feature = "desktop")]
+    pub fn open(out: SharedOut, client: String) -> Self {
+        Self::new(out, Style::of_system(), Some(saved::path()), client)
+    }
+
     #[cfg(any(test, feature = "desktop"))]
     fn new(out: SharedOut, style: Style, path: Option<PathBuf>, client: String) -> Self {
         let stored = path
@@ -109,6 +117,7 @@ impl App {
         });
         let mut app = Self {
             embedded: false,
+            is_closed: false,
             out,
             calculator,
             #[cfg(feature = "desktop")]
@@ -380,13 +389,12 @@ impl App {
         self.calculator.set_word(Word { is_signed, ..word });
     }
 
-    fn close(&self) -> bool {
+    fn close(&mut self) -> bool {
+        self.is_closed = !self.embedded;
         if self.embedded {
             self.page(|page| page.remove("app-window", "w"));
-            true
-        } else {
-            std::process::exit(0)
         }
+        true
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
@@ -414,7 +422,7 @@ impl App {
     }
 
     /// Returns whether to go on.
-    fn update(&mut self, command: Command) -> bool {
+    pub fn update(&mut self, command: Command) -> bool {
         match command {
             // It has crashed, and this was typed before.
             Command::Upsert { kind, id, props } if kind == "state" => {
@@ -460,7 +468,7 @@ impl App {
                     (kind.as_str(), id.as_ref()),
                     ("quit", "main") | ("close", "w")
                 );
-                return !is_end;
+                return !is_end && !self.is_closed;
             }
             _ => {}
         }
@@ -627,21 +635,6 @@ impl App {
         self.draw();
         is_handled
     }
-}
-
-#[cfg(feature = "desktop")]
-pub fn run() {
-    tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let out = SharedOut::new(io::stdout());
-    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "calculator".into());
-    let mut app = App::new(out, Style::of_system(), Some(saved::path()), client);
-    byo_kit::input::read(|commands| {
-        for command in commands {
-            if !app.update(command) {
-                std::process::exit(0);
-            }
-        }
-    });
 }
 
 #[cfg(test)]

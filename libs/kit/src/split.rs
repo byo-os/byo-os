@@ -205,9 +205,36 @@ pub fn toggle(id: &str) -> Part {
     })
 }
 
+/// The button at the start of a toolbar that goes back to the page before, such as from the content to the sidebar where
+/// there is only space for one. It says so with its role, so that it can be where the system has such buttons. `id` is
+/// that of the button. It has to do the same as `!back`. Going through a history is something else.
+pub fn back(id: &str) -> Part {
+    let props: [Prop; 5] = [
+        val("name", "back"),
+        val("label", "Back"),
+        val("icon", "sf:chevron.left fd:go-previous"),
+        val("role", "back"),
+        flag("always"),
+    ];
+    Part::new("button", id, |id, page| {
+        page.put("button", id, &props);
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn going_back_says_so() {
+        let mut page = Page::new(());
+        back("do-back").draw(&mut page);
+        let out = String::from_utf8(page.commands).unwrap();
+        assert!(
+            out.contains("+button do-back ") && out.contains("role=back"),
+            "{out}"
+        );
+    }
 
     #[test]
     fn a_field_above_a_list() {

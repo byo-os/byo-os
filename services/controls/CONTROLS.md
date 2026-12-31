@@ -249,7 +249,7 @@ things in the toolbar that don't fit go into its menu, as always. Several views 
 that one sees counts. One that is directly in the sidebar of another has to say so with `inside=sidebar`.
 
 An app that knows better than that what there is space for says it with `panes`: `both`, `sidebar` or `content`.
-Then there is only a button to go back with `toolbar`. Other such apps have one in their toolbar, which has to do the same as `!back`.
+Then there is only a button to go back with `toolbar`. Other such apps have one in their toolbar with [`role=back`](BUTTONS.md), which has to do the same as `!back`.
 
 If there is only space for one, the content slides over the sidebar, and away again, when `showing` or `panes` changes. Nothing
 moves if only the width changes. While pages move, they are cut off where the corners of the window are round. With reduced motion, the content only fades. The page that is away is hidden, so

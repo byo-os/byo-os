@@ -135,8 +135,11 @@ pub fn set_round(is_round: bool) -> bool {
     IS_ROUND.swap(is_round, Ordering::Relaxed) != is_round
 }
 
-/// Where a button goes, as its icon says. Apps don't have to know that themes care about it.
+/// Where a button goes, as its role or its icon says. Apps don't have to know that themes care about it.
 fn way(props: &HashMap<String, String>) -> Option<Sign> {
+    if props.get("role").is_some_and(|role| role == "back") {
+        return Some(Sign::Back);
+    }
     let icon = props.get("icon")?;
     icon.split_whitespace().find_map(|name| match name {
         "fd:go-previous" | "sf:arrow.left" | "sf:chevron.left" => Some(Sign::Back),

@@ -206,7 +206,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if !app.is_wide() && app.can("back") {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("tb-back"));
     }
     let rows = app.catalog.rows();
     let row = app.catalog.row_of(&app.choice).and_then(|at| rows.get(at));

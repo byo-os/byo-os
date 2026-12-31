@@ -257,6 +257,9 @@ final class Host: ObservableObject {
   @Published var pixelSampler: PixelSampler?
   var panel: Node?
   var gridEvent: ((Object) -> Void)?
+  /// Where messages for each `character-view` go, and those that came before it was there
+  var characterViews: [String: (Object) -> Bool] = [:]
+  var characterMessages: [String: [Object]] = [:]
   #if (os(macOS) && !SNAPSHOT) || targetEnvironment(simulator)
     weak var testCharacterGrid: Host?
   #endif
@@ -400,14 +403,14 @@ final class Host: ObservableObject {
       if app == "camera" { binary = "byo-camera" }
     #endif
     name = app
-    if app == "web-app" {
+    if WebShell(rawValue: app) == .site {
       let installed = SiteLibrary()
       guard let id = arguments.first, installed.sites.contains(where: { $0.id == id }) else {
         sites = installed
         return
       }
     }
-    if app == "browser" {
+    if WebShell(rawValue: app) == .browser {
       browser = Browsing(arguments: arguments)
       return
     }
@@ -469,9 +472,8 @@ final class Host: ObservableObject {
         issue = "Unable to create controller pipes."
         return
       }
-      let locale = Locale.current.identifier
       let args = json(arguments)
-      let thread = Thread { _ = apple_run(app, locale, args, reader, writer) }
+      let thread = Thread { _ = apple_run(app, args, reader, writer) }
       thread.stackSize = 16 * 1024 * 1024
       thread.start()
     }
@@ -756,12 +758,6 @@ final class Host: ObservableObject {
                 "props": ["type": String(type), "inline": true],
               ])
             }
-          }
-          if node.kind == "paste-request",
-            let receiver = nodes.values.first(where: { $0.inputEvents.contains("paste") })
-          {
-            let text = pasteText()
-            control(receiver, 10, text ?? "")
           }
         }
         if let copied = batch["copied"] as? [String: String], let pendingCopy,

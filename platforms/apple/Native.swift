@@ -294,7 +294,7 @@ struct WebPage: View {
         onDismiss: {
           if let id = state.launchSite {
             state.launchSite = nil
-            library.open("web-app", arguments: [id])
+            library.open(WebShell.site.rawValue, arguments: [id])
           }
         }
       ) { draft in
@@ -454,6 +454,13 @@ extension Host {
     }
     if target == "host:capture", kind == "show" {
       captureMode = props["mode"] as? String ?? "window"
+      return
+    }
+    if nodes[target]?.kind == "character-view" {
+      let request: Object = ["message": kind, "props": props]
+      if characterViews[target]?(request) != true {
+        characterMessages[target] = (characterMessages[target] ?? []).suffix(31) + [request]
+      }
       return
     }
     if let view = nodes[target], ["file-view", "file-browser"].contains(view.kind) {

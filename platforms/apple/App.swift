@@ -14,6 +14,11 @@ import SwiftUI
         Faces.register(folder.appendingPathComponent("Assets/fonts"))
         setenv("BYO_ASSETS", folder.appendingPathComponent("Assets").path, 1)
         #if os(iOS)
+          // As a terminal has it, for how dates and numbers are written
+          let place = Locale.current
+          if let language = place.language.languageCode, let region = place.region {
+            setenv("LANG", "\(language.identifier)_\(region.identifier).UTF-8", 0)
+          }
           setenv("XDG_DATA_DIRS", folder.appendingPathComponent("Share").path, 1)
         #endif
       }
@@ -100,7 +105,9 @@ import SwiftUI
         bind(next)
         current = next
         // Keep the installed site's identity, never repeat a document import.
-        next.start(old.name, arguments: old.name == "web-app" ? identity : [], recovery: draft)
+        next.start(
+          old.name, arguments: WebShell(rawValue: old.name) == .site ? identity : [],
+          recovery: draft)
         publishWindows()
         return true
       }

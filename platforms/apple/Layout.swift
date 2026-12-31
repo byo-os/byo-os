@@ -63,6 +63,8 @@ extension Node {
 
   // More specific edge values replace the axis or all-edge default.
   var contentInsets: EdgeInsets {
+    // The grid in it has them, so that characters scroll below the edge.
+    if kind == "character-view" { return EdgeInsets() }
     let all = units("p") ?? 0
     let horizontal = units("px") ?? all
     let vertical = units("py") ?? all

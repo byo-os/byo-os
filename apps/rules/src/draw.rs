@@ -176,7 +176,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("tb-back"));
     }
     let is_network = app.place.is_network();
     if !is_network || app.place == Place::Incoming {

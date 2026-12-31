@@ -169,8 +169,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() && app.chosen.is_some() && app.live.is_none() {
-        let name = "sf:chevron.left fd:go-previous";
-        all.push(icon("return", name, "Back", false));
+        all.push(split::back("do-return"));
     }
     all.push(match app.current().filter(|_| app.live.is_none()) {
         Some(recording) => Part::new("toolbar-item", "title", |id, page| {

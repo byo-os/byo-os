@@ -149,7 +149,7 @@ extension Node {
       heading(4, in: headings)
       heading(5, in: headings)
       if !headings.actions.isEmpty {
-        CommandMenu("Actions") {
+        CommandMenu(MenuHeadings.overflow) {
           MenuItems(n: menu, subset: headings.actions, sceneCommand: true).environmentObject(host)
         }
       }

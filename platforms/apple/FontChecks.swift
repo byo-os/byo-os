@@ -158,9 +158,14 @@
         }
         if host.phone {
           guard let window = host.window, let id = host.stack(window).last,
-            let pane = host.nodes[id],
-            !WindowBar(host: host, library: self).items.contains(where: { $0["name"] == "back" })
-          else { return "duplicate navigation action" }
+            let pane = host.nodes[id]
+          else { return "specimen page" }
+          let bar = WindowBar(host: host, library: self)
+          // The app has a button for that, and the system another one.
+          guard host.nodes.values.contains(where: bar.isBack) else { return "back role" }
+          guard !bar.items.contains(where: bar.isBack) else {
+            return "duplicate navigation action"
+          }
           host.control(pane, 5)
           guard await wait({ host.stack(window).isEmpty && host.nodes["list"] != nil })
           else { return "navigation back" }

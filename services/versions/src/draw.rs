@@ -118,12 +118,7 @@ fn bar(window: &Window, can_go_back: bool) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if can_go_back {
-        all.push(icon(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Back",
-            false,
-        ));
+        all.push(split::back("do-back"));
     }
     let path = val("path", window.path.to_string_lossy());
     let repository = window.loaded().map(|l| l.repo.name());

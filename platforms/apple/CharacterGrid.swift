@@ -30,6 +30,18 @@ struct CharacterGrid: View {
         grid.exchangeCharacters(request, owner: owner, host: host)
       }
       grid.exchangeCharacters(["props": node.props], owner: node, host: host)
+      host.characterViews[id] = { [weak grid = grid] request in
+        guard let grid, let send = grid.gridEvent else { return false }
+        send(request)
+        return true
+      }
+      for request in host.characterMessages.removeValue(forKey: id) ?? [] {
+        grid.gridEvent?(request)
+      }
+    }
+    // Someone has other favorites now, or another color of skin.
+    .onReceive(NotificationCenter.default.publisher(for: Provider.changed)) { change in
+      if change.object as? String == "service-characters" { grid.gridEvent?(["refresh": true]) }
     }
     .onChange(of: host.phone) { _, phone in grid.phone = phone }
   }

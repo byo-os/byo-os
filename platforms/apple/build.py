@@ -29,7 +29,13 @@ RUST, SWIFT = {
 WORK = TARGET / "apple" / SDK
 FRAMEWORK = WORK / "BYOHost.framework"
 BUNDLES = WORK / "Applications"
-EXAMPLES = ("trails", "tally", "gallery", "filepad")
+# Each with what makes its controller
+EXAMPLES = {"trails": "trails::App", "tally": "tally::Tally::default()",
+            "gallery": "gallery::App::default()", "filepad": "filepad::App::default()"}
+# BYO/OS has a web engine of its own for these two, and the system has another
+# one. So the host is the browser itself, and web-app runs without the engine.
+# They are the only apps that the host knows by name, see WebShell in Sites.swift.
+WEB = ("browser", "web-app")
 ONLY = [sys.argv[i + 1] for i, arg in enumerate(sys.argv[:-1]) if arg == "--app"]
 # Which kinds of objects each service has. The host uses the same list.
 KINDS = {line.split()[0]: line.split()[1:] for line in
@@ -94,6 +100,13 @@ pub fn run_embedded(input: std::fs::File, output: std::fs::File, args: &[String]
     write(target / "site.rs", body)
 
 
+def is_inside(name):
+    """Whether the controller of an app or service runs in the host: always on
+    iOS, and on a Mac if it has a camera, which only the app itself may use"""
+    cargo = ROOT / "apps" / name / "Cargo.toml"
+    return bool(RUST) or name in EXAMPLES or cargo.exists() and "byo-cameras" in cargo.read_text()
+
+
 def check_streams(name, source):
     # Only main.rs gets the streams of its own app below. Anything else that
     # used those of the process would break it silently, so stop here instead.
@@ -138,9 +151,7 @@ entry-web-app = {{ path = "site-controller" }}
 byo-orchestrator = {{ path = "{ROOT}/system/orchestrator" }}
 byo-runtime = {{ path = "{ROOT}/libs/runtime", features = ["bridge", "links", "layout"] }}
 taffy = {{ version = "0.14", default-features = false, features = ["std", "taffy_tree", "flexbox"] }}
-byo-calculator = {{ path = "{ROOT}/apps/calculator", default-features = false }}
-byo-character-map = {{ path = "{ROOT}/apps/character-map", default-features = false }}
-byo-characters = {{ path = "{ROOT}/services/characters", default-features = false }}
+byo-characters = {{ path = "{ROOT}/services/characters" }}
 serde_json = "1"
 alacritty_terminal = {{ version = "=0.25.1", default-features = false }}
 base64 = "0.22"
@@ -156,16 +167,17 @@ flate2 = "1"
     for name in ("gallery","trails","tally"):
         modules.append(f'#[path="{ROOT}/examples/{name}/mod.rs"] mod {name};')
     # Reuse the web examples' platform-independent controller adapters.
-    for name in ("characters","filepad"):
+    for name in ("filepad",):
         source = (ROOT / f"platforms/web/examples/{name}.rs").read_text()
         source = source.split("#[unsafe(no_mangle)]")[0].split("fn main()")[0]
         source = source.replace("mod common;", "").replace("struct App {","pub struct App {")
-        source = re.sub(r"    fn (new|start|update)\(",r"    pub fn \1(",source)
+        source = re.sub(r"    fn (start|update)\(",r"    pub fn \1(",source)
         write(WORK / f"{name}.rs",source)
         modules.append(f'#[path="{WORK}/{name}.rs"] mod {name};')
     write(WORK / "portable.rs","\n".join(modules))
     write(WORK / "providers.txt", (HERE / "providers.txt").read_text())
-    arms = ['"web-app" => entry_web_app::run_embedded(input,output,&arguments),']
+    arms = [f'"{name}" => run!({made}),' for name, made in EXAMPLES.items()]
+    arms += ['"web-app" => entry_web_app::run_embedded(input,output,&arguments),']
     if RUST:
         config += f'byo-capture = {{ path = "{ROOT}/services/capture" }}\n'
         metrics = WORK / "metrics"
@@ -186,10 +198,8 @@ sysinfo = {{ version = "0.39.6", default-features = false, features = ["apple-sa
     packages = dict(APPS)
     packages.update({"service-"+name:"byo-"+name for name in PROVIDERS})
     for name, package in packages.items():
-        if not RUST and name != "camera":
+        if name in WEB or not is_inside(name):
             continue
-        if name in ("web-app", "browser", "calculator", "character-map"):
-            continue  # WKWebView replaces the external engine
         source = ROOT / "services" / name[8:] if name.startswith("service-") else ROOT / "apps" / name
         dest = WORK / "apps" / name
         dest.mkdir(parents=True, exist_ok=True)
@@ -340,11 +350,8 @@ def framework(catalog, aliases, identity):
     document_types = registry["mime"]
     if "public.plain-text" not in document_types:
         raise SystemExit("The Apple type registry has no plain-text handler")
-    # An empty name is a controller inside of the host: always on iOS, and on
-    # a Mac those that are embedded or need its AVFoundation session.
-    controllers = {**APPS, **{name: "" for name in EXAMPLES}}
-    for name in ("calculator", "character-map", "camera"):
-        controllers[name] = ""
+    # An empty name is a controller inside of the host.
+    controllers = {name: "" if is_inside(name) else APPS[name] for name in (*APPS, *EXAMPLES)}
     info = dict(PortableMIMETypes=registry["portable"], DocumentExtensions=registry["extensions"],
                 DocumentMIMETypes=document_types, Paddings=padding, PhonePaddings=phone_padding,
                 DefaultHandlers=handlers, Applications=catalog, IconAliases=aliases, Palette=colors,
@@ -455,7 +462,7 @@ def bundle(name, entry, document_types, sign):
         info.update(LSMinimumSystemVersion="14.0", NSPrincipalClass="NSApplication",
                     LSApplicationCategoryType=category(entry["Categories"]))
         programs = ["byo-" + p for p in providers(name)] if name in APPS else ["byo-settings"]
-        if name in APPS and name not in ("calculator", "character-map", "camera", "browser"):
+        if name != "browser" and not is_inside(name):
             programs.append(APPS[name])
         for program in programs:
             clone(TARGET / "debug" / program, executable / program)
@@ -496,7 +503,7 @@ def devices(name):
     folder = ROOT / "apps" / name
     needs = (folder / "Cargo.toml").read_text() if (folder / "Cargo.toml").exists() else ""
     source = "".join(p.read_text() for p in folder.glob("src/**/*.rs"))
-    web = name in ("browser", "web-app")
+    web = name in WEB
     reasons = {}
     if web or "byo-cameras" in needs or "code-scanner" in source:
         reasons["NSCameraUsageDescription"] = "Take pictures and record video."

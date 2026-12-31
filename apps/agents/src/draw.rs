@@ -309,7 +309,7 @@ fn bar(app: &App) -> Vec<Part> {
     let chat = app.chat();
     let mut all = Vec::new();
     if app.is_narrow() && chat.is_some() {
-        all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("do-back"));
     }
     // Its icon is that of the folder where the agent works.
     all.push(match chat {

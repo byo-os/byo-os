@@ -333,7 +333,7 @@ fn bar(app: &App) -> Vec<Part> {
     let one = app.conversation();
     let mut all = Vec::new();
     if app.is_narrow() && one.is_some() {
-        all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("do-back"));
     }
     all.push(match one {
         Some(one) => {

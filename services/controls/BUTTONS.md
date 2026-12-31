@@ -14,6 +14,7 @@
 | `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
 | `sign` | `close` for a cross or `add` for a plus, instead of the label, in the color of text. For closing panels and find bars, as the icon `sf:xmark` can have any color. Not with `variant=primary` or `danger`, or a `tone` |
 | `disabled` | |
+| `role` | `back` if it goes back to the page before, and does the same as [`!back`](CONTROLS.md#navigation). Then it can be where the system has such buttons. Not for one that goes through a history, to the previous day or so. In Rust, use `byo_kit::split::back` |
 | `opens-menu` | a flag: it opens a [`popup`](../popups/POPUPS.md). `!press` comes as soon as it is pressed, so that one can go on to an item and release it there. Leave it out in something that scrolls, as fingers can't scroll from such a button |
 | `toggles` | the ID of a [`navigation-view`](CONTROLS.md#navigation) of the same app, whose sidebar it opens and closes. There is no `!press` then |
 

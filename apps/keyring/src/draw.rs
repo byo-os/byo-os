@@ -172,12 +172,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
     let is_locked = keyring.is_locked();
     let mut all = Vec::new();
     if keyring.is_narrow() && keyring.chosen.is_some() && keyring.form.is_none() {
-        all.push(icon(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Back",
-            false,
-        ));
+        all.push(split::back("do-back"));
     }
     all.push(title);
     if keyring.form.is_some() {

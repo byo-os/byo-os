@@ -205,7 +205,7 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("tb-back"));
     }
     all.push(button("up", "sf:arrow.up fd:go-up", "Up"));
     let address = app.address();

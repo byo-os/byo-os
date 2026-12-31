@@ -319,7 +319,7 @@ fn bar(book: &Book) -> Vec<Part> {
     let title = titles::item("w", book.file(), family, "");
     let mut all = Vec::new();
     if !book.has_list() {
-        all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(split::back("do-back"));
     }
     if !book.is_narrow() {
         all.push(Part::new("button-group", "views", |id, page| {

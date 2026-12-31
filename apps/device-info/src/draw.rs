@@ -216,12 +216,7 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
     });
     let mut all = Vec::new();
     if !has_side {
-        all.push(button(
-            "back",
-            "sf:chevron.left fd:go-previous",
-            "Sections",
-            false,
-        ));
+        all.push(split::back("do-back"));
     }
     all.push(names);
     all.push(button(
