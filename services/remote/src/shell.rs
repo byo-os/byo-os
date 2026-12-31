@@ -66,9 +66,13 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// It is mostly where only administrators look.
+/// It is mostly where only administrators look. The one of macOS is no use to us, see its file in the list.
 fn sshd() -> Option<PathBuf> {
-    component::system_program("sshd").or_else(|| component::program("sshd"))
+    let known = component::list::find("openssh-server")?;
+    match known.not_of.contains(&std::env::consts::OS) {
+        true => known.path(),
+        false => component::system_program("sshd").or_else(|| known.path()),
+    }
 }
 
 /// Tells whoever signs in where our programs are. See `ssh.rs`.

@@ -7,6 +7,8 @@ used-by = ["Remote Apps", "Remote Desktop"]
 # Others may sign in with it.
 keep = true
 programs = ["sshd"]
+# Apple's gives up right after someone has signed in, unless root has started it: it always makes a new audit session.
+not-of = ["macos"]
 
 [packages]
 apt = "openssh-server"
@@ -14,3 +16,4 @@ dnf = "openssh-server"
 pacman = "openssh"
 zypper = "openssh-server"
 apk = "openssh-server"
+brew = { name = "openssh", note = "The one that comes with macOS can’t be used for this. Terminals then also use the “ssh” of Homebrew, which doesn’t support “UseKeychain”. To keep Apple’s there: brew unlink openssh" }

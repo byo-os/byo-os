@@ -75,6 +75,20 @@ pub fn system_program(name: &str) -> Option<PathBuf> {
     })
 }
 
+/// One that someone has installed, where that of the system is no use to us. With Homebrew, it can also be one of a `package`
+/// that isn't in the usual folders.
+fn added_program(name: &str, package: Option<&str>) -> Option<PathBuf> {
+    let of_package = package.into_iter().flat_map(|package| {
+        let folders = ["/opt/homebrew/opt", "/usr/local/opt"].into_iter();
+        folders.flat_map(move |f| ["bin", "sbin"].map(|b| Path::new(f).join(package).join(b)))
+    });
+    let known = FOLDERS.iter().filter(|f| !SYSTEM_FOLDERS.contains(f));
+    of_package
+        .chain(known.map(PathBuf::from))
+        .map(|folder| folder.join(name))
+        .find(|path| is_program(path))
+}
+
 /// What there is on a computer to install something with
 struct Here<'a> {
     system: &'a str,

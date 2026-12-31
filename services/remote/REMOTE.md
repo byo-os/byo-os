@@ -88,6 +88,8 @@ device neither gets nor saves it before that.
   an `sshd` without a new grant. Keys of devices that aren't linked any more are deleted within two minutes.
 - Whoever signs in gets `XDG_RUNTIME_DIR`, the address of D-Bus and `XDG_DATA_DIRS` of the session, and in `BYO_PROGRAMS` the folder with our programs, where the helper is found.
 - `sshd -t` tests the config before the first key is given out. Without `sshd`, the other side hears `no-sshd` and explains what to install.
+- On a Mac, `sshd` has to be from Homebrew (`brew install openssh`). Apple's always makes a new audit session once someone has signed in, which only root may, and ends if that fails
+  (“Could not create new audit session”). No option turns that off.
 - 8 connections for each device, 32 in all, of which the last 8 are only for one's own (`Limits` of `byo_peers`). A device of someone else shows a notification while it is signed in.
 
 What others may do can't be limited to certain apps: nearly every app has a dialog that shows all files, so that would only look safe. Whoever may use `shell` can do all that one

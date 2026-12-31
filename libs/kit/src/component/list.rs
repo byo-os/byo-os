@@ -6,7 +6,7 @@ use std::sync::LazyLock;
 
 use toml::{Table, Value};
 
-use super::{Component, Download, Manager, Package, program};
+use super::{Component, Download, Manager, Package, added_program, program};
 use crate::{folders, formats};
 
 macro_rules! files {
@@ -110,6 +110,8 @@ pub struct Entry {
     pub is_kept: bool,
     /// It is there if one of these programs is,
     pub programs: &'static [&'static str],
+    /// but not that of the system itself on these systems, as we can't use it there,
+    pub not_of: &'static [&'static str],
     /// or one of these libraries,
     pub libraries: &'static [&'static str],
     /// or this file or folder in [`own_folder`], if it is a download.
@@ -169,7 +171,15 @@ impl Entry {
 
     /// One of its programs or libraries, wherever that is from
     pub fn path(&self) -> Option<PathBuf> {
-        let programs = self.programs.iter().find_map(|name| program(name));
+        let brew = self.component.packages.iter();
+        let brew = brew.filter(|p| p.manager == Manager::Brew);
+        let brew = brew.map(|p| p.name).next();
+        let programs = self.programs.iter().find_map(|name| {
+            match self.not_of.contains(&std::env::consts::OS) {
+                true => added_program(name, brew),
+                false => program(name),
+            }
+        });
         programs.or_else(|| self.libraries.iter().find_map(|name| library(name)))
     }
 }
@@ -258,6 +268,7 @@ fn entry(id: &'static str, table: &Table) -> Read<Entry> {
             "systems",
             "keep",
             "programs",
+            "not-of",
             "libraries",
             "there",
             "files",
@@ -294,6 +305,7 @@ fn entry(id: &'static str, table: &Table) -> Read<Entry> {
             .and_then(Value::as_bool)
             .unwrap_or_default(),
         programs: list(table, "programs")?,
+        not_of: list(table, "not-of")?,
         libraries: list(table, "libraries")?,
         there: text(table, "there")?,
         files: list(table, "files")?,

@@ -45,6 +45,7 @@ kind = "program"                    # or dictionary, voice, model, font: where i
 systems = ["linux"]                 # if it makes no sense on others
 keep = true                         # a part of the system, which we never remove
 programs = ["transmission-daemon"]  # it is there if one of these is,
+not-of = ["macos"]                  # but not that of the system itself there, if we can't use it,
 libraries = ["libmpv.so.2"]         # or one of these
 
 [packages]                          # apt, dnf, pacman, zypper, apk, brew, nix
