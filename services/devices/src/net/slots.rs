@@ -75,6 +75,8 @@ pub(crate) struct Slot {
     /// It is there now, so an attempt somewhere else isn't worth waiting for.
     appeared: Notify,
     is_asleep: AtomicBool,
+    /// Nobody wants to be connected with it any more. It only changes while `link` can't, and never back.
+    is_gone: AtomicBool,
     task: Mutex<Option<AbortHandle>>,
 }
 
@@ -125,6 +127,9 @@ impl Slot {
     /// Close a connection once all streams in it have ended.
     fn close_later(self: &Arc<Self>, link: Arc<Link>) {
         lock(&self.replaced).push(link.clone());
+        if self.is_gone.load(Ordering::Relaxed) {
+            return self.close_replaced(code::STRANGER);
+        }
         let slot = self.clone();
         tokio::spawn(async move {
             let mut streams = link.streams.subscribe();
@@ -179,15 +184,24 @@ pub(super) fn set(
             if let Some(task) = lock(&slot.task).take() {
                 task.abort();
             }
-            slot.close_replaced(code::STRANGER);
-            if let Some(link) = slot.link.send_replace(None) {
+            let mut old = None;
+            slot.link.send_if_modified(|now| {
+                // A connection that is ready only now may still have this slot, see `settle`.
+                slot.is_gone.store(true, Ordering::Relaxed);
+                old = now.take();
+                if old.is_some() {
+                    inner.tell(Event::Down {
+                        peer: *key,
+                        is_asleep: false,
+                    });
+                }
+                old.is_some()
+            });
+            if let Some(link) = old {
                 tracing::debug!(peer = %key, "not known any more");
                 link.connection.close(code::STRANGER.into(), b"");
-                inner.tell(Event::Down {
-                    peer: *key,
-                    is_asleep: false,
-                });
             }
+            slot.close_replaced(code::STRANGER);
         }
         stays
     });
@@ -218,6 +232,7 @@ pub(super) fn set(
             kick: Notify::new(),
             appeared: Notify::new(),
             is_asleep: AtomicBool::new(false),
+            is_gone: AtomicBool::new(false),
             task: Mutex::new(None),
         });
         let task = tokio::spawn(keep(inner.clone(), slot.clone()));
@@ -434,7 +449,13 @@ pub(super) fn settle(
         streams: watch::Sender::new(0),
     });
     let mut worse = None;
+    let mut is_late = false;
     slot.link.send_if_modified(|now| {
+        // Nobody would ever hear that it has ended.
+        if slot.is_gone.load(Ordering::Relaxed) {
+            is_late = true;
+            return false;
+        }
         if let Some(there) = now.as_ref()
             && !is_better(&link, there, own < slot.key)
         {
@@ -450,6 +471,9 @@ pub(super) fn settle(
         });
         true
     });
+    if is_late {
+        return link.connection.close(code::STRANGER.into(), b"");
+    }
     let is_used = worse.as_ref().is_none_or(|w| w.number != link.number);
     match worse {
         // Both were made at once, and someone may have used this one already.

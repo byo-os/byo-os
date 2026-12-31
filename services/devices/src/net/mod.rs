@@ -482,6 +482,20 @@ impl Net {
         link.connection.close(code::REPLACED.into(), b"");
     }
 
+    /// Returns what a connection does that is ready only after this was called, and whether it was used.
+    #[cfg(test)]
+    pub fn late(&self, peer: &TransportId) -> impl FnOnce(&Self) -> bool + use<> {
+        let slot = slots::find(&self.inner, peer).expect("a device");
+        let connection = slot.link().expect("a connection").connection.clone();
+        let peer = *peer;
+        move |net| {
+            assert!(incoming::binding(&connection).is_some());
+            let _inside = net.runtime.as_ref().map(Runtime::enter);
+            slots::settle(&net.inner, &slot, connection, peer, false);
+            slot.link().is_some()
+        }
+    }
+
     /// As if the power was gone: nobody hears anything of it.
     #[cfg(test)]
     pub fn vanish(&mut self) {

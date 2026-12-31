@@ -2059,6 +2059,25 @@ fn nobody_can_wake_what_isnt_there() {
 }
 
 #[test]
+fn no_connection_comes_after_the_end() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    let peer = one.service.keys.transport.id();
+    until(&mut [&mut one, &mut two], "they are connected", |n| {
+        n[1].service.lines.contains_key(&peer)
+    });
+    let late = two.service.outside.net.late(&peer);
+    two.ask("pause", &[]);
+    until(&mut [&mut one, &mut two], "it is off", |n| {
+        n[1].service.lines.is_empty()
+    });
+    assert!(!late(&two.service.outside.net));
+    two.step();
+    assert!(two.service.lines.is_empty());
+}
+
+#[test]
 fn the_end_of_an_account() {
     let home = Home::new();
     let mut one = home.account("Laptop", "Ana");
