@@ -17,12 +17,10 @@
         app.probeFrames = false
         app.testFrames.removeAll()
       }
-      func chrome() -> SheetChrome? {
-        app.modalContent.flatMap { SheetChrome($0, host: app) }
-      }
       guard await wait({ app.testFrames["setup-password"] != nil }),
-        let initial = chrome(), initial.heading.title == "Add account",
-        initial.accept.has("disabled"), initial.cancel.id == "setup-cancel",
+        app.nodes["setup-title"]?.title == "Add account",
+        app.nodes["setup-next"]?.has("disabled") == true,
+        let cancel = app.nodes["setup-cancel"],
         let address = app.nodes["setup-address"], let password = app.nodes["setup-password"],
         password.password
       else { return "account sheet " + (app.modalContent?.id ?? "-") + " " + app.issue }
@@ -37,10 +35,12 @@
             String(describing: app.testFrames[$0])
           }.joined(separator: " ")
       }
+      // The heading and the buttons stay where the app has them.
+      guard let title = app.testFrames["setup-title"], let close = app.testFrames["setup-cancel"],
+        title.maxY <= scroll.minY + 1, close.minY >= scroll.maxY - 1
+      else { return "sheet order" }
       #if os(iOS)
-        guard let window = sceneWindow, app.testFrames[initial.heading.id] == nil,
-          app.testFrames[initial.row.id] == nil
-        else { return "duplicate sheet chrome" }
+        guard let window = sceneWindow else { return "Mail window" }
         func fields(_ view: UIView) -> [UITextField] {
           if let field = view as? UITextField { return [field] }
           return view.subviews.flatMap(fields)
@@ -53,8 +53,6 @@
         guard secret.becomeFirstResponder() else { return "secure focus" }
         secret.insertText("fixture")
       #else
-        guard app.testFrames[initial.heading.id] != nil, app.testFrames[initial.row.id] != nil
-        else { return "Mac sheet buttons" }
         func fields(_ view: NSView) -> [NSTextField] {
           if let field = view as? NSTextField, field.isEditable { return [field] }
           return view.subviews.flatMap(fields)
@@ -79,7 +77,7 @@
         guard typeText("reader@example.invalid", into: email), typeText("fixture", into: secret)
         else { return "Mac first responder" }
       #endif
-      guard await wait({ chrome()?.accept.has("disabled") == false }) else {
+      guard await wait({ app.nodes["setup-next"]?.has("disabled") == false }) else {
         return "disabled continue"
       }
       try? await Task.sleep(for: .milliseconds(750))
@@ -103,7 +101,7 @@
         #endif
       } catch { return "Mail screenshot" }
       // Never submit the fixture to provider discovery.
-      initial.press(initial.cancel, host: app)
+      app.control(cancel, 0)
       guard await wait({ app.modalContent == nil && app.nodes["setup-password"] == nil })
       else { return "Mail cancel" }
       return nil

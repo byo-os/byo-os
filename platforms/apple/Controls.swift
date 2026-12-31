@@ -69,7 +69,8 @@ struct Widget: View {
           .lineLimit(
             n.classes.contains("truncate") || n.classes.contains("whitespace-nowrap") ? 1 : nil
           )
-          .minimumScaleFactor(0.6)
+          // What may be truncated gets an ellipsis instead of tiny letters.
+          .minimumScaleFactor(n.classes.contains("truncate") ? 1 : 0.6)
       }
     case "icon":
       let side = max(1, n.number("size", 16))
@@ -189,11 +190,12 @@ private struct BubbleControl: View {
 
 struct ActionButton: View {
   #if os(macOS)
-    @Environment(\.sheetChrome) private var sheetChrome
+    /// Return presses the primary button of a sheet.
     private var sheetShortcut: KeyboardShortcut? {
-      if n.id == sheetChrome?.cancel.id { return .cancelAction }
-      if n.id == sheetChrome?.accept.id { return .defaultAction }
-      return nil
+      guard n["variant"] == "primary", let window = host.modalContent,
+        window.kind == "app-window", window.has("sheet"), host.contains(window, n)
+      else { return nil }
+      return .defaultAction
     }
   #endif
   @Environment(\.reading) var reading
@@ -336,7 +338,17 @@ struct Choices: View {
     }
   }
   @EnvironmentObject var host: Host
+  @Environment(\.isInRow) private var isInRow
   let n: Node
+  /// In rows, iOS shows the value in gray. Only menus on their own are tinted.
+  /// A Form does that by itself for its own pickers, but not for our rows.
+  private var tint: Color? {
+    #if os(iOS)
+      isInRow ? .secondary : nil
+    #else
+      nil
+    #endif
+  }
   var body: some View {
     let options = n.record["options"] as? [[String]] ?? []
     let names = n["icons"].components(separatedBy: "\n")
@@ -351,7 +363,7 @@ struct Choices: View {
       }
     }.labelsHidden()
     let command = n.kind == "select" && !hasValue && n.has("placeholder")
-    let fill = n.classes.contains("w-full") || n["width"] == "100%"
+    let fill = tint == nil && (n.classes.contains("w-full") || n["width"] == "100%")
     // Command menus may deliberately restore an empty value after every choice.
     let commands = ForEach(options.indices, id: \.self) { index in
       Button {
@@ -389,7 +401,7 @@ struct Choices: View {
         commands
       } label: {
         Text(verbatim: n["placeholder"]).lineLimit(1)
-      }.disabled(options.isEmpty)
+      }.disabled(options.isEmpty).tint(tint)
     } else if n.kind == "segmented" {
       ViewThatFits(in: .horizontal) {
         picker.pickerStyle(.segmented)
@@ -405,7 +417,25 @@ struct Choices: View {
       ViewThatFits(in: .horizontal) {
         picker.pickerStyle(.menu).fixedSize()
         picker.pickerStyle(.menu).lineLimit(1).minimumScaleFactor(0.85)
-      }
+      }.tint(tint)
+    }
+  }
+}
+
+extension EnvironmentValues {
+  @Entry var isInBar = false
+  /// At the end of a row in a form, next to its label
+  @Entry var isInRow = false
+}
+
+/// The bars of iOS already draw glass around what is in them.
+private struct FieldBorder: ViewModifier {
+  @Environment(\.isInBar) private var isInBar
+  func body(content: Content) -> some View {
+    if isInBar {
+      content.textFieldStyle(.plain).padding(.horizontal, 8)
+    } else {
+      content.textFieldStyle(.roundedBorder)
     }
   }
 }
@@ -436,7 +466,7 @@ struct Field: View {
         TextField(n["placeholder"], text: value)
       }
     }
-    .textFieldStyle(.roundedBorder)
+    .modifier(FieldBorder())
     .submitLabel(n.submitKey)
     .autocorrectionDisabled(n.disablesSpelling)
     #if os(iOS)
@@ -464,8 +494,11 @@ struct Field: View {
 
 extension Node {
   var menuSection: String {
-    let name = has("standard") ? self["standard"] : title.lowercased()
-    return ["file", "edit", "view", "window", "help"].contains(name) ? name : "actions"
+    if ["edit", "window", "help"].contains(self["standard"]) { return self["standard"] }
+    // The system always has these two, and the protocol has no `standard` for
+    // them, so there is only the title to go by.
+    let name = title.lowercased()
+    return ["file", "view"].contains(name) ? name : "actions"
   }
 }
 

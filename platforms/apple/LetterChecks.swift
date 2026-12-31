@@ -47,7 +47,8 @@
           var parent = host.testRows.allObjects.first { $0.visible }?.superview
           while let view = parent, !(view is UICollectionView) { parent = view.superview }
           if let list = parent as? UICollectionView {
-            details += " offset=\(list.contentOffset.y) extent=\(list.contentSize.height) height=\(list.bounds.height) inset=\(list.adjustedContentInset)"
+            details +=
+              " offset=\(list.contentOffset.y) extent=\(list.contentSize.height) height=\(list.bounds.height) inset=\(list.adjustedContentInset)"
           }
         #endif
         return details + " " + visible.joined(separator: ",") + " " + host.issue

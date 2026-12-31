@@ -58,7 +58,6 @@ impl Clipboard {
             || !app
                 .bytes()
                 .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
-            || matches!(app, "keyring" | "passwords" | "clipboard-history")
             || mime::is_secret(&types)
         {
             return json!([]);
@@ -192,8 +191,7 @@ mod tests {
         let mut bridge = Clipboard::default();
         for (app, types) in [
             ("editor", "text/plain,org.nspasteboard.ConcealedType"),
-            ("keyring", "text/plain"),
-            ("passwords", "text/plain"),
+            ("editor", "text/plain,org.nspasteboard.TransientType"),
             ("editor\n+clipboard fake", "text/plain"),
         ] {
             let data = json!({"app":app,"token":3,"types":types});

@@ -149,6 +149,19 @@ struct WindowBar: ToolbarContent {
     item.kind == "button" && ["return", "back"].contains(item["name"])
       && item.symbol == "chevron.left"
   }
+  /// iOS shows this field by itself, see `searchable`.
+  func holdsSearch(_ node: Node) -> Bool {
+    #if os(iOS)
+      if let search = host.search, node.id == search.id { return true }
+      let inner = host.nodes[node.id]?.children ?? []
+      guard node.kind == "view", inner.count == 1, let child = host.nodes[inner[0]] else {
+        return false
+      }
+      return holdsSearch(child)
+    #else
+      return false
+    #endif
+  }
   var items: [Node] {
     let all = host.titleBar.map(host.toolbarItems) ?? []
     let available = all.filter { item in
@@ -174,8 +187,10 @@ struct WindowBar: ToolbarContent {
       guard !visible.isEmpty else { return false }
       // Window chrome owns a document title. Empty conditional groups
       // must disappear entirely or AppKit measures a zero-size toolbar item.
+      // The same goes for a field that is the search of the window.
       return !visible.allSatisfy {
-        $0.kind == "document-title" || (item.has("flexible") && $0.kind == "text")
+        $0.kind == "document-title" || holdsSearch($0)
+          || (item.has("flexible") && $0.kind == "text")
       }
     }
     #if os(iOS)
@@ -472,7 +487,13 @@ struct Tool: View {
         picker.pickerStyle(.menu)
       }
     } else if n.kind == "toolbar-item" || n.kind == "button-group" {
-      ForEach(children) { child in Widget(n: child) }
+      ForEach(children) { child in
+        #if os(iOS)
+          Widget(n: child).environment(\.isInBar, true)
+        #else
+          Widget(n: child)
+        #endif
+      }
     } else {
       Widget(n: n)
     }
@@ -640,10 +661,14 @@ struct WindowChrome<Content: View>: View {
     {
       let root =
         (path ?? []).isEmpty && host.phone
-        && host.nodes.matching("source-list").contains { host.visible($0) }
+        // A title that only turns large later often stays collapsed.
+        && (host.window == nil
+          || host.nodes.matching("source-list").contains { host.visible($0) })
       let hideTabs = tabs?.split["can-go-back"] == "false" || host.document != nil
       let heading = hideTabs ? nil : (sidebar ? tabs?.split["sidebar-title"] : tabs?.title)
-      let page = content().environment(\.shownPanes, path)
+      let page = content()
+        .modifier(PageBackground(root: host.window, enabled: !inColumn || !host.phone))
+        .environment(\.shownPanes, path)
         .environment(\.phoneTabPane, tabs.map { ($0.split.id, sidebar) })
         .overlay(alignment: .topTrailing) { if inColumn { NoticeBanner(host: host) } }
         .navigationTitle(

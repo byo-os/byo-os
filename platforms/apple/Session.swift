@@ -757,7 +757,9 @@ final class Host: ObservableObject {
               ])
             }
           }
-          if node.kind == "paste-request", let receiver = nodes["body"] {
+          if node.kind == "paste-request",
+            let receiver = nodes.values.first(where: { $0.inputEvents.contains("paste") })
+          {
             let text = pasteText()
             control(receiver, 10, text ?? "")
           }
@@ -819,6 +821,15 @@ final class Host: ObservableObject {
     guard !n.has("disabled"), nodes[n.id] != nil else { return }
     send(["event": kind, "id": n.id, "props": props])
   }
+  func contains(_ root: Node, _ node: Node) -> Bool {
+    var seen = Set<String>()
+    var id: String? = node.id
+    while let at = id, seen.insert(at).inserted {
+      if at == root.id { return true }
+      id = nodes[at]?.parent
+    }
+    return false
+  }
   func children(_ n: Node) -> [Node] {
     children(n, restrictedTo: nil)
   }
@@ -827,7 +838,7 @@ final class Host: ObservableObject {
       paths?.contains(id) == false ? nil : nodes[id]
     }.map(responsive).filter { child in
       #if os(iOS)
-        if child.kind == "text-field", child["purpose"] == "search", child.id == search?.id {
+        if child.kind == "text-field", child.id == search?.id {
           return false
         }
       #endif

@@ -148,6 +148,7 @@ fn search(id: &str, class: &str, hint: &str, is_off: bool) -> Part {
     Part::new("text-field", id, |id, page| {
         let mut props = vec![
             val("placeholder", hint),
+            val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
             val("variant", "bubble"),

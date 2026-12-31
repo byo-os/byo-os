@@ -313,25 +313,13 @@ extension Node {
   }
 }
 struct Box: View {
-  #if os(iOS)
-    @Environment(\.sheetChrome) private var sheetChrome
-    private func sheetChildren() -> [Node] {
-      let all = host.children(node)
-      guard node.classes.contains("skin-dialog"), let sheetChrome else { return all }
-      return all.filter { $0.id != sheetChrome.heading.id && $0.id != sheetChrome.row.id }
-    }
-  #endif
   @Environment(\.accessibilityReduceMotion) var systemMotion
   @Environment(\.reading) var reading
   var reduceMotion: Bool { systemMotion || reading.reduceMotion }
   @EnvironmentObject var host: Host
   let node: Node
   var body: some View {
-    #if os(iOS)
-      let children = sheetChildren()
-    #else
-      let children = host.children(node)
-    #endif
+    let children = host.children(node)
     let geometry = Motion.Geometry(children, reduce: reduceMotion)
     Flex(parentStyle: json(node.layoutStyle)) {
       ForEach(children) { child in
@@ -370,13 +358,20 @@ struct Place: ViewModifier {
   var reduceMotion: Bool { systemMotion || reading.reduceMotion }
   @Environment(\.colorScheme) var scheme
   @EnvironmentObject var host: Host
+  @Environment(\.isInRow) private var isInRow
   let n: Node
   func body(content: Content) -> some View {
+    #if os(iOS)
+      // Its value belongs to the end of the row, however wide the app wants it.
+      let hugs = isInRow && n.kind == "select"
+    #else
+      let hugs = false
+    #endif
     let motion = reduceMotion || n["transition"].isEmpty ? nil : Motion(n["transition"])
     let c = n.classes
     let row = n.parent.flatMap { host.nodes[$0]?.row } ?? false
     let grow = c.contains("flex-1") || c.contains("grow") || c.contains("flex-auto")
-    let width = n.length("width")
+    let width = hugs ? nil : n.length("width")
     // Give a native menu its ideal label width when a wide form row has
     // space. The declared width still reserves room for shorter choices.
     let flexibleMenu =
@@ -390,7 +385,7 @@ struct Place: ViewModifier {
     let relativeHeight =
       n["height"].hasSuffix("%") || c.contains { $0.hasPrefix("h-[") && $0.hasSuffix("%]") }
     let fillX =
-      relativeWidth || constrained || n.absolute || c.contains("w-full") || grow && row
+      !hugs && (relativeWidth || constrained || n.absolute || c.contains("w-full") || grow && row)
       || ["app-window", "toolbar", "form-row", "form-group"].contains(n.kind)
     let fillY =
       relativeHeight || n.absolute || c.contains("h-full") || grow && !row || n.kind == "app-window"
@@ -401,8 +396,9 @@ struct Place: ViewModifier {
         || n.kind == "button" ? .center : .topLeading
     let shape = n.surfaceShape
     let fill =
-      Color.resolve(n["background-color"]) ?? Color.resolve(n["background"]) ?? n.color(
-        "bg-", scheme) ?? (c.contains("skin-canvas") ? .canvas : .clear)
+      Color.resolve(n["background-color"]) ?? Color.resolve(n["background"])
+      ?? (host.fillsSidebar(n) ? .clear : n.color("bg-", scheme))
+      ?? (c.contains("skin-canvas") ? .canvas : .clear)
     content
       .padding(n.contentInsets)
       .padding(.horizontal, c.contains("px-status") && n.units("px") == nil ? nil : 0)
@@ -417,7 +413,8 @@ struct Place: ViewModifier {
       .frame(minWidth: flexibleMenu ? width.map { max(0, $0) } : nil, alignment: .trailing)
       .modifier(
         OverflowClip(
-          enabled: c.contains("overflow-clip") || c.contains("overflow-hidden"), shape: shape)
+          enabled: !n.fillsWindow
+            && (c.contains("overflow-clip") || c.contains("overflow-hidden")), shape: shape)
       )
       .background {
         if let image = host.images.get(n) {
@@ -478,6 +475,18 @@ struct Place: ViewModifier {
       .disabled(n.kind != "form-row" && n.has("disabled"))
       .allowsHitTesting(!c.contains("pointer-events-none") || !n.children.isEmpty)
       .accessibilityIdentifier(n.id)
+  }
+}
+
+extension Node {
+  /// The system gives windows and sheets their shape. Clipping their content
+  /// as well would cut off what scrolls below the bars of iOS.
+  var fillsWindow: Bool {
+    #if os(iOS)
+      classes.contains("skin-window-content")
+    #else
+      false
+    #endif
   }
 }
 

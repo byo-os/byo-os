@@ -110,6 +110,15 @@ struct DocumentField: View {
   let n: Node
   @State private var revision = 0
   @State private var empty: Bool?
+  /// Where the text begins, see TextSurface
+  private var placeholderInset: CGSize {
+    let document = n["variant"] == "plain" && !n.growingField
+    #if os(iOS)
+      return document ? CGSize(width: 16, height: 12) : CGSize(width: 5, height: 8)
+    #else
+      return document ? CGSize(width: 16, height: 12) : CGSize(width: 9, height: 6)
+    #endif
+  }
   var body: some View {
     TextSurface(host: host, n: n, revision: revision) { isEmpty in
       if n.growingField { revision &+= 1 }
@@ -120,7 +129,8 @@ struct DocumentField: View {
         && (empty ?? (host.richDrafts[n.id]?.value ?? n.initialText).isEmpty)
       {
         Text(verbatim: n["placeholder"]).foregroundStyle(.tertiary)
-          .padding(.horizontal, 8).padding(.vertical, 7).allowsHitTesting(false)
+          .padding(.horizontal, placeholderInset.width)
+          .padding(.vertical, placeholderInset.height).allowsHitTesting(false)
           .accessibilityHidden(true)
       }
     }

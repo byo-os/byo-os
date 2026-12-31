@@ -170,53 +170,42 @@ import SwiftUI
       app, arguments: document.map { [$0.path] } ?? link.map { [$0.absoluteString] } ?? arguments)
   }
 }
+/// A dialog or another window on top of the one that it belongs to. A sheet has
+/// its heading and the buttons that close it in its own content (see WINDOWS.md),
+/// so it only gets a bar if it isn't one.
 private struct ChildWindow: View {
   @EnvironmentObject private var host: Host
   let node: Node
   var body: some View {
     let window = host.nodes[node.id] ?? node
-    let chrome = SheetChrome(window, host: host)
+    let isSheet = window.has("sheet")
     #if os(iOS)
-      NavigationStack {
+      if isSheet {
         Widget(n: window).modifier(Keyboard())
-          .environment(\.sheetChrome, chrome)
-          .navigationTitle(chrome?.heading.title ?? window.title).navigationBarTitleDisplayMode(
-            .inline
-          )
-          .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-              if let chrome {
-                Button(chrome.cancel.title, systemImage: "xmark", role: .cancel) {
-                  chrome.press(chrome.cancel, host: host)
-                }
-                .accessibilityIdentifier(chrome.cancel.id)
-                .disabled(chrome.cancel.has("disabled")).keyboardShortcut(.cancelAction)
-              } else {
+      } else {
+        NavigationStack {
+          Widget(n: window).modifier(Keyboard())
+            .navigationTitle(window.title).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+              ToolbarItem(placement: .cancellationAction) {
                 Button("Close", systemImage: "xmark") { host.event(window, "close") }
                   .keyboardShortcut(.cancelAction)
               }
             }
-            if let chrome {
-              ToolbarItem(placement: .confirmationAction) {
-                Button(chrome.accept.title) { chrome.press(chrome.accept, host: host) }
-                  .accessibilityIdentifier(chrome.accept.id)
-                  .disabled(chrome.accept.has("disabled")).keyboardShortcut(.defaultAction)
-              }
-            }
-          }
+        }
       }
-      .interactiveDismissDisabled(chrome?.cancel.has("disabled") == true)
     #else
       VStack(spacing: 0) {
-        if chrome == nil {
+        if !isSheet {
           HStack {
             Text(window.title).font(.headline).lineLimit(1)
             Spacer()
             Button("Close") { host.event(window, "close") }.keyboardShortcut(.cancelAction)
           }.padding(8)
         }
-        Widget(n: window).modifier(Keyboard()).environment(\.sheetChrome, chrome)
+        Widget(n: window).modifier(Keyboard())
       }
+      .onExitCommand { host.event(window, "close") }
       .frame(
         minWidth: node.number("min-width", 300), idealWidth: node.number("width", 480),
         minHeight: node.number("min-height", 200), idealHeight: node.number("height", 320)

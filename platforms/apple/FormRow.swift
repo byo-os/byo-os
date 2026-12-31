@@ -24,9 +24,12 @@ struct FormRow: View {
     let wideFields =
       compact
       && children.reduce(CGFloat.zero) { total, field in
-        total
-          + (field.length("width", CGFloat(width))
-            ?? (field.classes.contains("w-full") ? CGFloat(width) : 0))
+        // A menu is only as wide as what is chosen in it.
+        field.kind == "select"
+          ? total
+          : total
+            + (field.length("width", CGFloat(width))
+              ?? (field.classes.contains("w-full") ? CGFloat(width) : 0))
       } > CGFloat(width) / 2
     let stack =
       (node.has("stacked") && node["stacked"] != "auto") || width < 288 || wideFields
@@ -37,8 +40,9 @@ struct FormRow: View {
           child.spokenTitle.isEmpty
           && ["select", "segmented", "stepper", "slider", "switch", "checkbox", "text-field"]
             .contains(child.kind)
-        Widget(n: child).fixedSize(horizontal: false, vertical: true).modifier(
-          SpokenName(name: inherited ? node.spokenTitle : ""))
+        Widget(n: child).environment(\.isInRow, !stack)
+          .fixedSize(horizontal: false, vertical: true)
+          .modifier(SpokenName(name: inherited ? node.spokenTitle : ""))
       }
     }
     if node.title.isEmpty && !node.has("note") && node.symbol == nil {

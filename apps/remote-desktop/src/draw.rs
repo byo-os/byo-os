@@ -174,12 +174,6 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.drawn.menus.update_in("menu", "menu-bar", menus, page);
 }
 
-fn space() -> Part {
-    Part::new("toolbar-space", "space", |id, page| {
-        page.put("toolbar-space", id, &[flag("flexible")]);
-    })
-}
-
 fn bar(can_open: bool, is_saved: bool) -> Vec<Part> {
     let button = |name: &str, icon: &str, label: &str, can: bool| {
         let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
@@ -188,16 +182,9 @@ fn bar(can_open: bool, is_saved: bool) -> Vec<Part> {
             page.put("button", id, &props)
         })
     };
-    let title = Part::new("toolbar-item", "title", |id, page| {
-        let props = [val("label", "Title"), flag("always")];
-        page.put_with("toolbar-item", id, &props, |page| {
-            let class = "text-sm font-semibold text-fg whitespace-nowrap px-1";
-            page.text("title-text", "Remote Desktop", class);
-        });
-    });
     vec![
-        title,
-        space(),
+        // It takes all the space that the buttons leave.
+        byo_kit::titles::item("w", None, "Remote Desktop", ""),
         button(
             "open",
             "sf:play.fill fd:media-playback-start",

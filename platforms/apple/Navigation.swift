@@ -1,6 +1,75 @@
 import SwiftUI
 
+#if os(iOS)
+  /// What is behind a whole page, also below its bars
+  struct PageBackground: ViewModifier {
+    @EnvironmentObject var host: Host
+    let root: Node?
+    var enabled = true
+    func body(content: Content) -> some View {
+      let isGrouped = enabled && root.map(host.isGrouped) == true
+      content.background {
+        if enabled { (isGrouped ? Color.canvas : Color.surface).ignoresSafeArea() }
+      }
+    }
+  }
+
+  /// Whether a list is scrolled to its top. Before iOS 18, nothing says so, and
+  /// it counts as being there only until it is first scrolled to a row.
+  struct TopTracker: ViewModifier {
+    @Binding var isAtTop: Bool
+    func body(content: Content) -> some View {
+      if #available(iOS 18, *) {
+        content.onScrollGeometryChange(
+          for: Bool.self, of: { $0.contentOffset.y + $0.contentInsets.top < 1 },
+          action: { isAtTop = $1 })
+      } else {
+        content.onDisappear { isAtTop = true }
+      }
+    }
+  }
+#endif
+
 extension Host {
+  /// The view that a sidebar consists of. The system draws what is behind it.
+  func fillsSidebar(_ node: Node) -> Bool {
+    guard node.kind == "view", node.classes.contains("h-full"),
+      let slot = node.parent.flatMap({ nodes[$0] }), slot.children.count == 1,
+      let split = slot.parent.flatMap({ nodes[$0] }), split.kind == "navigation-view",
+      let nav = split.record["navigation"] as? Object
+    else { return false }
+    return nav["sidebar"] as? String == slot.id
+  }
+
+  /// Whether a page shows its content in groups, as Settings does. Such pages
+  /// have another background than those with plain text and lists.
+  func isGrouped(_ root: Node) -> Bool {
+    func search(_ node: Node) -> Bool {
+      if !visible(node) || node.absolute { return false }
+      switch node.kind {
+      // On an iPad, lists look like sidebars instead.
+      case "source-list": return phone
+      case "form-group": return !node.has("plain")
+      case "list-view": return phone && sidebarList(node)
+      default: break
+      }
+      if let nav = node.record["navigation"] as? Object, let side = nav["sidebar"] as? String,
+        let panes = activePanes(node)
+      {
+        // Next to the content, a sidebar has a background of its own.
+        let isBeside = panes["sidebar"] == true && panes["content"] == true
+        return children(node).contains {
+          $0.id == side
+            ? !isBeside && panes["sidebar"] == true && search($0)
+            : panes["content"] == true && search($0)
+        }
+      }
+      if node.kind == "tab-view", let tab = activeTab(node) { return search(tab) }
+      return children(node).contains(where: search)
+    }
+    return search(root)
+  }
+
   // Each split can have a different available width, including two splits
   // inside one window. Use the rendered branch for command and search routing.
   func activePanes(_ node: Node) -> [String: Bool]? {
@@ -109,6 +178,9 @@ struct Split: View {
         VStack(spacing: 0) { ForEach(host.children(slot)) { child in Widget(n: child) } }
           .frame(maxWidth: .infinity, maxHeight: .infinity)
           .modifier(PaneClearance())
+          #if os(iOS)
+            .modifier(PageBackground(root: slot, enabled: host.phone))
+          #endif
       }
     } else {
       VStack(spacing: 0) {
@@ -506,7 +578,12 @@ private struct ColumnListStyle: ViewModifier {
   func body(content: Content) -> some View {
     if sidebar {
       #if os(iOS)
-        if phone { content.listStyle(.insetGrouped) } else { content.listStyle(.sidebar) }
+        if phone {
+          // An empty list would be white on the background of the page.
+          content.listStyle(.insetGrouped).scrollContentBackground(.hidden)
+        } else {
+          content.listStyle(.sidebar)
+        }
       #else
         content.listStyle(.sidebar)
       #endif
@@ -527,6 +604,9 @@ struct CollectionView: View {
   @State private var cursor = GridCursor()
   @State private var dragRange: GridRange?
   @State var visible = Set<Int>()
+  #if os(iOS)
+    @State private var isAtTop = true
+  #endif
   var rowHeight: CGFloat {
     max(1, n.number("item-height", n.kind == "grid-view" ? 112 : (host.phone ? 44 : 32)))
   }
@@ -793,6 +873,9 @@ struct CollectionView: View {
           }
         }
       }
+      #if os(iOS)
+        .modifier(TopTracker(isAtTop: $isAtTop))
+      #endif
       .onGeometryChange(
         for: CGSize.self, of: { !grid && letters.parts.isEmpty ? .zero : $0.size },
         action: { viewport = $0 }
@@ -819,12 +902,14 @@ struct CollectionView: View {
           let restored = n.kind == "source-list" && Int(selectionValue) == ready.index
           proxy.scrollTo(ready.index, anchor: restored && anchor == nil ? .center : anchor)
         #else
-          var handled = false
-          if native && wanted && letters.parts.count > 1 {
+          // Scrolling to the top from there would only hide the large title.
+          var handled = ready.index == 0 && !ready.top && isAtTop
+          if !handled && native && wanted && letters.parts.count > 1 {
             handled = await sectionViewport.reveal(ready, count: count)
           }
           guard !Task.isCancelled, host.reveal[n.id] == ready else { return }
           if !handled { proxy.scrollTo(ready.index, anchor: anchor) }
+          if #unavailable(iOS 18) { isAtTop = false }
         #endif
         host.reveal[n.id] = nil
       }

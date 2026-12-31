@@ -66,10 +66,14 @@
         guard let button = paint.nodes[key], paint.bubbleSelection(button) == false
         else { return "Paint bubble " + target }
         paint.pressBubble(button)
-        guard await wait({
-          guard let on = paint.nodes[key], let off = paint.nodes[previousKey] else { return false }
-          return paint.bubbleSelection(on) == true && paint.bubbleSelection(off) == false
-        }) else { return "Paint selection " + target }
+        guard
+          await wait({
+            guard let on = paint.nodes[key], let off = paint.nodes[previousKey] else {
+              return false
+            }
+            return paint.bubbleSelection(on) == true && paint.bubbleSelection(off) == false
+          })
+        else { return "Paint selection " + target }
       }
       // The buffer is a scaled viewport. Sample the actual frame so that
       // an unrelated repaint cannot be mistaken for a pencil stroke.
