@@ -5,6 +5,8 @@ An app that draws by itself shares memory in a [`buffer`](../../system/composito
 compositor has some here, and what changes in one is sent to the other. The app doesn't have to know. So apps for Wayland and X11 work as well, as
 `byo-wayland` has a `buffer` for each of their windows.
 
+[`byo-remote-objects`](../../libs/remote-objects/REMOTE-OBJECTS.md) uses the same for all apps of a session in Remote Desktop at once.
+
 How pictures are sent, with tiles, videos and lost connections, is in [`REMOTE-FRAMES.md`](../../libs/remote-frames/REMOTE-FRAMES.md).
 
 ```

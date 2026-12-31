@@ -10,6 +10,7 @@ byo-kit.workspace = true
 byo-peers = { path = "../../libs/peers" }
 byo-remote = { path = "../remote" }
 byo-remote-frames.workspace = true
+byo-remote-objects.workspace = true
 libc = "0.2"
 serde_json = "1"
 toml.workspace = true

@@ -14,7 +14,7 @@ use byo_remote_frames::feed::{Near, News};
 use byo_remote_frames::memory::Frames;
 use byo_remote_frames::wire::{ToFar, ToNear};
 
-use crate::{MOST_BUFFERS, colors, local, without_props};
+use crate::{MOST_BUFFERS, Names, colors, without_props};
 
 /// How long commands wait for the first picture of something new, in milliseconds. So a window has its new size together with
 /// what is in it, unless the connection is slow.
@@ -56,6 +56,7 @@ struct Old {
 }
 
 pub struct Side {
+    names: Names,
     near: Near,
     is_connected: bool,
     buffers: HashMap<String, Buffer>,
@@ -76,6 +77,7 @@ fn feed_of(props: &[Prop]) -> Option<u32> {
 impl Side {
     pub fn new(near: Near) -> Self {
         Self {
+            names: Names::Local,
             near,
             is_connected: false,
             buffers: HashMap::new(),
@@ -83,6 +85,12 @@ impl Side {
             held: VecDeque::new(),
             old: VecDeque::new(),
         }
+    }
+
+    /// For all that a whole session shows, and not only one app
+    pub fn of_many(mut self) -> Self {
+        self.names = Names::Whole;
+        self
     }
 
     // -- Commands -----------------------------------------------------------------------
@@ -98,7 +106,7 @@ impl Side {
         for command in &commands {
             match command {
                 Command::Upsert { kind, id, props } if &**kind == "buffer" => {
-                    let name = local(id).to_owned();
+                    let name = self.names.of(id).to_owned();
                     let is_possible =
                         self.wanted.len() < MOST_BUFFERS || self.wanted.contains_key(&name);
                     if let Some(feed) = feed_of(props).filter(|_| is_possible) {
@@ -107,7 +115,7 @@ impl Side {
                     }
                 }
                 Command::Destroy { kind, id } if &**kind == "buffer" => {
-                    self.wanted.remove(local(id));
+                    self.wanted.remove(self.names.of(id));
                 }
                 _ => {}
             }
@@ -161,7 +169,7 @@ impl Side {
                     out.extend(has_children.then(|| without_props(&kind, &id)));
                 }
                 Command::Destroy { kind, id } if &*kind == "buffer" => {
-                    let name = local(&id);
+                    let name = self.names.of(&id);
                     if let Some(buffer) = self.buffers.remove(name)
                         && let Some(frames) = buffer.frames
                     {
@@ -183,7 +191,7 @@ impl Side {
         now: u64,
     ) -> Option<Command> {
         let feed = feed_of(props)?;
-        let name = local(id);
+        let name = self.names.of(id);
         if !self.buffers.contains_key(name) && self.buffers.len() >= MOST_BUFFERS {
             return None;
         }
@@ -272,7 +280,7 @@ impl Side {
 
     /// `.release` from the compositor
     pub fn released(&mut self, target: &str, props: &[Prop], now: u64) -> Batches {
-        let name = local(target);
+        let name = self.names.of(target);
         let frame = number(props, "frame").map_or(u64::MAX, |f| f as u64);
         self.old.retain(|o| o.name != name || o.last > frame);
         let buffer = self.buffers.get_mut(name);

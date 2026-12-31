@@ -14,7 +14,7 @@ use byo_remote_frames::feed::{Far, Out};
 use byo_remote_frames::wire::ToFar;
 
 use crate::reading::{Memory, Props, Shape};
-use crate::{MOST_BUFFERS, colors, local, without_props};
+use crate::{MOST_BUFFERS, Names, colors, without_props};
 
 /// What a buffer can have
 const PROPS: [&str; 15] = [
@@ -92,6 +92,7 @@ struct Ask {
 }
 
 pub struct Side {
+    names: Names,
     far: Far,
     buffers: HashMap<String, Buffer>,
     asks: BTreeMap<u64, Ask>,
@@ -137,6 +138,7 @@ impl Side {
     /// `is_wayland` is for `byo-wayland` with an app of its own.
     pub fn new(far: Far, is_wayland: bool, now: u64) -> Self {
         Self {
+            names: Names::Local,
             far,
             buffers: HashMap::new(),
             asks: BTreeMap::new(),
@@ -150,6 +152,12 @@ impl Side {
                 had_one: false,
             }),
         }
+    }
+
+    /// For all that a whole session shows, and not only one app
+    pub fn of_many(mut self) -> Self {
+        self.names = Names::Whole;
+        self
     }
 
     // -- From the app -----------------------------------------------------------------
@@ -174,7 +182,7 @@ impl Side {
                         .extend(on.or_else(|| has_children.then(|| without_props(&kind, &id))));
                 }
                 Command::Destroy { kind, id } if &*kind == "buffer" => {
-                    let buffer = self.buffers.remove(local(&id));
+                    let buffer = self.buffers.remove(self.names.of(&id));
                     let feed = buffer.as_ref().and_then(|b| b.feed);
                     if let Some((feed, ..)) = feed {
                         self.far.remove(feed);
@@ -199,7 +207,7 @@ impl Side {
                         reply.back.push(response("buffer-formats", seq, none));
                     }
                     "frame" if !self.buffers.is_empty() => {
-                        let target = targets.first().map_or("", |t| local(t));
+                        let target = targets.first().map_or("", |t| self.names.of(t));
                         self.ask(seq, target, now);
                         reply.on.push(command);
                     }
@@ -240,7 +248,7 @@ impl Side {
         now: u64,
         back: &mut Vec<Command>,
     ) -> Option<Command> {
-        let name = local(id);
+        let name = self.names.of(id);
         if !self.buffers.contains_key(name) && self.buffers.len() >= MOST_BUFFERS {
             return None;
         }
@@ -355,12 +363,12 @@ impl Side {
         match command {
             Command::Upsert { kind, id, .. } if &**kind == "app-window" => {
                 if windows.ids.len() < MOST_ASKS {
-                    windows.ids.insert(local(id).to_owned());
+                    windows.ids.insert(self.names.of(id).to_owned());
                 }
                 windows.had_one = true;
             }
             Command::Destroy { kind, id } if &**kind == "app-window" => {
-                windows.ids.remove(local(id));
+                windows.ids.remove(self.names.of(id));
                 windows.since = now;
             }
             _ => {}
@@ -387,7 +395,8 @@ impl Side {
                 } if kind.as_str() == "frame" => out.extend(self.shown(seq, props)),
                 // We say that ourselves.
                 Command::Message { kind, target, .. }
-                    if kind.as_str() == "release" && self.buffers.contains_key(local(&target)) => {}
+                    if kind.as_str() == "release"
+                        && self.buffers.contains_key(self.names.of(&target)) => {}
                 command => out.push(command),
             }
         }

@@ -150,7 +150,7 @@ fn base(programs: &Path) -> Option<PathBuf> {
     all.find(|p| p.is_file())
 }
 
-/// The same daemons, with a compositor that has no window, and us
+/// The same daemons, with us instead of the compositor, and once more for whoever is connected
 fn adapt(base: &str, programs: &Path, own: &Path) -> Result<String, String> {
     let mut config = base.parse::<Table>().map_err(|e| e.to_string())?;
     let processes = config.get_mut("process").and_then(Value::as_array_mut);
@@ -170,9 +170,12 @@ fn adapt(base: &str, programs: &Path, own: &Path) -> Result<String, String> {
             "byo-compositor" if has_compositor => return false,
             "byo-compositor" => {
                 has_compositor = true;
-                let args = vec![Value::from("--headless")];
+                // Whoever is connected may have one of their own, so this is only in front of them.
+                let args = vec![Value::from("--compositor")];
                 process.insert("args".into(), Value::Array(args));
+                process.insert("command".into(), Value::String(quoted(own)));
                 process.insert("essential".into(), Value::Boolean(true));
+                return true;
             }
             _ => {}
         }
@@ -202,12 +205,17 @@ fn program<'a>(command: &'a str, programs: &Path) -> (&'a str, Option<String>) {
     let mut words = command.split_whitespace();
     let first = words.next().unwrap_or_default();
     if (first, words.next(), words.next()) == ("cargo", Some("run"), Some("-p"))
-        && let Some(name) = words.next()
+        && let Some(package) = words.next()
     {
+        // Some packages have several.
+        let name = match (words.next(), words.next()) {
+            (Some("--bin"), Some(name)) => name,
+            _ => package,
+        };
         let built = programs.join(name);
         let new = match built.is_file() {
             true => quoted(&built),
-            false => format!("cargo run -p {name} --"),
+            false => format!("cargo run -p {package} --bin {name} --"),
         };
         return (name, Some(new));
     }
@@ -244,7 +252,8 @@ mod tests {
             let all = adapted(base);
             let compositor = find(&all, "compositor");
             assert_eq!(compositor["args"].as_array().unwrap().len(), 1);
-            assert_eq!(compositor["args"][0].as_str(), Some("--headless"));
+            assert_eq!(compositor["args"][0].as_str(), Some("--compositor"));
+            assert_eq!(compositor["command"].as_str(), Some("'/bin/it'\\''s'"));
             let own = find(&all, NAME);
             assert_eq!(own["command"].as_str(), Some("'/bin/it'\\''s'"));
             // The one that shares a desktop has nothing to do there.
@@ -260,7 +269,15 @@ mod tests {
         let nowhere = Path::new("/nowhere");
         assert_eq!(program("/usr/bin/byo-text -v", nowhere), ("byo-text", None));
         let built = program("cargo run -p byo-text", nowhere);
-        assert_eq!(built, ("byo-text", Some("cargo run -p byo-text --".into())));
+        let one = program("cargo run -p byo-remote --bin byo-remote-shell", nowhere);
+        assert_eq!(one.0, "byo-remote-shell");
+        assert_eq!(
+            built,
+            (
+                "byo-text",
+                Some("cargo run -p byo-text --bin byo-text --".into())
+            )
+        );
         assert!(adapt("process = []", nowhere, nowhere).is_err());
         assert!(adapt("a = ", nowhere, nowhere).is_err());
     }

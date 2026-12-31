@@ -34,6 +34,11 @@ New devices can’t view or control others until they’re confirmed. Confirm th
 
 If the other computer has several screens, choose one from the Screen menu.
 
+## If a session is sent as pictures
+
+Separate sessions are sharpest and fastest if this computer has the same version of BYO/OS as the other one, or a newer one. If a note says that
+the session is sent as pictures, update BYO/OS on this computer.
+
 ## Connect to a Mac
 
 On the Mac, open *System Settings › General › Sharing › Screen Sharing*, and allow VNC viewers to control the screen with a password.

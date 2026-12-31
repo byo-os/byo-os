@@ -22,13 +22,16 @@ use byo_remote::screens::{Choice, FromHost, FromViewer, LETTING_GO, is_input};
 use byo_remote_frames::clipboard::{Clips, Say};
 use byo_remote_frames::link::Link;
 use byo_remote_frames::messages::{Clip, Kind, Message as _, Size, State, ToHost, ToViewer};
+use byo_remote_objects::VERSION;
+use byo_remote_objects::hands::Hands;
 
 use crate::links::{self, Caller, Linked};
 use crate::places;
-use crate::screen::{self, Hands, SESSION};
+use crate::screen::{self, SESSION};
 use crate::shows::{Next, Shows};
 use crate::signs::{self, Signs};
 use crate::stream::{self, Step};
+use crate::switch::{Relay, Wants};
 
 pub const APP: &str = "org.byo.RemoteDesktop";
 
@@ -102,6 +105,8 @@ pub struct Viewer {
     control: Option<u64>,
     /// When it said something last
     heard: Instant,
+    /// What the compositor of a session draws for it
+    relay: Option<Relay>,
 }
 
 struct Asking {
@@ -486,6 +491,11 @@ impl Agent {
             }
         };
         match message {
+            ToHost::Objects(data) => {
+                if let Some(relay) = &viewer.relay {
+                    relay.pass(data);
+                }
+            }
             ToHost::Ping(number) => viewer.link.send(&ToViewer::Pong(number)),
             ToHost::Shown(frame) => self.step(&source, Step::Shown(frame)),
             ToHost::Resize(size) => self.resize(number, size),
@@ -531,7 +541,11 @@ impl Agent {
     fn start(&mut self, number: u64, new: New, message: FromViewer) {
         let New { link, door } = new;
         let FromViewer::Usual(ToHost::Start {
-            kind, name, size, ..
+            kind,
+            name,
+            size,
+            version,
+            ..
         }) = message
         else {
             return link.close();
@@ -553,7 +567,8 @@ impl Agent {
             for old in all {
                 self.leave(old, Some(State::Taken));
             }
-            return self.begin(number, link, name_from(&name), door, size);
+            self.begin(number, link.clone(), name_from(&name), door, size);
+            return self.draw_for(number, link, version);
         }
         if self.is_off {
             return refuse(State::Off);
@@ -639,6 +654,7 @@ impl Agent {
                 copied: None,
                 control: None,
                 heard: Instant::now(),
+                relay: None,
             },
         );
         self.resize(number, size);
@@ -654,6 +670,25 @@ impl Agent {
         self.tell_pointer(number);
         self.show_signs();
         self.show_shows();
+    }
+
+    /// Have the session drawn for someone, or by them, if they can do that.
+    fn draw_for(&mut self, number: u64, link: Link, version: u32) {
+        let has_objects = version >= VERSION;
+        if version > 0 {
+            link.send(&ToViewer::Host {
+                version: VERSION,
+                has_objects,
+            });
+        }
+        let wants = if has_objects {
+            Wants::Objects
+        } else {
+            Wants::Pictures
+        };
+        if let Some(viewer) = self.viewers.get_mut(&number) {
+            viewer.relay = Some(Relay::start(self.folder.clone(), wants, link));
+        }
     }
 
     /// Someone doesn't look any more. They hear why, unless they are gone already. Returns how they have come.
@@ -1271,6 +1306,7 @@ mod tests {
                     scale: 2.0,
                 },
                 may_start: true,
+                version: 0,
             };
             own.write_all(&start.to_bytes()).unwrap();
             own

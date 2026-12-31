@@ -647,6 +647,7 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
 fn cover(viewer: &Viewer) -> Vec<Part> {
     let n = viewer.n;
     let (title, note, button) = match &viewer.phase {
+        Phase::Shown if viewer.older == Some(true) => return vec![older(viewer)],
         Phase::New | Phase::Shown => return Vec::new(),
         Phase::Waiting(what) => (what.as_str(), "", None),
         Phase::Lost(why) if viewer.is_here() => {
@@ -685,6 +686,27 @@ fn cover(viewer: &Viewer) -> Vec<Part> {
         });
     });
     vec![card]
+}
+
+/// Why the screen isn't as sharp and fast as it could be
+fn older(viewer: &Viewer) -> Part {
+    let n = viewer.n;
+    let class = "absolute left-3 right-3 bottom-3 flex-row justify-center";
+    Part::new("view", format!("older{n}"), |id, page| {
+        page.view(id, class, |page| {
+            let class = "max-w-full flex-row items-center gap-3 p-3 rounded-xl skin-window-content shadow-xl pointer-events-auto";
+            page.view(&format!("older-card{n}"), class, |page| {
+                let text = format!(
+                    "“{}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster \
+                     screen, update BYO/OS on this computer.",
+                    cut(viewer.computer.title(), 80)
+                );
+                let class = "min-w-0 flex-1 max-w-[440px] text-sm text-fg";
+                page.text(&format!("older-text{n}"), &text, class);
+                page.put("button", &format!("card{n}-hide-note"), &[val("label", "OK")]);
+            });
+        });
+    })
 }
 
 /// What `ssh` or a VNC server wants to know. The answer is `send` for what was typed, and `yes` without that.

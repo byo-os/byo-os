@@ -44,6 +44,11 @@ pub fn socket(folder: &Path, kind: Kind) -> PathBuf {
     })
 }
 
+/// Where the compositor of a session waits for whoever is connected to that
+pub fn compositor(folder: &Path) -> PathBuf {
+    folder.join("compositor")
+}
+
 /// Wait for connections there, instead of one before that has ended.
 pub fn listen(path: &Path) -> io::Result<UnixListener> {
     match std::fs::remove_file(path) {

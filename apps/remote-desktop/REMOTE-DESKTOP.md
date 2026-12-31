@@ -45,7 +45,7 @@ byo-remote-desktop ── ssh ana@office byo-remote-host ── socket ── by
 - What goes over it is in [`REMOTE-FRAMES.md`](../../libs/remote-frames/REMOTE-FRAMES.md). The other side is in
   [`REMOTE-HOST.md`](../../services/remote-host/REMOTE-HOST.md).
 - For linked devices, the same goes over a stream of `byo-devices` instead of `ssh` (`linked.rs`), with a second one for keys and pointers. `screens.rs` of `byo-remote` has what is
-  only for that. Both sides need the same version of BYO/OS.
+  only for that. The versions of BYO/OS can be different.
 - A device that hasn't confirmed this one has someone asked. Until then it says “Waiting for confirmation…”. If nobody confirms, it says what to do, and doesn't try
   again by itself, so nobody is asked again and again.
 - “Show My Screen There” is a request to the [`screen-host`](../../services/remote-host/REMOTE-HOST.md#linked-devices) of this computer. On the other one, that makes an `incoming-screen`
@@ -63,6 +63,15 @@ byo-remote-desktop ── ssh ana@office byo-remote-host ── socket ── by
 | `fit.rs` | where the other screen is in the window |
 | `pointers.rs`, `thumb.rs` | what the pointer looks like, and the small pictures |
 | `draw.rs` | all that one sees |
+
+## Separate sessions are drawn here
+
+Nothing in a separate session is a video, except for what its apps draw by themselves. The objects of the session come over the connection, and a second
+`byo-compositor --headless` on this computer draws them at the size and scale of the window, into memory that the window shows as a `buffer`. It only writes
+what has changed. [`REMOTE-OBJECTS.md`](../../libs/remote-objects/REMOTE-OBJECTS.md) says how.
+
+This needs a version of BYO/OS here that is at least as new as there. Otherwise, the session comes as pictures, like shared screens, and a note says so. The
+same happens without a note if that compositor doesn't start or has ended. All versions understand the pictures.
 
 ## Using it
 

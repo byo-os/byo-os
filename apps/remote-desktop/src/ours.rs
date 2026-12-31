@@ -8,6 +8,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::props::{get, number};
 use byo_peers::Error;
 use byo_remote::screens::{Choice, FromHost, FromViewer, is_input};
 use byo_remote_frames::decoder::Decoder;
@@ -16,12 +17,17 @@ use byo_remote_frames::memory::Frames;
 use byo_remote_frames::messages::{
     Clip, Message as _, Pointer, State, ToHost, ToViewer, wait_for_greeting,
 };
+use byo_remote_objects::near::{self, Nested};
+use byo_remote_objects::{VERSION, wire};
 
 use crate::ssh::{Errors, NO_HOST, Why};
 use crate::thumb::Thumb;
 
 /// The compositor may still read memory of a screen that has another size now.
 const GRACE: Duration = Duration::from_secs(2);
+
+/// What `byo-remote-host` calls the screen of a session
+const SCREEN: &str = "remote-screen:remote";
 
 pub enum News {
     /// To a linked device, where this comes first
@@ -37,6 +43,10 @@ pub enum News {
     Pointer(Pointer),
     Clip(Clip),
     Latency(Duration),
+    /// The other side has a newer version of BYO/OS, so it sends pictures instead of objects.
+    Older,
+    /// Objects can't be shown here after all, so pictures have to do.
+    OnlyPictures,
     /// The last one
     Gone(Why),
 }
@@ -69,6 +79,44 @@ impl Canvas {
     }
 }
 
+/// What the compositor for the objects of a session has drawn
+struct Drawn {
+    nested: Nested,
+    number: u32,
+    props: Vec<Prop>,
+}
+
+impl Drawn {
+    fn shows(&mut self, props: Vec<Prop>) -> Shows {
+        // Another size has other memory.
+        let is_same = |name| get(&self.props, name) == get(&props, name);
+        if !["path", "width", "height", "scale"]
+            .into_iter()
+            .all(is_same)
+        {
+            self.number = self.number % 4095 + 1;
+        }
+        self.props = props;
+        let side = |name| number(&self.props, name).unwrap_or(1.0);
+        let scale = side("scale").max(0.25);
+        Shows {
+            number: self.number,
+            size: (side("width") / scale, side("height") / scale),
+            props: self.props.clone(),
+        }
+    }
+
+    fn thumb(&self) -> Option<Thumb> {
+        let side = |name| number(&self.props, name).map(|n| n as usize);
+        let size = (side("width")?, side("height")?);
+        let bytes = size.0.checked_mul(size.1)?.checked_mul(4)?;
+        let pixels = byo::memory::read(get(&self.props, "path")?, bytes as u64).ok()?;
+        let pixels = pixels.as_chunks::<4>().0;
+        let is_whole = pixels.len() == size.0 * size.1;
+        is_whole.then(|| Thumb::of(size, |at| u32::from_le_bytes(pixels[at])))?
+    }
+}
+
 type Shared<T> = Arc<Mutex<Option<T>>>;
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -83,6 +131,7 @@ pub struct Ours {
     control: Option<Link>,
     tell: Tell,
     canvas: Shared<Canvas>,
+    drawn: Shared<Drawn>,
     child: Shared<Child>,
     began: Instant,
 }
@@ -105,13 +154,15 @@ impl Ours {
             control: None,
             tell: tell.clone(),
             canvas: Arc::default(),
+            drawn: Arc::default(),
             child: Arc::new(Mutex::new(Some(child))),
             began: Instant::now(),
         };
-        let (link, canvas, child) = (own.link.clone(), own.canvas.clone(), own.child.clone());
+        let child = own.child.clone();
         let mut reader = Reader {
-            link,
-            canvas,
+            link: own.link.clone(),
+            canvas: own.canvas.clone(),
+            drawn: own.drawn.clone(),
             began: own.began,
             tell,
         };
@@ -155,12 +206,14 @@ impl Ours {
             control: None,
             tell: tell.clone(),
             canvas: Arc::default(),
+            drawn: Arc::default(),
             child: Arc::default(),
             began: Instant::now(),
         };
         let mut reader = Reader {
             link,
             canvas: own.canvas.clone(),
+            drawn: own.drawn.clone(),
             began: own.began,
             tell,
         };
@@ -175,6 +228,11 @@ impl Ours {
     }
 
     pub fn send(&self, message: &ToHost) {
+        if is_input(message)
+            && let Some(drawn) = lock(&self.drawn).as_ref()
+        {
+            return drawn.nested.act(message);
+        }
         match &self.control {
             Some(control) if is_input(message) => control.send(message),
             _ => self.link.send(message),
@@ -221,6 +279,13 @@ impl Ours {
     /// `.release` of the `buffer` with this number. If something new could be shown only now, that comes as [`News::Shows`],
     /// as an older picture can still be on its way there.
     pub fn released(&self, number: u32, props: &[Prop]) {
+        if let Some(drawn) = lock(&self.drawn).as_ref() {
+            // It waits until that was read before it uses other memory, so it can only be about this.
+            if drawn.number == number {
+                drawn.nested.released(props);
+            }
+            return;
+        }
         let mut canvas = lock(&self.canvas);
         let Some(canvas) = canvas.as_mut().filter(|c| c.number == number) else {
             return;
@@ -234,6 +299,9 @@ impl Ours {
 
     /// What it looks like now
     pub fn thumb(&self) -> Option<Thumb> {
+        if let Some(drawn) = lock(&self.drawn).as_ref() {
+            return drawn.thumb();
+        }
         let canvas = lock(&self.canvas);
         let decoder = &canvas.as_ref()?.decoder;
         let pixels = decoder.pixels();
@@ -263,6 +331,9 @@ impl Drop for Ours {
         if let Some(old) = lock(&self.canvas).take() {
             keep(old);
         }
+        if let Some(old) = lock(&self.drawn).take() {
+            keep(old);
+        }
     }
 }
 
@@ -274,7 +345,7 @@ fn end(child: &Mutex<Option<Child>>) {
     }
 }
 
-fn keep(old: Canvas) {
+fn keep(old: impl Send + 'static) {
     std::thread::spawn(move || {
         std::thread::sleep(GRACE);
         drop(old);
@@ -284,6 +355,7 @@ fn keep(old: Canvas) {
 struct Reader {
     link: Link,
     canvas: Shared<Canvas>,
+    drawn: Shared<Drawn>,
     began: Instant,
     tell: Tell,
 }
@@ -350,6 +422,20 @@ impl Reader {
                 }
             }
             ToViewer::Pointer(pointer) => (self.tell)(News::Pointer(pointer)),
+            ToViewer::Host {
+                has_objects: true, ..
+            } => self.nest(),
+            ToViewer::Host { version, .. } => {
+                if version > VERSION {
+                    (self.tell)(News::Older);
+                }
+            }
+            ToViewer::Objects(data) => {
+                let message = wire::unwrap(&data)?;
+                if let Some(drawn) = lock(&self.drawn).as_ref() {
+                    drawn.nested.hear(message);
+                }
+            }
             ToViewer::Clip(clip) => (self.tell)(News::Clip(clip)),
             ToViewer::Pong(at) => {
                 let now = self.began.elapsed().as_micros() as u64;
@@ -358,6 +444,45 @@ impl Reader {
             }
         }
         Ok(())
+    }
+
+    /// Have a compositor here draw the session.
+    fn nest(&mut self) {
+        let link = self.link.clone();
+        let send = move |message: &wire::ToFar| {
+            let data = ToHost::Objects(wire::wrap(message));
+            match message {
+                wire::ToFar::Part { .. } => link.send_later(&data),
+                _ => link.send(&data),
+            }
+        };
+        // Whatever comes first waits until it is there.
+        let mut drawn = lock(&self.drawn);
+        let (tell, own) = (self.tell.clone(), Arc::downgrade(&self.drawn));
+        let news = move |news| match news {
+            near::News::Shows(props) => {
+                let Some(own) = own.upgrade() else {
+                    return;
+                };
+                let shows = lock(&own).as_mut().map(|d| d.shows(props));
+                shows.into_iter().for_each(|s| tell(News::Shows(s)));
+            }
+            near::News::Pointer(pointer) => tell(News::Pointer(pointer)),
+            near::News::Gone => tell(News::OnlyPictures),
+        };
+        match Nested::start(SCREEN, send, news) {
+            Ok(nested) => {
+                *drawn = Some(Drawn {
+                    nested,
+                    number: 0,
+                    props: Vec::new(),
+                });
+            }
+            Err(e) => {
+                tracing::error!("can't start a compositor: {e}");
+                (self.tell)(News::OnlyPictures);
+            }
+        }
     }
 }
 
@@ -375,6 +500,7 @@ mod tests {
         let reader = Reader {
             link: Link::new(std::io::sink(), || ()),
             canvas: Arc::default(),
+            drawn: Arc::default(),
             began: Instant::now(),
             tell: Arc::new(move |n| drop(sender.send(n))),
         };

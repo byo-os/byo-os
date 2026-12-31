@@ -21,9 +21,22 @@ const COLORS: [&str; 3] = ["color", "white-luminance", "max-luminance"];
 /// Nobody has so many.
 const MOST_BUFFERS: usize = 256;
 
-/// The name of an object without that of its owner
-fn local(id: &str) -> &str {
-    id.rsplit(':').next().unwrap_or(id)
+/// How buffers are told apart
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Names {
+    /// They are all from one app, which may say who it is in front of them, or not.
+    Local,
+    /// They are from several programs, and always have the names of those in front.
+    Whole,
+}
+
+impl Names {
+    fn of(self, id: &str) -> &str {
+        match self {
+            Self::Local => id.rsplit(':').next().unwrap_or(id),
+            Self::Whole => id,
+        }
+    }
 }
 
 /// Commands as they are written

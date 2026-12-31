@@ -2,7 +2,10 @@
 
 Pictures that change, such as a screen or the `buffer` of an app, sent so that in the end both sides have exactly the same pixels.
 Until then, older pictures are left out, photos can be coarse, and a part can be a video. [`byo-buffer-feeds`](../../services/feeds/FEEDS.md)
-uses this for apps of other computers, and [`byo-remote-desktop`](../../apps/remote-desktop/REMOTE-DESKTOP.md) with `byo-remote-host` for whole screens.
+uses this for apps of other computers, and [`byo-remote-desktop`](../../apps/remote-desktop/REMOTE-DESKTOP.md) with `byo-remote-host` for whole screens that are shared.
+Separate sessions only need it for what their apps draw, see [`REMOTE-OBJECTS.md`](../remote-objects/REMOTE-OBJECTS.md).
+
+The messages for remote desktops must stay as they are, as this is also what different versions of BYO/OS fall back to. New ones go to the end.
 
 Neither side trusts the other: everything that is read has limits, and nothing panics.
 

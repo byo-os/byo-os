@@ -17,6 +17,7 @@ use byo_remote::screens::{Choice, HOLDING, new_token};
 use byo_remote_frames::clipboard::{Clips, Say};
 use byo_remote_frames::link::Link;
 use byo_remote_frames::messages::{self, Pointer, Size, State, ToHost, held};
+use byo_remote_objects::{VERSION, near};
 use byo_rfb::Event;
 
 use crate::ask::{self, Question};
@@ -147,6 +148,10 @@ pub struct Viewer {
     asked: Option<Asked>,
     /// Something was shown since the last time that someone connected by hand.
     was_shown: bool,
+    /// Objects of a session couldn't be shown here.
+    only_pictures: bool,
+    /// The other computer has a newer version, and someone should know why it isn't as fast as it could be. `None` once they do.
+    pub older: Option<bool>,
     backoff: Backoff,
     /// Since when it is shown
     since: Option<Instant>,
@@ -228,6 +233,8 @@ impl Viewer {
             phase: Phase::New,
             asked: None,
             was_shown: false,
+            only_pictures: false,
+            older: Some(false),
             backoff: Backoff::with(&[1, 2, 4, 8, 16, 30]),
             since: None,
             retry: None,
@@ -429,6 +436,8 @@ impl Viewer {
     fn start(&mut self, env: &Env) -> ToHost {
         let size = self.size();
         self.wished = Some(size);
+        let has_objects = self.computer.kind == Kind::Session && !self.only_pictures;
+        let has_objects = has_objects && near::compositor().is_some();
         ToHost::Start {
             kind: match self.computer.kind {
                 Kind::Share => messages::Kind::Share,
@@ -438,6 +447,7 @@ impl Viewer {
             size,
             // If a session has ended, nobody wants an empty one instead without knowing.
             may_start: !self.was_shown,
+            version: if has_objects { VERSION } else { 0 },
         }
     }
 
@@ -697,6 +707,11 @@ impl Viewer {
                 self.latency = Some(time);
                 self.heard = Some(Instant::now());
                 self.draw(env);
+            }
+            ours::News::Older => self.older = self.older.map(|_| true),
+            ours::News::OnlyPictures => {
+                self.only_pictures = true;
+                self.connect(env);
             }
             ours::News::Gone(why) => self.gone(why, env),
         }
@@ -1207,6 +1222,10 @@ impl Viewer {
         let window = self.id("w");
         match name {
             "connect" => self.connect_now(env),
+            "hide-note" => {
+                self.older = None;
+                self.draw(env);
+            }
             "match" => self.set_mode(Mode::Match, env),
             "fit" => self.set_mode(Mode::Fit, env),
             "actual" => self.set_mode(Mode::Actual, env),

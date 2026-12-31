@@ -1,13 +1,14 @@
 # The other side of Remote Desktop
 
 `byo-remote-host` runs on the computer whose screen [Remote Desktop](../../apps/remote-desktop/REMOTE-DESKTOP.md) shows. It is one program with
-three tasks:
+four tasks:
 
 | | |
 |---|---|
 | `byo-remote-host` | What `ssh` runs. It connects stdin and stdout with one of the two below, over a Unix socket, and starts the second one if there is none (`door.rs`) |
 | `byo-remote-host --share` | A daemon in the desktop that people see |
 | `byo-remote-host --session` | The same in a session that nobody sees otherwise |
+| `byo-remote-host --compositor` | Stands for the compositor in such a session (`switch.rs`) |
 
 The sockets are in `~/.local/share/byo-os/remote`, which only its owner may open. It doesn't depend on any variables, as those are others for
 someone who comes over SSH.
@@ -51,18 +52,22 @@ A session (see below) has none of this, nor `byo-devices` or `byo-remote-shell`,
 
 ## Sessions
 
-`session.rs` takes the `system.toml` of the desktop (`BYO_CONFIG`, `/etc/byo-os`, the installed one, or that of the sources), has the compositor
-run with `--headless`, and adds `byo-remote-host --session`, which makes a `virtual-screen`. All other daemons are the same. It writes the result to
+`session.rs` takes the `system.toml` of the desktop (`BYO_CONFIG`, `/etc/byo-os`, the installed one, or that of the sources), has
+`byo-remote-host --compositor` in the place of the compositor, and adds `byo-remote-host --session`, which makes a `virtual-screen`. All other daemons are the same. It writes the result to
 `session.toml`, and starts an orchestrator that doesn't end with the connection. What that says is in `session.log`, next to the sockets.
 
 There is one session per person. If another computer connects, it takes over, and the first one is told so.
+
+Who draws a session changes. If the viewer is new enough, its own computer does, and gets the objects over the connection. If it isn't, `switch.rs` starts a `byo-compositor --headless`
+here, and pictures of it are sent. While nobody is connected, neither runs. The orchestrator doesn't notice any of that. See
+[`REMOTE-OBJECTS.md`](../../libs/remote-objects/REMOTE-OBJECTS.md).
 
 The session has a D-Bus of its own if there is `dbus-run-session`. Otherwise, only the first of two sessions of a person has notifications and
 so on from programs that use D-Bus.
 
 ## Pictures
 
-`stream.rs` has a thread that reads each `!frame` of the compositor, and sends what is new as soon as the other side has shown what it got before.
+Shared screens, and sessions for older viewers, are sent as pictures. `stream.rs` has a thread that reads each `!frame` of the compositor, and sends what is new as soon as the other side has shown what it got before.
 See [`REMOTE-FRAMES.md`](../../libs/remote-frames/REMOTE-FRAMES.md).
 
 All that depends on what the compositor offers ([`SCREENS.md`](../../system/compositor/SCREENS.md)) is in `screen.rs`: `virtual-screen`, `screen-copy`, `!cursor`, and

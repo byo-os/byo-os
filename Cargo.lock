@@ -3787,6 +3787,7 @@ dependencies = [
  "byo-peers",
  "byo-remote",
  "byo-remote-frames",
+ "byo-remote-objects",
  "byo-rfb",
  "png",
  "serde",
@@ -3822,11 +3823,25 @@ dependencies = [
  "byo-peers",
  "byo-remote",
  "byo-remote-frames",
+ "byo-remote-objects",
  "libc",
  "serde_json",
  "toml 0.8.23",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-remote-objects"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-buffer-feeds",
+ "byo-kit",
+ "byo-remote-frames",
+ "flate2",
+ "sha2 0.11.3",
+ "tracing",
 ]
 
 [[package]]

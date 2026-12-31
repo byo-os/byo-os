@@ -5,6 +5,9 @@ use std::io::{self, Read, Write};
 use crate::bytes::{Broken, Put, Reader};
 
 /// What the other computer writes first. Shells may have written something before that, which isn't for us.
+///
+/// This has to stay as it is, and so do all messages that there are: the two sides can have different versions of BYO/OS. A new kind
+/// may only be sent to whoever has said a version that knows it, and new things in one that there is belong at its end.
 pub const GREETING: &[u8] = b"\nBYO-REMOTE-DESKTOP 2\n";
 
 /// So much may come before it.
@@ -98,6 +101,9 @@ pub enum ToHost {
         size: Size,
         /// Whether a session can be started, or only one that is there can be used
         may_start: bool,
+        /// The highest version of the objects of a session that it can show itself, instead of pictures, see `REMOTE-OBJECTS.md`.
+        /// 0 is for none, and what those say that don't know about this.
+        version: u32,
     },
     Resize(Size),
     /// This frame is shown.
@@ -134,6 +140,8 @@ pub enum ToHost {
     Ping(u64),
     /// End the session, with all apps in it.
     End,
+    /// From the compositor that shows the objects of a session
+    Objects(Vec<u8>),
 }
 
 /// Why nothing is shown, or not any more
@@ -206,6 +214,13 @@ pub enum ToViewer {
     Pointer(Pointer),
     Clip(Clip),
     Pong(u64),
+    /// Only for those who have said a version: which one this side has, and whether objects come instead of pictures
+    Host {
+        version: u32,
+        has_objects: bool,
+    },
+    /// For the compositor that shows the objects of a session
+    Objects(Vec<u8>),
 }
 
 /// Both directions work the same.
@@ -341,11 +356,13 @@ impl Message for ToHost {
                 name,
                 size,
                 may_start,
+                version,
             } => {
                 out.put_u8((*kind == Kind::Share).into());
                 put_most(name, MOST_NAME, out);
                 put_size(*size, out);
                 out.put_u8((*may_start).into());
+                out.put_u32(*version);
                 0
             }
             Self::Resize(size) => {
@@ -403,6 +420,10 @@ impl Message for ToHost {
                 10
             }
             Self::End => 11,
+            Self::Objects(data) => {
+                out.put(data);
+                12
+            }
         }
     }
 
@@ -416,6 +437,10 @@ impl Message for ToHost {
                 name: reader.text(MOST_NAME)?,
                 size: size(&mut reader)?,
                 may_start: reader.bool()?,
+                version: match reader.rest() {
+                    [] => 0,
+                    rest => Reader::new(rest).u32()?,
+                },
             },
             1 => Self::Resize(size(&mut reader)?),
             2 => Self::Shown(reader.u32()?),
@@ -446,6 +471,7 @@ impl Message for ToHost {
             9 => Self::Clip(Clip::get(&mut reader)?),
             10 => Self::Ping(reader.u64()?),
             11 => Self::End,
+            12 => Self::Objects(reader.rest().to_vec()),
             _ => return Err(Broken("there is no such message")),
         })
     }
@@ -497,6 +523,18 @@ impl Message for ToViewer {
                 out.put_u64(*number);
                 6
             }
+            Self::Host {
+                version,
+                has_objects,
+            } => {
+                out.put_u32(*version);
+                out.put_u8((*has_objects).into());
+                7
+            }
+            Self::Objects(data) => {
+                out.put(data);
+                8
+            }
         }
     }
 
@@ -539,6 +577,11 @@ impl Message for ToViewer {
             }
             5 => Self::Clip(Clip::get(&mut reader)?),
             6 => Self::Pong(reader.u64()?),
+            7 => Self::Host {
+                version: reader.u32()?,
+                has_objects: reader.bool()?,
+            },
+            8 => Self::Objects(reader.rest().to_vec()),
             _ => return Err(Broken("there is no such message")),
         })
     }
@@ -630,7 +673,9 @@ mod tests {
                 name: "Ana’s Laptop".into(),
                 size,
                 may_start: true,
+                version: 3,
             },
+            ToHost::Objects(vec![1, 2]),
             ToHost::Resize(size),
             ToHost::Shown(7),
             ToHost::Key {
@@ -679,9 +724,43 @@ mod tests {
                 pixels: vec![9; 8],
             }),
             ToViewer::Pong(5),
+            ToViewer::Host {
+                version: 7,
+                has_objects: true,
+            },
+            ToViewer::Objects(vec![1, 2]),
         ]);
         all.extend(clips().map(ToViewer::Clip));
         there_and_back(&all);
+    }
+
+    #[test]
+    fn those_from_before_versions() {
+        let mut data = Vec::new();
+        data.put_u8(0);
+        data.put_text("Ana");
+        put_size(
+            Size {
+                width: 1280,
+                height: 800,
+                scale: 1.0,
+            },
+            &mut data,
+        );
+        data.put_u8(1);
+        let start = ToHost::read(0, Reader::new(&data)).unwrap();
+        assert!(matches!(
+            start,
+            ToHost::Start {
+                version: 0,
+                may_start: true,
+                ..
+            }
+        ));
+        // And the other way around, whatever one doesn't know at the end doesn't matter.
+        data.extend([1, 0, 0, 0, 9, 9]);
+        let start = ToHost::read(0, Reader::new(&data)).unwrap();
+        assert!(matches!(start, ToHost::Start { version: 1, .. }));
     }
 
     #[test]

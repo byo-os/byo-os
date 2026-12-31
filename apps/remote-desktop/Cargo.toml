@@ -10,6 +10,7 @@ byo-kit.workspace = true
 byo-peers = { path = "../../libs/peers" }
 byo-remote = { path = "../../services/remote" }
 byo-remote-frames.workspace = true
+byo-remote-objects.workspace = true
 byo-rfb.workspace = true
 # The small pictures in the list
 png = "0.18"

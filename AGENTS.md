@@ -1182,6 +1182,10 @@ and `libs/remote-frames` sends what has changed as tiles, or as a video. See [`s
 session of its own with `byo-compositor --headless`. What both say to each other, with pictures in tiles, is in `libs/remote-frames`. It also shows VNC
 servers, with `libs/rfb`. See [`apps/remote-desktop/REMOTE-DESKTOP.md`](apps/remote-desktop/REMOTE-DESKTOP.md).
 
+A session of its own isn't sent as pictures: a second `byo-compositor --headless` on the computer of the viewer draws its objects, with `libs/remote-objects`. Increase
+`VERSION` there whenever the compositor learns something that others count on, so that older viewers get pictures instead. The messages for those must stay as they are. See
+[`REMOTE-OBJECTS.md`](libs/remote-objects/REMOTE-OBJECTS.md).
+
 ### Sending files, and shared folders
 
 `byo-transfer` sends files, texts and links to connected devices: `?send transfer:files to=person:<id> paths=…`. Each transfer has a folder of its own until it is
