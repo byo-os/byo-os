@@ -538,9 +538,10 @@ impl Print {
             ];
             return page.put("text-field", &self.id("preset-name"), &props);
         }
-        let mut options = vec!["none=None".to_owned()];
+        let mut options = vec!["none=None".to_owned(), "-".to_owned()];
         let names = self.presets.all.iter().enumerate();
         options.extend(names.map(|(i, (name, _))| format!("{i}={}", clean_label(name))));
+        options.push("-".into());
         options.push("save=Save as Preset…".into());
         let at = self.presets.all.iter().position(|(n, _)| *n == self.preset);
         if at.is_some() {

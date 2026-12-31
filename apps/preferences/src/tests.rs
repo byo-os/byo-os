@@ -1432,7 +1432,7 @@ fn speech() {
     t.send("+speech speech:main voices='say:Anna=Anna – German (DE)'");
     let out = t.send("!activate 0 to-speech");
     has(&out, ".look speech:main");
-    has(&out, "auto=Automatic\\nsay:Anna=Anna");
+    has(&out, "auto=Automatic\\n-\\nsay:Anna=Anna");
     has(
         &t.send("!press 0 speech-sample seat=c:s"),
         ".speak speech:main text=",
@@ -1468,7 +1468,7 @@ fn speech() {
     );
     t.send("+dictation dictation:main languages='de=German'");
     let out = t.send("!activate 1 to-dictation");
-    has(&out, "auto=Detect Automatically\\nde=German");
+    has(&out, "auto=Detect Automatically\\n-\\nde=German");
     let out = t.send("!change 0 opt-dictation-enabled checked=true");
     has(&out, ".set set-dictation-enabled value=true");
     has_not(&out, "dictation-set-up");
@@ -1499,7 +1499,7 @@ fn writing_tools() {
     );
     has(
         &out,
-        "off=Off\\nengine:ollama=Ollama\\nagent:claude=Claude Code\\nserver=Server Address",
+        "off=Off\\n-\\nengine:ollama=Ollama\\nagent:claude=Claude Code\\n-\\nserver=Server Address",
     );
     let out = t.send("!change 0 writing-provider value=agent:claude");
     has(&out, ".set write-provider value=agent:claude type=string");
@@ -1519,7 +1519,7 @@ fn writing_tools() {
     has(&out, "Looking for models…");
     has_not(&t.send(".allow 3 allowed"), "?models");
     let out = t.send(".models 4 ids=\"a\\nb\" labels=\"A\\nB\" efforts=\"low high\\n\"");
-    has(&out, "auto=Automatic\\na=A\\nb=B");
+    has(&out, "auto=Automatic\\n-\\na=A\\nb=B");
     has(&out, "auto=Lowest\\nlow=Low\\nhigh=High");
     // The other one has none.
     t.send("!change 0 writing-model value=b");

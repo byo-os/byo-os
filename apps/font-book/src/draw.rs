@@ -1037,7 +1037,7 @@ fn readings(book: &Book, details: &Details) -> Vec<Part> {
     if has_usual(details, &readable) {
         options.push("usual=Default sample".to_owned());
     }
-    options.push("own=Custom text".to_owned());
+    options.extend(["-".to_owned(), "own=Custom text".to_owned()]);
     let mut all = vec![Part::new("view", "reading-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
             page.view("reading-box", "flex-1 min-w-0", |page| {

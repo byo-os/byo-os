@@ -8,7 +8,7 @@
 #   ./try-devices.sh --reset     begin again without accounts
 #   ./try-devices.sh --release   or --debug, as with ./run.sh
 #
-# In each window, open Settings, and choose Set Up Account and Cloud Account. The provider is “This Computer”. In the second one, make
+# In each window, open Settings, and choose Set Up Account and Cloud Account. The provider is “Test Server”. In the second one, make
 # an account of its own to try people and families, or choose Sign In… and Another Device to try two devices of one account. Codes that
 # would come by email are in this terminal.
 set -eu

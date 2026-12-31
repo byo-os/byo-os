@@ -272,11 +272,11 @@ impl Writing {
             }
         };
         card_with_note("writing-who", "", note, page, |page| {
-            let mut options = "off=Off".to_owned();
+            let mut options = "off=Off\n-".to_owned();
             for p in all {
                 options += &format!("\n{}={}", p.id, p.label);
             }
-            options += "\nserver=Server Address";
+            options += "\n-\nserver=Server Address";
             let options = with_own(&options, provider, || self.name_of(provider));
             let note = match (provider, self.provider()) {
                 (_, Some(provider)) => provider.note.as_str(),
@@ -326,7 +326,7 @@ impl Writing {
             if matches!(self.models, Models::NotAllowed) {
                 return button("writing-allow", "Allow…", "default", page);
             }
-            let mut options = format!("{AUTO}=Automatic");
+            let mut options = format!("{AUTO}=Automatic\n-");
             for model in all {
                 // The first one is where the value ends.
                 if !model.id.contains('=') {

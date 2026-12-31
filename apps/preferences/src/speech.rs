@@ -160,7 +160,7 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
     });
     row("dictation-language-r", "Language", "", page, |page| {
         let language = settings.get("dictation-language");
-        let options = format!("system=System Language\nauto=Detect Automatically\n{languages}");
+        let options = format!("system=System Language\nauto=Detect Automatically\n-\n{languages}");
         let options = with_own(&options, language, || language.to_owned());
         select("opt-dictation-language", &options, language, page);
     });
@@ -208,7 +208,7 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
 fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {
     row("speech-voice-r", "Voice", "", page, |page| {
         let voice = settings.get("speech-voice");
-        let options = format!("auto=Automatic\n{}", reader.voices);
+        let options = format!("auto=Automatic\n-\n{}", reader.voices);
         let options = with_own(&options, voice, || "Not Installed".to_owned());
         select("opt-speech-voice", options.trim_end(), voice, page);
     });

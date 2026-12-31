@@ -12,7 +12,7 @@ use crate::parts::{
 use crate::settings::Settings;
 
 const ACTIONS: &str =
-    "none=None\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop";
+    "none=None\n-\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop";
 
 /// The corners at the top and bottom: their names, and what a mark there looks like
 const CORNERS: [[(&str, &str); 2]; 2] = [

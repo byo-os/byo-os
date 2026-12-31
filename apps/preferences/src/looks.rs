@@ -337,7 +337,7 @@ fn draw_tiles(back: &str, theme: Option<&[Prop]>, settings: &Settings, page: &mu
             .map(|(color, name)| format!("{color}={name}"))
             .collect::<Vec<_>>();
         let options = format!(
-            "auto=Based on icon\n{}\n{CUSTOM}=Custom",
+            "auto=Based on icon\n-\n{}\n-\n{CUSTOM}=Custom",
             options.join("\n")
         );
         select("icon-back", &options, chosen, page);

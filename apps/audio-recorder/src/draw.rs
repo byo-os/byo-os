@@ -248,7 +248,7 @@ fn side(app: &App) -> Vec<Part> {
         flag_if(&mut props, "disabled", is_done);
         page.put("button", id, &props);
     });
-    let mut options = String::from("default=Default microphone");
+    let mut options = String::from("default=Default microphone\n-");
     for (i, input) in app.inputs.iter().enumerate() {
         // A line for each
         let name: String = input

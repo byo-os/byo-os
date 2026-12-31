@@ -17,12 +17,12 @@ const FITS: &str = "cover=Fill screen\ncontain=Fit to screen\ncenter=Center\n\
 
 /// As in the menu of the desktop
 const SIZES: &str =
-    "=Default\n32=Extra small\n48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
+    "=Default\n-\n32=Extra small\n48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
 
 const SORTS: &str = "name=Name\nsize=Size\nmodified=Date modified\nkind=Kind";
 
 /// What files in a stack have in common: `GROUPINGS` in `services/files/src/groups.rs`
-const STACKS: &str = "none=None\nkind=Kind\nopened=Date last opened\nadded=Date added\n\
+const STACKS: &str = "none=None\n-\nkind=Kind\nopened=Date last opened\nadded=Date added\n\
                       modified=Date modified\ncreated=Date created\nsize=Size\nname=Name\ntags=Tags\n\
                       app=Application";
 

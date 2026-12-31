@@ -183,7 +183,7 @@ fn side(app: &App) -> Vec<Part> {
     });
     let kinds = Kind::ALL.map(|k| format!("\n{}={}", k.name(), k.label()));
     let props = [
-        val("options", format!("all=All items{}", kinds.concat())),
+        val("options", format!("all=All items\n-{}", kinds.concat())),
         val("value", app.kind.map_or("all", Kind::name)),
         val("class", "w-full"),
     ];
