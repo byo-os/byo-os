@@ -19,6 +19,9 @@ impl Pages {
         let is_person = |states: &[&str]| person.is_some_and(|p| states.contains(&&*p.state));
         match name {
             "add-device" | "add-person" => model.account.is_some(),
+            "cloud-account" | "local-account" | "sign-in" | "for-child" => {
+                model.account.is_some() && !is_ready
+            }
             "recover" => model.account.is_some() && !is_ready,
             "digits" => !is_ready && model.account.as_ref().is_some_and(|a| a.digits.is_some()),
             "account" | "back" | "invited" => true,
@@ -129,6 +132,15 @@ impl Pages {
             // Everything about people is in the other app, except for adding one, as others open Devices just for that.
             "guest" if self.is_elsewhere() => self.turn_to(Place::People),
             "get-help" if self.is_elsewhere() => self.turn_to(Place::Management),
+            "local-account" => self.open_begin(false, seat),
+            "cloud-account" | "add-device" | "add-person" if !self.model.is_ready() => {
+                self.open_begin(true, seat);
+            }
+            "sign-in" => self.open_sign_in(seat),
+            "for-child" => {
+                self.begun = None;
+                self.open_pair_for_child(String::new(), String::new(), seat);
+            }
             "add-device" => self.open_pair(false, seat),
             "add-person" => {
                 let account = self.model.account.as_ref();
@@ -198,7 +210,23 @@ impl Pages {
                 self.ask_name(Question::RenameAccount, "Your Name", &old, "Rename");
             }
             "sign-out" => {
-                let text = "This device can no longer connect to your other devices, or to the people that you know. Files aren’t changed. You can add it again from another one.";
+                let account = self.model.account.as_ref();
+                let has_ways = account.is_some_and(|a| {
+                    let mut ways = a.recovery.iter();
+                    !a.server.is_empty() && ways.any(|w| w != "none" && w != "devices")
+                });
+                let is_last = self.model.own_devices().iter().all(|d| d.is_this);
+                let text = match (is_last, has_ways) {
+                    (false, _) => {
+                        "Files stay on it. To sign in again, you need another device or a way to recover your account."
+                    }
+                    (true, true) => {
+                        "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+                    }
+                    (true, false) => {
+                        "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+                    }
+                };
                 self.ask_first(
                     Question::SignOut,
                     "Sign out on this device?",
@@ -211,7 +239,7 @@ impl Pages {
                 let text = "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this.";
                 self.ask_first(Question::DeleteAccount, title, text, "Delete Account");
             }
-            "recover" => self.open_sheet(Sheet::BackIn, seat),
+            "recover" => self.open_sign_in(seat),
             "digits" => {
                 let digits = self.model.account.as_ref().and_then(|a| a.digits.clone());
                 self.open_sheet(Sheet::digits(digits.unwrap_or_default()), seat);

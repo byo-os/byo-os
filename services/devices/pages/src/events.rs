@@ -65,6 +65,7 @@ impl Pages {
                     .unwrap_or(0);
                 self.draw();
             }
+            "provider" => return self.choose_provider(value),
             "who" => {
                 self.is_for_children = value == "children" && self.children().is_some();
                 self.draw();

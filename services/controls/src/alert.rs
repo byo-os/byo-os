@@ -339,10 +339,8 @@ impl Alert {
 
     /// It is from a service, not from an app that has a place in the dock. What was started for people has such a name.
     fn is_of_desktop(&self) -> bool {
-        let is_app = ["app-", "attached-"]
-            .iter()
-            .any(|p| self.client.starts_with(p));
-        !is_app && self.get("app-id").is_empty()
+        let of_people = ["app-", "attached-"];
+        !of_people.iter().any(|p| self.client.starts_with(p))
     }
 
     fn draw_window(&self, em: &mut Em, shape: Shape) -> io::Result<()> {
@@ -374,7 +372,8 @@ impl Alert {
                 "rounded-concentric"
             }
         };
-        if !self.get("app-id").is_empty() {
+        // With that of an app, the question of a service would be somewhere behind its windows.
+        if !self.get("app-id").is_empty() && !self.is_of_desktop() {
             window.push(Prop::val("app-id", self.get("app-id").to_owned()));
         }
         if !self.can_be_left() {

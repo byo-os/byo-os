@@ -123,6 +123,7 @@ impl Pages {
             self.finish_pair();
         }
         self.meet_expected();
+        self.look_at_begin();
         self.look_at_approval();
         // Someone is helping now.
         let is_helped = self.model.help.iter().any(|h| h.is_active);
@@ -152,7 +153,7 @@ impl Pages {
             &self.sheet,
             Some(
                 Sheet::Digits { .. }
-                    | Sheet::BackIn
+                    | Sheet::BackIn { .. }
                     | Sheet::Kit { .. }
                     | Sheet::SignIn { .. }
                     | Sheet::Approve { .. }
@@ -207,6 +208,7 @@ impl Pages {
             Some(Sheet::Approve { invite, .. }) => *invite = None,
             _ => {}
         }
+        self.begun = None;
         self.close_sheet();
     }
 

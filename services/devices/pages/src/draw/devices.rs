@@ -1,6 +1,9 @@
 //! This device, and the others.
 
+use byo_kit::empty::MIDDLE;
+
 use super::*;
+use crate::begin::{CLOUD, LOCAL, way};
 
 /// A guest pass can be used without an account, so there is no page for each device then.
 pub(super) fn hosts(app: &Pages) -> Option<Part> {
@@ -51,16 +54,34 @@ pub(super) fn begin(app: &Pages, account: &Account) -> Part {
         false => "Use Your Devices Together",
     };
     let note = match was_removed {
-        true => "It is no longer one of your devices. You can add it again from another one.",
-        false => "Files, the clipboard and messages go directly between your devices.",
+        true => "You can sign in again.",
+        false => "",
     };
-    Empty::new(title)
-        .icon(DEVICES)
-        .note(note)
-        .button("dp-go-add-device", "Add Device…", "primary")
-        .button("dp-go-add-person", "Add Person…", "")
-        .button("dp-go-recover", "Recover Account…", "ghost")
-        .part("dp-nothing")
+    Part::new("view", "dp-nothing", move |id, page| {
+        page.view(id, MIDDLE, |page| {
+            Empty::new(title)
+                .icon(DEVICES)
+                .note(note)
+                .draw_inside(id, page);
+            page.view(
+                "dp-begin",
+                "w-full max-w-sm flex-col shrink-0 pointer-events-auto",
+                |page| {
+                    form::card("dp-begin-kinds", "", page, |page| {
+                        let note = "Works everywhere, and can be recovered";
+                        way("dp-go-cloud-account", CLOUD, "Cloud Account", note, page);
+                        let note = "Only in the same network, without a server";
+                        way("dp-go-local-account", LOCAL, "Local Account", note, page);
+                    });
+                    let class = "w-full flex-row flex-wrap justify-center gap-2";
+                    page.view("dp-begin-more", class, |page| {
+                        button("dp-go-sign-in", "Sign In…", "", "", true, page);
+                        button("dp-go-for-child", "Set Up for a Child…", "", "", true, page);
+                    });
+                },
+            );
+        });
+    })
 }
 
 /// Own devices without this one, as they are in the list of the account

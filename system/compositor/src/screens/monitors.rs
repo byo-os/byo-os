@@ -32,12 +32,17 @@ const MOST: usize = 8;
 /// may turn out to cover all monitors.
 const SETTLES: Duration = Duration::from_millis(500);
 
+/// What is in the title bar, which is something else if there are several desktops (`./try-devices.sh`)
+fn title() -> String {
+    std::env::var("BYO_WINDOW_TITLE").unwrap_or_else(|_| "BYO/OS".to_owned())
+}
+
 /// A window of the compositor as an app
 pub fn window(number: usize) -> Window {
     Window {
         title: match number {
-            1 => "BYO/OS".to_owned(),
-            _ => format!("BYO/OS — Display {number}"),
+            1 => title(),
+            _ => format!("{} — Display {number}", title()),
         },
         resolution: (1280, 720).into(),
         ..default()
@@ -47,7 +52,7 @@ pub fn window(number: usize) -> Window {
 /// One that fills a monitor
 pub fn full_window(monitor: MonitorSelection) -> Window {
     Window {
-        title: "BYO/OS".to_owned(),
+        title: title(),
         resolution: (1280, 720).into(),
         mode: WindowMode::BorderlessFullscreen(monitor),
         // Some Wayland servers for a single program, such as cage, leave space for a title bar even

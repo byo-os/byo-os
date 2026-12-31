@@ -26,13 +26,13 @@ static FAMILY: [Role; 3] = [
         name: "adult",
         label: "Adult",
         article: "an adult",
-        note: "Decides for themselves, and helps to decide for children.",
+        note: "Has their own account, and helps to decide for the children.",
     },
     Role {
         name: "child",
         label: "Child",
         article: "a child",
-        note: "Adults decide who they get to know. They see all of that.",
+        note: "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules.",
     },
 ];
 

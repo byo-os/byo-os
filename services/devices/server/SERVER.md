@@ -22,6 +22,12 @@ Then choose the server in Devices, with its name and that word. With Podman or D
 
 With the unit above, the folder belongs to a user of its own, so commands run as `root` find it at `/var/lib/private/byo-devices-server`, which `/var/lib/byo-devices-server` leads to.
 
+## Try it on one computer
+
+`./try-devices.sh` in the main folder starts a server, and two desktops with a home folder each, which can be linked with each other. `byo-devices-server try <folder>`
+is only the server: it listens on `127.0.0.1:7840`, everyone can have an account, and codes for emails are written to the terminal. People call it `localhost`. This is the
+only server that devices talk to without encryption between them and it, as nothing of that leaves the computer.
+
 ## Settings
 
 | | |

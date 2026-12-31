@@ -333,7 +333,12 @@ fn super_moves_windows() {
 fn a_modal_dialog_gets_the_clicks() {
     let mut t = Test::new();
     t.open("a", "width=600 height=400");
-    t.open("b", "width=400 height=300 parent=a modal");
+    let out = t.open("b", "width=400 height=300 parent=a modal");
+    // Nothing in it gets anything, such as a button that only waits for the pointer to be released.
+    has(
+        &out,
+        "+view app_-a-cover class=\"absolute inset-0 pointer-events-auto\"",
+    );
     let click = "!pointerdown 0 windows:app_-a-root button=0 seat=c:s";
     let out = t.send(&format!("{click} target=app:content"));
     has(&out, "!activate 2 app:b");
@@ -343,6 +348,10 @@ fn a_modal_dialog_gets_the_clicks() {
     let out = t.send(&format!("{click} target=windows:app_-a-close"));
     has(&out, "handled=false");
     has(&t.send("!click 0 windows:app_-a-close"), "!close 0 app:a");
+    // It is the content for whoever wants to move the window.
+    let out = t.send(&format!("{click} target=windows:app_-a-cover"));
+    has(&out, "handled=true");
+    has(&t.send("-app-window app:b"), "-view app_-a-cover");
 }
 
 #[test]

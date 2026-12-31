@@ -110,15 +110,27 @@ impl Server {
     }
 }
 
-/// Addresses of relays: `https://`, and nothing that could end a quoted text somewhere.
-pub(crate) fn is_relay(address: &str) -> bool {
-    address.len() <= 512
-        && address
-            .strip_prefix("https://")
-            .is_some_and(|rest| !rest.is_empty())
-        && address
-            .bytes()
-            .all(|byte| byte.is_ascii_graphic() && !b"\"'\\<>`".contains(&byte))
+/// The server of `byo-devices-server try`, for trying things out on one computer. It is the only one without encryption, as nothing
+/// that goes there leaves the computer. `localhost` is what people call it.
+pub const TRIAL: &str = "http://127.0.0.1:7840";
+pub const TRIAL_HOST: &str = "localhost";
+
+/// The address of a server that people have named
+pub fn url_of(host: &str) -> String {
+    match host {
+        TRIAL_HOST => TRIAL.to_owned(),
+        host => format!("https://{host}"),
+    }
+}
+
+/// Addresses of relays: `https://` or [`TRIAL`], and nothing that could end a quoted text somewhere.
+pub fn is_relay(address: &str) -> bool {
+    let is_trial = address.strip_suffix('/').unwrap_or(address) == TRIAL;
+    let is_secure = address
+        .strip_prefix("https://")
+        .is_some_and(|rest| !rest.is_empty());
+    let is_fine = |byte: u8| byte.is_ascii_graphic() && !b"\"'\\<>`".contains(&byte);
+    address.len() <= 512 && (is_trial || is_secure) && address.bytes().all(is_fine)
 }
 
 /// Into what a device wants to come. As it is signed, nobody can put it anywhere else.
@@ -974,6 +986,8 @@ mod tests {
             ("", None),
             ("a b", None),
             ("ok", Some("http://a")),
+            ("ok", Some("http://127.0.0.1:78401")),
+            ("ok", Some("http://127.0.0.1:7840@a")),
             ("ok", Some("https://a\"b")),
             ("ok", Some("https://")),
         ] {

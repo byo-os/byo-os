@@ -721,8 +721,12 @@ impl Service {
                     let server = find_server(&*web, &host).map(|s| address_of(&s));
                     move |service: &mut Self| match server {
                         Ok(Some(server)) => service.look_up(number, server, code),
-                        Ok(None) => service.fail_invite(number, "no-server"),
-                        Err(why) => service.fail_invite(number, why),
+                        // It may still appear in the local network, see `near`.
+                        Ok(None) | Err(_) => {
+                            if let Some(invite) = service.invites.get_mut(&number) {
+                                invite.number = Some(code);
+                            }
+                        }
                     }
                 });
             }

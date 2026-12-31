@@ -44,6 +44,8 @@ examples/ime          simple input methods and an on-screen keyboard, in Python
 ./run.sh       # start the desktop
 ```
 
+`./try-devices.sh` opens two desktops with homes of their own and a server on this computer, to try accounts, devices and families.
+
 `./build.sh --release` makes faster programs, which take longer to build. Always build everything: programs of different
 versions don't fit together, and windows look broken then. `./build.sh --helpers` also builds the helper of Remote Apps for other systems.
 

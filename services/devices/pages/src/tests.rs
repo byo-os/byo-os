@@ -179,6 +179,12 @@ impl Test {
         ));
     }
 
+    /// The sheet for the code of another device, on one without an account
+    fn enter_code(&mut self) {
+        self.press("go-sign-in");
+        self.press("sheet-back-device");
+    }
+
     fn pair(&self) -> &Pair {
         match &self.pages.sheet {
             Some(Sheet::Pair(pair)) => pair,
@@ -196,10 +202,16 @@ fn nothing_yet() {
     test.send("+link-account devices:account state=none");
     let out = test.has(&[
         "Use Your Devices Together",
-        "Add Device…",
-        "Recover Account…",
+        "Cloud Account",
+        "Local Account",
+        "Sign In…",
+        "Set Up for a Child…",
     ]);
-    assert!(!out.contains("app-window"), "{out}");
+    // Nobody can add anything to what isn’t there.
+    assert!(
+        !out.contains("Add Device") && !out.contains("app-window"),
+        "{out}"
+    );
     assert!(!test.act("delete-account") && !test.act("sign-out"));
     test.send("@link-account devices:account state=removed");
     test.has(&["This Device Was Removed"]);
@@ -228,8 +240,10 @@ fn nothing_is_observed_before_it_is_needed() {
 #[test]
 fn two_new_devices() {
     let mut test = Test::empty(Home::Settings);
-    test.press("go-add-device");
-    let out = test.has(&["title=\"Add Device\"", "+text-field dp-in-code"]);
+    test.enter_code();
+    test.has(&["title=\"Sign In\"", "+text-field dp-in-code"]);
+    test.press("sheet-show");
+    let out = test.has(&["purpose=device way=code"]);
     assert!(!out.contains("create-account"), "{out}");
     let seq = Test::seq(&out, "invite");
     test.send(&format!(
@@ -259,13 +273,13 @@ fn two_new_devices() {
 
     // On the other one
     let mut test = Test::empty(Home::Settings);
-    test.press("go-add-device");
-    test.codes("device");
+    test.enter_code();
+    test.has(&["purpose=device way=near"]);
     test.event("input", "in-code value=\"7421 Guitar orbit\"");
     test.press("sheet-next");
     test.answer(
         "join",
-        &["purpose=device", "code=7421-guitar-orbit", "?cancel "],
+        &["purpose=device", "code=7421-guitar-orbit"],
         "invite=i4",
     );
     test.send("+link-invite devices:i4 purpose=device way=code state=name name=Laptop");
@@ -280,15 +294,24 @@ fn two_new_devices() {
     test.press("sheet-yes");
     test.has(&["?confirm ", "invite=i4", "Confirm on the other device."]);
     test.send("@link-account devices:account state=ready @link-invite devices:i4 state=done");
-    // There is no page that only says that it has worked.
-    test.has(&["-app-window dp-sheet"]);
+    test.has(&["You’re Signed In"]);
 }
 
+/// Adding someone before there is an account sets one up first.
 #[test]
-fn a_person_comes_first() {
+fn a_local_account() {
     let mut test = Test::empty(Home::Settings);
     test.act("add-person");
-    test.has(&["Your Name", ".focus dp-in-name"]);
+    test.has(&["title=\"Create Account\"", "Step 1 of 4"]);
+    test.press("sheet-cancel");
+    test.press("go-local-account");
+    test.has(&[
+        "Step 1 of 3",
+        "Your name",
+        ".focus dp-in-name",
+        "value=none",
+        "label=\"Create Account\"",
+    ]);
     // Without a name, there is nothing to do.
     test.press("sheet-next");
     test.has_no(&["?create-account"]);
@@ -297,8 +320,120 @@ fn a_person_comes_first() {
     test.answer("create-account", &["name=Ana"], "error=busy");
     test.has(&["The other device is busy"]);
     test.press("sheet-next");
-    test.answer("create-account", &["name=Ana"], "");
-    test.has(&["?invite ", "purpose=person"]);
+    let seq = Test::seq(&test.has(&["name=Ana"]), "create-account");
+    // The account can be there before the answer.
+    test.send("@link-account devices:account state=ready name=Ana");
+    test.send(&format!(".create-account {seq}"));
+    // Nothing is said about recovery, as nobody could help with that.
+    test.has(&["Step 2 of 3", "your account is lost", "label=Skip"]);
+    // What is added has a sheet of its own, and one gets back after it.
+    test.press("sheet-begin-add-device");
+    test.codes("device");
+    test.has(&["7421-guitar-orbit"]);
+    test.press("sheet-cancel");
+    test.has(&["Step 2 of 3"]);
+    test.send("+linked-device devices:phone name=Phone kind=phone own state=online");
+    test.has(&["Phone", "label=Continue"]);
+    test.press("sheet-next");
+    test.has(&["Step 3 of 3", "An adult", "A child", "Adults approve"]);
+    test.press("sheet-begin-child");
+    test.has(&["Child’s Name", ".focus dp-in-name"]);
+    test.press("sheet-cancel");
+    test.has(&["Step 3 of 3"]);
+    test.press("sheet-next");
+    test.has(&["-app-window dp-sheet"]);
+}
+
+#[test]
+fn a_cloud_account() {
+    let mut test = Test::empty(Home::Settings);
+    test.press("go-cloud-account");
+    test.has(&["Step 1 of 4", "This Computer", "Other…", "None (Local)"]);
+    test.event("input", "in-name value=\"Ana Silva\"");
+    test.has(&["ana@localhost"]);
+    test.press("sheet-next");
+    test.answer("server-info", &["address=localhost"], "error=no-server");
+    test.has(&["+text dp-sheet-error"]);
+    test.event("change", "provider value=other");
+    test.has(&["+text-field dp-in-provider", ".focus dp-in-provider"]);
+    test.event("input", "in-provider value=\"not one\"");
+    test.press("sheet-next");
+    test.has_no(&["?server-info"]);
+    test.event("input", "in-provider value=devices.example.org");
+    test.has(&["ana@devices.example.org"]);
+    test.press("sheet-next");
+    let found = "host=devices.example.org invitation";
+    test.answer("server-info", &["address=devices.example.org"], found);
+    test.has(&["Invitation", ".focus dp-in-invitation"]);
+    test.press("sheet-next");
+    test.has_no(&["?create-account"]);
+    test.event("input", "in-invitation value=abc");
+    test.press("sheet-next");
+    let seq = Test::seq(&(test.take)(), "create-account");
+    test.send("@link-account devices:account state=ready name=\"Ana Silva\"");
+    test.send(&format!(".create-account {seq}"));
+    let wanted = ["address=devices.example.org", "name=ana", "invitation=abc"];
+    test.answer("server", &wanted, "error=invitation");
+    test.has(&["+text dp-sheet-error"]);
+    // Only what has failed is tried again.
+    test.event("input", "in-user value=ana.silva");
+    test.press("sheet-next");
+    let out = test.has(&["?server ", "name=ana.silva"]);
+    assert!(!out.contains("?create-account"), "{out}");
+    let seq = Test::seq(&out, "server");
+    test.send(
+        "@link-account devices:account server=devices.example.org server-state=online passwords",
+    );
+    test.send(&format!(".server {seq}"));
+    let out = test.has(&[
+        "Step 2 of 4",
+        "Recovery Kit",
+        "Email and password",
+        "label=Skip",
+    ]);
+    assert!(!out.contains("Trusted person"), "{out}");
+    test.press("sheet-begin-password");
+    test.has(&["+text-field dp-in-email"]);
+    test.press("sheet-cancel");
+    test.send("@link-account devices:account recovery=password");
+    test.has(&["Done", "label=Continue"]);
+    test.press("sheet-next");
+    test.has(&["Step 3 of 4"]);
+}
+
+/// What the account has already is shown, and nobody has to go through it again.
+#[test]
+fn signing_in_while_setting_up() {
+    let mut test = Test::empty(Home::Settings);
+    test.press("go-sign-in");
+    test.has(&[
+        "title=\"Sign In\"",
+        "Another Device",
+        "lost all of your devices",
+        "dp-provider",
+    ]);
+    // Whoever changes their mind is back on the page.
+    test.press("sheet-cancel");
+    test.has(&["-app-window dp-sheet"]);
+    test.press("go-sign-in");
+    test.press("sheet-back-device");
+    test.event("input", "in-code value=7421-guitar-orbit");
+    test.press("sheet-next");
+    test.answer(
+        "join",
+        &["code=7421-guitar-orbit", "server=localhost"],
+        "invite=i4",
+    );
+    test.send("+link-invite devices:i4 purpose=device way=code state=asks name=Ana");
+    test.press("sheet-yes");
+    test.send(
+        "@link-account devices:account state=ready name=Ana server=localhost recovery=\"password kit\"
+         +linked-device devices:phone name=Phone kind=phone own state=online
+         @link-invite devices:i4 state=done",
+    );
+    test.has(&["You’re Signed In", "note=Phone", "label=Done"]);
+    test.press("sheet-begin-family");
+    test.has(&["-app-window dp-sheet"]);
 }
 
 // -- Adding a device ---------------------------------------------------------------------------
@@ -307,11 +442,7 @@ fn a_person_comes_first() {
 fn one_sheet_for_all_ways() {
     let mut test = Test::ready(Home::Devices);
     test.act("add-device");
-    test.has(&[
-        "Creating a code…",
-        "Code from the other device",
-        ".focus dp-in-code",
-    ]);
+    test.has(&["Creating a code…", "Enter Code…"]);
     test.act("add-device");
     test.codes("device");
     let out = test.has(&["content=7421-guitar-orbit"]);
@@ -562,6 +693,7 @@ fn scanning_a_code() {
     let mut test = Test::ready(Home::Devices);
     test.act("add-device");
     test.codes("device");
+    test.press("sheet-enter");
     test.press("sheet-scan");
     // What is in a code that nobody wanted to have scanned doesn't count.
     test.press("sheet-type");
@@ -715,9 +847,9 @@ fn a_recovery_kit() {
     let mut new = Test::empty(Home::Settings);
     new.press("go-recover");
     new.has(&[
-        "If you still have one of your devices",
-        "Trusted person",
-        "Email and password",
+        "Another Device",
+        "Trusted Person",
+        "Password",
         "Recovery Kit",
     ]);
     new.press("sheet-back-kit");
@@ -910,11 +1042,7 @@ fn signing_in() {
     test.has(&["The address or password is incorrect"]);
     test.press("sheet-next");
     test.answer("sign-in", &[], "digits=482915");
-    test.has(&[
-        "Approve This on Another Device",
-        "482 915",
-        "I Don’t Have My Other Devices",
-    ]);
+    test.has(&["Confirm on Another Device", "482 915", "I’ve Lost Them…"]);
 
     test.press("sheet-no-devices");
     test.answer("recover", &["way=password"], "");
@@ -941,12 +1069,12 @@ fn numbers_after_signing_in() {
     let mut test = Test::empty(Home::Settings);
     test.act("recover");
     test.press("sheet-back-password");
-    test.event("input", "in-address value=ana@example.org");
+    test.event("input", "in-address value=ana");
     test.event("input", "in-password value=x");
     test.press("sheet-next");
-    test.answer("sign-in", &[], "waiting invite=i1");
+    test.answer("sign-in", &["address=ana@localhost"], "waiting invite=i1");
     let out = test.has(&[
-        "choose this one below Nearby",
+        "Turn on one of your other devices",
         "Waiting for the other device…",
     ]);
     assert!(!out.contains("Numbers Match"), "{out}");
@@ -976,7 +1104,7 @@ fn an_answer_for_a_sheet_that_is_gone() {
     (test.take)();
     test.send(&format!(".sign-in {seq} digits=482915"));
     test.has_no(&["482"]);
-    assert!(matches!(test.pages.sheet, Some(Sheet::Name { .. })));
+    assert!(matches!(test.pages.sheet, Some(Sheet::Begin(_))));
 }
 
 #[test]
@@ -1405,7 +1533,7 @@ fn removing() {
 fn a_guest_with_a_pass() {
     // Also without an account
     let mut test = Test::empty(Home::Devices);
-    test.press("go-add-device");
+    test.enter_code();
     test.event("input", "in-code value=byo-guest1:AbC");
     test.press("sheet-next");
     test.answer(
@@ -1625,7 +1753,10 @@ fn the_device_of_a_child() {
     test.has(&["Child’s Name"]);
     test.event("input", "in-name value=Eli");
     test.press("sheet-next");
-    let out = test.has(&["purpose=child way=code group=lee name=Eli", "For a Child."]);
+    let out = test.has(&[
+        "purpose=child way=code group=lee name=Eli",
+        "Set Up for a Child….",
+    ]);
     assert!(
         !out.contains("dp-in-code"),
         "it is only entered there: {out}"
@@ -1643,8 +1774,7 @@ fn the_device_of_a_child() {
     test.has(&["invite=c1 manage=true", "Confirm on the child’s device."]);
 
     let mut new = Test::empty(Home::Settings);
-    new.press("go-add-device");
-    new.press("sheet-for-child");
+    new.press("go-for-child");
     new.event("input", "in-code value=7421-guitar-orbit");
     new.press("sheet-next");
     new.answer("join", &["purpose=child"], "invite=c1");

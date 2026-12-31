@@ -7,8 +7,9 @@ mod state;
 mod tests;
 
 pub use log::{Entry, Era, Inserted, Log, Packed, Report, Sync, What};
+pub(crate) use operation::Aim;
 pub use operation::{Added, Certificate, Change, Device, Info, KINDS, Server, Signer};
-pub(crate) use operation::{Aim, is_relay};
+pub use operation::{TRIAL, TRIAL_HOST, is_relay, url_of};
 pub use state::{KeyState, State};
 
 /// The most operations of an era, of which a quarter is kept for removing devices and for new keys. So nobody can keep a device from being

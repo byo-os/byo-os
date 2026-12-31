@@ -65,6 +65,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | | |
 |---|---|
 | `?create-account name=`, `?rename-account name=`, `?server address= name= invitation=` | `error=invitation` if there is none and new accounts need one there. Someone who has one there already can send an empty one |
+| `?server-info address=` | `host`, and the flag `invitation` if new accounts need one there. `no-server` if there is none |
 | `?receive-nearby seconds=` → `until` | For 10 minutes at most, 0 ends it. `link-account` has `receiving` then, and others see that flag at our `nearby-device`. `?pass device=near-<key> feature=send` leads there |
 | `?visible seconds=`, `?pause on=` | |
 | `?invite purpose=device\|person\|child way=text\|code\|near\|compare person= groups= shared` | `invite` |
@@ -93,7 +94,7 @@ Streams have `ask` in what the service hears about the peer if the grant is Ask,
 | `?read-backups device=`, `?refuse-reading device=` | On the new device, to one from before, and on those from before. Without `device`, the second one is for this device |
 | `?set-passphrase`, `.forget-passphrase`, `?remote-access ask=once\|month\|always\|here` | It asks for the passphrase itself |
 
-Before a role is changed, someone is removed from a group or invited as an organizer or administrator, the limits of a child are changed, one becomes a child, `?remove` of another device, `?lost` (but for `ring`), `?delete-account`, `?trust`, `?set-password`, `?set-passphrase`, `?recovery-kit`, `?recovery-wait`, `?backup-recovery` (but for `never`) and confirming a device, someone has to type the password of this computer.
+Before a role is changed, someone is removed from a group or invited as an organizer or administrator, the limits of a child are changed, one becomes a child, `?remove` of another device, `?lost` (but for `ring`), `?delete-account`, `?trust`, `?set-password`, `?set-passphrase`, `?recovery-kit`, `?recovery-wait`, `?backup-recovery` (but for `never`) and confirming a device, someone has to type the password of this computer. In the first hour of an account that was made here, as long as it has no other device and nobody else in it, the first `?set-password` and `?recovery-kit` don't need that.
 Streams with a screen, control or a terminal end first.
 
 Words in `error`: `denied`, `unhandled`, `locked`, `busy`, `offline`, `asleep`, `timeout`, `version`, `expired`, `used`, `wrong`, `void`, `wrong-purpose`, `mismatch`, `cancelled`, `no-server`,

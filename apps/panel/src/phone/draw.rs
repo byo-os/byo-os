@@ -48,8 +48,8 @@ const SIGNS: [[&str; 2]; 4] = [
         include_str!("microphone-black.b64"),
     ],
     [
-        include_str!("moon-white.b64"),
-        include_str!("moon-black.b64"),
+        include_str!("quiet-white.b64"),
+        include_str!("quiet-black.b64"),
     ],
 ];
 
@@ -59,7 +59,7 @@ enum Sign {
     Wifi,
     Bluetooth,
     Microphone,
-    Moon,
+    Quiet,
 }
 
 /// All pictures with their numbers
@@ -278,7 +278,7 @@ fn status<W: std::io::Write>(panel: &Panel<W>) -> Part {
     let has_bluetooth = has_bluetooth && space.fits(18.0);
     let mut inside = String::new();
     let signs = [
-        (Sign::Moon, is_quiet),
+        (Sign::Quiet, is_quiet),
         (Sign::Microphone, is_heard),
         (Sign::Bluetooth, has_bluetooth),
         (Sign::Wifi, has_wifi),
@@ -620,7 +620,7 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     );
     others += &small(
         "phone-quiet",
-        "sf:moon.fill fd:notifications-disabled",
+        "sf:bell.slash.fill fd:notifications-disabled",
         "Quiet",
         controls.is_quiet,
     );

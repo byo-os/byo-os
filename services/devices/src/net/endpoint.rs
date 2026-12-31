@@ -5,6 +5,7 @@ use std::sync::{Arc, PoisonError, RwLock, mpsc as plain};
 use std::time::{Duration, Instant};
 
 use byo_link::TransportId;
+use byo_link::account::TRIAL;
 use futures_util::StreamExt;
 use iroh::endpoint::{
     AfterHandshakeOutcome, BindOpts, Builder, Connection, EndpointHooks, PortmapperConfig,
@@ -95,6 +96,9 @@ pub fn provider() -> Arc<CryptoProvider> {
 }
 
 fn proxy_for(relay: &str) -> Option<String> {
+    if relay.starts_with(TRIAL) {
+        return None;
+    }
     let url = real(relay).parse::<RelayUrl>().ok()?;
     let port = url.port_or_known_default();
     proxy::of(url.host_str()?, port, url.scheme() == "https", |name| {

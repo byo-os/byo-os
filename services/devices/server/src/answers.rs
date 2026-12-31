@@ -177,7 +177,13 @@ impl Answers {
     pub fn new(store: Store, settings: Settings) -> Result<Self, String> {
         let mail = settings.mail.clone();
         let (folder, host): (PathBuf, _) = (settings.folder.clone(), settings.domain().to_owned());
+        let is_trial = settings.is_plain;
         let send = move |to: &str, code: &str| match &mail {
+            // Whoever tries it out reads that in the terminal.
+            None if is_trial => {
+                println!("Code for {to}: {code}");
+                Ok(())
+            }
             Some(mail) => email::send(mail, &folder, &host, to, code),
             None => Err("there are no settings for emails".into()),
         };
@@ -419,7 +425,9 @@ impl Answers {
                 sealed,
             } => match need() {
                 Err(()) => no(refusals::DENIED),
-                Ok(_) if self.settings.mail.is_none() => no(refusals::NO_EMAIL),
+                Ok(_) if self.settings.mail.is_none() && !self.settings.is_plain => {
+                    no(refusals::NO_EMAIL)
+                }
                 Ok(account) => {
                     let is_real = serde_json::from_value::<Stretching>(how.clone()).is_ok();
                     let is_short = sealed.len() <= api::PIECE && sign_in.len() == 32;

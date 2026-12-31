@@ -340,12 +340,12 @@ fn symbol(id: &str, content: &str, look: &Look) -> String {
     )
 }
 
-pub fn scheme(is_dark: bool, look: &Look) -> Part {
-    let content = if is_dark { "☾" } else { "☀" };
+/// The same in both, as one sees which it is. A moon or a sun could be the weather, which is next to it.
+pub fn scheme(look: &Look) -> Part {
     Part {
         keeps: false,
         id: "scheme".into(),
-        commands: symbol("scheme", content, look),
+        commands: symbol("scheme", "◐", look),
     }
 }
 

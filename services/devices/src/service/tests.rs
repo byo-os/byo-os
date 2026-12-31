@@ -45,7 +45,7 @@ struct Home {
 
 impl Home {
     fn new() -> Self {
-        let text = "host = \"localhost\"\ndomain = \"localhost\"\nhttp = \"127.0.0.1:0\"\nudp = \"127.0.0.1:0\"\n\
+        let text = "host = \"home.test\"\ndomain = \"home.test\"\nhttp = \"127.0.0.1:0\"\nudp = \"127.0.0.1:0\"\n\
                     accounts = \"open\"\n[mail]\nserver = \"smtps://localhost\"\nfrom = \"a@example.org\"";
         let mut settings = Settings::parse(text).unwrap();
         settings.is_plain = true;
@@ -78,7 +78,7 @@ impl Home {
             n[0].service.is_ready()
         });
         let props = [
-            val("address", "localhost"),
+            val("address", "home.test"),
             val("name", person.to_ascii_lowercase()),
         ];
         let seq = node.ask("server", &props);
@@ -2124,7 +2124,7 @@ fn two_with_a_page(home: &Home) -> (Node, Node, [Prop; 2], Prop) {
     ];
     // The code on it has both.
     let text = get(&kit, "text").unwrap();
-    assert!(text.ends_with("/LOCALHOST"), "{text}");
+    assert!(text.ends_with("/HOME.TEST"), "{text}");
     (one, two, words, val("words", text))
 }
 
@@ -2282,6 +2282,23 @@ fn it_wasnt_them_who_wants_to_read() {
     });
 }
 
+/// Someone who sets up an account sees whether there is a provider before anything is made.
+#[test]
+fn whether_there_is_a_server() {
+    let home = Home::new();
+    let mut new = home.node("New");
+    let seq = new.ask("server-info", &[val("address", "home.test")]);
+    until(&mut [&mut new], "it has answered", |n| {
+        n[0].answer("server-info", seq).is_some()
+    });
+    let answer = new.answer("server-info", seq).unwrap();
+    assert!(answer.contains(&val("host", "home.test")), "{answer:?}");
+    assert!(!answer.contains(&flag("invitation")), "{answer:?}");
+    assert!(!new.service.is_ready());
+    let seq = new.ask("server-info", &[val("address", "not one")]);
+    assert_eq!(new.error("server-info", seq).as_deref(), Some("wrong"));
+}
+
 #[test]
 fn back_in_with_words() {
     let home = Home::new();
@@ -2382,16 +2399,16 @@ fn helped(home: &Home) -> [Node; 3] {
     // The one who helps can say both addresses.
     until(&mut [&mut one, &mut friend], "it has them", |n| {
         let service = &n[1].service;
-        service.said_address(&person).as_deref() == Some("ana@localhost")
-            && service.own_address().as_deref() == Some("ben@localhost")
+        service.said_address(&person).as_deref() == Some("ana@home.test")
+            && service.own_address().as_deref() == Some("ben@home.test")
     });
 
     let mut new = home.node("New");
     new.ask(
         "recover",
         &[
-            val("address", "ana@localhost"),
-            val("person", "ben@localhost"),
+            val("address", "ana@home.test"),
+            val("person", "ben@home.test"),
         ],
     );
     until(
@@ -2465,7 +2482,7 @@ fn back_in_with_a_person() {
         |n| n[2].service.is_ready() && asks_to_rejoin(n[0]).is_some(),
     );
     assert_eq!(new.person(), one.person());
-    assert_eq!(new.service.own_address().as_deref(), Some("ana@localhost"));
+    assert_eq!(new.service.own_address().as_deref(), Some("ana@home.test"));
 }
 
 #[test]
@@ -2543,17 +2560,26 @@ fn back_in_with_a_password() {
         "set-password",
         &[val("email", "ana@example.org"), password.clone()],
     );
-    one.allow();
+    // The account is new, so there is nothing to protect yet.
+    let asked = |n: &Node| n.question(|a| matches!(a, About::InPerson(_))).is_some();
+    assert!(!asked(&one));
     until(&mut [&mut one], "there is a password", |n| {
         n[0].answer("set-password", seq).is_some() && n[0].is_settled()
     });
     assert_eq!(
         get(&one.answer("set-password", seq).unwrap(), "address"),
-        Some("ana@localhost")
+        Some("ana@home.test")
     );
+    // From now on, whoever wants to change it has to be the one who knows the password of the computer.
+    let _ = one.ask(
+        "set-password",
+        &[val("email", "eve@example.org"), password.clone()],
+    );
+    let number = one.question(|a| matches!(a, About::InPerson(_))).unwrap();
+    one.press(number, "no", "");
 
     let wrong = [
-        val("address", "ana@localhost"),
+        val("address", "ana@home.test"),
         val("password", "something else that is long"),
     ];
     let seq = new.ask("sign-in", &wrong);
@@ -2563,7 +2589,7 @@ fn back_in_with_a_password() {
     assert_eq!(new.error("sign-in", seq).as_deref(), Some("wrong-password"));
     assert!(new.service.back.password().is_some());
 
-    let seq = new.ask("sign-in", &[val("address", "ana@localhost"), password]);
+    let seq = new.ask("sign-in", &[val("address", "ana@home.test"), password]);
     let is_asked = |n: &Node| n.question(|a| matches!(a, About::Pair(_))).is_some();
     // With one of the devices, that would be all.
     until(&mut [&mut one, &mut new], "another device is asked", |n| {

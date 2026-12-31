@@ -1,4 +1,4 @@
-//! `byo-devices-server [--settings <file>] [invite|backup <file>|check|status]`, see `SERVER.md`.
+//! `byo-devices-server [--settings <file>] [invite|backup <file>|check|status]` or `try <folder>`, see `SERVER.md`.
 
 use std::io;
 use std::path::PathBuf;
@@ -12,8 +12,7 @@ use byo_kit::{folders, formats};
 use tokio::signal::unix::{SignalKind, signal};
 
 const SETTINGS: &str = "/etc/byo-devices-server.toml";
-const USAGE: &str =
-    "Usage: byo-devices-server [--settings <file>] [invite | backup <file> | check | status]";
+const USAGE: &str = "Usage: byo-devices-server [--settings <file>] [invite | backup <file> | check | status]\n       byo-devices-server try <folder>";
 
 fn main() -> ExitCode {
     let mut words: Vec<String> = std::env::args().skip(1).collect();
@@ -23,6 +22,15 @@ fn main() -> ExitCode {
         words.remove(0);
     }
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
+    if let ["try", folder] = words[..] {
+        return match std::path::absolute(folder) {
+            Ok(folder) => match run(&Settings::trial(folder)) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => fail(&e),
+            },
+            Err(e) => fail(&e.to_string()),
+        };
+    }
     let settings = match Settings::read(&settings) {
         Ok(settings) => settings,
         Err(e) => return fail(&e),

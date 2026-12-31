@@ -26,7 +26,7 @@ const SHARED: &str = "sf:arrow.triangle.2.circlepath fd:emblem-synchronizing fd:
 const FOLDERS: &str = "sf:folder.badge.person.crop fd:folder-publicshare fd:folder";
 const LOCK: &str = "sf:lock fd:changes-prevent";
 const MANAGE: &str = "sf:wrench.and.screwdriver fd:applications-system";
-const SERVER: &str = "sf:server.rack fd:network-server";
+pub const SERVER: &str = "sf:server.rack fd:network-server";
 
 /// When the passphrase for remote access is asked for
 pub const WHEN: [(&str, &str); 4] = [
@@ -157,14 +157,27 @@ pub fn link(id: &str, icon: &str, label: &str, value: &str, page: &mut Page) {
                 let class = "shrink-0 max-w-1/2 text-sm text-fg-muted truncate";
                 page.text(&format!("{id}-value"), value, class);
             }
-            // Lines and not an icon, as those have a color that is for what can be pressed alone.
-            page.view(&format!("{id}-more"), "relative flex-none w-3 h-3", |page| {
-                let class = "absolute left-0 top-[2px] w-2 h-2 border-t-[1.5px] border-r-[1.5px] \
-                             border-fg-faint rotate-45";
-                page.view(&format!("{id}-more-line"), class, |_| ());
-            });
+            chevron(id, page);
         });
     });
+}
+
+/// At the end of a row that leads somewhere. Lines and not an icon, as those have a color that is for what can be pressed alone.
+pub fn chevron(id: &str, page: &mut Page) {
+    page.view(
+        &format!("{id}-more"),
+        "relative flex-none w-3 h-3",
+        |page| {
+            let class = "absolute left-0 top-[2px] w-2 h-2 border-t-[1.5px] border-r-[1.5px] \
+                     border-fg-faint rotate-45";
+            page.view(&format!("{id}-more-line"), class, |_| ());
+        },
+    );
+}
+
+/// Own devices without this one
+pub fn other_devices(app: &Pages) -> Vec<&Device> {
+    devices::others(app)
 }
 
 /// The row with this number in [`shown_there`]

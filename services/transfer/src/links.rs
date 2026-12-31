@@ -958,6 +958,11 @@ impl Server {
 fn is_page(url: &str) -> bool {
     let host = url
         .strip_prefix("https://")
+        // The server for trying things out, which is on this computer
+        .or_else(|| {
+            url.strip_prefix("http://")
+                .filter(|rest| rest.starts_with("127.0.0.1:7840/"))
+        })
         .and_then(|rest| rest.strip_suffix("/drop"));
     let is_fine = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':');
     host.is_some_and(|h| !h.is_empty() && h.len() <= 260 && h.chars().all(is_fine))

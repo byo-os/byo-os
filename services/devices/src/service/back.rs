@@ -40,6 +40,8 @@ const AGAIN: Duration = Duration::from_secs(1800);
 const FORGET: Duration = Duration::from_secs(900);
 /// How long to wait for those who are asked before a program hears that the digits come later
 const DIGITS: Duration = Duration::from_secs(25);
+/// How long an account that was made here is new
+const NEW: Duration = Duration::from_secs(3600);
 const FETCH: u32 = 60;
 /// What it is sealed for when a device wants to be in an account again
 const REJOIN: &str = "byo-rejoin";
@@ -48,6 +50,8 @@ const SEALED: usize = 64 << 10;
 #[derive(Default)]
 pub(super) struct Work {
     password: Option<(Zeroizing<String>, Instant)>,
+    /// When the account was made on this device, if that was since the start
+    made: Option<Instant>,
     /// Someone has signed in with the right password.
     signed_in: Option<SignedIn>,
     /// The relay of the server that is asked, while this device has none of its own
@@ -174,12 +178,31 @@ impl Service {
                         service.keep_recovery(key);
                         service.kept.is_signed_out = false;
                         service.set_new_log(log);
+                        service.back.made = Some(Instant::now());
                         then(service, Ok(()));
                     }
                     Err(e) => then(service, Err(pair::word(&e))),
                 }
             }
         });
+    }
+
+    /// Whether someone is setting up an account right now that has nothing yet, and only this device. Then there is nothing that the
+    /// password of this computer would protect, so nobody has to type it for the first way back in of each kind.
+    pub(super) fn is_first_way(&self, kind: &str) -> bool {
+        let is_new = self.back.made.is_some_and(|made| made.elapsed() < NEW);
+        let is_alone = self
+            .log
+            .as_ref()
+            .is_some_and(|log| log.state().devices.len() == 1)
+            && self.people.notes.persons().is_empty();
+        let ways = &self.kept.ways;
+        let has_none = match kind {
+            "set-password" => ways.email.is_empty(),
+            "recovery-kit" => !ways.has_kit,
+            _ => false,
+        };
+        is_new && is_alone && has_none
     }
 
     /// This device isn't in the account any more. What is about others is deleted, as someone else may have it now.
@@ -206,6 +229,7 @@ impl Service {
             }
         }
         self.log = None;
+        self.back.made = None;
         self.groups = super::groups::Work::new(None, Vec::new());
         self.recovery = None;
         self.kept = Kept {
@@ -235,6 +259,26 @@ impl Service {
         }
         self.recovery = Some(key);
         self.dirty.shown = true;
+    }
+
+    /// `?server-info`: whether there is one at an address, before anything is made for it.
+    pub(super) fn server_info(&mut self, seq: u64, props: &[Prop]) {
+        let Some(host) = get(props, "address").and_then(host) else {
+            return self.fail("server-info", seq, "wrong");
+        };
+        let web = self.outside.web.clone();
+        self.work(move || {
+            let found = ask_about(&*web, &host);
+            move |service: &mut Self| match found {
+                Ok((server, is_invited)) => {
+                    let mut answer = vec![val("host", server.host)];
+                    answer.extend(is_invited.then(|| flag("invitation")));
+                    service.respond("server-info", seq, &answer);
+                }
+                Err("unknown") => service.fail("server-info", seq, "no-server"),
+                Err(why) => service.fail("server-info", seq, why),
+            }
+        });
     }
 
     /// `?server`: move the account to another one, or to none.

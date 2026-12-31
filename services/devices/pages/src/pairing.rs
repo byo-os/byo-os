@@ -36,7 +36,10 @@ impl Pages {
     }
 
     pub(crate) fn open_pair(&mut self, is_for_person: bool, seat: &str) {
-        self.open_sheet(Sheet::Pair(Pair::new(is_for_person)), seat);
+        let mut pair = Pair::new(is_for_person);
+        // The device that is in the account shows the code, so that both don't do the same.
+        pair.is_entering = !is_for_person && !self.model.is_ready();
+        self.open_sheet(Sheet::Pair(pair), seat);
         self.invite();
     }
 
@@ -56,6 +59,7 @@ impl Pages {
     /// The first device of a child: on that of an adult with the group and the name, and on the new one without
     pub(crate) fn open_pair_for_child(&mut self, group: String, name: String, seat: &str) {
         let mut pair = Pair::new(false);
+        pair.is_entering = group.is_empty();
         pair.child = Some((group, name));
         self.open_sheet(Sheet::Pair(pair), seat);
         self.invite();
@@ -193,7 +197,10 @@ impl Pages {
         // For a child, that is something else than what is wanted.
         pair.is_pass = pair.child.is_none() && key == "text" && sheets::is_pass(value);
         // The service refuses codes for something else, so that nobody adds a device who wanted to add a friend.
-        let props = [purpose(pair), val(key, value), val("origin", origin)];
+        let mut props = vec![purpose(pair), val(key, value), val("origin", origin)];
+        // A device without an account doesn't know where to look for the code.
+        let has_server = key == "code" && !pair.server.is_empty();
+        props.extend(has_server.then(|| val("server", &*pair.server)));
         self.ask(LINK, "join", &props, Asked::Invited(turn));
         self.draw();
     }
@@ -386,6 +393,10 @@ impl Pages {
     pub(crate) fn finish_pair(&mut self) {
         if let Some(Sheet::Pair(pair)) = &mut self.sheet {
             let member = pair.member.take();
+            // A guest has no account that anything else could be set up for.
+            if pair.is_pass {
+                self.begun = None;
+            }
             let is_new = !pair.is_check;
             self.expected = is_new.then_some(Expected {
                 member,

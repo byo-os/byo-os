@@ -102,6 +102,10 @@ impl Request {
             format!("user-agent = {}", quoted(self.agent)),
             format!("url = {}", quoted(&self.url)),
         ];
+        // A proxy would look for it on its own computer.
+        if Server::of(&self.url).is_some_and(|s| s.is_here()) {
+            lines.push("noproxy = \"*\"".to_owned());
+        }
         let known = [
             ("If-None-Match", &self.etag),
             ("If-Modified-Since", &self.since),

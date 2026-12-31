@@ -675,7 +675,7 @@ fn the_bar_over_the_full_screen() {
 fn do_not_disturb() {
     let (mut panel, now) = (panel(), Instant::now());
     let out = feed(&mut panel, "!change 0 quiet value=true", now);
-    assert!(out.contains("sf:moon.fill"), "{out}");
+    assert!(out.contains("sf:bell.slash.fill"), "{out}");
     let notes = "+notification a:b summary=Lunch +notification a:c summary=Fire urgency=critical";
     let out = feed(&mut panel, notes, now);
     assert!(out.contains("Fire") && !out.contains("Lunch"), "{out}");

@@ -19,6 +19,9 @@ impl Pages {
             self.look_for_camera();
         }
         let field = sheets::first_field(&sheet, byo_kit::device::is_phone(&self.window));
+        if let Some(Sheet::Begin(begin)) = self.sheet.take() {
+            self.begun = Some(begin);
+        }
         self.sheet = Some(sheet);
         self.draw();
         self.page(|page| page.focus(field, seat));
@@ -29,14 +32,30 @@ impl Pages {
         self.end_opening();
         self.end_codes();
         self.leave_pair();
-        if self.sheet.take().is_some() {
-            self.draw();
+        let Some(old) = self.sheet.take() else {
+            return;
+        };
+        // That was only a part of setting it up.
+        if let Some(begin) = self
+            .begun
+            .take()
+            .filter(|_| !matches!(old, Sheet::Begin(_)))
+        {
+            self.go_on_with(begin);
         }
+        self.draw();
     }
 
     /// Something was typed into a field of a sheet.
     pub(crate) fn typed(&mut self, field: &str, value: &str) -> bool {
         let value = value.to_owned();
+        if let (Some(Sheet::BackIn { provider }), "provider") = (&mut self.sheet, field) {
+            provider.typed = value;
+            return true;
+        }
+        if let Some(Sheet::Begin(_)) = &self.sheet {
+            return self.typed_begin(field, value);
+        }
         match (&mut self.sheet, field) {
             (Some(Sheet::Name { name, .. }), "name") => *name = value,
             (Some(Sheet::Lost(lost)), "message") => lost.message = value,
@@ -79,6 +98,7 @@ impl Pages {
     /// The button that Enter means
     pub(crate) fn next_step(&mut self, seat: &str) {
         match &mut self.sheet {
+            Some(Sheet::Begin(_)) => return self.next_begin(),
             Some(Sheet::Name {
                 name,
                 error,
@@ -148,6 +168,7 @@ impl Pages {
                 self.ask(LINK, "help-recover", &props, asked);
             }
             Some(Sheet::SignIn {
+                host,
                 address,
                 password,
                 error,
@@ -159,7 +180,11 @@ impl Pages {
                 }
                 *is_busy = true;
                 error.clear();
-                let props = [val("address", typed), val("password", &*password.0)];
+                let address = match typed.contains('@') || host.is_empty() {
+                    true => typed.to_owned(),
+                    false => format!("{typed}@{host}"),
+                };
+                let props = [val("address", address), val("password", &*password.0)];
                 self.ask(LINK, "sign-in", &props, Asked::SignedIn);
             }
             Some(Sheet::Code {
@@ -299,7 +324,7 @@ impl Pages {
             }
             Some(
                 Sheet::Contact { .. }
-                | Sheet::BackIn
+                | Sheet::BackIn { .. }
                 | Sheet::Approve { .. }
                 | Sheet::Wait { .. }
                 | Sheet::GetHelp(_)
@@ -321,12 +346,27 @@ impl Pages {
             (_, None) => return false,
             ("cancel", _) => self.close_sheet(),
             ("next", _) => self.next_step(seat),
-            ("back-device", Some(Sheet::BackIn)) => self.open_pair(false, seat),
-            ("for-child", Some(Sheet::Pair(_))) => {
-                self.open_pair_for_child(String::new(), String::new(), seat);
+            (_, Some(Sheet::Begin(_))) => {
+                let name = name.strip_prefix("begin-");
+                return name.is_some_and(|name| self.act_in_begin(name, seat));
             }
-            ("back-password", Some(Sheet::BackIn)) => {
+            ("enter" | "show", Some(Sheet::Pair(pair))) => {
+                pair.is_entering = name == "enter";
+                pair.is_joining = false;
+                self.invite();
+                self.focus_step();
+            }
+            ("back-device", Some(Sheet::BackIn { provider })) => {
+                let host = provider.host().unwrap_or_default().to_owned();
+                self.open_pair(false, seat);
+                if let Some(Sheet::Pair(pair)) = &mut self.sheet {
+                    pair.server = host;
+                }
+                self.draw();
+            }
+            ("back-password", Some(Sheet::BackIn { provider })) => {
                 let sheet = Sheet::SignIn {
+                    host: provider.host().unwrap_or_default().to_owned(),
                     address: String::new(),
                     password: Secret::default(),
                     error: String::new(),
@@ -340,13 +380,14 @@ impl Pages {
                 self.ask(LINK, "recover", &[val("way", "password")], Asked::SignedIn);
                 self.draw();
             }
-            ("back-person", Some(Sheet::BackIn)) => {
+            ("back-person", Some(Sheet::BackIn { .. })) => {
                 self.open_sheet(Sheet::digits(String::new()), seat);
             }
-            ("back-kit", Some(Sheet::BackIn)) => {
+            ("back-kit", Some(Sheet::BackIn { provider })) => {
+                let server = provider.host().unwrap_or_default().to_owned();
                 let sheet = Sheet::Kit {
                     typed: String::new(),
-                    server: String::new(),
+                    server,
                     is_scanning: false,
                     error: String::new(),
                     is_busy: false,

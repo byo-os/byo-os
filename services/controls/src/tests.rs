@@ -2352,9 +2352,11 @@ fn services_ask_above_apps() {
         line.unwrap().to_owned()
     };
     assert!(window("transfer:ask", "").contains(" over"));
+    // Behind the windows of that app, nobody would find it.
+    let line = window("transfer:ask", "app-id=org.byo.Devices");
+    assert!(line.contains(" over") && !line.contains("app-id"), "{line}");
     for (id, props) in [
         ("transfer:ask", "parent=w"),
-        ("transfer:ask", "app-id=org.byo.Devices"),
         ("app-notes:ask", ""),
         ("attached-1:ask", ""),
     ] {

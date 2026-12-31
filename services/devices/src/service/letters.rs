@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use byo_kit::uri;
 use byo_kit::web::{Fetch, Request as Page};
-use byo_link::account::{Log, Server, Sync};
+use byo_link::account::{Log, Server, Sync, is_relay, url_of};
 use byo_link::group;
 use byo_link::pairing::{self, read_answer, read_request};
 use byo_link::people::PersonState;
@@ -117,9 +117,9 @@ pub(super) fn find_server(web: &dyn Fetch, host: &str) -> Result<Server, &'stati
 
 /// The same, and whether new accounts need an invitation there
 pub(super) fn ask_about(web: &dyn Fetch, host: &str) -> Result<(Server, bool), &'static str> {
-    let body = get(web, &format!("https://{host}{}", api::ABOUT))?;
+    let body = get(web, &format!("{}{}", url_of(host), api::ABOUT))?;
     let about: api::About = serde_json::from_slice(&body).map_err(|_| "no-server")?;
-    let is_fine = about.relay.starts_with("https://") && about.relay.len() <= 300;
+    let is_fine = is_relay(&about.relay) && about.relay.len() <= 300;
     let server = Server {
         host: host.to_owned(),
         relay: Some(about.relay).filter(|_| is_fine),
@@ -132,7 +132,7 @@ pub(super) fn ask_about(web: &dyn Fetch, host: &str) -> Result<(Server, bool), &
 pub(super) fn find_address(web: &dyn Fetch, address: &str) -> Result<Found, &'static str> {
     let (name, at) = split_address(address).ok_or("wrong")?;
     let resource = uri::encode_part(&format!("acct:{name}@{at}"));
-    let url = format!("https://{at}/.well-known/webfinger?resource={resource}");
+    let url = format!("{}/.well-known/webfinger?resource={resource}", url_of(&at));
     let body = get(web, &url)?;
     let answer: Value = serde_json::from_slice(&body).map_err(|_| "unknown")?;
     let links = answer

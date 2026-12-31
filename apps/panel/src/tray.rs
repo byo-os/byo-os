@@ -133,7 +133,7 @@ const CONTROLS: Own = Own(
 const SCHEME: Own = Own(
     "scheme",
     "Appearance",
-    "sf:moon.fill fd:weather-clear-night",
+    "sf:circle.lefthalf.filled fd:weather-clear-night",
     Mode::Show,
 );
 
@@ -693,7 +693,7 @@ impl<W: Write> Panel<W> {
             entries.push(tray.plain(&CONTROLS, button));
         }
         if self.look().is_some() {
-            entries.push(tray.plain(&SCHEME, draw::scheme(self.is_dark(), look)));
+            entries.push(tray.plain(&SCHEME, draw::scheme(look)));
         }
         if weather::has_place(&self.tree) {
             entries.push(Entry {

@@ -1471,7 +1471,7 @@ impl Daemon {
             let target = target.split_once(':').map_or(target, |(_, id)| id);
             let is_ours = self
                 .split(target)
-                .is_some_and(|(p, _)| p == self.windows[&id].prefix);
+                .is_some_and(|(p, part)| p == self.windows[&id].prefix && part != scrims::COVER);
             if part == "root" {
                 if !is_ours && is_at_top && is_primary && !is_full {
                     self.grab(&id, seat, None, Some(point(props)))?;

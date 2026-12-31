@@ -13,7 +13,10 @@ impl Pages {
     pub(crate) fn answer(&mut self, asked: Asked, turn: u64, props: &[Prop]) {
         let is_for_sheet = matches!(
             asked,
-            Asked::Created
+            Asked::Provider
+                | Asked::Begun
+                | Asked::InCloud
+                | Asked::Created
                 | Asked::Digits
                 | Asked::SignedIn
                 | Asked::Approved
@@ -34,7 +37,7 @@ impl Pages {
         let mut failed = error_of(props);
         let is_address = matches!(
             &self.sheet,
-            Some(Sheet::SignIn { .. } | Sheet::Server { .. })
+            Some(Sheet::SignIn { .. } | Sheet::Server { .. } | Sheet::Begin(_))
         );
         if is_for_sheet && is_address && get(props, "error") == Some("wrong") {
             // There is no code.
@@ -61,6 +64,16 @@ impl Pages {
             self.focus_step();
         }
         match asked {
+            Asked::Provider => {
+                let host = model::clean(get(props, "host").unwrap_or_default());
+                self.took_provider(match failed {
+                    Some(why) => Err(why),
+                    None if host.is_empty() => Err(words::error("")),
+                    None => Ok((host, has(props, "invitation"))),
+                });
+            }
+            Asked::Begun => self.took_account(failed),
+            Asked::InCloud => self.took_cloud(failed),
             Asked::Created => match failed {
                 None => return self.open_pair(true, ""),
                 Some(why) => self.complain(why),

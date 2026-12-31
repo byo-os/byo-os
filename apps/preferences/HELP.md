@@ -26,13 +26,18 @@ Pages that belong together are in one place, such as Date and Time in General. A
 
 ## Set up an account
 
-An account connects your devices. It only exists on them, so there is nothing to sign up for.
+An account connects your devices, and you with the people you know. Select *Set Up Account* at the top, and choose one:
 
-1. Select *Set Up Account* at the top, and press *Add Device…*.
-2. Do the same on the other device, or enter the code of one on the other.
-3. Compare the numbers on both.
+- **Cloud Account** works everywhere, and can be recovered if you lose all of your devices. Choose who provides it at the top right. The provider can’t read what your devices send.
+- **Local Account** only exists on your devices, which find each other in the same network. You can choose a provider later.
 
-Below the numbers, choose what the other device can do without asking. You can change that later in [Devices](help:devices).
+After that, you can set up recovery, more devices, and a family. All of these can also wait.
+
+## Add another device
+
+1. On a device with your account, open [Account](byo-settings:account), and press *Add Device…*. It shows a code.
+2. On the new one, select *Set Up Account*, press *Sign In…*, choose *Another Device*, and enter the code. If the new device is shown below the code, you can also press *Connect* there.
+3. Confirm on both. Choose what the other device can do without asking. You can change that later in [Devices](help:devices).
 
 Only do this with a device that you have in front of you. If someone asks you to enter or send a code, don’t.
 
@@ -56,7 +61,7 @@ With a server, you also choose how long a new device has to wait after recovery.
 
 ## Recover your account
 
-On a new device, open [Account](byo-settings:account), press *Recover Account…*, and choose a way. If a trusted person helps you, call or meet them. They can see the addresses that you need under *People and Groups* in Settings, and then need the digits that you see. With a Recovery Kit, open the file, scan the code on the page with a camera, or enter the words and the server.
+On a new device, open [Account](byo-settings:account), press *Sign In…*, and choose a way. If a trusted person helps you, call or meet them. They can see the addresses that you need under *People and Groups* in Settings, and then need the digits that you see. With a Recovery Kit, open the file, scan the code on the page with a camera, or enter the words and the server.
 
 Devices that you still have don’t share anything with the new one until you confirm it on each of them. If one of them says that a new device wants to use your account and it isn’t yours, press *Refuse…*.
 

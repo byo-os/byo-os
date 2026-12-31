@@ -28,7 +28,7 @@ until the app destroys the alert, which is what it should do with every `!press`
 | `check` | There is a checkbox with this label. The flag `checked` comes back if it is on |
 | `checked` | It is on at first |
 | `seat` | Who gets the focus, if not everybody |
-| `app-id` | The app of the window |
+| `app-id` | The app of the window. For what a service asks, it doesn't matter |
 | `only-people` | Other programs can't answer it, see [PERMISSIONS.md](../../system/orchestrator/PERMISSIONS.md) |
 
 `title`, `text` and `buttons` can change while it is there, such as if a password was wrong.

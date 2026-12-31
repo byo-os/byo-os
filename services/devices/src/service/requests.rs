@@ -47,7 +47,8 @@ impl Service {
                 Ok(is_strong) => is_strong,
                 Err(why) => return self.fail(kind, seq, why),
             },
-            "trust" | "set-password" | "set-passphrase" | "delete-account" => true,
+            "set-password" => !self.is_first_way(kind),
+            "trust" | "set-passphrase" | "delete-account" => true,
             _ => self.is_strong_for_group(kind, props),
         };
         if !is_strong {
@@ -94,6 +95,7 @@ impl Service {
                 return self.create_account(seq, get(props, "name").unwrap_or_default());
             }
             "server" => return self.set_server(seq, props),
+            "server-info" => return self.server_info(seq, props),
             "invite" => return self.invite(seq, props),
             "join" => return self.join(seq, props),
             "sign-in" => return self.sign_in(seq, props),
@@ -101,6 +103,9 @@ impl Service {
             "set-password" => return self.set_password(seq, props),
             "recover" => return self.recover(seq, props),
             "recovery-kit" if self.recovery.is_some() => {
+                if self.is_first_way(kind) {
+                    return self.give_kit(seq);
+                }
                 return self.ask_in_person(InPerson::Kit { seq });
             }
             "set-passphrase" if self.is_ready() && !self.is_shared() => {

@@ -5,6 +5,11 @@ use byo_link::plain_name;
 
 /// The name of the computer in the network, without what comes after it
 fn name() -> String {
+    // `./try-devices.sh` has several on one computer.
+    let given = std::env::var("BYO_DEVICE_NAME").map(|n| plain_name(&n));
+    if let Some(name) = given.ok().filter(|n| !n.is_empty()) {
+        return name;
+    }
     let name = rustix::system::uname()
         .nodename()
         .to_string_lossy()

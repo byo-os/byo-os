@@ -42,7 +42,7 @@ address never pairs or allows anything by itself.
 ## What is where
 
 `model.rs` makes structs of the objects, with limits. `events.rs` and `acts.rs` are what people do, `answers.rs` what the service says to that. `sheets.rs` and
-`steps.rs` are the sheets, `draw/` the pages, `features.rs` what others may do, `words.rs` the texts for states and errors. None of these names are shown
+`steps.rs` are the sheets, `begin.rs` the one that sets up an account, with everything that can be skipped, `draw/` the pages, `features.rs` what others may do, `words.rs` the texts for states and errors. None of these names are shown
 unless they went through `model::clean`. Passwords are a `Secret`, which is never in a log.
 
 Nothing here suggests to set up more. Without an account, only Settings and Devices show anything at all.

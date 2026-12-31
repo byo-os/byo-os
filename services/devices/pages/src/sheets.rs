@@ -9,12 +9,13 @@ use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
 
+use crate::begin::{self, Begin, Provider, Step};
 use crate::model::{Device, Invite, Person, State};
 use crate::tasks::{Outcome, Task};
 use crate::{Pages, family, words};
 
-const NOTE: &str = "text-sm text-fg-muted w-full";
-const TEXT: &str = "text-sm text-fg w-full";
+pub(crate) const NOTE: &str = "text-sm text-fg-muted w-full";
+pub(crate) const TEXT: &str = "text-sm text-fg w-full";
 const WIDTH: u32 = 460;
 
 /// Connecting with a device of one's own, or with a person. They never mix.
@@ -40,6 +41,10 @@ pub struct Pair {
     pub is_long: bool,
     /// The camera looks for the code of the other device.
     pub is_scanning: bool,
+    /// One enters the code of the other device here, instead of showing the one of this device.
+    pub is_entering: bool,
+    /// Where to look for that, if this device has no account yet
+    pub server: String,
     /// The code of another device was entered, or one nearby was chosen.
     pub is_joining: bool,
     /// It got to where both sides have something to do.
@@ -81,6 +86,8 @@ impl Pair {
             since: 0,
             is_long: false,
             is_scanning: false,
+            is_entering: false,
+            server: String::new(),
             is_joining: false,
             was_met: false,
             is_pass: false,
@@ -123,22 +130,19 @@ impl Pair {
         }
     }
 
-    /// Whether this device shows a code. That of a child only enters one, as adults choose the group.
+    /// Whether this device shows a code
     pub fn has_code(&self) -> bool {
-        let is_of_child = self
-            .child
-            .as_ref()
-            .is_some_and(|(group, _)| group.is_empty());
-        !is_of_child && !self.is_link && !self.is_check
+        !self.is_entering && !self.is_link && !self.is_check
     }
 
-    /// Whether one can enter the code of another device. Adults only show theirs for a child.
+    /// Whether one can enter the code of another device
     pub fn has_field(&self) -> bool {
-        let is_for_child = self
-            .child
-            .as_ref()
-            .is_some_and(|(group, _)| !group.is_empty());
-        !is_for_child && !self.is_link && !self.is_check
+        self.is_entering && !self.is_link && !self.is_check
+    }
+
+    /// Both can be done on both sides, but not for a child, as adults choose the group.
+    pub fn can_turn(&self) -> bool {
+        self.child.is_none() && !self.is_link && !self.is_check
     }
 
     /// Whether someone can say here what the other device may do without a question, which is only for one's own
@@ -218,6 +222,8 @@ pub struct Found {
 
 #[derive(Debug, PartialEq)]
 pub enum Sheet {
+    /// Setting up an account
+    Begin(Begin),
     /// What others see, before connecting with the first person
     Name {
         name: String,
@@ -225,7 +231,9 @@ pub enum Sheet {
         is_busy: bool,
     },
     /// How to recover an account whose devices are lost
-    BackIn,
+    BackIn {
+        provider: Provider,
+    },
     /// The numbers for a trusted person, once they are there
     Digits {
         address: String,
@@ -237,6 +245,8 @@ pub enum Sheet {
     },
     /// Recover it with an address and a password
     SignIn {
+        /// The provider that was chosen, for those who only type what is before the `@`
+        host: String,
         address: String,
         password: Secret,
         error: String,
@@ -350,16 +360,16 @@ pub enum Sheet {
 }
 
 /// A button of a sheet: its name, label and variant, and whether it can be pressed
-type Button = (&'static str, &'static str, &'static str, bool);
+pub(crate) type Button = (&'static str, &'static str, &'static str, bool);
 
 /// What a sheet looks like now
-struct Look {
-    title: String,
-    parts: Vec<Part>,
+pub(crate) struct Look {
+    pub title: String,
+    pub parts: Vec<Part>,
     /// Alone at the left
-    left: Option<Button>,
+    pub left: Option<Button>,
     /// The last one is what Enter means.
-    right: Vec<Button>,
+    pub right: Vec<Button>,
 }
 
 /// What the sheet got last
@@ -399,6 +409,13 @@ impl Drawn {
         head.extend(symbol(app, sheet).map(sign));
         let class = "text-base font-semibold text-fg text-center w-full shrink-0 skin-sheet-title";
         head.push(text("dp-sheet-title", &look.title, class));
+        head.extend(match sheet {
+            Sheet::Begin(begin) if begin.step == Step::Account && !begin.is_new => {
+                Some(begin.provider.part(true))
+            }
+            Sheet::BackIn { provider } => Some(provider.part(false)),
+            _ => None,
+        });
         self.head.update("dp-sheet-head", head, page);
         self.parts.update("dp-sheet-main", look.parts, page);
         let people = match sheet {
@@ -462,24 +479,24 @@ fn buttons(left: Option<Button>, right: Vec<Button>) -> Vec<Part> {
 }
 
 /// A card with buttons that agree to something. No other program may press them.
-fn choices(id: &str, title: &str, people: Prop, rows: impl FnOnce(&mut Page)) -> Part {
+pub(crate) fn choices(id: &str, title: &str, people: Prop, rows: impl FnOnce(&mut Page)) -> Part {
     Part::new("form-group", id, |id, page| {
         form::card(id, title, page, rows);
         page.patch("form-group", id, &[people]);
     })
 }
 
-fn text(id: &str, content: &str, class: &str) -> Part {
+pub(crate) fn text(id: &str, content: &str, class: &str) -> Part {
     Part::new("text", id, |id, page| page.text(id, content, class))
 }
 
 /// What went wrong, if something did
-fn problem(error: &str) -> Option<Part> {
+pub(crate) fn problem(error: &str) -> Option<Part> {
     (!error.is_empty()).then(|| text("dp-sheet-error", error, "text-sm text-danger w-full"))
 }
 
 /// A field with its label. What is in it stays there, as the app never says anything else about it.
-fn field(name: &str, label: &str, placeholder: &str, is_long: bool) -> Part {
+pub(crate) fn field(name: &str, label: &str, placeholder: &str, is_long: bool) -> Part {
     field_with(name, label, placeholder, is_long, "")
 }
 
@@ -526,6 +543,7 @@ impl Sheet {
     /// What went wrong, and whether an answer is still missing, for those that wait for one
     pub fn status(&mut self) -> Option<(&mut String, &mut bool)> {
         match self {
+            Self::Begin(begin) => Some((&mut begin.error, &mut begin.is_busy)),
             Self::Name { error, is_busy, .. }
             | Self::Kit { error, is_busy, .. }
             | Self::Digits { error, is_busy, .. }
@@ -560,6 +578,7 @@ pub fn is_pass(text: &str) -> bool {
 /// Which field gets the focus when a step begins
 pub fn first_field(sheet: &Sheet, is_on_phone: bool) -> &'static str {
     match sheet {
+        Sheet::Begin(begin) => begin.first_field(),
         Sheet::Name { .. } | Sheet::Child(_) => "dp-in-name",
         Sheet::Kit {
             is_scanning: true, ..
@@ -599,7 +618,7 @@ fn sign(icon: &'static str) -> Part {
 fn symbol(app: &Pages, sheet: &Sheet) -> Option<&'static str> {
     Some(match sheet {
         Sheet::Name { .. } => PERSON,
-        Sheet::BackIn
+        Sheet::BackIn { .. }
         | Sheet::Digits { .. }
         | Sheet::SignIn { .. }
         | Sheet::Approve { .. }
@@ -623,13 +642,14 @@ fn symbol(app: &Pages, sheet: &Sheet) -> Option<&'static str> {
 pub const PERSON: &str = "sf:person.crop.circle fd:avatar-default";
 pub const PEOPLE: &str = "sf:person.2 fd:system-users";
 pub const DEVICES: &str = "sf:laptopcomputer.and.iphone fd:computer-laptop fd:computer";
-const RECOVERY: &str = "sf:key fd:dialog-password";
+pub const RECOVERY: &str = "sf:key fd:dialog-password";
 const HELP: &str = "sf:lifepreserver fd:help-browser";
 
-const CANCEL: Button = ("cancel", "Cancel", "", true);
+pub(crate) const CANCEL: Button = ("cancel", "Cancel", "", true);
 
 fn look(app: &Pages, sheet: &Sheet) -> Look {
     match sheet {
+        Sheet::Begin(begin) => begin::look(app, begin),
         Sheet::Name {
             name,
             error,
@@ -649,33 +669,24 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                 right: vec![CANCEL, ("next", "Continue", "primary", can)],
             }
         }
-        Sheet::BackIn => {
-            let own = Part::new("form-group", "dp-back-own", |id, page| {
-                form::card(id, "", page, |page| {
-                    let title = "If you still have one of your devices";
-                    form::row("dp-back-device", title, "", page, |page| {
-                        let props = [
-                            val("label", "Add Device…"),
-                            val("size", "sm"),
-                            val("variant", "primary"),
-                        ];
-                        page.put("button", "dp-sheet-back-device", &props);
-                    });
-                });
-            });
-            let ways = Part::new("form-group", "dp-back-ways", |id, page| {
-                form::card(id, "", page, |page| {
-                    for (name, label) in WAYS_BACK {
-                        form::row(&format!("dp-back-{name}"), label, "", page, |page| {
-                            let props = [val("label", "Choose…"), val("size", "sm")];
-                            page.put("button", &format!("dp-sheet-back-{name}"), &props);
-                        });
-                    }
-                });
-            });
+        Sheet::BackIn { provider } => {
+            let people = || flag("only-people");
+            let mut parts: Vec<_> = provider.field().into_iter().collect();
+            parts.push(choices("dp-back-own", "", people(), |page| {
+                let (label, note) = ("Another Device", "Enter a code that it shows");
+                begin::way("dp-sheet-back-device", DEVICES, label, note, page);
+                let note = "Then confirm on a device or by email";
+                begin::way("dp-sheet-back-password", RECOVERY, "Password", note, page);
+            }));
+            let title = "If you’ve lost all of your devices";
+            parts.push(choices("dp-back-ways", title, people(), |page| {
+                for (name, icon, label, note) in WAYS_BACK {
+                    begin::way(&format!("dp-sheet-back-{name}"), icon, label, note, page);
+                }
+            }));
             Look {
-                title: "Recover Account".to_owned(),
-                parts: vec![own, ways],
+                title: "Sign In".to_owned(),
+                parts,
                 left: None,
                 right: vec![CANCEL],
             }
@@ -695,6 +706,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             password,
             error,
             is_busy,
+            ..
         } => {
             let mut parts = vec![
                 field(
@@ -723,12 +735,11 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
         } => {
             let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
             let has_digits = !digits.is_empty();
-            let what =
-                "On a device that you use already, open Devices, and choose this one below Nearby.";
+            let what = "Turn on one of your other devices. It asks you to confirm.";
             let mut parts = vec![text("dp-sheet-note", what, TEXT)];
             match has_digits {
                 true => {
-                    let same = "Only agree if both devices show the same numbers:";
+                    let same = "Only confirm if both show the same numbers:";
                     parts.push(text("dp-approve-same", same, TEXT));
                     parts.push(text("dp-approve-digits", &words::digits(digits), class));
                 }
@@ -744,14 +755,9 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                 right.push(("yes", "Numbers Match", "primary", !is_confirmed));
             }
             Look {
-                title: "Approve This on Another Device".to_owned(),
+                title: "Confirm on Another Device".to_owned(),
                 parts,
-                left: Some((
-                    "no-devices",
-                    "I Don’t Have My Other Devices",
-                    "ghost",
-                    !is_busy,
-                )),
+                left: Some(("no-devices", "I’ve Lost Them…", "ghost", !is_busy)),
                 right,
             }
         }
@@ -871,7 +877,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
         } => look_of_confirm(app, device, allow, error, *is_busy),
         Sheet::Member(joining) => look_of_member(app, joining),
         Sheet::Child(naming) => {
-            let note = "The name that your family sees. Have the child’s device in front of you.";
+            let note = "Have the child’s device in front of you.";
             let mut parts = vec![
                 text("dp-sheet-note", note, TEXT),
                 field("name", "Name of the child", "Ben", false),
@@ -1040,10 +1046,19 @@ pub const GUESS: &str = "Whoever runs the server could try to guess the password
 
 pub const WHY_WAIT: &str = "Your other devices are told, and can refuse this until then.";
 
-const WAYS_BACK: [(&str, &str); 3] = [
-    ("person", "Trusted person"),
-    ("password", "Email and password"),
-    ("kit", "Recovery Kit"),
+const WAYS_BACK: [(&str, &str, &str, &str); 2] = [
+    (
+        "kit",
+        "sf:doc.text fd:text-x-generic",
+        "Recovery Kit",
+        "The page or file that you’ve kept",
+    ),
+    (
+        "person",
+        PERSON,
+        "Trusted Person",
+        "They confirm that it’s you",
+    ),
 ];
 
 /// What someone tells a trusted person
@@ -1597,24 +1612,40 @@ fn without_asking(name: &str, allow: &[&'static str]) -> Part {
 
 /// Where to go on the other device, so that it has the same sheet
 fn hint(pair: &Pair) -> &'static str {
-    match (&pair.child, pair.is_for_person, pair.is_new) {
+    match (&pair.child, pair.is_for_person, pair.is_entering) {
         (Some(_), _, false) => {
-            "On your child’s device, go to Settings > Set Up Account, and choose Add Device and For a Child. \
-             Then enter this code there."
+            "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
         }
         (Some(_), ..) => {
-            "An adult of your family opens Settings, chooses Family and Add Member…, and gets a code for this device."
+            "On your own device, add a child in Settings > Family. Then enter the code that you get."
         }
-        (None, true, _) => {
-            "The other person opens Devices, and chooses Add Person. Enter or scan the code of one device on the other. Only give it to them."
+        (None, true, false) => {
+            "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+        }
+        (None, true, true) => "Enter the code or the address of the other person.",
+        (None, false, false) => {
+            "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
         }
         (None, false, true) => {
-            "On your other device, open Devices and choose Add Device. Then enter or scan the code of one device on the other."
+            "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
         }
-        (None, false, false) => {
-            "On the other device, go to Settings > Set Up Account, and choose Add Device. Then enter or scan the code of one device \
-             on the other. Never use a code that someone has sent you."
+    }
+}
+
+/// How both get to each other, if that isn't possible from everywhere
+fn reach(app: &Pages, pair: &Pair) -> Option<&'static str> {
+    let own = app.model.account.as_ref().filter(|_| app.model.is_ready());
+    let host = match own {
+        Some(account) => &*account.server,
+        None => &*pair.server,
+    };
+    match host {
+        _ if pair.child.is_some() => Some("Both devices have to be in the same network."),
+        "" => Some("Both devices have to be in the same network."),
+        _ if pair.is_for_person => {
+            Some("With different providers, both devices have to be in the same network.")
         }
+        _ => None,
     }
 }
 
@@ -1625,7 +1656,8 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         _ if pair.is_pass => "Guest Pass",
         _ if pair.child.is_some() => "Set Up a Child’s Device",
         true => "Add Person",
-        false => "Add Device",
+        false if app.model.is_ready() => "Add Device",
+        false => "Sign In",
     };
     let look = |parts, right| Look {
         title: title.to_owned(),
@@ -1667,13 +1699,17 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         return scan(title, pair);
     }
     let mut parts = vec![text("dp-sheet-note", hint(pair), TEXT)];
+    parts.extend(reach(app, pair).map(|note| text("dp-pair-reach", note, NOTE)));
     let is_waiting = pair.is_joining;
     if pair.has_code() && !is_waiting {
         parts.extend(code(app, invite));
     }
     let has_field = pair.has_field();
     if has_field {
-        let label = "Code from the other device";
+        let label = match pair.is_for_person {
+            true => "Their code or address",
+            false => "Code from the other device",
+        };
         parts.push(field("code", label, "742163-guitar-orbit", false));
         if app.has_camera.load(Ordering::Relaxed) {
             parts.push(scan_button(is_waiting));
@@ -1698,10 +1734,9 @@ fn look_of_pair(app: &Pages, pair: &Pair) -> Look {
         Some(invite) if !invite.text.is_empty() && !is_waiting => {
             Some(("copy", "Copy as Text", "", true))
         }
-        _ if pair.is_new && pair.child.is_none() && !pair.is_for_person => {
-            Some(("for-child", "For a Child…", "ghost", !is_waiting))
-        }
-        _ => None,
+        _ if !pair.can_turn() => None,
+        _ if pair.is_entering => Some(("show", "Show a Code Instead", "ghost", true)),
+        _ => Some(("enter", "Enter Code…", "", true)),
     };
     Look {
         left,
@@ -1876,7 +1911,7 @@ fn joining(invite: &Invite, pair: &Pair) -> Agreement {
     Agreement {
         question: format!("Add this device to “{name}”?"),
         notes: vec![
-            "Only continue if that is you. Your other devices can then use its clipboard, send files to it, and remove it."
+            "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
                 .to_owned(),
         ],
         no: "Cancel",
@@ -2067,7 +2102,7 @@ fn adding(invite: &Invite, pair: &Pair) -> Agreement {
         ),
         false => (
             format!("Add “{name}” to your devices?"),
-            "Only add a device that is yours, and in front of you. It gets your messages, clipboard and shared settings.",
+            "Only add a device that is yours, and in front of you.",
             "Don’t Add",
             "Add Device",
         ),

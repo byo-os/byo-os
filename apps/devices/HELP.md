@@ -5,11 +5,13 @@ See your computers and phones, open what is on them, and decide what they may do
 
 ## Add a device
 
-1. On both devices, open Devices, and press *Add Device…*.
-2. Choose the other one if it is shown, or enter its code. If there is a camera, you can also press *Scan Code…*.
-3. Compare the numbers on both.
+You need an [account](byo-settings:account) first.
 
-Below the numbers, choose what the other device can do here without asking. Nothing is selected at first, so you’re asked each time.
+1. Press *Add Device…*. You see a code, and devices that are nearby.
+2. On the other device, open Settings, select *Set Up Account*, press *Sign In…*, choose *Another Device*, and enter the code. If there is a camera, you can also press *Scan Code…*.
+3. Confirm on both.
+
+Then choose what the other device can do here without asking. Nothing is selected at first, so you’re asked each time.
 
 Only do this with a device that you have in front of you. If someone asks you to enter or send a code, don’t.
 

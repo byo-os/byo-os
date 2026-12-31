@@ -1254,7 +1254,10 @@ fn without_an_account() {
     let out = t.send("!activate 2 to-account");
     has(&out, "Use Your Devices Together");
     has(&out, "#observe");
-    has(&t.send("!press 0 dp-go-add-device"), "+app-window dp-sheet");
+    has(
+        &t.send("!press 0 dp-go-cloud-account"),
+        "+app-window dp-sheet",
+    );
 }
 
 #[test]

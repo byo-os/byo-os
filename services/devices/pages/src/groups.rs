@@ -14,6 +14,22 @@ impl Pages {
         self.open_sheet(Sheet::Member(joining), seat);
     }
 
+    /// As what they should get into it is known already.
+    pub(crate) fn choose_role_first(&mut self, role: &str) {
+        let is_possible =
+            |s: &Self, group: &str| sheets::roles_for(s, group).iter().any(|r| r.name == role);
+        let group = match &self.sheet {
+            Some(Sheet::Member(joining)) => joining.group.clone(),
+            _ => return,
+        };
+        if is_possible(self, &group)
+            && let Some(Sheet::Member(joining)) = &mut self.sheet
+        {
+            role.clone_into(&mut joining.role);
+        }
+        self.draw();
+    }
+
     /// Someone was chosen for a group, or should be connected with first.
     pub(crate) fn choose_member(&mut self, seat: &str) {
         let Some(Sheet::Member(joining)) = &mut self.sheet else {

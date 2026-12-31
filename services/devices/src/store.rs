@@ -8,7 +8,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 use byo_kit::{files, folders};
-use byo_link::account::Log;
+use byo_link::account::{Log, is_relay};
 use byo_link::confirm::Confirmed;
 use byo_link::elevation::Journal;
 use byo_link::grants::{Feature, Grants, Memory};
@@ -43,7 +43,7 @@ pub struct Found {
 impl Found {
     /// Another device has said this.
     pub fn checked(mut self) -> Self {
-        let is_fine = |relay: &String| relay.len() <= 300 && relay.starts_with("https://");
+        let is_fine = |relay: &String| relay.len() <= 300 && is_relay(relay);
         self.relay = self.relay.filter(is_fine);
         self.server = self
             .server

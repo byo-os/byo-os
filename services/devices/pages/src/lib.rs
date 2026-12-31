@@ -7,6 +7,7 @@
 mod actions;
 mod acts;
 mod answers;
+mod begin;
 mod draw;
 mod events;
 mod family;
@@ -54,6 +55,7 @@ pub use draw::link;
 pub use place::{Home, Place};
 pub use sheets::name_of;
 
+use begin::Begin;
 use features::{Allow, Feature, Grants};
 use model::Model;
 use pairing::short_code;
@@ -78,6 +80,11 @@ const SOON: i64 = 5;
 
 /// What was asked for
 enum Asked {
+    /// Whether there is a provider at an address
+    Provider,
+    /// The first account, while setting it up, and then its provider
+    Begun,
+    InCloud,
     Created,
     /// The recovery kit, to be printed, or else saved
     Kit {
@@ -237,6 +244,8 @@ pub struct Pages {
     /// For how many hours a new choice counts, or 0 for always
     hours: i64,
     sheet: Option<Sheet>,
+    /// Setting up an account, while there is another sheet for a part of it
+    begun: Option<Begin>,
     /// Counts sheets and pairings, see [`Pair::turn`]
     turn: u64,
     /// The devices and people from before the pairing, to find the new one
@@ -316,6 +325,7 @@ impl Pages {
             selected: Vec::new(),
             hours: 0,
             sheet: None,
+            begun: None,
             turn: 0,
             before: Vec::new(),
             expected: None,
@@ -376,6 +386,7 @@ impl Pages {
         self.sending = None;
         self.expected = None;
         self.end_question();
+        self.begun = None;
         self.close_sheet();
         self.is_open = false;
         self.drawn = sheets::Drawn::default();

@@ -10,7 +10,7 @@ use byo_kit::qr;
 /// Nothing in here has letters that a page can't show.
 const NOTES: [&str; 4] = [
     "With this page, you can recover your BYO/OS account if you lose all of your devices.",
-    "On a new device, open Settings, and choose \"Set Up Account\" and \"Recover Account\".",
+    "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\".",
     "Anyone who has this page can use your account. Keep it in a safe place, never",
     "enter what is on it on a website, and never tell it to anyone.",
 ];

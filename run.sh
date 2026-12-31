@@ -40,12 +40,16 @@ export PATH XDG_DATA_DIRS BYO_ASSETS
 # another way if they are alone.
 if [ -z "${BYO_CONFIG:-}" ]; then
   BYO_CONFIG=$bin/system.toml
-  sed 's/"cargo run -p \(byo-[a-z-]*\)"/"\1"/' system/orchestrator/config/system.toml >"$BYO_CONFIG"
+  # In one step, as another desktop can start at the same time.
+  sed -E -e 's/"cargo run -p (byo-[a-z-]+)/"\1/' -e 's/"byo-[a-z-]+ --bin (byo-[a-z-]+)/"\1/' \
+    -e 's/^(command = "byo-[a-z-]+) --( |")/\1\2/' system/orchestrator/config/system.toml >"$BYO_CONFIG.$$"
+  mv "$BYO_CONFIG.$$" "$BYO_CONFIG"
   export BYO_CONFIG
 fi
 phone=$phone$turns
 if [ -n "$phone" ]; then
-  sed 's/"byo-compositor"/"byo-compositor '"$phone"'"/' "$BYO_CONFIG" >"$bin/phone.toml"
+  sed 's/"byo-compositor"/"byo-compositor '"$phone"'"/' "$BYO_CONFIG" >"$bin/phone.toml.$$"
+  mv "$bin/phone.toml.$$" "$bin/phone.toml"
   BYO_CONFIG=$bin/phone.toml
 fi
 exec "$bin/byo-orchestrator" "$@"

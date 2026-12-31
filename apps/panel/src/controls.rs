@@ -287,7 +287,7 @@ pub fn button(
         icons.push("sf:sun.max.fill fd:display-brightness");
     }
     if controls.is_quiet {
-        icons.push("sf:moon.fill fd:notifications-disabled");
+        icons.push("sf:bell.slash.fill fd:notifications-disabled");
     }
     if icons.is_empty() {
         // All that it could show is hidden, but one still needs what it opens.
@@ -383,7 +383,7 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         let icon = "fd:bluetooth sf:wave.3.right";
         radios += &switch("ctl-bluetooth", icon, "Bluetooth", &note, is_on, look);
     }
-    let icon = "sf:moon.fill fd:notifications-disabled";
+    let icon = "sf:bell.slash.fill fd:notifications-disabled";
     let is_quiet = controls.is_quiet;
     radios += &switch("ctl-quiet", icon, "Do Not Disturb", "", is_quiet, look);
     groups.push(radios);

@@ -3,6 +3,7 @@
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 
+use byo_link::account::{TRIAL, TRIAL_HOST};
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
@@ -155,6 +156,18 @@ impl Settings {
         Ok(new)
     }
 
+    /// A server for trying things out on this computer. Everyone on it can have accounts, and nobody else can reach it.
+    pub fn trial(folder: PathBuf) -> Self {
+        let http = TRIAL.trim_start_matches("http://");
+        let text = format!(
+            "host = \"localhost\"\nhttp = \"{http}\"\nudp = \"127.0.0.1:0\"\naccounts = \"open\""
+        );
+        let mut new = Self::parse(&text).expect("it can be read");
+        (new.host, new.domain) = (http.to_owned(), TRIAL_HOST.to_owned());
+        (new.folder, new.is_plain) = (folder, true);
+        new
+    }
+
     pub fn read(path: &Path) -> Result<Self, String> {
         let text = std::fs::read_to_string(path);
         let text = text.map_err(|e| format!("{} can’t be read: {e}.", path.display()))?;
@@ -180,6 +193,13 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn trial() {
+        let trial = Settings::trial("/x".into());
+        assert_eq!((&*trial.url(), trial.domain()), (TRIAL, TRIAL_HOST));
+        assert!(trial.http.ip().is_loopback() && trial.udp.ip().is_loopback());
+    }
 
     #[test]
     fn what_is_needed() {
