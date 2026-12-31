@@ -152,10 +152,34 @@ impl Daemon {
         };
         let old = window.usage;
         change(&mut window.usage);
-        match window.usage == old {
-            true => Ok(()),
-            false => Emitter::new(&mut self.out).frame(|em| window.draw_controls(em)),
+        if window.usage == old {
+            return Ok(());
         }
+        Emitter::new(&mut self.out).frame(|em| window.draw_controls(em))?;
+        self.listen_for_alt()
+    }
+
+    /// Only the window with the keyboard hears of Alt, whichever has the buttons that someone is at. Nobody needs to know of each key that is
+    /// released otherwise.
+    fn listen_for_alt(&mut self) -> io::Result<()> {
+        let is_at = self.windows.values().any(|w| w.usage.is_open);
+        for window in self.windows.values_mut() {
+            let hears = is_at && window.active && window.phone.is_none();
+            if std::mem::replace(&mut window.hears_release, hears) != hears {
+                let events = [Prop::val("events", window.events())];
+                let root = format!("{}-root", window.prefix);
+                Emitter::new(&mut self.out).frame(|em| em.patch("view", &root, &events))?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Someone has pressed or released Alt.
+    pub(super) fn hold_alt(&mut self, has_alt: bool) -> io::Result<()> {
+        let open = self.windows.iter().filter(|(_, w)| w.usage.is_open);
+        let open: Vec<String> = open.map(|(id, _)| id.clone()).collect();
+        open.iter()
+            .try_for_each(|id| self.use_controls(id, |u| u.has_alt = has_alt))
     }
 
     /// Someone has pressed one of the buttons. With `has_alt`, the one for the size does something else.
@@ -222,7 +246,8 @@ impl Daemon {
             }
             (EventKind::PointerEnter, "buttons" | "buttons2") => {
                 self.keeps_buttons(id, true);
-                self.use_controls(id, |u| u.is_open = true)?
+                let has_alt = flag(props, "mod-alt");
+                self.use_controls(id, |u| (u.is_open, u.has_alt) = (true, has_alt))?
             }
             (EventKind::PointerLeave, "buttons" | "buttons2") => {
                 // Their menu is about them, so they stay with it.
@@ -236,7 +261,10 @@ impl Daemon {
             (EventKind::PointerEnter, "fullbar") => self.use_full_bar(Some(id)),
             (EventKind::PointerLeave, "fullbar") => self.use_full_bar(None),
             (EventKind::PointerEnter, _) if action.is_some() => {
-                self.use_controls(id, |u| (u.at, u.is_down) = (action, false))?;
+                let has_alt = flag(props, "mod-alt");
+                self.use_controls(id, |u| {
+                    (u.at, u.is_down, u.has_alt) = (action, false, has_alt)
+                })?;
             }
             (EventKind::PointerLeave, _) if action.is_some() => self.use_controls(id, |u| {
                 if u.at == action {

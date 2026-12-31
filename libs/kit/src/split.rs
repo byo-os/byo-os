@@ -86,7 +86,9 @@ fn draw<I>(
     });
 }
 
-fn side_class(panes: Panes) -> &'static str {
+/// What the sidebar looks like, for apps that make their `navigation-view` themselves. The view that fills it has this class,
+/// which has to be patched if the panes change.
+pub fn side_class(panes: Panes) -> &'static str {
     match panes {
         Panes::Both => "w-full h-full flex-col bg-raised rounded-l-concentric",
         _ => "w-full h-full flex-col bg-raised rounded-concentric",

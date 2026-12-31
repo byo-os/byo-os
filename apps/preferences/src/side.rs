@@ -18,6 +18,7 @@ pub fn draw_field(page: &mut Page) {
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
+                val("variant", "bubble"),
                 val("class", "w-full"),
             ];
             page.put("text-field", "find", &props);

@@ -1412,6 +1412,18 @@ fn a_narrow_window() {
     );
 }
 
+/// It looks like that of all other apps, also if it is alone.
+#[test]
+fn the_look_of_the_sidebar() {
+    let mut t = Test::with_settings();
+    let out = t.send("!resize 0 body width=400 height=600");
+    let alone = split::side_class(split::Panes::Sidebar);
+    has(&out, &format!("@view side-all class=\"{alone}\""));
+    let out = t.send("!resize 1 body width=800 height=600");
+    let both = split::side_class(split::Panes::Both);
+    has(&out, &format!("@view side-all class=\"{both}\""));
+}
+
 #[test]
 fn tabs_on_a_phone() {
     let mut t = Test::with_settings();

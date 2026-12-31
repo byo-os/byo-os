@@ -304,7 +304,7 @@ impl App {
                 ];
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
-                        page.view("side-all", "w-full h-full flex-col", |page| {
+                        page.view("side-all", split::side_class(Panes::Both), |page| {
                             split::phone_bar(page, name, "Settings");
                             side::draw_field(page);
                             side::draw_list(page);
@@ -475,7 +475,10 @@ impl App {
         let title = self.title_of(&place);
         let nav = [val("title", &*title), val("toolbar", "bar-top")];
         page.patch("navigation-view", "nav", &nav);
-        split::show_in(&mut page, "nav", self.panes());
+        let panes = self.panes();
+        split::show_in(&mut page, "nav", panes);
+        let side_class = split::side_class(panes);
+        page.patch("view", "side-all", &[val("class", side_class)]);
         self.draw_steps(&place, &title, &mut page);
         // On a phone, the list is all that one sees then, and a tap opens the same page again.
         let is_only_list = device::is_phone(WINDOW) && !self.is_in_page && self.query.is_empty();

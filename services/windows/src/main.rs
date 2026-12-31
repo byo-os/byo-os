@@ -1617,6 +1617,13 @@ impl Daemon {
                 }
                 Ok(handled)
             }
+            (EventKind::KeyDown | EventKind::KeyUp, "root")
+                if prop(props, "key") == Some("Alt") =>
+            {
+                // Whoever has the keyboard gets it, too.
+                self.hold_alt(*kind == EventKind::KeyDown)?;
+                Ok(false)
+            }
             (EventKind::KeyDown, "root") => self.key(&id, seat, props),
             _ => Ok(false),
         }

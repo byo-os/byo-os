@@ -2,8 +2,8 @@
 //!
 //! The buttons are three dots, until someone points at them. Then they grow into a cross, a
 //! triangle and a circle on a tray: bad, elsewhere and good, in the colors of our logo. The
-//! triangle points to where a window goes, which is the dock. The circle is two arrows if that button is for the full screen. Only windows in the full screen have the
-//! bar at the bottom, see `swipe.rs`.
+//! triangle points to where a window goes, which is the dock. The circle has a dot in it while someone holds Alt, as that button does the
+//! opposite then. Only windows in the full screen have the bar at the bottom, see `swipe.rs`.
 
 use std::io::{self, Write};
 
@@ -634,6 +634,8 @@ pub struct Use {
     pub skips_click: bool,
     /// The button that the pointer is at is pressed.
     pub is_down: bool,
+    /// Someone holds Alt, so the button for the size does the opposite.
+    pub has_alt: bool,
     /// Someone has clicked where the content does nothing with it.
     pub was_clicked: bool,
     /// Another window was active when something in this one was pressed.
@@ -1162,10 +1164,10 @@ impl Window {
                 "minimize" => self.look.dock.angle(),
                 _ => 0,
             };
-            // What the one for the size does now
+            // In the full screen, it always leaves that.
+            let is_other = self.usage.has_alt && is_open && self.mode != Mode::Fullscreen;
             let sign = match action {
-                "maximize" if self.mode == Mode::Fullscreen => "leave-full",
-                "maximize" if self.size_button() == Zoom::Full => "full",
+                "maximize" if is_other => "maximize-other",
                 _ => action,
             };
             let (turn, small, spring) = entrance(action);
@@ -1236,7 +1238,7 @@ impl Window {
     }
 }
 
-/// The parts of a shape that is 12 by 12 pixels. `full` and `leave-full` are what `maximize` can be as well.
+/// The parts of a shape that is 12 by 12 pixels. `maximize-other` is `maximize` while someone holds Alt.
 fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
     let fades = "transition-colors duration-150";
     let (fill, border) = (color.class("bg", opacity), color.class("border", opacity));
@@ -1284,29 +1286,17 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
             let ring = format!(
                 "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 {border} {fades}"
             );
-            // Two arrows, away from each other or towards each other: how far their tips are from the middle, the
-            // middle of their shafts, and that of the lines at the tips
-            let (tip, shaft, head) = match action {
-                "leave-full" => (2.0, 3.8, 4.0),
-                _ => (5.0, 3.3, 3.0),
+            // It gets a dot while the button does the opposite.
+            let size = if action == "maximize-other" {
+                "scale-100"
+            } else {
+                "scale-0"
             };
-            let arrows = [
-                line("b", 6.5, (shaft, -shaft), -45),
-                line("c", 6.0, (head, -tip), 0),
-                line("d", 6.0, (tip, -head), 90),
-                line("e", 6.5, (-shaft, shaft), -45),
-                line("f", 6.0, (-head, tip), 0),
-                line("g", 6.0, (-tip, head), 90),
-            ];
-            // It can become another one, so all lines are always there.
-            let has_arrows = action != "maximize";
-            let shown = |(id, props): (String, Vec<Prop>), is_shown: bool| match is_shown {
-                true => (id, props),
-                false => class(&id, "hidden"),
-            };
-            let arrows = arrows.into_iter().map(|line| shown(line, has_arrows));
-            let ring = shown(class("a", &ring), !has_arrows);
-            std::iter::once(ring).chain(arrows).collect()
+            let dot = format!(
+                "absolute left-[3.5px] top-[3.5px] w-[5px] h-[5px] rounded-full {fill} {size} \
+                 transition-all duration-150 ease-out"
+            );
+            vec![class("a", &ring), class("b", &dot)]
         }
     }
 }
