@@ -37,7 +37,13 @@ impl Test {
         );
         let (out, take) = test_out();
         let (sender, inputs) = mpsc::channel();
-        let mut share = Share::new(out, sender, vec![targets], folder.join("data"));
+        let mut share = Share::new(
+            out,
+            "share".into(),
+            sender,
+            vec![targets],
+            folder.join("data"),
+        );
         share.cache = folder.join("cache");
         share.calm = Duration::ZERO;
         share.start();
