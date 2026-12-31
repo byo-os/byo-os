@@ -51,6 +51,13 @@ impl<T> TrackedUnboundedReceiver<T> {
         Some(val)
     }
 
+    /// The same for a thread of its own
+    pub fn blocking_recv(&mut self) -> Option<T> {
+        let val = self.rx.blocking_recv()?;
+        self.counter.dec();
+        Some(val)
+    }
+
     /// Non-blocking receive, decrementing the queue counter on success.
     pub fn try_recv(&mut self) -> Result<T, mpsc::error::TryRecvError> {
         let val = self.rx.try_recv()?;

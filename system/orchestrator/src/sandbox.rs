@@ -18,6 +18,7 @@ use mac as system;
 use none as system;
 
 /// Variables that say where others are who could do something for a program
+#[cfg(not(target_os = "wasi"))]
 const WAYS_OUT: [&str; 6] = [
     "BYO_SOCKET",
     "DBUS_SESSION_BUS_ADDRESS",
@@ -63,6 +64,7 @@ impl Report {
         }
     }
 
+    #[cfg(unix)]
     fn note(&mut self, what: &'static str, is_kept: bool) {
         match is_kept {
             true => self.keeps.push(what),
@@ -169,6 +171,7 @@ pub struct Sandbox {
     /// What comes before its arguments
     pub arguments: Vec<String>,
     pub report: Report,
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     ready: system::Ready,
 }
 
@@ -179,6 +182,7 @@ impl Sandbox {
     }
 
     /// Have a command run in it. This has to come after its variables.
+    #[cfg(not(target_os = "wasi"))]
     pub fn apply(&self, command: &mut tokio::process::Command) {
         for name in WAYS_OUT {
             command.env_remove(name);
@@ -551,6 +555,7 @@ mod linux {
     }
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, command: &mut tokio::process::Command) {
             let inner = Arc::clone(&self.0);
             // SAFETY: It only makes system calls, with what is in memory already.
@@ -729,6 +734,7 @@ mod mac {
     pub struct Ready;
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, _command: &mut tokio::process::Command) {}
     }
 
@@ -837,6 +843,7 @@ mod none {
     pub struct Ready;
 
     impl Ready {
+        #[cfg(not(target_os = "wasi"))]
         pub fn apply(&self, _command: &mut tokio::process::Command) {}
     }
 

@@ -229,6 +229,7 @@ pub struct Supervisor {
     door: Option<(Door, Profiles)>,
     /// Those that came through it, and how many there were
     attached: Vec<(ProcessId, String)>,
+    #[cfg_attr(not(unix), allow(dead_code))]
     guests: u32,
     /// Those that have to be gone by then
     leaving: Vec<(ProcessId, Instant)>,

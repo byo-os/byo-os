@@ -7,13 +7,13 @@ devices = "ime,keyboard,pointer,seat,screen-edge"
 typing = "keydown,keyup,textinput,composition"
 pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pinch,drag*,drop"
 # What ends up on the screen, or in a field
-shown = "view,text,layer,window,tty,buffer,text-field,G"
+shown = "view,text,layer,window,tty,buffer,text-field,text-edit,native,native-window,G"
 # What the computer has. Networks say where someone is.
 hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight,network-system,system-clock,system-language,print-system,printer,print-job,user-account,storage,host-settings"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "share,alert,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner"
+controls = "share,alert,dialog,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner,text-edit,native,native-window"
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
@@ -37,6 +37,8 @@ rules = [
   "deny  observe app-icon",
   # They change how everything looks, also what asks for permissions and passwords.
   "deny  make    skin,palette,desktop-theme,display-settings,screen-settings",
+  # Daemons stop drawing what is in there, as a compositor on another platform does it, see platforms/PLATFORMS.md.
+  "deny  make    native-widgets",
   # Whoever turns the screen of a phone turns all that is on it. Apps say what they want in their windows.
   "deny  make    orientation-sensor,screen-orientation",
   "deny  ask     screen-settings?turn",
@@ -50,6 +52,8 @@ rules = [
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
   "deny  event   @controls!*",
+  # It is for the view of a `navigation-view`. Only whoever has an address for an app takes people to another place in it.
+  "deny  event   view!navigate",
   # What someone has chosen in the standard Edit menu. An app could paste for them otherwise, also into a
   # field of its own, and read there what they have copied.
   "deny  event   app-actions!*",
@@ -620,7 +624,7 @@ rules = [
   "deny  end     *",
   "deny  set     *",
   "allow make    view,text,layer,window,tty,state,app,app-window,document-title,app-actions,command,commands",
-  "allow make    menu,menu-*,popup,alert,icon,text-field,button,button-group,checkbox,slider,scrollbar,scroll-view",
+  "allow make    menu,menu-*,popup,alert,dialog,icon,text-field,button,button-group,checkbox,slider,scrollbar,scroll-view",
   "allow make    list-view,grid-view,list-item,source-list,source-item,select,switch,radio-group,segmented,tabs,stepper",
   "allow make    progress-bar,tab-view,tab,form-group,form-row,navigation-view,toolbar,toolbar-*",
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",

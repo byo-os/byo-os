@@ -116,6 +116,10 @@ The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.
 
+`deny make native-widgets` is for everyone but the compositor. With that object, daemons [stop drawing controls](../../platforms/WIDGETS.md), and leave it
+to the platform, so nobody would see any if there are none. Only the compositor says what someone does with one: `native`, `native-window` and `text-edit` are in `@controls`, and in
+`@shown`, as one can read there what others show. Only it can say `!navigate`, too, which takes people to [another place](../../platforms/ROUTES.md) in an app.
+
 ### Floating panels
 
 Everyone may make a [`floating-panel`](../../services/windows/WINDOWS.md#floating-panels), but `byo-windows` only shows those of apps in front of

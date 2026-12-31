@@ -789,10 +789,19 @@ mod tests {
             (Make, "ime", "", "input"),
             (Make, "skin", "", "compositor"),
             (Make, "palette", "", "compositor"),
+            (Make, "native-widgets", "", "compositor"),
             (Claim, "org.x.Map", "", "app"),
             (Claim, "text-field", "", "compositor"),
             (Observe, "application", "", "app"),
             (Observe, "tty", "", "screen"),
+            (Observe, "native", "", "screen"),
+            (Event, "native", "press", "compositor"),
+            (Observe, "native-window", "", "screen"),
+            (Event, "native-window", "resize", "compositor"),
+            (Observe, "text-edit", "", "screen"),
+            (Event, "text-edit", "input", "compositor"),
+            (Event, "view", "navigate", "compositor"),
+            (Event, "navigation-view", "navigate", "compositor"),
             (Tap, "view", "scroll", "screen"),
             (Tap, "view", "keydown", "compositor"),
             (Event, "tray-item", "activate", "app"),
@@ -877,6 +886,30 @@ mod tests {
                 let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
                 let access = firewall.access(name, &rules, &Profiles::None).unwrap();
                 assert!(may(&access), "{name}");
+            }
+        }
+    }
+
+    #[test]
+    fn windows_can_be_those_of_the_platform() {
+        let firewall = firewall("");
+        let ours = include_str!("../config/system.toml");
+        let boot = include_str!("../../boot/system.toml");
+        for config in [ours, boot] {
+            let config: toml::Table = toml::from_str(config).unwrap();
+            let mut all = config["process"].as_array().unwrap().iter();
+            let windows = all.find(|p| p["name"].as_str() == Some("windows"));
+            let rules = windows.unwrap()["rules"].as_array().unwrap().iter();
+            let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
+            let access = firewall.access("windows", &rules, &Profiles::None).unwrap();
+            for (action, what, part) in [
+                // What it asks of them isn’t checked, as they are its own.
+                (Action::Make, "native-window", ""),
+                (Action::Observe, "native-widgets", ""),
+                (Action::Observe, "screen", ""),
+            ] {
+                let may = access.may("windows", action, what, part, "windows");
+                assert!(may, "{action:?} {what} {part}");
             }
         }
     }
