@@ -195,6 +195,12 @@ pub fn switch(id: &str, is_on: bool, page: &mut Page) {
     page.put("switch", id, &props);
 }
 
+/// Gray out a [`row`] and its control, which has this type and ID, as something else makes it useless for now.
+pub fn gray_out(row: &str, (kind, id): (&str, &str), page: &mut Page) {
+    page.patch("form-row", &format!("{row}-row"), &[flag("disabled")]);
+    page.patch(kind, id, &[flag("disabled")]);
+}
+
 /// A menu. `options` has a `value=label` in each line, and `width` classes for how wide it is.
 pub fn select_as_wide(id: &str, options: &str, value: &str, width: &str, page: &mut Page) {
     let props = [

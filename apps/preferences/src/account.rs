@@ -10,7 +10,7 @@ use byo_kit::page::{Page, Part};
 use byo_kit::props::get;
 
 use crate::pages::{self, Place};
-use crate::parts::{card, row, select_as_wide, switch};
+use crate::parts::{card, gray_out, row, select_as_wide, switch};
 use crate::settings::Settings;
 use crate::{Domain, WINDOW, privacy};
 
@@ -321,11 +321,16 @@ impl Account {
 
     /// “Shared Between My Devices”
     pub fn draw_together(&self, settings: &Settings, page: &mut Page) {
+        let is_paused = self.pages.is_paused();
         let toggle = |key: &str, label: &str, note: &str, page: &mut Page| {
             let name = format!("together-{key}");
-            row(&format!("{name}-r"), label, note, page, |page| {
-                switch(&format!("opt-{name}"), settings.is(&name), page);
+            let (row_id, id) = (format!("{name}-r"), format!("opt-{name}"));
+            row(&row_id, label, note, page, |page| {
+                switch(&id, settings.is(&name), page);
             });
+            if is_paused {
+                gray_out(&row_id, ("switch", &id), page);
+            }
         };
         card("all-sharing", "", page, |page| self.pages.pause_row(page));
         card("together", "", page, |page| {
@@ -390,6 +395,9 @@ impl Account {
                     );
                 },
             );
+            if self.pages.is_paused() {
+                gray_out("together-settings-r", ("select", "together-use"), page);
+            }
         });
     }
 }

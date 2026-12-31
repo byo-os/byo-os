@@ -415,7 +415,7 @@ pub static SETTINGS: [Setting; 147] = [
     ("apps", "default-mail-r", "Default email app", "for mail"),
     ("together", "together-clipboard-r", "Shared Clipboard", "copy paste other devices"),
     ("together", "together-notifications-r", "Show notifications on my other devices", "phone laptop allow"),
-    ("together", "dp-pause", "Pause all sharing", "stop other devices"),
+    ("together", "dp-pause", "Pause sharing with this device", "stop all other devices offline"),
     ("together", "together-players-r", "Media controls", "music video play pause other devices"),
     ("together", "together-continue-r", "Continue on Other Devices", "go on dock apps windows"),
     ("together", "together-settings-r", "Settings and themes", "sync same wallpaper look other devices"),

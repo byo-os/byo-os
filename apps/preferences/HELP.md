@@ -65,7 +65,7 @@ Only do this with a device that you have in front of you. If someone asks you to
 
 Open [Shared Between My Devices](byo-settings:together). To have the same settings and themes as on another device, choose it in *Settings and themes*. The settings from before are kept for 30 days.
 
-To stop all sharing for a while, turn on *Pause all sharing*.
+To stop all sharing with one device for a while, turn on *Pause sharing with this device* there. It appears offline to all others, which can still share with each other.
 
 ## Be prepared to lose all devices
 

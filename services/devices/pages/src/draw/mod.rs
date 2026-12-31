@@ -70,11 +70,16 @@ impl Pages {
         page.unwrap_or_default()
     }
 
-    /// The switch that pauses everything with other devices. For a card of the app
+    pub fn is_paused(&self) -> bool {
+        self.model.account.as_ref().is_some_and(|a| a.is_paused)
+    }
+
+    /// The switch that pauses everything between this device and others. For a card of the app
     pub fn pause_row(&self, page: &mut Page) {
-        let is_paused = self.model.account.as_ref().is_some_and(|a| a.is_paused);
-        form::row("dp-pause", "Pause all sharing", "", page, |page| {
-            form::switch("dp-pause", is_paused, page);
+        let label = "Pause sharing with this device";
+        let note = "It appears offline to all others, which can still share with each other";
+        form::row("dp-pause", label, note, page, |page| {
+            form::switch("dp-pause", self.is_paused(), page);
         });
     }
 
@@ -87,6 +92,7 @@ impl Pages {
             };
             let mut props = vec![val("label", &*device.name)];
             flag_if(&mut props, "checked", *is_on);
+            flag_if(&mut props, "disabled", self.is_paused());
             form::plain_row(&format!("dp-notices-{i}-row"), page, |page| {
                 page.put("checkbox", &format!("dp-notices-{i}"), &props);
             });

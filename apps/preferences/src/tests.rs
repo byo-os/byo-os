@@ -1324,6 +1324,13 @@ fn settings_of_other_devices() {
     t.send(ACCOUNT);
     let out = t.send("!activate 0 to-together");
     has(&out, "+switch dp-pause");
+    // While all is paused, the rest makes no difference.
+    has_not(&out, "disabled");
+    let out = t.send("@link-account d:account paused");
+    has(&out, "@switch opt-together-clipboard disabled");
+    has(&out, "@form-row together-clipboard-r-row disabled");
+    has(&out, "@select together-use disabled");
+    has_not(&t.send("@link-account d:account ~paused"), "disabled");
     has(
         &out,
         "only=Only for This Device\\nfrom:phone=Same as “Phone”",
