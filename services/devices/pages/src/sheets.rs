@@ -1603,7 +1603,7 @@ fn without_asking(name: &str, allow: &[&'static str]) -> Part {
             }
             page.text(
                 "dp-may-later",
-                "You can change this later in Devices.",
+                "You can change this later in Settings.",
                 NOTE,
             );
         });

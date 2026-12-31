@@ -136,7 +136,7 @@ fn tell(out: &SharedOut, peer: &Peer) {
         val("summary", format!("“{name}” is signed in on this computer")),
         val(
             "body",
-            "It can use a terminal and all of your files. You can change this in Devices.",
+            "It can use a terminal and all of your files. You can change this in Settings.",
         ),
     ];
     out.batch(|em| em.upsert("notification", NOTE, &props));

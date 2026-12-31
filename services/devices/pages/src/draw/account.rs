@@ -95,9 +95,7 @@ pub(super) fn account(app: &Pages, account: &Account) -> Vec<Part> {
     all.push(card("dp-own", "My devices", |page| {
         if let Some(this) = app.model.this() {
             let icon = words::icon(&this.kind);
-            form::row_with_icon("dp-this", icon, &this.name, "", page, |page| {
-                page.text("dp-this-state", "This device", MUTED);
-            });
+            link("dp-go-this", icon, &this.name, "This device", page);
         }
         for (i, device) in devices::others(app).into_iter().enumerate() {
             show(

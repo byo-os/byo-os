@@ -6,8 +6,8 @@ and Settings only put it into their windows. It decides nothing: it shows the ob
 
 | App | Pages (`Place`) |
 |---|---|
-| Devices | `This`, `Device`, and what a device, or all own ones, may do (`Allowed`) |
-| Settings | `Account`, `Recovery`, `Folders`, `Family`, `People`, `Management`, `Rules`, and `Group`, `Person`, `Question`, `Allowed` for those |
+| Devices | `This` and `Device`, with what one can use there, and a button for its settings |
+| Settings | `This` and own `Device`s, with what they may do and *Remove…*, `Account`, `Recovery`, `Folders`, `Family`, `People`, `Management`, `Rules`, and `Group`, `Person`, `Question`, `Allowed` for those |
 | Whichever has it | `Invite`, as someone can go on with pairing in both |
 
 `Place::home` says which. If a page leads to one of the other app, that is opened with its address. Shared folders are from `byo-folders-page`.

@@ -11,20 +11,6 @@ const PRIVATE: [&str; 5] = [
     "agents",
 ];
 
-/// Settings has a way back above the page.
-fn back(app: &Pages, to: &str) -> Option<Part> {
-    let id = to
-        .strip_prefix("device:")
-        .filter(|_| app.home == Home::Devices)?;
-    let name = &app.model.device(id)?.name;
-    Some(Part::new("view", "dp-back", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row", |page| {
-            let label = format!("Back to “{name}”");
-            button("dp-go-back", &label, "ghost", "sm", true, page);
-        });
-    }))
-}
-
 pub(super) fn allowed(app: &Pages, to: &str) -> Vec<Part> {
     let (kind, id) = to.split_once(':').unwrap_or_default();
     let is_own = match kind {
@@ -35,7 +21,7 @@ pub(super) fn allowed(app: &Pages, to: &str) -> Vec<Part> {
             .is_some_and(|d| kind == "device" && d.is_own && !d.is_shared),
     };
     let name = app.name_of_subject(to);
-    let mut all: Vec<_> = back(app, to).into_iter().collect();
+    let mut all = Vec::new();
     let Some(grants) = &app.grants else {
         if !app.has_no_grants {
             return all;

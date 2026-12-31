@@ -24,14 +24,14 @@ impl Pages {
             }
             "recover" => model.account.is_some() && !is_ready,
             "digits" => !is_ready && model.account.as_ref().is_some_and(|a| a.digits.is_some()),
-            "account" | "back" | "invited" => true,
+            "account" | "invited" => true,
             "trust" | "print-kit" | "save-kit" => {
                 let account = model.account.as_ref();
                 is_ready && account.is_some_and(|a| !a.server.is_empty())
             }
             "children" => self.children().is_some(),
             "review" => model.unconfirmed().next().is_some(),
-            "new-list" | "change-server" | "pause" | "recovery" | "people" | "family"
+            "this" | "new-list" | "change-server" | "pause" | "recovery" | "people" | "family"
             | "passphrase" | "help-someone" | "allow-management" | "setup-code"
             | "rename-account" | "sign-out" | "allowed-own" => is_ready,
             // One at a time
@@ -48,6 +48,10 @@ impl Pages {
             "allowed" => is_ready && (self.subject().is_some() || group.is_some()),
             "replace" => is_ready && !sheets::old_devices(self).is_empty(),
             "lost" => device.is_some_and(|d| d.is_own && !d.is_unconfirmed),
+            "device-settings" => {
+                let is_shown = self.place == Place::This || device.is_some_and(|d| !d.is_guest);
+                is_ready && is_shown && self.home == Home::Devices
+            }
             "found" => device.is_some_and(|d| d.is_own && !d.lost.is_empty()),
             "team-code" => group
                 .is_some_and(|g| g.is_shared && g.role == "administrator" && !g.is_invitation()),
@@ -172,6 +176,8 @@ impl Pages {
                     self.open_sheet(Sheet::Lost(lost), seat);
                 }
             }
+            "this" => self.turn_to(Place::This),
+            "device-settings" => self.open_settings(),
             "found" => {
                 if let Place::Device(device) = &self.place {
                     let props = [val("device", &**device), val("do", "found")];
@@ -395,13 +401,6 @@ impl Pages {
             "children" => {
                 self.is_for_children = true;
                 self.draw();
-            }
-            "back" => {
-                let to = self.subject().unwrap_or_default();
-                self.turn_to(match to.strip_prefix("device:") {
-                    Some(id) => Place::Device(id.to_owned()),
-                    None => self.home.start(),
-                });
             }
             "invited" => {
                 let family = self.model.groups.iter();

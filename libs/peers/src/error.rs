@@ -86,7 +86,7 @@ impl Error {
         match self {
             Self::Denied => format!("{who} doesn’t allow this."),
             Self::Unconfirmed => format!(
-                "{who} hasn’t confirmed this device. Confirm it in Devices on {it}, then try again."
+                "{who} hasn’t confirmed this device. Confirm it in Settings on {it}, then try again."
             ),
             Self::Unanswered => format!("Nobody answered on {it}."),
             Self::Unknown => format!("{who} doesn’t support this."),
@@ -256,7 +256,7 @@ mod tests {
             of("locked"),
             "“Laptop” is locked. Unlock it, then try again."
         );
-        assert!(of("unconfirmed").contains("in Devices on “Laptop”"));
+        assert!(of("unconfirmed").contains("in Settings on “Laptop”"));
         assert!(of("weak").contains("password"));
         assert_eq!(
             reason("busy", "").unwrap(),

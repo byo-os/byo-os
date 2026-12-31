@@ -1,3 +1,4 @@
+use byo_devices_pages::Place;
 use byo_kit::out::test_out;
 
 use super::*;
@@ -129,10 +130,6 @@ fn choosing_and_going_back() {
     test.has(&["showing=sidebar"]);
     test.select(&device("phone"));
     test.has(&["title=Phone", "showing=content"]);
-    test.event("press", "dp-go-allowed");
-    test.has(&["title=Permissions"]);
-    test.event("back", "nav");
-    assert_eq!(*test.app.pages.place(), device("phone"));
     test.event("back", "nav");
     test.has(&["showing=sidebar"]);
 }
@@ -148,7 +145,7 @@ fn menus_say_the_same_as_the_pages() {
     }
     let mut test = Test::ready();
     test.select(&device("phone"));
-    let out = test.has(&["menu-terminal", "menu-lost"]);
+    let out = test.has(&["menu-terminal", "menu-lost", "menu-device-settings"]);
     assert!(!out.contains("Pause All"), "{out}");
     test.event("press", "menu-terminal");
     test.has(&["?launch", "apps:byo-terminal", "url=byo-device:phone"]);

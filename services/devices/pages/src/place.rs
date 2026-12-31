@@ -97,11 +97,10 @@ impl Place {
         })
     }
 
-    /// Which app has it
+    /// Which app has it. One uses devices in Devices, and changes what they may do in Settings, see `Pages::has_place`.
     pub fn home(&self) -> Home {
         match self {
             Self::This | Self::Device(_) => Home::Devices,
-            Self::Allowed(to) if to.starts_with("device:") || to == "group:own" => Home::Devices,
             _ => Home::Settings,
         }
     }
@@ -110,9 +109,6 @@ impl Place {
         match self {
             Self::This => "byo-devices:this".to_owned(),
             Self::Device(id) => format!("byo-devices:{id}"),
-            Self::Allowed(_) if self.home() == Home::Devices => {
-                format!("byo-devices:{}", self.name())
-            }
             Self::Group(_)
             | Self::Person(_)
             | Self::Invite(_)
@@ -147,14 +143,33 @@ impl Pages {
 
     /// Someone wants to see this. If the other app has it, that opens.
     pub fn turn_to(&mut self, place: Place) {
-        // An invite is where someone is: both apps can go on with it.
-        let is_here = place.home() == self.home || matches!(place, Place::Invite(_));
-        if is_here {
-            self.go(place.clone());
-            self.moved = Some(place);
-            return self.draw();
+        if self.has_place(&place) {
+            return self.move_to(place);
         }
         self.open_elsewhere(&place.address());
+    }
+
+    fn move_to(&mut self, place: Place) {
+        self.go(place.clone());
+        self.moved = Some(place);
+        self.draw();
+    }
+
+    fn has_place(&self, place: &Place) -> bool {
+        match place {
+            // An invite is where someone is: both apps can go on with it.
+            Place::Invite(_) | Place::This => true,
+            Place::Device(id) if self.home == Home::Settings => {
+                self.model.device(id).is_some_and(|d| d.is_own)
+            }
+            _ => place.home() == self.home,
+        }
+    }
+
+    /// What Settings has about the device that is shown here
+    pub(crate) fn open_settings(&mut self) {
+        let id = byo_kit::uri::encode_part(&self.place.name());
+        self.open_elsewhere(&format!("byo-settings:people?id={id}"));
     }
 
     pub(crate) fn open_elsewhere(&mut self, address: &str) {
@@ -263,7 +278,12 @@ impl Pages {
             return false;
         };
         self.awaited = None;
-        self.turn_to(place);
+        // Someone wants to see the settings of the device, also if it is somebody else's.
+        let is_ours = self.home == Home::Settings && url.starts_with("byo-settings:");
+        match place {
+            Place::Device(_) if is_ours => self.move_to(place),
+            _ => self.turn_to(place),
+        }
         true
     }
 }
@@ -290,7 +310,7 @@ mod tests {
     #[test]
     fn each_page_has_one_app() {
         assert_eq!(Place::Device("a".into()).home(), Home::Devices);
-        assert_eq!(Place::Allowed("device:a".into()).home(), Home::Devices);
+        assert_eq!(Place::Allowed("device:a".into()).home(), Home::Settings);
         assert_eq!(Place::Allowed("person:a".into()).home(), Home::Settings);
         let person = Place::Person("ana&b".into());
         assert_eq!(person.address(), "byo-settings:people?id=person%3Aana%26b");

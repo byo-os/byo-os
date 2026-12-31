@@ -15,7 +15,7 @@ Press ⌘N, enter the address, and choose a type:
 
 ## Use your linked devices
 
-Devices that you’ve linked in Devices are in the list by themselves. Select one, then choose from the Computer menu:
+Your [devices](help:devices) are in the list by themselves. Select one, then choose from the Computer menu:
 
 - *Connect* shows its screen. You may have to allow it there.
 - *Open Separate Session* starts a desktop of your own on it.
@@ -28,7 +28,7 @@ If someone else’s device only lets you look, choose *Connection > Request Cont
 
 ## If a device hasn’t confirmed this one
 
-New devices can’t view or control others until they’re confirmed. Confirm this device in Devices on the other one. Then choose *Try Again*.
+New devices can’t view or control others until they’re confirmed. Confirm this device in Settings on the other one. Then choose *Try Again*.
 
 ## Choose a screen
 

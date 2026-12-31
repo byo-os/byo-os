@@ -520,7 +520,7 @@ fn numbers_and_checkboxes_are_one_question() {
         "+checkbox dp-may-shell",
         "+checkbox dp-may-screen",
         "+checkbox dp-may-control",
-        "You can change this later in Devices.",
+        "You can change this later in Settings.",
     ]);
     assert!(
         !out.contains("checked"),
@@ -1228,10 +1228,13 @@ fn the_account() {
     for one in ["+switch", "+select", "Server", "Bob"] {
         assert!(!out.contains(one), "{one} in {out}");
     }
-    // Devices are in the other app. The first is Attic or Phone, but never this one.
+    // The first is Attic or Phone, but never this one.
     test.press("show-0");
-    test.has(&["?open ", " apps:opener url=byo-devices:"]);
-    assert_eq!(*test.pages.place(), Place::Account);
+    test.has(&["Without asking", "Lost Device…"]);
+    test.go(Place::Account);
+    test.press("go-this");
+    test.has(&["Remove This Device…"]);
+    test.go(Place::Account);
     test.press("go-rename-account");
     test.event("press", "ask button=yes text=\"Ana Silva\"");
     test.has(&["?rename-account ", "name=\"Ana Silva\""]);
@@ -1311,6 +1314,10 @@ fn pages_of_the_other_app() {
         ("byo-devices:choir", "byo-settings:people?id=group%3Achoir"),
         ("byo-devices:shared-folders", "byo-settings:shared-folders"),
         (
+            "byo-devices:own",
+            "byo-settings:people?id=allowed%3Agroup%3Aown",
+        ),
+        (
             "byo-devices:share-folder?path=/a%20b",
             "byo-settings:shared-folders?path=/a%20b",
         ),
@@ -1321,7 +1328,6 @@ fn pages_of_the_other_app() {
     assert_eq!(*test.pages.place(), Place::This);
     for (url, place) in [
         ("byo-devices:phone", Place::Device("phone".into())),
-        ("byo-devices:own", Place::Allowed("group:own".into())),
         ("byo-devices:this", Place::This),
     ] {
         assert!(test.pages.open_address(url), "{url}");
@@ -1360,12 +1366,7 @@ fn an_address_that_comes_before_its_object() {
 fn this_device() {
     let mut test = Test::ready(Home::Devices);
     test.go(Place::This);
-    let out = test.has(&[
-        "content=Laptop",
-        "This device",
-        "Rename…",
-        "Remove This Device…",
-    ]);
+    let out = test.has(&["content=Laptop", "This device", "Settings…"]);
     for one in ["form-group", "+switch", "Pause", "Server"] {
         assert!(!out.contains(one), "{one} in {out}");
     }
@@ -1407,7 +1408,7 @@ fn what_a_device_can_do() {
 
 #[test]
 fn without_asking() {
-    let mut test = Test::ready(Home::Devices);
+    let mut test = Test::ready(Home::Settings);
     test.go(Place::Device("phone".into()));
     let shell = r#"grants='[{"feature":"shell","answer":"always","from":"device:phone"}]'"#;
     test.answer("grants", &["to=device:phone"], shell);
@@ -1430,15 +1431,26 @@ fn without_asking() {
 
     test.press("go-allowed");
     assert_eq!(*test.pages.place(), Place::Allowed("device:phone".into()));
-    test.answer("grants", &["to=device:phone", "Back to “Phone”"], shell);
+    test.answer("grants", &["to=device:phone"], shell);
     let out = test.has(&[
         "+select dp-grant-shell",
         "+select dp-grant-clipboard",
         "For All My Devices",
     ]);
     assert!(!out.contains("New choices last"), "{out}");
-    test.press("go-back");
-    assert_eq!(*test.pages.place(), Place::Device("phone".into()));
+
+    // Devices only has a button for all of that.
+    let mut test = Test::ready(Home::Devices);
+    test.go(Place::Device("phone".into()));
+    test.has_no(&["dp-can-shell", "Remove…"]);
+    test.press("go-device-settings");
+    test.has(&["byo-settings:people?id=device%3Aphone"]);
+    let mut test = Test::ready(Home::Settings);
+    test.pages
+        .open_address("byo-settings:people?id=device%3Abobs");
+    assert_eq!(*test.pages.place(), Place::Device("bobs".into()));
+    test.go(Place::Device("bobs".into()));
+    test.has(&["Permissions"]);
 }
 
 #[test]
@@ -2206,9 +2218,9 @@ fn the_account_says_which_devices_need_attention() {
         "Not confirmed",
         "Lost",
     ]);
-    // Devices has the page of it.
     test.press("go-review");
-    test.has(&["?open ", "url=byo-devices:new"]);
+    test.has(&["Confirm…"]);
+    assert_eq!(*test.pages.place(), Place::Device("new".into()));
 }
 
 #[test]

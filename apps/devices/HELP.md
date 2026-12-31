@@ -1,7 +1,7 @@
 <!-- org.byo.Devices | org.byo.Devices | pair, connect, add, phone, laptop, permissions, passphrase, remote access, replace, lost, stolen, ring, guest, nearby, pass -->
 # Devices
 
-See your computers and phones, open what is on them, and decide what they may do. Your account, family, and people are in [Settings](byo-settings:account).
+See your computers and phones, and open what is on them. What they may do, and your account, family, and people are in [Settings](byo-settings:account).
 
 ## Add a device
 
@@ -24,31 +24,9 @@ send files. Everything else is asked first, or isn’t allowed. What each person
 
 Select it. Its page shows what it offers, such as its files, a terminal, or its screen. These open in their own apps. What needs a device that is offline is dimmed.
 
-## Decide what a device may do
+## Change what a device may do
 
-Select the device, and open *Permissions*. For each thing, there is a menu:
-
-- *Always* allows it without asking.
-- *Ask* asks you each time.
-- *Never* doesn’t allow it.
-
-What you choose for one device counts more than what you choose for all of yours.
-
-## Control a device when nobody is there
-
-If a device should ask first, someone has to be there to answer. To avoid that, choose *Always* in *Permissions* on the device that you want to control.
-
-You can also set a passphrase in [Sign-In and Recovery](byo-settings:recovery). Even someone who gets a device into your account can’t control the others without it.
-
-## Replace a device
-
-Add the new device first. Then select it, and choose Device > Replace…. It gets the folders and backups of the old one, which is removed.
-
-## If you have lost a device
-
-Select it on another one, and choose *Lost Device…*. You can let it ring, lock it with a message, or sign it out. If it isn’t online, that is done as soon as it is.
-
-If it was your only device, see [Settings](help:preferences#recover-your-account).
+Select it, and press *Settings…*. There, you also [rename or remove it, or say that it’s lost](help:preferences#decide-what-a-device-may-do).
 
 ## Let a guest use this device
 

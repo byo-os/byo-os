@@ -10,7 +10,7 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
-use byo_devices_pages::{Home, Pages, Place};
+use byo_devices_pages::{Home, Pages};
 use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
@@ -187,7 +187,7 @@ impl App {
                 self.draw();
             }
             ("body", "keydown") => return self.key(props, seat),
-            ("nav", "back") => self.go_back(seat),
+            ("nav", "back") => self.go_back(),
             ("places", "select") => {
                 let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
                 if let Some(place) = at.and_then(|at| draw::place_at(&self.pages, at)) {
@@ -208,11 +208,9 @@ impl App {
     }
 
     /// From what a device may do to the device, and from there to the list
-    fn go_back(&mut self, seat: &str) {
-        if !matches!(self.pages.place(), Place::Allowed(_)) || !self.pages.act("back", seat) {
-            self.is_choosing = true;
-            self.draw();
-        }
+    fn go_back(&mut self) {
+        self.is_choosing = true;
+        self.draw();
     }
 
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
@@ -221,7 +219,7 @@ impl App {
         }
         let is_back = get(props, "key") == Some("Escape") && self.is_narrow() && !self.is_choosing;
         if is_back {
-            self.go_back(seat);
+            self.go_back();
         }
         is_back
     }

@@ -37,7 +37,27 @@ After that, you can set up recovery, more devices, and a family. All of these ca
 
 1. On a device with your account, open [Account](byo-settings:account), and press *Add Device…*. It shows a code.
 2. On the new one, select *Set Up Account*, press *Sign In…*, choose *Another Device*, and enter the code. If the new device is shown below the code, you can also press *Connect* there.
-3. Confirm on both. Choose what the other device can do without asking. You can change that later in [Devices](help:devices).
+3. Confirm on both. Choose what the other device can do without asking. You can change that later.
+
+## Decide what a device may do
+
+Open [Account](byo-settings:account), and select the device. The switches are for what it can do without asking. *More…* has everything, with a menu for each thing:
+
+- *Always* allows it without asking.
+- *Ask* asks you each time.
+- *Never* doesn’t allow it.
+
+What you choose for one device counts more than what you choose for all of yours.
+
+If a device should ask first, someone has to be there to answer. To control it when nobody is, choose *Always* on that device. You can also set a passphrase in [Sign-In and Recovery](byo-settings:recovery). Even someone who gets a device into your account can’t control the others without it.
+
+## Replace a device
+
+Add the new device first. On it, open [Account](byo-settings:account), select the new device, and press *Replace…*. It gets the folders and backups of the old one, which is removed.
+
+## If you have lost a device
+
+On another one, open [Account](byo-settings:account), select the lost one, and press *Lost Device…*. You can let it ring, lock it with a message, or sign it out. If it isn’t online, that is done as soon as it is.
 
 Only do this with a device that you have in front of you. If someone asks you to enter or send a code, don’t.
 

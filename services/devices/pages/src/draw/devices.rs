@@ -122,6 +122,9 @@ pub(super) fn review(app: &Pages) -> Option<Part> {
 
 const REJOIN: &str = "Confirm it there. Until then, it doesn’t share anything with this one.";
 
+/// Everything about a device that isn’t for using it
+const SETTINGS: (&str, &str) = ("device-settings", "Settings…");
+
 pub(super) fn this_device(app: &Pages, account: &Account) -> Vec<Part> {
     let mut all = Vec::new();
     if let Some(this) = app.model.this() {
@@ -129,8 +132,15 @@ pub(super) fn this_device(app: &Pages, account: &Account) -> Vec<Part> {
     }
     all.extend(super::account::someone_wants_in(account));
     all.extend(review(app));
-    let below = [("rename", "Rename…"), ("remove", "Remove This Device…")];
-    all.extend(buttons(app, "dp-own", &below));
+    let below: &[_] = match app.home {
+        Home::Devices => &[SETTINGS],
+        Home::Settings => &[
+            ("rename", "Rename…"),
+            ("replace", "Replace…"),
+            ("remove", "Remove This Device…"),
+        ],
+    };
+    all.extend(buttons(app, "dp-own", below));
     all
 }
 
@@ -211,14 +221,9 @@ pub(super) fn other_device(app: &Pages, device: &Device) -> Vec<Part> {
             form::row_with_icon("dp-rejoin", WARNING, &title, REJOIN, page, |_| ());
         }));
     }
-    all.extend(actions(app, device));
-    if !device.tasks.is_empty() {
-        all.push(card("dp-manage", "", |page| {
-            let title = "You can manage this device";
-            let note = "What you do is in a log that its users can read.";
-            form::row_with_icon("dp-manage", MANAGE, title, note, page, |_| ());
-        }));
-        all.push(tasks(app, &[device]));
+    if app.home == Home::Devices {
+        all.extend(used(app, device));
+        return all;
     }
     if device.is_guest {
         // It gets nothing from this one.
@@ -232,11 +237,26 @@ pub(super) fn other_device(app: &Pages, device: &Device) -> Vec<Part> {
         }));
     }
     let below = [
-        ("ring", "Ring"),
+        ("rename", "Rename…"),
         ("lost", "Lost Device…"),
         ("remove", "Remove…"),
     ];
     all.extend(buttons(app, "dp-below", &below));
+    all
+}
+
+/// What one can do with another device. The rest is in Settings.
+fn used(app: &Pages, device: &Device) -> Vec<Part> {
+    let mut all: Vec<_> = actions(app, device).into_iter().collect();
+    if !device.tasks.is_empty() {
+        all.push(card("dp-manage", "", |page| {
+            let title = "You can manage this device";
+            let note = "What you do is in a log that its users can read.";
+            form::row_with_icon("dp-manage", MANAGE, title, note, page, |_| ());
+        }));
+        all.push(tasks(app, &[device]));
+    }
+    all.extend(buttons(app, "dp-below", &[("ring", "Ring"), SETTINGS]));
     all
 }
 

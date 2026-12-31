@@ -276,7 +276,7 @@ impl Place {
     fn around(&self) -> Self {
         let whose = self.of.strip_prefix("allowed:");
         let is_shown = |of: &&str| self.page != account::FAMILY || of.starts_with("person:");
-        match whose.filter(is_shown) {
+        match whose.filter(is_shown).filter(|of| *of != "group:own") {
             Some(whose) if account::has(self.page) => Self::someone(self.page, whose.to_owned()),
             _ => Self::page(self.page),
         }

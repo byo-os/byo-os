@@ -360,7 +360,7 @@ impl Why {
             Self::Rejected => format!("“{name}” rejected the user name, password or key"),
             Self::Away => format!("“{name}” is offline or asleep"),
             Self::Denied => format!(
-                "“{name}” doesn’t allow this. You can change that there, in Devices, with “Terminal, Apps and Files”."
+                "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
             ),
             Self::Unanswered => format!("Nobody answered on “{name}”"),
             Self::Unconfirmed => Error::Unconfirmed.text(name),
@@ -403,7 +403,7 @@ mod tests {
             assert!(Why::from(&error).can_pass(), "{error}");
         }
         let text = Why::Unconfirmed.text("Laptop", "");
-        assert!(text.contains("in Devices on “Laptop”"), "{text}");
+        assert!(text.contains("in Settings on “Laptop”"), "{text}");
     }
 
     #[test]

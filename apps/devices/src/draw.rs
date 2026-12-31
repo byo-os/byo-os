@@ -24,7 +24,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("close", "Close", "Ctrl+W"),
         ],
     ),
-    ("Edit", &[("rename", "Rename…", "")]),
+    ("Edit", &[]),
     (
         "Device",
         &[
@@ -37,8 +37,8 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("ring", "Ring", ""),
             ("lost", "Lost Device…", ""),
-            ("replace", "Replace…", ""),
-            ("remove", "Remove…", "Ctrl+Backspace"),
+            LINE,
+            ("device-settings", "Settings…", ""),
         ],
     ),
     (

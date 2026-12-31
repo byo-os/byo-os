@@ -98,6 +98,10 @@ impl Account {
         there(place).map_or(String::new(), |p| self.pages.title(&p))
     }
 
+    fn is_own(&self, id: &str) -> bool {
+        self.pages.model().device(id).is_some_and(|d| d.is_own)
+    }
+
     /// Own devices without this one
     fn others(&self) -> impl Iterator<Item = &Device> {
         let all = self.pages.model().own_devices().into_iter();
@@ -176,8 +180,17 @@ impl Account {
         if let Some(info) = pages::find(&name) {
             return Some(Place::page(info.name));
         }
-        let page = match to {
-            There::Rules => NAME,
+        let page = match &to {
+            There::Rules | There::This => NAME,
+            There::Device(id) if self.is_own(id) => NAME,
+            There::Allowed(whose) if whose == "group:own" => NAME,
+            There::Allowed(whose)
+                if whose
+                    .strip_prefix("device:")
+                    .is_some_and(|d| self.is_own(d)) =>
+            {
+                NAME
+            }
             _ if wanted == FAMILY => FAMILY,
             _ => PEOPLE,
         };
