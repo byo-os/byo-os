@@ -219,7 +219,7 @@ impl Engine {
         plugin::add_seats(&mut app);
         // What fingers do on a touchpad is only told to those who ask AppKit themselves. It doesn't matter whose window that is.
         #[cfg(target_os = "macos")]
-        events::gesture::build_touchpads(&mut app);
+        crate::events::gesture::build_touchpads(&mut app);
         use_one_thread(&mut app);
         app.world_mut()
             .spawn((Camera2d, crate::screens::MainCamera));
