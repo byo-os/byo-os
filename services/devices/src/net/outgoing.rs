@@ -20,6 +20,8 @@ use super::{near, slots};
 
 /// How long to wait if there are too many streams already
 const FREE: Duration = Duration::from_secs(5);
+/// How many connections something is asked on, if each is replaced before there was an answer
+const TRIES: usize = 3;
 /// How long the other side has for the first answer, and for the one after that, as someone may have to be asked
 const ANSWER: Duration = Duration::from_secs(40);
 const ASKING: Duration = Duration::from_secs(140);
@@ -32,23 +34,57 @@ pub(super) async fn open(inner: &Arc<Inner>, mut socket: UnixStream, mut open: O
     }
     let (_holds, own) = mpsc::unbounded_channel();
     let mut verdicts = open.held.take().unwrap_or(own);
+    // Two that connect to each other at once have two connections for a moment. What was asked on the one that goes away is
+    // asked again on the other one, which can be replaced as well if both have just lost each other.
+    let mut replaced = None;
+    for tries in 1..=TRIES {
+        let is_last = tries == TRIES;
+        match open_once(inner, socket, &open, &mut verdicts, replaced, is_last).await {
+            Some((number, there)) => (replaced, socket) = (Some(number), there),
+            None => return,
+        }
+    }
+}
+
+/// Gives the number of the connection and the socket back if another one has taken its place before there was an answer, and the program hasn't heard
+/// anything. `replaced` is one where that has happened.
+async fn open_once(
+    inner: &Arc<Inner>,
+    mut socket: UnixStream,
+    open: &Open,
+    verdicts: &mut mpsc::UnboundedReceiver<Verdict>,
+    replaced: Option<u64>,
+    is_last: bool,
+) -> Option<(u64, UnixStream)> {
+    // The other one can take a moment, also for those that don't want to wait for a device.
+    let wait = match replaced {
+        Some(_) => open.wait.max(FREE),
+        None => open.wait,
+    };
     let link = async {
         match slots::find(inner, &open.to) {
             None => Err(Error::Unknown),
-            Some(slot) => slot.wait(open.wait).await.ok_or(match slot.is_asleep() {
-                true => Error::Asleep,
-                false => Error::Offline,
-            }),
+            Some(slot) => slot
+                .wait(wait, replaced)
+                .await
+                .ok_or(match slot.is_asleep() {
+                    true => Error::Asleep,
+                    false => Error::Offline,
+                }),
         }
     };
     let link = tokio::select! {
         link = link => link,
-        () = incoming::let_go(&mut verdicts) => Err(Error::Lost),
+        () = incoming::let_go(verdicts) => Err(Error::Lost),
     };
     let link = match link {
         Ok(link) => link,
-        Err(error) => return drop(answer(&mut socket, &Answer::error(&error)).await),
+        Err(error) => {
+            let _ = answer(&mut socket, &Answer::error(&error)).await;
+            return None;
+        }
     };
+    let _busy = slots::Busy::new(&link);
     let result = async {
         let (mut send, mut recv) = open_stream(&link.connection).await?;
         // The other side can send datagrams as soon as it has the header.
@@ -64,29 +100,28 @@ pub(super) async fn open(inner: &Arc<Inner>, mut socket: UnixStream, mut open: O
         Ok::<_, Error>((send, recv, flow))
     };
     let result = tokio::select! {
-        result = result => result,
-        () = incoming::let_go(&mut verdicts) => Err(Error::Lost),
+        result = result => result.map_err(|e| (e, true)),
+        () = incoming::let_go(verdicts) => Err((Error::Lost, false)),
     };
     let (mut send, mut recv, flow) = match result {
         Ok(all) => all,
-        Err(error) => return drop(answer(&mut socket, &Answer::error(&error)).await),
+        Err((Error::Lost, true)) if !is_last && slots::is_replaced(inner, &open.to, &link) => {
+            return Some((link.number, socket));
+        }
+        Err((error, _)) => {
+            let _ = answer(&mut socket, &Answer::error(&error)).await;
+            return None;
+        }
     };
-    if answer(&mut socket, &Answer::ok(Some(open.peer)))
+    if answer(&mut socket, &Answer::ok(Some(open.peer.clone())))
         .await
         .is_err()
     {
-        return;
+        return None;
     }
     let connection = &link.connection;
-    incoming::carry(
-        connection,
-        &mut send,
-        &mut recv,
-        flow,
-        socket,
-        &mut verdicts,
-    )
-    .await;
+    incoming::carry(connection, &mut send, &mut recv, flow, socket, verdicts).await;
+    None
 }
 
 /// Until the other side has taken the stream. The program hears if someone is asked there.

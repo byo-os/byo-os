@@ -16,7 +16,7 @@ use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
 use tokio::time::timeout;
 
 use super::door::read_frame;
-use super::slots::{self, Link};
+use super::slots::{self, Busy, Link};
 use super::{
     Asked, Channel, Event, Inner, KNOWN, NEAR, PAIRING, Verdict, Way, code, lock, near, pump,
 };
@@ -196,6 +196,7 @@ pub(super) fn serve(inner: &Arc<Inner>, peer: TransportId, link: Arc<Link>) {
                 };
                 let (inner, link) = (inner.clone(), link.clone());
                 tokio::spawn(async move {
+                    let _busy = Busy::new(&link);
                     let connection = link.connection.clone();
                     stream(&inner, peer, &connection, Some(&link), None, send, recv).await;
                     drop(permit);

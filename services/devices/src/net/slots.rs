@@ -36,12 +36,30 @@ pub(super) struct Link {
     pub connection: Connection,
     /// Only this connection has it.
     pub binding: [u8; 32],
-    number: u64,
+    pub number: u64,
     /// Whether we have made it
     is_ours: bool,
     since: Instant,
     /// Where datagrams go, by the ID of the stream that they belong to
     pub flows: Mutex<HashMap<u64, mpsc::Sender<Bytes>>>,
+    /// How many streams there are in it, see [`Busy`]
+    streams: watch::Sender<usize>,
+}
+
+/// A connection that another one has replaced isn't closed for as long as one of its streams has this.
+pub(super) struct Busy(Arc<Link>);
+
+impl Busy {
+    pub fn new(link: &Arc<Link>) -> Self {
+        link.streams.send_modify(|n| *n += 1);
+        Self(link.clone())
+    }
+}
+
+impl Drop for Busy {
+    fn drop(&mut self) {
+        self.0.streams.send_modify(|n| *n -= 1);
+    }
 }
 
 pub(crate) struct Slot {
@@ -51,6 +69,8 @@ pub(crate) struct Slot {
     /// Where it is in the local network, as it says itself
     near: Mutex<Vec<SocketAddr>>,
     link: watch::Sender<Option<Arc<Link>>>,
+    /// Those that another one has replaced, but that still have streams
+    replaced: Mutex<Vec<Arc<Link>>>,
     kick: Notify,
     /// It is there now, so an attempt somewhere else isn't worth waiting for.
     appeared: Notify,
@@ -80,18 +100,41 @@ impl Slot {
         self.is_asleep.load(Ordering::Relaxed)
     }
 
-    /// Wait for a connection, but not longer than this.
-    pub async fn wait(&self, longest: Duration) -> Option<Arc<Link>> {
+    /// Wait for a connection, but not longer than this. It isn't the one with the number `replaced`.
+    pub async fn wait(&self, longest: Duration, replaced: Option<u64>) -> Option<Arc<Link>> {
         let mut links = self.link.subscribe();
         if links.borrow().is_none() {
             self.kick.notify_one();
         }
-        let there = timeout(longest, links.wait_for(Option::is_some)).await;
+        let is_there =
+            |link: &Option<Arc<Link>>| link.as_ref().is_some_and(|l| Some(l.number) != replaced);
+        let there = timeout(longest, links.wait_for(is_there)).await;
         there.ok()?.ok()?.clone()
     }
 
     pub fn link(&self) -> Option<Arc<Link>> {
         self.link.borrow().clone()
+    }
+
+    fn close_replaced(&self, code: u32) {
+        for link in lock(&self.replaced).drain(..) {
+            link.connection.close(code.into(), b"");
+        }
+    }
+
+    /// Close a connection once all streams in it have ended.
+    fn close_later(self: &Arc<Self>, link: Arc<Link>) {
+        lock(&self.replaced).push(link.clone());
+        let slot = self.clone();
+        tokio::spawn(async move {
+            let mut streams = link.streams.subscribe();
+            tokio::select! {
+                _ = streams.wait_for(|n| *n == 0) => {}
+                _ = link.connection.closed() => {}
+            }
+            link.connection.close(code::REPLACED.into(), b"");
+            lock(&slot.replaced).retain(|l| l.number != link.number);
+        });
     }
 }
 
@@ -136,6 +179,7 @@ pub(super) fn set(
             if let Some(task) = lock(&slot.task).take() {
                 task.abort();
             }
+            slot.close_replaced(code::STRANGER);
             if let Some(link) = slot.link.send_replace(None) {
                 tracing::debug!(peer = %key, "not known any more");
                 link.connection.close(code::STRANGER.into(), b"");
@@ -170,6 +214,7 @@ pub(super) fn set(
             places: Mutex::new(places),
             near: Mutex::default(),
             link: watch::Sender::new(None),
+            replaced: Mutex::default(),
             kick: Notify::new(),
             appeared: Notify::new(),
             is_asleep: AtomicBool::new(false),
@@ -190,6 +235,7 @@ pub(super) fn kick_all(inner: &Inner) {
 pub(super) fn close_all(inner: &Inner, code: u32) {
     let slots: Vec<_> = lock(&inner.slots).values().cloned().collect();
     for slot in slots {
+        slot.close_replaced(code);
         if let Some(link) = slot.link() {
             link.connection.close(code.into(), b"");
         }
@@ -357,6 +403,16 @@ fn lost(inner: &Inner, slot: &Slot, link: &Link, why: &ConnectionError) {
     });
 }
 
+/// Whether another connection has taken the place of this one, or is about to
+pub(super) fn is_replaced(inner: &Inner, peer: &TransportId, link: &Link) -> bool {
+    let now = find(inner, peer).and_then(|s| s.link());
+    let Some(why) = link.connection.close_reason() else {
+        return false;
+    };
+    let is_by_other = matches!(&why, ConnectionError::ApplicationClosed(c) if c.error_code == code::REPLACED.into());
+    is_by_other || now.is_some_and(|n| n.number != link.number)
+}
+
 /// Use a connection, unless there is a better one. Both have to have shown who they are.
 pub(super) fn settle(
     inner: &Arc<Inner>,
@@ -375,6 +431,7 @@ pub(super) fn settle(
         is_ours,
         since: Instant::now(),
         flows: Mutex::default(),
+        streams: watch::Sender::new(0),
     });
     let mut worse = None;
     slot.link.send_if_modified(|now| {
@@ -394,8 +451,11 @@ pub(super) fn settle(
         true
     });
     let is_used = worse.as_ref().is_none_or(|w| w.number != link.number);
-    if let Some(worse) = worse {
-        worse.connection.close(code::REPLACED.into(), b"");
+    match worse {
+        // Both were made at once, and someone may have used this one already.
+        Some(worse) if is_used && !is_over(&worse) => slot.close_later(worse),
+        Some(worse) => worse.connection.close(code::REPLACED.into(), b""),
+        None => {}
     }
     tracing::debug!(peer = %slot.key, is_ours, is_used, "connected");
     if is_used {
@@ -403,9 +463,12 @@ pub(super) fn settle(
     }
 }
 
+fn is_over(old: &Link) -> bool {
+    old.connection.close_reason().is_some() || old.since.elapsed() > AT_ONCE
+}
+
 fn is_better(new: &Link, old: &Link, we_are_lower: bool) -> bool {
-    let is_over = old.connection.close_reason().is_some() || old.since.elapsed() > AT_ONCE;
-    is_over || new.is_ours == old.is_ours || new.is_ours == we_are_lower
+    is_over(old) || new.is_ours == old.is_ours || new.is_ours == we_are_lower
 }
 
 /// Only those that can be reached from elsewhere: nobody should have us connect to this computer.

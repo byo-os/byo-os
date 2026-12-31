@@ -1885,6 +1885,25 @@ fn both_have_moved() {
 }
 
 #[test]
+fn a_connection_that_another_one_replaces() {
+    let mut one = with_account("Laptop");
+    let mut two = Node::new("Phone");
+    pair(&mut one, &mut two, "device");
+    serve(&mut two, "test", &["clipboard"]);
+    let opened = open(&mut one, &two.id(), "clipboard", "test");
+    // It has asked, but there can't be an answer yet, as the other one does nothing.
+    std::thread::sleep(Duration::from_millis(500));
+    assert!(opened.lock().unwrap().is_none());
+    two.service.outside.net.replace(&one.key());
+    let mut result = None;
+    until(&mut [&mut one, &mut two], "there is an answer", |_| {
+        result = take(&opened);
+        result.is_some()
+    });
+    read_hello(&mut result.unwrap().unwrap());
+}
+
+#[test]
 fn a_device_that_sleeps() {
     let mut one = with_account("Laptop");
     let mut two = Node::new("Phone");

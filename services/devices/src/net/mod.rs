@@ -474,6 +474,14 @@ impl Net {
         let _ = self.inner.orders.send(endpoint::Order::Wake);
     }
 
+    /// End a connection as if there was a better one.
+    #[cfg(test)]
+    pub fn replace(&self, peer: &TransportId) {
+        let link = slots::find(&self.inner, peer).and_then(|s| s.link());
+        let link = link.expect("a connection");
+        link.connection.close(code::REPLACED.into(), b"");
+    }
+
     /// As if the power was gone: nobody hears anything of it.
     #[cfg(test)]
     pub fn vanish(&mut self) {
