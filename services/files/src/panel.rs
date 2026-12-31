@@ -385,6 +385,21 @@ impl View {
                 let mut open = vec![val("label", "Open")];
                 flag_if(&mut open, "disabled", !place.opens());
                 page.put("menu-item", &id(&format!("at{index}")), &open);
+                if matches!(place.about, About::Device { .. }) {
+                    for (what, is_possible) in page.icons.devices.uses(&place.path) {
+                        if what.name == "settings" {
+                            page.put("menu-item", &id("line"), &[val("type", "separator")]);
+                        }
+                        let mut props = vec![val("label", what.label)];
+                        flag_if(&mut props, "disabled", !is_possible);
+                        page.put(
+                            "menu-item",
+                            &id(&format!("use-{}-{index}", what.name)),
+                            &props,
+                        );
+                    }
+                    return;
+                }
                 let mut props = vec![val("label", "Remove from Sidebar")];
                 flag_if(&mut props, "disabled", !place.can_go);
                 page.put("menu-item", &id(&format!("unfavor{index}")), &props);

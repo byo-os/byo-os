@@ -565,6 +565,11 @@ impl Files {
             Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
             Act::RestorePlaces => self.places_changed(object, Bookmarks::restore()),
+            Act::Use(what, place) => {
+                if let Some(device) = self.icons.devices.device_of(&place) {
+                    self.ask("launch", what.app, &[what.url(&device)]);
+                }
+            }
             Act::PlaceMenu(mut at, index) => {
                 at.extend((!seat.is_empty()).then(|| val("seat", seat)));
                 let mut page = Page::new(&mut self.icons);

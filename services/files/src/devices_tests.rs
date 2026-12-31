@@ -283,3 +283,44 @@ fn drags_of_others_and_the_heading() {
         has(&t.send(&over), &["handled=false"]);
     }
 }
+
+#[test]
+fn what_else_a_device_is_good_for() {
+    let mut t = Test::new("device-menu");
+    t.open("file-browser", "editable");
+    t.send(&LAPTOP.replace("shell,send", "shell,screen"));
+    let out = t.send("+linked-device devices:old name=Server own state=offline services=shell");
+    let (laptop, server) = (index_of(&out, "Laptop"), index_of(&out, "Server"));
+    let out = t.send(&format!(
+        "!pointerdown 0 files:v1-place{laptop}-in button=2 seat=c:s"
+    ));
+    has(
+        &out,
+        &[
+            "label=Open",
+            "Open Terminal",
+            "Show Screen",
+            "Device Settings…",
+        ],
+    );
+    assert!(
+        !out.contains("Remove from Sidebar") && !out.contains("disabled"),
+        "{out}"
+    );
+    let out = t.send(&format!(
+        "!activate 0 files:v1-do-use-screen-{laptop} seat=c:s"
+    ));
+    has(
+        &out,
+        &["?launch", "apps:byo-remote-desktop", "url=byo-device:lap"],
+    );
+    let out = t.send(&format!(
+        "!pointerdown 1 files:v1-place{server}-in button=2 seat=c:s"
+    ));
+    has(&out, &["label=\"Open Terminal\" disabled"]);
+    assert!(!out.contains("Show Screen"), "{out}");
+    let out = t.send(&format!(
+        "!activate 1 files:v1-do-use-settings-{server} seat=c:s"
+    ));
+    has(&out, &["apps:byo-device-center", "url=byo-devices:old"]);
+}

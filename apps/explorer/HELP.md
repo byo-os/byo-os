@@ -32,6 +32,8 @@ You can also drag files to a device in the sidebar. They are copied to its home 
 
 Your linked devices are in the sidebar, under Locations. Choose one to see its files. It may have to be allowed on the other device first. Devices that are offline are dimmed.
 
+To open a terminal on a device, see its screen or change its settings, right-click it.
+
 ## Compress and extract
 
 - To compress files, select them, and choose *File › Compress*.

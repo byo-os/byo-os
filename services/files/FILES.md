@@ -97,6 +97,8 @@ heading. Nothing connects before someone opens one, not even if something is hel
 the other device, with “Cancel” and “Try Again”, and goes on to the home folder there (`connect.rs`). That isn't in the history. Others can open
 `remote://<id of a device>/`, as only `byo-remote` knows what it calls the computer. Dialogs only have devices if they take places.
 
+The menu of a device has what other apps do with it, if it offers that: “Open Terminal”, “Show Screen” and “Device Settings…”.
+
 What is dropped on a device is copied to its home folder. If it isn't online, or one may not open its files, `byo-transfer` sends it, if it takes files.
 
 The name of the folder in the bar at the top stands for it, and can be dragged, too.

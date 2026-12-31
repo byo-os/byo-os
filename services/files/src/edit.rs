@@ -840,6 +840,12 @@ impl View {
                     told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                 } else if let Some(path) = number("unfavor").and_then(place) {
                     told.push(act(Act::Favor(vec![path], false)));
+                } else if let Some((what, index)) =
+                    name.strip_prefix("use-").and_then(|n| n.rsplit_once('-'))
+                {
+                    let place = index.parse().ok().and_then(|n: usize| self.places.get(n));
+                    let what = crate::devices::Use::find(what).zip(place);
+                    told.extend(what.map(|(u, p)| act(Act::Use(u, p.path.clone()))));
                 } else if let Some(size) = number("size") {
                     told.extend(self.change(seat, folders, page, |v| v.set_size(size as u32)));
                 } else if let Some(name) = name.strip_prefix("own-") {

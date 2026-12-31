@@ -101,6 +101,51 @@ fn computer_in(path: &Path) -> Option<&str> {
     (scheme == REMOTE).then_some(id)
 }
 
+/// Something that another app does with a device
+#[derive(Debug, PartialEq)]
+pub struct Use {
+    pub name: &'static str,
+    pub label: &'static str,
+    /// What the device has to offer
+    service: Option<&'static str>,
+    pub app: &'static str,
+    scheme: &'static str,
+}
+
+impl Use {
+    pub fn find(name: &str) -> Option<&'static Self> {
+        USES.iter().find(|u| u.name == name)
+    }
+
+    pub fn url(&self, device: &str) -> Prop {
+        val("url", format!("{}:{device}", self.scheme))
+    }
+}
+
+static USES: [Use; 3] = [
+    Use {
+        name: "terminal",
+        label: "Open Terminal",
+        service: Some(linked::SHELL),
+        app: "apps:byo-terminal",
+        scheme: "byo-device",
+    },
+    Use {
+        name: "screen",
+        label: "Show Screen",
+        service: Some(linked::SCREEN),
+        app: "apps:byo-remote-desktop",
+        scheme: "byo-device",
+    },
+    Use {
+        name: "settings",
+        label: "Device Settings…",
+        service: None,
+        app: "apps:byo-device-center",
+        scheme: "byo-devices",
+    },
+];
+
 impl Devices {
     /// Whether a command was about devices. Also returns the places whose files are there again because of it.
     pub fn observe(&mut self, command: &Command) -> Option<Option<PathBuf>> {
@@ -172,6 +217,19 @@ impl Devices {
     }
 
     // -- At the side --------------------------------------------------------------
+
+    /// What else its menu has for a device that it is about, with whether that works now
+    pub fn uses(&self, path: &Path) -> Vec<(&'static Use, bool)> {
+        let device = self.device_of(path).and_then(|id| self.linked.get(&id));
+        let Some(device) = device else {
+            return Vec::new();
+        };
+        let uses = USES
+            .iter()
+            .filter(|u| u.service.is_none_or(|s| device.offers(s)));
+        let is_possible = |u: &Use| u.service.is_none() || device.is_online();
+        uses.map(|u| (u, is_possible(u))).collect()
+    }
 
     /// Those whose files one may open
     pub fn at_side(&self) -> Vec<Place> {

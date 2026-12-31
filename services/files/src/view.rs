@@ -310,6 +310,8 @@ pub enum Act {
     Favor(Vec<PathBuf>, bool),
     /// What can be done with one of the places, and where to show that
     PlaceMenu(Vec<Prop>, Option<usize>),
+    /// Another app does something with the device that this place is on.
+    Use(&'static crate::devices::Use, PathBuf),
     /// Have the folders at the side again that are there at first.
     RestorePlaces,
     /// Stop what is being done.
