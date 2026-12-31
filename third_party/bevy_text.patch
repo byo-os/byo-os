@@ -1,3 +1,16 @@
+--- a/src/glyph.rs
++++ b/src/glyph.rs
+@@ -21,6 +21,10 @@
+     pub section_index: u32,
+     /// The index of the glyph's line.
+     pub line_index: u32,
++    /// BYO/OS: which one of the font it is, for those who draw it themselves
++    pub glyph: u16,
++    /// BYO/OS: the index in `TextLayoutInfo::fonts`
++    pub font_index: u32,
+ }
+ 
+ /// Information about a glyph in an atlas.
 --- a/src/pipeline.rs
 +++ b/src/pipeline.rs
 @@ -11,7 +11,7 @@
@@ -88,7 +101,26 @@
              for item in line.items() {
                  match item {
                      PositionedLayoutItem::GlyphRun(glyph_run) => {
-@@ -386,6 +423,17 @@
+@@ -368,6 +405,18 @@
+                         let font = run.font();
+                         let font_size = run.font_size();
+                         let coords = run.normalized_coords();
++                        let is_same = |f: &GlyphFont| {
++                            f.font == *font && f.size == font_size && f.coords == *coords
++                        };
++                        let known = layout_info.fonts.iter().position(is_same);
++                        let font_index = known.unwrap_or(layout_info.fonts.len()) as u32;
++                        if known.is_none() {
++                            layout_info.fonts.push(GlyphFont {
++                                font: font.clone(),
++                                size: font_size,
++                                coords: coords.to_vec(),
++                            });
++                        }
+                         let variations_hash = FixedHasher.hash_one(coords);
+                         let font_atlas_key = FontAtlasKey {
+                             id: font.data.id() as u32,
+@@ -386,6 +435,17 @@
  
                          let mut maybe_scaler = None;
  
@@ -106,7 +138,7 @@
                          for glyph in glyph_run.positioned_glyphs() {
                              let Ok(glyph_id) = u16::try_from(glyph.id) else {
                                  continue;
-@@ -413,17 +461,22 @@
+@@ -413,17 +473,22 @@
                                                  .build(),
                                          );
                                      }
@@ -132,7 +164,16 @@
                              let size = atlas_info.rect.size();
  
                              layout_info.glyphs.push(PositionedGlyph {
-@@ -448,10 +501,10 @@
+@@ -437,6 +502,8 @@
+                                 atlas_info,
+                                 section_index,
+                                 line_index: line_index as u32,
++                                glyph: glyph_id,
++                                font_index,
+                             });
+                         }
+ 
+@@ -448,10 +515,10 @@
                                  glyph_run.offset() + glyph_run.advance(),
                                  line.metrics().block_max_coord,
                              ),
@@ -145,10 +186,21 @@
                              underline_thickness: run.metrics().underline_size,
                          });
                      }
-@@ -476,6 +529,19 @@
+@@ -476,6 +543,30 @@
      }
  }
  
++/// BYO/OS: a font with its size in physical pixels, and where it is on each of its axes
++#[derive(Clone, Debug, PartialEq)]
++pub struct GlyphFont {
++    /// Its file
++    pub font: parley::FontData,
++    /// In physical pixels
++    pub size: f32,
++    /// From -1 to 1 for each axis, as in `avar`, times 16384
++    pub coords: Vec<i16>,
++}
++
 +/// BYO/OS: the font that a text is meant to have, without those for the letters that are missing in it
 +fn first_family(family: &FontFamily<'_>) -> Option<FontFamily<'static>> {
 +    let name = match family {
@@ -165,6 +217,32 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
+@@ -487,6 +578,9 @@
+     pub scale_factor: f32,
+     /// Scaled and positioned glyphs in screenspace
+     pub glyphs: Vec<PositionedGlyph>,
++    /// BYO/OS: the fonts that these are of
++    #[reflect(ignore)]
++    pub fonts: Vec<GlyphFont>,
+     /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
+     /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
+     /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
+@@ -511,6 +605,7 @@
+     pub fn clear(&mut self) {
+         self.scale_factor = 1.;
+         self.glyphs.clear();
++        self.fonts.clear();
+         self.inline_boxes.clear();
+         self.run_geometry.clear();
+         self.size = Vec2::ZERO;
+@@ -525,6 +620,7 @@
+         Self {
+             scale_factor: 1.,
+             glyphs: Default::default(),
++            fonts: Default::default(),
+             run_geometry: Default::default(),
+             size: Vec2::ZERO,
+             cursor: None,
 --- a/src/text.rs
 +++ b/src/text.rs
 @@ -66,6 +66,65 @@

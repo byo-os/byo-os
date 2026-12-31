@@ -227,6 +227,32 @@ pub fn caret_in_window(
     Rect::from_corners(to.transform_point2(rect.min), to.transform_point2(rect.max))
 }
 
+/// The first caret that is drawn in something, in the window
+pub fn caret_inside(world: &World, outer: Entity) -> Option<Rect> {
+    let mut left = vec![outer];
+    while let Some(entity) = left.pop() {
+        if let Some(children) = world.get::<Children>(entity) {
+            left.extend(children.iter().rev());
+        }
+        let Some(marks) = world.get::<Marks>(entity) else {
+            continue;
+        };
+        let caret = |m: &&Mark| m.range.is_empty() && m.color.is_some();
+        let Some(caret) = marks.0.iter().find(caret) else {
+            continue;
+        };
+        let text = world.get::<TextProps>(entity)?;
+        return Some(caret_in_window(
+            text.content.as_deref().unwrap_or_default(),
+            world.get(entity)?,
+            world.get(entity)?,
+            world.get(entity)?,
+            caret.range.start,
+        ));
+    }
+    None
+}
+
 // -- Marks -----------------------------------------------------------------------
 
 /// What marks look like, from their classes
@@ -296,10 +322,10 @@ impl Mark {
 #[derive(Clone, PartialEq, Debug)]
 pub struct Drawn {
     pub rect: Rect,
-    color: Color,
-    radius: f32,
+    pub color: Color,
+    pub radius: f32,
     /// Lines and carets are over the text.
-    is_over: bool,
+    pub is_over: bool,
 }
 
 #[derive(Component, Default, Debug)]

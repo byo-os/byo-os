@@ -9,7 +9,7 @@ use bevy::input::keyboard::{Key, KeyboardFocusLost, KeyboardInput};
 use bevy::input::mouse::{MouseButtonInput, MouseMotion};
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
-use bevy::window::{CursorGrabMode, CursorMoved, PrimaryWindow, RequestRedraw, WindowEvent};
+use bevy::window::{CursorGrabMode, CursorMoved, PrimaryWindow, WindowEvent};
 use byo_orchestrator::process::ProcessId;
 use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
@@ -68,80 +68,33 @@ fn app_with_output() -> (App, Output) {
     (app, output)
 }
 
-fn single(schedule: &mut Schedule) {
-    schedule.set_executor(bevy::ecs::schedule::SingleThreadedExecutor::new());
-}
-
 fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     let captures = events::engine::CaptureState::default();
     let (tx, rx) = std::sync::mpsc::channel();
     let on_key_done = move |done| tx.send(done).unwrap_or_default();
     let mut app = App::new();
-    app.add_plugins((
-        MinimalPlugins,
-        bevy::asset::AssetPlugin {
-            file_path: "../../assets".into(),
-            ..default()
-        },
-        bevy::input::InputPlugin,
-        bevy::window::WindowPlugin {
-            primary_window: Some(Window {
-                resolution: (1280, 720).into(),
-                ..default()
-            }),
-            exit_condition: bevy::window::ExitCondition::DontExit,
-            ..default()
-        },
-        bevy::transform::TransformPlugin,
-        bevy::image::ImagePlugin::default(),
-        bevy::mesh::MeshPlugin,
-        bevy::camera::CameraPlugin,
-        bevy::text::TextPlugin,
-        bevy::ui::UiPlugin,
-        bevy::a11y::AccessibilityPlugin,
-        bevy::picking::DefaultPickingPlugins,
-    ));
-    app.init_asset::<TextureAtlasLayout>()
-        .init_asset::<StandardMaterial>()
-        .init_asset::<render::group::GroupMaterial>()
-        .init_asset::<render::relief::ReliefMaterial>()
-        .init_asset::<render::edges::EdgesMaterial>()
-        .init_asset::<render::splash::SplashMaterial>()
-        .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
-            30,
-        )))
-        .insert_resource(plugin::WorldScale(0.001))
-        .insert_resource(emitter.clone())
-        .insert_resource(events::engine::spawn_engine(
-            emitter,
-            captures.clone(),
-            on_key_done,
-        ))
-        .insert_resource(events::seat::Seats::new("compositor".into(), rx))
-        .insert_resource(captures)
-        .init_resource::<IdMap>()
-        .init_resource::<KittyGfxImageStore>()
-        .init_resource::<buffer::Conversions>()
-        .init_resource::<io::DeferredTtyEvents>()
-        .init_resource::<scroll::ScrollPhysics>()
-        .add_message::<ByoBatch>()
-        .add_message::<RequestRedraw>()
-        .add_plugins((
-            measure::MeasurePlugin,
-            text::MarksPlugin,
-            terminal::TerminalPlugin,
-            frame::FramePlugin,
-            idle::IdlePlugin,
-            screenshot::ScreenshotPlugin,
-            scroll_message::ScrollMessagePlugin,
-        ))
-        .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
+    let window = Window {
+        resolution: (1280, 720).into(),
+        ..default()
+    };
+    engine::parts(&mut app, "../../assets".into(), Some(window));
+    app.insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
+        30,
+    )))
+    .insert_resource(plugin::WorldScale(0.001))
+    .insert_resource(emitter.clone())
+    .insert_resource(events::engine::spawn_engine(
+        emitter,
+        captures.clone(),
+        on_key_done,
+    ))
+    .insert_resource(events::seat::Seats::new("compositor".into(), rx))
+    .insert_resource(captures)
+    .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
     plugin::add_object_systems(&mut app);
     plugin::add_pointer_events(&mut app);
     plugin::add_seats(&mut app);
-    // The theme is that of a thread.
-    app.edit_schedule(PreUpdate, single)
-        .edit_schedule(PostUpdate, single);
+    engine::use_one_thread(&mut app);
     app.world_mut().spawn((
         Camera2d,
         Camera {

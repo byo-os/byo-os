@@ -122,7 +122,25 @@ pub fn now() -> u64 {
     time.tv_sec as u64 * 1_000_000 + time.tv_nsec as u64 / 1000
 }
 
-#[cfg(not(unix))]
+/// This counts for the whole computer, too.
+#[cfg(windows)]
+pub fn now() -> u64 {
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn QueryPerformanceCounter(count: *mut i64) -> i32;
+        fn QueryPerformanceFrequency(frequency: *mut i64) -> i32;
+    }
+    let (mut count, mut frequency) = (0, 0);
+    // SAFETY: They only write to these.
+    unsafe {
+        QueryPerformanceCounter(&mut count);
+        QueryPerformanceFrequency(&mut frequency);
+    }
+    let time = count.max(0) as u128 * 1_000_000 / frequency.max(1) as u128;
+    time as u64
+}
+
+#[cfg(not(any(unix, windows)))]
 pub fn now() -> u64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START

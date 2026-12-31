@@ -404,7 +404,7 @@ pub fn build(app: &mut App) {
 }
 
 /// The ID that something gets for its name
-fn id_of(name: &str) -> String {
+pub fn id_of(name: &str) -> String {
     let mut id = String::new();
     for c in name.chars() {
         match c {
@@ -466,6 +466,7 @@ pub fn arrange(
         Option<&WindowNumber>,
         Option<&monitors::ForMonitor>,
         Has<PrimaryWindow>,
+        Option<&crate::native::WindowOf>,
     )>,
     monitors: Query<&Monitor>,
     follows: Option<Res<FollowsMonitors>>,
@@ -517,7 +518,7 @@ pub fn arrange(
 
     let mut found: Vec<Found> = Vec::new();
     for (number, entity) in &order {
-        let Ok((_, mut window, _, monitor, _)) = windows.get_mut(*entity) else {
+        let Ok((_, mut window, _, monitor, _, of)) = windows.get_mut(*entity) else {
             continue;
         };
         let pixels = window.physical_size();
@@ -544,9 +545,11 @@ pub fn arrange(
             vec![(monitor.or_else(only).unwrap_or_default(), all)]
         });
         let base = window.resolution.base_scale_factor();
+        let own_name = of.map(|of| of.screen.clone());
         let mut shown_first = None;
         for (i, (plug, part)) in parts.into_iter().enumerate() {
             let (id, name) = match follows {
+                _ if let Some(own) = &own_name => (own.clone(), window.title.clone()),
                 Some(_) if !plug.is_empty() => (id_of(&plug), name_of(&plug, *number as usize + i)),
                 _ => (format!("screen-{number}"), format!("Display {number}")),
             };
@@ -829,7 +832,7 @@ fn number(value: f64) -> String {
 /// PostUpdate system: an object for each screen, for those who put something on them.
 fn tell_screens(
     screens: Res<Screens>,
-    windows: Query<&Window>,
+    windows: Query<Option<&crate::native::WindowOf>, With<Window>>,
     follows: Option<Res<FollowsMonitors>>,
     nodes: Query<&ByoNode>,
     emitter: Option<Res<StdoutEmitter>>,
@@ -866,6 +869,8 @@ fn tell_screens(
                 }
                 Source::Window(window, _) if follows.is_none() && windows.contains(window) => {
                     props.push(Prop::flag("window"));
+                    let of = windows.get(window).ok().flatten();
+                    props.extend(of.map(|of| Prop::val("of", of.id.as_str())));
                 }
                 Source::Window(..) => {}
             }

@@ -27,6 +27,7 @@ use color::Space;
 const UNKNOWN: f32 = 4.0;
 
 /// What the display that a window is on can do
+#[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Ability {
     /// How bright something can be there at most, as a multiple of white
@@ -109,6 +110,7 @@ pub struct Lights {
 }
 
 impl Lights {
+    #[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
     fn set(&self, window: Entity, ability: Ability) -> bool {
         let mut known = self.known.lock().unwrap_or_else(PoisonError::into_inner);
         known.insert(window, ability) != Some(ability)

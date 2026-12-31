@@ -14,6 +14,7 @@ pub mod lexer;
 pub mod memory;
 pub mod mime;
 pub mod parser;
+pub mod pipes;
 pub mod props;
 pub mod protocol;
 #[cfg(unix)]

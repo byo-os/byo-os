@@ -8,6 +8,7 @@ use bevy::asset::io::file::FileAssetReader;
 use bevy::prelude::*;
 use bevy::text::{FontAtlasSet, FontCx, FontVariationTag, FontVariations};
 use byo::FromProps;
+use parley::GenericFamily;
 use parley::fontique::{Blob, Collection, FontInfoOverride};
 use serde::Deserialize;
 
@@ -743,9 +744,30 @@ fn choose_emoji(store: &FontStore, font_cx: &mut FontCx) {
     }
 }
 
+/// The font for all that doesn't say one, instead of ours
+#[derive(Resource)]
+pub struct UsualFont(pub String);
+
+impl UsualFont {
+    /// What it is called in the collection, if it is there
+    fn find(&self, collection: &mut Collection) -> Option<String> {
+        if self.0 != "system-ui" {
+            return collection.family_id(&self.0).map(|_| self.0.clone());
+        }
+        let id = collection
+            .generic_families(GenericFamily::SystemUi)
+            .next()?;
+        collection.family_name(id).map(str::to_owned)
+    }
+}
+
 /// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource, and tell the
 /// text engine about the fonts to fall back to. It reads those when it needs them.
-pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
+pub fn setup_font_store(
+    mut commands: Commands,
+    mut font_cx: ResMut<FontCx>,
+    usual: Option<Res<UsualFont>>,
+) {
     let toml_bytes = include_str!("../../../assets/fonts/fonts.toml");
     let mut store = FontStore::from_toml(toml_bytes);
     let locale = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
@@ -774,6 +796,9 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         );
     }
     choose_emoji(&store, &mut font_cx);
+    if let Some(usual) = usual.and_then(|u| u.find(&mut font_cx.collection)) {
+        store.default_text_family = usual;
+    }
     info!(
         "FontStore loaded: {} families, text default={}, tty default={}",
         store.families.len(),

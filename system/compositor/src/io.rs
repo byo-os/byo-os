@@ -62,6 +62,20 @@ pub enum TtyEvent {
 /// Where messages go: stdout, or a buffer in tests.
 type Output = Box<dyn Write + Send>;
 
+/// Where commands come from, if that isn't stdin
+#[derive(Resource)]
+pub struct Source(Mutex<Option<Box<dyn Read + Send>>>);
+
+impl Source {
+    pub fn new(input: Box<dyn Read + Send>) -> Self {
+        Self(Mutex::new(Some(input)))
+    }
+
+    fn take(&self) -> Option<Box<dyn Read + Send>> {
+        self.0.lock().unwrap().take()
+    }
+}
+
 /// Resource wrapping a shared stdout emitter for sending BYO commands.
 #[derive(Resource, Clone)]
 pub struct StdoutEmitter {
@@ -72,6 +86,13 @@ impl StdoutEmitter {
     pub fn new() -> Self {
         // Stdout alone would write each line by itself. Every frame ends with a flush.
         let output: Output = Box::new(io::BufWriter::new(io::stdout()));
+        Self {
+            inner: Arc::new(Mutex::new(Emitter::new(output))),
+        }
+    }
+
+    /// One for a host that is somewhere else
+    pub fn with(output: Output) -> Self {
         Self {
             inner: Arc::new(Mutex::new(Emitter::new(output))),
         }
@@ -343,7 +364,9 @@ pub fn setup_io(
     engine: Res<EngineHandle>,
     emitter: Res<StdoutEmitter>,
     outside: Option<Res<Outside>>,
+    source: Option<Res<Source>>,
 ) {
+    let source = source.and_then(|s| s.take());
     let clipboards = outside.map(|outside| outside.feed.clone());
     let (tx, rx) = tracked_channel::<StdinEvent>("stdin", 1024, 512);
 
@@ -366,16 +389,16 @@ pub fn setup_io(
             clipboards,
             pipe_target: "/".to_string(),
         };
-        let stdin = io::stdin();
+        // The orchestrator is gone. But if stdout is a terminal, someone is trying things out, and wants to see them.
+        let stays = source.is_none() && io::stdout().is_terminal();
+        let mut input = source.unwrap_or_else(|| Box::new(io::stdin()));
         let mut buf = vec![0u8; 64 * 1024];
         info!("stdin reader started");
         loop {
-            match stdin.lock().read(&mut buf) {
+            match input.read(&mut buf) {
                 Ok(0) => {
                     debug!("stdin EOF");
-                    // The orchestrator is gone. But if stdout is a terminal,
-                    // someone is trying things out, and wants to see them.
-                    if !io::stdout().is_terminal() {
+                    if !stays {
                         let _ = handler.tx.send(StdinEvent::Closed);
                         handler.waker.wake();
                     }
@@ -398,6 +421,7 @@ pub fn setup_io(
     emitter.frame(|em| {
         byo::byo_write!(em,
             #observe view,text,layer,window,lock,tty,G
+            #observe native,native-window
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
             #observe hold,drag-watcher
             #observe font,font-library,skin,palette,key-bindings,display-settings
@@ -408,6 +432,10 @@ pub fn setup_io(
             #handle view?buffer-formats,view?screenshot
             #handle view?scroll-to,view?scroll-by
             #handle view?capture,layer?capture
+            #handle native?measure,native-window?measure,native?reveal,native?focus,native?blur
+            #handle native-window?minimize,native-window?maximize
+            #handle native-window?restore,native-window?fullscreen,native-window?move,native-window?resize
+            #handle native-window?raise
             #handle hold?carry
             #handle view?reveal,text?reveal,layer?reveal
             #handle view?text-hit,text?text-hit,view?text-move

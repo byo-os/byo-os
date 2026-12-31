@@ -41,6 +41,10 @@ use crate::wake::Waker;
 #[derive(Resource)]
 pub struct WorldScale(pub f32);
 
+/// What commands and props become, before anything is laid out
+#[derive(SystemSet, Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct ObjectsSet;
+
 pub struct ByoPlugin;
 
 impl Plugin for ByoPlugin {
@@ -109,7 +113,7 @@ impl Plugin for ByoPlugin {
 /// Both happen in the background, and what needs them isn't drawn until they are
 /// done. Without this, a UI that doesn't change stays invisible until the next
 /// input event.
-fn redraw_until_ready(app: &mut App) {
+pub fn redraw_until_ready(app: &mut App) {
     app.add_systems(
         Update,
         |fonts: Res<font::FontStore>,
@@ -148,6 +152,7 @@ pub fn add_object_systems(app: &mut App) {
     app.init_resource::<style::breakpoint::Breakpoints>()
         .init_resource::<scale::Scale>();
     screens::build(app);
+    crate::native::build(app);
     app.add_systems(
         PostUpdate,
         (scale::tell_display, scale::fit_camera)
@@ -196,6 +201,7 @@ pub fn add_object_systems(app: &mut App) {
             transition::systems::redraw_transitions,
         )
             .chain()
+            .in_set(ObjectsSet)
             .before(UiSystems::Prepare)
             // What is hidden isn't seen for a frame first.
             .before(VisibilitySystems::VisibilityPropagate),
@@ -326,7 +332,7 @@ pub fn add_seats(app: &mut App) {
 }
 
 /// Startup system: spawn the propagation engine thread.
-fn setup_engine(mut commands: Commands, emitter: Res<io::StdoutEmitter>, waker: Res<Waker>) {
+pub fn setup_engine(mut commands: Commands, emitter: Res<io::StdoutEmitter>, waker: Res<Waker>) {
     let capture_state = events::engine::CaptureState::default();
     let (tx, rx) = std::sync::mpsc::channel();
     let waker = (*waker).clone();

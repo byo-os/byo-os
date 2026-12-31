@@ -23,6 +23,7 @@ use crate::idle::{Idle, Wish};
 use crate::io::{ByoBatch, StdoutEmitter};
 use crate::locked;
 use crate::measure::MeasureRequest;
+use crate::native::{self, NativeProps};
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
@@ -315,6 +316,19 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 target,
                 props,
                 ..
+            } if native::is_ask(kind.as_str()) && native_window(world, target).is_some() => {
+                if let Some(object) = native_window(world, target)
+                    && let Some(ask) = native::Ask::new(kind.as_str(), props)
+                {
+                    world.write_message(native::Asked { object, ask });
+                }
+            }
+
+            byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
             } if is_own_pointer(world, target) => {
                 if let Some(step) = RemoteStep::from_message(kind.as_str(), props) {
                     let is_remote = prop_flag(props, "remote");
@@ -576,7 +590,16 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     } else if !is_root {
         tree::lift(world, entity);
     }
+    if matches!(kind.as_str(), "view" | "text" | "native") {
+        native::keep_aria(world, entity, props, replace);
+    }
     match kind.as_str() {
+        "native-window" | "native" => {
+            set_component::<NativeProps>(world, entity, props, replace);
+            native::keep_screen(world, entity);
+            let props = native::view_props(&kind, props, replace);
+            set_component::<ViewProps>(world, entity, &props, replace);
+        }
         "view" => set_component::<ViewProps>(world, entity, props, replace),
         "lock" => {
             set_component::<ViewProps>(world, entity, props, replace);
@@ -648,7 +671,7 @@ fn set_component<T: Component<Mutability = Mutable> + FromProps>(
 fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::Prop]) -> Entity {
     let entity = world.spawn(ByoNode::new(id, kind)).id();
     match kind {
-        "view" | "lock" | "hold" => {
+        "view" | "lock" | "hold" | "native" | "native-window" => {
             world.entity_mut(entity).insert((
                 ByoView,
                 ViewProps::default(),
@@ -660,6 +683,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 Effects::default(),
                 ActiveTransitions::default(),
             ));
+            if kind.starts_with("native") {
+                world.entity_mut(entity).insert(NativeProps::default());
+            }
             if kind == "lock" {
                 world.entity_mut(entity).insert(locked::LOCK);
             }
@@ -792,6 +818,13 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
 fn is_own_pointer(world: &World, target: &str) -> bool {
     let seats = world.get_resource::<Seats>();
     seats.is_some_and(|s| s.full_name(target) == s.own(POINTER))
+}
+
+/// The `native-window` with this ID
+fn native_window(world: &World, target: &str) -> Option<Entity> {
+    let entity = world.resource::<IdMap>().get_entity(target)?;
+    let node = world.get::<ByoNode>(entity)?;
+    (node.kind == "native-window").then_some(entity)
 }
 
 /// The `pointer` with this ID, if someone else has made it

@@ -5,6 +5,7 @@
 use resvg::tiny_skia::{Pixmap, Transform};
 use resvg::usvg::{Options, Resolvers, Tree};
 
+#[cfg(unix)]
 pub mod xcursor;
 
 /// How wide and high all are without scaling. What is seen is smaller.

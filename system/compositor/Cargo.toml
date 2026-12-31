@@ -11,7 +11,7 @@ raw-window-handle = "0.6"
 bevy.workspace = true
 bytes.workspace = true
 alacritty_terminal = { version = "0.25", default-features = false }
-serde.workspace = true
+serde = { workspace = true, features = ["rc"] }
 toml.workspace = true
 base64 = "0.22"
 # The version that Bevy uses
@@ -25,6 +25,8 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 half = { version = "2", default-features = false }
 # ICC profiles, as in the version that image uses
 moxcms = "0.7"
+# Only for its feature, which GTK needs: with the same ones everywhere, Bevy isn't built again for each platform.
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The version that wgpu uses

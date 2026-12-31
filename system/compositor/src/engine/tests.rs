@@ -1,0 +1,387 @@
+//! An engine as a host has it: commands go in as bytes, and frames come out.
+
+use std::io::{self, Read, Write};
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+
+use super::*;
+
+struct Pipe(Receiver<Vec<u8>>, Vec<u8>);
+
+impl Read for Pipe {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if self.1.is_empty() {
+            self.1 = self.0.recv().unwrap_or_default();
+        }
+        let count = self.1.len().min(buf.len());
+        buf[..count].copy_from_slice(&self.1[..count]);
+        self.1.drain(..count);
+        Ok(count)
+    }
+}
+
+#[derive(Clone, Default)]
+struct Said(Arc<Mutex<Vec<u8>>>);
+
+impl Write for Said {
+    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+        self.0.lock().unwrap().extend_from_slice(data);
+        Ok(data.len())
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+struct Sizes;
+
+impl Widgets for Sizes {
+    fn measure(&mut self, widget: &Asking) -> Measured {
+        let label = widget.props.get("label").unwrap_or_default();
+        Measured {
+            width: 20.0 + 10.0 * label.len() as f32,
+            height: 24.0,
+            ..default()
+        }
+    }
+}
+
+struct Host {
+    engine: Engine,
+    input: Sender<Vec<u8>>,
+    said: Said,
+    /// All that there is, as a backend would have it
+    nodes: Vec<Element>,
+    windows: Vec<WindowState>,
+    fonts: Vec<FontId>,
+}
+
+impl Host {
+    fn new() -> Self {
+        let (input, pipe) = channel();
+        let said = Said::default();
+        let engine = Engine::new(Options {
+            input: Box::new(Pipe(pipe, Vec::new())),
+            output: Box::new(said.clone()),
+            wake: Box::new(|| {}),
+            types: vec!["button".into(), "window".into()],
+            widgets: Box::new(Sizes),
+            font: None,
+            assets: Some("../../assets".into()),
+        });
+        Self {
+            engine,
+            input,
+            said,
+            nodes: Vec::new(),
+            windows: Vec::new(),
+            fonts: Vec::new(),
+        }
+    }
+
+    fn send(&mut self, commands: &str) {
+        let data = format!("\x1b_B{commands}\x1b\\");
+        self.input.send(data.into_bytes()).unwrap();
+        self.settle();
+    }
+
+    fn update(&mut self) -> Frame {
+        let frame = self.engine.update();
+        self.fonts.extend(frame.fonts.iter().map(|f| f.0));
+        for new in &frame.windows {
+            self.windows.retain(|w| w.id != new.id);
+            self.windows.push(new.clone());
+        }
+        self.windows.retain(|w| !frame.closed.contains(&w.id));
+        for new in &frame.changed {
+            self.nodes.retain(|n| n.id != new.id);
+            self.nodes.push(new.clone());
+        }
+        self.nodes.retain(|n| !frame.removed.contains(&n.id));
+        frame
+    }
+
+    /// Until nothing changes any more
+    fn settle(&mut self) {
+        let mut quiet = 0;
+        for _ in 0..500 {
+            std::thread::sleep(Duration::from_millis(4));
+            let frame = self.update();
+            quiet = if frame.is_empty() && !frame.is_moving {
+                quiet + 1
+            } else {
+                0
+            };
+            if quiet > 10 {
+                return;
+            }
+        }
+        panic!("it never settles");
+    }
+
+    fn find(&self, name: &str) -> &Element {
+        let found = self.nodes.iter().find(|n| n.name.as_deref() == Some(name));
+        found.unwrap_or_else(|| panic!("there is no {name}: {:#?}", self.nodes))
+    }
+
+    fn said(&self) -> String {
+        String::from_utf8(std::mem::take(&mut *self.said.0.lock().unwrap())).unwrap()
+    }
+
+    fn window(&mut self, content: &str) -> NodeId {
+        self.send(&format!(
+            "+native-window w:a title=\"A\" width=400 height=300 min-width=200 {{ {content} }}"
+        ));
+        let id = self.windows[0].id;
+        self.engine.input(Input::Resize {
+            window: id,
+            width: 400.0,
+            height: 300.0,
+            scale: 2.0,
+        });
+        self.settle();
+        id
+    }
+}
+
+#[test]
+fn a_window_with_things_in_it() {
+    let mut host = Host::new();
+    host.settle();
+    let said = host.said();
+    assert!(
+        said.contains("+native-widgets widgets types=\"button window\""),
+        "{said}"
+    );
+    let around = |is_dark, accent: &str| Input::Surroundings {
+        is_dark,
+        accent: Some(accent.into()),
+    };
+    host.engine.input(around(false, "#3584e4"));
+    host.settle();
+    let said = host.said();
+    assert!(
+        said.contains("types=\"button window\" color-scheme=light accent=\"#3584e4\""),
+        "{said}"
+    );
+    host.engine.input(around(false, "#3584e4"));
+    host.settle();
+    assert!(!host.said().contains("native-widgets"));
+    let window = host.window(
+        "+view a:box class=\"m-[10px] w-[100px] h-[50px] p-[5px] bg-[#ff0000] rounded-[8px] overflow-hidden\" {
+           +text a:text content=\"Hi there\" class=\"text-[16px] text-[#0000ff]\" }
+         +native a:ok widget=button label=\"Okay\" default class=\"self-start ml-[10px]\"",
+    );
+    let state = &host.windows[0];
+    assert_eq!((state.title.as_str(), state.size), ("A", [400.0, 300.0]));
+    assert_eq!((state.min, state.max), ([200.0, 120.0], [None, None]));
+    assert_eq!(host.find("w:a").rect, [0.0, 0.0, 400.0, 300.0]);
+    assert_eq!(host.find("w:a").parent, None);
+
+    let view = host.find("a:box");
+    assert_eq!(
+        (view.parent, view.rect),
+        (Some(window), [10.0, 10.0, 100.0, 50.0])
+    );
+    assert_eq!((view.radii, view.clips), ([8.0; 4], [true, true]));
+    let Look::Box(look) = &view.look else {
+        panic!("{view:?}");
+    };
+    assert_eq!(look.background, [1.0, 0.0, 0.0, 1.0]);
+
+    let text = host.find("a:text");
+    assert_eq!(text.parent, Some(view.id));
+    let Look::Text(letters) = &text.look else {
+        panic!("{text:?}");
+    };
+    assert_eq!(letters.content, "Hi there");
+    let [run] = &letters.runs[..] else {
+        panic!("{letters:?}");
+    };
+    assert_eq!((run.size, run.color), (16.0, [0.0, 0.0, 1.0, 1.0]));
+    assert_eq!(run.glyphs.len(), 8);
+    assert!(
+        run.glyphs
+            .windows(2)
+            .all(|g| g[0].1 < g[1].1 && g[0].2 == g[1].2),
+        "{run:?}"
+    );
+    assert!(run.glyphs[0].1 < 3.0 && run.glyphs[0].2 > 10.0, "{run:?}");
+    assert!(host.fonts.contains(&run.font));
+
+    let button = host.find("a:ok");
+    assert_eq!(button.rect, [10.0, 70.0, 60.0, 24.0]);
+    let Look::Widget(widget) = &button.look else {
+        panic!("{button:?}");
+    };
+    assert_eq!(widget.name, "button");
+    assert_eq!(widget.props["label"], "Okay");
+    assert_eq!(widget.props["default"], "true");
+
+    host.send("@native a:ok label=\"No\"");
+    assert_eq!(host.find("a:ok").rect[2], 40.0);
+    host.send("-view a:box");
+    assert!(
+        !host
+            .nodes
+            .iter()
+            .any(|n| n.name.as_deref() == Some("a:text"))
+    );
+    assert_eq!(host.find("a:ok").rect[1], 0.0);
+    host.send("-native-window w:a");
+    assert!(host.nodes.is_empty() && host.windows.is_empty());
+}
+
+#[test]
+fn what_people_do_is_heard() {
+    let mut host = Host::new();
+    let window = host.window(
+        "+view a:view class=\"w-[100px] h-[50px]\" events=\"pointerdown,click,keydown\" focusable
+         +native a:ok widget=button label=\"Okay\"",
+    );
+    host.said();
+    host.engine.input(Input::Pointer {
+        window,
+        x: 20.0,
+        y: 20.0,
+    });
+    host.settle();
+    for down in [true, false] {
+        let button = "left".to_owned();
+        host.engine.input(Input::Button {
+            window,
+            button,
+            down,
+        });
+        host.settle();
+    }
+    let said = host.said();
+    assert!(said.contains("!pointerdown 0 a:view"), "{said}");
+    host.send("!ack pointerdown 0 handled=false");
+    host.send(".focus a:view");
+    host.engine.input(Input::Key {
+        window,
+        key: "b".into(),
+        code: "KeyB".into(),
+        text: Some("b".into()),
+        down: true,
+        repeat: false,
+    });
+    host.settle();
+    let said = host.said();
+    assert!(
+        said.contains("!keydown 0 a:view") && said.contains("code=KeyB"),
+        "{said}"
+    );
+
+    let node = host.find("a:ok").id;
+    host.engine.input(Input::Widget {
+        node,
+        event: "press".into(),
+        props: Vec::new(),
+    });
+    let said = host.said();
+    assert!(said.contains("!press 0 a:ok seat="), "{said}");
+    // Nobody has changed it, so it shows again what it did.
+    let next = host.engine.next().expect("it waits for an answer");
+    std::thread::sleep(next.saturating_duration_since(Instant::now()));
+    let frame = host.update();
+    assert_eq!(
+        frame.changed.iter().map(|n| n.id).collect::<Vec<_>>(),
+        [node]
+    );
+    assert!(host.engine.next().is_none());
+
+    host.engine.input(Input::Close { window });
+    host.settle();
+    let said = host.said();
+    assert!(said.contains("!close 0 w:a"), "{said}");
+    assert_eq!(host.windows.len(), 1, "it is up to whoever has made it");
+}
+
+#[test]
+fn two_windows_are_two_screens() {
+    let mut host = Host::new();
+    let first = host.window("+view a:one class=\"w-full h-full\"");
+    host.send("+native-window w:b title=\"B\" width=200 height=100 parent=w:a modal { +view a:two class=\"w-full h-full\" }");
+    let second = host
+        .windows
+        .iter()
+        .find(|w| w.name == "w:b")
+        .unwrap()
+        .clone();
+    assert_eq!((second.parent, second.is_modal), (Some(first), true));
+    let window = second.id;
+    host.engine.input(Input::Resize {
+        window,
+        width: 200.0,
+        height: 100.0,
+        scale: 1.0,
+    });
+    host.settle();
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 400.0, 300.0]);
+    assert_eq!(host.find("a:two").rect, [0.0, 0.0, 200.0, 100.0]);
+    let said = host.said();
+    assert!(
+        said.contains("+screen window-w-b") && said.contains("of=w:b"),
+        "{said}"
+    );
+    // A menu that someone else puts there
+    host.send("+view p:menu screen=window-w-b class=\"absolute left-[20px] top-[30px] w-[50px] h-[40px]\"");
+    let menu = host.find("p:menu");
+    assert_eq!(
+        (menu.parent, menu.rect),
+        (Some(window), [20.0, 30.0, 50.0, 40.0])
+    );
+    // Those who don't say where only cover all of the plane, and draw on some of it.
+    host.send(
+        "+view p:all class=\"absolute left-0 top-0 w-full h-full pointer-events-none\" { \
+         +view p:here class=\"absolute left-[20px] top-[30px] w-[50px] h-[40px] bg-black\" }",
+    );
+    assert_eq!(host.find("p:all").parent, Some(first));
+    host.send("@view p:here class=\"absolute left-[450px] top-[30px] w-[50px] h-[40px] bg-black\"");
+    assert_eq!(host.find("p:all").parent, Some(window));
+    host.send(".maximize w:b");
+}
+
+#[test]
+fn input_methods_know_where_the_caret_is() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:field class=\"w-[200px] p-[10px]\" events=\"textinput,composition\" focusable input-purpose=search {
+             +text a:t content=\"Milk\" marks=\"0 bg-fg\"
+         }
+         +native a:ok widget=button label=\"Okay\"",
+    );
+    host.said();
+    host.send(".focus a:field");
+    // It has been told by now, so ask what the engine remembers.
+    let field = host.find("a:field").id;
+    let typing = host.engine.typing.clone();
+    assert!(typing.is_on && typing.node == Some(field), "{typing:?}");
+    assert_eq!(typing.purpose.as_deref(), Some("search"));
+    let [x, y, _, height] = typing.caret.expect("there is one");
+    assert!(
+        (x - 10.0).abs() < 1.0 && (y - 10.0).abs() < 1.0 && height > 10.0,
+        "{typing:?}"
+    );
+
+    host.send("@text a:t marks=\"4 bg-fg\"");
+    let [moved, ..] = host.engine.typing.caret.unwrap();
+    assert!(moved > x + 15.0, "{moved}");
+
+    host.engine.input(Input::Text { text: "é".into() });
+    host.settle();
+    let said = host.said();
+    assert!(
+        said.contains("!textinput 0 a:field") && said.contains('é'),
+        "{said}"
+    );
+
+    let node = host.find("a:ok").id;
+    host.engine.input(Input::TakeFocus { node });
+    host.settle();
+    assert!(!host.engine.typing.is_on && host.engine.typing.caret.is_none());
+}

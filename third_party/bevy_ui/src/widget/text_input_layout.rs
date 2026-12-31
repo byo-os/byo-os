@@ -432,6 +432,9 @@ pub fn update_editable_text_layout(
                                     atlas_info,
                                     section_index: brush.section_index,
                                     line_index: line_index as u32,
+                                    // BYO/OS: nobody asks for those of this widget.
+                                    glyph: glyph.id as u16,
+                                    font_index: 0,
                                 });
                             }
 

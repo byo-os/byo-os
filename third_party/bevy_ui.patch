@@ -51,3 +51,15 @@
  
          let MeasureArgs {
              available_width,
+--- a/src/widget/text_input_layout.rs
++++ b/src/widget/text_input_layout.rs
+@@ -432,6 +432,9 @@
+                                     atlas_info,
+                                     section_index: brush.section_index,
+                                     line_index: line_index as u32,
++                                    // BYO/OS: nobody asks for those of this widget.
++                                    glyph: glyph.id as u16,
++                                    font_index: 0,
+                                 });
+                             }
+ 

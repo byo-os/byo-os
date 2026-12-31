@@ -21,6 +21,10 @@ pub struct PositionedGlyph {
     pub section_index: u32,
     /// The index of the glyph's line.
     pub line_index: u32,
+    /// BYO/OS: which one of the font it is, for those who draw it themselves
+    pub glyph: u16,
+    /// BYO/OS: the index in `TextLayoutInfo::fonts`
+    pub font_index: u32,
 }
 
 /// Information about a glyph in an atlas.

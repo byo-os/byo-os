@@ -128,17 +128,26 @@ fn on_disk() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+#[cfg(windows)]
+pub use temporary::{anonymous, path_of};
+
+/// They are on one, though they are only written to it if there is too little memory.
+#[cfg(windows)]
+fn on_disk() -> io::Result<File> {
+    anonymous()
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 pub fn anonymous() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 fn on_disk() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
 pub fn path_of(_: &File) -> String {
     String::new()
 }
@@ -320,6 +329,73 @@ mod named {
         fn drop(&mut self) {
             unlink(&self.name);
             let _ = std::fs::remove_file(self.folder.join(&self.name));
+        }
+    }
+}
+
+/// For Windows, where a temporary file goes away with whoever has opened it, also after a crash, and stays in memory if there is
+/// enough. The folder for them belongs to one person.
+#[cfg(windows)]
+mod temporary {
+    use std::fs::File;
+    use std::io;
+    use std::os::windows::ffi::OsStringExt as _;
+    use std::os::windows::fs::OpenOptionsExt as _;
+    use std::os::windows::io::{AsRawHandle as _, RawHandle};
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    const GENERIC_READ: u32 = 0x8000_0000;
+    const GENERIC_WRITE: u32 = 0x4000_0000;
+    const DELETE: u32 = 0x0001_0000;
+    const FILE_ATTRIBUTE_TEMPORARY: u32 = 0x100;
+    const FILE_FLAG_DELETE_ON_CLOSE: u32 = 0x0400_0000;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetFinalPathNameByHandleW(
+            file: RawHandle,
+            path: *mut u16,
+            length: u32,
+            flags: u32,
+        ) -> u32;
+    }
+
+    pub fn anonymous() -> io::Result<File> {
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        let mut options = File::options();
+        options
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .access_mode(GENERIC_READ | GENERIC_WRITE | DELETE)
+            .attributes(FILE_ATTRIBUTE_TEMPORARY)
+            .custom_flags(FILE_FLAG_DELETE_ON_CLOSE);
+        loop {
+            let next = NEXT.fetch_add(1, Ordering::Relaxed);
+            let name = format!("byo-{}-{next}.tmp", std::process::id());
+            match options.open(std::env::temp_dir().join(name)) {
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
+                result => return result,
+            }
+        }
+    }
+
+    /// Where others can open it for as long as this process has it open.
+    pub fn path_of(file: &File) -> String {
+        let mut path = vec![0; 1024];
+        loop {
+            let length = path.len() as u32;
+            // SAFETY: It writes no more than `length`, and the file is open.
+            let written = unsafe {
+                GetFinalPathNameByHandleW(file.as_raw_handle(), path.as_mut_ptr(), length, 0)
+            };
+            // If it is too long, this is how much it needs.
+            if written >= length {
+                path.resize(written as usize + 1, 0);
+                continue;
+            }
+            let path = std::ffi::OsString::from_wide(&path[..written as usize]);
+            return path.to_string_lossy().into_owned();
         }
     }
 }

@@ -22,6 +22,8 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 
 use super::config::{EventSubscriptions, Phase};
 use super::dead_keys::{self, KeyboardLayout, Press};
+use serde::Serialize;
+
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use super::lock::PointerLock;
 use super::shortcut::{self, ShortcutProps, Which};
@@ -188,7 +190,24 @@ pub struct Seats {
     modifiers: HashSet<KeyCode>,
     /// As the engine knows it.
     pointer_seat: Option<String>,
+    /// Keys that nobody had a use for, see [`Self::take_left`]
+    left: Vec<KeyLeft>,
 }
+
+/// A key that nobody had a use for
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct KeyLeft {
+    pub key: String,
+    pub code: String,
+    pub shift: bool,
+    pub ctrl: bool,
+    pub alt: bool,
+    pub meta: bool,
+    pub repeat: bool,
+}
+
+/// If nobody takes them, only so many are kept.
+const MOST_LEFT: usize = 16;
 
 impl Seats {
     pub fn new(client: String, done: Receiver<KeyDone>) -> Self {
@@ -198,7 +217,24 @@ impl Seats {
             done: Mutex::new(done),
             modifiers: HashSet::new(),
             pointer_seat: None,
+            left: Vec::new(),
         }
+    }
+
+    /// Keys that nobody had a use for, so the system can have them, or the widget that has the focus
+    pub fn take_left(&mut self) -> Vec<KeyLeft> {
+        std::mem::take(&mut self.left)
+    }
+
+    /// Whether an object has the focus of any seat
+    pub fn has_focus(&self, id: &str) -> bool {
+        let mut seats = self.seats.values();
+        seats.any(|seat| seat.focus.last().is_some_and(|f| f.target == id))
+    }
+
+    /// What has the focus of a seat
+    pub fn focus_of(&self, seat: &str) -> Option<&str> {
+        Some(&self.seats.get(seat)?.focus.last()?.target)
     }
 
     /// What has the focus of whoever uses the pointer.
@@ -1302,15 +1338,49 @@ impl Run<'_> {
             return;
         }
         let m = key.modifiers;
-        if !key.down || m.ctrl || m.alt || m.meta {
+        if !key.down {
             return;
         }
+        if m.ctrl || m.alt || m.meta {
+            self.leave(key);
+            return;
+        }
+        let is_native = self
+            .focused(seat)
+            .is_some_and(|e| self.kind(e) == Some("native"));
         match key.key.as_str() {
             "Tab" => self.move_focus(seat, m.shift),
+            _ if is_native => self.leave(key),
             // It may still be held from what has given it the focus.
             "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat, key.is_remote),
-            _ => {}
+            _ => self.leave(key),
         }
+    }
+
+    fn leave(&mut self, key: &KeyInput) {
+        let left = &mut self.seats.left;
+        if key.is_remote || left.len() >= MOST_LEFT {
+            return;
+        }
+        let Modifiers {
+            shift,
+            ctrl,
+            alt,
+            meta,
+        } = key.modifiers;
+        left.push(KeyLeft {
+            key: key.key.clone(),
+            code: key.code.clone(),
+            shift,
+            ctrl,
+            alt,
+            meta,
+            repeat: key.repeat,
+        });
+    }
+
+    fn kind(&self, entity: Entity) -> Option<&str> {
+        self.world.get::<ByoNode>(entity).map(|n| n.kind.as_str())
     }
 
     fn start_keys(&mut self) {

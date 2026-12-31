@@ -130,6 +130,7 @@ pub struct Input(Source, Step);
 pub struct Feed(Arc<Mutex<Vec<Input>>>);
 
 impl Feed {
+    #[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
     fn push(&self, step: Step) {
         if let Ok(mut inputs) = self.0.lock() {
             inputs.push(Input(Source::Touchpad, step));

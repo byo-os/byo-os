@@ -405,6 +405,18 @@ impl TextPipeline {
                         let font = run.font();
                         let font_size = run.font_size();
                         let coords = run.normalized_coords();
+                        let is_same = |f: &GlyphFont| {
+                            f.font == *font && f.size == font_size && f.coords == *coords
+                        };
+                        let known = layout_info.fonts.iter().position(is_same);
+                        let font_index = known.unwrap_or(layout_info.fonts.len()) as u32;
+                        if known.is_none() {
+                            layout_info.fonts.push(GlyphFont {
+                                font: font.clone(),
+                                size: font_size,
+                                coords: coords.to_vec(),
+                            });
+                        }
                         let variations_hash = FixedHasher.hash_one(coords);
                         let font_atlas_key = FontAtlasKey {
                             id: font.data.id() as u32,
@@ -490,6 +502,8 @@ impl TextPipeline {
                                 atlas_info,
                                 section_index,
                                 line_index: line_index as u32,
+                                glyph: glyph_id,
+                                font_index,
                             });
                         }
 
@@ -529,6 +543,17 @@ impl TextPipeline {
     }
 }
 
+/// BYO/OS: a font with its size in physical pixels, and where it is on each of its axes
+#[derive(Clone, Debug, PartialEq)]
+pub struct GlyphFont {
+    /// Its file
+    pub font: parley::FontData,
+    /// In physical pixels
+    pub size: f32,
+    /// From -1 to 1 for each axis, as in `avar`, times 16384
+    pub coords: Vec<i16>,
+}
+
 /// BYO/OS: the font that a text is meant to have, without those for the letters that are missing in it
 fn first_family(family: &FontFamily<'_>) -> Option<FontFamily<'static>> {
     let name = match family {
@@ -553,6 +578,9 @@ pub struct TextLayoutInfo {
     pub scale_factor: f32,
     /// Scaled and positioned glyphs in screenspace
     pub glyphs: Vec<PositionedGlyph>,
+    /// BYO/OS: the fonts that these are of
+    #[reflect(ignore)]
+    pub fonts: Vec<GlyphFont>,
     /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
     /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
     /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
@@ -577,6 +605,7 @@ impl TextLayoutInfo {
     pub fn clear(&mut self) {
         self.scale_factor = 1.;
         self.glyphs.clear();
+        self.fonts.clear();
         self.inline_boxes.clear();
         self.run_geometry.clear();
         self.size = Vec2::ZERO;
@@ -591,6 +620,7 @@ impl Default for TextLayoutInfo {
         Self {
             scale_factor: 1.,
             glyphs: Default::default(),
+            fonts: Default::default(),
             run_geometry: Default::default(),
             size: Vec2::ZERO,
             cursor: None,
