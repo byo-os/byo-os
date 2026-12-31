@@ -349,6 +349,25 @@ fn a_restart_of_either_side() {
     drop(old);
 }
 
+/// What is in the file is always the newest, also if the thread that sends saves something at the same time.
+#[test]
+fn a_pause_is_remembered() {
+    let both = Both::new(own_peer("Laptop"));
+    fs::write(both.folder.at("from/a.txt"), "x").unwrap();
+    both.outbox.set_around(outgoing::Around::default());
+    let id = both.send(&["from/a.txt"]);
+    let path = both.folder.at(&format!("state/out/{id}.json"));
+    for round in 0..300 {
+        let is_paused = round % 2 == 0;
+        thread::scope(|scope| {
+            scope.spawn(|| both.outbox.save_again(&id));
+            scope.spawn(|| both.outbox.pause(&id, is_paused));
+        });
+        let saved: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(saved["is_paused"], is_paused, "{round}");
+    }
+}
+
 #[test]
 fn only_what_was_accepted() {
     let friend = Peer {

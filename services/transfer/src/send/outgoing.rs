@@ -152,6 +152,8 @@ pub struct Outgoing {
     total: AtomicU64,
     /// Nothing is sent any more.
     halt: AtomicBool,
+    /// Held while the state is taken and written, see [`Outbox::save`]
+    saving: Mutex<()>,
 }
 
 /// What others show of it
@@ -205,6 +207,7 @@ impl Outgoing {
                 control: None,
             }),
             halt: AtomicBool::new(false),
+            saving: Mutex::new(()),
         }
     }
 
@@ -382,12 +385,19 @@ impl Outbox {
     }
 
     fn save(&self, outgoing: &Outgoing) {
+        // Otherwise, what another thread has read before could be written last, and something that was paused would go on after a restart.
+        let _saving = lock(&outgoing.saving);
         let saved = lock(&outgoing.state).saved.clone();
         let path = self.folder.join(format!("{}.json", outgoing.id));
         let text = serde_json::to_vec(&saved).map_err(io::Error::from);
         if let Err(e) = text.and_then(|t| store(&path, t)) {
             tracing::warn!("can't remember what is being sent: {e}");
         }
+    }
+
+    #[cfg(test)]
+    pub fn save_again(&self, id: &str) {
+        self.save(&self.find(id).unwrap());
     }
 
     fn change(&self, outgoing: &Outgoing, f: impl FnOnce(&mut State)) {
