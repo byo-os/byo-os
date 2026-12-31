@@ -14,6 +14,172 @@ struct Host {
     settings: bool,
     web: Web,
     characters: Option<Characters>,
+    preferences: Preferences,
+    /// The requests for text that an app has copied
+    copying: Vec<u64>,
+    copies: u64,
+}
+
+const TEXT: &str = "text/plain;charset=utf-8,text/plain";
+
+/// Answers `setting` objects as `services/settings/SETTINGS.md` says, for apps without a settings service of their own.
+/// What is chosen counts until the page is left.
+#[derive(Default)]
+struct Preferences {
+    settings: std::collections::BTreeMap<String, Setting>,
+    chosen: std::collections::HashMap<(String, String), (String, String)>,
+    said: u64,
+}
+
+#[derive(Default)]
+struct Setting {
+    place: (String, String),
+    default: Option<String>,
+}
+
+fn prop<'a>(props: &'a [byo::Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        byo::Prop::Value { key, value } if key == name => Some(&**value),
+        byo::Prop::Boolean { key } if key == name => Some("true"),
+        _ => None,
+    })
+}
+
+impl Preferences {
+    fn say(&mut self, id: &str) -> Option<Command> {
+        let setting = self.settings.get(id)?;
+        let chosen = self.chosen.get(&setting.place);
+        let mut props = Vec::new();
+        if let Some((value, kind)) = chosen {
+            props.push(byo::Prop::val("value", value.clone()));
+            props.push(byo::Prop::val("type", kind.clone()));
+        } else {
+            let default = setting.default.iter();
+            props.extend(default.map(|v| byo::Prop::val("value", v.clone())));
+            props.push(byo::Prop::flag("unset"));
+        }
+        self.said += 1;
+        Some(Command::Event {
+            kind: byo::EventKind::Change,
+            seq: self.said - 1,
+            id: id.to_owned().into(),
+            props,
+        })
+    }
+
+    /// The answers, if the command is about a setting
+    fn take(&mut self, command: &Command) -> Option<Vec<Command>> {
+        match command {
+            Command::Upsert { kind, id, props } if kind == "setting" => {
+                let part = |name| prop(props, name).unwrap_or_default().to_owned();
+                let setting = Setting {
+                    place: (part("domain"), part("key")),
+                    default: prop(props, "default").map(str::to_owned),
+                };
+                self.settings.insert(id.to_string(), setting);
+                Some(self.say(id).into_iter().collect())
+            }
+            Command::Patch { kind, .. } if kind == "setting" => Some(Vec::new()),
+            Command::Destroy { kind, id } if kind == "setting" => {
+                self.settings.remove(&**id);
+                Some(Vec::new())
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if matches!(kind.as_str(), "set" | "unset") => {
+                let place = self.settings.get(&**target)?.place.clone();
+                match prop(props, "value").filter(|_| kind.as_str() == "set") {
+                    Some(value) => {
+                        let guess = match value {
+                            "true" | "false" => "bool",
+                            _ if value.parse::<f64>().is_ok_and(f64::is_finite) => "number",
+                            _ => "string",
+                        };
+                        let kind = prop(props, "type").unwrap_or(guess);
+                        self.chosen
+                            .insert(place.clone(), (value.to_owned(), kind.to_owned()));
+                    }
+                    None => drop(self.chosen.remove(&place)),
+                }
+                // Whoever sent it knows already.
+                let others = self.settings.iter();
+                let others = others.filter(|(id, s)| s.place == place && ***id != **target);
+                let others: Vec<String> = others.map(|(id, _)| id.clone()).collect();
+                Some(others.iter().filter_map(|id| self.say(id)).collect())
+            }
+            _ => None,
+        }
+    }
+}
+
+impl Host {
+    /// What the browser itself offers to apps that ask who does, and what becomes of what they copy
+    fn broker(&mut self, commands: &mut Vec<Command>) -> (Vec<Command>, Vec<String>) {
+        let mut replies = Vec::new();
+        let mut copied = Vec::new();
+        commands.retain(|command| {
+            match command {
+                Command::Pragma(byo::PragmaKind::Observe(types)) => {
+                    let offers = [
+                        ("opener", "apps:opener", vec![]),
+                        (
+                            "clipboard",
+                            "web:clipboard",
+                            vec![byo::Prop::val("types", TEXT)],
+                        ),
+                    ];
+                    for (kind, id, props) in offers {
+                        if types.iter().any(|t| t == kind) {
+                            replies.push(Command::Upsert {
+                                kind: kind.into(),
+                                id: id.into(),
+                                props,
+                            });
+                        }
+                    }
+                }
+                Command::Upsert { kind, id, props }
+                    if kind == "clipboard"
+                        && prop(props, "text").is_none()
+                        && prop(props, "types").is_some_and(|t| t.contains("text/plain")) =>
+                {
+                    self.copies += 1;
+                    self.copying.push(self.copies);
+                    replies.push(Command::Request {
+                        kind: byo::RequestKind::from_wire("paste"),
+                        seq: self.copies,
+                        targets: vec![id.clone()],
+                        props: vec![byo::Prop::val("type", TEXT)],
+                    });
+                }
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "paste" => {
+                    let known = self.copying.iter().position(|n| n == seq);
+                    // Only the last thing that someone has copied counts.
+                    if known.is_some_and(|i| i + 1 == self.copying.len())
+                        && let Some(text) = prop(props, "text")
+                    {
+                        copied.push(text.to_owned());
+                    }
+                    self.copying.retain(|n| n > seq);
+                    return false;
+                }
+                _ if !self.settings => {
+                    if let Some(answers) = self.preferences.take(command) {
+                        replies.extend(answers);
+                        return false;
+                    }
+                }
+                _ => {}
+            }
+            true
+        });
+        (replies, copied)
+    }
 }
 
 thread_local! {
@@ -256,6 +422,19 @@ pub extern "C" fn stdout_chunk() {
                 unsafe { launch(app.as_ptr(), app.len()) };
             }
         }
+        let (offers, copied) = HOST.with_borrow_mut(|host| host.broker(&mut out));
+        replies.extend(offers);
+        #[cfg(target_arch = "wasm32")]
+        for text in &copied {
+            #[link(wasm_import_module = "byo")]
+            unsafe extern "C" {
+                fn copied(ptr: *const u8, len: usize);
+            }
+            // SAFETY: the import decodes the slice before returning.
+            unsafe { copied(text.as_ptr(), text.len()) };
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        drop(copied);
         let (out, requests) = route(out, HOST.with_borrow(|host| host.settings));
         send(&requests, true);
         commit(&out);
@@ -358,6 +537,32 @@ mod tests {
             service,
             parse("?read 8 all domain=appearance .copy history id=3")
         );
+    }
+
+    #[test]
+    fn apps_hear_their_settings_and_the_offers_of_the_browser() {
+        let mut host = Host::default();
+        let mut ask = |text: &str| {
+            let mut commands = parse(text);
+            let (replies, copied) = host.broker(&mut commands);
+            (replies, copied, commands)
+        };
+        let (replies, _, rest) = ask("+setting a domain=notes key=size default=14 +view b");
+        assert_eq!(replies, parse("!change 0 a value=14 unset"));
+        assert_eq!(rest, parse("+view b"));
+        ask("+setting c domain=notes key=size");
+        let (replies, ..) = ask(".set a value=18");
+        assert_eq!(replies, parse("!change 2 c value=18 type=number"));
+        let (replies, ..) = ask(".unset c");
+        assert_eq!(replies, parse("!change 3 a value=14 unset"));
+        // Other objects take `.set`, too.
+        assert_eq!(ask(".set player volume=0.5").2.len(), 1);
+        let (replies, ..) = ask("#observe opener,clipboard");
+        assert_eq!(replies.len(), 2);
+        let (replies, ..) = ask("+clipboard copy1 types=\"text/plain\"");
+        assert!(matches!(&replies[..], [Command::Request { seq: 1, .. }]));
+        assert_eq!(ask(".paste 1 type=text/plain text=Hello").1, ["Hello"]);
+        assert!(ask(".paste 1 type=text/plain text=Again").1.is_empty());
     }
 
     #[test]

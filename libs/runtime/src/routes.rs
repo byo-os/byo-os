@@ -7,7 +7,15 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
 /// Private destinations live only in the app's logical history.
+/// Whether it has a place in the history. Others are only a layout, as `CONTROLS.md` allows.
+pub fn is_routed(view: &ObjectState) -> bool {
+    view.props.contains_key("route")
+}
+
 pub fn is_private(view: &ObjectState) -> bool {
+    if !is_routed(view) {
+        return true;
+    }
     match view.props.get("private") {
         Some(PropValue::Flag) => true,
         Some(PropValue::Str(value)) => value == "true",
@@ -42,6 +50,15 @@ impl Routes {
         let mut operations = HashMap::new();
         for view in tree.objects_of_type("navigation-view") {
             let id = &view.id;
+            if !is_routed(view) {
+                if old
+                    .get(id)
+                    .is_some_and(|n| n.kind == view.kind && is_routed(n))
+                {
+                    return Err(format!("navigation-view {id} requires route"));
+                }
+                continue;
+            }
             let prop = |key: &str| match view.props.get(key) {
                 Some(PropValue::Str(s)) if !s.trim().is_empty() => Ok(s.as_str()),
                 _ => Err(format!("navigation-view {id} requires {key}")),
@@ -57,7 +74,7 @@ impl Routes {
             if !names.insert(name) {
                 return Err(format!("duplicate navigator name {name}"));
             }
-            if let Some(prev) = old.get(id).filter(|n| n.kind == view.kind)
+            if let Some(prev) = old.get(id).filter(|n| n.kind == view.kind && is_routed(n))
                 && (prev.props.get("name") != view.props.get("name")
                     || is_private(prev) != is_private(view))
             {

@@ -36,6 +36,11 @@ approximate compositor effects. The layout checks do not verify a native
 window manager, PBR materials, arbitrary transforms of clipped ancestors,
 or the compositor’s pixel output.
 
+### Classes and controls
+
+[The class suite](../web/classes.test.cjs) checks what classes come to, in which order they count, their variants, that nothing
+of an app gets into a stylesheet as it is, and what lists, tables, tabs, sliders, fields and menus tell the app.
+
 ### Text and field regression tests
 
 Run `node platforms/web/text.test.cjs` after building both tally and the
@@ -118,7 +123,9 @@ that check.
   tokens on the way into the renderer. Reads are observed through JS property
   access. Rust can consume properties earlier. Screenshot uses a browser capture
   page and does not supply a render tree. Only use synthetic test fixtures.
-- Class matches include CSS selectors and numeric utilities, concentric corners and safe-area classes.
+- A class counts as handled if [the translator](../web/classes.ts) makes a rule of it in Chromium.
+  `node platforms/web/classes.test.cjs --write` lists those without one in [web-classes.txt](web-classes.txt), and the
+  test fails if that list is wrong. Some of them, such as empty skins, do nothing on the desktop, either.
   An inherited default can already provide the intended result. A selector
   can also miss an element because of its parent, theme, state or viewport.
   Desktop class candidates include literal match arms, utility prefixes and skins.

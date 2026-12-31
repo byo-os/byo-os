@@ -99,7 +99,7 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
                 button.dataset.kind = cancel.dataset.kind = "button";
                 button.dataset.primary = "";
                 const actions=document.createElement("div");
-                actions.className="gap-buttons";
+                actions.style.gap="8px";
                 actions.style.display="flex";
                 actions.style.justifyContent="end";
                 actions.append(cancel,button);
@@ -521,7 +521,34 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
             tab.location.replace(url.href);
             return {app:"browser"};
         }
-        return {error:"unsupported"};
+        if (target === "web:clipboard" && kind === "paste") {
+            if (!enabled("clipboard")) return {error:"failed"};
+            const wanted = String(props.type || "*/*").split(",").map(t => t.split(";")[0].trim());
+            if (!wanted.some(t => ["text/plain","text/*","*/*"].includes(t))) return {error:"no-such-type"};
+            return {type:"text/plain;charset=utf-8",text:await navigator.clipboard.readText()};
+        }
+        const view = target && root.querySelector<HTMLElement>(`[data-id="${CSS.escape(target)}"]`);
+        if (view && kind === "text-hit") return textHit(view,Number(props["client-x"]),Number(props["client-y"]));
+        if (view && kind === "measure" && props.index === undefined) {
+            const {x,y,width,height} = view.getBoundingClientRect();
+            const number = (n: number) => String(Math.round(n*100)/100);
+            return {x:number(x),y:number(y),width:number(width),height:number(height)};
+        }
+        return {error:"unhandled"};
+    }
+
+    // Count characters as the protocol does, not in UTF-16.
+    function textHit(view: HTMLElement, x: number, y: number): Reply {
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return {error:"nothing"};
+        const at = document.caretPositionFromPoint?.(x,y);
+        const old = at ? undefined : document.caretRangeFromPoint?.(x,y);
+        const node = at?.offsetNode ?? old?.startContainer;
+        const text = (node instanceof Element ? node : node?.parentElement)?.closest<HTMLElement>("[data-kind=text]");
+        if (!node || !text?.dataset.id || !view.contains(text)) return {error:"nothing"};
+        const before = document.createRange();
+        before.setStart(text,0);
+        before.setEnd(node,at?.offset ?? old?.startOffset ?? 0);
+        return {target:text.dataset.id,index:String([...before.toString()].length)};
     }
 
     // The same open grant used by ?read is required here. Never give an app
@@ -611,6 +638,7 @@ function browserServices(root: HTMLElement, send: Send, icon?: IconService, gues
         }
         function update(next: Props) {
             current = next;
+            el.mediaProps = next;
             if (!player || disposed) return;
             player.controls = !media || yes(next.controls);
             if (next.muted !== last.muted) player.muted = yes(next.muted);

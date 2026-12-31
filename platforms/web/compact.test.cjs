@@ -4,7 +4,7 @@ const {chromium}=require("playwright");
 
 async function run(browser) {
     const page=await browser.newPage({viewport:{width:360,height:660}});
-    await page.setContent('<body data-theme="standard"><main class="w-full"></main></body>');
+    await page.setContent('<body data-theme="standard"><main style="width:100%"></main></body>');
     for(const file of ["dom.css","controls.css"]) await page.addStyleTag({path:path.join(__dirname,file)});
     await page.addScriptTag({path:path.resolve(process.env.CARGO_TARGET_DIR||"target","web-runtime.js")});
     await page.evaluate(()=>{

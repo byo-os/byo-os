@@ -74,10 +74,10 @@ async function run(root: HTMLElement, app: string) {
         const available: unknown = picker ? await (await fetch("applications.json")).json() : [];
         if (
             !Array.isArray(available) ||
-            !available.every((id) => typeof id === "string" && /^[a-z][a-z0-9-]*$/.test(id))
+            !available.every((entry) => entry && /^[a-z][a-z0-9-]*$/.test(String(entry.id)))
         )
             throw Error("Invalid application catalog");
-        const applications = new Set<string>(available);
+        const applications = new Map<string, Record<string, unknown>>(available.map((entry) => [entry.id, entry]));
         const worker = provider
             ? await sandbox.command(provider).spawn({ stdin: "pipe", stdout: "pipe", stderr: "pipe" })
             : undefined;
@@ -140,13 +140,19 @@ async function run(root: HTMLElement, app: string) {
             }
             if (picker) {
                 const commands = app === "commands";
+                // Quoted strings are the same as in JSON, but for what isn't text.
+                const text = (value: unknown) =>
+                    JSON.stringify(String(value ?? "").replace(/[\p{Cc}\\]/gu, " "));
                 const entries = [...applications]
-                    .map((id) => {
-                        const name = id.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
-                        return commands
-                            ? `+command apps:${id} label="Open ${name}"`
-                            : `+application apps:${id} name="${name}" app-id=${id}`;
-                    })
+                    .filter(([, entry]) => entry.listed)
+                    .map(([id, entry]) =>
+                        commands
+                            ? `+command apps:${id} label=${text(`Open ${entry.name}`)} icon=${text(entry.icon && `fd:${entry.icon} fd:application-x-executable`)}`
+                            : `+application apps:${id} name=${text(entry.name)} icon=${text(entry.icon && `fd:${entry.icon} fd:application-x-executable`)}` +
+                              ` app-id=${text(entry.appId || id)} generic-name=${text(entry.genericName)}` +
+                              ` comment=${text(entry.comment)} keywords=${text(entry.keywords)}` +
+                              ` categories=${text(entry.categories)} native`,
+                    )
                     .join("\n");
                 const catalog = commands ? `+commands apps:all { ${entries} }` : entries;
                 await stdin.write(

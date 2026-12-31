@@ -138,7 +138,7 @@ These are about [phones](../PHONES.md) and touchscreens:
 
 | Domain, key | |
 |---|---|
-| `appearance device` | `auto`, `desktop` or `phone`, for the main screen. It counts more than `device` in the list `screens` of the domain `display`, which the others have. The `appearance` object only has `device=phone`, or nothing |
+| `appearance device` | `auto`, `desktop`, `phone` or `web`, for the main screen. It counts more than `device` in the list `screens` of the domain `display`, which the others have. The `appearance` object only has `device=phone` or `device=web`, or nothing |
 | `home pages` | the apps on the [home screen](../../apps/launcher/HOME.md), a list with a line for each page. `byo-settings delete home pages` goes back to how it was at first |
 | `home dock-size` | how many of the apps kept in the dock are there, `0` to `4` |
 | `sidebars navigation-tabs` | where apps show their sidebar on a phone: `tabs` or `pages`, and `org.example.App=tabs` for single apps, with spaces between them |

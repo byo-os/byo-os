@@ -80,7 +80,9 @@ async function run(browser) {
             throw Error("font axes " + s.fontVariationSettings);
     });
     await element.click();
-    assert.deepEqual(await last(), [7, 0]);
+    // With a pointer, a click has a place, in the object and in the window.
+    const [clicked, code, [event, ...place]] = await last();
+    assert.deepEqual([clicked, code, event, place.length], [7, 26, "click", 6]);
     const bounds = await element.boundingBox();
     await render("text", {
         ...props,

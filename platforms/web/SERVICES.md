@@ -21,7 +21,7 @@ Set `data-allow-links` independently for opening external HTTP(S) links.
 The browser still requires a user gesture for a picker or a new tab.
 Keep these operations in the synchronous response to a press. Apps without
 the corresponding permission receive an error. An unrecognized request
-receives `error=unsupported`. The host never starts external programs.
+receives `error=unhandled`. The host never starts external programs.
 
 ## Icons
 

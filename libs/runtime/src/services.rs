@@ -82,6 +82,9 @@ impl Services {
                 ("icons:all", "icon") => &["name"],
                 ("icons:all", "picture") => &["name", "size", "accent"],
                 ("apps:opener", "open") => &["url"],
+                ("web:clipboard", "paste") => &["type"],
+                (_, "text-hit") => &["client-x", "client-y"],
+                (_, "measure") => &["index"],
                 (_, "save")
                     if runtime
                         .tree()
@@ -145,6 +148,9 @@ impl Services {
                         "icon" => &["name", "theme", "found", "file", "files", "same"],
                         "picture" => &["type", "data", "width", "height"],
                         "save" => &["path", "name", "download"],
+                        "paste" => &["type", "text"],
+                        "text-hit" => &["target", "index"],
+                        "measure" => &["x", "y", "width", "height"],
                         _ => &["text", "base64", "name", "type", "size", "app", "download"],
                     };
                     for key in keys {

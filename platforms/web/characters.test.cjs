@@ -31,19 +31,31 @@ async function check(browser,width) {
         await toggle.click();
     }
     await item("find").fill("U+2192");
-    await item("names-title").waitFor();
+    // On a phone, the details are in a sheet.
+    const phone = width < 620;
+    const details = async inside => {
+        if (phone) await item("do-info").click();
+        await item("names-title").waitFor();
+        await inside();
+        if (phone) {
+            await item("details").getByRole("button",{name:"Close",exact:true}).click();
+            await item("details").waitFor({state:"detached"});
+        }
+    };
     if (process.env.SCREENSHOTS) await page.screenshot({path:path.join(process.env.SCREENSHOTS,"characters-"+width+".png")});
-    assert.equal(await item("picture-text").textContent(),"→");
+    await details(async () => assert.equal(await item("picture-text").textContent(),"→"));
     await item("do-copy").click();
     assert.equal(await page.evaluate(() => window.copied),"→");
     await item("do-favor").click();
     await page.reload();
-    if (width < 620) await item("do-side").click();
+    if (phone) await item("do-side").click();
     await item("cats").getByText("Favorites",{exact:true}).click();
     await item("unicode-i0").click();
-    assert.equal(await item("picture-text").textContent(),"→");
+    await details(async () => assert.equal(await item("picture-text").textContent(),"→"));
     await item("find").fill("snowman");
-    await page.waitForFunction(() => document.querySelector("[data-id=names-title]")?.textContent.toLowerCase().includes("snowman"));
+    await page.waitForFunction(() => document.querySelector("[data-id=unicode-i0]")?.textContent.includes("☃"));
+    await details(() => page.waitForFunction(() =>
+        document.querySelector("[data-id=names-title]").textContent.toLowerCase().includes("snowman")));
     assert.deepEqual(errors,[]);
     await page.close();
 }

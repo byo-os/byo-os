@@ -14,7 +14,7 @@ A phone can have a monitor, whose windows work like on any desktop. So this is a
 byo-settings write appearance device phone
 ```
 
-`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px. Each other screen has its own, in the list
+`device` is `auto`, `desktop`, `phone` or `web` (see [Devices](DEVICES.md)), for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px. Each other screen has its own, in the list
 `screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. People choose all of them in Settings > Display. The `screen`
 objects say what comes out of that, and `appearance` what the main one is:
 

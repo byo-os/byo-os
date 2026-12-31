@@ -1,14 +1,12 @@
 [data-kind] { box-sizing: border-box; min-width: 0; }
+[data-phone] { --byo-phone:1; }
+[data-kind]:not([data-phone])[data-device] { --byo-phone:0; }
 :is([data-kind="app-window"], [data-kind="view"], [data-kind="layer"]) { display: flex; }
 [data-kind="layer"] { isolation: isolate; }
-.flex-col { flex-direction: column; }
-.flex-row { flex-direction: row; }
-.flex-1 { flex: 1; }
-.w-full { width: 100%; }
-.h-full { height: 100%; }
-[data-kind].hidden { display: none; }
 
 dialog[data-kind]:not([open]) { display: none; }
+/* What classes such as `md:flex-row` measure, unless a window has one inside. */
+:is([data-screen], [data-app]), [data-kind="app-window"] { container: byo-window / inline-size; }
 [data-screen="web"] { width: 100%; min-height: 100dvh; }
 [data-screen="web"] > section[data-kind="app-window"] { min-height: 100dvh; width: 100%; }
 [data-kind="toolbar"], [data-kind="toolbar-item"] { display: flex; align-items: center; }
@@ -21,8 +19,6 @@ dialog[data-kind]:not([open]) { display: none; }
 }
 [data-kind="menu-item"] { text-align: start; }
 [data-kind="checkbox"] { display: flex; align-items: center; gap: 8px; }
-.text-right { text-align: right; }
-.font-bold { font-weight: bold; }
 [data-kind="navigation-view"] { display: flex; flex-direction: column; }
 [data-kind="navigation-view"] > button { align-self: start; }
 [data-kind="navigation-view"] > div { display: flex; gap: inherit; flex: 1; min-width: 0; }
@@ -38,15 +34,7 @@ dialog[data-kind]:not([open]) { display: none; }
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
 }
 [data-kind][hidden], [data-kind=app], [data-kind=state], [data-kind=clipboard],
-[data-kind=share], [data-kind=paste-request] { display:none; }
-.relative { position:relative; }
-.absolute { position:absolute; }
-.items-center { align-items:center; }
-.items-end { align-items:flex-end; }
-.justify-end { justify-content:flex-end; }
-.justify-center { justify-content:center; }
-.justify-between { justify-content:space-between; }
-.min-h-0 { min-height:0; }
+[data-kind=share], [data-kind=paste-request] { display:none !important; }
 /* Plain multiline fields are the document surface. The surrounding pane
    owns sizing, including when it shares space with a title or status bar. */
 textarea[data-kind=text-field] { resize:none; }
@@ -56,31 +44,6 @@ textarea[data-kind=text-field][data-variant=plain] {
     background:transparent; color:inherit; padding:12px 16px;
     outline:none;
 }
-.shrink-0 { flex-shrink:0; }
-.overflow-clip { overflow:clip; }
-.whitespace-nowrap { white-space:nowrap; }
-.truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.max-w-full { max-width:100%; }
-.rounded { border-radius:4px; }
-.rounded-lg { border-radius:8px; }
-.rounded-xl { border-radius:12px; }
-.rounded-full { border-radius:999px; }
-.border { border:1px solid; }
-.border-2 { border:2px solid; }
-.flex-wrap { flex-wrap:wrap; }
-.m-1 { margin:4px; }
-.mx-1 { margin-inline:4px; }
-.left-2 { left:8px; }
-.top-0 { top:0; }
-.self-stretch { align-self:stretch; }
-.w-px { width:1px; }
-.text-sm { font-size:14px; }
-.font-medium { font-weight:500; }
-.text-xs { font-size:12px; }
-.font-mono { font-family:monospace; }
-.font-semibold { font-weight:600; }
-.font-light { font-weight:300; }
-.opacity-50 { opacity:.5; }
 [data-kind=list-view] { overflow:auto; position:relative; }
 [data-kind=list-view]::after { content:""; display:block; height:var(--extent); }
 [data-kind=list-item] { display:flex; cursor:pointer; position:absolute; height:var(--row); }
@@ -93,10 +56,11 @@ textarea[data-kind=text-field][data-variant=plain] {
     background:var(--surface,Canvas); color:var(--fg-muted,CanvasText);
     border-block:1px solid var(--line-faint,#8884); font-size:12px; font-weight:600;
 }
-[data-table] > header > span, [data-table] > [data-kind=list-item] > [data-slot] {
+[data-table] > header > *, [data-table] > [data-kind=list-item] > [data-slot] {
     display:flex; align-items:center; padding-inline:10px; overflow:hidden; white-space:nowrap;
 }
-[data-table] > header > span + span { border-inline-start:1px solid var(--line-faint,#8884); }
+[data-table] > header > :where(button) { border:0; border-radius:0; background:none; box-shadow:none; font:inherit; color:inherit; min-height:0; }
+[data-table] > header > * + *:is(span,button) { border-inline-start:1px solid var(--line-faint,#8884); }
 [data-table] > :is(header,[data-kind=list-item]) > [data-right] { justify-content:flex-end; text-align:right; }
 [data-table] > [data-kind=list-item] > [data-slot] { grid-column:var(--column); }
 [data-table] > [data-kind=list-item] > [data-column="0"] { display:none; }
@@ -138,11 +102,11 @@ details[data-kind=menu-item] > div { display:grid; }
 dialog[aria-label="Customize toolbar"] { border:1px solid #8885; border-radius:18px; padding:20px; }
 dialog[aria-label="Customize toolbar"] label { display:block; margin:12px 0; }
 [data-kind=file-dialog] { display:none; }
-[data-kind="scroll-view"] { min-height: 0; }
-[data-kind="scroll-view"] > div { display: flex; box-sizing: border-box; }
+/* The content is at least as large as what one sees of it, also for `min-h-full`. */
+[data-kind="scroll-view"] { min-height: 0; display: flex; flex-direction: column; }
+[data-kind="scroll-view"] > div { display: flex; box-sizing: border-box; flex: 1 0 auto; }
 [data-kind="scroll-view"]:not([data-direction=horizontal]) > div:not(.flex-row) { flex-direction: column; }
 [data-kind="scroll-view"]:is([data-direction=horizontal],[data-direction=both]) > div { width: max-content; min-width: 100%; }
-[data-kind="scroll-view"] > .flex-wrap { flex-wrap: wrap; }
 dialog[data-kind=alert][open] { display:flex; flex-direction:column; gap:12px; width:min(92vw,420px); }
 [data-kind=alert] > span { white-space:pre-wrap; }
 [data-kind=alert] > footer { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
@@ -270,9 +234,6 @@ body > main[data-app][data-screen=web] > section[data-kind=app-window]:has(> .h-
 .wasix-bar { display:flex; align-items:center; gap:1rem; padding:10px 14px; font:14px system-ui;
     background:light-dark(#f6f8fc,#17191e); color:light-dark(#323946,#eee); color-scheme:light dark; }
 .wasix-bar a { color:light-dark(#184a9f,#94bcff); font-weight:600; }
-[data-app] .pointer-events-none { pointer-events:none; }
-[data-app] .pointer-events-auto { pointer-events:auto; }
-[data-app] .inset-0 { inset:0; }
 
 /* The spacer represents every possible row. It must never make the
    viewport as tall as the whole collection. */
@@ -316,6 +277,11 @@ body > main[data-app][data-screen=web] > section[data-kind=app-window]:has(> .h-
 [data-kind=toolbar] > [data-kind=toolbar-item] { flex-shrink:0; }
 [data-kind=toolbar] > [data-kind=toolbar-space] { flex:0 0 16px; }
 [data-kind=toolbar] > [data-kind=toolbar-separator] { flex:none; }
+/* The menu of a window without a toolbar */
+[data-kind=app-window]:has(> [data-kind=menu]) { flex-direction:column; }
+[data-kind=app-window] > [data-kind=menu] { order:-1; flex:none; align-self:flex-end; margin:8px 8px 0; z-index:5; }
+[data-kind=app-window]:has(> [data-kind=menu]) > .h-full { flex:1 1 0px; min-height:0; }
+[role=tablist] > [data-edited] > .byo-icon { font-size:.55em; }
 [data-kind=toolbar] > [data-kind=menu] { order:2147483647; flex:none; }
 [data-kind=toolbar] > .byo-more { order:2147483646; flex:none; border-radius:999px; padding-inline:9px; }
 [data-kind=toolbar] > [data-overflowed], [data-kind=toolbar] > .byo-more[hidden] { display:none !important; }
@@ -365,3 +331,13 @@ dialog[aria-label="Customize toolbar"] [data-field] { padding:4px 8px; border:1p
 .byo-bottom-tabs small { position:absolute; top:0; left:56%; max-width:44%; overflow:hidden;
     border-radius:10px; padding:1px 4px; background:var(--accent,Highlight); color:var(--on-accent,white); }
 .byo-bottom-tabs small[data-count] { background:var(--control,ButtonFace); color:var(--fg-muted,currentColor); }
+/* A window about another one has the size that the app says, as far as there is space, and its content stays inside of it. */
+dialog[data-kind=app-window][open] {
+    display:flex; flex-direction:column; box-sizing:border-box; width:min(94vw,var(--window-width,360px)); max-height:94dvh;
+}
+dialog[data-kind=app-window][open]:has(> .h-full) { height:min(var(--window-height,560px),94dvh); padding:0; overflow:hidden; }
+dialog[data-kind=app-window] > .h-full { flex:1 1 0px; min-height:0; }
+dialog[data-kind=app-window] > .byo-window-close {
+    order:-1; flex:none; align-self:flex-end; display:grid; place-items:center; width:32px; height:32px;
+    margin:8px 8px 6px; padding:0; border:0; border-radius:16px; box-shadow:none;
+}

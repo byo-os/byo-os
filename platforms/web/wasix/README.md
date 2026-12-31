@@ -47,6 +47,17 @@ outside that set may remain on disk. Publish from a clean output directory.
 Without an icon option the host includes only the core set.
 [`--icon-base`](../README.md#icon-directory) also accepts a hosted URL.
 
+## What is ours, and what is the desktop's
+
+Only the app itself, and for some apps the service with their data, are the programs of the desktop. The orchestrator and the
+daemons that draw things (controls, text, windows, icons, popups) don't run here. The [shared runtime](../../../libs/runtime) and
+the TypeScript in `platforms/web` do their work, as GTK and Qt do on the other hosts. So a control can differ from the desktop until
+both are changed, and there is no expansion, routing between programs, or firewall. [Classes](../classes.ts) are the exception:
+their rules, colors and skins are read from the source of the compositor when the host is built, and the build fails if that isn't possible.
+
+The [pipe bridge](../examples/pipe.rs) answers `setting` objects for apps without a settings service. What is chosen counts until the page
+is left. It also offers an `opener` for links, which open in a new tab after a click, and the text of the browser's `clipboard`.
+
 ## How the app runs
 
 * [build.py](build.py) compiles app binaries for `wasm32-wasmer-wasi`.

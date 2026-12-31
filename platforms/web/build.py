@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from classes import compile_classes
 from themes import compile_themes
 
 parser = argparse.ArgumentParser()
@@ -25,7 +26,7 @@ subprocess.run(["node", web / "node_modules/typescript/bin/tsc", "--project", we
                 "--outFile", compiled], check=True)
 notice = (web / "icons/LICENSE").read_text()
 core = (web / "icons/core.json").read_text().replace("<", r"\u003c")
-runtime.write_text(f"/* Nudge control icons\n{notice}*/\nconst bundledIcons = {core};\n" + compiled.read_text())
+runtime.write_text(f"/* Nudge control icons\n{notice}*/\nconst bundledIcons = {core};\nconst compositorClasses = {json.dumps(compile_classes(workspace), separators=(',', ':'))};\n" + compiled.read_text())
 subprocess.run([
     "cargo", "build", "--locked", "--release", "-p", "byo-web",
     "--example", app, "--target", "wasm32-unknown-unknown",

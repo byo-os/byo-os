@@ -1,3 +1,8 @@
+async function copyText(text: string) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { window.prompt("Copy this text",text); }
+}
+
 // One mount owns its children. Protocol IDs are local keys, never selectors.
 function renderer(root: HTMLElement, send: Send, decide: Decide, preview: ReturnType<typeof browserServices>["preview"], icon: IconService, graphics = kittyGraphics()) {
     const elements = new Map<string,HostElement>();
@@ -5,6 +10,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     const toolbars = toolbarManager(root,icon,elements);
     const corners = cornerLayout(root);
     const safe = safeLayout(root);
+    watchScheme(root);
     function element(id: string) {
         const el = elements.get(id);
         if (!el) throw new Error("Missing render node " + id);
@@ -20,7 +26,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (!frame) continue;
             const bars = frame.querySelectorAll<HTMLElement>('[data-kind=toolbar]');
             const bar = [...bars].find(el => !el.closest("[inert]") && el.getClientRects().length);
-            const target = bar ?? root;
+            const target = bar ?? frame;
             if (menu.parentElement !== target) target.append(menu);
         }
     }
@@ -62,15 +68,6 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             else if (root.hasAttribute("data-app") && el.dataset.kind !== "app-window" && typeof value === "string" && /^-?\d+(?:\.\d+)?$/.test(value))
                 el.style[key] = value+"px";
         }
-        for (const token of el.classList) {
-            const match = /^(gap|p|px|py|pt|pb|pl|pr|w|h|max-w|text|rounded)-(?:\[(\d+(?:\.\d+)?)px\]|(\d+(?:\.\d+)?))$/.exec(token);
-            if (!match) continue;
-            const utilities = {gap:"gap",p:"padding",px:"paddingInline",py:"paddingBlock",
-                pt:"paddingTop",pb:"paddingBottom",pl:"paddingLeft",pr:"paddingRight","max-w":"maxWidth",
-                w:"width",h:"height",text:"fontSize",rounded:"borderRadius"} as const;
-            const key = utilities[match[1] as keyof typeof utilities];
-            el.style[key] = (match[2] ? Number(match[2]) : Number(match[3]) * 4) + "px";
-        }
         if (props["pointer-events"] === "none") el.style.pointerEvents = "none";
         compositorPaint(el.style,props);
         for (const key of ["variant","tone","size","pressed","raised"]) {
@@ -81,6 +78,23 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const parts = props.transition.split(",").map(s => s.trim());
             if (parts.every(s => /^(left|top|width|height|opacity) \d{1,4}ms ease(?:-in-out|-out|-in)?$/.test(s)))
                 el.style.transition = parts.join(",");
+        }
+    }
+
+    // What a screen reader says: the name of the row that a control is in, if it has none. Never its ID.
+    function named(el: HTMLElement, ...names: Prop[]) {
+        const own = names.find(name => typeof name === "string" && name);
+        if (own) el.setAttribute("aria-label",String(own));
+        else el.removeAttribute("aria-label");
+        el.toggleAttribute("data-unnamed",!own);
+    }
+    function nameAfterRows(changed: HTMLElement[]) {
+        for (const el of changed) {
+            for (const part of [el,...el.querySelectorAll<HTMLElement>("[data-unnamed]")]) {
+                if (!part.hasAttribute("data-unnamed")) continue;
+                const label = part.closest('[data-kind="form-row"]')?.getAttribute("aria-label");
+                if (label) part.setAttribute("aria-label",label);
+            }
         }
     }
 
@@ -97,7 +111,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             choices(el,node,disabled);
             send(handle,3,next);
         };
-        el.setAttribute("aria-label", props.label || node.id);
+        named(el,props["aria-label"],props.label);
         const signature = JSON.stringify([options,props.placeholder]);
         if (el.optionSignature !== signature) {
             el.optionSignature = signature;
@@ -160,8 +174,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     }
 
     function stepper(el: HostElement, node: RenderNode, disabled: boolean) {
-        const {props,handle,id} = node;
-        const name = props.label || id;
+        const {props,handle} = node;
+        const name = props["aria-label"] || props.label || "Value";
         if (!el.firstChild) {
             const minus = document.createElement("button");
             const plus = document.createElement("button");
@@ -190,7 +204,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
     }
 
-    function progress(el: HostElement, {props,id}: RenderNode) {
+    function progress(el: HostElement, {props}: RenderNode) {
         if (!el.firstChild) el.append(document.createElement("span"),document.createElement("progress"),document.createElement("span"));
         const [label,bar,detail] = Array.from(el.children) as [HTMLElement, HTMLProgressElement, HTMLElement];
         label.textContent = props.label || "";
@@ -198,7 +212,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         bar.max = Number(props.max) || 1;
         if (props.value === undefined) bar.removeAttribute("value");
         else bar.value = Number(props.value);
-        bar.setAttribute("aria-label",props.label || id);
+        named(bar,props["aria-label"],props.label);
         bar.dataset.state = props.state || "";
     }
 
@@ -223,7 +237,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const pointer = (e:MouseEvent) => {
             const clicked = (e.target as Element).closest('[role="button"]');
             if (clicked && clicked !== el) return;
-            if (!events.has(e.type) || e.defaultPrevented || (e.target as Element).closest("button,input,select,textarea,[contenteditable]")) return;
+            if (!events.has(e.type) || e.defaultPrevented || (e.target as Element).closest("button:not([data-kind=view]),input,select,textarea,[contenteditable]")) return;
             if (e instanceof PointerEvent && e.type==="pointerdown" && events.has("pointermove")) el.setPointerCapture(e.pointerId);
             const rect=el.getBoundingClientRect();
             const mods = +e.ctrlKey + 2*Number(e.shiftKey) + 4*Number(e.altKey) + 8*Number(e.metaKey);
@@ -234,7 +248,13 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const direct = root.hasAttribute("data-app") && [...events].some(name=>name.startsWith("pointer") || name==="dblclick");
         el.onpointerdown = el.onpointermove = el.onpointerup = el.onpointercancel = el.onpointerleave = el.ondblclick = direct ? pointer : null;
         if (direct && events.has("pointermove")) el.style.touchAction = "none";
-        el.onclick = clickable ? e => { if (!direct || !e.detail || events.has("click")) { e.stopPropagation(); send(handle,0); } } : null;
+        el.onclick = clickable ? e => {
+            if (direct && e.detail && !events.has("click")) return;
+            // A click with the keyboard has no place.
+            if (e.detail && events.has("click") && root.hasAttribute("data-app")) return pointer(e);
+            e.stopPropagation();
+            send(handle,0);
+        } : null;
         if (props["aria-label"]) el.setAttribute("aria-label",String(props["aria-label"]));
         else el.removeAttribute("aria-label");
         if (clickable) el.setAttribute("role","button");
@@ -380,7 +400,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
 
     // LISTS.md encodes cells by slot name. The order of the slots may
     // differ from the columns, and an empty cell may be absent entirely.
-    function table(el: HostElement, props: Props) {
+    function table(el: HostElement, props: Props, handle: Handle) {
         const columns = String(props.columns || "").split("\n").filter(line => line.trim()).map(line => {
             const split = line.indexOf("=");
             const name = split < 0 ? line : line.slice(0,split);
@@ -401,7 +421,14 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const header = el.tableHeader ??= document.createElement("header");
         header.replaceChildren(...columns.map(column => {
             const sorted = column.name === props.sort;
-            const cell = label("span",column.title + (sorted ? flag(props.descending) ? " ↓" : " ↑" : ""));
+            const cell = label(props.sort === undefined ? "span" : "button",
+                column.title + (sorted ? flag(props.descending) ? " ↓" : " ↑" : ""));
+            // The app sorts, and says so with other props. Another column begins with what is smallest.
+            if (cell instanceof HTMLButtonElement) {
+                cell.type = "button";
+                if (sorted) cell.setAttribute("aria-description",flag(props.descending) ? "Descending" : "Ascending");
+                cell.onclick = () => send(handle,30,[column.name,sorted && !flag(props.descending)]);
+            }
             cell.toggleAttribute("data-right",column.right);
             return cell;
         }));
@@ -419,7 +446,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
     function list(el: HostElement, {kind,handle,props}: RenderNode, disabled: boolean) {
         const source = kind === "source-list", grid = kind === "grid-view";
         const count = Number(props.count);
-        const fields = kind === "list-view" ? table(el,props) : [];
+        const fields = kind === "list-view" ? table(el,props,handle) : [];
         // Keep the name, type and value together across phone widths.
         const typed = fields.length === 3 && fields[0].name === "name" && fields[1].name === "kind";
         el.toggleAttribute("data-typed",typed);
@@ -456,22 +483,42 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 markRows(el);
             }
             if (disabled || !count || (!source && !el.clientHeight)) return;
-            const first = source ? 0 : Math.max(0,Math.floor(el.scrollTop/height)-2)*el.columns;
-            const last = source ? count-1 : Math.min(count-1,(Math.ceil((el.scrollTop+el.clientHeight-headerHeight)/height)+3)*el.columns-1);
-            const range = JSON.stringify([first,last]);
-            if (first <= last && el.dataset.range !== range) {
-                el.dataset.range = range;
+            // One and a half screenfuls more on both sides, and again once half of that is used up
+            const seen = [Math.floor(el.scrollTop/height),Math.ceil((el.scrollTop+el.clientHeight-headerHeight)/height)];
+            const rows = Math.max(1,seen[1]-seen[0]), columns = el.columns;
+            const around = (much: number) => source ? [0,count-1] : [Math.max(0,seen[0]-Math.ceil(rows*much))*columns,
+                Math.min(count-1,(seen[1]+Math.ceil(rows*much))*columns-1)];
+            const [first,last] = around(1.5), [from,to] = around(.75);
+            const old: number[] = JSON.parse(el.dataset.range ?? "[]");
+            const enough = old[2] === count && old[3] === columns && old[0] <= from && old[1] >= to;
+            if (first <= last && !enough) {
+                el.dataset.range = JSON.stringify([first,last,count,columns]);
                 send(handle,12,[first,last]);
             }
         };
         if (!count) delete el.dataset.range;
         el.onscroll = source ? null : request;
-        const select = (index: string) => {
+        const many = props.selection === "multiple" && !source;
+        const select = (index: string, how: "only"|"toggle"|"extend"|"all" = "only") => {
             if (props.selection === "none") return;
-            el.dataset.selected = index;
+            el.setAttribute("aria-multiselectable",String(many));
+            const at = Number(index);
+            const chosen = many && how !== "only" ? parseRanges(el.dataset.selected ?? "",count) : [];
+            if (many && how === "all") el.dataset.selected = count ? "0-"+(count-1) : "";
+            else if (many && how === "toggle") {
+                const others = chosen.flatMap(([a,b]) => at < a || at > b ? [[a,b]] : [[a,at-1],[at+1,b]].filter(([c,d]) => c <= d));
+                el.dataset.selected = writeRanges(others.length === chosen.length && !chosen.some(([a,b]) => at >= a && at <= b)
+                    ? [...others,[at,at]] : others);
+            } else if (many && how === "extend") {
+                const start = el.anchor ?? at;
+                el.dataset.selected = writeRanges([[Math.min(start,at),Math.max(start,at)]]);
+            } else el.dataset.selected = index;
+            if (how !== "extend") el.anchor = at;
+            el.current = index;
             markRows(el);
             if (source) compact.chosen(el);
-            send(handle,13,index);
+            if (many) send(handle,29,[el.dataset.selected,at]);
+            else send(handle,13,index);
             if (source) {
                 for (const layout of layouts.values()) layout();
                 compact.headings();
@@ -483,25 +530,34 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const row = (event.target as Element).closest<HostElement>("[data-index]");
             if (!row || row.parentElement !== el || row.heading || row.unavailable) return;
             const index = row.dataset.index!;
-            select(index);
+            select(index,event.shiftKey ? "extend" : event.metaKey || event.ctrlKey ? "toggle" : "only");
             if (event.detail === 2 || event.pointerType === "touch" && props.tap === "open")
                 send(handle,14,index);
         };
         el.onkeydown = e => {
             if (e.target !== el) return;
             const columns = el.columns || 1;
-            const delta: Record<string,number> = {ArrowDown:columns,ArrowUp:-columns,ArrowLeft:-1,ArrowRight:1};
+            const page = Math.max(1,Math.floor((el.clientHeight-headerHeight)/height)-1)*columns;
+            const delta: Record<string,number> = {ArrowDown:columns,ArrowUp:-columns,ArrowLeft:-1,ArrowRight:1,
+                PageDown:page,PageUp:-page,Home:-Infinity,End:Infinity};
+            if (many && count && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+                e.preventDefault();
+                e.stopPropagation();
+                return select(el.current ?? "0","all");
+            }
             if (!grid && ["ArrowLeft","ArrowRight"].includes(e.key)) return;
             if (!Object.hasOwn(delta,e.key) && e.key !== "Enter") return;
             e.preventDefault();
             e.stopPropagation();
             const selected = el.dataset.selected;
             const rows = source ? hostChildren(el).filter(r => !r.hidden && !r.heading && !r.unavailable) : [];
-            const current = source ? rows.findIndex(r => r.dataset.index === selected) : Number(selected || -1);
+            const last = parseRanges(selected ?? "",count).at(-1)?.[1];
+            const current = source ? rows.findIndex(r => r.dataset.index === selected) :
+                many && el.current && last !== undefined ? Number(el.current) : last ?? -1;
             const length = source ? rows.length : count;
             if (!length) return;
             if (e.key === "Enter") {
-                if (current >= 0 && current < length && selected !== undefined) send(handle,14,selected);
+                if (current >= 0 && current < length) send(handle,14,source ? selected! : String(current));
                 return;
             }
             const i = current < 0 ? 0 : Math.max(0,Math.min(length-1,current+delta[e.key]));
@@ -512,7 +568,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 const top = Math.floor(i/columns)*height;
                 if (top < el.scrollTop) el.scrollTop = top;
                 else if (top+height > el.scrollTop+el.clientHeight-headerHeight) el.scrollTop = top+height+headerHeight-el.clientHeight;
-                select(String(i));
+                select(String(i),e.shiftKey ? "extend" : "only");
             }
         };
         el.reveal = value => {
@@ -531,7 +587,24 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         queueMicrotask(request);
     }
 
+    // `selected` is a list of ranges such as "0-4 7", or "all".
+    function parseRanges(text: string, count: number): number[][] {
+        if (text === "all") return count ? [[0,count-1]] : [];
+        return text.split(/\s+/).filter(Boolean).map(part => part.split("-").map(Number)).map(([a,b = a]) => [a,b])
+            .filter(([a,b]) => Number.isInteger(a) && Number.isInteger(b) && a <= b);
+    }
+    function writeRanges(ranges: number[][]) {
+        const all: number[][] = [];
+        for (const [a,b] of ranges.sort((x,y) => x[0]-y[0])) {
+            const last = all.at(-1);
+            if (last && a <= last[1]+1) last[1] = Math.max(last[1],b);
+            else all.push([a,b]);
+        }
+        return all.map(([a,b]) => a === b ? String(a) : a+"-"+b).join(" ");
+    }
+
     function markRows(el: HostElement) {
+        const chosen = parseRanges(el.dataset.selected ?? "",Number.MAX_SAFE_INTEGER);
         let collapsed = false;
         for (const row of hostChildren(el)) {
             if (row.dataset.kind === "source-item") {
@@ -540,7 +613,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             } else if (row.dataset.kind === "list-item") {
                 const columns = el.columns || 1;
                 const index = Number(row.dataset.index);
-                row.style.top = "calc(var(--header-height,0px) + var(--row) * "+Math.floor(index/columns)+")";
+                // Classes such as h-full are about the row, not the list.
+            row.style.height = "var(--row)";
+            row.style.top = "calc(var(--header-height,0px) + var(--row) * "+Math.floor(index/columns)+")";
                 row.style.left = (index%columns)*100/columns+"%";
                 row.style.width = 100/columns+"%";
                 if (el.tableColumns) for (const cell of hostChildren(row)) {
@@ -552,7 +627,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             } else if (row === el.tableHeader) {
                 continue;
             }
-            row.setAttribute("aria-selected",String(row.dataset.index === el.dataset.selected));
+            row.setAttribute("aria-selected",String(chosen.some(([a,b]) => Number(row.dataset.index) >= a && Number(row.dataset.index) <= b)));
         }
     }
 
@@ -579,9 +654,31 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         const panels = hostChildren(el.body!).filter(p => p.tabNode);
         const order = (props.order ?? "").split(/\s+/);
         const rank = (p: HostElement) => order.includes(p.dataset.id!) ? order.indexOf(p.dataset.id!) : Infinity;
-        panels.sort((a,b) => rank(a)-rank(b));
-        const active = panels.find(p => p.dataset.id === (props.active ?? el.current)) ?? panels[0];
+        const pinned = (p: HostElement) => flag(p.tabNode!.props.pinned) ? 0 : 1;
+        panels.sort((a,b) => pinned(a)-pinned(b) || rank(a)-rank(b));
+        const known = panels.find(p => p.dataset.id === (props.active ?? el.current));
+        // The one after a tab that is gone takes its place, or else the one before.
+        const active = known ?? panels[Math.min(el.tabPlace ?? 0,panels.length-1)];
+        if (!known && el.current !== undefined && active) {
+            const {handle} = active.tabNode!;
+            queueMicrotask(() => { if (active.isConnected) send(handle,0); });
+        }
         el.current = active?.dataset.id;
+        el.tabPlace = Math.max(0,panels.indexOf(active));
+        el.stepTab = (by, to) => {
+            const next = to === undefined ? panels[(panels.indexOf(active)+by+panels.length)%panels.length]
+                : typeof to === "number" ? panels[to] : panels.find(p => p.dataset.id === to);
+            next?.tabButton?.click();
+        };
+        el.onkeydown = e => {
+            const turn = e.ctrlKey && ["Tab","PageDown","PageUp"].includes(e.key) || e.metaKey && e.shiftKey && "{}[]".includes(e.key);
+            const digit = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && /^[1-9]$/.test(e.key) ? Number(e.key) : 0;
+            if (e.defaultPrevented || (!turn && !digit)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (digit) el.stepTab!(0,digit === 9 ? panels.length-1 : digit-1);
+            else el.stepTab!(e.key === "PageUp" || e.key === "Tab" && e.shiftKey || "{[".includes(e.key) ? -1 : 1);
+        };
         const bar = el.firstElementChild as HTMLElement;
         const vertical = props.orientation === "vertical";
         bar.setAttribute("aria-orientation",vertical ? "vertical" : "horizontal");
@@ -594,7 +691,15 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const title = node.props.label ?? node.id;
             panel.setAttribute("aria-label",title);
             const button = panel.tabButton ??= document.createElement("button");
-            button.textContent = (flag(node.props.edited) ? "• " : "")+title;
+            // Only the icon of a pinned tab is there, if it has one.
+            const small = flag(node.props.pinned) && !!node.props.icon;
+            button.textContent = small ? "" : title;
+            button.title = small ? title : "";
+            if (small) button.setAttribute("aria-label",title);
+            else button.removeAttribute("aria-label");
+            button.onauxclick = e => {
+                if (e.button === 1 && !flag(node.props.fixed) && !flag(node.props.pinned)) send(node.handle,1);
+            };
             if (node.props.icon) button.prepend(icon(node.props.icon,node.props));
             button.setAttribute("role","tab");
             button.setAttribute("aria-selected",String(panel === active));
@@ -608,8 +713,10 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             buttons.push(button);
             if (!flag(node.props.fixed) && !flag(node.props.pinned)) {
                 const close = panel.closeButton ??= label("button");
-                if (!close.firstChild) close.append(icon("sf:xmark"));
-                close.setAttribute("aria-label","Close "+title);
+                const edited = flag(node.props.edited);
+                close.replaceChildren(icon(edited ? "sf:circle.fill" : "sf:xmark"));
+                close.toggleAttribute("data-edited",edited);
+                close.setAttribute("aria-label","Close "+title+(edited ? ", edited" : ""));
                 close.onclick = () => send(node.handle,1);
                 buttons.push(close);
             }
@@ -681,7 +788,9 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
     }
 
-    function scrollView(el: HostElement, {props,handle}: RenderNode) {
+    const contentWords = (text: string) => text.split(/\s+/).filter(word =>
+        /^(?:@?[a-z0-9-]+:)*(?:flex-(?:row|col|wrap)|gap-|items-|justify-|p[xytrbl]?-)/.test(word) && !word.includes("-safe"));
+    function scrollView(el: HostElement, {props,handle}: RenderNode, words: string[]) {
         if (!el.scrollBody) {
             el.scrollBody = document.createElement("div");
             el.append(el.scrollBody);
@@ -711,15 +820,14 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         el.style.overflowY = props.direction === "horizontal" ? "hidden" : "auto";
         if (props.scrollbar === "none") el.style.scrollbarWidth = "none";
         const inner = el.scrollBody;
-        inner.className = "";
         inner.style.cssText = "";
-        for (const token of Array.from(el.classList)) {
-            if (/^(flex-(row|col|wrap)|gap-|items-|justify-|p[xybt]?-)/.test(token)) {
-                inner.classList.add(token);
-                el.classList.remove(token);
-            }
-        }
-        geometry(inner,{});
+        applyClasses(inner,words.join(" "));
+    }
+
+    function toggleSidebar(el: HostElement) {
+        el.toggleAttribute("data-collapsed");
+        layouts.get(el)?.();
+        el.sidebarChanged?.();
     }
 
     function alertDialog(el: HostElement, {props,handle,alert}: RenderNode) {
@@ -806,15 +914,17 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
         const el = previous;
         if (id.startsWith("/slot/")) el.dataset.slot = id.split("/").at(-1);
-        el.className = props.class ?? "";
-        // Only accept numeric spacing utilities. Never copy arbitrary CSS or HTML.
+        const classes = props.class ?? "";
+        // What a scroll view says about its content is for the box that scrolls.
+        const inside = kind === "scroll-view" ? contentWords(classes) : [];
+        applyClasses(el,inside.length ? classes.split(/\s+/).filter(w => !inside.includes(w)).join(" ") : classes);
         // A range reply can replace all the visible rows. Keep the spacer
-        // sized until requestRows measures the new viewport, otherwise a
+        // and the header sized until requestRows measures the new viewport, otherwise a
         // layout read in this batch clamps scrollTop back to zero.
-        const extent = el.style.getPropertyValue("--extent");
+        const sizes = ["--extent","--header-height","--row"].map(name => [name,el.style.getPropertyValue(name)]);
         el.style.cssText = "";
-        if (extent) el.style.setProperty("--extent",extent);
-        if (kind === "scroll-view") scrollView(el,node);
+        for (const [name,size] of sizes) if (size) el.style.setProperty(name,size);
+        if (kind === "scroll-view") scrollView(el,node,inside);
         geometry(el, props);
         corners.update(el,props);
         safe.update(el,props);
@@ -825,9 +935,19 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         el.hidden = flag(props.hidden);
         if (kind === "app-window") windowLimits(el,props);
         if (kind === "app-window" && !props.parent) {
-            el.style.setProperty("--window-width", Math.max(240,Number(props.width) || 480)+"px");
-            if (root.dataset.app) el.style.setProperty("--window-height",Math.max(240,Number(props.height)||560)+"px");
+            // An app answers !configure with that size. It gets its own back once there is space for it.
+            if (!el.wanted || props.width !== el.configured?.[0] || props.height !== el.configured?.[1])
+                el.wanted = [props.width,props.height];
+            const [width,height] = el.wanted ?? [];
+            el.style.setProperty("--window-width", Math.max(240,Number(width) || 480)+"px");
+            if (root.dataset.app) el.style.setProperty("--window-height",Math.max(240,Number(height)||560)+"px");
             el.toggleAttribute("data-fixed",!!props.fixed);
+        } else if (kind === "app-window") {
+            const width = Number(props.width), height = Number(props.height);
+            // The button to close it is above the content.
+            const bar = flag(props.fixed) || props.closable === "false" ? 0 : 46;
+            if (width) el.style.setProperty("--window-width",width+"px");
+            if (height) el.style.setProperty("--window-height",height+bar+"px");
         }
         const disabled = flag(props.disabled);
         if (navigation) {
@@ -838,6 +958,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 el.append(back, document.createElement("div"));
                 observer.observe(el);
             }
+            el.sidebarChanged = () => send(handle,3,String(el.hasAttribute("data-collapsed")));
             if (!layouts.has(el)) {
                 layouts.set(el, navigationLayout(root,compact,el, () => send(handle, 5), decide));
             }
@@ -976,6 +1097,8 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 send(handle,3,String(next));
             };
             el.lastChild!.nodeValue = props.label ?? "";
+            if (props.label) { input.removeAttribute("aria-label"); input.removeAttribute("data-unnamed"); }
+            else named(input,props["aria-label"]);
         } else if (rich) {
             const value: RichValue = [props.value ?? props["default-value"] ?? "",String(props.spans || ""),String(props.paragraphs || "")];
             el.rich ??= rich(el,value,data => send(handle,27,data),data => send(handle,28,data),value => send(handle,4,value));
@@ -985,27 +1108,41 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const slider = kind === "slider";
             if (el instanceof HTMLInputElement) el.type = slider ? "range" :
                 ["password","email","tel","url","search"].includes(props.purpose ?? "") ? props.purpose! : "text";
-            if (!slider) {
-                el.readOnly = flag(props["read-only"]);
-                if (!previous.initialized) el.value = props["default-value"] ?? "";
-                previous.initialized = true;
-            }
+            if (!slider) el.readOnly = flag(props["read-only"]);
             el.disabled = disabled;
-            el.setAttribute("aria-label", props.label ?? props.placeholder ?? id);
+            named(el,props["aria-label"],props.label,props.placeholder);
             el.placeholder = props.placeholder ?? "";
             if (slider && el instanceof HTMLInputElement) {
                 el.min = props.min ?? "0";
                 el.max = props.max ?? "100";
                 el.step = props.step ?? "1";
             }
+            // A range is moved into its limits, so those come first.
+            if (!previous.initialized) {
+                if (!slider || props["default-value"] !== undefined) el.value = props["default-value"] ?? "";
+                else if (props.value === undefined) el.value = props.min ?? "0";
+                previous.committed = props.value ?? el.value;
+            }
+            previous.initialized = true;
             // An unrelated patch repeats the last guest value. Keep local edits
             // until the guest actually changes the value.
             if (props.value !== undefined && (slider || props.value !== previous.lastGuestValue) && el.value !== props.value)
                 el.value = props.value;
+            if (props.value !== undefined && props.value !== previous.lastGuestValue) previous.committed = props.value;
             previous.lastGuestValue = props.value;
             if (!slider) fieldOptions(el,props,id);
-            el.oninput = () => send(handle, 2, el.value);
-            el.onchange = () => send(handle, 3, el.value);
+            const listens = (event: string) => slider || props.events === undefined ||
+                props.events.split(",").some(e => e.trim() === event);
+            el.oninput = () => { if (listens("input")) send(handle, 2, el.value); };
+            // Only what differs from the last time that someone was done
+            const done = (code: 3|4) => {
+                const value = el.value;
+                if (code === 3 && value === previous.committed) return;
+                previous.committed = value;
+                if (slider && props.value !== undefined) el.value = props.value;
+                if (code === 4 || listens("change")) send(handle, code, value);
+            };
+            el.onchange = () => done(3);
             el.onkeydown = e => {
                 if (slider || e.isComposing || disabled || el.readOnly) return;
                 if (el instanceof HTMLTextAreaElement && e.key === "Tab" && flag(props.tabs) &&
@@ -1015,7 +1152,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                     el.dispatchEvent(new InputEvent("input",{bubbles:true,inputType:"insertText",data:"\t"}));
                 } else if (e.key === "Enter" && (tag === "input" || (flag(props.submit) && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey))) {
                     e.preventDefault();
-                    send(handle, 4, el.value);
+                    done(4);
                 }
             };
         } else if (el instanceof HTMLButtonElement) {
@@ -1048,8 +1185,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 if (opens && e.detail) return;
                 const target = props.toggles && elements.get(props.toggles);
                 if (target && layouts.has(target)) {
-                    target.toggleAttribute("data-collapsed");
-                    layouts.get(target)?.();
+                    toggleSidebar(target);
                     return;
                 }
                 const menu = el.closest<HTMLDetailsElement>('[data-kind="menu"]');
@@ -1069,8 +1205,21 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (tag === "dialog") {
                 el.oncancel = event => {
                     event.preventDefault();
-                    send(handle, 1);
+                    if (props.closable !== "false") send(handle, 1);
                 };
+                // Questions have buttons of their own. All others can be closed without a keyboard, too.
+                const shut = !flag(props.fixed) && props.closable !== "false";
+                if (shut && !el.windowClose) {
+                    el.windowClose = document.createElement("button");
+                    el.windowClose.type = "button";
+                    el.windowClose.className = "byo-window-close";
+                    el.windowClose.setAttribute("aria-label","Close");
+                    el.windowClose.append(icon("sf:xmark"));
+                }
+                if (shut) {
+                    el.windowClose!.onclick = event => { event.stopPropagation(); send(handle,1); };
+                    if (el.windowClose!.parentElement !== el) el.append(el.windowClose!);
+                } else el.windowClose?.remove();
             }
         }
     }
@@ -1084,19 +1233,16 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (el.isConnected && w && h && size !== lastSize.get(el)) {
                 lastSize.set(el,size);
                 el.toggleAttribute("data-compact",compact);
+                (el as HostElement).configured = [String(w),String(h)];
                 send(Number((el as HTMLElement).dataset.handle),11,[w,h,compact]);
             }
         }
     });
-    async function copy(text: string) {
-        try { await navigator.clipboard.writeText(text); }
-        catch { window.prompt("Copy this text",text); }
-    }
     function service({kind,id,props,handle}: RenderNode, el: HostElement) {
-        if (kind === "app-window" && !props.parent && props.fixed) {
+        if (kind === "app-window" && !props.parent) {
             el.dataset.handle = String(handle);
             if (root.dataset.screen === "web") resize.observe(el);
-            if (root.dataset.screen === "desktop") {
+            if (props.fixed && root.dataset.screen === "desktop") {
                 el.style.width = Number(props.width) + "px";
                 el.style.height = Number(props.height) + "px";
             }
@@ -1126,11 +1272,40 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             el.ontoggle = e => {
                 if (e.newState === "closed" && el.isConnected) {
                     el.popupListeners?.abort();
+                    if (el.contains(document.activeElement) && before instanceof HTMLElement) before.focus({preventScroll:true});
                     send(handle,1);
                 }
             };
-            el.onclick = () => el.hidePopover();
+            // Only an item closes it, not a line or the title of a menu inside.
+            el.onclick = e => {
+                const item = (e.target as Element).closest("button");
+                if (item && !item.disabled) el.hidePopover();
+            };
+            const before = document.activeElement;
+            const items = () => [...el.querySelectorAll<HTMLElement>("button[data-kind=menu-item],[data-kind=menu-item] > summary")]
+                .filter(item => !(item as HTMLButtonElement).disabled && item.getClientRects().length);
+            el.onkeydown = e => {
+                const all = items(), at = all.indexOf(document.activeElement as HTMLElement);
+                const step: Record<string,number> = {ArrowDown:at+1,ArrowUp:(at < 0 ? 0 : at)-1,Home:0,End:-1};
+                const letter = e.key.length === 1 && e.key !== " " && !(e.ctrlKey || e.metaKey || e.altKey);
+                let next = Object.hasOwn(step,e.key) ? all.at(step[e.key] % all.length) : undefined;
+                if (letter) next = [...all.slice(at+1),...all].find(item =>
+                    item.textContent?.trim().toLowerCase().startsWith(e.key.toLowerCase()));
+                const inside = (document.activeElement as HTMLElement)?.parentElement;
+                if (e.key === "ArrowRight" && inside instanceof HTMLDetailsElement) inside.open = true;
+                else if (e.key === "ArrowLeft") {
+                    const open = document.activeElement?.closest<HTMLDetailsElement>("details[open]");
+                    if (!open || !el.contains(open)) return;
+                    open.open = false;
+                    next = open.firstElementChild as HTMLElement;
+                } else if (!next) return;
+                e.preventDefault();
+                e.stopPropagation();
+                next?.focus();
+            };
             el.showPopover();
+            el.tabIndex = -1;
+            el.focus({preventScroll:true});
             const target = typeof props.at==="string" ? elements.get(props.at) : undefined;
             const anchor = target && toolbars.anchor(target);
             if (anchor) placePopup(el,anchor);
@@ -1140,7 +1315,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             }
         }
         if (["clipboard","paste-request","share"].includes(kind) && !root.hasAttribute("data-allow-clipboard")) return;
-        if (kind === "clipboard" && props.text != null) copy(props.text);
+        if (kind === "clipboard" && props.text != null) copyText(props.text);
         if (kind === "paste-request" && pasteTarget) {
             queueMicrotask(async () => {
                 let text;
@@ -1151,9 +1326,38 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
         if (kind === "share") {
             const text = props.text || "";
-            const result = navigator.share ? navigator.share({text}) : copy(text);
+            const result = navigator.share ? navigator.share({text}) : copyText(text);
             result.catch(() => {}).finally(() => send(handle,15));
         }
+    }
+
+    // Messages say what to do once. An object ignores those that aren't for it.
+    function receive({id,kind,props}: NonNullable<Batch["messages"]>[number]) {
+        const el = elements.get(id);
+        if (!el) return;
+        const number = (key: string) => layoutNumber(props[key]);
+        const smooth = flag(props.smooth) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const behavior = smooth ? "smooth" as const : "auto" as const;
+        const media = el.querySelector<HTMLMediaElement>("audio,video");
+        if (el.dataset.kind === "media-view") {
+            if (!media) return;
+            if (kind === "play") void media.play().catch(() => { media.controls = true; });
+            else if (kind === "pause") media.pause();
+            else if (kind === "toggle") media.paused ? void media.play().catch(() => { media.controls = true; }) : media.pause();
+            else if (kind === "stop") { media.pause(); media.currentTime = 0; }
+            else if (kind === "seek") {
+                const to = number("position") ?? media.currentTime+(number("by") ?? 0);
+                media.currentTime = Math.max(0,Math.min(media.duration || 0,to));
+            } else if (kind === "step") { media.pause(); media.currentTime = Math.max(0,media.currentTime+(number("by") ?? 1)/30); }
+            else if (kind === "set") el.preview?.update?.({...el.mediaProps,...props});
+        } else if (kind === "scroll-to") {
+            el.scrollTo({left:number("x") ?? number("scroll-x") ?? el.scrollLeft,top:number("y") ?? number("scroll-y") ?? el.scrollTop,behavior});
+        } else if (kind === "scroll-by") {
+            el.scrollBy({left:number("x") ?? 0,top:number("y") ?? 0,behavior});
+        } else if (kind === "reveal" && !el.reveal) el.scrollIntoView({block:"nearest",inline:"nearest",behavior});
+        else if (kind === "toggle" && layouts.has(el)) toggleSidebar(el);
+        else if (kind === "step") el.stepTab?.(number("by") ?? 1,typeof props.to === "string" ? props.to : undefined);
+        else if (kind === "blur" && el.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
     }
 
     function container(id: string) {
@@ -1163,7 +1367,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         return el?.localName === "details" || layouts.has(el) ? el.lastElementChild as HTMLElement : el;
     }
 
-    return ({nodes, removed, focus, customize, formats = [], listMessages = []}: Batch) => {
+    return ({nodes, removed, focus, customize, formats = [], listMessages = [], messages = []}: Batch) => {
         for (const id of removed) {
             const el = elements.get(id);
             if (el?.dataset.kind === "state" && id === "draft" && root.dataset.storage) {
@@ -1233,10 +1437,12 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             }
             el.reveal(value);
         }
+        for (const message of messages) receive(message);
+        nameAfterRows(nodes.map(node => element(node.id)));
         for (const node of nodes) service(node,element(node.id));
         if (removed.length && root.dataset.storage && !root.querySelector("section")) {
             const reopen = document.createElement("button");
-            reopen.textContent = "Reopen application";
+            reopen.textContent = "Reopen Application";
             reopen.onclick = () => location.reload();
             root.replaceChildren(reopen);
         }
@@ -1415,6 +1621,10 @@ async function mount(root: HTMLElement, wasm: BufferSource, pipes?: GuestPipes) 
             },
             stdin(ptr: number, size: number) {
                 pipes?.write(new Uint8Array(api.memory.buffer,ptr,size).slice());
+            },
+            copied(ptr: number, size: number) {
+                if (root.hasAttribute("data-allow-clipboard"))
+                    void copyText(decoder.decode(new Uint8Array(api.memory.buffer,ptr,size)));
             },
             commit(ptr: number, size: number) {
                 const bytes = new Uint8Array(api.memory.buffer, ptr, size);

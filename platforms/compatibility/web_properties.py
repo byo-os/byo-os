@@ -12,6 +12,8 @@ from inventory import OBJECT, ROOT, source, files, providers
 HERE = Path(__file__).parent
 SNAPSHOT = HERE / 'web-trace.json'
 REPORT = HERE / 'web-properties.md'
+# The class words that make no rule in the browser, as classes.test.cjs has found out
+UNKNOWN = HERE / 'web-classes.txt'
 WEB = ROOT / 'platforms/web'
 # Ordered property tables in the corresponding manuals. Empty entries are
 # request/reply schemas rather than object properties.
@@ -215,7 +217,7 @@ button aria-label ~sign ~opens-menu ~solid disabled label selected ~variant ~siz
 button-group ~disabled ~size separators
 checkbox switch: label checked default-checked disabled
 radio-group inline
-radio-group segmented tabs select: label value default-value disabled ~options
+radio-group segmented tabs select: aria-label label value default-value disabled ~options
 select placeholder ~variant
 stepper label value default-value min max step unit plain disabled
 slider min max step value default-value disabled ~events
@@ -225,7 +227,7 @@ alert title text check checked field placeholder required buttons cancel default
 scroll-view direction scroll-x scroll-y default-scroll-x default-scroll-y ~scrollbar ~events
 list-view grid-view source-list: count selected disabled ~selection ~tap
 list-view grid-view: item-height
-list-view ~columns ~sort ~descending
+list-view ~columns sort descending
 grid-view item-width
 list-item index
 source-item label index heading collapsible collapsed badge count level disabled detail action ~icon ~action-icon
@@ -415,20 +417,20 @@ SAFE_CLASS = re.compile(
     r'(?:(?:phone|desktop):)?(?:[pm][xytrbl]?|inset(?:-[xy])?|top|right|bottom|left|h|min-h|max-h)'
     r'-safe(?:-(?:top|bottom))?(?:-(?:offset|or)-(?:toolbar(?:-sm|-md)?|px|[0-9.]+|\[[0-9.]+px\]))?'
 )
-DEVICE_CLASS = re.compile(r'(?:phone|desktop):(?:hidden|[wh]-(?:auto|full|control|[0-9.]+)|py-\d+)')
 
 
 def class_rows(candidates, utilities):
     css = css_handlers()
     desktop = dict(desktop_classes())
+    unknown = set(UNKNOWN.read_text().split()) if UNKNOWN.exists() else set()
     for token in sorted(utilities.keys() | candidates.keys() | desktop.keys()):
         via = css.get(token,'')
-        if NUMERIC.fullmatch(token):
-            via = 'platforms/web/dom.ts'
-        elif re.fullmatch(r'rounded-(?:(?:tl|tr|br|bl|l|b|r|t)-)?concentric(?:-[a-z0-9-]+)?',token):
+        if re.fullmatch(r'rounded-(?:(?:tl|tr|br|bl|l|b|r|t)-)?concentric(?:-[a-z0-9-]+)?',token):
             via = 'platforms/web/layout.ts'
-        elif SAFE_CLASS.fullmatch(token) or DEVICE_CLASS.fullmatch(token):
+        elif SAFE_CLASS.fullmatch(token):
             via = 'platforms/web/safe.ts'
+        elif not token.endswith('*') and token not in unknown:
+            via = 'platforms/web/classes.ts'
         elif token == 'hidden':
             via = 'platforms/web/dom.css'
         refs = dict(candidates.get(token,{}))
@@ -511,9 +513,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--trace',type=Path,help='Refresh the observation snapshot from a full --all run')
     parser.add_argument('--csv',type=Path)
+    parser.add_argument('--tokens',action='store_true',help='Print the class words to try out in the browser')
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--write',action='store_true')
     args=parser.parse_args()
+    if args.tokens:
+        words = {row[0] for row in class_rows(locations()[1],traces()[1])}
+        print('\n'.join(sorted(w for w in words if not w.endswith('*') and not SAFE_CLASS.fullmatch(w))))
+        return
     if args.trace:
         SNAPSHOT.write_text(snapshot(args.trace))
     observed, utilities = traces()

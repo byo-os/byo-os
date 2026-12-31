@@ -53,7 +53,10 @@ pub struct Changes {
 pub struct Runtime {
     tree: ObjectTree,
     previous: HashMap<String, ObjectState>,
-    sequence: u64,
+    /// Each type of event has a counter of its own.
+    sequences: HashMap<String, u64>,
+    /// How many objects without a name there have been
+    unnamed: u64,
     routes: routes::Routes,
     desktop_navigation: bool,
 }
@@ -78,7 +81,8 @@ impl Runtime {
 
     /// Validate a routing batch before publishing either tree or stack changes.
     pub fn try_apply(&mut self, commands: &[Command]) -> Result<Changes, String> {
-        let mut commands = navigation::scope_slots(commands);
+        let commands = self.complete(commands);
+        let mut commands = navigation::scope_slots(&commands);
         let mut changes = Changes::default();
         let affected = commands.iter().any(|cmd| match cmd {
             Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } => {
@@ -126,15 +130,79 @@ impl Runtime {
         Ok(changes)
     }
 
+    /// Do what the orchestrator does before the tree: name what has no name, and remove what was in an object that
+    /// becomes one of another type, or in a slot that is empty now.
+    fn complete<'a>(&mut self, commands: &'a [Command]) -> std::borrow::Cow<'a, [Command]> {
+        let is_other_type = |tree: &ObjectTree, kind: &str, id: &str| {
+            let old = tree.get(&id.to_owned());
+            old.is_some_and(|old| old.kind.as_type().is_some_and(|k| k != kind))
+        };
+        let needs_work = commands
+            .iter()
+            .enumerate()
+            .any(|(i, command)| match command {
+                Command::Upsert { kind, id, .. } => {
+                    id == "_" || is_other_type(&self.tree, kind, id)
+                }
+                Command::Push { slot: Some(_) } => {
+                    matches!(commands.get(i + 1), Some(Command::Pop))
+                }
+                _ => false,
+            });
+        if !needs_work {
+            return commands.into();
+        }
+        let mut all = Vec::with_capacity(commands.len());
+        let (mut around, mut last) = (Vec::new(), String::new());
+        let clear = |tree: &ObjectTree, id: &str, all: &mut Vec<Command>| {
+            let children = tree.get(&id.to_owned()).map(|o| o.children.clone());
+            all.extend(children.into_iter().flatten().map(|id| Command::Destroy {
+                kind: "view".into(),
+                id: id.into(),
+            }));
+        };
+        for (i, command) in commands.iter().enumerate() {
+            let mut command = command.clone();
+            match &mut command {
+                Command::Upsert { kind, id, .. } => {
+                    if id == "_" {
+                        self.unnamed += 1;
+                        *id = format!("_anon-{}", self.unnamed).into();
+                    } else if is_other_type(&self.tree, kind, id) {
+                        clear(&self.tree, id, &mut all);
+                    }
+                    last = id.to_string();
+                }
+                Command::Patch { id, .. } => last = id.to_string(),
+                Command::Push { slot } => {
+                    if let Some(name) = slot {
+                        let parent = around.last().unwrap_or(&last);
+                        last = format!("/slot/{parent}/{name}");
+                        if matches!(commands.get(i + 1), Some(Command::Pop)) {
+                            clear(&self.tree, &last, &mut all);
+                        }
+                    }
+                    around.push(last.clone());
+                }
+                Command::Pop => last = around.pop().unwrap_or_default(),
+                _ => {}
+            }
+            all.push(command);
+        }
+        all.into()
+    }
+
     /// Return a typed event for embedded delivery or framing with Emitter::commands.
     /// Ignore callbacks for objects that have already disappeared.
     pub fn event(&mut self, id: &str, kind: EventKind, props: Vec<Prop>) -> Option<Command> {
         let target = self.tree.get(&id.to_owned())?;
         target.kind.as_type()?;
-        self.sequence += 1;
+        let sequence = self.sequences.entry(kind.as_str().to_owned()).or_default();
+        *sequence += 1;
+        let seq = *sequence;
         Some(Command::Event {
             kind,
-            seq: self.sequence,
+            seq,
             id: id.into(),
             props,
         })
@@ -178,6 +246,10 @@ pub enum Action {
     Resize(u32, u32, u32, u32),
     Range(usize, usize),
     Select(usize),
+    /// Ranges such as `0-4 7`, and the one that was chosen last
+    SelectMany(String, usize),
+    /// The name of a column, and whether what is largest comes first
+    Sort(String, bool),
     Open(usize),
     Done,
     Context(String, i32, i32),
@@ -354,6 +426,7 @@ impl Runtime {
                     | "pointercancel"
                     | "pointerleave"
                     | "dblclick"
+                    | "click"
             ) && listens(&event) =>
             {
                 let mut props = vec![
@@ -422,7 +495,14 @@ impl Runtime {
                 vec![
                     Prop::val("width", width.to_string()),
                     Prop::val("height", height.to_string()),
-                    Prop::val("mode", "maximized"),
+                    Prop::val(
+                        "mode",
+                        if phone || enabled("fixed") {
+                            "maximized"
+                        } else {
+                            "floating"
+                        },
+                    ),
                     Prop::val("device", if phone { "phone" } else { "web" }),
                 ],
             ),
@@ -447,6 +527,35 @@ impl Runtime {
                         Prop::val("selected", i.to_string()),
                     ],
                 )
+            }
+            ("list-view" | "grid-view", Action::SelectMany(selected, current))
+                if text("selection") == "multiple"
+                    && in_list(current)
+                    && selected.split_whitespace().all(|range| {
+                        let (first, last) = range.split_once('-').unwrap_or((range, range));
+                        let ends = (first.parse::<usize>(), last.parse::<usize>());
+                        matches!(ends, (Ok(first), Ok(last)) if first <= last && in_list(last))
+                    }) =>
+            {
+                (
+                    EventKind::from_wire("select"),
+                    vec![
+                        Prop::val("current", current.to_string()),
+                        Prop::val("selected", selected),
+                    ],
+                )
+            }
+            ("list-view", Action::Sort(column, descending))
+                if text("columns")
+                    .lines()
+                    .any(|line| line.split_once('=').is_some_and(|(name, _)| name == column)) =>
+            {
+                let mut props = vec![Prop::val("column", column)];
+                props.extend(descending.then(|| Prop::flag("descending")));
+                (EventKind::from_wire("sort"), props)
+            }
+            ("navigation-view", Action::Change(v)) if matches!(v.as_str(), "true" | "false") => {
+                (EventKind::Change, vec![Prop::val("collapsed", v)])
             }
             ("list-view" | "grid-view" | "source-list", Action::Open(i)) if in_list(i) => (
                 EventKind::from_wire("open"),
@@ -584,8 +693,12 @@ impl Runtime {
                 (EventKind::from_wire(kind), props)
             }
             ("file-view" | "file-browser", Action::Files(kind, paths, name)) => {
-                let valid =
-                    |s: &str| s.starts_with("byo-file://") && !s.chars().any(char::is_control);
+                // What a guest has in its own sandbox has a path there.
+                let valid = |s: &str| {
+                    (s.starts_with("byo-file://") || s.starts_with("/workspace/files"))
+                        && !s.split('/').any(|part| part == "..")
+                        && !s.chars().any(char::is_control)
+                };
                 let props = match kind.as_str() {
                     "open" if valid(&paths) => vec![Prop::val("path", paths)],
                     "navigate" if valid(&paths) => {

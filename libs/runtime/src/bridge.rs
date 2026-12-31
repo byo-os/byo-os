@@ -96,10 +96,34 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
             let (paragraph, styles, link) = serde_json::from_str(&value()?).ok()?;
             Some(Action::Format(paragraph, styles, link))
         }
+        29 => {
+            let (selected, current) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::SelectMany(selected, current))
+        }
+        30 => {
+            let (column, descending) = serde_json::from_str(&value()?).ok()?;
+            Some(Action::Sort(column, descending))
+        }
         40 => value().map(Action::Service),
         _ => None,
     }
 }
+
+/// See `CONTROLS.md`, `TABS.md`, `INPUT.md` and `MEDIA.md`.
+const MESSAGES: [&str; 12] = [
+    "scroll-to",
+    "scroll-by",
+    "reveal",
+    "toggle",
+    "step",
+    "blur",
+    "play",
+    "pause",
+    "stop",
+    "seek",
+    "set",
+    "close",
+];
 
 #[derive(Default)]
 pub struct Bridge {
@@ -326,10 +350,40 @@ impl Bridge {
                 })
             })
             .collect();
+        // What else a renderer can do by itself. It ignores those that its objects don't know.
+        let messages: Vec<_> = commands
+            .iter()
+            .filter_map(|command| {
+                let Command::Message {
+                    kind,
+                    target,
+                    props,
+                    ..
+                } = command
+                else {
+                    return None;
+                };
+                if !MESSAGES.contains(&kind.as_str()) {
+                    return None;
+                }
+                self.runtime.tree().get(&target.to_string())?;
+                let props: serde_json::Map<_, _> = props
+                    .iter()
+                    .filter_map(|prop| match prop {
+                        byo::Prop::Value { key, value } => {
+                            Some((key.to_string(), Value::String(value.to_string())))
+                        }
+                        byo::Prop::Boolean { key } => Some((key.to_string(), Value::Bool(true))),
+                        _ => None,
+                    })
+                    .collect();
+                Some(json!({"id":target.as_ref(),"kind":kind.as_str(),"props":props}))
+            })
+            .collect();
         let services = self
             .services
             .project(&self.runtime, commands, &nodes, &delta.removed);
-        json!({"formats":formats,"listMessages":list_messages,"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
+        json!({"formats":formats,"messages":messages,"listMessages":list_messages,"services": services, "nodes": nodes, "removed": delta.removed, "focus":focus, "customize":customize,
             "checkpoint": record.then_some(self.serial)})
         .to_string()
     }

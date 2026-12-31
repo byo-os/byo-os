@@ -4,7 +4,8 @@ use byo::{
     tree::{ObjectState, PropValue},
 };
 
-pub const SPLIT_WIDTH: i32 = 640;
+/// The same as in the controls daemon, see `services/controls/CONTROLS.md`
+pub const SPLIT_WIDTH: i32 = 672;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Navigation {

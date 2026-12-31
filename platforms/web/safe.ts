@@ -78,37 +78,12 @@ function safeLayout(root: HTMLElement) {
                 corners = parent.corners.slice();
             const phone = props.device ? props.device === "phone" || props.device === "watch" : parent.phone;
             const changes = new Map<string, string>();
+            el.toggleAttribute("data-phone", phone);
+            el.toggleAttribute("data-device", !!props.device);
             for (const token of tokens) {
                 const variant = /^(phone|desktop):/.exec(token);
                 if (variant && (variant[1] === "phone") !== phone) continue;
                 const name = token.slice(variant?.[0].length ?? 0);
-                if (variant && name === "hidden") {
-                    changes.set("display", "none");
-                    continue;
-                }
-                if (variant) {
-                    const size = /^([wh])-(auto|full|control|[0-9.]+)$/.exec(name);
-                    if (size) {
-                        const n = size[2];
-                        changes.set(
-                            size[1] === "w" ? "width" : "height",
-                            n === "auto"
-                                ? "auto"
-                                : n === "full"
-                                  ? "100%"
-                                  : n === "control"
-                                    ? "var(--control-size,38px)"
-                                    : Number(n) * 4 + "px",
-                        );
-                        continue;
-                    }
-                    const py = /^py-(\d+)$/.exec(name);
-                    if (py) {
-                        changes.set("padding-top", Number(py[1]) * 4 + "px");
-                        changes.set("padding-bottom", Number(py[1]) * 4 + "px");
-                        continue;
-                    }
-                }
                 const match =
                     /^(p[xytrbl]?|m[xytrbl]?|inset(?:-[xy])?|top|right|bottom|left|h|min-h|max-h)-safe(?:-(top|bottom))?(?:-(offset|or)-(.+))?$/.exec(
                         name,
@@ -173,12 +148,13 @@ function safeLayout(root: HTMLElement) {
             cache.set(el, result);
             return result;
         }
+        root.toggleAttribute("data-phone", base.phone);
         for (const el of entries.keys()) if (root.contains(el)) inside(el);
     }
     const observer = new ResizeObserver(resolve);
     observer.observe(root);
     function update(el: HTMLElement, props: Props) {
-        const tokens = [...el.classList].filter((t) => t.includes("-safe") || /^(phone|desktop):/.test(t));
+        const tokens = [...el.classList].filter((t) => t.includes("-safe") || /(^|:)(phone|desktop):/.test(t));
         if (
             tokens.length ||
             props["safe-area"] ||

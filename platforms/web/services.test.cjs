@@ -50,7 +50,7 @@ async function broker(browser) {
         return {denied,unsupported,invalid,arbitrary,written,readOnly,stale,twice,malformed,replay,cancelled};
     });
     assert.deepEqual(answer,{
-        denied:{error:"denied"}, unsupported:{error:"unsupported"},
+        denied:{error:"denied"}, unsupported:{error:"unhandled"},
         invalid:{error:"denied"}, arbitrary:{error:"no-such-file"},
         written:[0,1,255], readOnly:{error:"denied"}, stale:{error:"no-such-file"},
         twice:{error:"no-such-file"},

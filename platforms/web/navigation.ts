@@ -85,7 +85,10 @@ function sidebarSizer(root: HTMLElement, el: HTMLElement, deck: HTMLElement, ref
     };
     grip.onpointerup = e => {
         if (drag?.id !== e.pointerId) return;
-        if (grip.hasAttribute("data-shut")) el.setAttribute("data-collapsed","");
+        if (grip.hasAttribute("data-shut")) {
+            el.setAttribute("data-collapsed","");
+            (el as HostElement).sidebarChanged?.();
+        }
         else if (width !== drag.initial) remember(width);
         cancel();
         refresh();
@@ -198,7 +201,7 @@ function navigationLayout(root: HTMLElement, compact: ReturnType<typeof compactN
 
     back.onclick = projection.goBack;
     el.onkeydown = e => {
-        if (!back.hidden && e.ctrlKey && e.key === "[") {
+        if (!back.hidden && ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key === "[" || e.key === "BrowserBack")) {
             e.stopPropagation();
             e.preventDefault();
             back.click();

@@ -13,9 +13,10 @@ here = Path(__file__).resolve().parent
 web = here.parent
 root = web.parents[1]
 sys.path.insert(0, str(web))
+from classes import compile_classes
 from themes import compile_themes
 from icons import publish
-from catalog import index, limits, providers
+from catalog import entry, index, limits, providers
 
 target = root / os.environ.get("CARGO_TARGET_DIR", "target")
 site = target / "web-wasix"
@@ -64,7 +65,7 @@ def host():
     (site / "host.css").write_text(css)
     core = (web / "icons/core.json").read_text()
     notice = (web / "icons/LICENSE").read_text()
-    (site / "assets.js").write_text(f"/* Nudge control icons\n{notice}*/\nconst bundledIcons = {core};\nconst themes = {json.dumps(names)};\n")
+    (site / "assets.js").write_text(f"/* Nudge control icons\n{notice}*/\nconst bundledIcons = {core};\nconst compositorClasses = {json.dumps(compile_classes(root), separators=(',', ':'))};\nconst themes = {json.dumps(names)};\n")
 
 
 def page(name, icon_base):
@@ -87,8 +88,8 @@ def page(name, icon_base):
         source += '<script src="rich.js"></script>\n'
     if name in daemons:
         source = source.replace("<main ", f'<main data-daemon="{daemons[name]}" ')
-    if name in ("browser", "web-app"):
-        source = source.replace("<main ", "<main data-allow-links ")
+    # Only HTTP and HTTPS, in a tab of its own, and only if someone has just pressed something
+    source = source.replace("<main ", "<main data-allow-links ")
     source = source.replace("<title>",'<link rel="stylesheet" href="host.css">\n<title>')
     base = f' data-icon-base="{html.escape(icon_base)}"' if icon_base else ""
     source = source.replace("<main ",f'<main data-app="{name}"{base} ')
@@ -194,7 +195,7 @@ def main():
         page(name, args.icon_base)
     (logs / "build.json").write_text(json.dumps(results, indent=2) + "\n")
     available = [name for name, built in results.items() if built]
-    (site / "applications.json").write_text(json.dumps(available))
+    (site / "applications.json").write_text(json.dumps([entry(name) for name in available]))
     (site / "index.html").write_text(index(results))
     print(site, sum(results.values()), "apps exported")
     if not all(results.values()):

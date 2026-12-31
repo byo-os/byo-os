@@ -171,7 +171,6 @@ fn independent_sidebars_and_back_eligibility() {
 fn navigation_validation_is_atomic() {
     let mut host = Runtime::default();
     for invalid in [
-        "+navigation-view a name=primary",
         "+navigation-view a route=home",
         "+navigation-view a name=chat route=x +navigation-view b name=chat route=y",
         "+navigation-view a name=chat route=x private=maybe",
@@ -194,6 +193,72 @@ fn navigation_validation_is_atomic() {
         );
         assert_eq!(host.routes().stack("primary")[0].route, "/");
     }
+}
+
+#[test]
+fn a_view_without_a_route_has_no_history() {
+    use byo_runtime::Action;
+    let mut host = Runtime::default();
+    let view = "+navigation-view mail title=Inbox showing=content { ::sidebar { +view folders } +view letters }";
+    host.try_apply(&parse(view).unwrap()).unwrap();
+    assert!(host.routes().stack("primary").is_empty());
+    assert!(matches!(
+        host.control("mail", Action::Back),
+        Some(Command::Event { .. })
+    ));
+}
+
+#[test]
+fn objects_without_a_name_are_there() {
+    let mut host = Runtime::default();
+    host.apply(
+        &parse("+view a { +view _ class=p-4 { +text one content=Hi } +text _ content=Yes }")
+            .unwrap(),
+    );
+    let a = host.tree().get(&"a".to_owned()).unwrap();
+    assert_eq!(a.children.len(), 2);
+    let inner = host.tree().get(&a.children[0]).unwrap();
+    assert_eq!(inner.children, ["one"]);
+}
+
+#[test]
+fn another_type_and_an_empty_slot_remove_what_was_inside() {
+    let mut host = Runtime::default();
+    host.apply(
+        &parse("+view a { +view b { +text c } } +form-row d { ::label { +text e } +text f }")
+            .unwrap(),
+    );
+    host.apply(&parse("+layer b @form-row d { ::label {} }").unwrap());
+    let has = |id: &str| host.tree().get(&id.to_owned()).is_some();
+    assert!(has("b") && has("f") && !has("c") && !has("e"));
+}
+
+#[test]
+fn lists_say_ranges_and_sort() {
+    use byo_runtime::Action;
+    let mut host = Runtime::default();
+    let list =
+        "+list-view l count=20 selection=multiple columns=\"name=Name 90\\nsize=Size 90 right\"";
+    host.apply(&parse(list).unwrap());
+    let mut say = |action| {
+        host.control("l", action).map(|event| {
+            let mut out = Vec::new();
+            Emitter::new(&mut out)
+                .frame(|em| em.commands(&[event]))
+                .unwrap();
+            String::from_utf8(out).unwrap()
+        })
+    };
+    let many = say(Action::SelectMany("0-4 7".into(), 7)).unwrap();
+    assert!(
+        many.contains("!select 1 l current=7 selected=\"0-4 7\""),
+        "{many}"
+    );
+    assert!(say(Action::SelectMany("0-20".into(), 3)).is_none());
+    assert!(say(Action::SelectMany("4-1".into(), 3)).is_none());
+    let sort = say(Action::Sort("size".into(), true)).unwrap();
+    assert!(sort.contains("!sort 1 l column=size descending"), "{sort}");
+    assert!(say(Action::Sort("other".into(), true)).is_none());
 }
 
 #[test]

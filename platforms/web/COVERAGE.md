@@ -23,8 +23,8 @@ doesn't establish parity for a kind or an app.
 | `form-group`, `form-row` | Headings, labels, notes, footer, stacked and disabled rows | No movable rows |
 | `progress-bar`, `share-bar` | Progress, colored parts, legend, selection and deselection | Browser palette and sizes |
 | `source-list`, `source-item` | Sidebar selections, headings, collapse, details, badges and actions | No drag targets or full slot layout |
-| `list-view`, `grid-view`, `list-item` | Virtual ranges, responsive columns, single selection, opening, keyboard navigation and reveal | No range selection or swipe actions |
-| `tab-view`, `tab` | Active and ordered documents, keyboard switching, close and new events | No drag reorder, detachment or overview |
+| `list-view`, `grid-view`, `list-item` | Virtual ranges, responsive columns, one or several selected items, sorting by headings, opening, keyboard navigation and reveal | No sections, dragging or swipe actions |
+| `tab-view`, `tab` | Active and ordered documents, pinned and edited tabs, keyboard switching, close and new events | No drag reorder, detachment or overview |
 | `color-well`, `color-dialog`, `font-dialog` | RGB, optional opacity, browser font families, size, style and preview | No system font enumeration or desktop picker panels |
 | `file-dialog`, `file-view`, `file-browser` | Open, save and read-only folder grants, list and grid browsing, filtering and selection | [Grant limits](SERVICES.md), no host paths, watchers or file management |
 | `thumbnail`, `file-preview`, `media-view` | Local raster images, literal text, native audio/video, playback props, state and position | Browser codecs, no PDF engine or remote streams |
@@ -47,7 +47,7 @@ doesn't establish parity for a kind or an app.
   WASM with an in-process service, browser storage and a mock clipboard.
   [Calculator](test.cjs) also uses a mock clipboard and sharing.
 
-Only Calculator and Character Map have checks for their named app
+In these embedded bundles, only Calculator and Character Map have checks for their named app
 [workflows](../compatibility/flows.md). The other app crates still need
 entry points, service integrations and acceptance checks. Unsupported
 requests receive errors. A browser cannot run arbitrary host commands,

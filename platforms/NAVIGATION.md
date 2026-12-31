@@ -14,7 +14,7 @@ python3 platforms/web/build.py trails
 Open `target/trails.html` in a browser. Select a trail, resize the window,
 and try Back and Forward. Append `#/ridge` to start on Sunset Ridge.
 
-All three hosts group `::sidebar` separately from content. At 640 logical pixels
+All three hosts group `::sidebar` separately from content. At 672 logical pixels
 of available navigation width they show both panes. Below that threshold
 `showing` selects a pane. The shared runtime also honors `panes`,
 `first=content` and `can-go-back=false`. An inline Back button sends
@@ -40,8 +40,9 @@ state. System-wide gestures can take precedence over page gestures.
 
 ## Named navigators
 
-Every portable `navigation-view` requires a stable `name` and a nonempty
-`route`. Names are unique within the mounted runtime. Use letters, digits,
+A portable `navigation-view` with a stable `name` and a nonempty `route` has a
+history and an address. Without a `route`, it works as on the desktop, and has
+neither. Names are unique within the mounted runtime. Use letters, digits,
 dots, underscores and hyphens. The view's object ID still addresses BYO
 commands. Moving the view, adding a sibling or switching panes does not
 change its URL.

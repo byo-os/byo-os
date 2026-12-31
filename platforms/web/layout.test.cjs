@@ -351,7 +351,7 @@ async function run(browser) {
         { "safe-area": "3 5 7 11", "safe-corners": "15 25 13 21" },
         { class: "mx-safe-offset-2 inset-y-safe px-safe-bottom pb-safe-or-1.5 phone:h-control phone:w-16" },
     );
-    assert.deepEqual(await childStyle(), ["38px", "0px", "13px", "7px", "21px", "flex"]);
+    assert.deepEqual(await childStyle(), ["34px", "0px", "13px", "7px", "21px", "flex"]);
     assert.deepEqual(
         await page.evaluate(() => {
             const css = getComputedStyle(el().firstElementChild);

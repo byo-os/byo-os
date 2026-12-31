@@ -1235,6 +1235,13 @@ like `.move` and `.delete`, which keys are only bound to. A `shortcut` object is
 wherever the focus is. See
 [`system/compositor/INPUT.md`](system/compositor/INPUT.md).
 
+### Other platforms
+
+`platforms/` runs our apps without the desktop: in GTK, in Qt, and in a browser, embedded or as WASIX programs. They share `libs/runtime` (`byo-runtime`), which has
+the tree of one app, its routes and its answers. There is no orchestrator there, and no daemons, so each host draws controls itself. If a control or its
+events change in `services/controls`, look at these, too. The browser takes the rules of classes from the source of the compositor (`platforms/web/classes.py`).
+What works where is in [`platforms/compatibility/web-audit.md`](platforms/compatibility/web-audit.md) and [`platforms/web/wasix/README.md`](platforms/web/wasix/README.md).
+
 ### Parsing layering
 
 - `byo` library: intercepts APC sequences, routes BYO/OS protocol messages
@@ -1247,6 +1254,7 @@ libs/       — Shared libraries (byo escape code lib, `kit` for daemons and app
 system/     — Core infrastructure (compositor, orchestrator)
 services/   — System daemons (controls, text, windows, clipboard, files, icons, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)
+platforms/  — Hosts that run apps without the desktop (GTK, Qt, browsers)
 ```
 
 ### Tier definitions

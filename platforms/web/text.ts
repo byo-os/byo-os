@@ -94,7 +94,7 @@ function typography(el: HTMLElement, props: Props, tokens: Iterable<string>) {
 
 function labelStyle(el: HTMLElement, props: Props) {
     const { style } = el;
-    typography(el, props, el.classList);
+    typography(el, props, []);
     const color = compositorColor(props.color);
     if (color) style.color = color;
     const weight = props["font-weight"];
@@ -289,13 +289,6 @@ function fieldOptions(el: HostElement, props: Props, id: string) {
         if (props.variant !== "plain") {
             el.style.setProperty(grow ? "min-height" : "height", `calc(${rows}lh + 26px)`);
             el.style.overflow = "auto";
-        }
-    }
-    for (const token of el.classList) {
-        const match = /^max-h-(.+)$/.exec(token);
-        if (match) {
-            const n = safeSpacing(match[1], true);
-            if (n !== undefined) el.style.maxHeight = n + "px";
         }
     }
 }

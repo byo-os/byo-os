@@ -40,11 +40,20 @@ impl Shell {
             }
             "cat" => {
                 use io::Read;
-                let mut text = String::new();
+                const MOST: usize = 65536;
+                let mut data = Vec::new();
                 std::fs::File::open(path)?
-                    .take(65536)
-                    .read_to_string(&mut text)?;
-                format!("{text}\r\n")
+                    .take(MOST as u64 + 1)
+                    .read_to_end(&mut data)?;
+                let is_cut = data.len() > MOST;
+                data.truncate(MOST);
+                let text = String::from_utf8_lossy(&data);
+                let note = if is_cut {
+                    "\r\ncat: only the first 64 KB are shown"
+                } else {
+                    ""
+                };
+                format!("{text}{note}\r\n")
             }
             "echo" => format!("{args}\r\n"),
             "clear" => "\x1b[2J".into(),
@@ -89,7 +98,9 @@ impl Pty {
         let mut shell = self.shell.lock().unwrap();
         let tell = self.tell.lock().unwrap();
         let mut text = String::new();
-        for c in String::from_utf8_lossy(&data.into()).chars() {
+        // What is pasted can have both at the end of a line.
+        let data = String::from_utf8_lossy(&data.into()).replace("\r\n", "\r");
+        for c in data.chars() {
             match c {
                 '\r' | '\n' if shell.line.trim() == "exit" => {
                     tell(Output::Ended(None));

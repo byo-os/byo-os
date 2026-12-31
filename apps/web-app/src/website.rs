@@ -50,7 +50,7 @@ pub fn run(shortcut: bool) {
                 out.batch(|em| {
                     if handled {
                         let address = get(&props, "value").unwrap_or_default().trim();
-                        let url = if address.is_empty() || address.contains(':') {
+                        let url = if address.is_empty() || address.contains("://") {
                             address.to_owned()
                         } else {
                             format!("https://{address}")

@@ -72,7 +72,7 @@ async function test(browser, url, name) {
             }, name);
             page.on("dialog", (d) => (d.type() === "prompt" ? d.accept("renamed.txt") : d.accept()));
         }
-        if (["character-map", "color-meter", "clipboard-history"].includes(name))
+        if (["character-map", "color-meter", "clipboard-history", "device-info"].includes(name))
             await page.addInitScript(() =>
                 Object.defineProperty(navigator, "clipboard", {
                     value: {
@@ -113,6 +113,7 @@ async function test(browser, url, name) {
                         oscillator.connect(output);
                         oscillator.start();
                         window.fixture = output.stream;
+                        window.sound = context;
                     }
                     return window.fixture;
                 };
@@ -136,7 +137,12 @@ async function test(browser, url, name) {
             await start.click();
             const stop = main.getByText(camera ? "Take Photo" : "Stop Recording", { exact: true });
             await stop.waitFor();
-            if (!camera) await page.waitForTimeout(950);
+            // On a busy computer, sound can begin later than the clock.
+            if (!camera)
+                await page.waitForFunction(
+                    (from) => window.sound.currentTime >= from + 0.95,
+                    await page.evaluate(() => window.sound.currentTime),
+                );
             await stop.click();
             await page.waitForFunction(() =>
                 window.fixture.getTracks().every((track) => track.readyState === "ended"),
@@ -314,9 +320,12 @@ async function test(browser, url, name) {
             await main.locator("[data-id=one-preview] img").waitFor();
         }
         if (name === "device-info") {
-            check = "guest runtime details";
+            check = "copy details";
             await main.getByText("WASIX", { exact: true }).first().waitFor();
             await main.getByText("wasm32", { exact: true }).first().waitFor();
+            // The app only says that there is text, and gives it when the browser asks.
+            await main.getByRole("button", { name: "Copy", exact: true }).click();
+            await page.waitForFunction(() => window.copied?.includes("wasm32"));
         }
         if (name === "font-book") {
             check = "load preview font";
@@ -359,7 +368,7 @@ async function test(browser, url, name) {
             await page.waitForFunction(() => window.copied === "First clip");
         }
         if (name === "feedback") {
-            check = "export report";
+            check = "export and send report";
             await main.locator("input[data-id^=title-]").first().fill("WASIX feedback");
             await main.locator("textarea[data-id^=text-]").first().fill("Text to export");
             page.once("dialog", (d) => d.accept("feedback.txt"));
@@ -371,6 +380,19 @@ async function test(browser, url, name) {
             await button.click();
             const bytes = require("node:fs").readFileSync(await (await download).path(), "utf8");
             if (!bytes.includes("Text to export")) throw Error("Missing description in feedback");
+            const visited = [];
+            await page.context().route("https://github.com/**", (route) => {
+                visited.push(route.request().url());
+                return route.fulfill({ contentType: "text/html", body: "A new issue" });
+            });
+            await main.getByText("Report on GitHub").click();
+            const open = main.locator("dialog:visible, [role=alertdialog]:visible").getByText("Open", { exact: true });
+            await open.waitFor();
+            if (visited.length) throw Error("Sent before someone agreed");
+            const tab = page.context().waitForEvent("page");
+            await open.click();
+            await (await tab).waitForURL("https://github.com/**");
+            if (!visited[0]?.includes("WASIX")) throw Error("Missing title in " + visited);
         }
         if (name === "reminders") {
             check = "restore completed task";
@@ -616,7 +638,7 @@ async function test(browser, url, name) {
         }
         if (
             ["launcher", "commands"].includes(name) &&
-            (await (await page.request.get(url + "applications.json")).json()).includes("calculator")
+            (await (await page.request.get(url + "applications.json")).json()).some((entry) => entry.id === "calculator")
         ) {
             check = "launch Calculator";
             await main.locator("[data-id=query]").fill("calculator");
@@ -844,7 +866,7 @@ async function test(browser, url, name) {
                 `${passed.length}/${names.length} passed. ${exercised.length} include workflow checks.`,
             );
             writeFileSync(
-                join(process.env.CARGO_TARGET_DIR || "target", "wasix-logs", "browser.json"),
+                join(process.env.CARGO_TARGET_DIR || "target", "wasix-logs", all ? "browser.json" : "browser-some.json"),
                 JSON.stringify(report, null, 2) + "\n",
             );
         } finally {

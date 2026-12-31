@@ -37,6 +37,8 @@ type Control =
     | [code: 26, pointer: [event:string,x:number,y:number,clientX:number,clientY:number,button:number,mods:number]]
     | [code: 27, input: RichValue]
     | [code: 28, format: RichFormat]
+    | [code: 29, selected: [ranges: string, current: number]]
+    | [code: 30, sort: [column: string, descending: boolean]]
     | [code: 40, reply: Reply];
 type Send = (handle: Handle, ...action: Control) => void;
 type Decide = (width: number, dx: number, dy: number) => number;
@@ -60,6 +62,7 @@ interface Batch {
     nodes: RenderNode[]; removed: string[]; error?: string;
     focus?: string|null; customize?: string|null; checkpoint?: number|null;
     formats?: FormatMessage[];
+    messages?: {id:string; kind:string; props:Props}[];
     listMessages?: {id:string; kind:string; value:string}[];
     services?: ServiceRequest[];
 }
@@ -90,6 +93,10 @@ interface HostElement extends HTMLElement {
     collapsed?: boolean; lastSelected?: string; columns?: number; layoutColumns?: number;
     tableHeader?: HTMLElement;
     tableColumns?: {name:string; title:string; width:number; right:boolean}[];
+    windowClose?: HTMLButtonElement;
+    anchor?: number; tabPlace?: number; stepTab?(by: number, to?: string|number): void;
+    sidebarChanged?(): void; committed?: string; wanted?: Prop[]; configured?: string[];
+    mediaProps?: Props;
     reveal?(value:string): void; requestRows?(): void;
     tabNode?: RenderNode; current?: string; tabButton?: HTMLButtonElement;
     closeButton?: HTMLButtonElement; addButton?: HTMLButtonElement;

@@ -63,7 +63,7 @@ class PropertyAuditTests(unittest.TestCase):
 
     def test_tokens_need_a_specific_match(self):
         tokens = ['bg-raised', 'shadow-lg', 'gap-buttons', 'px-[11px]', 'rounded-bl-concentric',
-                  'desktop:pt-safe', 'h-safe-top-or-toolbar-sm', 'phone:px-[11px]']
+                  'desktop:pt-safe', 'h-safe-top-or-toolbar-sm', 'phone:px-[11px]', 'bubble']
         rows = {r[0]:r[1] for r in audit.class_rows({},dict.fromkeys(tokens,{'sample'}))}
         for token in tokens[:-1]:
             self.assertTrue(rows[token], token)

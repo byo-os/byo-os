@@ -1,4 +1,6 @@
 """Explicit boundaries for the standalone launcher's app pages."""
+import html
+from pathlib import Path
 
 # Keep applications discoverable even when their providers are unavailable.
 providers = {
@@ -31,7 +33,7 @@ limits = {
     "clipboard-history": "Only text added here is kept. History ends when you leave this page.",
     "lexicon": "Includes a small computing glossary. System dictionaries are unavailable.",
     "font-book": "Preview a TTF or OTF file. System installation and font collections are unavailable.",
-    "feedback": "Save reports to Session Files. Submitting a report requires a separate service.",
+    "feedback": "Save reports to Session Files, or open them on GitHub.",
     "help": "Includes the bundled guides. System manual pages are unavailable.",
     "licenses": "Lists project dependencies for the WASIX target. See the Applications page for the browser SDK license.",
     "contacts": "Local address books only. Save a copy to keep your contacts.",
@@ -58,6 +60,26 @@ limits = {
 }
 
 
+def entry(name):
+    """What the .desktop file of an app says, the same as on a desktop."""
+    files = sorted((Path(__file__).resolve().parents[3] / "apps" / name).glob("*.desktop"))
+    fields = {}
+    for line in files[0].read_text().splitlines() if files else []:
+        if line.startswith("[") and line != "[Desktop Entry]":
+            break
+        key, found, value = line.partition("=")
+        if found:
+            fields.setdefault(key, value)
+    return {
+        "id": name, "name": fields.get("Name", name.replace("-", " ").title()),
+        "icon": fields.get("Icon", ""), "appId": fields.get("StartupWMClass", ""),
+        "genericName": fields.get("GenericName", ""), "comment": fields.get("Comment", ""),
+        "keywords": fields.get("Keywords", ""), "categories": fields.get("Categories", ""),
+        # Such as the desktop itself, which isn't something that one opens
+        "listed": bool(files) and fields.get("NoDisplay") != "true",
+    }
+
+
 def index(results):
     sections = []
     for group, title in [(False, "Local apps"), (True, "Apps that need services")]:
@@ -65,7 +87,7 @@ def index(results):
         for name, built in results.items():
             if (name in providers) != group:
                 continue
-            label = name.replace("-", " ").title()
+            label = html.escape(entry(name)["name"])
             note = providers.get(name, limits.get(name, ""))
             if built:
                 links.append(f'<li><a href="{name}.html">{label}</a><small>{note}</small></li>')
