@@ -27,7 +27,7 @@ const WAYS_OUT: [&str; 6] = [
     "XAUTHORITY",
 ];
 
-/// `[sandbox.name]` in the configuration. Folders can begin with `$HOME`, `$DATA` or `$ASSETS`,
+/// `[sandbox.name]` in the configuration. Folders can begin with `$HOME`, `$DATA`, `$SHARE` or `$ASSETS`,
 /// and have `$NAME` in them, what the program is called without `byo-`.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default, rename_all = "kebab-case", deny_unknown_fields)]
@@ -95,6 +95,7 @@ impl Profile {
             "$HOME" => home.clone(),
             "$DATA" => data_folder(),
             "$ASSETS" => assets(program),
+            "$SHARE" => share(program),
             word => Some(PathBuf::from(word)),
         };
         let folder = |text: &String| {
@@ -139,6 +140,12 @@ fn assets(program: &Path) -> Option<PathBuf> {
     std::env::var_os("BYO_ASSETS")
         .map(PathBuf::from)
         .or_else(built)
+}
+
+/// Where data for our programs is installed, which is next to their folder: `/usr/share` for `/usr/bin`
+fn share(program: &Path) -> Option<PathBuf> {
+    let program = program.canonicalize().ok()?;
+    Some(program.ancestors().nth(2)?.join("share"))
 }
 
 fn make_folder(path: &Path) -> io::Result<()> {

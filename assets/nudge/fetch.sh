@@ -5,6 +5,7 @@
 #   assets/nudge/fetch.sh             the version that is known to work
 #   assets/nudge/fetch.sh <checkout>  what is in a checkout of coreh/emoji-font
 #   assets/nudge/fetch.sh --user      also use them in the desktop that this runs in
+#   assets/nudge/fetch.sh --into <folder>   put links to them into a folder for data, as ./build.sh does for our programs
 #
 # Everything works without them: emoji are those of Noto then, icons those of the themes that are
 # installed, and games and crayons have simpler drawings.
@@ -30,12 +31,17 @@ games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
 theme=a4d4d0c023c55732a311491b864a2a043b33d8fcd73521bf1d8c9b5a896dab70
 
-if [ "${1:-}" = --user ]; then
-  data=${XDG_DATA_HOME:-$HOME/.local/share}
+data=
+case ${1:-} in
+  --user) data=${XDG_DATA_HOME:-$HOME/.local/share} ;;
+  --into) data=${2:?"Which folder?"} ;;
+esac
+if [ -n "$data" ]; then
   mkdir -p "$data/icons" "$data/symbols" "$data/fonts"
-  ln -sfn "$dir/icons/Nudge" "$data/icons/Nudge"
-  ln -sfn "$dir/symbols/Nudge" "$data/symbols/Nudge"
-  ln -sf "$dir/NudgeEmoji.ttf" "$data/fonts/NudgeEmoji.ttf"
+  for name in icons/Nudge symbols/Nudge; do
+    if [ -d "$dir/$name" ]; then ln -sfn "$dir/$name" "$data/$name"; fi
+  done
+  if [ -f "$dir/NudgeEmoji.ttf" ]; then ln -sf "$dir/NudgeEmoji.ttf" "$data/fonts/NudgeEmoji.ttf"; fi
   # What was in here before there were flat ones
   if [ "$(readlink "$data/icons/paper" || :)" = "${dir%/*}/icons/paper" ]; then rm "$data/icons/paper"; fi
   for name in icons/NudgeFlat symbols/NudgeFlat symbols/NudgeMonochrome; do

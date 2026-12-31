@@ -58,9 +58,7 @@ fn script(c: char) -> u32 {
 
 /// Where dictionaries are, the most important first
 fn folders() -> Vec<PathBuf> {
-    let var = |name| std::env::var(name).ok().filter(|v: &String| !v.is_empty());
-    let all = var("XDG_DATA_DIRS").unwrap_or_else(|| "/usr/local/share:/usr/share".into());
-    let all = std::iter::once(crate::folders::data()).chain(all.split(':').map(PathBuf::from));
+    let all = crate::types::data_folders().into_iter().rev();
     // Ours are those that the settings have downloaded.
     let names = ["hunspell", "myspell/dicts", "myspell", "byo/dictionaries"];
     all.flat_map(|dir| names.map(|name| dir.join(name)))

@@ -59,8 +59,8 @@ for page in apps/*/HELP.md; do
   cp "$page" "$data/help/${name##*/}.md"
 done
 
-# Where the icon theme of an older version was
-rm -f target/share/icons/paper
+# The icons, symbols, emoji and so on that ./update.sh has got
+assets/nudge/fetch.sh --into target/share
 
 echo "==> Licenses"
 "target/$profile/byo-licenses-collect" || echo "The app Licenses shows an older list." >&2

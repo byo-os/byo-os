@@ -42,7 +42,8 @@ The same name means different things in different sets, so there are prefixes:
 - `file-icon` is for the icon of a file (see [`FILES.md`](../files/FILES.md)).
 
 The symbols are those of Nudge: only the names are those of Apple, the drawings are original. They are in
-`symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`. `assets/nudge/fetch.sh` gets them. Instead of a size,
+`symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`, or `share` next to the folder of our programs, such as
+`/usr/share` or `target/share`. `assets/nudge/fetch.sh` gets them, and `./build.sh` links them there. Instead of a size,
 the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG files in their own colors.
 
 ## Apps

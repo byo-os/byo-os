@@ -9,6 +9,13 @@ prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
 # The first has our own xdg-open.
 export PATH="$prefix/lib/byo-os/bin:$prefix/bin:$PATH"
 export BYO_ASSETS="${BYO_ASSETS:-$prefix/share/byo-os/assets}"
+# So that programs that aren't ours have the same icons, wherever this was installed
+data=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+case :$data: in
+  *":$prefix/share:"*) ;;
+  *) data=$prefix/share:$data ;;
+esac
+export XDG_DATA_DIRS="$data"
 if [ -z "${BYO_CONFIG:-}" ]; then
   # What the machine's owner wrote wins.
   BYO_CONFIG=/etc/byo-os/system.toml

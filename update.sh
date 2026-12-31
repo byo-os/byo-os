@@ -2,8 +2,7 @@
 # Get the newest code, fonts and icons. After that, ./build.sh builds it, and ./run.sh starts it.
 #
 #   ./update.sh          all of it
-#   ./update.sh --user   also link the icons and the emoji font into ~/.local/share
-#                        (always on a Mac, where only our programs look there)
+#   ./update.sh --user   also link the icons and the emoji font into ~/.local/share, for programs that aren't ours
 set -eu
 cd "$(dirname "$0")"
 
@@ -29,7 +28,7 @@ cd "$(dirname "$0")"
   sh assets/fonts/fetch.sh || echo "Going on without these fonts." >&2
   if sh assets/nudge/fetch.sh; then
     link=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Nudge
-    if [ -n "$user" ] || [ "$(uname)" = Darwin ] || [ "$(readlink "$link" || :)" = "$PWD/assets/nudge/icons/Nudge" ]; then
+    if [ -n "$user" ] || [ "$(readlink "$link" || :)" = "$PWD/assets/nudge/icons/Nudge" ]; then
       sh assets/nudge/fetch.sh --user
     fi
   else

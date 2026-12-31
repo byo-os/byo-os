@@ -1664,24 +1664,19 @@ impl Themes {
 
     /// Where images are that aren't next to their themes, as they are fetched: those of `assets/nudge/fetch.sh`
     fn folders_of_pictures() -> Vec<PathBuf> {
-        let program = std::env::current_exe().and_then(|p| p.canonicalize());
-        let program = program.unwrap_or_default();
-        let built = program.ancestors().map(|f| f.join("assets/nudge/themes"));
         let data = byo_kit::types::data_folders().into_iter().rev();
-        let all = data.map(|f| f.join("byo-os/theme-images")).chain(built);
+        let all = data.map(|f| f.join("byo-os/theme-images"));
         all.filter(|f| f.is_dir()).collect()
     }
 
     pub fn usual_folders() -> Vec<PathBuf> {
         let program = std::env::current_exe().and_then(|p| p.canonicalize());
         let program = program.unwrap_or_default();
-        // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`, or where this was built
-        let own = program.ancestors().nth(2);
-        let own = own.map(|f| f.join("share/byo-os/themes"));
+        // Where this was built
         let built = program.ancestors().map(|f| f.join("assets/themes"));
         let data = byo_kit::types::data_folders().into_iter().rev();
         let mut all: Vec<PathBuf> = data.map(|f| f.join("byo-os/themes")).collect();
-        for folder in own.into_iter().chain(built) {
+        for folder in built {
             if folder.is_dir() && !all.contains(&folder) {
                 all.push(folder);
             }

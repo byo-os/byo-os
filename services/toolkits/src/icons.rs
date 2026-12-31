@@ -20,8 +20,6 @@ use crate::resources::{Data, Key, Name, u16_at, u32_at};
 
 /// Where they are in a folder for data
 const FOLDER: &str = "byo-os/wine-icons";
-/// Where `fetch.sh` puts them if this is run from where it was built
-const CHECKOUT: &str = "assets/nudge/wine-icons";
 /// It says which file is for which number of which module.
 const TABLE: &str = "numbers.json";
 
@@ -62,15 +60,8 @@ pub struct Set {
 impl Set {
     /// Those that are installed, if any are
     pub fn find() -> Option<Self> {
-        let program = std::env::current_exe().and_then(|p| p.canonicalize());
-        let program = program.unwrap_or_default();
-        // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`
-        let own = program.ancestors().nth(2);
-        let own = own.map(|f| f.join("share").join(FOLDER));
-        let built = program.ancestors().map(|f| f.join(CHECKOUT));
         let data = byo_kit::types::data_folders();
-        let data = data.iter().rev().map(|f| f.join(FOLDER));
-        let mut all = data.chain(own).chain(built);
+        let mut all = data.iter().rev().map(|f| f.join(FOLDER));
         let folder = all.find(|f| f.join(TABLE).is_file())?;
         let set = Self::read(&folder);
         if set.is_none() {

@@ -244,18 +244,8 @@ pub fn pictures() -> &'static [Picture] {
 
 /// Where a picture can be. The size that is the next larger one is the best.
 fn files(stage: usize) -> impl Iterator<Item = PathBuf> {
-    let program = std::env::current_exe().and_then(|p| p.canonicalize());
-    let program = program.unwrap_or_default();
-    // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`, or where this was built
-    let own = program.ancestors().nth(2);
-    let own = own.map(|f| f.join("share/byo-os/crayons"));
-    let built: Vec<_> = program
-        .ancestors()
-        .map(|f| f.join("assets/nudge/crayons"))
-        .collect();
     let data = byo_kit::types::data_folders();
-    let data = data.into_iter().rev().map(|f| f.join("byo-os/crayons"));
-    let folders = data.chain(own).chain(built);
+    let folders = data.into_iter().rev().map(|f| f.join("byo-os/crayons"));
     folders.flat_map(move |folder| {
         ["256", "512", "1024", "128"]
             .map(|size| folder.join(size).join(format!("crayon-{stage}.png")))

@@ -13,9 +13,6 @@ use byo::Prop;
 /// Where they are in a folder for data
 const FOLDER: &str = "byo-os/games";
 
-/// Where `fetch.sh` puts them if this is run from where it was built
-const CHECKOUT: &str = "assets/nudge/games";
-
 /// Files such as `384/spades-a.png`, by how high the pictures are
 #[derive(Default)]
 pub struct Files(Vec<(u32, PathBuf)>);
@@ -23,15 +20,8 @@ pub struct Files(Vec<(u32, PathBuf)>);
 impl Files {
     /// Those of a kind, such as `cards`
     pub fn find(kind: &str) -> Self {
-        let program = std::env::current_exe().and_then(|p| p.canonicalize());
-        let program = program.unwrap_or_default();
-        // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`
-        let own = program.ancestors().nth(2).map(|f| f.join("share"));
-        let own = own.map(|f| f.join(FOLDER));
-        let built = program.ancestors().map(|f| f.join(CHECKOUT));
         let data = crate::types::data_folders();
-        let data = data.iter().rev().map(|f| f.join(FOLDER));
-        let mut all = own.into_iter().chain(built).chain(data);
+        let mut all = data.iter().rev().map(|f| f.join(FOLDER));
         let found = all.find(|f| f.join(kind).is_dir());
         found.map_or(Self::default(), |f| Self::of(&f.join(kind)))
     }

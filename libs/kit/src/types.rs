@@ -3,7 +3,7 @@
 //! This goes by the shared MIME database of freedesktop.org, or by a short table without it.
 
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 pub const FOLDER: &str = "inode/directory";
@@ -124,12 +124,29 @@ fn database() -> &'static Database {
     })
 }
 
-/// Where programs put data for others, the most important last.
+/// Where programs put data for others, the most important last: folders of the system, the one that belongs to our programs, and
+/// that of the user
 pub fn data_folders() -> Vec<PathBuf> {
     let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
     let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
+    let program = std::env::current_exe().and_then(|p| p.canonicalize());
+    let own = program.ok().and_then(|p| share_of(&p));
+    let own = own.filter(|f| f.is_dir());
+    all_data_folders(&shared, own, crate::folders::data())
+}
+
+/// Next to the folder of a program: `/usr/share` for `/usr/bin`, and `target/share` for `target/debug`. So all is found wherever it
+/// was installed.
+fn share_of(program: &Path) -> Option<PathBuf> {
+    Some(program.ancestors().nth(2)?.join("share"))
+}
+
+fn all_data_folders(shared: &str, own: Option<PathBuf>, user: PathBuf) -> Vec<PathBuf> {
     let mut roots: Vec<PathBuf> = shared.split(':').rev().map(PathBuf::from).collect();
-    roots.push(crate::folders::data());
+    // If it is one of those of the system, someone has chosen its place.
+    let own = own.filter(|f| !roots.contains(f));
+    roots.extend(own);
+    roots.push(user);
     roots
 }
 
@@ -333,6 +350,23 @@ pub fn icons_of(kind: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn where_data_is() {
+        let of = |program: &str| share_of(Path::new(program));
+        let all = |own| all_data_folders("/usr/local/share:/usr/share", own, "/home/ana/d".into());
+        let paths = |all: &[&str]| all.iter().map(PathBuf::from).collect::<Vec<_>>();
+        let usual = ["/usr/share", "/usr/local/share", "/home/ana/d"];
+        assert_eq!(all(of("/usr/bin/byo-icons")), paths(&usual));
+        let own = [
+            "/usr/share",
+            "/usr/local/share",
+            "/opt/byo/share",
+            "/home/ana/d",
+        ];
+        assert_eq!(all(of("/opt/byo/bin/byo-icons")), paths(&own));
+        assert_eq!(all(None), paths(&usual));
+    }
 
     #[test]
     fn by_names() {

@@ -778,7 +778,7 @@ sandbox = true
 
 # For apps that only need a folder of their own
 [sandbox.small]
-read = ["$ASSETS", "$DATA/byo-os/games"]
+read = ["$ASSETS", "$SHARE", "$DATA/byo-os/games"]
 write = ["$DATA/byo-os/$NAME"]
 
 [[match]]
