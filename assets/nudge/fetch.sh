@@ -13,19 +13,20 @@ set -eu
 
 dir=$(cd "$(dirname "$0")" && pwd)
 nudge=https://raw.githubusercontent.com/coreh/emoji-font/28eef6dca617d09a4521116ecbea157094c2c4d9/dist
-font=c466ca31d4314bbaa29b5352da5299cf1c33832ddc2743e37793248de4ac8e5a
+font=771a34128b1d63ae5086ad20147fc3e53ab1a175f39490be307505f3c95d895b
 icons=ee1d2bc32f156633844035969a5b3e9cf24425c8543ea43f58f01cfd5bcb4941
 wine=f983dad4c9b7e5ebcec8c073d677ff2dd6be37a420999097b7ac04fe66c11889
 # Flat icons, and symbols that are flat or have one color
-flat=20cb5031409224f3e45e312ef7e64ed54fdbd61971b545435de5089331a1293b
+flat=911086915e5f739f0b26f24361d2e48293e52ed5f32bcbcc0c56dbed0e50ef0e
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 # These haven't changed since then.
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
-signs=https://raw.githubusercontent.com/coreh/emoji-font/a43d5a1c5f5b6d890678046fed408ce210416c15/dist
-symbols=da091aa23b1528d305b149b77003d10fea99530e980975a379ca2ae3eefc27c1
+# The font, the symbols and the flat ones
+signs=https://raw.githubusercontent.com/coreh/emoji-font/c06c2f6a76e5ace3d4fba5afcc570dee7edaa71c/dist
+symbols=dcf52f110223d8f7dbdd429c62df690662377a1be4685459ddf2479706c63c90
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
@@ -181,7 +182,7 @@ for file in "$ofl OFL.txt" "$mit LICENSE"; do
   fi
 done
 if ! is "$font" "$dir/NudgeEmoji.ttf"; then
-  get "$font" NudgeEmoji.ttf
+  get "$font" NudgeEmoji.ttf "$signs"
   chmod 644 "$part/NudgeEmoji.ttf"
   mv "$part/NudgeEmoji.ttf" "$dir/NudgeEmoji.ttf"
 fi
@@ -210,7 +211,7 @@ if [ "$(cat "$dir/themes/version" 2>/dev/null)" != "$theme" ]; then
   unpack_theme "$part/NudgeTheme.tar.xz" "$theme"
 fi
 if [ "$(cat "$dir/flat/version" 2>/dev/null)" != "$flat-2" ]; then
-  get "$flat" NudgeFlat.tar.xz
+  get "$flat" NudgeFlat.tar.xz "$signs"
   # What is made of it has changed since the first version.
   unpack_flat "$part/NudgeFlat.tar.xz" "$flat-2"
 fi
