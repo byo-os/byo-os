@@ -81,6 +81,12 @@ fn value_in(plist: &str, key: &str) -> Option<String> {
     Some(value.to_owned())
 }
 
+// Sandboxed systems cannot enumerate arbitrary mounted volumes.
+#[cfg(not(any(target_os = "macos", target_os = "linux")))]
+fn all() -> Vec<Disk> {
+    Vec::new()
+}
+
 #[cfg(target_os = "macos")]
 fn all() -> Vec<Disk> {
     let folders = std::fs::read_dir("/Volumes")

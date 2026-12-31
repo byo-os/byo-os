@@ -163,6 +163,9 @@ pub struct Folders {
 
 #[derive(Default)]
 struct Known {
+    // FSEvents reports the physical path, even when opened through /var or /tmp.
+    #[cfg(target_os = "macos")]
+    physical: Option<PathBuf>,
     content: Option<Rc<Content>>,
     is_reading: bool,
     /// It has changed since then.
@@ -203,6 +206,16 @@ impl Folders {
     fn watch_again(&mut self, path: &Path) {
         if let Some(watcher) = &mut self.watcher {
             watcher.forget(path);
+        }
+        self.watch(path);
+    }
+
+    fn watch(&mut self, path: &Path) {
+        if let Some(watcher) = &mut self.watcher {
+            #[cfg(target_os = "macos")]
+            if let Some(known) = self.known.get_mut(path) {
+                known.physical = path.canonicalize().ok().filter(|p| p != path);
+            }
             watcher.folder(path);
         }
     }
@@ -211,11 +224,8 @@ impl Folders {
     pub fn get(&mut self, path: &Path) -> Option<Rc<Content>> {
         if !self.known.contains_key(path) {
             self.known.insert(path.to_owned(), Known::default());
-            if search_of(path).is_none()
-                && place::is_local(path)
-                && let Some(watcher) = &mut self.watcher
-            {
-                watcher.folder(path);
+            if search_of(path).is_none() && place::is_local(path) {
+                self.watch(path);
             }
             self.start_reading(path);
         }
@@ -302,6 +312,18 @@ impl Folders {
         }
         for folder in [Some(path), path.parent()].into_iter().flatten() {
             self.start_reading(folder);
+            #[cfg(target_os = "macos")]
+            {
+                let aliases: Vec<_> = self
+                    .known
+                    .iter()
+                    .filter(|(_, known)| known.physical.as_deref() == Some(folder))
+                    .map(|(alias, _)| alias.clone())
+                    .collect();
+                for alias in aliases {
+                    self.start_reading(&alias);
+                }
+            }
         }
     }
 

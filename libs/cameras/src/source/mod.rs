@@ -113,12 +113,23 @@ pub trait Backend: Send + Sync {
 /// picture (PNG or JPEG), the camera shows that.
 pub const PATTERN: &str = "BYO_CAMERA_PATTERN";
 
+/// An embedded host can supply the capture API that owns device permissions.
+/// A fresh backend is constructed for each controller.
+static HOST: std::sync::OnceLock<fn() -> Box<dyn Backend>> = std::sync::OnceLock::new();
+
+pub fn install(factory: fn() -> Box<dyn Backend>) {
+    let _ = HOST.set(factory);
+}
+
 /// Those for this system
 pub fn all() -> Vec<Box<dyn Backend>> {
     if let Some(value) = std::env::var_os(PATTERN) {
         let path = PathBuf::from(value);
         let path = path.is_file().then_some(path);
         return vec![Box::new(pattern::Pattern { path })];
+    }
+    if let Some(make) = HOST.get() {
+        return vec![make()];
     }
     #[cfg(target_os = "linux")]
     let all: Vec<Box<dyn Backend>> = vec![Box::new(v4l2::V4l2), Box::new(pipewire::PipeWire)];

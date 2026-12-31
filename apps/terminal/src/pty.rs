@@ -240,15 +240,13 @@ impl Pty {
     /// What runs in it, if that is something else than what it was started with
     pub fn busy_with(&self) -> Option<String> {
         let group = self.in_front().filter(|g| *g != self.process)?;
-        let name = std::fs::read_to_string(format!("/proc/{group}/comm")).ok()?;
-        Some(name.trim().to_owned())
+        byo::pty::process_name(group)
     }
 
     /// Where it is
     pub fn folder(&self) -> Option<PathBuf> {
         let front = self.in_front().unwrap_or(self.process);
-        let of = |process| std::fs::read_link(format!("/proc/{process}/cwd")).ok();
-        of(front).or_else(|| of(self.process))
+        byo::pty::process_folder(front).or_else(|| byo::pty::process_folder(self.process))
     }
 
     /// Whether it reads something that shouldn't be seen: whole lines, without showing them.

@@ -26,11 +26,16 @@ impl<F: FnMut(Vec<Command>)> Handler for Reader<F> {
 
 /// Read commands from stdin until it ends, which is when the program should, too.
 pub fn read(f: impl FnMut(Vec<Command>)) {
+    read_from(io::stdin(), f);
+}
+
+/// Read a dedicated channel when several controllers share one process.
+pub fn read_from(mut stream: impl Read, f: impl FnMut(Vec<Command>)) {
     let mut scanner = Scanner::new();
     let mut reader = Reader(f);
     let mut buffer = vec![0; 65536];
     loop {
-        match io::stdin().read(&mut buffer) {
+        match stream.read(&mut buffer) {
             Ok(0) => break,
             Ok(count) => scanner.feed(&buffer[..count], &mut reader),
             Err(e) if e.kind() == io::ErrorKind::Interrupted => {}

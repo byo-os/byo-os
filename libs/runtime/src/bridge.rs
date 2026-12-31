@@ -89,12 +89,39 @@ pub fn action(code: u32, value: impl FnOnce() -> Option<String>) -> Option<Actio
     }
 }
 
+// Callbacks carry only a number. Share each ID between both indexes and
+// retire both directions together so stale callbacks cannot hit a new view.
+#[derive(Default)]
+struct Handles {
+    by_id: HashMap<std::sync::Arc<str>, u32>,
+    by_number: HashMap<u32, std::sync::Arc<str>>,
+    next: u32,
+}
+
+impl Handles {
+    fn assign(&mut self, id: &str) -> u32 {
+        if let Some(&number) = self.by_id.get(id) {
+            return number;
+        }
+        self.next = self.next.checked_add(1).expect("control handle exhausted");
+        let key = std::sync::Arc::<str>::from(id);
+        self.by_number.insert(self.next, key.clone());
+        self.by_id.insert(key, self.next);
+        self.next
+    }
+
+    fn remove(&mut self, id: &str) {
+        if let Some(handle) = self.by_id.remove(id) {
+            self.by_number.remove(&handle);
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Bridge {
     runtime: Runtime,
     services: crate::services::Services,
-    handles: HashMap<String, u32>,
-    next: u32,
+    handles: Handles,
     public: std::collections::HashSet<String>,
     checkpoints: std::collections::VecDeque<(u32, crate::routes::Checkpoint)>,
     serial: u32,
@@ -154,10 +181,7 @@ impl Bridge {
                     | "app-window"
             ) || (kind == "view" && node.props.contains_key("events"))
             {
-                Some(*self.handles.entry(id.clone()).or_insert_with(|| {
-                    self.next = self.next.checked_add(1).expect("control handle exhausted");
-                    self.next
-                }))
+                Some(self.handles.assign(&id))
             } else {
                 self.handles.remove(&id);
                 None
@@ -316,7 +340,7 @@ impl Bridge {
         if let Action::Service(payload) = action {
             return self.services.reply(&mut self.runtime, handle, &payload);
         }
-        let (id, _) = self.handles.iter().find(|(_, value)| **value == handle)?;
+        let id = self.handles.by_number.get(&handle)?;
         self.runtime.control(id, action)
     }
 
@@ -504,7 +528,14 @@ mod tests {
         assert!(
             matches!(web.press(handle), Some(Command::Event {id, kind: EventKind::Press, ..}) if id == "b")
         );
+        web.apply(&parse("+text b content=plain").unwrap());
+        assert!(web.handles.by_number.is_empty());
+        web.apply(&parse("+button b").unwrap());
+        assert!(web.press(handle).is_none());
+        let handle = web.handles.by_id["b"];
+        assert!(web.press(handle).is_some());
         web.apply(&parse("-button b").unwrap());
+        assert!(web.handles.by_number.is_empty());
         web.apply(&parse("+button b").unwrap());
         assert!(web.press(handle).is_none());
     }

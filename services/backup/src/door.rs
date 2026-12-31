@@ -305,10 +305,16 @@ mod tests {
 
     fn say(door: &Door, text: &[u8]) -> Vec<u8> {
         let mut stream = UnixStream::connect(door.path()).unwrap();
-        stream.write_all(text).unwrap();
-        stream.shutdown(Shutdown::Write).unwrap();
+        // The echo can fill a small socket buffer before the request is sent.
         let mut answer = Vec::new();
-        let _ = stream.read_to_end(&mut answer);
+        thread::scope(|scope| {
+            let mut writer = stream.try_clone().unwrap();
+            scope.spawn(move || {
+                writer.write_all(text).unwrap();
+                writer.shutdown(Shutdown::Write).unwrap();
+            });
+            let _ = stream.read_to_end(&mut answer);
+        });
         answer
     }
 

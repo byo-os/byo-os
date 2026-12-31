@@ -309,7 +309,8 @@ where
     )
 }
 
-fn start_device(
+/// Open a device through CPAL after a host has configured its audio session.
+pub fn start_device(
     from: &Choice,
     mut tell: impl FnMut(Heard) + Send + 'static,
 ) -> Result<Stream, String> {
@@ -329,6 +330,9 @@ fn start_device(
                 rate: config.sample_rate(),
                 channels: config.channels(),
             };
+            if format.channels == 0 || format.rate == 0 {
+                return Err(NO_MICROPHONE.to_owned());
+            }
             let (kind, config) = (config.sample_format(), config.config());
             let stream = match kind {
                 cpal::SampleFormat::I16 => build::<i16>(&device, &config, sender),
@@ -367,10 +371,7 @@ fn start_device(
     let format = ready
         .recv_timeout(Duration::from_secs(10))
         .map_err(|_| "The microphone isn’t responding".to_owned())??;
-    Ok(Stream {
-        format,
-        source: Source::Thread { _alive: alive },
-    })
+    Ok(Stream::from_worker(format, alive))
 }
 
 /// Why it can't begin, from what PipeWire has. `pw-record` itself would only end without a word.
@@ -379,8 +380,32 @@ fn obstacle(objects: &Value, from: &Choice) -> Option<&'static str> {
     (needs_microphone && of_dump(objects).is_empty()).then_some(NO_MICROPHONE)
 }
 
+/// Embedded hosts can arrange access to their audio session before CPAL
+/// queries its format. The callback must run on a worker after start returns
+/// or concurrently with it, since the consumer needs the stream format.
+pub type Listener = Box<dyn FnMut(Heard) + Send>;
+pub type Backend = fn(&Choice, Listener) -> Result<Stream, String>;
+static BACKEND: std::sync::OnceLock<Backend> = std::sync::OnceLock::new();
+
+pub fn install(backend: Backend) {
+    let _ = BACKEND.set(backend);
+}
+
+impl Stream {
+    /// Dropping the stream disconnects the worker's lifetime channel.
+    pub fn from_worker(format: Format, alive: Sender<()>) -> Self {
+        Self {
+            format,
+            source: Source::Thread { _alive: alive },
+        }
+    }
+}
+
 /// Begin to record. What is heard goes to `tell`. The error is for people.
 pub fn start(from: &Choice, tell: impl FnMut(Heard) + Send + 'static) -> Result<Stream, String> {
+    if let Some(backend) = BACKEND.get() {
+        return backend(from, Box::new(tell));
+    }
     let Some(program) = pipewire() else {
         return start_device(from, tell);
     };

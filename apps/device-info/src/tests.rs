@@ -1025,6 +1025,30 @@ fn what_others_know() {
 }
 
 #[test]
+fn displays_combine_inventory_and_live_scale_once_per_panel() {
+    let mut t = Test::new();
+    let panel = Group::new("Studio")
+        .row("Resolution", "3008 × 1692".to_owned())
+        .row("Scaled to", "1504 × 846 @ 60.00Hz".to_owned())
+        .private("Serial number", "ABC".to_owned());
+    t.app
+        .learn(News::Found("displays", vec![panel.clone(), panel]));
+    t.send("+screen c:a name=Studio width=1504 height=846 scale=2 pixels='3008 1692' main");
+    let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
+    let displays = &sections["displays"];
+    assert_eq!(displays.len(), 2);
+    assert_eq!(displays[0].value("Scaled to"), Some("1504 × 846 @ 60.00Hz"));
+    assert_eq!(displays[0].value("Scale"), Some("200% (Recommended)"));
+    assert!(
+        displays[0]
+            .rows
+            .iter()
+            .any(|r| r.is_private && r.value == "ABC")
+    );
+    assert!(displays[1].value("Scale").is_none());
+}
+
+#[test]
 fn tasks() {
     let mut t = Test::new();
     t.app.learn(News::At(0, 14));

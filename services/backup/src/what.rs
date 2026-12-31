@@ -305,6 +305,11 @@ pub fn stages(
 
 /// Parts of a Btrfs disk look like other disks, but belong to the home folder. Real ones are mounted, and stay out.
 fn apart(home: &Path) -> Vec<PathBuf> {
+    // Apple volumes cannot contain Btrfs subvolumes. Probing unrelated
+    // folders here can block on a macOS privacy prompt before backup starts.
+    if cfg!(target_vendor = "apple") {
+        return Vec::new();
+    }
     let mounts = fs::read_to_string("/proc/self/mountinfo").unwrap_or_default();
     let is_mounted = |path: &Path| {
         let path = path.to_string_lossy().replace(' ', "\\040");

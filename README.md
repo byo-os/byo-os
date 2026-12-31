@@ -26,6 +26,7 @@ cargo build --workspace    # build all crates
 ```
 libs/byo              core protocol library (scanner, emitter, types)
 libs/runtime          portable single-app runtime and optional flex layout
+platforms/apple       Native SwiftUI, AppKit and UIKit host for macOS, iPhone and iPad
 platforms/native      C interface for embedding a Rust app
 platforms/gtk         optional GTK4 host
 platforms/qt          optional Qt Quick host
@@ -82,6 +83,7 @@ The native Linux archives include the [runtime](libs/runtime), four
 executables, toolkit instructions and checksums. They dynamically link to
 the system toolkit. The HTML file includes its own WebAssembly and works
 offline. To embed an app in another UI toolkit, see the [C interface](platforms/native).
+For macOS and iOS, see the [Apple host](platforms/apple) for build instructions and current limitations.
 
 The gallery compares the same print settings on all three hosts and the
 BYO desktop. [Filepad](platforms/web/SERVICES.md) exercises browser file

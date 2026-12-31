@@ -46,6 +46,58 @@ fn batches_coalesce_and_preserve_semantic_controls() {
 }
 
 #[test]
+fn flat_patches_keep_the_structural_snapshot_in_sync() {
+    let mut host = Runtime::default();
+    host.apply(&parse("+view root { +text a content=A +text b content=B }").unwrap());
+    let patch = parse(
+        "@text a content=Z @text missing content=Q @text b ~content @text a content=A @text b content=C",
+    ).unwrap();
+    assert_eq!(host.apply(&patch).changed, ["b"]);
+    assert_eq!(host.apply(&patch), Changes::default());
+    assert_eq!(
+        host.apply(&parse("@view root { @text b @text a }").unwrap())
+            .changed,
+        ["root"]
+    );
+    assert_eq!(
+        host.apply(&parse("@text b content=B").unwrap()).changed,
+        ["b"]
+    );
+    assert_eq!(
+        host.apply(&parse("+text b content=B").unwrap()),
+        Changes::default()
+    );
+    let mut removed = host.apply(&parse("-view root").unwrap()).removed;
+    removed.sort();
+    assert_eq!(removed, ["a", "b", "root"]);
+}
+
+#[test]
+fn replacing_a_branch_reports_only_final_changes() {
+    let mut host = Runtime::default();
+    host.apply(
+        &parse("+view root { +view branch { +view old { +text lost } +text kept } +view dest }")
+            .unwrap(),
+    );
+    let mut changes = host.apply(
+        &parse("@view dest { +text kept } -view branch @view root { +view branch @view dest }")
+            .unwrap(),
+    );
+    changes.changed.sort();
+    changes.removed.sort();
+    assert_eq!(changes.changed, ["branch", "dest", "kept"]);
+    assert_eq!(changes.removed, ["lost", "old"]);
+    assert_eq!(
+        host.apply(&parse("@view root { @view branch @view dest }").unwrap()),
+        Changes::default()
+    );
+    // Re-inserting a former descendant with identical content is a change.
+    let mut restored = host.apply(&parse("@view branch { +view old { +text lost } }").unwrap());
+    restored.changed.sort();
+    assert_eq!(restored.changed, ["branch", "lost", "old"]);
+}
+
+#[test]
 fn moving_a_child_updates_both_parents() {
     let mut host = Runtime::default();
     host.apply(&parse("+view a { +text label } +view b").unwrap());
@@ -231,6 +283,41 @@ fn one_shot_operations_and_distinct_duplicate_entries() {
     assert_eq!(host.routes().stack("primary").len(), 2);
     host.apply(&parse("@navigation-view a route=\"/new\" operation=reset").unwrap());
     assert_eq!(host.routes().stack("primary").len(), 1);
+}
+
+#[cfg(feature = "layout")]
+#[test]
+fn margins_bleed_into_padding_and_absorb_free_space() {
+    use byo_runtime::layout::{Size, compute};
+    let mut host = Runtime::default();
+    host.apply(
+        &parse(
+            r#"+view dialog class="flex-col p-5" {
+        +scroll-view form class="-mx-[20px] h-10"
+        +view actions class="mt-auto h-8 flex-row" {
+            +button cancel class="w-20"
+            +button confirm class="ml-auto mr-1 w-24"
+        }
+    }"#,
+        )
+        .unwrap(),
+    );
+    for width in [320., 640.] {
+        let layout = compute(
+            host.tree(),
+            "dialog",
+            Size {
+                width,
+                height: 260.,
+            },
+            |_, _, _| Size::ZERO,
+        )
+        .unwrap();
+        assert_eq!(layout["form"].location.x, 0.);
+        assert_eq!(layout["form"].size.width, width);
+        assert_eq!(layout["actions"].location.y, 208.);
+        assert_eq!(layout["confirm"].location.x, width - 40. - 96. - 4.);
+    }
 }
 
 #[cfg(feature = "layout")]

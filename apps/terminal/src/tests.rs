@@ -85,8 +85,9 @@ fn output_is_never_a_command() {
 
 #[test]
 fn typing() {
-    let mut test =
-        Test::new("stty raw -echo; echo ok; dd bs=1 count=9 2>/dev/null | od -An -c; read x");
+    let mut test = Test::new(
+        "stty raw -echo; echo ok; dd bs=1 count=9 2>/dev/null | LC_ALL=C od -An -c; read x",
+    );
     test.wait_for("ok");
     let out = test.send("!keydown 0 term2 key=a text=a");
     has_all(&out, &["!ack keydown 0 handled=false"]);

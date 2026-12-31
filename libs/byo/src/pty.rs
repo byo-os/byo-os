@@ -97,3 +97,57 @@ pub fn local_modes(file: &impl AsRawFd) -> libc::tcflag_t {
         modes.c_lflag
     }
 }
+
+/// The foreground program's name, when the OS exposes it to the terminal.
+pub fn process_name(pid: i32) -> Option<String> {
+    #[cfg(target_os = "macos")]
+    {
+        let mut bytes = [0u8; 1024];
+        // SAFETY: proc_name receives a writable buffer and its exact capacity.
+        let count = unsafe { libc::proc_name(pid, bytes.as_mut_ptr().cast(), bytes.len() as u32) };
+        if count <= 0 {
+            return None;
+        }
+        let name = CStr::from_bytes_until_nul(&bytes).ok()?;
+        Some(name.to_string_lossy().into_owned())
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let name = std::fs::read_to_string(format!("/proc/{pid}/comm")).ok()?;
+        Some(name.trim().to_owned())
+    }
+}
+
+/// The directory to inherit when starting another terminal beside this one.
+pub fn process_folder(pid: i32) -> Option<std::path::PathBuf> {
+    #[cfg(target_os = "macos")]
+    {
+        use std::os::unix::ffi::OsStringExt;
+        let mut info = std::mem::MaybeUninit::<libc::proc_vnodepathinfo>::zeroed();
+        let size = size_of::<libc::proc_vnodepathinfo>() as i32;
+        // SAFETY: the selector matches the type and the supplied allocation.
+        let count = unsafe {
+            libc::proc_pidinfo(
+                pid,
+                libc::PROC_PIDVNODEPATHINFO,
+                0,
+                info.as_mut_ptr().cast(),
+                size,
+            )
+        };
+        if count != size {
+            return None;
+        }
+        // SAFETY: the complete C record was returned and all fields are plain data.
+        let path = unsafe { info.assume_init() }.pvi_cdir.vip_path;
+        let bytes: Vec<u8> = path
+            .into_iter()
+            .flatten()
+            .take_while(|&b| b != 0)
+            .map(|b| b as u8)
+            .collect();
+        (!bytes.is_empty()).then(|| std::ffi::OsString::from_vec(bytes).into())
+    }
+    #[cfg(not(target_os = "macos"))]
+    std::fs::read_link(format!("/proc/{pid}/cwd")).ok()
+}

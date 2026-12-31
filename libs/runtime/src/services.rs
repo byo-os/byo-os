@@ -69,10 +69,13 @@ impl Services {
             // No shell, process or filesystem passthrough. Drop unknown payloads
             // before they cross the bridge and report unsupported to the caller.
             let fields: &[&str] = match (target, kind.as_str()) {
+                ("host:clipboard", "paste") => &["type"],
+                (_, "text-hit") => &["client-x", "client-y"],
+                (_, "measure") => &["index"],
                 ("icons:all", "icons") => &["set"],
                 ("icons:all", "icon") => &["name"],
                 ("icons:all", "picture") => &["name", "size", "accent"],
-                ("apps:opener", "open") => &["url"],
+                ("apps:opener", "open") => &["url", "paths"],
                 (_, "save")
                     if runtime
                         .tree()
@@ -131,6 +134,9 @@ impl Services {
             Pending::Request(kind, seq) => {
                 if !take("error") {
                     let keys: &[&str] = match kind.as_str() {
+                        "paste" => &["type", "text", "data", "base64", "name"],
+                        "text-hit" => &["target", "index"],
+                        "measure" => &["x", "y", "width", "height"],
                         "icons" => &["text", "count", "themes"],
                         "icon" => &["name", "theme", "found", "file", "files", "same"],
                         "picture" => &["type", "data", "width", "height"],
@@ -193,6 +199,68 @@ mod tests {
         assert_eq!(seq, 9007199254740993);
         assert_eq!(props, [Prop::val("app", "browser")]);
         assert!(b.control(ticket(0), Action::Service("{}".into())).is_none());
+    }
+
+    #[test]
+    fn clipboard_requests_keep_mime_and_inline_bytes() {
+        let mut b = Bridge::default();
+        let result = apply(
+            &mut b,
+            "?paste 42 host:clipboard type=image/png path=private",
+        );
+        let task = &result["services"][0];
+        assert_eq!(task["props"], serde_json::json!({"type":"image/png"}));
+        let ticket = task["ticket"].as_u64().unwrap() as u32;
+        let answer = r#"{"type":"image/png","data":"AA==","path":"ignored"}"#;
+        let Some(Command::Response { seq, props, .. }) =
+            b.control(ticket, Action::Service(answer.into()))
+        else {
+            panic!()
+        };
+        assert_eq!(seq, 42);
+        assert_eq!(
+            props,
+            vec![Prop::val("type", "image/png"), Prop::val("data", "AA==")]
+        );
+    }
+
+    #[test]
+    fn text_queries_only_forward_geometry_and_character_offsets() {
+        let mut b = Bridge::default();
+        let result = apply(
+            &mut b,
+            "?text-hit 25 prose client-x=11 client-y=22 data=secret ?measure 26 label index=4",
+        );
+        assert!(!result.to_string().contains("secret"));
+        for (i, fields, answer, expected) in [
+            (
+                0,
+                serde_json::json!({"client-x":"11","client-y":"22"}),
+                r#"{"target":"label","index":"4","text":"ignored"}"#,
+                vec![Prop::val("target", "label"), Prop::val("index", "4")],
+            ),
+            (
+                1,
+                serde_json::json!({"index":"4"}),
+                r#"{"x":"1","y":"2","width":"9","height":"15","app":"ignored"}"#,
+                vec![
+                    Prop::val("x", "1"),
+                    Prop::val("y", "2"),
+                    Prop::val("width", "9"),
+                    Prop::val("height", "15"),
+                ],
+            ),
+        ] {
+            let task = &result["services"][i];
+            assert_eq!(task["props"], fields);
+            let ticket = task["ticket"].as_u64().unwrap() as u32;
+            let Some(Command::Response { props, .. }) =
+                b.control(ticket, Action::Service(answer.into()))
+            else {
+                panic!()
+            };
+            assert_eq!(props, expected);
+        }
     }
 
     #[test]

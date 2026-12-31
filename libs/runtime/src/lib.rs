@@ -100,27 +100,90 @@ impl Runtime {
             self.routes = routes;
         } else {
             self.tree.apply(&commands, str::to_owned, |_, _| ());
-        }
-        self.previous.retain(|id, _| {
-            let present = self.tree.get(id).is_some();
-            if !present {
-                changes.removed.push(id.clone());
-            }
-            present
-        });
-        for node in self.tree.values() {
-            if !changes.operations.contains_key(&node.id)
-                && self.previous.get(&node.id).is_some_and(|old| {
-                    old.kind == node.kind
-                        && old.props == node.props
-                        && old.parent == node.parent
-                        && old.children == node.children
-                })
+            // Flat property patches cannot add, remove or move objects. Compare
+            // only their final values, updating the snapshot on first sight so
+            // repeated writes coalesce without a second set of IDs. A block
+            // can reorder siblings even when it contains only patches.
+            if commands
+                .iter()
+                .all(|cmd| matches!(cmd, Command::Patch { .. }))
             {
-                continue;
+                for cmd in commands.iter() {
+                    let Command::Patch { id, .. } = cmd else {
+                        unreachable!()
+                    };
+                    let id = id.to_string();
+                    if let Some(node) = self.tree.get(&id)
+                        && let Some(old) = self.previous.get_mut(&id)
+                        && old.props != node.props
+                    {
+                        old.props.clone_from(&node.props);
+                        changes.changed.push(id);
+                    }
+                }
+                return Ok(changes);
             }
-            changes.changed.push(node.id.clone());
-            self.previous.insert(node.id.clone(), node.clone());
+        }
+        // Each destination parent is itself a block target. Moves and
+        // deletions can also edit a former parent outside the batch.
+        let mut touched = std::collections::HashSet::new();
+        touched.extend(changes.operations.keys().cloned());
+        for command in commands.iter() {
+            let id = match command {
+                Command::Patch { id, .. } => {
+                    touched.insert(id.to_string());
+                    continue;
+                }
+                Command::Upsert { id, .. }
+                | Command::Destroy { id, .. }
+                | Command::Push { slot: Some(id) } => id.to_string(),
+                _ => continue,
+            };
+            if let Some(parent) = self.previous.get(&id).and_then(|old| old.parent.as_ref())
+                && self.tree.get(&id).and_then(|new| new.parent.as_ref()) != Some(parent)
+            {
+                touched.insert(parent.clone());
+            }
+            touched.insert(id);
+        }
+
+        let mut missing = Vec::new();
+        for id in touched {
+            let Some(node) = self.tree.get(&id) else {
+                missing.push(id);
+                continue;
+            };
+            if let Some(old) = self.previous.get(&id) {
+                if old.children != node.children {
+                    // A parent can be destroyed and recreated in one batch.
+                    // Its former children may have disappeared without a
+                    // destroy command of their own.
+                    missing.extend(
+                        old.children
+                            .iter()
+                            .filter(|child| self.tree.get(child).is_none())
+                            .cloned(),
+                    );
+                } else if old.kind == node.kind
+                    && old.props == node.props
+                    && old.parent == node.parent
+                    && !changes.operations.contains_key(&id)
+                {
+                    continue;
+                }
+            }
+            self.previous.insert(id.clone(), node.clone());
+            changes.changed.push(id);
+        }
+        // Follow only removed subtrees. Surviving children have already
+        // been handled as explicit targets above.
+        while let Some(id) = missing.pop() {
+            if self.tree.get(&id).is_none()
+                && let Some(old) = self.previous.remove(&id)
+            {
+                missing.extend(old.children);
+                changes.removed.push(id);
+            }
         }
         Ok(changes)
     }

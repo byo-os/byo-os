@@ -39,7 +39,7 @@ fn windows() {
     assert!(out.contains(".do files2 name=copy-path seat=c:s"), "{out}");
     let (out, _) = send(&mut explorer, "!activate 1 do2-up");
     assert!(out.contains(".up files2"), "{out}");
-    let (out, _) = send(&mut explorer, "!query 0 go2 text=\"/us\"");
+    let (out, _) = send(&mut explorer, "!query 0 go2 text=\"/usr\"");
     assert!(
         out.contains("+command to2-0 label=usr detail=\"/usr\""),
         "{out}"

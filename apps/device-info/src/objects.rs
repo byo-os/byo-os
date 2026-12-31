@@ -49,6 +49,32 @@ pub fn complete(
             let mut own: Vec<Group> = screens(tree);
             if own.is_empty() {
                 own.extend(screen.map(screen_group));
+            } else {
+                // The hardware inventory can describe the same panels as the
+                // compositor. Consume matches one at a time for identical monitors.
+                for display in &mut own {
+                    let Some(at) = groups.iter().position(|item| {
+                        item.title == display.title
+                            && item.value("Resolution").is_some()
+                            && item.value("Resolution") == display.value("Resolution")
+                    }) else {
+                        continue;
+                    };
+                    for row in groups.remove(at).rows {
+                        match display.rows.iter_mut().find(|live| live.label == row.label) {
+                            None => display.rows.push(row),
+                            Some(live)
+                                if row
+                                    .value
+                                    .strip_prefix(&live.value)
+                                    .is_some_and(|extra| extra.starts_with(" @ ")) =>
+                            {
+                                *live = row
+                            }
+                            _ => {}
+                        }
+                    }
+                }
             }
             groups.splice(0..0, own).for_each(drop);
         }

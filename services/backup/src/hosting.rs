@@ -545,9 +545,20 @@ pub fn connect(far: &UnixStream, socket: &Path, who: &Who) -> io::Result<()> {
     Ok(())
 }
 
+fn prepare_reply(stream: &UnixStream) -> io::Result<()> {
+    let timeout = stream.set_read_timeout(Some(SILENCE));
+    // Darwin rejects SO_RCVTIMEO after the sender has already disconnected.
+    // Drain only buffered bytes in this case, without risking an unbounded wait.
+    #[cfg(target_vendor = "apple")]
+    if matches!(&timeout, Err(e) if e.kind() == io::ErrorKind::InvalidInput) {
+        return stream.set_nonblocking(true);
+    }
+    timeout
+}
+
 /// Read the answer to [`Want::Info`]. It is from another device, so all in it is checked.
 pub fn read_info(stream: &UnixStream) -> Option<Info> {
-    stream.set_read_timeout(Some(SILENCE)).ok()?;
+    prepare_reply(stream).ok()?;
     let mut text = Vec::new();
     stream.take(LONGEST).read_to_end(&mut text).ok()?;
     let mut info: Info = serde_json::from_slice(&text).ok()?;
@@ -561,7 +572,7 @@ pub fn read_info(stream: &UnixStream) -> Option<Info> {
 
 /// A sealed password. It is base64, and nobody here can open it.
 pub fn read_sealed(stream: &UnixStream) -> io::Result<Option<String>> {
-    stream.set_read_timeout(Some(SILENCE))?;
+    prepare_reply(stream)?;
     let mut text = String::new();
     stream
         .take(LONGEST_SEALED as u64 + 1)
@@ -765,7 +776,13 @@ mod tests {
     /// What comes over a stream that says this and then ends
     fn stream(text: &str) -> UnixStream {
         let (ours, mut theirs) = UnixStream::pair().unwrap();
-        theirs.write_all(text.as_bytes()).unwrap();
+        // The oversized reply may exceed the kernel's socket buffer.
+        if text.len() > LONGEST_SEALED {
+            let bytes = text.as_bytes().to_vec();
+            thread::spawn(move || theirs.write_all(&bytes).unwrap());
+        } else {
+            theirs.write_all(text.as_bytes()).unwrap();
+        }
         ours
     }
 
