@@ -55,6 +55,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::routes;
 use byo_kit::split::{self, Panes};
 
 use account::Account;
@@ -296,6 +297,7 @@ impl App {
             ];
             page.put_with("view", "body", &keys, |page| {
                 let nav = [
+                    val("route", self.route()),
                     val("toolbar", "bar-top"),
                     val("panes", "both"),
                     val("name", APP),
@@ -473,7 +475,11 @@ impl App {
         }
         let mut page = Page::new(());
         let title = self.title_of(&place);
-        let nav = [val("title", &*title), val("toolbar", "bar-top")];
+        let nav = [
+            val("route", self.route()),
+            val("title", &*title),
+            val("toolbar", "bar-top"),
+        ];
         page.patch("navigation-view", "nav", &nav);
         let panes = self.panes();
         split::show_in(&mut page, "nav", panes);
@@ -545,6 +551,8 @@ impl App {
                     val("title", title),
                     val("panes", if is_inside { "content" } else { "sidebar" }),
                     val("class", "w-full h-full"),
+                    // The one around it has the route.
+                    flag("private"),
                 ];
                 page.put_with("navigation-view", &steps, &props, |page| {
                     page.slot("sidebar", |page| {
@@ -779,6 +787,31 @@ impl App {
         // Also if it is shown already: this looks for networks again.
         self.entered = Place::default();
         self.draw();
+    }
+
+    fn route(&self) -> String {
+        let place = self.shown();
+        let of = Some(&*place.of).filter(|of| !of.is_empty());
+        routes::of(std::iter::once(place.page).chain(of))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to_route(&mut self, route: &str) -> bool {
+        let page = |name: &str| pages::find(name).map(|info| Place::page(info.name));
+        let place = match routes::parts(route).as_deref() {
+            Some([]) => page(pages::FIRST),
+            Some([name]) => page(name),
+            Some([name, of]) => page(name).map(|page| Place {
+                of: of.clone(),
+                ..page
+            }),
+            _ => None,
+        };
+        let Some(place) = place.filter(|p| self.has_place(p)) else {
+            return false;
+        };
+        self.go_to_place(place);
+        true
     }
 
     fn go_to_address(&mut self, url: &str) {
@@ -1080,6 +1113,9 @@ impl App {
                 if std::mem::take(&mut self.is_marked) {
                     self.out.batch(|em| em.destroy("view", "marked"));
                 }
+            }
+            ("navigate", "nav") => {
+                self.is_handled = self.go_to_route(get(props, "route").unwrap_or_default());
             }
             ("back", "nav") => {
                 self.is_in_page = false;

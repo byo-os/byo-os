@@ -282,3 +282,18 @@ fn a_week_in_a_narrow_window() {
     );
     assert!(!out.contains("?put") && !out.contains("New Event"), "{out}");
 }
+
+#[test]
+fn days_have_an_address() {
+    let mut t = Test::new();
+    let out = t.send("!navigate 0 split route=\"/day/2027-01-02\"");
+    assert!(out.contains("from=2027-01-02 to=2027-01-03"), "{out}");
+    assert!(out.contains("!ack navigate 0 handled=true"), "{out}");
+    assert_eq!(t.0.route(), "/day/2027-01-02");
+    for wrong in ["/day", "/year/2027-01-02", "/day/someday"] {
+        let out = t.send(&format!("!navigate 1 split route=\"{wrong}\""));
+        assert!(out.contains("!ack navigate 1 handled=false"), "{out}");
+    }
+    t.send("!navigate 2 split route=\"/\"");
+    assert_eq!(t.0.route(), "/day/2026-12-24");
+}

@@ -1,7 +1,7 @@
 //! What there is to choose at the side.
 
-use byo_licenses::catalog::{Catalog, Counts, Filter, License, Place};
-use byo_licenses::spdx::{Kind, kind_of};
+use crate::catalog::{Catalog, Counts, Filter, License, Place};
+use crate::spdx::{Kind, kind_of};
 
 /// How many names there are until someone wants more
 const FEW: usize = 15;

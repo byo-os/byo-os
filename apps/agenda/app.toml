@@ -1,0 +1,20 @@
+id = "org.byo.Agenda"
+program = "byo-agenda"
+name = "Calendar"
+generic-name = "Calendar"
+comment = "Events, birthdays, and schedules"
+keywords = ["calendar", "events", "birthday", "agenda", "appointment", "event", "date", "schedule"]
+categories = ["Office", "Calendar"]
+icon = "x-office-calendar"
+accent = "#dc2626"
+arguments = "%U"
+types = ["text/calendar"]
+schemes = ["byo-calendar"]
+
+services = ["calendar", "files", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

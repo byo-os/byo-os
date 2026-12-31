@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
@@ -550,9 +551,6 @@ fn help(page: &mut Page) {
         }
     };
     let sheet = byo_kit::page::Sheet::new(APP, "How to Play", 480);
-    sheet.draw(page, content, |page| {
-        let done = [val("label", "Done"), val("variant", "primary")];
-        page.put("button", "sheet-no", &done);
-    });
+    sheet.draw(page, content, Actions::new().confirm("sheet-no", "Done"));
     page.focus("sheet-body", "");
 }

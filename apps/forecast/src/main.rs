@@ -20,6 +20,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::weather::{SERVICE, Weather};
 use jiff::Zoned;
@@ -508,6 +509,27 @@ impl App {
 
     // -- Places -----------------------------------------------------------------
 
+    fn route(&self) -> String {
+        routes::of(self.shown.iter().flat_map(|id| ["places", id]))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let place = match parts.as_slice() {
+            [] => self.places.first(),
+            ["places", id] => self.places.iter().find(|p| p.id == *id),
+            _ => None,
+        };
+        let id = place.map(|p| p.id.clone());
+        let is_there = id.is_some();
+        id.into_iter().for_each(|id| self.go(id));
+        is_there || parts.is_empty()
+    }
+
     fn go(&mut self, id: String) {
         self.leave_adding();
         self.is_choosing = false;
@@ -768,6 +790,9 @@ impl App {
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => {
                 self.is_choosing = true;

@@ -1,5 +1,6 @@
 //! The fields for what a rule is about, which the form for one and the page “Test” have.
 
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::find::rank;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
@@ -289,6 +290,13 @@ pub struct Form {
 }
 
 impl Form {
+    pub fn title(&self) -> &'static str {
+        match self.at {
+            Some(_) => "Edit Rule",
+            None => "New Rule",
+        }
+    }
+
     pub fn new(at: Option<usize>, own: Own, next: &mut u64) -> Self {
         let rule = match own.rule.as_str() {
             "" => "allow make ",
@@ -362,19 +370,6 @@ impl Form {
     }
 }
 
-/// Cancel, and what the form is for. It is at the bottom.
-fn foot(ok: &'static str) -> Part {
-    Part::new("view", "sheet-foot", |id, page| {
-        let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons pt-3";
-        page.view(id, class, |page| {
-            let cancel = [val("label", "Cancel")];
-            page.put("button", "do-cancel", &cancel);
-            let ok = [val("label", ok), val("variant", "primary")];
-            page.put("button", "do-ok", &ok);
-        });
-    })
-}
-
 /// The window that a form is in
 pub fn window(title: &str, page: &mut Page) {
     let window = [
@@ -386,26 +381,23 @@ pub fn window(title: &str, page: &mut Page) {
         flag("modal"),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
-        let class =
-            "w-full h-full flex-col p-dialog skin-window-content skin-dialog rounded-concentric overflow-clip";
-        let body = [
-            val("class", class),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
-        page.put("view", "sheet-body", &body);
+        page.put("view", "sheet-body", &byo_kit::page::sheet("keydown"));
     });
 }
 
 /// What is in it: the rows, and below them the buttons, which don't scroll. `ok` is what the form is for.
-pub fn body(rows: Vec<Part>, ok: &'static str) -> Vec<Part> {
+pub fn body(title: &str, rows: Vec<Part>, ok: &str) -> Vec<Part> {
     let rows = Part::new("scroll-view", "sheet-rows-scroll", |_, page| {
         let class = "w-full flex-1 min-h-0";
         page.scroll_fit("sheet-rows", class, "flex-col gap-3", |page| {
             rows.into_iter().for_each(|row| row.draw(page));
         });
     });
-    vec![rows, foot(ok)]
+    let actions = Actions::new()
+        .cancel("do-cancel", "Cancel")
+        .confirm("do-ok", ok);
+    let dialog = Dialog::new("sheet-dialog", title, actions).fills();
+    vec![dialog.title_in_bar().part(vec![rows])]
 }
 
 #[cfg(test)]

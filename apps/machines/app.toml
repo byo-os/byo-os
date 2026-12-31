@@ -1,0 +1,27 @@
+id = "org.byo.Machines"
+program = "byo-machines"
+name = "Virtual Machines"
+generic-name = "Virtual Machine Manager"
+comment = "Run other operating systems in windows"
+keywords = ["vm", "virtual", "machine", "qemu", "kvm", "emulator", "boxes", "linux", "windows", "iso"]
+categories = ["System", "Emulator"]
+icon = "org.byo.Machines"
+accent = "#0891b2"
+arguments = "%U"
+types = [
+  "application/x-qemu-disk", "application/x-virtualbox-vdi", "application/x-virtualbox-vhd",
+  "application/x-virtualbox-vhdx", "application/x-virtualbox-vmdk",
+]
+
+services = ["files"]
+needs = ["other-programs"]
+
+[[action]]
+name = "new"
+label = "New Virtual Machine…"
+arguments = "--new"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

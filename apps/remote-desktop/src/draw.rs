@@ -2,11 +2,12 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::form;
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{BUTTONS, Page, Part, Sheet, cut, flag_if, middle};
+use byo_kit::page::{Page, Part, Sheet, cut, flag_if};
 
 use crate::computers::{Computer, Kind};
 use crate::fit::Mode;
@@ -316,15 +317,16 @@ fn menus(
 
 // -- Adding a computer --------------------------------------------------------
 
+/// Its title, and the button that ends it
+fn words(draft: &Draft) -> (&'static str, &'static str) {
+    match draft.computer.id.is_empty() {
+        true => ("Add Computer", "Add"),
+        false => ("Edit Computer", "Save"),
+    }
+}
+
 pub fn sheet(draft: &Draft, page: &mut Page) {
-    let title = if draft.computer.id.is_empty() {
-        "Add Computer"
-    } else {
-        "Edit Computer"
-    };
-    Sheet::new(APP, title, 480).window(page, |page| {
-        page.text("sheet-title", title, byo_kit::page::SHEET_TITLE);
-    });
+    Sheet::new(APP, words(draft).0, 480).window(page, |_| ());
 }
 
 pub fn draft(draft: &Draft) -> Vec<Part> {
@@ -393,19 +395,11 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
             page.text(id, &draft.problem, "text-sm text-danger w-full shrink-0");
         }));
     }
-    let buttons = Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, BUTTONS, |page| {
-            page.put("button", "sheet-cancel", &[val("label", "Cancel")]);
-            let label = if computer.id.is_empty() {
-                "Add"
-            } else {
-                "Save"
-            };
-            let props = [val("label", label), val("variant", "primary")];
-            page.put("button", "sheet-save", &props);
-        });
-    });
-    vec![middle("sheet-middle", all), buttons]
+    let (title, yes) = words(draft);
+    let actions = Actions::new()
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-save", yes);
+    vec![Dialog::new("sheet-dialog", title, actions).part(all)]
 }
 
 pub fn remove(name: &str, page: &mut Page) {

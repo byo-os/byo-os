@@ -349,3 +349,20 @@ fn narrow_windows_have_one_thing_at_a_time() {
     t.send("!close 0 w");
     assert!(!t.2);
 }
+
+#[test]
+fn fonts_have_an_address() {
+    let mut t = Test::new();
+    t.choose();
+    assert_eq!(t.0.route(), "/all/Inter");
+    for route in ["/all", "/all/Inter"] {
+        let out = t.send(&format!("!navigate 0 split route=\"{route}\""));
+        has(&out, "!ack navigate 0 handled=true");
+        assert_eq!(t.0.route(), route);
+    }
+    for wrong in ["/nothing", "/all/Nothing", "all"] {
+        let out = t.send(&format!("!navigate 1 split route=\"{wrong}\""));
+        has(&out, "!ack navigate 1 handled=false");
+        assert_eq!(t.0.route(), "/all/Inter");
+    }
+}

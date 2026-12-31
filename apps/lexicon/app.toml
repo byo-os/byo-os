@@ -1,0 +1,22 @@
+id = "org.byo.Dictionary"
+program = "byo-lexicon"
+name = "Dictionary"
+generic-name = "Dictionary and Thesaurus"
+comment = "Look up definitions, synonyms and translations"
+keywords = [
+  "dictionary", "thesaurus", "word", "definition", "synonym", "antonym", "meaning", "translate", "translation",
+  "lexicon",
+]
+categories = ["Office", "Dictionary"]
+icon = "org.byo.Dictionary"
+accent = "#a0522d"
+arguments = "%u"
+schemes = ["dict"]
+
+services = ["dictionary", "share"]
+needs = ["web"]
+
+[[action]]
+name = "dictionaries"
+label = "Dictionaries"
+arguments = "--dictionaries"

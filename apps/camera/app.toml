@@ -1,0 +1,28 @@
+id = "org.byo.Camera"
+program = "byo-camera"
+name = "Camera"
+generic-name = "Camera"
+comment = "Take photos and videos"
+keywords = ["photo", "picture", "video", "webcam", "selfie", "booth", "record"]
+categories = ["AudioVideo", "Video", "Recorder"]
+icon = "org.byo.Camera"
+accent = "#64748b"
+
+services = ["files", "preview"]
+needs = ["own-files", "camera", "microphone"]
+reasons = { camera = "To take photos and videos", microphone = "To record sound with videos" }
+
+[[action]]
+name = "photo"
+label = "Take Photo"
+arguments = "--photo"
+
+[[action]]
+name = "video"
+label = "Record Video"
+arguments = "--video"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

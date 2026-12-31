@@ -7,7 +7,7 @@ use byo_kit::formats;
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use crate::backend::Error;
 use crate::engines::{Engine, Place, Status};
@@ -147,7 +147,7 @@ pub fn window(page: &mut Page) {
                 ];
                 page.put("source-list", "places", &list);
             };
-            split::split(page, APP, 210, side, |page| {
+            split::split_at(page, APP, 210, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -183,6 +183,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || app.shows_side, !is_narrow || !app.shows_side);
     split::show(page, panes);
+    split::go(page, &app.route());
     let props = navigation(app);
     patch(app, "navigation-view", "split", props, page);
     let (parts, props) = places(app);

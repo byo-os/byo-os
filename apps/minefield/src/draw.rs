@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::get;
@@ -395,31 +396,22 @@ fn menus(app: &App) -> Vec<Part> {
 fn sheet(
     title: &str,
     width: u32,
-    all: &[(&str, &str, &str)],
+    actions: Actions,
     page: &mut Page,
     inside: impl FnOnce(&mut Page),
 ) {
     let sheet = byo_kit::page::Sheet::new(APP, title, width);
-    sheet.draw(page, inside, |page| buttons(all, page));
+    sheet.draw(page, inside, actions);
     page.focus("sheet-body", "");
-}
-
-fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
-    for (name, label, variant) in all {
-        let props = [val("label", *label), val("variant", *variant)];
-        page.put("button", &format!("sheet-{name}"), &props);
-        // Nobody should hit it instead of another one.
-        if *variant == "danger" {
-            page.view("sheet-space", "flex-1", |_| ());
-        }
-    }
 }
 
 pub fn open(app: &App, which: Sheet, page: &mut Page) {
     match which {
         Sheet::Custom => {
-            let all = [("no", "Cancel", "default"), ("yes", "OK", "primary")];
-            sheet("Custom Field", 290, &all, page, |page| {
+            let actions = Actions::new()
+                .cancel("sheet-no", "Cancel")
+                .confirm("sheet-yes", "OK");
+            sheet("Custom Field", 290, actions, page, |page| {
                 page.view("sizes", "w-full shrink-0 flex-col gap-2", |_| ());
             });
         }
@@ -473,8 +465,10 @@ pub fn custom(app: &mut App, page: &mut Page) {
 }
 
 fn best(app: &App, page: &mut Page) {
-    let all = [("reset", "Reset", "danger"), ("no", "Done", "primary")];
-    sheet("Best Times", 380, &all, page, |page| {
+    let actions = Actions::new()
+        .danger("sheet-reset", "Reset")
+        .confirm("sheet-no", "Done");
+    sheet("Best Times", 380, actions, page, |page| {
         page.view("times", "w-full shrink-0 flex-col gap-2", |page| {
             for (level, best) in Level::TIMED.iter().zip(&app.saved.best) {
                 let id = format!("time-of-{}", level.name());
@@ -509,8 +503,8 @@ const HELP: [&str; 6] = [
 ];
 
 fn help(page: &mut Page) {
-    let all = [("no", "Done", "primary")];
-    sheet("How to Play", 460, &all, page, |page| {
+    let actions = Actions::new().confirm("sheet-no", "Done");
+    sheet("How to Play", 460, actions, page, |page| {
         for (i, line) in HELP.iter().enumerate() {
             let look = "text-sm text-fg w-full break-words shrink-0";
             page.text(&format!("help-{i}"), line, look);

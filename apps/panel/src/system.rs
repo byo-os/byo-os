@@ -153,18 +153,19 @@ impl<W: std::io::Write> Panel<W> {
                 let commands = format!(
                     "+app-window ask unlisted title={button} width=400 height=150 fixed {{
                         +view ask-body {BODY} {{
-                            +text ask-q content={} class=\"text-base font-semibold text-fg\"
-                            +text ask-m content={} class=\"text-sm text-fg-muted\"
-                            +view ask-space class=flex-1
-                            +view ask-row class=\"flex flex-row justify-end gap-buttons\" {{
-                                +button ask-no label=Cancel
-                                +button ask-yes label={button} variant=primary
+                            +dialog ask-dialog fills question actions={actions} {{
+                                +text ask-q content={} class=\"text-base font-semibold text-fg\"
+                                +text ask-m content={} class=\"text-sm text-fg-muted\"
+                                +view ask-space class=flex-1
+                                ::cancel {{ +button ask-no label=Cancel }}
+                                ::confirm {{ +button ask-yes label={button} variant=primary }}
                             }}
                         }}
                     }}",
                     quote(question),
                     quote(more),
                     button = quote(button),
+                    actions = quote(&format!("cancel=Cancel\nconfirm={button}")),
                 );
                 self.show(&commands, "ask", seat);
             }

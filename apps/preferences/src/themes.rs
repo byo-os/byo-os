@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 
 use byo::{Command, Prop};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::icons;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -468,14 +469,16 @@ impl Themes {
                 flag("focusable"),
                 flag("autofocus"),
             ];
-            page.put_with("view", "themes-body", &body, |page| {
-                page.text("themes-title", "Theme", byo_kit::page::SHEET_TITLE);
+            let actions = Actions::new()
+                .confirm("themes-done", "Done")
+                .with(val("size", "sm"));
+            let dialog = Dialog::new("themes-dialog", "Theme", actions).fills();
+            let inside = |page: &mut Page| {
                 let class = "w-full flex-1 min-h-0";
                 page.scroll("themes-all", class, "flex flex-col gap-4", |_| ());
-                let class = "w-full shrink-0 flex flex-row justify-end gap-buttons";
-                page.view("themes-buttons", class, |page| {
-                    button("themes-done", "Done", "primary", page);
-                });
+            };
+            page.put_with("view", "themes-body", &body, |page| {
+                dialog.draw(page, inside);
             });
         });
     }

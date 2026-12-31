@@ -1,0 +1,24 @@
+id = "org.byo.Calculator"
+program = "byo-calculator"
+name = "Calculator"
+generic-name = "Calculator"
+comment = "Basic, scientific and programmer calculations"
+keywords = ["math", "arithmetic", "scientific", "hexadecimal", "binary", "octal", "sum"]
+categories = ["Utility", "Calculator"]
+icon = "accessories-calculator"
+accent = "#ea580c"
+
+services = ["share"]
+needs = []
+
+[[action]]
+name = "regular"
+label = "Basic"
+
+[[action]]
+name = "scientific"
+label = "Scientific"
+
+[[action]]
+name = "programmer"
+label = "Programmer"

@@ -5,11 +5,12 @@
 use std::collections::HashMap;
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::props::{get, has};
 
-use super::draw::{self, TITLE};
+use super::draw;
 use super::fitting::What;
 use super::{Account, Mail};
 
@@ -638,7 +639,6 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
         Stage::Password => "Password",
         Stage::Remove => "Remove this account?",
     };
-    all.push(text("setup-title", title, TITLE));
     // What doesn't fit can be scrolled, but not the buttons.
     let inside = match setup.stage {
         Stage::Start => start(setup),
@@ -672,48 +672,39 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
         let class = "text-sm text-danger w-full shrink-0";
         all.push(text("setup-problem", &cut(&setup.problem, 400), class));
     }
-    all.push(row_of_buttons(setup));
-    all
+    let dialog = Dialog::new("setup-dialog", title, actions(setup)).fills();
+    let dialog = match setup.stage {
+        Stage::Start | Stage::Servers => dialog.cancel_apart(),
+        _ => dialog,
+    };
+    vec![dialog.part(all)]
 }
 
-fn row_of_buttons(setup: &Setup) -> Part {
-    let (label, variant) = match setup.stage {
-        _ if setup.is_busy && setup.stage == Stage::Start => ("Searching…", "primary"),
-        Stage::Remove if setup.is_busy => ("Removing…", "danger"),
-        _ if setup.is_busy => ("Connecting…", "primary"),
-        Stage::Start => ("Continue", "primary"),
-        Stage::Servers => ("Add", "primary"),
-        Stage::Certificate => ("Trust Anyway", "danger"),
-        Stage::Edit | Stage::Password => ("Save", "primary"),
-        Stage::Remove => ("Remove", "danger"),
+fn actions(setup: &Setup) -> Actions {
+    let all = Actions::new().cancel("setup-cancel", "Cancel");
+    let (back, next) = (("setup-back", "Back"), "setup-next");
+    let label = |usual| match setup.stage {
+        _ if !setup.is_busy => usual,
+        Stage::Start => "Searching…",
+        Stage::Remove => "Removing…",
+        _ => "Connecting…",
     };
-    let variant = if setup.can_go_on() { variant } else { "" };
-    let mut buttons = vec![("cancel", "Cancel", "default")];
-    match setup.stage {
-        // It throws away what was entered so far, so it isn't next to what goes on.
-        Stage::Start => buttons.push(("-", "", "")),
-        Stage::Servers => buttons.extend([("-", "", ""), ("back", "Back", "default")]),
-        Stage::Certificate | Stage::Remove => {
-            buttons.insert(0, ("back", "Back", "default"));
+    let all = match setup.stage {
+        Stage::Start => all.confirm(next, label("Continue")),
+        Stage::Servers => all.also(back.0, back.1).confirm(next, label("Add")),
+        Stage::Certificate => {
+            let all = all.also(back.0, back.1);
+            all.danger(next, label("Trust Anyway"))
         }
-        // Not next to the others, as it is about something else.
+        Stage::Remove => all.also(back.0, back.1).danger(next, label("Remove")),
         Stage::Edit => {
-            buttons.insert(0, ("-", "", ""));
-            buttons.insert(0, ("remove", "Remove…", "default"));
+            let all = all.extra("setup-remove", "Remove…");
+            all.confirm(next, label("Save"))
         }
-        _ => {}
-    }
-    let next = ("next", label, variant);
-    if matches!(setup.stage, Stage::Certificate | Stage::Remove) {
-        // Nobody should hit what is dangerous instead of the others.
-        buttons.insert(0, ("-", "", ""));
-        buttons.insert(0, next);
-    } else {
-        buttons.push(next);
-    }
-    Part::new("view", "setup-buttons", |_, page| {
-        draw::buttons("setup", &buttons, page)
-    })
+        Stage::Password => all.confirm(next, label("Save")),
+    };
+    // That is about the last one, which goes on.
+    all.disabled_if(!setup.can_go_on())
 }
 
 fn start(setup: &Setup) -> Vec<Part> {

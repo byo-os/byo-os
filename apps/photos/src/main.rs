@@ -38,6 +38,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
+use byo_kit::routes;
 use byo_kit::settings::{Heard, OWN, Settings};
 use byo_kit::task::Task;
 use byo_kit::trash;
@@ -1040,6 +1041,37 @@ impl App {
 
     // -- Going somewhere --------------------------------------------------------
 
+    /// Which pictures there are. A single one isn't in it, as only its path says which one it is.
+    fn route(&self) -> String {
+        match &self.place {
+            Place::All | Place::Card(_) => "/".to_owned(),
+            Place::Favorites => routes::of(["favorites"]),
+            Place::Videos => routes::of(["videos"]),
+            Place::Edited => routes::of(["edited"]),
+            Place::Places => routes::of(["places"]),
+            Place::Album(id) => routes::of(["albums", id]),
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let place = match parts.as_slice() {
+            [] => Place::All,
+            ["favorites"] => Place::Favorites,
+            ["videos"] => Place::Videos,
+            ["edited"] => Place::Edited,
+            ["places"] => Place::Places,
+            ["albums", id] if self.library.album(id).is_some() => Place::Album((*id).to_owned()),
+            _ => return false,
+        };
+        self.go(place);
+        true
+    }
+
     fn go(&mut self, place: Place) {
         self.is_choosing = false;
         if self.place != place || self.period.is_some() || self.one.is_some() {
@@ -1868,6 +1900,9 @@ impl App {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.height = number(props, "height").unwrap_or(0.0);
                 self.draw();
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => {
                 self.is_choosing = true;

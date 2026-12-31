@@ -22,7 +22,7 @@ use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri::encode_part;
-use byo_kit::{context, find, keys, opening};
+use byo_kit::{context, find, keys, opening, routes};
 
 use model::{Clock, Conversation, Message, bare};
 
@@ -616,6 +616,27 @@ impl App {
             self.focus("");
         }
         self.is_dirty = true;
+    }
+
+    /// It only has the ID of a conversation, as addresses are kept, and others can see them.
+    fn route(&self) -> String {
+        let parts = self.current.iter().flat_map(|id| ["conversations", id]);
+        routes::of(parts)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn navigate(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let talk = match parts.as_slice() {
+            [] => None,
+            ["conversations", id] if self.find(id).is_some() => Some((*id).to_owned()),
+            _ => return false,
+        };
+        self.choose(talk);
+        true
     }
 
     fn choose(&mut self, talk: Option<String>) {
@@ -1320,6 +1341,9 @@ impl App {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props),
+            ("split", "navigate") => {
+                return self.navigate(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", props),
             ("body", "resize") => self.width = number(props, "width").unwrap_or(0.0),
             ("body", "dragover") => return self.draft().is_some() && has_files(props),

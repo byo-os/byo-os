@@ -18,6 +18,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
+use byo_kit::routes;
 
 const APP: &str = "org.byo.RemoteApps";
 const SERVICE: &str = linked::COMPUTERS;
@@ -206,6 +207,32 @@ impl App {
         self.wanted = linked::of_address(url).map(str::to_owned);
         self.show_wanted();
         self.draw();
+    }
+
+    fn route(&self) -> String {
+        let computer = self.shown.iter().flat_map(|id| ["computers", id]);
+        routes::of(computer)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let computer = match parts.as_slice() {
+            [] => self.computers.first(),
+            ["computers", id] => self.computers.iter().find(|c| c.id == *id),
+            _ => None,
+        };
+        let shown = computer.map(|c| c.id.clone());
+        if shown.is_none() && !parts.is_empty() {
+            return false;
+        }
+        self.shown = shown;
+        self.is_choosing = false;
+        self.draw();
+        true
     }
 
     fn show_wanted(&mut self) {
@@ -633,6 +660,9 @@ impl App {
                 self.draw();
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("nav", "back") => {
                 self.is_choosing = true;
                 self.draw();

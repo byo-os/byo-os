@@ -26,6 +26,7 @@ use byo_kit::drags::Drags;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -796,6 +797,30 @@ impl App {
 
     // -- Lists ------------------------------------------------------------------
 
+    fn route(&self) -> String {
+        let shown = self.shown.iter();
+        routes::of(shown.flat_map(|(kind, symbol)| ["symbols", kind.name(), symbol]))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let id = match parts.as_slice() {
+            [] => self.lists.items().first().map(Item::id),
+            ["symbols", kind, symbol] => {
+                let id = Kind::find(kind).map(|kind| (kind, (*symbol).to_owned()));
+                id.filter(|id| self.lists.has(id))
+            }
+            _ => None,
+        };
+        let is_there = id.is_some();
+        id.into_iter().for_each(|id| self.go(id));
+        is_there || parts.is_empty()
+    }
+
     fn go(&mut self, id: Id) {
         self.leave_adding();
         self.is_choosing = false;
@@ -1107,6 +1132,9 @@ impl App {
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => {
                 self.is_choosing = true;

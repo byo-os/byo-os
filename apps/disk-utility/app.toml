@@ -1,0 +1,13 @@
+id = "org.byo.DiskUtility"
+program = "byo-disk-utility"
+name = "Disk Utility"
+generic-name = "Partition Manager"
+comment = "Erase, partition and repair disks"
+keywords = ["disk", "drive", "partition", "format", "erase", "mount", "eject", "usb", "image", "iso", "smart", "repair"]
+categories = ["System", "Utility"]
+icon = "org.byo.DiskUtility"
+arguments = "%F"
+types = ["application/x-raw-disk-image", "application/x-apple-diskimage"]
+
+services = ["files"]
+needs = ["disks"]

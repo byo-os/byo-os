@@ -38,7 +38,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Parts, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, folders};
+use byo_kit::{context, folders, routes};
 
 use crate::backend::{Backend, Can, Change, Error, Progress, Stop};
 use crate::compose::Up;
@@ -1385,6 +1385,50 @@ impl App {
         page.send(&self.out);
     }
 
+    /// A terminal isn't in it, as an address shouldn't start a program.
+    fn route(&self) -> String {
+        if let Some(container) = self.open_container() {
+            let logs = (self.tab == Tab::Logs).then_some("logs");
+            return routes::of(["containers", &container.name].into_iter().chain(logs));
+        }
+        let page = draw::PAGES.iter().find(|p| p.0 == self.page);
+        routes::of([page.map_or("engine", |p| p.1)])
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn navigate(&mut self, route: &str, seat: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let (tab, name) = match parts.as_slice() {
+            [] => return self.navigate("/containers", seat),
+            ["containers", name] => (Tab::Info, *name),
+            ["containers", name, "logs"] => (Tab::Logs, *name),
+            [page] => {
+                let known = draw::PAGES.iter().find(|p| p.1 == *page).map(|p| p.0);
+                let Some(page) = known.or((*page == "engine").then_some(Page::Engine)) else {
+                    return false;
+                };
+                self.go_to(page);
+                self.draw();
+                return true;
+            }
+            _ => return false,
+        };
+        let found = self.containers.iter().find(|c| c.name == name);
+        let Some(id) = found.map(|c| c.id.clone()) else {
+            return false;
+        };
+        if self.open.as_ref() != Some(&id) {
+            self.go_to(Page::Containers);
+            self.chosen = Some(id);
+        }
+        self.shows_side = false;
+        self.enter(tab, seat);
+        true
+    }
+
     fn go_to(&mut self, page: Page) {
         self.leave();
         self.shows_side = false;
@@ -1674,6 +1718,9 @@ impl App {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.navigate(get(props, "route").unwrap_or_default(), seat);
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

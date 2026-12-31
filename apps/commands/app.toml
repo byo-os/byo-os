@@ -1,0 +1,9 @@
+id = "org.byo.Commands"
+program = "byo-commands"
+name = "Commands"
+comment = "Finds what the active app can do"
+entry = false
+
+part-of = "desktop"
+services = ["search"]
+needs = []

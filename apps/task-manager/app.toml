@@ -1,0 +1,39 @@
+id = "org.byo.TaskManager"
+program = "byo-task-manager"
+name = "Task Manager"
+generic-name = "System Monitor"
+comment = "View running apps and processes, and quit them"
+keywords = [
+  "process", "cpu", "memory", "gpu", "energy", "battery", "network", "disk", "kill", "quit", "force quit", "end",
+  "activity", "monitor", "performance",
+]
+categories = ["System", "Monitor"]
+icon = "utilities-system-monitor"
+
+services = ["hardware"]
+needs = ["other-programs"]
+
+[[action]]
+name = "processes"
+label = "Processes"
+arguments = "--processes"
+
+[[action]]
+name = "performance"
+label = "Performance"
+arguments = "--performance"
+
+[[action]]
+name = "energy"
+label = "Energy"
+arguments = "--energy"
+
+[[action]]
+name = "tasks"
+label = "Tasks"
+arguments = "--tasks"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

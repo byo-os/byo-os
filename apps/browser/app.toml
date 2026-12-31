@@ -1,0 +1,29 @@
+id = "org.byo.Browser"
+program = "byo-browser"
+name = "Browser"
+generic-name = "Web Browser"
+comment = "Browse the web with the Ladybird engine"
+keywords = ["web", "internet", "www", "website", "ladybird", "html"]
+categories = ["Network", "WebBrowser"]
+icon = "web-browser"
+own-icon = "emoji:here+🕸"
+arguments = "%U"
+types = ["text/html", "application/xhtml+xml"]
+schemes = ["http", "https"]
+
+services = ["assistant", "dictation", "dictionary", "files", "passwords", "share", "speech"]
+needs = ["other-programs", "network"]
+
+[[action]]
+name = "new-window"
+label = "New Window"
+
+[[action]]
+name = "private"
+label = "New Private Window"
+arguments = "--private"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

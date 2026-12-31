@@ -7,7 +7,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use jiff::tz::TimeZone;
 
 use super::{APP, App, BARS, TYPES};
@@ -112,7 +112,7 @@ pub fn window(page: &mut Page) {
                              border-t border-line-faint";
                 page.view("side-record", class, |_| ());
             };
-            split::split(page, APP, 260, side, |page| {
+            split::split_at(page, APP, 260, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -131,6 +131,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::go(page, &app.route());
     split::allow_back(page, app.live.is_none());
     let bar = split::with_toggle(bar(app), panes);
     app.bar.update_in("toolbar", "bar-top", bar, page);

@@ -146,7 +146,8 @@ pub fn window(page: &mut Page) {
                     page.view("start-all", "w-full max-w-2xl flex-col gap-5", |_| ());
                 });
                 page.view("result", "hidden", |page| {
-                    split::split_below(page, APP, 236, side, results);
+                    // What is on this disk means nothing elsewhere.
+                    split::split_below_at(page, APP, 236, split::Route::Private, side, results);
                 });
             });
         });

@@ -278,3 +278,17 @@ fn opened_with_a_word() {
     check(&out, "-app-window w");
     assert!(!t.goes_on);
 }
+
+#[test]
+fn words_have_an_address() {
+    let mut t = with_one();
+    let out = t.send("!navigate 0 nav route=\"/words/hot%20dog\"");
+    check(&out, "!ack navigate 0 handled=true");
+    assert_eq!(t.lexicon.place, Place::Word("hot dog".to_owned()));
+    assert_eq!(t.lexicon.route(), "/words/hot%20dog");
+    t.send("!navigate 1 nav route=\"/dictionaries\"");
+    assert_eq!(t.lexicon.place, Place::Dictionaries);
+    let out = t.send("!navigate 2 nav route=\"/elsewhere\"");
+    check(&out, "!ack navigate 2 handled=false");
+    assert_eq!(t.lexicon.place, Place::Dictionaries);
+}

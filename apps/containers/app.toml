@@ -1,0 +1,17 @@
+id = "org.byo.Containers"
+program = "byo-containers"
+name = "Containers"
+generic-name = "Container Manager"
+comment = "Run and manage containers, images and volumes"
+keywords = ["docker", "podman", "compose", "container", "image", "volume", "orbstack", "colima"]
+categories = ["Development", "System"]
+icon = "org.byo.Containers"
+accent = "#0284c7"
+
+services = ["files"]
+needs = ["other-programs", "network"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

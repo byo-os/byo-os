@@ -1,0 +1,10 @@
+id = "org.byo.About"
+program = "byo-about"
+name = "About This Computer"
+comment = "Show details about this computer and its version of BYO/OS"
+icon = "computer"
+hidden = true
+
+part-of = "desktop"
+services = []
+needs = []

@@ -10,11 +10,12 @@ use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
-use byo_devices_pages::{Home, Pages};
+use byo_devices_pages::{Home, Pages, Place};
 use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
+use byo_kit::routes;
 
 const APP: &str = "org.byo.Devices";
 /// How long to wait for the service before the window comes, if something should be shown or begun
@@ -187,6 +188,9 @@ impl App {
                 self.draw();
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("nav", "back") => self.go_back(),
             ("places", "select") => {
                 let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
@@ -204,6 +208,26 @@ impl App {
             }
             _ => return false,
         }
+        true
+    }
+
+    fn route(&self) -> String {
+        routes::of([self.pages.place().name()])
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let place = match routes::parts(route).as_deref() {
+            Some([]) => Some(Place::This),
+            Some([name]) => Place::read(name),
+            _ => None,
+        };
+        let Some(place) = place.filter(|p| draw::has(&self.pages, p)) else {
+            return false;
+        };
+        self.is_choosing = false;
+        self.pages.show(place);
+        self.draw();
         true
     }
 

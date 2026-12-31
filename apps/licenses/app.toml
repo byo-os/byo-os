@@ -1,0 +1,16 @@
+id = "org.byo.Licenses"
+program = "byo-licenses"
+name = "Licenses"
+generic-name = "Open Source Credits"
+comment = "See who made the software and fonts on this computer, and their licenses"
+keywords = [
+  "license", "licence", "copyright", "credits", "open source", "free software", "legal", "about", "attribution",
+]
+categories = ["System", "Utility"]
+icon = "text-x-copying"
+arguments = "%u"
+schemes = ["about"]
+
+services = []
+needs = []
+data = ["licenses"]

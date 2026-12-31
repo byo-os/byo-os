@@ -1,0 +1,22 @@
+id = "org.byo.Notes"
+program = "byo-notes"
+name = "Notes"
+generic-name = "Notes"
+comment = "Write and organize notes"
+keywords = ["note", "text", "write", "list", "markdown", "memo"]
+categories = ["Office", "Utility"]
+icon = "org.byo.Notes"
+accent = "#b77904"
+arguments = "%U"
+types = ["text/markdown"]
+schemes = ["byo-notes"]
+shares = ["text/plain", "text/uri-list", "text/markdown"]
+continues = ["org.byo.Notes.note"]
+
+services = ["files", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

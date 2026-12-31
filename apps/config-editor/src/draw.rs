@@ -6,7 +6,7 @@ use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use super::{APP, App, NAME, known};
@@ -146,7 +146,7 @@ pub fn window(page: &mut Page) {
                     page.put("source-list", "tree", &list);
                 });
             };
-            split::split(page, APP, 260, side, |page| {
+            split::split_at(page, APP, 260, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -166,6 +166,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = !app.is_narrow() || app.is_in_content;
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
+    split::go(page, &app.route());
     let domain = app.current().filter(|d| has_file(d));
     let path = titles::path(domain.map(|d| Path::new(&d.file)));
     page.patch("app-window", "w", &[path]);

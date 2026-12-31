@@ -1,0 +1,12 @@
+id = "org.byo.ConfigEditor"
+program = "byo-config-editor"
+name = "Config Editor"
+generic-name = "Settings Editor"
+comment = "View and edit the settings of all apps"
+keywords = ["settings", "registry", "defaults", "preferences", "config", "toml"]
+categories = ["Settings", "System"]
+icon = "org.byo.ConfigEditor"
+arguments = "%F"
+
+services = ["files"]
+needs = []

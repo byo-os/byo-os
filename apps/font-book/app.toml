@@ -1,0 +1,16 @@
+id = "org.byo.FontBook"
+program = "byo-font-book"
+name = "Font Book"
+generic-name = "Fonts"
+comment = "View and install fonts"
+keywords = ["font", "typeface", "character", "glyph", "symbol", "install"]
+categories = ["Utility", "Settings"]
+icon = "preferences-desktop-font"
+arguments = "%F"
+types = [
+  "font/ttf", "font/otf", "font/collection", "font/sfnt", "application/x-font-ttf", "application/x-font-otf",
+  "application/x-font-truetype", "application/vnd.ms-opentype",
+]
+
+services = ["files", "fonts", "share"]
+needs = ["system-files"]

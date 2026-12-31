@@ -1,0 +1,22 @@
+id = "org.byo.Solitaire"
+program = "byo-solitaire"
+name = "Solitaire"
+generic-name = "Card Game"
+comment = "The classic Klondike card game"
+keywords = ["game", "cards", "klondike", "patience", "vegas"]
+categories = ["Game", "CardGame"]
+icon = "org.byo.Solitaire"
+accent = "#15803d"
+
+services = []
+needs = []
+data = ["games"]
+
+[[action]]
+name = "new"
+label = "New Game"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

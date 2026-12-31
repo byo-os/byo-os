@@ -1,0 +1,22 @@
+id = "org.byo.Terminal"
+program = "byo-terminal"
+name = "Terminal"
+generic-name = "Terminal"
+comment = "Use the command line"
+keywords = ["shell", "prompt", "command", "commandline", "console", "run", "programs"]
+categories = ["System", "TerminalEmulator"]
+icon = "utilities-terminal"
+accent = "#64748b"
+arguments = "%F"
+
+services = ["files", "fonts", "share"]
+needs = ["other-programs"]
+
+[[action]]
+name = "new"
+label = "New Window"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

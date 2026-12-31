@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{device, share, split};
@@ -121,9 +122,10 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 9] {
+fn navigation(app: Option<&App>) -> [Prop; 10] {
     let is_choosing = app.is_some_and(|a| a.is_choosing);
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val(
             "title",
@@ -392,6 +394,8 @@ fn steps(app: &App) -> Vec<Prop> {
     let title = app.stack.last().map(|view| pages::title(app, view));
     let is_inside = title.is_some();
     vec![
+        // The one around it has the route.
+        flag("private"),
         val("toolbar", "bar-top"),
         val("sidebar-title", pages::title(app, &app.root)),
         val("title", title.unwrap_or_default()),
@@ -686,8 +690,14 @@ pub fn sheet(page: &mut Page) {
 
 fn content_of_sheet(app: &App, now: &Now) -> Part {
     let ((path, version), icon) = picture(app, now);
+    let actions = Actions::new()
+        .extra("now-now", "Show Details")
+        .confirm("now-hide", "Done")
+        .variant("default");
+    let dialog = Dialog::new("now-dialog", "Now Playing", actions);
+    let dialog = dialog.fills().title_in_bar();
     Part::new("view", "now-all", |id, page| {
-        page.view(id, "w-full flex-1 min-h-0 flex-col gap-4", |page| {
+        let inside = |page: &mut Page| {
             let outside = "flex-1 min-h-0 -mx-dialog -my-1";
             let inside = "flex-col items-center gap-4 px-dialog py-1";
             page.scroll_fit("now-main", outside, inside, |page| {
@@ -722,15 +732,8 @@ fn content_of_sheet(app: &App, now: &Now) -> Part {
                     choices(app, "now", page);
                 });
             });
-            page.view(
-                "now-end",
-                "w-full shrink-0 flex-row items-center gap-buttons",
-                |page| {
-                    page.put("button", "now-now", &[val("label", "Show Details")]);
-                    page.view("now-between", "flex-1", |_| ());
-                    page.put("button", "now-hide", &[val("label", "Done")]);
-                },
-            );
-        });
+        };
+        let class = "w-full flex-1 min-h-0 flex-col gap-4";
+        page.view(id, class, |page| dialog.draw(page, inside));
     })
 }

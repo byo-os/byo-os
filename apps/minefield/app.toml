@@ -1,0 +1,29 @@
+id = "org.byo.Minefield"
+program = "byo-minefield"
+name = "Minefield"
+generic-name = "Logic Game"
+comment = "Find all the mines without hitting one"
+keywords = ["game", "mines", "bombs", "puzzle", "logic"]
+categories = ["Game", "LogicGame"]
+icon = "org.byo.Minefield"
+accent = "#64748b"
+
+services = []
+needs = []
+
+[[action]]
+name = "beginner"
+label = "Beginner"
+
+[[action]]
+name = "intermediate"
+label = "Intermediate"
+
+[[action]]
+name = "expert"
+label = "Expert"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

@@ -1,0 +1,9 @@
+id = "org.byo.WebApp"
+program = "byo-web-app"
+name = "Web App"
+comment = "Runs websites that were installed as apps"
+entry = false
+
+part-of = "desktop"
+services = ["share", "webview"]
+needs = []

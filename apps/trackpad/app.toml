@@ -1,0 +1,11 @@
+id = "org.byo.Trackpad"
+program = "byo-trackpad"
+name = "Trackpad"
+generic-name = "Remote Trackpad and Keyboard"
+comment = "Control the pointer and keyboard of your other devices"
+keywords = ["touchpad", "mouse", "pointer", "keyboard", "remote", "control", "presentation", "volume"]
+categories = ["Utility", "RemoteAccess"]
+icon = "org.byo.Trackpad"
+
+services = ["devices", "reach"]
+needs = ["other-devices"]

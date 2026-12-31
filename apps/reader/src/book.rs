@@ -1182,6 +1182,8 @@ fn navigation(book: &BookWindow) -> Vec<Prop> {
         // The text comes first, and what is at the side is about it.
         val("first", "content"),
         val("name", "org.byo.Reader.Book"),
+        // A book is a file on this computer, whose path is nothing for addresses.
+        flag("private"),
         val("sidebar-width", "280"),
         flag("collapsible"),
     ]

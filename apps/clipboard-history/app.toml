@@ -1,0 +1,16 @@
+id = "org.byo.Clipboard"
+program = "byo-clipboard-history"
+name = "Clipboard"
+generic-name = "Clipboard Manager"
+comment = "Find and reuse copied items"
+keywords = ["clipboard", "copy", "paste", "history", "snippets"]
+categories = ["Utility"]
+icon = "org.byo.Clipboard"
+
+services = ["clipboard", "share"]
+needs = ["clipboard"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

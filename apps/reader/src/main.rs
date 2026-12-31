@@ -38,7 +38,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::text_tools::{self, TextTools};
 use byo_kit::web::{Curl, Fetch};
-use byo_kit::{context, files, folders, formats, opening, share};
+use byo_kit::{context, files, folders, formats, opening, routes, share};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -565,6 +565,65 @@ impl App {
         let id = self.store.add(outline);
         self.fetch_one(&id);
         id
+    }
+
+    /// An article has its feed in it, wherever someone has found it.
+    fn route(&self) -> String {
+        if let Some(key) = &self.shown {
+            return routes::of(["feeds", &key.feed, &key.id]);
+        }
+        match &self.choice {
+            Choice::Unread => "/".to_owned(),
+            Choice::Today => routes::of(["today"]),
+            Choice::Saved => routes::of(["saved"]),
+            Choice::Books => routes::of(["books"]),
+            Choice::Folder(name) => routes::of(["folders", name]),
+            Choice::Feed(id) => routes::of(["feeds", id]),
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let choice = match parts.as_slice() {
+            [] => Choice::Unread,
+            ["today"] => Choice::Today,
+            ["saved"] => Choice::Saved,
+            ["books"] => Choice::Books,
+            ["folders", name] if self.store.folders().iter().any(|f| f == name) => {
+                Choice::Folder((*name).to_owned())
+            }
+            ["feeds", id] if self.store.sub(id).is_some() => Choice::Feed((*id).to_owned()),
+            ["feeds", feed, id] => {
+                let key = Key {
+                    feed: (*feed).to_owned(),
+                    id: (*id).to_owned(),
+                };
+                return self.go_to_article(key);
+            }
+            _ => return false,
+        };
+        self.choose(choice);
+        self.step = Step::List;
+        true
+    }
+
+    fn go_to_article(&mut self, key: Key) -> bool {
+        if self.store.get(&key).is_none() {
+            return false;
+        }
+        if !self.list.contains(&key) {
+            self.choose(Choice::Feed(key.feed.clone()));
+            // Otherwise, it isn't in the list if it was read before.
+            self.kept.insert(key.clone());
+            self.refill();
+        }
+        let at = self.list.iter().position(|k| *k == key);
+        at.into_iter().for_each(|at| self.open_article(at));
+        at.is_some()
     }
 
     fn choose(&mut self, choice: Choice) {
@@ -1238,6 +1297,9 @@ impl App {
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.is_dirty = true;
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => (self.step, self.is_dirty) = (Step::Side, true),
             ("inner", "back") => (self.step, self.is_dirty) = (Step::List, true),

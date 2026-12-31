@@ -25,6 +25,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 
@@ -846,6 +847,57 @@ impl Mail {
     }
 
     // -- Choosing ---------------------------------------------------------------
+
+    /// It only has IDs, as addresses are kept, and others can see them.
+    fn route(&self) -> String {
+        let folder = match &self.place {
+            _ if self.step == Step::Places => return routes::of(["folders"]),
+            Place::Inbox => vec!["inbox"],
+            Place::Flagged => vec!["flagged"],
+            Place::Folder(id) => vec!["folders", id],
+            Place::Drafts => return routes::of(["drafts"]),
+            Place::Outbox => return routes::of(["outbox"]),
+        };
+        let mail = match &self.chosen[..] {
+            [id] if self.step == Step::Mail || !self.is_stepping() => Some(id.as_str()),
+            _ => None,
+        };
+        routes::of(folder.into_iter().chain(mail))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let (place, mail) = match parts.as_slice() {
+            ["folders"] => {
+                self.step = Step::Places;
+                self.draw();
+                return true;
+            }
+            [] => (Place::Inbox, None),
+            ["inbox", mail @ ..] if mail.len() < 2 => (Place::Inbox, mail.first()),
+            ["flagged", mail @ ..] if mail.len() < 2 => (Place::Flagged, mail.first()),
+            ["folders", id, mail @ ..] if mail.len() < 2 && self.folder(id).is_some() => {
+                (Place::Folder((*id).to_owned()), mail.first())
+            }
+            ["drafts"] => (Place::Drafts, None),
+            ["outbox"] => (Place::Outbox, None),
+            _ => return false,
+        };
+        // It only holds other folders.
+        if self.is_shelf(&place) {
+            return false;
+        }
+        self.go(place);
+        if mail.is_some() {
+            self.step = Step::Mail;
+        }
+        self.choose(mail.map(|id| (*id).to_owned()).into_iter().collect());
+        true
+    }
 
     fn go(&mut self, place: Place) {
         self.step = Step::List;
@@ -1689,6 +1741,9 @@ impl Mail {
                     self.load();
                 }
                 self.draw();
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => {
                 self.step = Step::List;

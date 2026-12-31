@@ -3,10 +3,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::form as rows;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, cut, flag_if, middle};
+use byo_kit::page::{Page, Part, cut};
 
 use crate::backend::{Backend, Result};
 use crate::compose::Up;
@@ -18,7 +19,6 @@ use crate::{APP, App, Page as Which, Sheet};
 /// More names than that don't help anyone.
 const MOST: usize = 100;
 
-const TITLE: &str = byo_kit::page::SHEET_TITLE;
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 #[derive(Default)]
@@ -360,26 +360,6 @@ fn window(title: &str, page: &mut Page) {
     byo_kit::page::Sheet::new(APP, title, 540).window(page, |_| ());
 }
 
-/// Names, labels, looks, and whether they can be pressed. A dangerous one is at the other end.
-fn buttons(all: &[(&'static str, &'static str, &'static str, bool)]) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        page.view(
-            id,
-            "w-full shrink-0 flex-row justify-end gap-buttons",
-            |page| {
-                for (name, label, look, can) in all {
-                    let mut props = vec![val("label", *label), val("variant", *look)];
-                    flag_if(&mut props, "disabled", !can);
-                    page.put("button", &format!("sheet-{name}"), &props);
-                    if *look == "danger" {
-                        page.view("sheet-space", "flex-1", |_| ());
-                    }
-                }
-            },
-        );
-    })
-}
-
 /// Not every engine can restart containers by itself.
 pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
     let form = &run.form;
@@ -405,8 +385,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
         ];
         page.put("text-field", &format!("run-{name}"), &props);
     };
-    let mut all = vec![text("sheet-title", "Run Image", TITLE)];
-    all.push(Part::new("scroll-view", "run-form-scroll", |_, page| {
+    let mut all = vec![Part::new("scroll-view", "run-form-scroll", |_, page| {
         let outside = "w-full flex-1 min-h-0";
         page.scroll_fit("run-form", outside, "flex-col", |page| {
             rows::card("run-what", "", page, |page| {
@@ -449,7 +428,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                 });
             });
         });
-    }));
+    })];
     if !run.problem.is_empty() {
         let class = "text-sm text-danger w-full shrink-0";
         all.push(text(
@@ -459,24 +438,26 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
         ));
     }
     let can = !run.is_busy && !form.image.trim().is_empty();
-    all.push(buttons(&[
-        ("cancel", "Cancel", "default", true),
-        ("run", "Run", "primary", can),
-    ]));
-    all
+    let actions = Actions::new()
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-run", "Run")
+        .disabled_if(!can);
+    let dialog = Dialog::new("sheet-dialog", "Run Image", actions).fills();
+    vec![dialog.part(all)]
 }
 
 pub fn clean(clean: &Clean) -> Vec<Part> {
     let mut all = Vec::new();
     let note = |note: &str| text("sheet-note", note, NOTE);
-    let buttons = match clean {
+    let done = || Actions::new().confirm("sheet-cancel", "Done");
+    let actions = match clean {
         Clean::Looks(_) => {
             all.push(note("Looking for unused items…"));
-            buttons(&[("cancel", "Cancel", "default", true)])
+            Actions::new().cancel("sheet-cancel", "Cancel")
         }
         Clean::Works => {
             all.push(note("Deleting…"));
-            buttons(&[("cancel", "Close", "default", true)])
+            Actions::new().cancel("sheet-cancel", "Close")
         }
         Clean::Done(words) => {
             let lines = words.lines().enumerate();
@@ -484,11 +465,11 @@ pub fn clean(clean: &Clean) -> Vec<Part> {
                 let line = cut(&shown(line), 600);
                 text(&format!("sheet-line-{i}"), &line, NOTE)
             }));
-            buttons(&[("cancel", "Done", "primary", true)])
+            done()
         }
         Clean::Found(found, _) if found.is_empty() => {
             all.push(note("There are no unused items."));
-            buttons(&[("cancel", "Done", "primary", true)])
+            done()
         }
         Clean::Found(found, wanted) => {
             all.push(note(FOREVER));
@@ -502,17 +483,13 @@ pub fn clean(clean: &Clean) -> Vec<Part> {
                 });
             }));
             let is_any = !clean.wanted().is_empty();
-            buttons(&[
-                ("clean", "Delete", "danger", is_any),
-                ("cancel", "Cancel", "default", true),
-            ])
+            Actions::new()
+                .danger("sheet-clean", "Delete")
+                .disabled_if(!is_any)
+                .cancel("sheet-cancel", "Cancel")
         }
     };
-    vec![
-        text("sheet-title", "Clean Up", TITLE),
-        middle("sheet-middle", all),
-        buttons,
-    ]
+    vec![Dialog::new("sheet-dialog", "Clean Up", actions).part(all)]
 }
 
 fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut Page) {

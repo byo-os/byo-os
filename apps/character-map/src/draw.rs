@@ -6,7 +6,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use super::{APP, Map, Row, SIZES};
 
@@ -93,7 +93,7 @@ pub fn window(map: &Map, page: &mut Page) {
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "cats", &list);
             };
-            split::split(page, APP, 230, side, |page| {
+            split::split_at(page, APP, 230, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -155,6 +155,7 @@ pub fn all(map: &mut Map, page: &mut Page) {
     let is_narrow = map.is_narrow();
     let panes = Panes::of(!is_narrow || map.has_side, !is_narrow || !map.has_side);
     split::show(page, panes);
+    split::go(page, &map.route());
     let is_wide = map.width >= WIDE;
     let main = match is_wide {
         true => "flex-row",

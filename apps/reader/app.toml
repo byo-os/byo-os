@@ -1,0 +1,24 @@
+id = "org.byo.Reader"
+program = "byo-reader"
+name = "Reader"
+generic-name = "Feeds and Books"
+comment = "Articles of websites you follow, and books"
+keywords = [
+  "reader", "rss", "atom", "feeds", "news", "articles", "blogs", "opml", "books", "ebooks", "epub", "library",
+  "reading",
+]
+categories = ["Office", "Network", "News", "Feed", "Viewer"]
+icon = "org.byo.Reader"
+accent = "#d9630a"
+arguments = "%U"
+types = ["application/epub+zip", "text/x-opml", "text/x-opml+xml", "application/rss+xml", "application/atom+xml"]
+schemes = ["feed"]
+continues = ["org.byo.Reader.article"]
+
+services = ["assistant", "dictation", "dictionary", "files", "fonts", "share", "speech"]
+needs = ["web"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

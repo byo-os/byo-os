@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::activity::Activity;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
@@ -174,7 +175,8 @@ fn sidebar(page: &mut Page) {
         let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
         page.put("source-list", "places", &list);
     };
-    split::split_below(page, APP, 200, places, |page| {
+    // The other one has the route.
+    split::split_below_at(page, APP, 200, split::Route::Private, places, |page| {
         let class = "relative w-full h-full flex-col";
         page.view("list-box", class, |page| {
             page.view("head", HEAD, |_| ());
@@ -232,10 +234,11 @@ fn swipe(mail: &Mail) -> Prop {
     val("swipe", format!("{delete}{archive}"))
 }
 
-fn navigation(mail: Option<&Mail>) -> [Prop; 6] {
+fn navigation(mail: Option<&Mail>) -> [Prop; 7] {
     let shows_mail = mail.is_some_and(|m| m.step == Step::Mail);
     let is_stepping = mail.is_some_and(Mail::is_stepping);
     [
+        val("route", mail.map_or_else(|| "/".into(), Mail::route)),
         val("toolbar", "bar-top"),
         val("class", "w-full h-full"),
         val("showing", if shows_mail { "content" } else { "sidebar" }),
@@ -1321,8 +1324,6 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 
 // -- Questions ------------------------------------------------------------------
 
-pub const TITLE: &str = byo_kit::page::SHEET_TITLE;
-
 /// How wide the one about a link is
 pub const SHEET: u32 = 460;
 
@@ -1366,32 +1367,19 @@ pub fn sheet_window(
     });
 }
 
-/// Names, labels and variants. One without a variant can't be pressed now. What is before a dash is at the left.
-pub fn buttons(start: &str, all: &[(&str, &str, &str)], page: &mut Page) {
-    let class = "w-full shrink-0 flex-row justify-end gap-buttons";
-    page.view(&format!("{start}-buttons"), class, |page| {
-        for (name, label, variant) in all {
-            if *name == "-" {
-                page.view(&format!("{start}-gap"), "flex-1", |_| ());
-                continue;
-            }
-            let look = if variant.is_empty() {
-                "primary"
-            } else {
-                variant
-            };
-            let mut props = vec![val("label", *label), val("variant", look)];
-            flag_if(&mut props, "disabled", variant.is_empty());
-            page.put("button", &format!("{start}-{name}"), &props);
-        }
-    });
-}
-
 const LINK: &str = "Open this link?";
 
 /// Where a link really goes. The host is what matters, and so it is there on its own.
 pub fn link(url: &str, page: &mut Page) {
-    page.text("sheet-title", LINK, TITLE);
+    let actions = Actions::new()
+        .also("sheet-copy", "Copy")
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-yes", "Open");
+    let dialog = Dialog::new("sheet-dialog", LINK, actions).fills();
+    dialog.draw(page, |page| link_words(url, page));
+}
+
+fn link_words(url: &str, page: &mut Page) {
     let host = words::host(url);
     page.text(
         "sheet-host",
@@ -1422,10 +1410,4 @@ pub fn link(url: &str, page: &mut Page) {
         val("text-class", "text-xs"),
     ];
     page.put("text-field", "sheet-url", &props);
-    let all = [
-        ("copy", "Copy", "default"),
-        ("cancel", "Cancel", "default"),
-        ("yes", "Open", "primary"),
-    ];
-    buttons("sheet", &all, page);
 }

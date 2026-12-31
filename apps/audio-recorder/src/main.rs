@@ -23,7 +23,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, share, trash, uri};
+use byo_kit::{context, routes, share, trash, uri};
 
 use crate::library::Recording;
 use crate::record::{Quality, Recorder, Said};
@@ -278,6 +278,34 @@ impl App {
     }
 
     // -- One of them --------------------------------------------------------------------
+
+    fn route(&self) -> String {
+        let name = self.chosen.as_deref().and_then(Path::file_name);
+        let name = name.map(|name| name.to_string_lossy());
+        let parts = name.iter().flat_map(|name| ["recordings", name]);
+        routes::of(parts)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let path = match parts.as_slice() {
+            [] => None,
+            ["recordings", name] => {
+                let is_it = |r: &&Recording| r.path.file_name().is_some_and(|n| n == *name);
+                let Some(recording) = self.recordings.iter().find(is_it) else {
+                    return false;
+                };
+                Some(recording.path.clone())
+            }
+            _ => return false,
+        };
+        self.choose(path);
+        true
+    }
 
     fn choose(&mut self, path: Option<PathBuf>) {
         if self.chosen != path {
@@ -858,6 +886,9 @@ impl App {
             }
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("return", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

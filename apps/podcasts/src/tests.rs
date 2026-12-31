@@ -572,3 +572,25 @@ fn on_a_phone() {
     has(&t.send("!close 0 now"), "-app-window now");
     device::set("w", false);
 }
+
+#[test]
+fn pages_have_an_address() {
+    let mut t = Test::with_show();
+    let places = [
+        "/",
+        "/up-next",
+        "/podcasts",
+        "/podcasts/1",
+        "/podcasts/1/two",
+        "/downloads",
+        "/follow",
+    ];
+    for place in places {
+        assert!(t.app.navigate(place), "{place}");
+        assert_eq!(t.app.route(), place);
+    }
+    for gone in ["/podcasts/2", "/podcasts/1/three", "/x", ""] {
+        assert!(!t.app.navigate(gone), "{gone}");
+    }
+    assert_eq!(t.app.route(), "/follow");
+}

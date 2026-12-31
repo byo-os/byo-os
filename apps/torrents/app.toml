@@ -1,0 +1,20 @@
+id = "org.byo.Torrents"
+program = "byo-torrents"
+name = "Torrents"
+generic-name = "BitTorrent Client"
+comment = "Download and share files over BitTorrent"
+keywords = ["torrent", "bittorrent", "magnet", "download", "p2p", "share"]
+categories = ["Network", "FileTransfer", "P2P"]
+icon = "org.byo.Torrents"
+accent = "#16a34a"
+arguments = "%U"
+types = ["application/x-bittorrent"]
+schemes = ["magnet"]
+
+services = ["files", "share"]
+needs = ["other-programs", "network"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

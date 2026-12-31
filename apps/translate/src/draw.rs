@@ -98,8 +98,10 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-fn navigation(has_side: bool) -> [Prop; 8] {
+fn navigation(has_side: bool) -> [Prop; 9] {
     [
+        // What someone has translated is nothing for addresses, which are kept.
+        flag("private"),
         val("toolbar", "bar-top"),
         val("title", "Translate"),
         val("sidebar-title", "Translations"),

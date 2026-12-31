@@ -1,0 +1,19 @@
+id = "org.byo.Maps"
+program = "byo-maps"
+name = "Maps"
+generic-name = "Map"
+comment = "Find places and get directions with OpenStreetMap"
+keywords = ["map", "route", "directions", "place", "address", "navigation", "osm", "openstreetmap"]
+categories = ["Utility", "Maps"]
+icon = "org.byo.Maps"
+accent = "#16a34a"
+arguments = "%u"
+schemes = ["geo"]
+
+services = ["share"]
+needs = ["web"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

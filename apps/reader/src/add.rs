@@ -2,14 +2,14 @@
 
 use byo::Prop;
 use byo_feeds::{Ask, Found, Link, Outline, Problem, address};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::form;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, SHEET_TITLE, shorten};
+use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has};
 use byo_kit::web::Fetch;
 
 use super::{AGENT, APP, App};
-use crate::draw::button;
 use crate::feeds::Choice;
 use crate::work::Done;
 
@@ -55,8 +55,11 @@ impl Adding {
         ];
         let body = byo_kit::page::sheet("keydown");
         page.put_with("app-window", WINDOW, &window, |page| {
-            page.put_with("view", BODY, &body, |page| {
-                page.text("add-title", "Add a feed", SHEET_TITLE);
+            let actions = Actions::new()
+                .cancel("add-cancel", "Cancel")
+                .confirm("add-ok", "Add");
+            let dialog = Dialog::new("add-dialog", "Add a feed", actions).fills();
+            let inside = |page: &mut Page| {
                 let field = [
                     val("placeholder", "example.org"),
                     val("aria-label", "Address of a website or feed"),
@@ -80,15 +83,8 @@ impl Adding {
                 let class = "flex-1 min-h-0 -mx-dialog";
                 let inside = "flex-col px-dialog pt-1";
                 page.scroll_fit("add-list", class, inside, |page| self.rows(page));
-                page.view(
-                    "add-row",
-                    "w-full shrink-0 flex-row items-center justify-end gap-buttons",
-                    |page| {
-                        button("add-cancel", "Cancel", "", page);
-                        button("add-ok", "Add", "primary", page);
-                    },
-                );
-            });
+            };
+            page.put_with("view", BODY, &body, |page| dialog.draw(page, inside));
         });
     }
 

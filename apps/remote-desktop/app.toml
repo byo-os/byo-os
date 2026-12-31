@@ -1,0 +1,18 @@
+id = "org.byo.RemoteDesktop"
+program = "byo-remote-desktop"
+name = "Remote Desktop"
+generic-name = "Remote Desktop Viewer"
+comment = "View and control the screens of other computers"
+keywords = ["remote", "desktop", "screen", "sharing", "vnc", "ssh", "control", "viewer"]
+categories = ["Network", "RemoteAccess"]
+icon = "org.byo.RemoteDesktop"
+arguments = "%u"
+schemes = ["byo-remote-desktop"]
+
+services = ["devices", "remote", "remote-host"]
+needs = ["other-programs", "network"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

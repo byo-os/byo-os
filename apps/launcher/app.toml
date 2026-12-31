@@ -1,0 +1,9 @@
+id = "org.byo.Launcher"
+program = "byo-launcher"
+name = "Launcher"
+comment = "The dock and the menu with all apps"
+entry = false
+
+part-of = "desktop"
+services = ["files", "preview", "search", "shelf", "together"]
+needs = []

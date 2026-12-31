@@ -7,7 +7,7 @@ use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::markdown::{BOLD, CODE, ITALIC, Rich, STRIKE};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use crate::content::{Found, Kind, Piece};
 use crate::manual::PARTS;
@@ -113,7 +113,7 @@ pub fn window(page: &mut Page) {
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "topics", &list);
             };
-            split::split(page, APP, SIDE as u32, side, |page| {
+            split::split_at(page, APP, SIDE as u32, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -151,6 +151,7 @@ pub fn all(look: &mut Look, app: &App, page: &mut Page) {
     };
     let panes = Panes::of(has_side, has_stage);
     split::show(page, panes);
+    split::go(page, &app.route());
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {
         let new = split::with_toggle(bar(app, has_side), panes);

@@ -263,3 +263,16 @@ fn details_on_a_phone() {
     has(&out, "-app-window details");
     has(&out, "@view info");
 }
+
+#[test]
+fn categories_have_an_address() {
+    let mut t = start();
+    assert_eq!(t.map.route(), "/emoji-smileys");
+    let out = t.send("!navigate 0 split route=\"/arrows\"");
+    has(&out, "category=arrows");
+    has(&out, "!ack navigate 0 handled=true");
+    assert_eq!(t.map.route(), "/arrows");
+    let out = t.send("!navigate 1 split route=\"/nothing\"");
+    has(&out, "!ack navigate 1 handled=false");
+    assert_eq!(t.map.route(), "/arrows");
+}

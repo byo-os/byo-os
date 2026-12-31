@@ -47,6 +47,20 @@ impl Source {
         }
     }
 
+    /// For addresses
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Code => "code",
+            Self::Art => "art",
+            Self::Data => "data",
+            Self::Extra => "extra",
+            Self::Debian => "debian",
+            Self::Homebrew => "homebrew",
+            Self::Pacman => "pacman",
+            Self::Alpine => "alpine",
+        }
+    }
+
     pub fn is_shipped(self) -> bool {
         matches!(self, Self::Code | Self::Art | Self::Data | Self::Extra)
     }

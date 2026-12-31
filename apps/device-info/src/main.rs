@@ -27,6 +27,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::ranges;
+use byo_kit::routes;
 use byo_kit::share;
 use byo_kit::task::Task;
 
@@ -212,6 +213,21 @@ impl App {
         self.selected.clear();
         self.range = FIRST;
         self.next = Some(Instant::now());
+    }
+
+    fn route(&self) -> String {
+        routes::of([self.section])
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let section = match routes::parts(route).as_deref() {
+            Some([]) => SECTIONS[0].0.to_owned(),
+            Some([section]) if place_of(section).is_some() => section.clone(),
+            _ => return false,
+        };
+        self.go(&section);
+        true
     }
 
     fn go(&mut self, section: &str) {
@@ -428,6 +444,9 @@ impl App {
                 self.page(|page| page.focus(place, seat));
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = side("width");

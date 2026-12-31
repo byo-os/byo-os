@@ -2,10 +2,11 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::out::{clean, flag, val};
-use byo_kit::page::{Page, Part, flag_if, middle, shorten};
-use byo_kit::split::{self, Panes};
+use byo_kit::page::{Page, Part, flag_if, shorten};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 use byo_kit::{context as popup, form};
 
@@ -110,7 +111,7 @@ pub fn window(page: &mut Page) {
                     page.put("list-view", "list", &list);
                 });
             };
-            split::split(page, APP, 260, side, |page| {
+            split::split_at(page, APP, 260, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -139,6 +140,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::go(page, &app.route());
     let path = titles::path(app.entry().map(|e| e.folder.as_path()));
     patch(app, "app-window", "w", vec![path], page);
     if is_at_side(app) {
@@ -723,30 +725,11 @@ fn sharing(app: &App, machine: &Machine, page: &mut Page) {
 
 // -- Sheets -------------------------------------------------------------------
 
-const TITLE: &str = byo_kit::page::SHEET_TITLE;
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 /// The one for a new machine
 pub fn sheet(page: &mut Page) {
     byo_kit::page::Sheet::new(APP, "New Machine", 540).window(page, |_| ());
-}
-
-/// Names, labels, whether they are the usual answer, and whether they can be pressed
-fn buttons(all: &[(&str, &str, bool, bool)]) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        page.view(
-            id,
-            "w-full shrink-0 flex-row justify-end gap-buttons",
-            |page| {
-                for (name, label, is_first, can) in all {
-                    let variant = if *is_first { "primary" } else { "default" };
-                    let mut props = vec![val("label", *label), val("variant", variant)];
-                    flag_if(&mut props, "disabled", !can);
-                    page.put("button", &format!("sheet-{name}"), &props);
-                }
-            },
-        );
-    })
 }
 
 fn new(app: &App, draft: &Draft) -> Vec<Part> {
@@ -756,20 +739,17 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
         Kind::Disk => "disk",
         Kind::Empty => "empty",
     };
-    let mut all = vec![
-        text("sheet-title", "New Virtual Machine", TITLE),
-        Part::new("segmented", "new-kind", |id, page| {
-            let props = [
-                val(
-                    "options",
-                    "disc=Disc Image\ndisk=Disk Image\nempty=Empty Disk",
-                ),
-                val("value", kind),
-                val("class", "w-full shrink-0"),
-            ];
-            page.put("segmented", id, &props);
-        }),
-    ];
+    let mut all = vec![Part::new("segmented", "new-kind", |id, page| {
+        let props = [
+            val(
+                "options",
+                "disc=Disc Image\ndisk=Disk Image\nempty=Empty Disk",
+            ),
+            val("value", kind),
+            val("class", "w-full shrink-0"),
+        ];
+        page.put("segmented", id, &props);
+    })];
     let note = match draft.kind {
         Kind::Disc => "Installs a system from an ISO file.",
         Kind::Disk => "Copies a disk that already has a system. The original stays as it is.",
@@ -832,11 +812,12 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
     if !notes.is_empty() {
         all.push(text("new-warning", &notes.join(" "), NOTE));
     }
-    all.push(buttons(&[
-        ("cancel", "Cancel", false, true),
-        ("create", "Create", true, app.is_draft_complete()),
-    ]));
-    all
+    let actions = Actions::new()
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-create", "Create")
+        .disabled_if(!app.is_draft_complete());
+    let dialog = Dialog::new("sheet-dialog", "New Virtual Machine", actions);
+    vec![dialog.fills().part(all)]
 }
 
 fn creating(draft: &Draft, percent: f64) -> Vec<Part> {
@@ -848,11 +829,9 @@ fn creating(draft: &Draft, percent: f64) -> Vec<Part> {
         }
         page.put("progress-bar", id, &props);
     });
-    vec![
-        text("sheet-title", &format!("Creating “{name}”…"), TITLE),
-        middle("creating", vec![bar]),
-        buttons(&[("cancel", "Cancel", false, true)]),
-    ]
+    let title = format!("Creating “{name}”…");
+    let actions = Actions::new().cancel("sheet-cancel", "Cancel");
+    vec![Dialog::new("sheet-dialog", &title, actions).part(vec![bar])]
 }
 
 /// A question about a machine

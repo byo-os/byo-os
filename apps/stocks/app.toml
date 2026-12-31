@@ -1,0 +1,19 @@
+id = "org.byo.Stocks"
+program = "byo-stocks"
+name = "Stocks"
+generic-name = "Stock Prices"
+comment = "Prices of shares, funds, currencies and crypto"
+keywords = [
+  "stocks", "shares", "funds", "etf", "currency", "exchange rate", "crypto", "bitcoin", "market", "prices", "finance",
+]
+categories = ["Office", "Finance"]
+icon = "org.byo.Stocks"
+accent = "#0d9488"
+
+services = []
+needs = ["web"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

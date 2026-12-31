@@ -80,7 +80,7 @@ pub fn window(page: &mut Page) {
                 page.put_with(
                     "navigation-view",
                     "nav",
-                    &navigation(false, "Dictionary"),
+                    &navigation(false, "Dictionary", "/"),
                     |page| {
                         page.slot("sidebar", |page| {
                             let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
@@ -108,8 +108,9 @@ fn title(lexicon: &Lexicon) -> &str {
     }
 }
 
-fn navigation(has_side: bool, title: &str) -> [Prop; 8] {
+fn navigation(has_side: bool, title: &str, route: &str) -> [Prop; 9] {
     [
+        val("route", route),
         val("toolbar", "bar-top"),
         val("title", title),
         val("sidebar-title", "Dictionary"),
@@ -125,7 +126,7 @@ pub fn all(lexicon: &mut Lexicon, page: &mut Page) {
     page.patch(
         "navigation-view",
         "nav",
-        &navigation(lexicon.has_side, title(lexicon)),
+        &navigation(lexicon.has_side, title(lexicon), &lexicon.route()),
     );
     let parts = toolbar(lexicon);
     lexicon.bar.update_in("toolbar", "bar-top", parts, page);

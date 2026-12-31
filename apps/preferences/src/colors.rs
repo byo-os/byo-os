@@ -5,6 +5,7 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -439,7 +440,15 @@ fn sheet(draft: &Draft, page: &mut Page) {
             flag("focusable"),
             flag("autofocus"),
         ];
-        page.put_with("view", "colors-body", &body, |page| {
+        let actions = Actions::new()
+            .extra("colors-usual", "Restore Defaults")
+            .also("colors-save", "Save As…")
+            .cancel("colors-cancel", "Cancel")
+            .confirm("colors-apply", "Apply")
+            .all_with(&val("size", "sm"));
+        let dialog = Dialog::new("colors-dialog", "Color Scheme", actions);
+        let dialog = dialog.fills().title_in_bar();
+        let inside = |page: &mut Page| {
             page.view("colors-top", "w-full shrink-0 flex flex-col", |page| {
                 large(&draft.colors, page);
             });
@@ -451,14 +460,9 @@ fn sheet(draft: &Draft, page: &mut Page) {
                     card("colors-card", "", page, |page| wells(draft, page));
                 },
             );
-            let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-buttons";
-            page.view("colors-buttons", class, |page| {
-                button("colors-usual", "Restore Defaults", "default", page);
-                page.view("colors-space", "flex-1", |_| ());
-                button("colors-save", "Save As…", "default", page);
-                button("colors-cancel", "Cancel", "default", page);
-                button("colors-apply", "Apply", "primary", page);
-            });
+        };
+        page.put_with("view", "colors-body", &body, |page| {
+            dialog.draw(page, inside);
         });
     });
 }

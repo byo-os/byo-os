@@ -1,0 +1,36 @@
+id = "org.byo.Screenshot"
+program = "byo-screenshot"
+name = "Screenshot"
+generic-name = "Screenshots and Screen Recording"
+comment = "Take screenshots and record the screen"
+keywords = ["screenshot", "screen", "capture", "record", "recorder", "recording", "video", "snapshot", "picture"]
+categories = ["Utility", "Graphics"]
+icon = "org.byo.Screenshot"
+
+services = ["capture"]
+needs = ["screen"]
+
+[[action]]
+name = "screen"
+label = "Capture Entire Screen"
+arguments = "screen"
+
+[[action]]
+name = "window"
+label = "Capture Selected Window"
+arguments = "window"
+
+[[action]]
+name = "area"
+label = "Capture Selected Portion"
+arguments = "area"
+
+[[action]]
+name = "record-screen"
+label = "Record Entire Screen"
+arguments = "record-screen"
+
+[[action]]
+name = "record-area"
+label = "Record Selected Portion"
+arguments = "record-area"

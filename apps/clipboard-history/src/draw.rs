@@ -8,7 +8,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use super::{APP, App};
 
@@ -83,7 +83,8 @@ pub fn window(page: &mut Page) {
                     page.put("list-view", "list", &list);
                 });
             };
-            split::split(page, APP, SIDE as u32, side, |page| {
+            // What was copied is nothing for addresses, which are kept.
+            split::split_at(page, APP, SIDE as u32, Route::Private, side, |page| {
                 let props = [
                     val("class", "w-full flex-1 min-h-0 flex-col"),
                     val("events", "resize"),

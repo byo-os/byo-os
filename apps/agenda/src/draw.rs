@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use jiff::civil::Date;
 
 use super::layout::{self, Event, HOUR, LINE, Shown, after, days_between, minutes, plus};
@@ -97,7 +97,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         let props = byo_kit::page::window("row", "keydown,resize");
         page.put_with("view", "body", &props, |page| {
-            split::split(page, APP, 272, |_| (), |page| {
+            split::split_at(page, APP, 272, Route::At("/"), |_| (), |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let bar = [
                         val("name", APP),
@@ -129,6 +129,7 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     let has_one = agenda.chosen.is_some() || agenda.is_side_shown;
     let panes = Panes::of(!is_narrow || has_one, !is_narrow || !has_one);
     split::show(page, panes);
+    split::go(page, &agenda.route());
     let bar = split::with_toggle(bar(agenda), panes);
     agenda.bar.update_in("toolbar", "bar-top", bar, page);
     // While it slides away, it stays as it was.

@@ -167,26 +167,18 @@ fn sidebar(page: &mut Page) {
         page.put("source-list", "places", &list);
         let class = "w-full px-sidebar pt-1 pb-safe-or-2 shrink-0 flex-row";
         page.view("places-end", class, |page| {
-            // Such a button only has a label. The icon is above it, and lets clicks through.
-            page.view("newgroup-box", "relative flex-row", |page| {
-                let props = [
-                    val("label", "New Group"),
-                    val("variant", "ghost"),
-                    val("size", "sm"),
-                    val("class", "pl-6 phone:h-control"),
-                ];
-                page.put("button", "do-newgroup", &props);
-                let class =
-                    "absolute left-2 top-0 h-control-sm phone:h-control flex-row items-center";
-                let props = [val("class", class), val("pointer-events", "none")];
-                page.put_with("view", "newgroup-sign", &props, |page| {
-                    let id = "newgroup-icon";
-                    icon(id, "sf:plus fd:list-add", "12", "shrink-0", page);
-                });
-            });
+            let props = [
+                val("label", "New Group"),
+                val("icon", "sf:plus fd:list-add"),
+                val("variant", "ghost"),
+                val("size", "sm"),
+                val("class", "phone:h-control"),
+            ];
+            page.put("button", "do-newgroup", &props);
         });
     };
-    split::split_below(page, APP, 190, places, |page| {
+    // The other one has the route.
+    split::split_below_at(page, APP, 190, split::Route::Private, places, |page| {
         let people = [
             val("class", "w-full h-full flex-col"),
             // Files with contacts can be dropped anywhere in the list.
@@ -234,10 +226,14 @@ fn lists(contacts: &Contacts) -> [Prop; 5] {
     ]
 }
 
-fn navigation(contacts: Option<&Contacts>) -> [Prop; 6] {
+fn navigation(contacts: Option<&Contacts>) -> [Prop; 7] {
     let shows_card = contacts.is_some_and(|c| c.step == Step::Card);
     let is_stepping = contacts.is_some_and(Contacts::is_stepping);
     [
+        val(
+            "route",
+            contacts.map_or_else(|| "/".into(), Contacts::route),
+        ),
         val("toolbar", "bar-top"),
         val("class", "w-full h-full"),
         val("showing", if shows_card { "content" } else { "sidebar" }),

@@ -1,0 +1,20 @@
+id = "org.byo.Reminders"
+program = "byo-reminders"
+name = "Reminders"
+generic-name = "Tasks"
+comment = "To-do lists with due dates"
+keywords = ["reminder", "task", "todo", "to-do", "list", "shopping", "due"]
+categories = ["Office", "ProjectManagement"]
+icon = "org.byo.Reminders"
+accent = "#ea580c"
+arguments = "%U"
+schemes = ["byo-reminders"]
+shares = ["text/plain", "text/uri-list"]
+
+services = ["calendar", "files", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

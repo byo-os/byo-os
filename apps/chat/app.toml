@@ -1,0 +1,25 @@
+id = "org.byo.Chat"
+program = "byo-chat"
+name = "Chat"
+generic-name = "Messages"
+comment = "Write to family, friends and groups"
+keywords = ["chat", "message", "messages", "messenger", "conversation", "group", "family", "friends", "write", "text"]
+categories = ["Network", "InstantMessaging"]
+icon = "org.byo.Chat"
+accent = "#3f7f5f"
+arguments = "%U"
+schemes = ["byo-chat"]
+shares = ["*/*", "text/plain", "text/uri-list"]
+
+services = ["characters", "devices", "files", "messages", "preview", "share", "transfer"]
+needs = ["network", "other-devices"]
+
+[[action]]
+name = "new"
+label = "New Conversation…"
+arguments = "--new"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

@@ -208,7 +208,7 @@ fn sidebar(page: &mut Page) {
     });
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 9] {
+fn navigation(app: Option<&App>) -> [Prop; 10] {
     let is_choosing = app.is_some_and(|a| a.is_choosing);
     // A month or place has its own button to go back, and its title next to it.
     let has_own = app.is_some_and(|a| a.period.is_some());
@@ -218,6 +218,7 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
     };
     let can_go_back = !has_own && app.is_none_or(|a| a.one.is_none());
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("title", title),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),

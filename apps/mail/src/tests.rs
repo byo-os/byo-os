@@ -842,3 +842,15 @@ fn settings_without_a_window() {
     t.0.commands(parse("!close 0 preferences").unwrap());
     assert!(t.0.is_over());
 }
+
+#[test]
+fn folders_have_an_address() {
+    let mut t = Test::new();
+    for place in ["/flagged", "/drafts", "/outbox", "/inbox"] {
+        assert!(t.0.go_to(place), "{place}");
+        assert_eq!(t.0.route(), place);
+    }
+    assert!(!t.0.go_to("/folders/nothing"));
+    assert!(!t.0.go_to("flagged"));
+    assert_eq!(t.0.route(), "/inbox");
+}

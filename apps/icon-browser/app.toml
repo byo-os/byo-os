@@ -1,0 +1,12 @@
+id = "org.byo.IconBrowser"
+program = "byo-icon-browser"
+name = "Icon Browser"
+generic-name = "Icons and Symbols"
+comment = "Browse the icons and symbols that apps can use, and find their names"
+keywords = ["icons", "symbols", "pictograms", "theme", "names", "design"]
+categories = ["Development", "Graphics"]
+icon = "preferences-desktop-icons"
+arguments = "%F"
+
+services = ["files", "preview", "share"]
+needs = []

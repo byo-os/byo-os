@@ -1,0 +1,11 @@
+id = "org.byo.ColorMeter"
+program = "byo-color-meter"
+name = "Color Meter"
+generic-name = "Screen Color Picker"
+comment = "View and copy the color of anything on the screen"
+keywords = ["color", "colour", "hex", "rgb", "eyedropper", "pixel", "magnifier", "contrast"]
+categories = ["Graphics", "Utility"]
+icon = "org.byo.ColorMeter"
+
+services = ["capture", "pickers", "share"]
+needs = ["screen"]

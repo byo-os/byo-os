@@ -28,7 +28,7 @@ use byo_kit::out::{Image, SharedOut, clean, val};
 use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
-use byo_kit::{context, folders, uri};
+use byo_kit::{context, folders, routes, uri};
 use serde_json::{Value, json};
 
 use crate::disk::Info;
@@ -621,6 +621,36 @@ impl App {
 
     fn tool(&self) -> Option<PathBuf> {
         self.found.as_ref()?.tool.clone()
+    }
+
+    /// Machines have the names of their folders in it, as nothing else is only theirs.
+    fn route(&self) -> String {
+        let name = self.chosen.as_deref().and_then(Path::file_name);
+        let name = name.map(|name| name.to_string_lossy());
+        let parts = name.iter().flat_map(|name| ["machines", name]);
+        routes::of(parts)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let folder = match parts.as_slice() {
+            [] if self.is_narrow() => None,
+            [] => self.entries.first().map(|e| e.folder.clone()),
+            ["machines", name] => {
+                let is_it = |e: &&Entry| e.folder.file_name().is_some_and(|n| n == *name);
+                let Some(entry) = self.entries.iter().find(is_it) else {
+                    return false;
+                };
+                Some(entry.folder.clone())
+            }
+            _ => return false,
+        };
+        self.choose(folder);
+        true
     }
 
     fn choose(&mut self, folder: Option<PathBuf>) {
@@ -1518,6 +1548,9 @@ impl App {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

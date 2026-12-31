@@ -1,0 +1,11 @@
+id = "org.byo.Backups"
+program = "byo-backup-browser"
+name = "Backups"
+generic-name = "Backup"
+comment = "Back up your files, and restore earlier versions"
+keywords = ["backup", "restore", "history", "version", "snapshot", "recovery", "disk", "restic"]
+categories = ["System", "Archiving", "Utility"]
+icon = "org.byo.Backups"
+
+services = ["backup", "devices", "files", "pickers"]
+needs = ["system-files", "other-programs", "network"]

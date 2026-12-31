@@ -33,7 +33,7 @@ use byo_kit::page::{Page, shorten};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::task::Task;
-use byo_kit::{context, device, folders, form, share};
+use byo_kit::{context, device, folders, form, routes, share};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -329,6 +329,61 @@ impl App {
 
     fn view(&self) -> &View {
         self.stack.last().unwrap_or(&self.root)
+    }
+
+    /// The page that is shown, but not how someone got to it. Of an audiobook, there is only a path here, which is nothing for
+    /// addresses.
+    fn route(&self) -> String {
+        match self.view() {
+            View::Latest => "/".to_owned(),
+            View::Queue => routes::of(["up-next"]),
+            View::Shows => routes::of(["podcasts"]),
+            View::Books | View::Book(_) => routes::of(["audiobooks"]),
+            View::Downloads => routes::of(["downloads"]),
+            View::Show(number) => routes::of(["podcasts", &number.to_string()]),
+            View::Episode(id) => match id.split_once('/') {
+                Some((show, item)) => routes::of(["podcasts", show, item]),
+                None => routes::of(["podcasts"]),
+            },
+            View::Follow => routes::of(["follow"]),
+            View::FreeBooks => routes::of(["free-books"]),
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn navigate(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let show = |number: &str| {
+            let show = self.library.show(number.parse().ok()?)?;
+            Some(show.number)
+        };
+        // Where it is at the side, and a page that comes from there
+        let (root, page) = match parts.as_slice() {
+            [] => (View::Latest, None),
+            ["up-next"] => (View::Queue, None),
+            ["podcasts"] => (View::Shows, None),
+            ["audiobooks"] => (View::Books, None),
+            ["downloads"] => (View::Downloads, None),
+            ["follow"] => (View::Shows, Some(View::Follow)),
+            ["free-books"] => (View::Books, Some(View::FreeBooks)),
+            ["podcasts", number, item @ ..] if item.len() < 2 => {
+                let Some(number) = show(number) else {
+                    return false;
+                };
+                let id = item.first().map(|item| library::id_of(number, item));
+                if (id.as_ref()).is_some_and(|id| self.library.find(id).is_none()) {
+                    return false;
+                }
+                (View::Show(number), id.map(View::Episode))
+            }
+            _ => return false,
+        };
+        self.go(root);
+        page.into_iter().for_each(|page| self.push(page));
+        true
     }
 
     /// One of the places at the side
@@ -807,6 +862,9 @@ impl App {
             }
             (draw::SHEET, "close") => self.close_now(),
             (draw::SHEET, "configure") => self.configure(draw::SHEET, props),
+            ("nav", "navigate") => {
+                return self.navigate(get(props, "route").unwrap_or_default());
+            }
             ("nav", "back") => {
                 self.is_choosing = true;
                 self.draw();

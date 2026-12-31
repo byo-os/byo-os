@@ -1,0 +1,20 @@
+id = "org.byo.Mail"
+program = "byo-mailbox"
+name = "Mail"
+generic-name = "Mail Client"
+comment = "Send and receive email"
+keywords = ["mail", "email", "message", "inbox", "imap", "newsletter"]
+categories = ["Office", "Network", "Email"]
+icon = "org.byo.Mail"
+arguments = "%U"
+schemes = ["mailto", "byo-mail"]
+shares = ["*/*", "text/plain", "text/uri-list"]
+continues = ["org.byo.Mail.message"]
+
+services = ["contacts", "files", "mail", "passwords", "share", "webview"]
+needs = ["network"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

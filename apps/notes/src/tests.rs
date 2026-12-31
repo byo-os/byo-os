@@ -463,3 +463,46 @@ fn settings() {
     t.send("!change 3 preference-folder value=Gone");
     assert_eq!(t.notes.folder(), "");
 }
+
+#[test]
+fn routes_lead_back() {
+    let mut t = Test::new("routes", &FILES);
+    assert_eq!(t.notes.route(), "/");
+    let out = t.send("!select 0 folders selected=2");
+    assert!(
+        out.contains("route=") && out.contains("/notes/Work"),
+        "{out}"
+    );
+    // The first note is only shown next to the list, and nobody has chosen it.
+    assert_eq!(
+        (t.notes.route(), t.open()),
+        ("/notes/Work".into(), "Plan".into())
+    );
+    t.send("!select 1 notes selected=0");
+    assert_eq!(t.notes.route(), "/notes/Work/Plan.md");
+
+    let out = t.send("!navigate 0 nav route=\"/notes/Bread.md\"");
+    assert!(out.contains("!ack navigate 0 handled=true"), "{out}");
+    assert!(out.contains("state=\"/notes/Bread.md\""), "{out}");
+    // It isn't in the folder that was shown.
+    assert_eq!((&t.notes.place, t.open()), (&Place::All, "Bread".into()));
+    t.send("!open 0 main url=\"byo-notes:/notes/Recently%20deleted/Old.md\"");
+    assert_eq!((&t.notes.place, t.open()), (&Place::Deleted, "Old".into()));
+    for (route, place) in [
+        ("/notes/Work", Place::Folder("Work".into())),
+        ("/notes", Place::Folder(String::new())),
+        ("/deleted", Place::Deleted),
+        ("/folders", Place::All),
+        ("/", Place::All),
+    ] {
+        t.send(&format!("!navigate 1 nav route=\"{route}\""));
+        assert_eq!((t.notes.route().as_str(), &t.notes.place), (route, &place));
+    }
+    for wrong in ["/notes/none.md", "/notes/../x.md", "/what", "notes"] {
+        let out = t.send(&format!("!navigate 2 nav route=\"{wrong}\""));
+        assert!(out.contains("!ack navigate 2 handled=false"), "{out}");
+    }
+    let out = t.send("!continue 0 main type=org.byo.Notes.note state=\"/notes/Bread.md\"");
+    assert!(out.contains("!ack continue 0 handled=true"), "{out}");
+    assert_eq!(t.open(), "Bread");
+}

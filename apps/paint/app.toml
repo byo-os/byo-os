@@ -1,0 +1,30 @@
+id = "org.byo.Paint"
+program = "byo-paint"
+name = "Paint"
+generic-name = "Image Editor"
+comment = "Draw, and edit images"
+keywords = [
+  "draw", "paint", "picture", "image", "bitmap", "brush", "pencil", "color", "crop", "resize", "canvas", "pixel", "png",
+  "jpeg", "bmp", "webp",
+]
+categories = ["Graphics", "2DGraphics", "RasterGraphics"]
+icon = "org.byo.Paint"
+accent = "#d9630a"
+arguments = "%F"
+types = [
+  "image/png", "image/jpeg", "image/bmp", "image/webp", "image/gif", "image/tiff", "image/x-icon",
+  "image/vnd.microsoft.icon",
+]
+shares = ["image/*"]
+
+services = ["files", "fonts", "pickers", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "new"
+label = "New Image"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

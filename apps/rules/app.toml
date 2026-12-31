@@ -1,0 +1,15 @@
+id = "org.byo.Rules"
+program = "byo-rules"
+name = "Firewall"
+generic-name = "Security"
+comment = "Control network connections, and what apps may do to each other"
+keywords = [
+  "firewall", "network", "connections", "ports", "firewalld", "ufw", "opensnitch", "rules", "security", "permissions",
+  "protocol", "profiles", "allow", "deny", "block",
+]
+categories = ["System", "Security"]
+icon = "org.byo.Rules"
+
+part-of = "desktop"
+services = ["hardware", "network-firewall"]
+needs = []

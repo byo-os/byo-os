@@ -1,0 +1,24 @@
+id = "org.byo.Devices"
+program = "byo-device-center"
+name = "Devices"
+generic-name = "Connected Devices"
+comment = "Use your other devices from this one"
+keywords = ["devices", "pair", "phone", "laptop", "tablet", "sharing", "send", "remote", "screen", "lost"]
+categories = ["Settings", "Network"]
+icon = "org.byo.Devices"
+accent = "#2f7d8c"
+arguments = "%u"
+schemes = ["byo-devices", "byo-guest1"]
+
+services = ["contacts", "devices", "files", "folders", "pickers", "preview", "reach", "remote", "transfer"]
+needs = ["network", "other-devices"]
+
+[[action]]
+name = "add-device"
+label = "Add Device…"
+arguments = "--add-device"
+
+[[action]]
+name = "add-person"
+label = "Add Person…"
+arguments = "--add-person"

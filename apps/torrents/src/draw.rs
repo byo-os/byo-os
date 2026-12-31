@@ -3,12 +3,13 @@
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::device;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::formats;
 use byo_kit::out::val;
-use byo_kit::page::{Page, Part, cut, flag_if, middle};
+use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use super::{APP, App, Engine, Sheet, Tab};
@@ -122,7 +123,7 @@ pub fn window(page: &mut Page) {
                     page.view("list-empty", class, |_| ());
                 });
             };
-            split::split(page, APP, 360, side, |page| {
+            split::split_at(page, APP, 360, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -149,6 +150,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::go(page, &app.route());
     let path = app.torrent().and_then(App::path_of);
     let path = titles::path(path.as_deref());
     patch(app, "app-window", "w", vec![path], page);
@@ -722,30 +724,7 @@ pub fn sheet(page: &mut Page) {
     byo_kit::page::Sheet::new(APP, "Add Torrent", 540).window(page, |_| ());
 }
 
-const TITLE: &str = byo_kit::page::SHEET_TITLE;
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
-
-/// Names, labels and variants. One without a variant can't be pressed now.
-fn buttons(all: &[(&str, &str, &str)]) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        page.view(
-            id,
-            "w-full shrink-0 flex-row justify-end gap-buttons",
-            |page| {
-                for (name, label, variant) in all {
-                    let look = if variant.is_empty() {
-                        "primary"
-                    } else {
-                        variant
-                    };
-                    let mut props = vec![val("label", *label), val("variant", look)];
-                    flag_if(&mut props, "disabled", variant.is_empty());
-                    page.put("button", &format!("sheet-{name}"), &props);
-                }
-            },
-        );
-    })
-}
 
 /// A path that can be changed
 fn place(id: &'static str, button: &str, path: &str) -> Part {
@@ -780,7 +759,6 @@ fn ask(app: &App) -> Vec<Part> {
     let new = &ask.new;
     let count = new.files.len();
     let mut all = vec![
-        text("sheet-title", "Download this torrent?", TITLE),
         text(
             "ask-name",
             &cut(&shown(&new.name), 200),
@@ -796,7 +774,9 @@ fn ask(app: &App) -> Vec<Part> {
     if matches!(new.source, Source::Magnet(_)) {
         let note = "The size and file list are only available once other peers have sent them. \
                     You can then choose files. Others can see your IP address while you download or share.";
-        all.push(middle("ask-about", vec![text("ask-note", note, NOTE)]));
+        all.push(Part::new("scroll-view", "ask-about-scroll", |_, page| {
+            page.middle("ask-about", |page| page.text("ask-note", note, NOTE));
+        }));
     } else {
         let files = new.files.iter().enumerate();
         let files = files.filter(|(i, _)| !ask.unwanted.contains(i));
@@ -824,16 +804,16 @@ fn ask(app: &App) -> Vec<Part> {
     let runs = app.engine == Engine::Runs;
     // Those that are added before it runs wait for that.
     let label = if ask.starts { "Download" } else { "Add" };
-    let variant = if is_none { "" } else { "primary" };
     if !runs {
         let note = "Transmission isn’t running yet. The torrent will be added once it starts.";
         all.push(text("ask-later", note, NOTE));
     }
-    all.push(buttons(&[
-        ("cancel", "Cancel", "default"),
-        ("yes", label, variant),
-    ]));
-    all
+    let actions = Actions::new()
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-yes", label)
+        .disabled_if(is_none);
+    let dialog = Dialog::new("sheet-dialog", "Download this torrent?", actions);
+    vec![dialog.fills().part(all)]
 }
 
 fn ask_rows(app: &mut App, page: &mut Page) {

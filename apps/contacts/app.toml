@@ -1,0 +1,21 @@
+id = "org.byo.Contacts"
+program = "byo-address-book"
+name = "Contacts"
+generic-name = "Address Book"
+comment = "Addresses, phone numbers, and birthdays"
+keywords = ["contact", "address", "phone", "mail", "people", "vcard", "birthday"]
+categories = ["Office", "ContactManagement"]
+icon = "org.byo.Contacts"
+accent = "#a16207"
+arguments = "%U"
+types = ["text/vcard", "text/x-vcard"]
+schemes = ["byo-contacts"]
+shares = ["text/vcard"]
+
+services = ["contacts", "files", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

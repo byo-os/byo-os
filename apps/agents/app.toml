@@ -1,0 +1,26 @@
+id = "org.byo.Agents"
+program = "byo-agents"
+name = "Agents"
+generic-name = "Coding Agents"
+comment = "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+keywords = [
+  "ai", "assistant", "agent", "acp", "code", "chat", "claude", "codex", "antigravity", "agy", "gemini", "grok",
+  "opencode",
+]
+categories = ["Development"]
+icon = "org.byo.Agents"
+accent = "#8b5cf6"
+arguments = "%F"
+shares = ["text/plain", "text/uri-list", "*/*"]
+
+services = ["assistant", "files"]
+needs = ["other-programs", "web"]
+
+[[action]]
+name = "new"
+label = "New Session"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

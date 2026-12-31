@@ -1,0 +1,14 @@
+id = "org.byo.DeviceInfo"
+program = "byo-device-info"
+name = "Device Info"
+generic-name = "System Information"
+comment = "View details about this computer’s hardware and software"
+keywords = [
+  "system", "info", "specs", "hardware", "about", "processor", "cpu", "memory", "graphics", "gpu", "disk", "battery",
+  "temperature", "usb", "pci", "report",
+]
+categories = ["System", "Utility"]
+icon = "org.byo.DeviceInfo"
+
+services = ["files", "hardware", "share"]
+needs = ["hardware"]

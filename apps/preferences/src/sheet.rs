@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -38,6 +39,7 @@ enum About {
 #[derive(Default)]
 pub struct Sheet {
     about: Option<About>,
+    title: String,
     /// What is in the fields, by their names
     fields: BTreeMap<String, String>,
     /// What `?settings` said
@@ -347,7 +349,7 @@ impl Hardware {
         self.sheet.draw_settings(page);
     }
 
-    fn draw_foot(&self, page: &mut Page) {
+    fn actions(&self) -> Actions {
         let sheet = &self.sheet;
         let object = self.sheet_object();
         let forget = match (&sheet.about, object) {
@@ -360,10 +362,10 @@ impl Hardware {
             (Some(About::Device(_)), Some(_)) => "Unpair…",
             _ => "",
         };
-        if !forget.is_empty() {
-            button("sheet-forget", forget, "default", page);
-        }
-        page.view("sheet-space", "flex-1", |_| ());
+        // Another question comes after it, so it looks like the others.
+        let actions = Actions::new().when(!forget.is_empty(), |all| {
+            all.danger("sheet-forget", forget).variant("default")
+        });
         let apply = match sheet.about {
             Some(About::Join(_)) => "Join",
             Some(About::Device(_)) => "Save",
@@ -371,24 +373,21 @@ impl Hardware {
             Some(About::Network(_)) if sheet.old.is_some() => "Apply",
             _ => "",
         };
-        if apply.is_empty() {
-            return button("sheet-cancel", "Done", "primary", page);
-        }
-        button("sheet-cancel", "Cancel", "default", page);
-        let mut props = vec![
-            val(
-                "label",
-                if sheet.is_busy {
+        let actions = match apply {
+            "" => actions.confirm("sheet-cancel", "Done"),
+            _ => {
+                let label = if sheet.is_busy {
                     "Connecting…"
                 } else {
                     apply
-                },
-            ),
-            val("size", "sm"),
-            val("variant", "primary"),
-        ];
-        props.extend(sheet.is_busy.then(|| flag("disabled")));
-        page.put("button", "sheet-apply", &props);
+                };
+                actions
+                    .cancel("sheet-cancel", "Cancel")
+                    .confirm("sheet-apply", label)
+                    .disabled_if(sheet.is_busy)
+            }
+        };
+        actions.all_with(&val("size", "sm"))
     }
 
     /// Draw what is new in it, if there is one.
@@ -406,14 +405,14 @@ impl Hardware {
         let rows = part("sheet-all", "w-full shrink-0 flex flex-col", &|page| {
             self.draw_sheet(page);
         });
-        let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-buttons";
-        let foot = part("sheet-buttons", class, &|page| self.draw_foot(page));
         // Both at once, as the window is as high as what is in it.
         let rows = Part::new("scroll-view", "sheet-rows-scroll", |_, page| {
             let class = "w-full flex-1 min-h-0";
             page.scroll_fit("sheet-rows", class, "flex-col", |page| rows.draw(page));
         });
-        (self.sheet.parts).update("sheet-body", vec![rows, foot], page);
+        let dialog = Dialog::new("sheet-dialog", &self.sheet.title, self.actions());
+        let dialog = dialog.fills().part(vec![rows]);
+        self.sheet.parts.update("sheet-body", vec![dialog], page);
     }
 
     pub fn close_sheet(&mut self, page: &mut Page) {
@@ -452,13 +451,11 @@ impl Hardware {
                 flag("focusable"),
                 flag("autofocus"),
             ];
-            page.put_with("view", "sheet-body", &body, |page| {
-                let class = byo_kit::page::SHEET_TITLE;
-                page.text("sheet-title", title, class);
-            });
+            page.put("view", "sheet-body", &body);
         });
         page.send(out);
         self.sheet.about = Some(about);
+        self.sheet.title = title.to_owned();
     }
 
     /// What is known about a network or a device

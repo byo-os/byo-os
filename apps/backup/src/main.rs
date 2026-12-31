@@ -23,6 +23,7 @@ use byo_kit::formats::{bytes, count};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 use kit::Kit;
 use model::{Before, Device, Model, Place, TYPES};
@@ -416,6 +417,37 @@ impl App {
         }
         self.look_for_space();
         self.draw();
+    }
+
+    /// The files of a backup aren't in it, as their paths are nothing for addresses.
+    fn route(&self) -> String {
+        match &self.shown {
+            Shown::Place(id) => routes::of(["locations", id]),
+            Shown::Add => routes::of(["add"]),
+            Shown::Files => routes::of(["files"]),
+            Shown::Offers => routes::of(["offers"]),
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn navigate(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let shown = match parts.as_slice() {
+            [] => self.sides().into_iter().next(),
+            ["locations", id] => Some(Shown::Place((*id).to_owned())),
+            ["add"] => Some(Shown::Add),
+            ["files"] => Some(Shown::Files),
+            ["offers"] => Some(Shown::Offers),
+            _ => None,
+        };
+        let Some(shown) = shown.filter(|s| self.sides().contains(s)) else {
+            return false;
+        };
+        self.select(shown);
+        true
     }
 
     fn select(&mut self, shown: Shown) {
@@ -1308,6 +1340,9 @@ impl App {
                 self.draw();
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("nav", "navigate") => {
+                return self.navigate(get(props, "route").unwrap_or_default());
+            }
             ("nav", "back") => {
                 // From files to the place that they are from, and from there to all places
                 self.is_choosing = self.look.is_none();

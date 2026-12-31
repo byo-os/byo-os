@@ -155,9 +155,10 @@ fn title(app: &App) -> &str {
     }
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 8] {
+fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val("title", app.map_or("Stocks", title)),
         val("sidebar-title", "Stocks"),

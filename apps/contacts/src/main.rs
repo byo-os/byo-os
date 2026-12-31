@@ -25,6 +25,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 use byo_kit::ranges;
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 use jiff::civil::Date;
@@ -684,6 +685,62 @@ impl Contacts {
     }
 
     // -- Choosing ---------------------------------------------------------------
+
+    /// It has no names of people, only their IDs, as addresses are kept, and others can see them.
+    fn route(&self) -> String {
+        let list = match &self.place {
+            _ if self.step == Step::Groups => return routes::of(["groups"]),
+            Place::All => vec!["all"],
+            Place::Group(name) => vec!["groups", name],
+            Place::Book(id) => vec!["books", id],
+            Place::Duplicates => vec!["duplicates"],
+        };
+        let person = match &self.chosen[..] {
+            [id] if self.step == Step::Card || !self.is_stepping() => Some(id.as_str()),
+            _ => None,
+        };
+        routes::of(list.into_iter().chain(person))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let has_group = |name: &str| {
+            let mut all = self.groups.iter().chain(&self.new_groups);
+            all.any(|g| g == name)
+        };
+        let has_book = |id: &str| self.books.iter().any(|b| b.id == id);
+        let (place, person) = match parts.as_slice() {
+            ["groups"] => {
+                self.save(false);
+                self.step = Step::Groups;
+                self.draw();
+                return true;
+            }
+            [] => (Place::All, None),
+            ["all", person @ ..] if person.len() < 2 => (Place::All, person.first()),
+            ["duplicates", person @ ..] if person.len() < 2 => (Place::Duplicates, person.first()),
+            ["groups", name, person @ ..] if person.len() < 2 && has_group(name) => {
+                (Place::Group((*name).to_owned()), person.first())
+            }
+            ["books", id, person @ ..] if person.len() < 2 && has_book(id) => {
+                (Place::Book((*id).to_owned()), person.first())
+            }
+            _ => return false,
+        };
+        if person.is_some_and(|id| self.people.iter().all(|p| p.id != *id)) {
+            return false;
+        }
+        self.go(place);
+        if person.is_some() {
+            self.step = Step::Card;
+        }
+        self.choose(person.map(|id| (*id).to_owned()).into_iter().collect());
+        true
+    }
 
     fn go(&mut self, place: Place) {
         self.step = Step::List;
@@ -1592,6 +1649,9 @@ impl Contacts {
                     self.load_some();
                 }
                 self.draw();
+            }
+            ("nav", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("nav", "back") => {
                 self.save(false);

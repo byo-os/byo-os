@@ -6,7 +6,7 @@ use byo_kit::form;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_orchestrator::journal::Entry;
 use byo_orchestrator::people;
 
@@ -92,7 +92,7 @@ pub fn window(page: &mut Page) {
                 let list = [val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "places", &list);
             };
-            split::split(page, APP, 250, side, |page| {
+            split::split_at(page, APP, 250, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -112,6 +112,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = !app.is_narrow() || app.is_in_content;
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
+    split::go(page, &app.route());
 
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {
@@ -132,11 +133,11 @@ pub fn all(app: &mut App, page: &mut Page) {
     if let Some(form) = &app.form {
         let rows = rule_form(app, form);
         let ok = if form.at.is_some() { "Save" } else { "Add" };
-        let parts = crate::fields::body(rows, ok);
+        let parts = crate::fields::body(form.title(), rows, ok);
         app.parts.sheet.update("sheet-body", parts, page);
     } else if let Some(add) = &app.network.add {
         let rows = network_draw::form(app, add);
-        let parts = crate::fields::body(rows, "Allow");
+        let parts = crate::fields::body(crate::network::ALLOW, rows, "Allow");
         app.parts.sheet.update("sheet-body", parts, page);
     }
 }

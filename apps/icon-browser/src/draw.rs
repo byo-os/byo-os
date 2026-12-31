@@ -7,7 +7,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use super::catalog::{Icon, Set};
 use super::{APP, About, App, NAME, Place, SIZES};
@@ -118,13 +118,15 @@ pub fn window(page: &mut Page) {
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "rows", &list);
             };
-            split::split(page, APP, 220, side, |page| {
+            split::split_at(page, APP, 220, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
                     // The details are at the right, and the second step if there is no space for both.
                     let pages = [
+                        // The other one has the route.
+                        flag("private"),
                         val("side", "right"),
                         val("first", "content"),
                         val("sidebar-width", "320"),
@@ -154,6 +156,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = app.is_seen(Place::Grid) || app.is_seen(Place::Details);
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
+    split::go(page, &app.route());
     let pages = Panes::of(app.is_seen(Place::Details), app.is_seen(Place::Grid));
     split::show_in(page, "pages", pages);
 

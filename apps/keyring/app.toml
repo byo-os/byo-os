@@ -1,0 +1,19 @@
+id = "org.byo.Passwords"
+program = "byo-keyring"
+name = "Passwords"
+generic-name = "Password Manager"
+comment = "Store passwords and verification codes securely"
+keywords = ["password", "login", "account", "security", "code", "otp", "2fa", "keepass", "keyring"]
+categories = ["Utility", "Security"]
+icon = "org.byo.Passwords"
+accent = "#7c7a3a"
+arguments = "%F"
+types = ["application/x-keepass2"]
+
+services = ["files", "passwords", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

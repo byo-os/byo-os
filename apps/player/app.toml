@@ -1,0 +1,26 @@
+id = "org.byo.Player"
+program = "byo-player"
+name = "Player"
+generic-name = "Video and Music Player"
+comment = "Watch videos and listen to music"
+keywords = ["video", "music", "audio", "movie", "film", "song", "sound"]
+categories = ["AudioVideo", "Audio", "Video", "Player"]
+icon = "multimedia-player"
+accent = "#db2777"
+arguments = "%U"
+types = [
+  "video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo", "video/mpeg", "video/ogg",
+  "video/mp2t", "video/3gpp", "video/x-flv", "video/x-ms-wmv", "video/x-m4v", "video/x-ogm+ogg", "video/x-theora+ogg",
+  "audio/mpeg", "audio/mp4", "audio/flac", "audio/ogg", "audio/x-vorbis+ogg", "audio/x-opus+ogg", "audio/opus",
+  "audio/aac", "audio/x-wav", "audio/vnd.wave", "audio/x-aiff", "audio/x-ms-wma", "audio/webm", "audio/x-matroska",
+  "audio/x-m4b", "audio/x-ape", "audio/x-musepack", "audio/x-wavpack", "audio/x-mpegurl", "audio/x-scpls",
+  "application/ogg",
+]
+
+services = ["files", "media", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

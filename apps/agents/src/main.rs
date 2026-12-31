@@ -23,6 +23,7 @@ use byo_kit::diff;
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
 
 use agents::{Agent, Entry};
@@ -826,6 +827,30 @@ impl App {
 
     // Sessions
 
+    fn route(&self) -> String {
+        let key = self.current.map(|key| key.to_string());
+        let parts = key.iter().flat_map(|key| ["sessions", key]);
+        routes::of(parts)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let key = match parts.as_slice() {
+            [] => None,
+            ["sessions", key] => match key.parse::<u64>() {
+                Ok(key) if self.chats.contains_key(&key) => Some(key),
+                _ => return false,
+            },
+            _ => return false,
+        };
+        self.choose(key);
+        true
+    }
+
     fn choose(&mut self, key: Option<u64>) {
         if self.current != key {
             self.offers = None;
@@ -1579,6 +1604,9 @@ impl App {
             }
             ("sheet-body", "keydown") => return self.sheet_key(props, seat),
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => self.width = number(props, "width").unwrap_or(0.0),
             ("body", "dragover") => return has_files(props),

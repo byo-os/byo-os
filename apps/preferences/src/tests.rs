@@ -1836,3 +1836,14 @@ fn tiles_behind_icons_of_apps() {
     let out = t.send("!change 4 app-icon-shape value=none");
     has(&out, "-form-row icon-back-r-row");
 }
+
+#[test]
+fn pages_have_an_address() {
+    let mut t = Test::with_settings();
+    let out = t.send("!navigate 0 nav route=\"/general\"");
+    has(&out, "handled=true");
+    assert_eq!(t.0.route(), "/general");
+    let out = t.send("!navigate 1 nav route=\"/nothing\"");
+    has_not(&out, "handled=true");
+    assert_eq!(t.0.route(), "/general");
+}

@@ -145,7 +145,8 @@ pub fn window(page: &mut Page) {
             let bar = [val("name", APP), val("window", "w"), val("class", class)];
             page.put("toolbar", "bar-top", &bar);
             page.put_with("view", "rest", &rest, |page| {
-                let nav = navigation(APP, ("Reader", "Unread"), true, "220");
+                let mut nav = navigation(APP, ("Reader", "Unread"), true, "220");
+                nav.push(val("route", "/"));
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
                         page.view("side", "w-full h-full flex-col bg-raised rounded-bl-concentric", |page| {
@@ -164,7 +165,9 @@ pub fn window(page: &mut Page) {
 }
 
 fn inner(page: &mut Page) {
-    let nav = navigation("org.byo.Reader.Articles", ("Unread", ""), true, "320");
+    let mut nav = navigation("org.byo.Reader.Articles", ("Unread", ""), true, "320");
+    // The one around it has the route.
+    nav.push(flag("private"));
     page.put_with("navigation-view", "inner", &nav, |page| {
         page.slot("sidebar", |page| {
             let around = [
@@ -388,12 +391,13 @@ impl Drawn {
     pub fn update(&mut self, app: &mut App, page: &mut Page) {
         let title = title(app);
         let is_books = app.choice == Choice::Books;
-        let nav = navigation(
+        let mut nav = navigation(
             APP,
             ("Reader", title.as_str()),
             app.step == Step::Side,
             "220",
         );
+        nav.push(val("route", app.route()));
         self.sent.patch("navigation-view", "nav", &nav, page);
         let source = app.shown.as_ref().and_then(|k| app.store.sub(&k.feed));
         let source = source.map_or("", |s| s.name());

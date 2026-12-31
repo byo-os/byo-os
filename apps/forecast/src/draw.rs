@@ -140,9 +140,10 @@ fn title(app: &App) -> String {
     }
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 8] {
+fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val("title", app.map_or("Weather".to_owned(), title)),
         val("sidebar-title", "Weather"),

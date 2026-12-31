@@ -1,0 +1,16 @@
+id = "org.byo.RemoteApps"
+program = "byo-remote-apps"
+name = "Remote Apps"
+generic-name = "Remote Apps"
+comment = "Apps and files on other computers"
+keywords = ["remote", "ssh", "server", "computer", "sftp", "network"]
+categories = ["Network", "RemoteAccess"]
+icon = "org.byo.RemoteApps"
+
+services = ["devices", "remote"]
+needs = ["other-programs", "network"]
+
+[[action]]
+name = "add"
+label = "Add Computer…"
+arguments = "--add"

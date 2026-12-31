@@ -5,13 +5,14 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::floating::{self, Floating};
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::number;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::{form, formats, titles};
 
 use crate::model::{self, Clock, Conversation, File, Line, Message};
@@ -201,7 +202,7 @@ pub fn window(page: &mut Page) {
                     page.put("list-view", "list", &list);
                 });
             };
-            split::split(page, APP, 280, side, |page| {
+            split::split_at(page, APP, 280, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -234,6 +235,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::go(page, &app.route());
     let can_go_back = is_narrow && has_one;
     if app.view.can_go_back.replace(can_go_back) != Some(can_go_back) {
         split::allow_back(page, can_go_back);
@@ -1135,7 +1137,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         app.view.has_sheet = true;
     }
     let parts = match sheet {
-        Sheet::New { chosen, .. } => new_sheet(app, title, chosen.as_deref()),
+        Sheet::New { chosen, .. } => vec![new_sheet(app, title, chosen.as_deref())],
         Sheet::Details(files) => details(app, files.as_deref()),
     };
     app.view.sheet.update("sheet-body", parts, page);
@@ -1144,23 +1146,9 @@ fn sheet(app: &mut App, page: &mut Page) {
     }
 }
 
-fn buttons(all: Vec<(&'static str, &'static str, &'static str, bool)>) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        let class = "w-full shrink-0 flex-row justify-end gap-buttons";
-        page.view(id, class, |page| {
-            for (name, label, variant, is_disabled) in all {
-                let mut props = vec![val("label", label), val("variant", variant)];
-                flag_if(&mut props, "disabled", is_disabled);
-                page.put("button", &format!("sheet-{name}"), &props);
-            }
-        });
-    })
-}
-
-fn new_sheet(app: &App, title: &'static str, chosen: Option<&str>) -> Vec<Part> {
+fn new_sheet(app: &App, title: &str, chosen: Option<&str>) -> Part {
     let people = app.people();
-    let mut all = vec![text("sheet-title", title, byo_kit::page::SHEET_TITLE)];
-    all.push(Part::new("text-field", "new-find", |id, page| {
+    let mut all = vec![Part::new("text-field", "new-find", |id, page| {
         let props = [
             val("placeholder", "Search"),
             val("purpose", "search"),
@@ -1169,7 +1157,7 @@ fn new_sheet(app: &App, title: &'static str, chosen: Option<&str>) -> Vec<Part> 
             val("class", "w-full"),
         ];
         page.put("text-field", id, &props);
-    }));
+    })];
     if people.is_empty() {
         let has_any = app.all.iter().any(|c| !c.is_closed);
         let empty = match has_any {
@@ -1212,12 +1200,14 @@ fn new_sheet(app: &App, title: &'static str, chosen: Option<&str>) -> Vec<Part> 
     } else {
         "Continue"
     };
-    all.push(buttons(vec![
-        ("add", "Add Person…", "default", false),
-        ("no", "Cancel", "default", false),
-        ("yes", start, "primary", chosen.is_none()),
-    ]));
-    all
+    let actions = Actions::new()
+        .also("sheet-add", "Add Person…")
+        .cancel("sheet-no", "Cancel")
+        .confirm("sheet-yes", start)
+        .disabled_if(chosen.is_none());
+    Dialog::new("sheet-dialog", title, actions)
+        .fills()
+        .part(all)
 }
 
 fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
@@ -1281,14 +1271,11 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
     } else {
         "Show in Settings"
     };
-    vec![
-        head,
-        body,
-        buttons(vec![
-            ("devices", open, "default", false),
-            ("no", "Done", "primary", false),
-        ]),
-    ]
+    let actions = Actions::new()
+        .also("sheet-devices", open)
+        .confirm("sheet-no", "Done");
+    let dialog = Dialog::new("sheet-dialog", "Details", actions).fills();
+    vec![dialog.title_in_bar().part(vec![head, body])]
 }
 
 fn shared_files(found: Option<&[Message]>, page: &mut Page) {

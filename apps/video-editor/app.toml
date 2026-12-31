@@ -1,0 +1,20 @@
+id = "org.byo.VideoEditor"
+program = "byo-video-editor"
+name = "Video Editor"
+generic-name = "Cut and Convert Videos"
+comment = "Cut, crop, combine and convert videos, and extract their audio"
+keywords = [
+  "video", "cut", "trim", "crop", "split", "join", "combine", "merge", "convert", "encode", "compress", "extract",
+  "sound", "audio", "gif", "ffmpeg",
+]
+categories = ["AudioVideo", "Video", "AudioVideoEditing"]
+icon = "org.byo.VideoEditor"
+accent = "#7c3aed"
+arguments = "%F"
+types = [
+  "video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo", "video/mpeg", "video/ogg",
+  "video/mp2t", "video/3gpp", "video/x-m4v",
+]
+
+services = ["files", "media", "share"]
+needs = ["other-programs"]

@@ -1,0 +1,13 @@
+id = "org.byo.Translate"
+program = "byo-translate"
+name = "Translate"
+generic-name = "Translator"
+comment = "Translate text into another language"
+keywords = ["translate", "translation", "translator", "language", "foreign", "phrases", "interpreter"]
+categories = ["Office", "Languages"]
+icon = "org.byo.Translate"
+accent = "#6366f1"
+shares = ["text/plain"]
+
+services = ["assistant", "dictionary", "files", "share", "speech"]
+needs = ["web"]

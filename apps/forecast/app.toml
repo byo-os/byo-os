@@ -1,0 +1,19 @@
+id = "org.byo.Weather"
+program = "byo-forecast"
+name = "Weather"
+generic-name = "Weather Forecast"
+comment = "Forecasts for your places"
+keywords = ["weather", "forecast", "rain", "sun", "temperature", "wind"]
+categories = ["Utility"]
+icon = "org.byo.Weather"
+accent = "#0284c7"
+arguments = "%u"
+schemes = ["byo-weather"]
+
+services = ["share", "weather"]
+needs = ["web"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

@@ -141,6 +141,8 @@ pub fn window(page: &mut Page) {
     let split = [
         val("name", APP),
         val("sidebar-width", SIDE.to_string()),
+        // Where someone looks is nothing for addresses, which are kept.
+        flag("private"),
         val("panes", "both"),
         flag("collapsible"),
         // In a narrow window, the panel is in front of the map, and not a page before it.

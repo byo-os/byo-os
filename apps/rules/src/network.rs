@@ -17,6 +17,9 @@ use crate::fields::{self, Input};
 /// Who knows all of it
 const SERVICE: &str = "network-firewall:main";
 
+/// The title of the sheet for that
+pub const ALLOW: &str = "Allow Service or Port";
+
 /// How many names are suggested at once
 const MOST: usize = 5;
 
@@ -251,7 +254,7 @@ impl App {
             input,
             mistake: None,
         });
-        self.page(|page| fields::window("Allow Service or Port", page));
+        self.page(|page| fields::window(ALLOW, page));
         self.draw();
         self.page(|page| page.focus(&focus, ""));
     }

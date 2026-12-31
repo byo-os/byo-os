@@ -4,6 +4,7 @@ use std::mem::take;
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
@@ -340,14 +341,9 @@ pub fn all(app: &mut App, page: &mut Page) {
     lower(app, &mut drawn, page);
     match app.sheet {
         Some(Sheet::Export) => {
-            let buttons = Part::new("view", "sheet-buttons", |id, page| {
-                page.view(id, byo_kit::page::BUTTONS, |page| {
-                    let buttons = export_buttons(app).into_iter();
-                    buttons.for_each(|button| button.draw(page));
-                });
-            });
-            let rows = byo_kit::page::middle("sheet-rows", export_rows(app));
-            drawn.sheet.update("sheet-body", vec![rows, buttons], page);
+            let dialog = Dialog::new("sheet-dialog", "Export", export_actions(app));
+            let parts = vec![dialog.part(export_rows(app))];
+            drawn.sheet.update("sheet-body", parts, page);
         }
         Some(Sheet::Unsaved) | None => {}
     }
@@ -1564,9 +1560,7 @@ fn sound_piece(app: &App) -> Option<Part> {
 
 /// The one for the export
 pub fn sheet(page: &mut Page) {
-    byo_kit::page::Sheet::new(APP, "Export", 460).window(page, |page| {
-        page.text("sheet-title", "Export", byo_kit::page::SHEET_TITLE);
-    });
+    byo_kit::page::Sheet::new(APP, "Export", 460).window(page, |_| ());
 }
 
 pub fn unsaved(page: &mut Page) {
@@ -1583,25 +1577,15 @@ pub fn unsaved(page: &mut Page) {
         .put("unsaved", page);
 }
 
-fn export_buttons(app: &App) -> Vec<Part> {
+fn export_actions(app: &App) -> Actions {
     let is_blocked = app.obstacle().is_some();
     let size = export::estimate(&app.project, &app.library, &app.options);
-    let words = match is_blocked {
-        true => String::new(),
-        false => format!("About {}", formats::bytes(size as u64)),
-    };
-    let button = |name: &str, label: &str, variant: &str, is_disabled: bool| {
-        let mut props = vec![val("label", label), val("variant", variant)];
-        flag_if(&mut props, "disabled", is_disabled);
-        Part::new("button", format!("sheet-{name}"), |id, page| {
-            page.put("button", id, &props);
-        })
-    };
-    vec![
-        text("estimate", &words, "flex-1 min-w-0 text-sm text-fg-muted"),
-        button("no", "Cancel", "default", false),
-        button("go", "Export…", "primary", is_blocked),
-    ]
+    let size = format!("About {}", formats::bytes(size as u64));
+    Actions::new()
+        .when(!is_blocked, |all| all.note("estimate", &size))
+        .cancel("sheet-no", "Cancel")
+        .confirm("sheet-go", "Export…")
+        .disabled_if(is_blocked)
 }
 
 fn export_rows(app: &App) -> Vec<Part> {

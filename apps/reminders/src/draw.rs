@@ -214,6 +214,8 @@ pub fn window(page: &mut Page) {
                         val("sidebar-width", "300"),
                         val("resizable", "false"),
                         val("class", "w-full h-full"),
+                        // The other one has the route.
+                        flag("private"),
                     ];
                     page.put_with("navigation-view", "pages", &pages, |page| {
                         page.slot("sidebar", |page| page.view("info", INFO, |_| ()));
@@ -233,23 +235,14 @@ fn sidebar(page: &mut Page) {
         page.put("source-list", "places", &list);
         let class = "w-full px-sidebar pt-1 pb-safe-or-2 shrink-0 flex-row";
         page.view("side-end", class, |page| {
-            // Such a button only has a label. The icon is above it, and lets clicks through.
-            page.view("newlist-box", "relative flex-row", |page| {
-                let props = [
-                    val("label", "New List"),
-                    val("variant", "ghost"),
-                    val("size", "sm"),
-                    val("class", "pl-6 phone:h-control"),
-                ];
-                page.put("button", "do-newlist", &props);
-                let class =
-                    "absolute left-2 top-0 h-control-sm phone:h-control flex-row items-center";
-                let props = [val("class", class), val("pointer-events", "none")];
-                page.put_with("view", "newlist-sign", &props, |page| {
-                    let id = "newlist-icon";
-                    icon(id, "sf:plus fd:list-add", "12", "shrink-0", page);
-                });
-            });
+            let props = [
+                val("label", "New List"),
+                val("icon", "sf:plus fd:list-add"),
+                val("variant", "ghost"),
+                val("size", "sm"),
+                val("class", "phone:h-control"),
+            ];
+            page.put("button", "do-newlist", &props);
         });
     });
 }
@@ -285,7 +278,7 @@ const HEAD: &str = "w-full px-5 pt-4 pb-2 shrink-0 flex-row items-center gap-3";
 const ENTRY: &str = "w-full px-4 pb-2 shrink-0 flex-col gap-1";
 const ENTRY_ALONE: &str = "w-full px-3 pt-2 pb-1 shrink-0 flex-col gap-1";
 
-fn navigation(reminders: Option<&Reminders>) -> [Prop; 9] {
+fn navigation(reminders: Option<&Reminders>) -> [Prop; 10] {
     let is_choosing = reminders.is_none_or(|r| r.is_choosing);
     [
         val("title", reminders.map_or("", title_of_place)),
@@ -298,6 +291,10 @@ fn navigation(reminders: Option<&Reminders>) -> [Prop; 9] {
         val("name", APP),
         val("sidebar-width", "220"),
         flag("collapsible"),
+        val(
+            "route",
+            reminders.map_or_else(|| "/".into(), Reminders::route),
+        ),
     ]
 }
 

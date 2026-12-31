@@ -5,6 +5,7 @@
 //! The settings themselves are in the domain `appearance`. What nobody has chosen there is as the theme says.
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
@@ -13,7 +14,7 @@ use byo_kit::wallpaper::Fit;
 use crate::devices;
 use crate::looks::{self, MADE, Made};
 use crate::mini::{self, Back, Source};
-use crate::parts::{button, card, label, plain_row, select_as_wide};
+use crate::parts::{card, label, plain_row, select_as_wide};
 use crate::settings::Settings;
 use crate::themes::STANDARD;
 
@@ -579,29 +580,27 @@ impl Matching {
                 val("class", "w-full shrink-0 flex-col gap-4 p-dialog"),
                 val("events", "resize"),
             ];
+            let actions = Actions::new()
+                .also("match-ask-customize", "Customize…")
+                .cancel("match-ask-keep", KEEP)
+                .confirm("match-ask-match", MATCH);
+            let dialog = Dialog::new("match-ask-dialog", "", actions);
+            let dialog = dialog.fills().question();
+            let inside = |page: &mut Page| {
+                page.view("match-ask-words", "w-full flex-col gap-2", |page| {
+                    let class = "text-base font-semibold text-fg break-words";
+                    page.text("match-ask-title", &title, class);
+                    let class = "text-sm text-fg-muted break-words";
+                    page.text("match-ask-text", &describe(&different), class);
+                });
+                // There, they would be the same.
+                if devices::on_desktop() {
+                    self.sources = pictures(theme, settings, scene, page);
+                }
+            };
             page.put_with("view", "match-ask-body", &body, |page| {
                 page.put_with("view", "match-ask-column", &column, |page| {
-                    page.view("match-ask-words", "w-full flex-col gap-2", |page| {
-                        let class = "text-base font-semibold text-fg break-words";
-                        page.text("match-ask-title", &title, class);
-                        let class = "text-sm text-fg-muted break-words";
-                        page.text("match-ask-text", &describe(&different), class);
-                    });
-                    // There, they would be the same.
-                    if devices::on_desktop() {
-                        self.sources = pictures(theme, settings, scene, page);
-                    }
-                    let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
-                    page.view("match-ask-buttons", class, |page| {
-                        for (name, label, variant) in [
-                            ("customize", "Customize…", "default"),
-                            ("keep", KEEP, "default"),
-                            ("match", MATCH, "primary"),
-                        ] {
-                            let props = [val("label", label), val("variant", variant)];
-                            page.put("button", &format!("match-ask-{name}"), &props);
-                        }
-                    });
+                    dialog.draw(page, inside);
                 });
             });
         });
@@ -653,8 +652,12 @@ impl Matching {
                 flag("focusable"),
                 flag("autofocus"),
             ];
-            page.put_with("view", "match-body", &body, |page| {
-                page.text("match-title", &title, byo_kit::page::SHEET_TITLE);
+            let actions = Actions::new()
+                .extra("match-all", "Match All")
+                .confirm("match-done", "Done")
+                .all_with(&val("size", "sm"));
+            let dialog = Dialog::new("match-dialog", &title, actions).fills();
+            let inside = |page: &mut Page| {
                 let class = "w-full flex-1 min-h-0";
                 let space = [val("class", class), val("events", "resize")];
                 page.put_with("view", "match-room", &space, |page| {
@@ -668,12 +671,9 @@ impl Matching {
                         });
                     });
                 });
-                let class = "w-full shrink-0 flex flex-row items-center gap-buttons";
-                page.view("match-buttons", class, |page| {
-                    button("match-all", "Match All", "default", page);
-                    page.view("match-space", "flex-1", |_| ());
-                    button("match-done", "Done", "primary", page);
-                });
+            };
+            page.put_with("view", "match-body", &body, |page| {
+                dialog.draw(page, inside);
             });
         });
     }

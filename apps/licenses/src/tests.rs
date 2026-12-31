@@ -1,7 +1,7 @@
+use crate::data::{Group, Item, Program};
+use crate::holders;
 use byo::parser::parse;
 use byo_kit::out::test_out;
-use byo_licenses::data::{Group, Item, Program};
-use byo_licenses::holders;
 
 use super::*;
 

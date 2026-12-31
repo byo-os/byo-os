@@ -121,6 +121,7 @@ fn navigation(app: Option<&App>) -> Vec<Prop> {
     let title = app.filter(|_| is_ready);
     let title = title.map(|a| a.pages.title(a.pages.place()));
     let mut props = vec![
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val("title", title.unwrap_or_else(|| "Devices".to_owned())),
         val("sidebar-title", "Devices"),
@@ -241,6 +242,12 @@ fn rows(pages: &Pages) -> Vec<Row> {
 }
 
 /// What is chosen with a line of the sidebar
+/// Whether it is in the list
+pub fn has(pages: &Pages, place: &Place) -> bool {
+    let rows = rows(pages);
+    rows.iter().any(|row| row.place.as_ref() == Some(place))
+}
+
 pub fn place_at(pages: &Pages, at: usize) -> Option<Place> {
     rows(pages).into_iter().nth(at)?.place
 }

@@ -1,0 +1,20 @@
+id = "org.byo.Podcasts"
+program = "byo-podcasts"
+name = "Podcasts"
+generic-name = "Podcasts and Audiobooks"
+comment = "Listen to podcasts and audiobooks"
+keywords = ["podcast", "episode", "audiobook", "book", "listen", "audio", "radio", "show"]
+categories = ["AudioVideo", "Audio"]
+icon = "org.byo.Podcasts"
+accent = "#a855f7"
+arguments = "%U"
+types = ["audio/x-m4b"]
+schemes = ["podcast", "itpc"]
+
+services = ["files", "media", "preview", "share"]
+needs = ["web"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

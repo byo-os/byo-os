@@ -1,8 +1,9 @@
 //! What is asked in a sheet, such as for the new value of a key.
 
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
-use byo_kit::page::{BUTTONS, Page, Part, flag_if, middle};
+use byo_kit::page::{Page, Part, flag_if};
 use toml_edit::Value;
 
 use crate::domain::{Path, show_path};
@@ -185,9 +186,6 @@ impl Sheet {
     pub fn rows(&self, domains: &Domains) -> Vec<Part> {
         let is_there = self.is_there(domains);
         let (title, text, ok) = self.words(is_there);
-        let head = Part::new("text", "sheet-title", |id, page| {
-            page.text(id, &title, byo_kit::page::SHEET_TITLE);
-        });
         let mut all = Vec::new();
         if !text.is_empty() {
             all.push(Part::new("text", "sheet-text", |id, page| {
@@ -219,24 +217,12 @@ impl Sheet {
                 page.text(id, mistake, "text-xs text-danger");
             }));
         }
-        let cancel = ("cancel", "Cancel", "default");
-        let buttons = match self.adds(domains) {
-            true => vec![("ok", ok, "danger"), cancel, ("add", "Add", "primary")],
-            false => vec![cancel, ("ok", ok, "primary")],
+        let actions = Actions::new().cancel("do-cancel", "Cancel");
+        let actions = match self.adds(domains) {
+            true => actions.danger("do-ok", ok).confirm("do-add", "Add"),
+            false => actions.confirm("do-ok", ok),
         };
-        let foot = Part::new("view", "sheet-foot", |id, page| {
-            page.view(id, BUTTONS, |page| {
-                for (name, label, variant) in &buttons {
-                    let props = [val("label", *label), val("variant", *variant)];
-                    page.put("button", &format!("do-{name}"), &props);
-                    // Nobody should hit it instead of another one.
-                    if *variant == "danger" {
-                        page.view("sheet-space", "flex-1", |_| ());
-                    }
-                }
-            });
-        });
-        vec![head, middle("sheet-middle", all), foot]
+        vec![Dialog::new("sheet-dialog", &title, actions).part(all)]
     }
 
     /// The title, a text below it, and what the button says

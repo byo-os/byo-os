@@ -1,0 +1,23 @@
+id = "org.byo.Viewer"
+program = "byo-viewer"
+name = "Viewer"
+generic-name = "Image and Document Viewer"
+comment = "View images and PDF files"
+keywords = ["image", "picture", "photo", "pdf", "preview", "document"]
+categories = ["Graphics", "Viewer"]
+icon = "org.byo.Viewer"
+arguments = "%F"
+types = [
+  "image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp", "image/tiff", "image/svg+xml",
+  "image/svg+xml-compressed", "image/x-icon", "image/vnd.microsoft.icon", "image/avif", "image/heif", "image/heic",
+  "image/jxl", "image/x-exr", "image/x-tga", "image/x-portable-pixmap", "image/x-portable-anymap",
+  "image/vnd.adobe.photoshop", "application/pdf",
+]
+
+services = ["files", "pickers", "preview", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

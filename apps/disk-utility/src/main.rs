@@ -25,7 +25,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
-use byo_kit::{context, uri};
+use byo_kit::{context, routes, uri};
 
 use crate::guard::What;
 use crate::model::{Abilities, Disk, Format, Lock, Part, Place, Scheme, Volume};
@@ -337,6 +337,45 @@ impl App {
             _ => return,
         };
         self.choose(chosen);
+    }
+
+    /// Until someone has chosen a disk, it is where the app begins.
+    fn route(&self) -> String {
+        let chosen = self.chosen.iter().filter(|_| self.is_looking);
+        routes::of(chosen.flat_map(|c| {
+            let disk = ["disks", c.disk.as_str()];
+            disk.into_iter().chain(c.volume.as_deref())
+        }))
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let (id, volume) = match parts.as_slice() {
+            [] => {
+                self.is_looking = false;
+                self.draw();
+                return true;
+            }
+            ["disks", id] => (*id, None),
+            ["disks", id, volume] => (*id, Some(*volume)),
+            _ => return false,
+        };
+        let Some(disk) = self.disks.iter().find(|d| d.id == id) else {
+            return false;
+        };
+        if volume.is_some_and(|volume| disk.volumes.iter().all(|v| v.id != volume)) {
+            return false;
+        }
+        self.choose(Chosen {
+            disk: id.to_owned(),
+            volume: volume.map(str::to_owned),
+        });
+        // Planned changes can keep it where it is.
+        self.chosen.as_ref().is_some_and(|c| c.disk == id)
     }
 
     fn choose(&mut self, chosen: Chosen) {
@@ -1072,6 +1111,9 @@ impl App {
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
+            }
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
             }
             ("split", "back") => return self.act("back", seat),
             ("list", "select") => {

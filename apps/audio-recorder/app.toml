@@ -1,0 +1,23 @@
+id = "org.byo.AudioRecorder"
+program = "byo-audio-recorder"
+name = "Audio Recorder"
+generic-name = "Voice and Sound Recorder"
+comment = "Record with a microphone, and play and trim your recordings"
+keywords = ["voice", "memo", "microphone", "record", "recording", "sound", "audio", "dictaphone", "wav"]
+categories = ["AudioVideo", "Audio", "Recorder"]
+icon = "org.byo.AudioRecorder"
+accent = "#dc2626"
+
+services = ["files", "media", "share"]
+needs = ["own-files", "microphone"]
+reasons = { microphone = "To record sound" }
+
+[[action]]
+name = "record"
+label = "New Recording"
+arguments = "--record"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

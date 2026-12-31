@@ -7,7 +7,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 
 use crate::model::{Group, Line, SECTIONS, Shown, place_of};
 use crate::{APP, App};
@@ -106,7 +106,7 @@ pub fn window(page: &mut Page) {
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "sections", &list);
             };
-            split::split(page, APP, SIDE as u32, side, |page| {
+            split::split_at(page, APP, SIDE as u32, Route::At("/"), side, |page| {
                 let props = [
                     val("class", "@container w-full flex-1 min-h-0 flex-col"),
                     val("events", "resize"),
@@ -164,6 +164,7 @@ pub fn all(
     };
     let panes = Panes::of(has_side, has_stage);
     split::show(page, panes);
+    split::go(page, &app.route());
     // While it slides away, it stays as it was.
     if panes != Panes::Sidebar {
         let new = split::with_toggle(bar(app, shown, has_side), panes);

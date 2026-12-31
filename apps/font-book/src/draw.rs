@@ -6,7 +6,7 @@ use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
@@ -125,8 +125,10 @@ pub fn window(page: &mut Page) {
                 let kinds = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "kinds", &kinds);
             };
-            split::split(page, APP, 196, side, |page| {
+            split::split_at(page, APP, 196, Route::At("/"), side, |page| {
                 let pages = [
+                    // The other one has the route.
+                    flag("private"),
                     val("sidebar-width", "260"),
                     val("resizable", "false"),
                     val("class", "w-full flex-1 min-h-0"),
@@ -223,6 +225,7 @@ pub fn all(book: &mut Book, page: &mut Page) {
 
     let panes = Panes::of(has_side, true);
     split::show(page, panes);
+    split::go(page, &book.route());
     page.patch("app-window", "w", &[titles::path(book.file())]);
     // The kinds of fonts aren't a step of their own.
     split::allow_back(page, false);

@@ -23,6 +23,7 @@ use byo_kit::objects::Object;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use byo_network_firewall::KIND;
 use byo_orchestrator::firewall::Firewall;
 use byo_orchestrator::journal::{Entries, Entry};
@@ -587,12 +588,8 @@ impl App {
         self.close_sheet();
         let form = Form::new(at, own, &mut self.next);
         let focus = form.fields.focus("rule");
+        let title = form.title();
         self.form = Some(form);
-        let title = if at.is_some() {
-            "Edit Rule"
-        } else {
-            "New Rule"
-        };
         self.page(|page| fields::window(title, page));
         self.draw();
         self.page(|page| page.focus(&focus, ""));
@@ -660,6 +657,47 @@ impl App {
     }
 
     // What someone does
+
+    fn route(&self) -> String {
+        match &self.place {
+            Place::Activity => routes::of(["activity"]),
+            Place::Test => routes::of(["test"]),
+            Place::Program(key) => routes::of(["programs", key]),
+            Place::Profile(name) => routes::of(["profiles", name]),
+            Place::Incoming => routes::of(["network", "incoming"]),
+            Place::Connections => routes::of(["network", "connections"]),
+            Place::AppRules => routes::of(["network", "apps"]),
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let has_apps = self.network.apps().is_some();
+        let has_profile = |name: &str| {
+            let mut all = self.report.iter().flat_map(|r| &r.profile);
+            all.any(|p| p.name == name)
+        };
+        let place = match parts.as_slice() {
+            [] | ["activity"] => Place::Activity,
+            ["test"] => Place::Test,
+            ["programs", key] if self.programs.iter().any(|p| p.key == *key) => {
+                Place::Program((*key).to_owned())
+            }
+            ["profiles", name] if has_profile(name) => Place::Profile((*name).to_owned()),
+            ["network", "incoming"] => Place::Incoming,
+            ["network", "connections"] if has_apps => Place::Connections,
+            ["network", "apps"] if has_apps => Place::AppRules,
+            _ => return false,
+        };
+        self.go(place);
+        self.is_in_content = !parts.is_empty();
+        self.refresh();
+        true
+    }
 
     fn go(&mut self, place: Place) {
         if self.place != place {
@@ -839,6 +877,9 @@ impl App {
                 }
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

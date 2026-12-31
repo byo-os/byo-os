@@ -4,12 +4,13 @@ use std::path::Path;
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{BUTTONS, Page, Part, cut, flag_if, middle};
-use byo_kit::split::{self, Panes};
+use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use super::{APP, App, Ask, Kind, Row, Running, Sheet};
@@ -86,7 +87,7 @@ pub fn window(page: &mut Page) {
                     page.put("source-list", "list", &list);
                 });
             };
-            split::split(page, APP, 240, side, |page| {
+            split::split_at(page, APP, 240, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -114,6 +115,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_page = app.is_looking || app.is_empty();
     let panes = Panes::of(!is_narrow || !has_page, !is_narrow || has_page);
     split::show(page, panes);
+    split::go(page, &app.route());
     let path = app.volume().and_then(|v| v.mounts.first());
     let path = titles::path(path.map(Path::new));
     patch(app, "app-window", "w", vec![path], page);
@@ -722,17 +724,10 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
         Kind::Erase { .. } => "Continue",
         Kind::Add { .. } => "Add",
     };
-    let buttons = Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, BUTTONS, |page| {
-            button("sheet-cancel", "Cancel", "default", true, page);
-            button("sheet-yes", yes, "primary", true, page);
-        });
-    });
-    vec![
-        text("sheet-title", &title, byo_kit::page::SHEET_TITLE),
-        middle("sheet-middle", all),
-        buttons,
-    ]
+    let actions = Actions::new()
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-yes", yes);
+    vec![Dialog::new("sheet-dialog", &title, actions).part(all)]
 }
 
 /// Ask something. `problem` is what was wrong with the last answer.

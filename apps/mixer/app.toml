@@ -1,0 +1,24 @@
+id = "org.byo.Mixer"
+program = "byo-mixer"
+name = "Audio Mixer"
+generic-name = "Volume Control"
+comment = "Volume, input and output for each app"
+keywords = [
+  "sound", "audio", "volume", "mixer", "mute", "output", "input", "loudspeaker", "microphone", "headphones", "patchbay",
+  "pipewire",
+]
+categories = ["AudioVideo", "Audio", "Mixer"]
+icon = "org.byo.Mixer"
+
+services = ["hardware"]
+needs = ["hardware"]
+
+[[action]]
+name = "switchboard"
+label = "Switchboard"
+arguments = "--switchboard"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

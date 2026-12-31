@@ -1,0 +1,17 @@
+id = "org.byo.Help"
+program = "byo-help"
+name = "Help"
+generic-name = "Help and Manuals"
+comment = "Learn how to use this computer and its apps, and read manual pages"
+keywords = [
+  "help", "manual", "man", "guide", "documentation", "how to", "support", "learn", "handbook", "instructions", "tips",
+]
+categories = ["System", "Utility"]
+icon = "org.byo.Help"
+arguments = "%u"
+types = ["application/x-troff-man", "application/x-troff-man-compressed"]
+schemes = ["help", "man"]
+
+services = []
+needs = []
+data = ["help"]

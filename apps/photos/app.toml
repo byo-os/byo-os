@@ -1,0 +1,17 @@
+id = "org.byo.Photos"
+program = "byo-photos"
+name = "Photos"
+generic-name = "Photo Library"
+comment = "Your photos and videos by date, album and place"
+keywords = ["photo", "picture", "image", "gallery", "album", "camera", "import", "slideshow", "video"]
+categories = ["Graphics", "Photography"]
+icon = "org.byo.Photos"
+accent = "#c0409f"
+
+services = ["files", "media", "preview", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

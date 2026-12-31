@@ -28,7 +28,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::task::Task;
-use byo_kit::{context, folders, share, uri};
+use byo_kit::{context, folders, routes, share, uri};
 
 use crate::engine::{Place, Said, Wish};
 use crate::model::{Details, Filter, State, Torrent};
@@ -333,6 +333,28 @@ impl App {
             self.filter.fits(t) && words.iter().all(|w| name.contains(w))
         };
         self.torrents.iter().filter(is_it).collect()
+    }
+
+    fn route(&self) -> String {
+        let parts = self.chosen.iter().flat_map(|hash| ["torrents", hash]);
+        routes::of(parts)
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str) -> bool {
+        let Some(parts) = routes::parts(route) else {
+            return false;
+        };
+        let parts: Vec<_> = parts.iter().map(String::as_str).collect();
+        let hash = match parts.as_slice() {
+            [] => None,
+            ["torrents", hash] if self.torrents.iter().any(|t| t.hash == *hash) => {
+                Some((*hash).to_owned())
+            }
+            _ => return false,
+        };
+        self.choose(hash);
+        true
     }
 
     fn choose(&mut self, hash: Option<String>) {
@@ -889,6 +911,9 @@ impl App {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default());
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

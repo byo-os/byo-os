@@ -22,6 +22,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::routes;
 use toml_edit::{Datetime, Value};
 
 use domain::{Domain, Edit, Path, is_name, mistake, read_path, show_path};
@@ -540,6 +541,44 @@ impl App {
     // What is shown
 
     /// Show another folder.
+    /// The folder that is shown, or the key in it that is selected. It never has a value in it.
+    fn route(&self) -> String {
+        let place = match &self.selected {
+            Some(key @ Place::Key(..)) if !self.folders().has(key) => key,
+            _ => &self.place,
+        };
+        match place {
+            Place::Root => "/".to_owned(),
+            Place::Group(name) => routes::of(["groups", name]),
+            Place::Domain(name) => routes::of(["domains", name]),
+            Place::Key(domain, path) => {
+                let path = path.iter().map(String::as_str);
+                routes::of(["domains", domain].into_iter().chain(path))
+            }
+        }
+    }
+
+    /// Go to a route that anyone can have written. Returns whether there is such a place.
+    fn go_to(&mut self, route: &str, seat: &str) -> bool {
+        let parts = routes::parts(route).unwrap_or_default();
+        let place = match parts.as_slice() {
+            [] if route.starts_with('/') => Place::Root,
+            [kind, name] if kind == "groups" => Place::Group(name.clone()),
+            [kind, name, path @ ..] if kind == "domains" && self.domains.contains_key(name) => {
+                match path.is_empty() {
+                    true => Place::Domain(name.clone()),
+                    false => Place::Key(name.clone(), path.to_vec()),
+                }
+            }
+            _ => return false,
+        };
+        if matches!(place, Place::Group(_)) && !self.folders().has(&place) {
+            return false;
+        }
+        self.visit(place, true, seat);
+        true
+    }
+
     fn go(&mut self, place: Place) {
         if let Some(name) = place.domain() {
             let domain = self.domains.entry(name.to_owned());
@@ -1196,6 +1235,9 @@ impl App {
                 }
             }
             ("body", "keydown") => return self.key(props, seat),
+            ("split", "navigate") => {
+                return self.go_to(get(props, "route").unwrap_or_default(), seat);
+            }
             ("split", "back") => return self.act("back", seat),
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);

@@ -1,0 +1,33 @@
+id = "org.byo.Editor"
+program = "byo-editor"
+name = "Text Editor"
+generic-name = "Text Editor"
+comment = "Edit text files and rich text documents"
+keywords = ["text", "edit", "write", "document", "rtf", "note", "code"]
+categories = ["Utility", "TextEditor"]
+icon = "accessories-text-editor"
+arguments = "%F"
+types = [
+  "text/plain", "text/markdown", "text/rtf", "application/rtf", "text/css", "text/csv", "text/javascript",
+  "text/x-python", "text/rust", "text/x-csrc", "text/x-chdr", "text/x-c++src", "text/x-c++hdr", "text/x-go",
+  "text/x-java", "text/x-makefile", "text/x-log", "text/x-readme", "application/json", "application/xml",
+  "application/toml", "application/yaml", "application/x-shellscript", "application/x-desktop",
+]
+shares = ["text/*", "application/json", "application/rtf"]
+
+services = ["files", "fonts", "share"]
+needs = ["own-files"]
+
+[[action]]
+name = "new"
+label = "New Text Document"
+
+[[action]]
+name = "rich"
+label = "New Rich Text Document"
+arguments = "--rich"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

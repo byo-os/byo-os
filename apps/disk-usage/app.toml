@@ -1,0 +1,31 @@
+id = "org.byo.DiskUsage"
+program = "byo-disk-usage"
+name = "Disk Usage"
+generic-name = "Disk Space Analyzer"
+comment = "See which files and folders take up space"
+keywords = [
+  "disk", "usage", "space", "storage", "size", "full", "free", "clean", "large", "files", "folders", "treemap",
+  "analyzer", "windirstat", "baobab", "grandperspective",
+]
+categories = ["System", "Utility", "Filesystem"]
+icon = "org.byo.DiskUsage"
+arguments = "%f"
+types = ["inode/directory"]
+
+services = ["files", "preview"]
+needs = ["system-files"]
+
+[[action]]
+name = "scan"
+label = "New Scan"
+arguments = "--scan"
+
+[[action]]
+name = "home"
+label = "Scan Home Folder"
+arguments = "--home"
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

@@ -3,11 +3,12 @@
 use std::collections::{BTreeSet, HashMap};
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::out::{Image, flag, val};
-use byo_kit::page::{Page, Part, Parts, flag_if, middle};
+use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use crate::agents::{Agent, Entry};
@@ -211,7 +212,7 @@ pub fn window(page: &mut Page) {
                 ];
                 page.put("list-view", "list", &list);
             };
-            split::split(page, APP, 270, side, |page| {
+            split::split_at(page, APP, 270, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
@@ -247,6 +248,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let is_narrow = app.is_narrow();
     let panes = Panes::of(!is_narrow || !has_one, !is_narrow || has_one);
     split::show(page, panes);
+    split::go(page, &app.route());
 
     let side = side(app);
     app.view.side.update("side-top", side, page);
@@ -767,8 +769,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         });
         app.view.has_sheet = Some(("app-window", "sheet"));
     }
-    let mut parts = vec![text("sheet-title", title, byo_kit::page::SHEET_TITLE)];
-    parts.extend(match sheet {
+    let (content, actions) = match sheet {
         Sheet::New {
             agent,
             first,
@@ -790,33 +791,26 @@ fn sheet(app: &mut App, page: &mut Page) {
         } => registry_sheet(found.as_ref(), query, chosen.as_ref()),
         Sheet::Agents => agents_sheet(app),
         Sheet::Address(address) => address_sheet(address),
-    });
+    };
+    let dialog = Dialog::new("sheet-dialog", title, actions);
+    // These have a list or so that scrolls.
+    let dialog = match sheet {
+        Sheet::Terminal { .. } | Sheet::Registry { .. } => dialog.fills(),
+        Sheet::Agents | Sheet::Address(_) => dialog.fills(),
+        _ => dialog,
+    };
+    let parts = vec![dialog.part(content)];
     app.view.sheet.update("sheet-body", parts, page);
     if is_first {
         page.focus(focus, "");
     }
 }
 
-fn buttons(all: &[(&str, &str, &str)]) -> Part {
-    Part::new("view", "sheet-buttons", |id, page| {
-        page.view(
-            id,
-            "w-full shrink-0 flex-row justify-end gap-buttons",
-            |page| {
-                for (name, label, variant) in all {
-                    // One without a variant can't be pressed yet.
-                    let look = if variant.is_empty() {
-                        "primary"
-                    } else {
-                        variant
-                    };
-                    let mut props = vec![val("label", *label), val("variant", look)];
-                    flag_if(&mut props, "disabled", variant.is_empty());
-                    page.put("button", &format!("sheet-{name}"), &props);
-                }
-            },
-        );
-    })
+/// What is in a sheet, and its buttons
+type Inside = (Vec<Part>, Actions);
+
+fn cancel() -> Actions {
+    Actions::new().cancel("sheet-no", "Cancel")
 }
 
 fn space() -> Part {
@@ -829,7 +823,7 @@ fn error_text(error: &str) -> Option<Part> {
     (!error.is_empty()).then(|| text("sheet-error", error, ERROR))
 }
 
-fn new_sheet(app: &App, agent: &str, folder: &str, error: &str, has_info: bool) -> Vec<Part> {
+fn new_sheet(app: &App, agent: &str, folder: &str, error: &str, has_info: bool) -> Inside {
     let line = |(i, agent): (usize, &Agent)| format!("{i}={}", agent.name.replace('\n', " "));
     let options: Vec<_> = app.agents.iter().enumerate().map(line).collect();
     let at = app.agents.iter().position(|a| a.id == agent);
@@ -890,16 +884,15 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str, has_info: bool) 
             }
         }
     }
-    let yes = if way.is_some() { "primary" } else { "" };
-    let buttons = buttons(&[
-        ("add", "Add Agent…", "ghost"),
-        ("no", "Cancel", "default"),
-        ("yes", "Start", yes),
-    ]);
-    vec![middle("sheet-middle", all), buttons]
+    let actions = cancel()
+        .also("sheet-add", "Add Agent…")
+        .variant("ghost")
+        .confirm("sheet-yes", "Start")
+        .disabled_if(way.is_none());
+    (all, actions)
 }
 
-fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<Part> {
+fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Inside {
     let mut all = Vec::new();
     let link = app.links.get(&number);
     let name = link.map_or("The agent", |l| app.agent_name(&l.agent));
@@ -938,8 +931,7 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
         }));
     }
     all.extend(error_text(error));
-    let buttons = buttons(&[("no", "Cancel", "default")]);
-    vec![middle("sheet-middle", all), buttons]
+    (all, cancel())
 }
 
 fn way_to_sign_in(i: usize, method: &crate::news::Method, page: &mut Page) {
@@ -967,7 +959,7 @@ fn way_to_sign_in(i: usize, method: &crate::news::Method, page: &mut Page) {
     );
 }
 
-fn terminal_sheet(command: &str) -> Vec<Part> {
+fn terminal_sheet(command: &str) -> Inside {
     let term = Part::new("view", "term-login", |id, page| {
         let props = [
             val(
@@ -988,11 +980,7 @@ fn terminal_sheet(command: &str) -> Vec<Part> {
             page.put("tty", "tty-login", &props);
         });
     });
-    vec![
-        text("sheet-command", command, MONO),
-        term,
-        buttons(&[("no", "Cancel", "default")]),
-    ]
+    (vec![text("sheet-command", command, MONO), term], cancel())
 }
 
 fn field(id: &'static str, hint: &str, more: &[Prop]) -> Part {
@@ -1008,7 +996,7 @@ fn field(id: &'static str, hint: &str, more: &[Prop]) -> Part {
     })
 }
 
-fn add_sheet(error: &str) -> Vec<Part> {
+fn add_sheet(error: &str) -> Inside {
     let note = "Add any program that supports the Agent Client Protocol over stdin and stdout. Its \
                 website should list the command.";
     let several = [flag("multiline"), val("rows", "3")];
@@ -1023,12 +1011,11 @@ fn add_sheet(error: &str) -> Vec<Part> {
         ),
     ];
     all.extend(error_text(error));
-    let buttons = buttons(&[
-        ("registry", "From Registry…", "ghost"),
-        ("no", "Cancel", "default"),
-        ("yes", "Add", "primary"),
-    ]);
-    vec![middle("sheet-middle", all), buttons]
+    let actions = cancel()
+        .also("sheet-registry", "From Registry…")
+        .variant("ghost")
+        .confirm("sheet-yes", "Add");
+    (all, actions)
 }
 
 /// Those that fit to what someone looks for
@@ -1044,11 +1031,11 @@ fn registry_sheet(
     found: Option<&Result<Vec<Entry>, String>>,
     query: &str,
     chosen: Option<&String>,
-) -> Vec<Part> {
+) -> Inside {
     let note = "Agents from the Agent Client Protocol registry. They’re made by third parties, and \
                 nobody at BYO/OS has reviewed them. They’re downloaded when you start them.";
     let mut all = vec![text("sheet-note", note, NOTE)];
-    let mut yes = "";
+    let mut has_chosen = false;
     match found {
         None => {
             all.push(text("reg-wait", "Loading list…", NOTE));
@@ -1067,7 +1054,7 @@ fn registry_sheet(
             let at = shown.iter().position(|e| Some(&e.agent.id) == chosen);
             all.push(registry_list(&shown, at));
             if let Some(entry) = at.map(|at| shown[at]) {
-                yes = "primary";
+                has_chosen = true;
                 let variables = entry.agent.variables.iter();
                 let variables = variables.map(|(name, value)| format!("{name}={value}\n"));
                 let command = Agent::command(&entry.agent.ways[0]);
@@ -1076,8 +1063,10 @@ fn registry_sheet(
             }
         }
     }
-    all.push(buttons(&[("no", "Cancel", "default"), ("yes", "Add", yes)]));
-    all
+    let actions = cancel()
+        .confirm("sheet-yes", "Add")
+        .disabled_if(!has_chosen);
+    (all, actions)
 }
 
 fn registry_list(shown: &[&Entry], at: Option<usize>) -> Part {
@@ -1111,7 +1100,7 @@ fn registry_list(shown: &[&Entry], at: Option<usize>) -> Part {
 /// What scrolls in a sheet goes over the padding of that, so that its bar is at the edge.
 const SCROLLED: &str = "flex-1 min-h-0 -mx-dialog";
 
-fn agents_sheet(app: &App) -> Vec<Part> {
+fn agents_sheet(app: &App) -> Inside {
     let list = Part::new("scroll-view", "agents-scroll", |_, page| {
         page.scroll_fit("agents", SCROLLED, "flex-col gap-3 px-dialog", |page| {
             for (i, agent) in app.agents.iter().enumerate() {
@@ -1121,14 +1110,12 @@ fn agents_sheet(app: &App) -> Vec<Part> {
             }
         });
     });
-    vec![
-        list,
-        buttons(&[
-            ("registry", "From Registry…", "ghost"),
-            ("add", "Add…", "default"),
-            ("no", "Done", "primary"),
-        ]),
-    ]
+    let actions = Actions::new()
+        .also("sheet-registry", "From Registry…")
+        .variant("ghost")
+        .also("sheet-add", "Add…")
+        .confirm("sheet-no", "Done");
+    (vec![list], actions)
 }
 
 fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
@@ -1159,7 +1146,7 @@ fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
     }
 }
 
-fn address_sheet(address: &str) -> Vec<Part> {
+fn address_sheet(address: &str) -> Inside {
     let can_open = crate::is_website(address);
     let note = match can_open {
         true => "This link was written by the agent. It leads to:",
@@ -1171,16 +1158,11 @@ fn address_sheet(address: &str) -> Vec<Part> {
             page.put("text", "address-text", &props);
         });
     });
-    let yes = if can_open { "primary" } else { "" };
-    vec![
-        text("sheet-note", note, NOTE),
-        all,
-        buttons(&[
-            ("copy", "Copy", "default"),
-            ("no", "Cancel", "default"),
-            ("yes", "Open", yes),
-        ]),
-    ]
+    let actions = cancel()
+        .also("sheet-copy", "Copy")
+        .confirm("sheet-yes", "Open")
+        .disabled_if(!can_open);
+    (vec![text("sheet-note", note, NOTE), all], actions)
 }
 
 #[cfg(test)]

@@ -1,0 +1,12 @@
+id = "org.byo.CharacterMap"
+program = "byo-character-map"
+name = "Character Map"
+generic-name = "Characters and Emoji"
+comment = "Find and copy emoji, symbols and letters"
+keywords = ["emoji", "symbol", "unicode", "character", "letter", "arrow", "accent", "font", "smiley"]
+categories = ["Utility"]
+icon = "org.byo.CharacterMap"
+arguments = "%u"
+
+services = ["characters", "share"]
+needs = []

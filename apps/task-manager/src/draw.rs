@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::device;
+use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Sheet, flag_if};
 
@@ -553,10 +554,8 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
             }
         });
     };
-    Sheet::new(APP, &details.name, 520).draw(page, content, |page| {
-        let props = [val("label", "Done"), val("variant", "primary")];
-        page.put("button", "sheet-done", &props);
-    });
+    let actions = Actions::new().confirm("sheet-done", "Done");
+    Sheet::new(APP, &details.name, 520).draw(page, content, actions);
 }
 
 /// What the right button shows

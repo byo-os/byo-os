@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::component::Way;
 use byo_kit::dates;
+use byo_kit::dialog::Actions;
 use byo_kit::empty::Empty;
 use byo_kit::formats::{self, bytes, count};
 use byo_kit::menus::{self, Items};
@@ -158,7 +159,7 @@ pub fn window(page: &mut Page) {
 
 const INSIDE: &str = "flex-col items-center px-5 pt-5 pb-safe-offset-5";
 
-fn navigation(app: Option<&App>) -> [Prop; 8] {
+fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     let title = app.map(|a| match a.shown() {
         Shown::Place(id) => a.with_id(&id).map_or(String::new(), |p| p.name.clone()),
@@ -167,6 +168,7 @@ fn navigation(app: Option<&App>) -> [Prop; 8] {
         Shown::Offers => "Backups From Others".to_owned(),
     });
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val("title", title.unwrap_or_else(|| "Backups".to_owned())),
         val("sidebar-title", "Backups"),
@@ -924,7 +926,7 @@ fn sheet(
     title: &str,
     page: &mut Page,
     content: impl FnOnce(&mut Page),
-    buttons: impl FnOnce(&mut Page),
+    actions: Actions,
 ) {
     let sheet = Sheet {
         id,
@@ -932,7 +934,7 @@ fn sheet(
         only_people: true,
         ..Sheet::new(APP, title, 440)
     };
-    sheet.draw(page, content, buttons);
+    sheet.draw(page, content, actions);
 }
 
 /// Before the first backup to another device
@@ -951,10 +953,9 @@ pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
                 }
             });
         },
-        |page| {
-            button("do-end-setup", "Cancel", "", "", page);
-            button("do-finish-setup", "Back Up", "primary", "", page);
-        },
+        Actions::new()
+            .cancel("do-end-setup", "Cancel")
+            .confirm("do-finish-setup", "Back Up"),
     );
 }
 
@@ -997,11 +998,11 @@ pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
         let class = "text-sm font-mono text-fg text-center break-words w-full shrink-0";
         page.text("kit-password", password, class);
     };
-    sheet("kit-sheet", "Backup Key", page, content, |page| {
-        button("do-print-kit", "Print…", "", "", page);
-        button("do-save-kit", "Save…", "", "", page);
-        button("do-end-kit", "Done", "primary", "", page);
-    });
+    let actions = Actions::new()
+        .also("do-print-kit", "Print…")
+        .also("do-save-kit", "Save…")
+        .confirm("do-end-kit", "Done");
+    sheet("kit-sheet", "Backup Key", page, content, actions);
 }
 
 /// Offering storage: for whom, how much, and where
@@ -1036,10 +1037,10 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
         // Nothing is in it until something went wrong, so it has no gap of its own.
         page.view("offer-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
     };
-    sheet("offer-sheet", "Offer Storage", page, content, |page| {
-        button("do-end-offer", "Cancel", "", "", page);
-        button("do-make-offer", "Offer", "primary", "", page);
-    });
+    let actions = Actions::new()
+        .cancel("do-end-offer", "Cancel")
+        .confirm("do-make-offer", "Offer");
+    sheet("offer-sheet", "Offer Storage", page, content, actions);
 }
 
 /// Why it didn't work, below the form

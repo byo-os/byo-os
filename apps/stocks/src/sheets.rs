@@ -4,6 +4,7 @@
 //! source by itself. The answer is only for the computer that was named in the question.
 
 use byo_kit::consent::{self, Question};
+use byo_kit::dialog::Actions;
 use byo_kit::out::val;
 use byo_kit::page::{self, Page};
 
@@ -129,17 +130,13 @@ fn draw_key(page: &mut Page, has_one: bool, note: &str) {
         }
         page.text("ask-where", KEY_NOTE, "text-xs text-fg-muted w-full");
     };
-    sheet.draw(page, content, |page| {
-        if has_one {
-            page.put("button", REMOVE, &[val("label", "Remove Key")]);
-        }
-        let get = [val("label", "Get Free Key"), val("variant", "ghost")];
-        page.put("button", GET, &get);
-        page.view("ask-between", "flex-1", |_| ());
-        page.put("button", NO, &[val("label", "Cancel")]);
-        let save = [val("label", "Save"), val("variant", "primary")];
-        page.put("button", YES, &save);
-    });
+    let actions = Actions::new()
+        .when(has_one, |all| all.extra(REMOVE, "Remove Key"))
+        .extra(GET, "Get Free Key")
+        .variant("ghost")
+        .cancel(NO, "Cancel")
+        .confirm(YES, "Save");
+    sheet.draw(page, content, actions);
 }
 
 #[cfg(test)]

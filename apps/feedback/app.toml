@@ -1,0 +1,13 @@
+id = "org.byo.Feedback"
+program = "byo-feedback"
+name = "Feedback Assistant"
+generic-name = "Problem Reports"
+comment = "Report a problem or suggest an improvement"
+keywords = ["feedback", "bug", "crash", "report", "issue", "problem", "suggestion"]
+categories = ["System"]
+icon = "org.byo.Feedback"
+arguments = "%u"
+schemes = ["byo-feedback"]
+
+services = ["files", "preview"]
+needs = []

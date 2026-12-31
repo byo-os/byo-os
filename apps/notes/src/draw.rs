@@ -172,7 +172,8 @@ fn sidebar(page: &mut Page) {
             page.put("source-list", "folders", &list);
         });
     };
-    split::split_below(page, APP, 200, folders, |page| {
+    // The other one has the route.
+    split::split_below_at(page, APP, 200, split::Route::Private, folders, |page| {
         let notes = [
             val("class", "w-full h-full flex-col"),
             val("events", "pointerdown"),
@@ -215,7 +216,7 @@ fn lists(notes: &Notes) -> [Prop; 5] {
     ]
 }
 
-fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
+fn navigation(notes: Option<&Notes>) -> [Prop; 7] {
     let shows_note = notes.is_some_and(|n| n.step == Step::Note);
     let is_stepping = notes.is_some_and(Notes::is_stepping);
     [
@@ -228,6 +229,7 @@ fn navigation(notes: Option<&Notes>) -> [Prop; 6] {
         ),
         val("sidebar-width", if is_stepping { "280" } else { "480" }),
         val("min-sidebar-width", if is_stepping { "220" } else { "400" }),
+        val("route", notes.map_or_else(|| "/".into(), Notes::route)),
     ]
 }
 
@@ -261,9 +263,9 @@ impl Drawn {
         let doing = path.map(|path| {
             let mut doing = activity::document(path);
             // Where the folder with all notes is can be different, but not what is in it.
-            if let Ok(inside) = path.strip_prefix(notes.store.root()) {
+            if let Some(route) = notes.route_of(path) {
                 doing.push(val("type", super::NOTE));
-                doing.push(val("state", inside.to_string_lossy()));
+                doing.push(val("state", route));
             }
             doing
         });

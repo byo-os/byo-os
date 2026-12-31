@@ -1,14 +1,14 @@
 //! What the windows look like.
 
+use crate::catalog::{License, Package, Place, Source};
+use crate::data;
+use crate::spdx::Kind;
 use byo::Prop;
 use byo_kit::empty::Empty;
 use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
-use byo_kit::split::{self, Panes};
-use byo_licenses::catalog::{License, Package, Place, Source};
-use byo_licenses::data;
-use byo_licenses::spdx::Kind;
+use byo_kit::split::{self, Panes, Route};
 
 use super::rows::What;
 use super::{APP, App, Body, NAME, Own, Pane};
@@ -123,12 +123,14 @@ pub fn window(page: &mut Page) {
                 ];
                 page.put("source-list", "rows", &list);
             };
-            split::split(page, APP, 232, side, |page| {
+            split::split_at(page, APP, 232, Route::At("/"), side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];
                     page.put("toolbar", "bar-top", &bar);
                     let pages = [
+                        // The other one has the route.
+                        flag("private"),
                         val("sidebar-width", "320"),
                         val("resizable", "false"),
                         val("class", "w-full flex-1 min-h-0"),
@@ -154,6 +156,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let has_right = app.is_seen(Pane::List) || app.is_seen(Pane::Details);
     let panes = Panes::of(has_side, has_right);
     split::show(page, panes);
+    split::go(page, &app.route());
     // It starts with the list, even if that can't be seen yet.
     let has_details = app.is_seen(Pane::Details);
     let pages = Panes::of(app.is_seen(Pane::List) || !has_details, has_details);
@@ -378,7 +381,7 @@ fn icon_of_license(id: &str) -> Option<String> {
         format!(
             "{} {}",
             pictures_of(id),
-            icon_of_kind(byo_licenses::spdx::kind_of(id))
+            icon_of_kind(crate::spdx::kind_of(id))
         )
     })
 }

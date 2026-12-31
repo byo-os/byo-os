@@ -8,7 +8,7 @@ use byo_kit::letters;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 
 use super::{APP, Details, Entry, Form, Keyring, Vault};
@@ -104,7 +104,8 @@ pub fn window(page: &mut Page) {
                     page.put("list-view", "list", &list);
                 });
             };
-            split::split(page, APP, 280, side, |page| {
+            // Which passwords someone looks at is nothing for addresses, which are kept.
+            split::split_at(page, APP, 280, Route::Private, side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", APP), val("window", "w"), val("class", class)];

@@ -64,7 +64,7 @@ page for it offers to [install it](../../services/COMPONENTS.md).
 
 | File | |
 |---|---|
-| `main.rs` | what happens |
+| `lib.rs` | what happens |
 | `draw.rs` | what one sees |
 | `pages.rs` | our pages |
 | `manual.rs`, `man.rs` | which manual pages there are, and reading one |

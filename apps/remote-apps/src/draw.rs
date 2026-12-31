@@ -1,6 +1,7 @@
 //! What the window looks like.
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::linked::Device;
 use byo_kit::out::{flag, val};
@@ -113,10 +114,11 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-fn navigation(app: Option<&App>) -> [Prop; 8] {
+fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     let computer = app.and_then(App::computer);
     [
+        val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
         val("title", computer.map_or("Remote Apps", |c| &*c.name)),
         val("sidebar-title", "Remote Apps"),
@@ -433,11 +435,10 @@ pub fn adding(devices: &[Device], page: &mut Page) {
         // Nothing is in it until something went wrong, so it has no gap of its own.
         page.view("add-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
     };
-    sheet.draw(page, content, |page| {
-        page.put("button", "add-no", &[val("label", "Cancel")]);
-        let props = [val("label", "Add"), val("variant", "primary")];
-        page.put("button", "add-yes", &props);
-    });
+    let actions = Actions::new()
+        .cancel("add-no", "Cancel")
+        .confirm("add-yes", "Add");
+    sheet.draw(page, content, actions);
 }
 
 fn field(name: &str, label: &str, placeholder: &str, page: &mut Page) {
@@ -478,23 +479,21 @@ pub fn log(details: &str, page: &mut Page) {
         flag("modal"),
     ];
     let body = byo_kit::page::sheet("keydown");
+    let actions = Actions::new().confirm("log-done", "Done");
+    let dialog = Dialog::new("log-dialog", "Installing the Helper", actions).fills();
     page.put_with("app-window", "log", &window, |page| {
         page.put_with("view", "log-body", &body, |page| {
-            let class = byo_kit::page::SHEET_TITLE;
-            page.text("log-title", "Installing the Helper", class);
-            let outside = "w-full flex-1 min-h-[120px] bg-raised rounded border border-line-faint";
-            page.scroll_fit("log-lines", outside, "flex-col p-2", |page| {
-                // It has several lines, so it can't be a `text` of the page, which has none.
-                let text = [
-                    val("content", details),
-                    val("class", "text-xs font-mono text-fg break-words w-full"),
-                ];
-                page.put("text", "log-text", &text);
-            });
-            let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
-            page.view("log-row", class, |page| {
-                let props = [val("label", "Done"), val("variant", "primary")];
-                page.put("button", "log-done", &props);
+            dialog.draw(page, |page| {
+                let outside =
+                    "w-full flex-1 min-h-[120px] bg-raised rounded border border-line-faint";
+                page.scroll_fit("log-lines", outside, "flex-col p-2", |page| {
+                    // It has several lines, so it can't be a `text` of the page, which has none.
+                    let text = [
+                        val("content", details),
+                        val("class", "text-xs font-mono text-fg break-words w-full"),
+                    ];
+                    page.put("text", "log-text", &text);
+                });
             });
         });
     });

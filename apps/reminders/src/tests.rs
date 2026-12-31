@@ -350,6 +350,7 @@ fn from_a_notification() {
         "{out}"
     );
     assert_eq!(id_of("byo-reminders:a%20b").as_deref(), Some("a b"));
+    assert_eq!(id_of("byo-reminders:/today"), None);
     assert!(!t.0.commands(parse("!quit 0 main").unwrap()));
 }
 
@@ -478,4 +479,34 @@ fn settings() {
     let out = t.send("!change 2 add-0 value=\"Water plants tomorrow\" entered");
     assert!(out.contains("list=todo-y"), "{out}");
     assert!(out.contains("remind=-480"), "{out}");
+}
+
+#[test]
+fn routes_lead_back() {
+    let mut t = Test::new();
+    assert_eq!(t.0.route(), "/");
+    let out = t.shop();
+    assert_eq!(t.0.route(), "/lists/todo-x");
+    assert!(
+        out.contains("route=") && out.contains("lists/todo-x"),
+        "{out}"
+    );
+    t.send("!open 0 todos index=0");
+    let id = t.0.chosen.clone().unwrap();
+    let route = t.0.route();
+    assert_eq!(route, format!("/reminders/{id}"));
+
+    let out = t.send("!navigate 0 nav route=\"/flagged\"");
+    assert!(out.contains("!ack navigate 0 handled=true"), "{out}");
+    assert_eq!(t.0.place, Place::Flagged);
+    t.send(&format!("!navigate 1 nav route=\"{route}\""));
+    assert_eq!((t.0.chosen.clone(), t.0.route()), (Some(id), route));
+    t.send("!open 1 main url=\"byo-reminders:/completed\"");
+    assert_eq!(t.0.place, Place::Completed);
+    t.send("!navigate 2 nav route=\"/\"");
+    assert!(t.0.is_choosing && t.0.place == Place::Today);
+    for wrong in ["/lists/none", "/what", "lists"] {
+        let out = t.send(&format!("!navigate 3 nav route=\"{wrong}\""));
+        assert!(out.contains("!ack navigate 3 handled=false"), "{out}");
+    }
 }
