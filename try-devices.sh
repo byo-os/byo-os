@@ -70,6 +70,8 @@ desktop() {
   (
     unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME BYO_CONFIG
     export HOME="$home" XDG_RUNTIME_DIR="$sockets/${home##*/}" BYO_DEVICE_NAME="$name" BYO_WINDOW_TITLE="$name"
+    # Icons and so on are found in the home folder, as on any other computer.
+    [ ! -d assets/nudge/icons ] || sh assets/nudge/fetch.sh --user
     exec ./run.sh $profile "$@"
   ) &
 }
