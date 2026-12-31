@@ -626,12 +626,12 @@ impl Alerts {
         kind == "alert"
     }
 
-    /// Those that are already there stay as they are.
     /// Whether its buttons are those of the platform
     pub fn set_native(&mut self, native: &Native) {
         self.has_widgets = native.has("button");
     }
 
+    /// Those that are already there stay as they are.
     pub fn set_around(&mut self, around: Option<f64>) {
         self.around = around;
     }

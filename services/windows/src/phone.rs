@@ -497,7 +497,8 @@ impl Window {
         let is_lifted = is_sheet || self.shift.is_lifted;
         let look = match (is_sheet, is_lifted) {
             (true, _) if on.place.is_middle => "rounded-window skin-sheet".to_owned(),
-            (true, _) => "rounded-t-window skin-sheet".to_owned(),
+            // The grip and what is below the home bar aren’t part of the content.
+            (true, _) => "bg-surface rounded-t-window skin-sheet".to_owned(),
             (_, true) => format!("rounded-window {}", window_skin(self.active)),
             _ => window_skin(self.active).to_owned(),
         };
