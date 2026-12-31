@@ -375,6 +375,7 @@ function toolbarManager(root: HTMLElement, icon: IconService, elements: Map<stri
         update,
         remove,
         customize,
+        fit,
         fitAll: () => {
             for (const bar of bars.keys()) fit(bar);
         },

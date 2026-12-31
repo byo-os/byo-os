@@ -6,9 +6,9 @@ See the [findings and reproduction steps](web-audit.md) before interpreting the 
 
 | Finding | Inventory | Observed pairs |
 | --- | ---: | ---: |
-| Mapped | 320 | 120 |
-| Partial | 286 | 136 |
-| Gap | 375 | 76 |
+| Mapped | 325 | 124 |
+| Partial | 287 | 137 |
+| Gap | 369 | 71 |
 | Review | 0 | 0 |
 | Service | 274 | 37 |
 
@@ -21,9 +21,6 @@ Counts use distinct pages in the trace. A shared component can account for many 
 | `app-window.app-id` | 51 | about, agenda, agents, backup |
 | `menu-item.standard` | 43 | agenda, agents, backup, calculator |
 | `app-window.path` | 17 | agents, config-editor, disk-usage, disk-utility |
-| `navigation-view.title` | 16 | backup, contacts, containers, devices |
-| `navigation-view.sidebar-title` | 15 | backup, contacts, containers, devices |
-| `navigation-view.toolbar` | 15 | backup, contacts, devices, forecast |
 | `app-window.menus` | 7 | calculator, minefield, paint, preferences |
 | `document-title.window` | 6 | disk-usage, font-book, notes, paint |
 | `list-view.sections` | 5 | contacts, font-book, keyring, launcher |
@@ -31,10 +28,8 @@ Counts use distinct pages in the trace. A shared component can account for many 
 | `app-window.zoom` | 4 | machines, maps, player, terminal |
 | `list-view.draggable` | 4 | contacts, mail, notes, reminders |
 | `list-view.swipe` | 4 | mail, notes, reader, reminders |
-| `navigation-view.compact` | 4 | containers, photos, podcasts, reminders |
 | `view.focus-over` | 4 | commands, editor, launcher, notes |
 | `app-window.keep-size` | 3 | color-meter, solitaire, terminal |
-| `navigation-view.inside` | 3 | contacts, mail, notes |
 | `tab-view.detachable` | 3 | editor, explorer, terminal |
 | `tab-view.overview` | 3 | editor, explorer, terminal |
 | `tab-view.variant` | 3 | editor, explorer, terminal |
@@ -97,7 +92,7 @@ Mapped means a specific code path exists. Partial means limited semantics or sty
 | `media-view` | `controls` `loop` `muted` | `autoplay` `capture` `class` `events` `height` `path` `playing` `position` `speed` `volume` `width` | `buttons` `lazy` `order` `resume` `show-title` `window` | — | — |
 | `menu` | `label` | `window` | `app-id` `bar` `desktop` `priority` `standard` | — | — |
 | `menu-item` | `checked` `disabled` `label` | `icon` `shortcut` `type` | `alternate` `standard` | — | — |
-| `navigation-view` | `can-go-back` `collapsed` `first` `max-sidebar-width` `min-sidebar-width` `panes` `resizable` `showing` `side` `sidebar-width` | `app-id` `class` `collapsible` `content-width` `name` `private` `route` | `compact` `inside` `sidebar-title` `tabs` `title` `toolbar` | — | — |
+| `navigation-view` | `can-go-back` `collapsed` `first` `inside` `max-sidebar-width` `min-sidebar-width` `panes` `resizable` `showing` `side` `sidebar-title` `sidebar-width` `tabs` `title` `toolbar` | `app-id` `class` `collapsible` `compact` `content-width` `name` `private` `route` | — | — | — |
 | `notification` | — | — | — | — | `app` `body` `category` `default` `from-device` `icon` `image` `progress` `quiet` `same` `sensitive` `summary` `timeout` `transient` `urgency` |
 | `popup` | — | `at` `x` `y` | `app-items` `bar` `choice` `closes` `from-y` `menu` `min-width` `seat` `stays` `title` `titles` `window` | — | — |
 | `print-dialog` | `title` | `path` `paths` | `page` `parent` | — | — |
@@ -146,7 +141,7 @@ Mapped means a specific code path exists. Partial means limited semantics or sty
 
 ## Class tokens
 
-Of 523 observed tokens, 211 have no direct CSS selector or utility handler match. Matching a selector does not establish that it wins the cascade or applies in this context. A token can also describe a default style, or need a desktop theme.
+Of 522 observed tokens, 211 have no direct CSS selector or utility handler match. Matching a selector does not establish that it wins the cascade or applies in this context. A token can also describe a default style, or need a desktop theme.
 
 | Missing direct match | Apps |
 | --- | ---: |
@@ -170,7 +165,7 @@ Of 523 observed tokens, 211 have no direct CSS selector or utility handler match
 
 ### Observed with a browser rule
 
-`absolute` `bg-accent` `bg-blue-600` `bg-field` `bg-line` `bg-raised` `bg-rose-600` `bg-selected-inactive` `bg-sky-200` `bg-slate-800` `bg-zinc-200` `bg-zinc-400` `bg-zinc-50` `bg-zinc-500` `bg-zinc-700` `bg-zinc-900` `border` `border-2` `border-fg` `border-l` `border-line` `border-t` `border-transparent` `desktop:h-safe-top` `desktop:hidden` `desktop:pt-safe` `flex-1` `flex-col` `flex-row` `flex-wrap` `font-bold` `font-light` `font-medium` `font-mono` `font-semibold` `gap-0.5` `gap-1` `gap-1.5` `gap-2` `gap-2.5` `gap-3` `gap-4` `gap-5` `gap-[4px]` `gap-buttons` `h-0` `h-1` `h-1.5` `h-10` `h-11` `h-2` `h-2.5` `h-20` `h-24` `h-3` `h-3.5` `h-4` `h-5` `h-6` `h-7` `h-8` `h-9` `h-[10px]` `h-[13px]` `h-[14.4px]` `h-[150px]` `h-[152px]` `h-[176px]` `h-[180px]` `h-[18px]` `h-[1px]` `h-[22px]` `h-[26px]` `h-[2px]` `h-[32px]` `h-[38px]` `h-[3px]` `h-[44px]` `h-[48px]` `h-[4px]` `h-[540px]` `h-[60px]` `h-[80px]` `h-[8px]` `h-[9px]` `h-control-sm` `h-full` `h-safe-top` `h-safe-top-or-3` `h-safe-top-or-toolbar` `h-safe-top-or-toolbar-md` `h-safe-top-or-toolbar-sm` `hidden` `inset-0` `items-center` `items-end` `justify-between` `justify-center` `justify-end` `leading-none` `left-2` `m-1` `max-w-[480px]` `max-w-full` `min-h-0` `mx-1` `my-1.5` `opacity-50` `overflow-clip` `p-0` `p-1` `p-1.5` `p-2` `p-3` `p-4` `p-6` `p-[10px]` `p-[17px]` `p-[2px]` `p-[3px]` `p-page` `pb-0` `pb-1` `pb-1.5` `pb-2` `pb-3` `pb-4` `pb-5` `pb-[8px]` `pb-[90px]` `pb-safe` `pb-safe-offset-2` `pb-safe-offset-3` `pb-safe-offset-4` `pb-safe-offset-5` `pb-safe-offset-6` `pb-safe-or-1.5` `pb-safe-or-10` `pb-safe-or-2` `pb-safe-or-3` `pb-safe-or-4` `pb-safe-or-6` `phone:h-10` `phone:h-6` `phone:h-9` `phone:h-auto` `phone:h-control` `phone:hidden` `phone:pb-safe` `phone:pb-safe-offset-1` `phone:py-1` `phone:w-10` `phone:w-16` `phone:w-20` `phone:w-8` `phone:w-9` `phone:w-full` `pl-1` `pl-1.5` `pl-6` `pl-[0px]` `pointer-events-auto` `pointer-events-none` `pt-0.5` `pt-1` `pt-1.5` `pt-10` `pt-16` `pt-2` `pt-24` `pt-3` `pt-4` `pt-5` `pt-6` `pt-[0px]` `pt-[10px]` `pt-[16px]` `pt-[28px]` `pt-[64px]` `pt-safe` `px-0.5` `px-1` `px-1.5` `px-2` `px-2.5` `px-3` `px-3.5` `px-4` `px-5` `px-6` `px-7` `px-8` `px-[4px]` `px-safe-top-or-3` `px-safe-top-or-toolbar` `px-sidebar` `px-status` `py-0.5` `py-1` `py-1.5` `py-2` `py-2.5` `py-3` `relative` `right-4` `rounded` `rounded-[2px]` `rounded-[4px]` `rounded-[9px]` `rounded-b-concentric` `rounded-bl-concentric` `rounded-br-concentric` `rounded-concentric` `rounded-concentric-item` `rounded-full` `rounded-l-concentric` `rounded-lg` `rounded-xl` `self-stretch` `shadow-lg` `shrink-0` `skin-picture` `skin-picture-chosen` `skin-row-sign` `skin-row-sign-minus` `skin-row-sign-open` `skin-row-sign-plus` `skin-status-bar` `skin-window-content` `text-3xl` `text-[10px]` `text-[14px]` `text-[18px]` `text-[31px]` `text-[32px]` `text-[54.5px]` `text-[9px]` `text-accent` `text-center` `text-fg-muted` `text-right` `text-sm` `text-white` `text-xl` `text-xs` `top-0` `top-9` `truncate` `w-0` `w-1` `w-10` `w-11` `w-12` `w-14` `w-18` `w-2` `w-2.5` `w-24` `w-28` `w-3` `w-3.5` `w-32` `w-36` `w-4` `w-40` `w-44` `w-5` `w-52` `w-6` `w-7` `w-8` `w-9` `w-[10px]` `w-[110px]` `w-[118px]` `w-[120px]` `w-[130px]` `w-[13px]` `w-[150px]` `w-[152px]` `w-[17px]` `w-[180px]` `w-[186px]` `w-[1px]` `w-[200px]` `w-[205px]` `w-[220px]` `w-[22px]` `w-[290px]` `w-[2px]` `w-[320px]` `w-[33px]` `w-[360px]` `w-[38px]` `w-[3px]` `w-[48px]` `w-[4px]` `w-[52px]` `w-[56px]` `w-[600px]` `w-[66px]` `w-[68px]` `w-[720px]` `w-[72px]` `w-[84px]` `w-[88px]` `w-[8px]` `w-[96px]` `w-[9px]` `w-full` `w-px` `whitespace-nowrap`
+`absolute` `bg-accent` `bg-blue-600` `bg-field` `bg-line` `bg-raised` `bg-rose-600` `bg-selected-inactive` `bg-sky-200` `bg-slate-800` `bg-zinc-200` `bg-zinc-400` `bg-zinc-50` `bg-zinc-500` `bg-zinc-700` `bg-zinc-900` `border` `border-2` `border-fg` `border-l` `border-line` `border-t` `border-transparent` `desktop:h-safe-top` `desktop:hidden` `desktop:pt-safe` `flex-1` `flex-col` `flex-row` `flex-wrap` `font-bold` `font-light` `font-medium` `font-mono` `font-semibold` `gap-0.5` `gap-1` `gap-1.5` `gap-2` `gap-2.5` `gap-3` `gap-4` `gap-5` `gap-[4px]` `gap-buttons` `h-0` `h-1` `h-1.5` `h-10` `h-11` `h-2` `h-2.5` `h-20` `h-24` `h-3` `h-3.5` `h-4` `h-5` `h-6` `h-7` `h-8` `h-9` `h-[10px]` `h-[13px]` `h-[14.4px]` `h-[150px]` `h-[152px]` `h-[176px]` `h-[180px]` `h-[18px]` `h-[1px]` `h-[22px]` `h-[26px]` `h-[2px]` `h-[32px]` `h-[38px]` `h-[3px]` `h-[44px]` `h-[48px]` `h-[4px]` `h-[540px]` `h-[60px]` `h-[80px]` `h-[8px]` `h-[9px]` `h-control-sm` `h-full` `h-safe-top` `h-safe-top-or-3` `h-safe-top-or-toolbar` `h-safe-top-or-toolbar-md` `h-safe-top-or-toolbar-sm` `hidden` `inset-0` `items-center` `items-end` `justify-between` `justify-center` `justify-end` `leading-none` `left-2` `m-1` `max-w-[480px]` `max-w-full` `min-h-0` `mx-1` `my-1.5` `opacity-50` `overflow-clip` `p-0` `p-1` `p-1.5` `p-2` `p-3` `p-4` `p-6` `p-[10px]` `p-[17px]` `p-[2px]` `p-[3px]` `p-page` `pb-0` `pb-1` `pb-1.5` `pb-2` `pb-3` `pb-4` `pb-5` `pb-[8px]` `pb-[90px]` `pb-safe` `pb-safe-offset-2` `pb-safe-offset-3` `pb-safe-offset-4` `pb-safe-offset-5` `pb-safe-offset-6` `pb-safe-or-1.5` `pb-safe-or-10` `pb-safe-or-2` `pb-safe-or-3` `pb-safe-or-4` `pb-safe-or-6` `phone:h-10` `phone:h-6` `phone:h-9` `phone:h-auto` `phone:h-control` `phone:hidden` `phone:pb-safe` `phone:pb-safe-offset-1` `phone:py-1` `phone:w-10` `phone:w-16` `phone:w-20` `phone:w-8` `phone:w-9` `phone:w-full` `pl-1` `pl-1.5` `pl-6` `pl-[0px]` `pointer-events-auto` `pointer-events-none` `pt-0.5` `pt-1` `pt-1.5` `pt-10` `pt-16` `pt-2` `pt-24` `pt-3` `pt-4` `pt-5` `pt-6` `pt-[0px]` `pt-[10px]` `pt-[16px]` `pt-[28px]` `pt-safe` `px-0.5` `px-1` `px-1.5` `px-2` `px-2.5` `px-3` `px-3.5` `px-4` `px-5` `px-6` `px-7` `px-8` `px-[4px]` `px-safe-top-or-3` `px-safe-top-or-toolbar` `px-sidebar` `px-status` `py-0.5` `py-1` `py-1.5` `py-2` `py-2.5` `py-3` `relative` `right-4` `rounded` `rounded-[2px]` `rounded-[4px]` `rounded-[9px]` `rounded-b-concentric` `rounded-bl-concentric` `rounded-br-concentric` `rounded-concentric` `rounded-concentric-item` `rounded-full` `rounded-l-concentric` `rounded-lg` `rounded-xl` `self-stretch` `shadow-lg` `shrink-0` `skin-picture` `skin-picture-chosen` `skin-row-sign` `skin-row-sign-minus` `skin-row-sign-open` `skin-row-sign-plus` `skin-status-bar` `skin-window-content` `text-3xl` `text-[10px]` `text-[14px]` `text-[18px]` `text-[31px]` `text-[32px]` `text-[54.5px]` `text-[9px]` `text-accent` `text-center` `text-fg-muted` `text-right` `text-sm` `text-white` `text-xl` `text-xs` `top-0` `top-9` `truncate` `w-0` `w-1` `w-10` `w-11` `w-12` `w-14` `w-18` `w-2` `w-2.5` `w-24` `w-28` `w-3` `w-3.5` `w-32` `w-36` `w-4` `w-40` `w-44` `w-5` `w-52` `w-6` `w-7` `w-8` `w-9` `w-[10px]` `w-[110px]` `w-[118px]` `w-[120px]` `w-[130px]` `w-[13px]` `w-[150px]` `w-[152px]` `w-[17px]` `w-[180px]` `w-[186px]` `w-[1px]` `w-[200px]` `w-[205px]` `w-[220px]` `w-[22px]` `w-[290px]` `w-[2px]` `w-[320px]` `w-[33px]` `w-[360px]` `w-[38px]` `w-[3px]` `w-[48px]` `w-[4px]` `w-[52px]` `w-[56px]` `w-[600px]` `w-[66px]` `w-[68px]` `w-[720px]` `w-[72px]` `w-[84px]` `w-[88px]` `w-[8px]` `w-[96px]` `w-[9px]` `w-full` `w-px` `whitespace-nowrap`
 
 ### Additional class candidates from app, kit and compositor source
 

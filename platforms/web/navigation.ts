@@ -111,8 +111,9 @@ function sidebarSizer(root: HTMLElement, el: HTMLElement, deck: HTMLElement, ref
 
 // Keep the app's actual elements alive through transitions. The preview pane is
 // inert until the app accepts Back. Resizing never starts a transition.
-function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => void, decide: Decide) {
+function navigationLayout(root: HTMLElement, compact: ReturnType<typeof compactNavigation>, el: HTMLElement, sendBack: () => void, decide: Decide) {
     const [back,deck] = hostChildren(el);
+    const projection = compact.attach(el,back,deck,sendBack,()=>{ layout(); compact.headings(); });
     const sizer = sidebarSizer(root,el,deck,() => layout());
     const pages = () => hostChildren(deck).filter(child => child !== sizer.grip);
     let props: Props = {};
@@ -162,10 +163,10 @@ function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => vo
         if (updated) props = updated;
         if (next) config = next;
         const size = el.clientWidth;
-        const panes = size >= config.split ? config.wide : config.compact;
+        const panes = projection.project(size >= config.split ? config.wide : config.compact);
         sizer.update(props,panes);
         const changed = previous && (previous.sidebar !== panes.sidebar || previous.content !== panes.content);
-        const slide = previous && changed && size === width && el.getClientRects().length
+        const slide = previous && changed && !panes.still && size === width && el.getClientRects().length
             && previous.sidebar !== previous.content && panes.sidebar !== panes.content;
         if (changed || width !== size || !panes.back) {
             cancel();
@@ -195,7 +196,7 @@ function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => vo
         width = size;
     }
 
-    back.onclick = sendBack;
+    back.onclick = projection.goBack;
     el.onkeydown = e => {
         if (!back.hidden && e.ctrlKey && e.key === "[") {
             e.stopPropagation();
@@ -244,7 +245,7 @@ function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => vo
             if (e.pointerId !== d.id) return;
             const commit = d.claimed && verdict(e) === 3 && !back.hidden;
             cancel(!commit);
-            if (commit) sendBack();
+            if (commit) projection.goBack();
         }, options);
         window.addEventListener("pointercancel", e => {
             if (e.pointerId === d.id) cancel(true);
@@ -257,6 +258,6 @@ function navigationLayout(root: HTMLElement, el: HTMLElement, sendBack: () => vo
             if (e.key === "Escape") cancel(true);
         }, options);
     };
-    layout.dispose = () => { sizer.cancel(); stop(); cancel(); };
+    layout.dispose = () => { projection.dispose(); sizer.cancel(); stop(); cancel(); };
     return layout;
 }

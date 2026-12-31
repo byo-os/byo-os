@@ -1,6 +1,7 @@
 // One mount owns its children. Protocol IDs are local keys, never selectors.
 function renderer(root: HTMLElement, send: Send, decide: Decide, preview: ReturnType<typeof browserServices>["preview"], icon: IconService, graphics = kittyGraphics()) {
     const elements = new Map<string,HostElement>();
+    const compact = compactNavigation(root,elements,icon,bar => toolbars.fit(bar));
     const toolbars = toolbarManager(root,icon,elements);
     const corners = cornerLayout(root);
     const safe = safeLayout(root);
@@ -42,6 +43,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             const el = target as HostElement;
             layouts.get(el)?.(); el.requestRows?.(); el.reportViewSize?.();
         }
+        compact.headings();
         placeMenus();
     });
     const tags = new Map([
@@ -468,8 +470,14 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
             if (props.selection === "none") return;
             el.dataset.selected = index;
             markRows(el);
+            if (source) compact.chosen(el);
             send(handle,13,index);
+            if (source) {
+                for (const layout of layouts.values()) layout();
+                compact.headings();
+            }
         };
+        if (source) el.selectRow = select;
         el.onclick = event => {
             if ((event.target as Element).closest("button,input,select,textarea,[contenteditable]")) return;
             const row = (event.target as Element).closest<HostElement>("[data-index]");
@@ -811,6 +819,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         corners.update(el,props);
         safe.update(el,props);
         toolbars.update(el,node);
+        if (navigation || kind==="source-list" || kind==="source-item") compact.update(el,node);
         graphics.bind(el,props["background-image"]);
         el.toggleAttribute("data-dense",el.classList.contains("absolute") && parseFloat(props.width ?? "") <= 10);
         el.hidden = flag(props.hidden);
@@ -830,7 +839,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
                 observer.observe(el);
             }
             if (!layouts.has(el)) {
-                layouts.set(el, navigationLayout(root,el, () => send(handle, 5), decide));
+                layouts.set(el, navigationLayout(root,compact,el, () => send(handle, 5), decide));
             }
         } else if (kind === "tty") {
             el.tabIndex = 0;
@@ -1247,6 +1256,7 @@ function renderer(root: HTMLElement, send: Send, decide: Decide, preview: Return
         }
         const configs = new Map(nodes.filter(n => n.navigation).map(n => [element(n.id), n]));
         for (const [el, layout] of layouts) layout(configs.get(el)?.navigation ?? undefined, configs.get(el)?.props);
+        compact.headings();
         placeMenus();
         toolbars.fitAll();
         corners.schedule();

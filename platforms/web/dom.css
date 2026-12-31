@@ -341,3 +341,27 @@ dialog[aria-label="Customize toolbar"] { max-height:85dvh; overflow:auto; }
 dialog[aria-label="Customize toolbar"] [draggable] { display:flex; align-items:center; gap:6px; }
 dialog[aria-label="Customize toolbar"] [draggable] label { display:flex; gap:6px; align-items:center; flex:1; }
 dialog[aria-label="Customize toolbar"] [data-field] { padding:4px 8px; border:1px solid var(--line,#888); border-radius:6px; }
+
+/* Navigation headings are projected into the shared toolbar, outside its customizable items. */
+[data-kind=navigation-view] > button[data-projected] { display:none; }
+.byo-nav-head:not([hidden]) { order:-2; flex:none; display:flex; align-items:center; gap:6px; max-width:50%; min-width:0; }
+.byo-nav-head > strong, .byo-nav-title, .byo-bottom-tabs button > span {
+    min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.byo-nav-title { padding:6px 10px; }
+.byo-nav-head > button { flex:none; }
+.byo-bottom-tabs:not([hidden]) {
+    order:2; display:flex; flex:none; background:var(--surface,Canvas); border-top:1px solid var(--line-faint,#8885);
+    padding:4px 4px max(4px,env(safe-area-inset-bottom));
+}
+.byo-bottom-tabs > button, [data-theme] .byo-bottom-tabs > button {
+    position:relative; display:flex; flex:1; min-width:0; min-height:46px; padding:2px; gap:3px;
+    flex-direction:column; align-items:center; justify-content:center; font-size:12px;
+    border:0; background:none; box-shadow:none; color:var(--fg-muted,currentColor);
+}
+.byo-bottom-tabs > button > span { max-width:100%; }
+.byo-bottom-tabs > button > .byo-icon { font-size:20px; }
+.byo-bottom-tabs > button[aria-current=page] { color:var(--accent,Highlight); }
+.byo-bottom-tabs small { position:absolute; top:0; left:56%; max-width:44%; overflow:hidden;
+    border-radius:10px; padding:1px 4px; background:var(--accent,Highlight); color:var(--on-accent,white); }
+.byo-bottom-tabs small[data-count] { background:var(--control,ButtonFace); color:var(--fg-muted,currentColor); }

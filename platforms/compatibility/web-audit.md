@@ -10,7 +10,7 @@ piece of window metadata can rank higher than a broken button.
 | Area | Evidence from the WASIX suite | Next behavior to check |
 | --- | --- | --- |
 | Window sizing and safe areas | 49 apps send minimum dimensions. 45 send a bar height. 47 use `rounded-concentric`. | Resize Config Editor across the sidebar breakpoint. Check toolbar clearance, nested corners, bottom insets and the last row at phone widths. Keep the page usable when desktop minimums exceed the viewport. |
-| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. Compact tabs and shared toolbar titles remain open. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
+| Navigation and toolbar overflow | 33 apps send `navigation-view.collapsible`. 32 send `toolbar-item.always`. Compact tabs and shared toolbar titles have their own regression test. | Shrink a toolbar with a text field, pinned items and groups. Every action should still be reachable and labelled. Check the Back button after changing width. |
 | Text editing | 28 apps specify `text-field.spelling`. The browser now receives spelling preferences, line wrapping, rows and text styles. | Exercise long lines, soft wrapping, spellcheck, keyboard submission and read-only fields. Test formatting commands separately from property updates. |
 | Lists and files | Five apps request list sections. Five supply `file-dialog.accept` for the action label. The file picker derives extensions from `filters`. | Check section headings and selection across virtual ranges. Validate file restrictions with both picker implementations. |
 | Service boundaries | Settings, notifications, screen capabilities and process state have separate providers or require a host. | Use the [workflow inventory](flows.md) and [provider catalog](../web/wasix/catalog.py) to distinguish sandbox support from operations requiring a host. |
@@ -59,6 +59,17 @@ pointer, including right-side placement, limits, reset, fixed content width,
 disabled resizing, remembered app widths, collapse and a phone breakpoint.
 Widths use local storage. A drag past the collapse threshold closes the
 sidebar on release. The browser has no animated collapse preview.
+
+### Compact tabs and shared headings
+
+`platforms/web/compact.test.cjs` checks which source lists become tabs at the
+bottom, their badges and counts, More and the way back from it, layouts that
+the app controls with `panes`, nested views that share a toolbar, and that the
+toolbar fits its buttons again when the heading changes. Run it after building
+tally, like the layout suite.
+
+The `navigation-tabs` setting that overrides `compact` on the desktop isn't
+read in the browser.
 
 ### Toolbars and popups
 

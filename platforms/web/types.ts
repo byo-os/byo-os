@@ -40,7 +40,7 @@ type Control =
     | [code: 40, reply: Reply];
 type Send = (handle: Handle, ...action: Control) => void;
 type Decide = (width: number, dx: number, dy: number) => number;
-interface Panes {sidebar: boolean; content: boolean; back: boolean}
+interface Panes {sidebar: boolean; content: boolean; back: boolean; still?: boolean}
 interface PaneLayout {
     split: number; edge: number; duration: number; reverse: boolean;
     sidebar: string; wide: Panes; compact: Panes;
@@ -80,6 +80,7 @@ interface WebExports {
     main(argc: number, argv: number): number;
 }
 interface HostElement extends HTMLElement {
+    selectRow?: (index: string) => void;
     rich?: RichField;
     body?: HTMLElement; scrollBody?: HTMLElement; scrollObserver?: ResizeObserver;
     preview?: {dispose(): void; path?: string; modified?: Prop; entry?: Grant; update?(props: Props): void};

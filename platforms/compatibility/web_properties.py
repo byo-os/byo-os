@@ -265,6 +265,10 @@ character-view ~category ~text ~size ~picks ~can-share
 NAVIGATION = """
 navigation-view sidebar-width min-sidebar-width max-sidebar-width side resizable collapsed ~collapsible ~content-width ~app-id
 """
+# Checked in platforms/web/compact.test.cjs
+COMPACT = """
+navigation-view title sidebar-title toolbar inside tabs ~compact
+"""
 
 TOOLBARS = """
 toolbar name ~window ~place ~solid
@@ -334,7 +338,8 @@ def property_rows(observed, emitted=None):
     typography = rules(TYPOGRAPHY)
     bars = rules(TOOLBARS)
     panes = rules(NAVIGATION)
-    review = rules() | layout | safe | typography | bars | panes
+    compact = rules(COMPACT)
+    review = rules() | layout | safe | typography | bars | panes | compact
     specs = manuals()
     specs.update(compositor())
     for kinds, keys in EXTRA.items():
@@ -371,6 +376,8 @@ def property_rows(observed, emitted=None):
                 via = 'platforms/web/text.ts'
             if pair in panes:
                 via = 'platforms/web/navigation.ts'
+            if pair in compact:
+                via = 'platforms/web/compact.ts'
             if pair in bars:
                 via = 'platforms/web/toolbars.ts'
             if pair in safe:
