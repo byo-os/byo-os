@@ -3,20 +3,38 @@
 
 use std::fs::{self, File};
 use std::io::{self, Write as _};
-use std::os::unix::ffi::OsStrExt as _;
+#[cfg(unix)]
 use std::os::unix::fs::MetadataExt as _;
 use std::path::{Component, Path, PathBuf};
 
 use crate::files::{names, rename};
 use crate::folders::{self, make_private};
-use crate::uri;
+use crate::{recycle, uri};
 
 /// Returns where it is now.
 pub fn put(path: &Path) -> io::Result<PathBuf> {
     put_with(&folders::trash_folder(), path)
 }
 
+/// The one of the person has something for each disk, which only the system itself can fill.
+#[cfg(windows)]
+pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
+    if own == folders::trash_folder() {
+        return recycle::put(path);
+    }
+    make_private(own)?;
+    put_into(own, path, None)
+}
+
+/// Without knowing which disk something is on, it goes to the one of the person.
+#[cfg(not(any(unix, windows)))]
+pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
+    make_private(own)?;
+    put_into(own, path, None)
+}
+
 /// The same with another folder as the trash of the person, which tests need
+#[cfg(unix)]
 pub fn put_with(own: &Path, path: &Path) -> io::Result<PathBuf> {
     let info = fs::symlink_metadata(path)?;
     make_private(own)?;
@@ -62,7 +80,7 @@ fn put_into(trash: &Path, path: &Path, top: Option<&Path>) -> io::Result<PathBuf
     let origin = top
         .and_then(|top| path.strip_prefix(top).ok())
         .unwrap_or(path);
-    let origin = uri::encode(origin.as_os_str().as_bytes());
+    let origin = uri::encode(origin.as_os_str().as_encoded_bytes());
     let time = jiff::Zoned::now().strftime("%Y-%m-%dT%H:%M:%S");
     let text = format!("[Trash Info]\nPath={origin}\nDeletionDate={time}\n");
     let found = names.find_map(|name| {
@@ -89,6 +107,9 @@ fn put_into(trash: &Path, path: &Path, top: Option<&Path>) -> io::Result<PathBuf
 
 /// Where it says what a file in the trash was. `None` if it isn't in one that has that
 fn info_of(path: &Path) -> Option<PathBuf> {
+    if let Some(info) = recycle::info_of(path).filter(|_| cfg!(windows)) {
+        return Some(info);
+    }
     let trash = path.parent().filter(|p| p.ends_with("files"))?.parent()?;
     let is_trash = |name: &str| name == "Trash" || name.starts_with(".Trash");
     let folder = trash.file_name()?.to_str().filter(|n| is_trash(n));
@@ -99,7 +120,11 @@ fn info_of(path: &Path) -> Option<PathBuf> {
 
 /// Where a file in the trash was before
 pub fn origin_of(path: &Path) -> Option<PathBuf> {
-    let text = fs::read_to_string(info_of(path)?).ok()?;
+    let info = info_of(path)?;
+    if cfg!(windows) && recycle::is_info(&info) {
+        return recycle::origin_in(&fs::read(info).ok()?);
+    }
+    let text = fs::read_to_string(info).ok()?;
     let origin = text.lines().find_map(|l| l.strip_prefix("Path="))?;
     let origin = PathBuf::from(uri::decode(origin));
     if origin.is_absolute() {
@@ -139,7 +164,8 @@ pub fn forget(path: &Path) {
 pub fn is_in(path: &Path) -> bool {
     let is_trash = |part: Component| {
         let name = part.as_os_str().to_string_lossy();
-        name == ".Trashes" || name.starts_with(".Trash-")
+        let is_recycled = cfg!(windows) && name.eq_ignore_ascii_case(recycle::FOLDER);
+        name == ".Trashes" || name.starts_with(".Trash-") || is_recycled
     };
     path.starts_with(folders::trash_folder()) || path.components().any(is_trash)
 }

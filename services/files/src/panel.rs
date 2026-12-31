@@ -1,7 +1,6 @@
 //! What is next to the files of a view: what there is to know about those that are selected, and
 //! the places at the side that people have chosen themselves.
 
-use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -19,6 +18,7 @@ use crate::groups::GROUPINGS;
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
 use crate::sources::Sources;
+use crate::system;
 use crate::view::usual_size;
 use crate::view::{Act, Mode, Told, View};
 
@@ -249,14 +249,10 @@ impl View {
         let Some(info) = info.filter(|_| self.settings.is_editable && !entry.is_folder) else {
             return;
         };
-        let mode = info.permissions().mode();
         page.view(&id("rights"), "w-full flex-col gap-2 pt-1", |page| {
-            for (name, label, is_on) in [
-                ("locked", "Locked", mode & 0o200 == 0),
-                ("runs", "Executable", mode & 0o100 != 0),
-            ] {
+            for (name, label, is_on) in system::rights(&info) {
                 let mut props = vec![val("label", label), val("checked", is_on.to_string())];
-                flag_if(&mut props, "disabled", !is_ours(&info));
+                flag_if(&mut props, "disabled", !system::may_change_rights(&info));
                 page.put("checkbox", &id(name), &props);
             }
         });
@@ -268,15 +264,7 @@ impl View {
             return;
         };
         let changed = path.metadata().and_then(|info| {
-            let mode = info.permissions().mode() & 0o7777;
-            let mode = match (name, is_on) {
-                ("locked", true) => mode & !0o222,
-                ("locked", false) => mode | 0o200,
-                // Everyone who can read it
-                (_, true) => mode | (mode & 0o444) >> 2,
-                (_, false) => mode & !0o111,
-            };
-            std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
+            std::fs::set_permissions(path, system::with_right(&info, name, is_on))
         });
         if let Err(e) = changed {
             let text = format!("Can’t change this file: {}", crate::ops::describe(&e));
@@ -526,12 +514,6 @@ impl View {
             }
         }
     }
-}
-
-/// Only the owner of a file, and root, can change its permissions.
-fn is_ours(info: &std::fs::Metadata) -> bool {
-    let us = rustix::process::geteuid();
-    us.is_root() || std::os::unix::fs::MetadataExt::uid(info) == us.as_raw()
 }
 
 fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {

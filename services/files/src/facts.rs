@@ -5,6 +5,8 @@ use std::fs::Metadata;
 use std::path::Path;
 use std::time::SystemTime;
 
+use crate::system::{self, attribute};
+
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Facts {
     pub opened: Option<SystemTime>,
@@ -17,19 +19,14 @@ pub struct Facts {
     pub app: Option<String>,
 }
 
-/// The longest attribute that is read
-const LONGEST: usize = 4096;
-
 impl Facts {
     /// Without `may_look`, only what costs nothing.
     pub fn of(path: &Path, info: &Metadata, may_look: bool) -> Self {
-        use std::os::unix::fs::MetadataExt;
-        let since = std::time::Duration::from_secs(info.ctime().max(0) as u64);
         Self {
             opened: info.accessed().ok(),
             created: info.created().ok(),
-            touched: SystemTime::UNIX_EPOCH.checked_add(since),
-            number: info.ino(),
+            touched: system::touched(info),
+            number: system::number_of(path, info, may_look),
             tags: if may_look {
                 tags_of(path)
             } else {
@@ -38,13 +35,6 @@ impl Facts {
             app: may_look.then(|| app_of(path)).flatten(),
         }
     }
-}
-
-fn attribute(path: &Path, name: &str) -> Option<Vec<u8>> {
-    let mut data = vec![0; LONGEST];
-    let length = rustix::fs::getxattr(path, name, &mut data[..]).ok()?;
-    data.truncate(length);
-    Some(data)
 }
 
 fn tags_of(path: &Path) -> Vec<String> {

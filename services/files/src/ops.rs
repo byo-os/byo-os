@@ -4,15 +4,16 @@
 
 use std::fs::{self, File};
 use std::io::{self, Read, Write};
-use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
+use byo_kit::files::{Identity, reserved};
 use byo_kit::{formats, trash};
 
 use crate::folder::home;
 use crate::place::{self, names};
+use crate::system::{self, remove_file, remove_folder};
 
 /// How much is copied at once, before one can stop it.
 const PART: u64 = 16 << 20;
@@ -199,7 +200,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
         total: 0,
         told: Instant::now(),
     };
-    let disk = |p: &Path| fs::symlink_metadata(p).map(|i| i.dev()).ok();
+    let disk = |p: &Path| Identity::of_link(p).map(|i| i.disk).ok();
     let copied: Vec<&PathBuf> = match job {
         Job::Copy(all, _) => all.iter().collect(),
         // Only its name changes on the same disk.
@@ -275,7 +276,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
                 let error = each(from, &mut |_| {
                     match fs::symlink_metadata(from)?.is_dir() {
                         true => remove_folder(from)?,
-                        false => fs::remove_file(from)?,
+                        false => remove_file(from)?,
                     }
                     trash::forget(from);
                     Ok(())
@@ -329,6 +330,9 @@ fn with_new_name(
     is_folder: bool,
     mut f: impl FnMut(&Path) -> io::Result<()>,
 ) -> io::Result<PathBuf> {
+    if let Some(problem) = reserved(name) {
+        return Err(io::Error::other(problem));
+    }
     for name in names(name, is_folder) {
         let path = folder.join(name);
         match f(&path) {
@@ -366,32 +370,6 @@ pub fn new_folder(folder: &Path, name: &str) -> io::Result<PathBuf> {
     with_new_name(folder, name, true, |path| fs::create_dir(path))
 }
 
-/// Remove a folder with all that is in it, also if parts of it are read-only.
-fn remove_folder(folder: &Path) -> io::Result<()> {
-    match fs::remove_dir_all(folder) {
-        Err(e) if e.kind() == io::ErrorKind::PermissionDenied => {
-            unlock(folder)?;
-            fs::remove_dir_all(folder)
-        }
-        other => other,
-    }
-}
-
-/// Let us remove what is in these folders. Links aren't followed.
-fn unlock(folder: &Path) -> io::Result<()> {
-    let mode = fs::symlink_metadata(folder)?.permissions().mode();
-    if mode & 0o700 != 0o700 {
-        fs::set_permissions(folder, fs::Permissions::from_mode(mode | 0o700))?;
-    }
-    for entry in fs::read_dir(folder)? {
-        let entry = entry?;
-        if entry.file_type()?.is_dir() {
-            unlock(&entry.path())?;
-        }
-    }
-    Ok(())
-}
-
 fn check_inside(from: &Path, to: &Path) -> io::Result<()> {
     let from = fs::canonicalize(from.parent().unwrap_or(from))?.join(name_of(from)?);
     match fs::canonicalize(to)?.starts_with(from) {
@@ -415,7 +393,7 @@ fn copy_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Resul
         // Nobody should take a part for the whole. It is what we have just made ourselves.
         let _ = match is_folder {
             true => remove_folder(&path),
-            false => fs::remove_file(path),
+            false => remove_file(&path),
         };
     }
     result
@@ -426,7 +404,7 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
     let info = fs::symlink_metadata(from)?;
     let kind = info.file_type();
     if kind.is_symlink() {
-        std::os::unix::fs::symlink(fs::read_link(from)?, to)?;
+        system::copy_link(from, to)?;
         made.get_or_insert_with(|| to.to_owned());
         return Ok(());
     }
@@ -466,11 +444,11 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
         };
     }
     work.count += 1;
+    system::copy_origin(from, to);
+    // Not all disks can keep that.
+    let keep_time = || system::set_time(to, info.modified()?);
     fs::set_permissions(to, info.permissions())?;
-    if let (Ok(time), Ok(file)) = (info.modified(), File::open(to)) {
-        // Not all disks can keep it.
-        let _ = file.set_modified(time);
-    }
+    let _ = keep_time();
     Ok(())
 }
 
@@ -490,8 +468,7 @@ impl Seen {
                     left.push(entry?.path());
                 }
             }
-            let (id, size) = (info.ino().cast_signed(), info.len().cast_signed());
-            let state = (!info.is_dir()).then(|| [id, size, info.mtime(), info.mtime_nsec()]);
+            let state = (!info.is_dir()).then(|| system::state_of(&info));
             all.push((path, state));
         }
         all.sort();
@@ -515,7 +492,7 @@ struct Disk(#[cfg_attr(not(target_os = "linux"), expect(dead_code))] File);
 impl Disk {
     /// This has to be before the copying, as only errors since then are heard of.
     fn of(folder: &Path) -> io::Result<Self> {
-        File::open(folder).map(Self)
+        system::open_folder(folder).map(Self)
     }
 
     #[cfg(target_os = "linux")]
@@ -531,7 +508,7 @@ impl Disk {
                 self.sync(&entry?.path())?;
             }
         } else if info.is_file() {
-            rustix::fs::fsync(File::open(new)?)?;
+            system::sync_file(new)?;
         }
         Ok(())
     }
@@ -550,7 +527,7 @@ fn move_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Resul
             before.check(from)?;
             match is_folder {
                 true => fs::remove_dir_all(from)?,
-                false => fs::remove_file(from)?,
+                false => remove_file(from)?,
             }
             Ok(new)
         }
@@ -559,11 +536,10 @@ fn move_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Resul
 }
 
 fn rename(from: &Path, to: &Path) -> io::Result<()> {
+    let is_folder = |path: &Path| fs::symlink_metadata(path).is_ok_and(|i| i.is_dir());
     // Another way to write the same name, on disks for which `a` is `A`
-    let is_same = || match (fs::symlink_metadata(from), fs::symlink_metadata(to)) {
-        (Ok(a), Ok(b)) => {
-            (a.dev(), a.ino()) == (b.dev(), b.ino()) && (a.is_dir() || a.nlink() == 1)
-        }
+    let is_same = || match (Identity::of_link(from), Identity::of_link(to)) {
+        (Ok(a), Ok(b)) => a.is(&b) && (a.names == 1 || is_folder(from)),
         _ => false,
     };
     if from != to && is_same() {
@@ -574,15 +550,21 @@ fn rename(from: &Path, to: &Path) -> io::Result<()> {
 
 // -- Trash ----------------------------------------------------------------------
 
-pub use byo_kit::folders::trash_files;
 pub use byo_kit::trash::origin_of;
 
+/// Where one can see what is in it. In that of Windows, files have names that nobody knows, so it isn't shown.
+pub fn trash_files() -> Option<PathBuf> {
+    (!cfg!(windows)).then(byo_kit::folders::trash_files)
+}
+
 pub fn is_in_trash(path: &Path) -> bool {
-    path == trash_files() || path.starts_with(trash_files())
+    trash_files().is_some_and(|trash| path.starts_with(trash))
 }
 
 #[cfg(test)]
 mod tests {
+    use std::os::unix::fs::{MetadataExt as _, PermissionsExt as _};
+
     use super::*;
 
     fn go(job: Job) -> Done {

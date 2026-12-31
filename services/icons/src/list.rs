@@ -1,10 +1,10 @@
 //! Which icons there are, for `?icons` and `?icon`.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
-use std::os::unix::fs::MetadataExt as _;
 use std::path::Path;
 
 use byo::Prop;
+use byo_kit::files::Identity;
 use byo_kit::icons;
 use byo_kit::out::val;
 use byo_kit::types;
@@ -156,16 +156,13 @@ impl List {
 /// The names of other symbols that are the same picture
 fn same_as(file: &Path) -> Vec<String> {
     // Those are links.
-    let number = |path: &Path| {
-        let info = std::fs::metadata(path).ok()?;
-        Some((info.dev(), info.ino()))
-    };
-    let (Some(folder), Some(own)) = (file.parent(), number(file)) else {
+    let (Some(folder), Ok(own)) = (file.parent(), Identity::of(file)) else {
         return Vec::new();
     };
     let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
     let paths = entries.map(|e| e.path());
-    let others = paths.filter(|p| p != file && number(p) == Some(own));
+    let is_it = |path: &Path| Identity::of(path).is_ok_and(|other| own.is(&other));
+    let others = paths.filter(|p| p != file && is_it(p));
     let names = others.filter_map(|p| Some(name_of(p.file_name()?.to_str()?)?.to_owned()));
     let mut names: Vec<_> = names.collect();
     names.sort();

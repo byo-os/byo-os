@@ -2,14 +2,14 @@
 
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
-use std::ffi::{OsStr, OsString};
+use std::ffi::OsString;
 use std::io::{self, Read};
-use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::mpsc::Sender;
 use std::time::{Duration, SystemTime};
 
+use byo_kit::files::split_once;
 pub use byo_kit::find::compare_names;
 use byo_kit::types::{self, FOLDER};
 use byo_kit::watch::Watch;
@@ -18,6 +18,7 @@ use crate::Input;
 use crate::facts::Facts;
 use crate::place;
 use crate::sources::{Asker, Sources, Who};
+use crate::system;
 use byo_kit::folders;
 pub use byo_kit::folders::{home, special as special_folders};
 
@@ -76,13 +77,11 @@ impl Entry {
     /// `None` if it is gone.
     pub fn of(path: &Path) -> Option<Self> {
         let info = std::fs::metadata(path).ok()?;
-        let name = path.file_name().map_or("/".into(), |n| n.to_string_lossy());
-        Some(Self::new(
-            name.into_owned(),
-            path.to_owned(),
-            Some(&info),
-            true,
-        ))
+        let name = path.file_name().map(|n| n.to_string_lossy().into_owned());
+        // Only the root has none.
+        let root = || Some(place::name_of(path)).filter(|n| !n.is_empty());
+        let name = name.or_else(root).unwrap_or_else(|| "/".to_owned());
+        Some(Self::new(name, path.to_owned(), Some(&info), true))
     }
 
     fn new(name: String, path: PathBuf, info: Option<&std::fs::Metadata>, may_look: bool) -> Self {
@@ -96,7 +95,7 @@ impl Entry {
             }),
         };
         Self {
-            is_hidden: name.starts_with('.'),
+            is_hidden: name.starts_with('.') || info.is_some_and(system::is_hidden),
             size: info.map_or(0, std::fs::Metadata::len),
             modified: info.and_then(|i| i.modified().ok()),
             facts: info.map_or_else(Facts::default, |i| Facts::of(&path, i, may_look)),
@@ -108,6 +107,13 @@ impl Entry {
             opens: false,
         }
     }
+}
+
+/// The same as `Entry::is_hidden`, for one that isn't shown
+pub fn is_hidden(path: &Path) -> bool {
+    let has_mark = || std::fs::metadata(path).is_ok_and(|i| system::is_hidden(&i));
+    // Only files of Windows can have a mark for that.
+    place::name_of(path).starts_with('.') || cfg!(windows) && place::is_local(path) && has_mark()
 }
 
 fn start_of(path: &Path, length: u64) -> io::Result<Vec<u8>> {
@@ -141,10 +147,11 @@ pub fn search_path(folder: &Path, text: &str) -> PathBuf {
 
 /// What is searched for, and in which folder
 pub fn search_of(path: &Path) -> Option<(String, &Path)> {
-    let rest = path.as_os_str().as_bytes().strip_prefix(b"\0?")?;
-    let end = rest.iter().position(|b| *b == 0)?;
-    let text = String::from_utf8_lossy(&rest[..end]).replace('\x01', "/");
-    Some((text, Path::new(OsStr::from_bytes(&rest[end + 1..]))))
+    let (before, rest) = split_once(path.as_os_str(), 0)?;
+    let (text, folder) = split_once(rest, 0)?;
+    let text = text.to_string_lossy();
+    let text = text.strip_prefix('?').filter(|_| before.is_empty())?;
+    Some((text.replace('\x01', "/"), Path::new(folder)))
 }
 
 /// What was read, or why it couldn't be.
@@ -759,17 +766,19 @@ fn default_places() -> [Vec<Place>; 2] {
     folders.extend(special.map(|(path, role)| place(&name(&path), path, role)));
 
     let mut rest = Vec::new();
-    let trash = crate::ops::trash_files();
-    if trash.is_dir() || std::fs::create_dir_all(&trash).is_ok() {
+    if let Some(trash) = crate::ops::trash_files()
+        && (trash.is_dir() || std::fs::create_dir_all(&trash).is_ok())
+    {
         rest.push(place("Trash", trash, "trash"));
     }
-    rest.push(place("Computer", "/".into(), "computer"));
-    let user = std::env::var("USER").unwrap_or_default();
-    let roots = ["/run/media", "/media"].map(|r| Path::new(r).join(&user));
-    for root in roots.into_iter().chain(["/Volumes".into()]) {
-        let disks = std::fs::read_dir(root).into_iter().flatten().flatten();
-        let disks = disks.map(|d| d.path()).filter(|p| p.is_dir());
-        rest.extend(disks.map(|path| place(&name(&path), path, "drive")));
+    rest.extend(system::root().map(|root| place("Computer", root, "computer")));
+    for path in system::disks() {
+        let name = match path.file_name() {
+            Some(_) => name(&path),
+            // The root of a drive
+            None => place::name_of(&path),
+        };
+        rest.push(place(&name, path, "drive"));
     }
     [folders, rest]
 }

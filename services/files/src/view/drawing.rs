@@ -74,6 +74,8 @@ impl View {
         if self.settings.is_browser {
             let mut nav = vec![
                 val("name", "org.byo.Files"),
+                // Whoever has the view knows whether a folder has an address.
+                flag("private"),
                 val("sidebar-width", "176"),
                 flag("collapsible"),
                 val("class", "flex-1 min-w-0 h-full"),
@@ -189,7 +191,7 @@ impl View {
                     all.truncate(at + 1);
                 }
                 let trash = crate::ops::trash_files();
-                if let Some(at) = all.iter().position(|p| *p == trash) {
+                if let Some(at) = all.iter().position(|p| Some(p) == trash.as_ref()) {
                     all.truncate(at + 1);
                 }
                 // The last few matter most.

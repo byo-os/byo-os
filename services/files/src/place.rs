@@ -4,20 +4,20 @@
 //! Both are a `PathBuf`. What a source shows of a file on this computer has the path of that file
 //! after the scheme, so one can always find the way out of it.
 
-use std::ffi::OsStr;
-use std::os::unix::ffi::OsStrExt;
-use std::path::{Component, Path, PathBuf};
+use std::path::{Component, MAIN_SEPARATOR, Path, PathBuf};
+
+use byo_kit::files::split_once;
 
 use crate::folder::home;
 
 /// The scheme of a place, and what comes after it. `None` for paths on this computer.
 pub fn split(place: &Path) -> Option<(&str, &Path)> {
-    let bytes = place.as_os_str().as_bytes();
-    let end = bytes.iter().position(|b| *b == b':')?;
-    let scheme = std::str::from_utf8(&bytes[..end]).ok()?;
-    let rest = &bytes[end + 1..];
-    (is_scheme(scheme) && rest.starts_with(b"/"))
-        .then(|| (scheme, Path::new(OsStr::from_bytes(rest))))
+    let (scheme, rest) = split_once(place.as_os_str(), b':')?;
+    let (scheme, path) = (scheme.to_str()?, Path::new(rest));
+    // On Windows, one letter is a drive, and paths begin with one.
+    let is_drive = cfg!(windows) && scheme.len() == 1;
+    let is_path = rest.as_encoded_bytes().starts_with(b"/") || path.is_absolute();
+    (is_scheme(scheme) && !is_drive && is_path).then_some((scheme, path))
 }
 
 /// Whether a source can have it. `file` is what is on this computer.
@@ -35,7 +35,32 @@ pub fn is_local(place: &Path) -> bool {
 /// The path of this computer in it, if it belongs to a file there
 pub fn local_of(place: &Path) -> Option<&Path> {
     let (_, rest) = split(place)?;
-    (!rest.as_os_str().as_bytes().starts_with(b"//")).then_some(rest)
+    (!rest.as_os_str().as_encoded_bytes().starts_with(b"//")).then_some(rest)
+}
+
+/// A place as others hear of it. Those on other computers only have slashes, also if Windows has put something else between the
+/// parts.
+pub fn text(place: &Path) -> String {
+    let text = place.to_string_lossy().into_owned();
+    match cfg!(windows) && !is_local(place) && local_of(place).is_none() {
+        true => text.replace('\\', "/"),
+        false => text,
+    }
+}
+
+/// Whether something from elsewhere can have this name here, so that it is in the folder that it is put into, and nowhere else
+pub fn is_name(name: &str) -> bool {
+    let mut parts = Path::new(name).components();
+    let is_one = matches!(parts.next(), Some(Component::Normal(part)) if part == name);
+    is_one && parts.next().is_none() && !name.contains(['/', '\0'])
+}
+
+/// A drive of Windows, such as `C:`, if a path begins with one
+fn drive_of(path: &Path) -> Option<String> {
+    match path.components().next()? {
+        Component::Prefix(drive) => Some(drive.as_os_str().to_string_lossy().into_owned()),
+        _ => None,
+    }
 }
 
 /// What a source shows of a file on this computer
@@ -85,7 +110,8 @@ pub fn is_inside(inner: &Path, outer: &Path) -> bool {
 pub fn name_of(place: &Path) -> String {
     let name = match place.components().next_back() {
         Some(Component::Normal(name)) => name.to_string_lossy().into_owned(),
-        _ => String::new(),
+        // The folder of a drive is called like that.
+        _ => return drive_of(place).unwrap_or_default(),
     };
     name.trim_end_matches(':').to_owned()
 }
@@ -95,7 +121,7 @@ pub fn describe(place: &Path) -> String {
     let path = local_of(place).unwrap_or(place);
     match path.strip_prefix(home()) {
         Ok(rest) if rest.as_os_str().is_empty() => "Home".to_owned(),
-        Ok(rest) => format!("~/{}", rest.display()),
+        Ok(rest) => format!("~{MAIN_SEPARATOR}{}", rest.display()),
         Err(_) => path.display().to_string(),
     }
 }
@@ -137,6 +163,16 @@ mod tests {
         );
         for path in ["/a:/b", "/a", "a:b", "file:/x", "C:/x", "\0?a:/\0/x"] {
             assert_eq!(split(path), None, "{path}");
+        }
+    }
+
+    #[test]
+    fn names_from_elsewhere() {
+        for name in ["a", "a b.txt", ".a", "a:b"] {
+            assert!(is_name(name), "{name}");
+        }
+        for name in ["", ".", "..", "/", "a/b", "/a", "a/", "a\0"] {
+            assert!(!is_name(name), "{name}");
         }
     }
 

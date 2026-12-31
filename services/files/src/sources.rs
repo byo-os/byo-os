@@ -6,15 +6,16 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::io;
-use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime};
 
 use byo::Prop;
+use byo_kit::folders::{create_private, make_private};
 use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::programs::is_there;
 use byo_kit::props::{get, has};
 use byo_kit::types::{self, FOLDER};
 use byo_kit::uri;
@@ -23,6 +24,7 @@ use crate::Input;
 use crate::folder::Entry;
 use crate::ops::Progress;
 use crate::place;
+use crate::system;
 use crate::view::join_paths;
 
 /// More than that can't be shown in a useful way.
@@ -546,12 +548,11 @@ fn own_folder() -> PathBuf {
 fn new_folder() -> io::Result<PathBuf> {
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     let own = own_folder();
-    let mut private = std::fs::DirBuilder::new();
-    private.recursive(true).mode(0o700).create(&own)?;
+    make_private(&own)?;
     loop {
         let number = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let folder = own.join(number.to_string());
-        match std::fs::DirBuilder::new().mode(0o700).create(&folder) {
+        match create_private(&folder) {
             Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
             result => return result.map(|()| folder),
         }
@@ -564,11 +565,10 @@ pub fn clean_up() {
     for entry in all.flatten() {
         let name = entry.file_name();
         let number = name.to_str().and_then(|n| n.parse::<i32>().ok());
-        let Some(process) = number.and_then(rustix::process::Pid::from_raw) else {
+        let Some(process) = number.filter(|n| *n > 0) else {
             continue;
         };
-        let is_there = rustix::process::test_kill_process(process);
-        if is_there == Err(rustix::io::Errno::SRCH) {
+        if !is_there(process) {
             let _ = std::fs::remove_dir_all(entry.path());
         }
     }
@@ -671,7 +671,7 @@ impl<'a> Asker<'a> {
         loop {
             let reply = self.question(place, text, wants, why)?;
             let mut props = vec![
-                val("place", place.to_string_lossy()),
+                val("place", place::text(place)),
                 val("password", reply.password),
             ];
             props.extend((!reply.name.is_empty()).then(|| val("name", reply.name)));
@@ -787,7 +787,7 @@ impl<'a> Asker<'a> {
         let mut entries: Vec<Entry> = Vec::new();
         let mut next: Option<String> = None;
         loop {
-            let mut props = vec![val("place", place.to_string_lossy())];
+            let mut props = vec![val("place", place::text(place))];
             props.extend(next.as_deref().map(|n| val("next", n)));
             let answer = self.ask(place, "list", props)?;
             let text: String = match get(&answer, "path") {
@@ -828,7 +828,7 @@ impl<'a> Asker<'a> {
         let Some(first) = places.first() else {
             return Ok(0);
         };
-        let props = vec![places_prop(places), val("to", to.to_string_lossy())];
+        let props = vec![places_prop(places), val("to", place::text(to))];
         self.ask(first, "read", props).map(|a| left_out(&a))
     }
 
@@ -846,8 +846,7 @@ impl<'a> Asker<'a> {
                 let info = copy.symlink_metadata()?;
                 // What is changed in it doesn't get back, so it shouldn't look as if it did.
                 if info.is_file() {
-                    let mode = info.permissions().mode() & 0o555 | 0o400;
-                    std::fs::set_permissions(&copy, std::fs::Permissions::from_mode(mode))?;
+                    std::fs::set_permissions(&copy, system::only_to_read(&info))?;
                 }
                 copies.insert(place, copy);
             }
@@ -869,13 +868,13 @@ impl<'a> Asker<'a> {
         let props = vec![
             val("paths", join_paths(files)),
             val("names", names.join("\n")),
-            val("to", to.to_string_lossy()),
+            val("to", place::text(to)),
         ];
         self.ask(to, "write", props).map(|a| left_out(&a))
     }
 
     pub fn make(&mut self, place: &Path) -> Answer {
-        let props = vec![val("place", place.to_string_lossy())];
+        let props = vec![val("place", place::text(place))];
         self.ask(place, "make", props)
     }
 
@@ -884,7 +883,7 @@ impl<'a> Asker<'a> {
         let props = vec![
             places_prop(places),
             val("names", names.join("\n")),
-            val("to", to.to_string_lossy()),
+            val("to", place::text(to)),
         ];
         self.ask(to, "move", props)
     }
@@ -908,7 +907,7 @@ impl<'a> Asker<'a> {
         let maker = maker.ok_or_else(none)?;
         let props = vec![
             val("paths", join_paths(files)),
-            val("to", to.to_string_lossy()),
+            val("to", place::text(to)),
             val("type", kind),
         ];
         self.ask_source(&maker, to, "create", props)
@@ -939,7 +938,7 @@ fn entry_of(folder: &Path, line: &str) -> Option<Entry> {
     let mut parts = line.split(' ');
     let (what, size) = (parts.next()?, parts.next()?);
     let (time, name) = (parts.next()?, uri::decode(parts.next()?));
-    if name.is_empty() || name.contains(['/', '\0']) || matches!(&*name, "." | "..") {
+    if !place::is_name(&name) {
         return None;
     }
     let is_folder = what == "d";

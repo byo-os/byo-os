@@ -62,7 +62,9 @@ pub fn more(props: &[Prop]) -> Option<String> {
 
 impl Hit {
     fn can_open(&self) -> bool {
-        self.path.starts_with('/') || self.place.starts_with("remote://") || !self.uri.is_empty()
+        std::path::Path::new(&self.path).is_absolute()
+            || self.place.starts_with("remote://")
+            || !self.uri.is_empty()
     }
 
     /// The heading above those of its kind

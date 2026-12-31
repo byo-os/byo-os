@@ -5,10 +5,11 @@
 //! Without a session of BYO/OS, the next `xdg-open` does it.
 
 use std::io::{self, Read, Write};
+#[cfg(unix)]
 use std::os::unix::net::UnixStream;
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command as Process, ExitCode};
+#[cfg(unix)]
 use std::time::Duration;
 
 use byo::Command;
@@ -16,8 +17,11 @@ use byo::emitter::Emitter;
 use byo::parser::parse;
 use byo::scanner::{Handler, Scanner};
 use byo_kit::out::val;
+use byo_kit::programs::become_one;
 use byo_kit::props::get;
 
+/// How long to wait for an answer
+#[cfg(unix)]
 const PATIENCE: Duration = Duration::from_secs(20);
 
 const USAGE: &str = "Usage: xdg-open { file | URL }…
@@ -42,16 +46,17 @@ enum Item {
 fn item(word: &str) -> Option<Item> {
     let scheme = word.split_once(':').map(|(s, _)| s).filter(|s| {
         let is_known = |c: char| c.is_ascii_alphanumeric() || "+-.".contains(c);
-        s.starts_with(|c: char| c.is_ascii_alphabetic()) && s.chars().all(is_known)
+        let is_drive = cfg!(windows) && s.len() == 1;
+        s.starts_with(|c: char| c.is_ascii_alphabetic()) && s.chars().all(is_known) && !is_drive
     });
     let path = match scheme {
         Some(scheme) if scheme.eq_ignore_ascii_case("file") => {
             let rest = &word[scheme.len() + 1..];
             let path = rest.strip_prefix("//").unwrap_or(rest);
             // There can be the name of a computer before it, and a part of the file after it.
-            let path = &path[path.find('/')?..];
+            let (host, path) = path.split_at(path.find('/')?);
             let path = path.split(['#', '?']).next().unwrap_or_default();
-            PathBuf::from(byo_kit::uri::decode(path))
+            byo_kit::uri::to_path(&format!("{host}{path}"))?
         }
         // It can be a file with a colon in its name.
         Some(_) if !Path::new(word).exists() => return Some(Item::Url(word.to_owned())),
@@ -136,6 +141,20 @@ fn open(stream: &mut (impl Read + Write), items: &[Item]) -> io::Result<Result<(
     Ok(result)
 }
 
+/// The session that this is in, if any
+#[cfg(unix)]
+fn session() -> Option<io::Result<UnixStream>> {
+    let stream = UnixStream::connect(std::env::var_os("BYO_SOCKET")?).ok()?;
+    let result = stream.set_read_timeout(Some(PATIENCE));
+    Some(result.map(|()| stream))
+}
+
+/// Without the sockets of Unix, nobody can join one.
+#[cfg(not(unix))]
+fn session() -> Option<io::Result<io::Empty>> {
+    None
+}
+
 /// The next one that isn't this one
 fn real_one() -> Option<PathBuf> {
     let own = std::env::current_exe().ok()?.canonicalize().ok()?;
@@ -170,12 +189,11 @@ fn main() -> ExitCode {
         }
         Some(_) => {}
     }
-    let socket = std::env::var_os("BYO_SOCKET").map(UnixStream::connect);
-    let Some(Ok(mut stream)) = socket else {
+    let Some(session) = session() else {
         let Some(other) = real_one() else {
             return fail("this isn't in a session of BYO/OS", Failure::NoTool);
         };
-        let error = Process::new(other).args(&words).exec();
+        let error = become_one(Process::new(other).args(&words));
         return fail(&error.to_string(), Failure::NoTool);
     };
     let mut items = Vec::new();
@@ -185,8 +203,7 @@ fn main() -> ExitCode {
             None => return fail(&format!("'{word}' doesn't exist"), Failure::NoSuchFile),
         }
     }
-    let result = stream.set_read_timeout(Some(PATIENCE));
-    match result.and_then(|()| open(&mut stream, &items)) {
+    match session.and_then(|mut stream| open(&mut stream, &items)) {
         Ok(Ok(())) => ExitCode::SUCCESS,
         Ok(Err(e)) if e == "no-app" => fail("there is no app that can open this", Failure::NoTool),
         Ok(Err(e)) => fail(&format!("it can't be opened: {e}"), Failure::Failed),

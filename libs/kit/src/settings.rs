@@ -211,7 +211,7 @@ impl Settings {
     pub fn folder(&self, key: &str) -> Option<std::path::PathBuf> {
         let text = self.get(key).trim();
         let path = match text.strip_prefix('~') {
-            Some(rest) => folders::home().join(rest.trim_start_matches('/')),
+            Some(rest) => folders::home().join(rest.trim_start_matches(std::path::is_separator)),
             None => text.into(),
         };
         (path.is_absolute() && path.is_dir()).then_some(path)
@@ -531,7 +531,9 @@ fn from_home(path: &str) -> String {
     let home = folders::home();
     match path.strip_prefix(&*home.to_string_lossy()) {
         Some("") => "~".to_owned(),
-        Some(rest) if rest.starts_with('/') && home.as_os_str().len() > 1 => format!("~{rest}"),
+        Some(rest) if rest.starts_with(std::path::is_separator) && home.as_os_str().len() > 1 => {
+            format!("~{rest}")
+        }
         _ => path.to_owned(),
     }
 }

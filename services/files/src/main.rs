@@ -24,6 +24,7 @@ mod panel;
 mod peek;
 mod place;
 mod sources;
+mod system;
 mod transfer;
 mod versions;
 mod view;
@@ -325,7 +326,7 @@ impl Files {
         *next += 1;
         let mut props = vec![
             val("text", text),
-            val("in", folder.to_string_lossy()),
+            val("in", place::text(folder)),
             val("limit", FOUND),
         ];
         props.extend(is_again.then(|| byo_kit::out::flag("fresh")));
@@ -747,7 +748,7 @@ impl Files {
         let Some(Object::View(view)) = self.objects.get(id) else {
             return;
         };
-        let here = view.here().to_string_lossy().into_owned();
+        let here = place::text(view.here());
         let mut name = view::name_of(view.here());
         let root = place::root_of(view.here());
         if let Some(root) = root.filter(|r| r != view.here()) {
@@ -801,7 +802,7 @@ impl Files {
                 }
                 Told::Tab(path) => {
                     let props = [
-                        val("path", path.to_string_lossy()),
+                        val("path", place::text(&path)),
                         val("name", view::name_of(&path)),
                     ];
                     self.emit("new-tab", id, &props);

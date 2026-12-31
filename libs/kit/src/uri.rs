@@ -1,5 +1,6 @@
 //! Paths as `file://` addresses, in which some characters are written as `%20` and so on.
 
+use std::borrow::Cow;
 use std::path::{Path, PathBuf};
 
 pub fn encode(bytes: &[u8]) -> String {
@@ -44,23 +45,74 @@ pub fn decode(uri: &str) -> String {
     String::from_utf8_lossy(&bytes).into_owned()
 }
 
+/// A path as it is after `file://`, but not encoded yet
+pub fn written(path: &Path) -> Cow<'_, [u8]> {
+    match cfg!(windows) {
+        true => Cow::Owned(from_windows(&path.to_string_lossy()).into_bytes()),
+        false => Cow::Borrowed(path.as_os_str().as_encoded_bytes()),
+    }
+}
+
+/// `C:\a` is `/C:/a` in addresses, and `\\computer\a` begins with the name of the computer.
+fn from_windows(path: &str) -> String {
+    let path = path.replace('\\', "/");
+    let path = match path.strip_prefix("//?/") {
+        // The long way to write it
+        Some(rest) => match rest.strip_prefix("UNC/") {
+            Some(rest) => format!("//{rest}"),
+            None => rest.to_owned(),
+        },
+        None => path,
+    };
+    match path.strip_prefix("//") {
+        Some(rest) => rest.to_owned(),
+        None if path.starts_with('/') => path,
+        None => format!("/{path}"),
+    }
+}
+
+/// `host` is that before the path in an address.
+fn to_windows(host: &str, path: &str) -> String {
+    let mut start = path.chars().skip(1);
+    let is_drive = start.next().is_some_and(|c| c.is_ascii_alphabetic());
+    let is_drive = is_drive && start.next() == Some(':');
+    let path = path.replace('/', "\\");
+    match host {
+        _ if is_drive => path[1..].to_owned(),
+        "" | "localhost" => path,
+        host => format!("\\\\{host}{path}"),
+    }
+}
+
+/// The address of a file
+pub fn of_path(path: &Path) -> String {
+    let path = encode(&written(path));
+    // The colon after a drive is written as it is.
+    match cfg!(windows) && path.get(2..5) == Some("%3A") {
+        true => format!("file://{}", path.replacen("%3A", ":", 1)),
+        false => format!("file://{path}"),
+    }
+}
+
+/// The path in what comes after `file://`. There can be the name of a computer before it.
+pub fn to_path(rest: &str) -> Option<PathBuf> {
+    let (host, path) = rest.split_at(rest.find('/')?);
+    let path = decode(path);
+    match cfg!(windows) {
+        true => Some(to_windows(host, &path).into()),
+        false => Some(path.into()),
+    }
+}
+
 /// As in `text/uri-list`
 pub fn of_paths<P: AsRef<Path>>(paths: &[P]) -> String {
-    let line = |p: &P| {
-        let path = encode(p.as_ref().as_os_str().as_encoded_bytes());
-        format!("file://{path}\r\n")
-    };
+    let line = |p: &P| format!("{}\r\n", of_path(p.as_ref()));
     paths.iter().map(line).collect()
 }
 
 /// The files of this computer in such a list
 pub fn to_paths(list: &str) -> Vec<PathBuf> {
-    let path = |line: &str| {
-        let path = line.trim().strip_prefix("file://")?;
-        // There can be the name of a computer before it.
-        let path = &path[path.find('/')?..];
-        Some(PathBuf::from(decode(path)))
-    };
+    let path = |line: &str| to_path(line.trim().strip_prefix("file://")?);
     list.lines().filter_map(path).collect()
 }
 
@@ -75,6 +127,22 @@ mod tests {
             ascii("https://a.org/ü x?y=%20"),
             "https://a.org/%C3%BC%20x?y=%20"
         );
+    }
+
+    #[test]
+    fn paths_of_windows() {
+        for (path, address) in [
+            ("C:\\a b\\c", "/C:/a b/c"),
+            ("C:\\", "/C:/"),
+            ("\\\\office\\files\\a", "office/files/a"),
+        ] {
+            assert_eq!(from_windows(path), address);
+            let (host, rest) = address.split_at(address.find('/').unwrap());
+            assert_eq!(to_windows(host, rest), path);
+        }
+        assert_eq!(from_windows("\\\\?\\C:\\a"), "/C:/a");
+        assert_eq!(from_windows("\\\\?\\UNC\\office\\a"), "office/a");
+        assert_eq!(to_windows("localhost", "/C:/a"), "C:\\a");
     }
 
     #[test]

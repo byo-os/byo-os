@@ -7,6 +7,7 @@ use std::time::Duration;
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
@@ -271,9 +272,8 @@ impl View {
         if !is_wanted || name.is_empty() || path.file_name().is_some_and(|n| n == name) {
             return None;
         }
-        if name.contains('/') || matches!(name, "." | "..") {
-            let text = "Names can’t contain “/”".to_owned();
-            self.say(Some(Status::Error(text)), page);
+        if let Some(problem) = byo_kit::files::problem_with(name) {
+            self.say(Some(Status::Error(problem.to_owned())), page);
             return None;
         }
         let to = path.with_file_name(name);
@@ -394,7 +394,13 @@ impl View {
             page.put_with("view", &id("-body"), &body, |page| {
                 let icon = page.icons.of_mount(&root);
                 page.named(&id("-icon"), &icon, 48, "");
-                page.view(&id("-form"), "flex-1 min-w-0 flex-col gap-2", |page| {
+                let actions = Actions::new()
+                    .cancel(&id("-no"), "Cancel")
+                    .confirm(&id("-yes"), "Unlock");
+                // The title is next to the icon.
+                let dialog_id = id("-dialog");
+                let dialog = Dialog::new(&dialog_id, "", actions).fills().question();
+                let inside = |page: &mut Page| {
                     // What has the focus isn't cut off.
                     let outside = "flex-1 min-h-0 -mx-1 -my-1";
                     let inside = "flex-col gap-2 px-1 py-1";
@@ -415,16 +421,9 @@ impl View {
                             page.put("text-field", &id(&format!("-{name}")), &props);
                         }
                     });
-                    let class = "w-full shrink-0 flex-row justify-end gap-buttons";
-                    page.view(&id("-buttons"), class, |page| {
-                        for (name, label, variant) in
-                            [("no", "Cancel", "default"), ("yes", "Unlock", "primary")]
-                        {
-                            let props = [val("label", label), val("variant", variant)];
-                            page.put("button", &id(&format!("-{name}")), &props);
-                        }
-                    });
-                });
+                };
+                let class = "flex-1 min-w-0 flex-col gap-2";
+                page.view(&id("-form"), class, |page| dialog.draw(page, inside));
             });
         });
     }
@@ -812,7 +811,7 @@ impl View {
             "trash" if !selected.is_empty() => told.push(Told::Run(Job::Trash(selected))),
             "delete" => self.ask_to_delete(selected, page),
             "empty" => {
-                let files = std::fs::read_dir(ops::trash_files());
+                let files = ops::trash_files().and_then(|trash| std::fs::read_dir(trash).ok());
                 let files = files.into_iter().flatten().flatten().map(|e| e.path());
                 self.ask_to_delete(files.collect(), page);
             }

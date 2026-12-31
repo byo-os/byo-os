@@ -1,8 +1,9 @@
 //! What can take something that is shared: our apps, what people have written in files, and actions of ours. See
 //! `SHARE.md`.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
+pub use byo_kit::component::is_installed as exists;
 use byo_kit::folders;
 use byo_kit::types::{FOLDER, TEXT};
 use byo_kit::uri;
@@ -279,15 +280,6 @@ fn parse(id: &str, text: &str) -> Result<Option<Target>, String> {
     Ok(Some(target).filter(|_| is_there))
 }
 
-/// Whether a program is installed
-pub fn exists(program: &str) -> bool {
-    if program.contains('/') {
-        return Path::new(program).is_file();
-    }
-    let paths = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&paths).any(|p| p.join(program).is_file())
-}
-
 /// Where the files are, those of the person before all others
 pub fn folders() -> Vec<PathBuf> {
     let shared = byo_kit::types::data_folders().into_iter().rev();
@@ -470,7 +462,7 @@ mod tests {
 
     #[test]
     fn those_that_are_shipped() {
-        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("targets");
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("targets");
         for file in std::fs::read_dir(folder).unwrap().flatten() {
             let text = std::fs::read_to_string(file.path()).unwrap();
             parse("x", &text).unwrap_or_else(|e| panic!("{file:?}: {e}"));

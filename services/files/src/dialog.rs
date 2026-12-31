@@ -114,7 +114,7 @@ impl Dialog {
             has_corners: true,
             filters,
             filter,
-            name: get(props, "name").unwrap_or_default().replace('/', "-"),
+            name: byo_kit::files::allowed(get(props, "name").unwrap_or_default()),
             folder_name: String::new(),
             question: None,
         }
@@ -363,9 +363,8 @@ impl Dialog {
             },
             Mode::Save => {
                 let name = self.name.trim().to_owned();
-                if name.contains('/') || matches!(&*name, "." | "..") {
-                    let text = "Names can’t contain “/”".to_owned();
-                    self.ask(Some(Question::Error(text)), page);
+                if let Some(problem) = byo_kit::files::problem_with(&name) {
+                    self.ask(Some(Question::Error(problem.to_owned())), page);
                     return None;
                 }
                 let path = here.join(&name);
@@ -527,6 +526,9 @@ impl Dialog {
 pub fn new_folder(inside: &Path, name: &str) -> Result<PathBuf, String> {
     if name.contains('/') || matches!(name, "" | "." | "..") {
         return Err("This name can’t be used for a folder".into());
+    }
+    if let Some(problem) = byo_kit::files::reserved(name) {
+        return Err(problem.into());
     }
     let path = inside.join(name);
     match std::fs::create_dir(&path) {

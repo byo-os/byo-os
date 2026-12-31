@@ -7,6 +7,7 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 use byo_kit::files::free;
+use byo_kit::programs::become_one;
 
 use crate::content::file_name;
 
@@ -138,7 +139,6 @@ pub fn shortcuts() -> Vec<String> {
 /// `byo-share --feed file -- program arguments…`: become the program, with the file as its stdin. Programs that the
 /// orchestrator starts for us have none, and there is no shell that could do it.
 pub fn feed(arguments: &[String]) -> io::Error {
-    use std::os::unix::process::CommandExt;
     let [file, dashes, program, rest @ ..] = arguments else {
         return io::Error::other("there is no program");
     };
@@ -154,10 +154,8 @@ pub fn feed(arguments: &[String]) -> io::Error {
         drop(std::fs::remove_file(file));
         drop(std::fs::remove_dir(folder));
     }
-    Command::new(program)
-        .args(rest)
-        .stdin(Stdio::from(input))
-        .exec()
+    let mut command = Command::new(program);
+    become_one(command.args(rest).stdin(Stdio::from(input)))
 }
 
 #[cfg(test)]

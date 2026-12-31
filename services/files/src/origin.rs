@@ -53,7 +53,7 @@ impl Files {
                 if !self.objects.contains_key(&id) {
                     return;
                 }
-                let mut props = vec![val("path", path.to_string_lossy())];
+                let mut props = vec![val("path", crate::place::text(&path))];
                 props.extend(from.map(|f| val("from", f)));
                 self.emit("open", &id, &props);
             }

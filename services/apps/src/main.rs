@@ -169,14 +169,8 @@ fn terminal() -> Option<Vec<String>> {
 
 fn default_files() -> Vec<PathBuf> {
     let own = byo_kit::folders::config();
-    let shared = std::env::var("XDG_CONFIG_DIRS").unwrap_or_default();
-    let shared = if shared.is_empty() {
-        "/etc/xdg"
-    } else {
-        &shared
-    };
     let mut folders = vec![own];
-    folders.extend(shared.split(':').map(PathBuf::from));
+    folders.extend(byo_kit::folders::shared("XDG_CONFIG_DIRS", "/etc/xdg"));
     let data = types::data_folders().into_iter().rev();
     folders.extend(data.map(|f| f.join("applications")));
     let files = folders.iter();
@@ -636,15 +630,12 @@ impl Apps {
 /// What something is: a path or a URL.
 fn kinds_of(item: &str) -> Vec<String> {
     if let Some((scheme, _)) = item.split_once(':')
-        && !item.starts_with('/')
+        && !Path::new(item).is_absolute()
         && scheme != "file"
     {
         return vec![format!("x-scheme-handler/{}", scheme.to_lowercase())];
     }
-    let path = match item.strip_prefix("file://") {
-        Some(uri) => byo_kit::uri::decode(&uri[uri.find('/').unwrap_or(0)..]),
-        None => item.to_owned(),
-    };
+    let path = desktop::as_path(item);
     let path = Path::new(&path);
     if path.is_dir() {
         return vec![FOLDER.to_owned()];

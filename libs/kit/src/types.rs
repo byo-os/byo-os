@@ -127,12 +127,11 @@ fn database() -> &'static Database {
 /// Where programs put data for others, the most important last: folders of the system, the one that belongs to our programs, and
 /// that of the user
 pub fn data_folders() -> Vec<PathBuf> {
-    let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
-    let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
+    let shared = crate::folders::shared("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
     let program = std::env::current_exe().and_then(|p| p.canonicalize());
     let own = program.ok().and_then(|p| share_of(&p));
     let own = own.filter(|f| f.is_dir());
-    all_data_folders(&shared, own, crate::folders::data())
+    all_data_folders(shared, own, crate::folders::data())
 }
 
 /// Next to the folder of a program: `/usr/share` for `/usr/bin`, and `target/share` for `target/debug`. So all is found wherever it
@@ -141,8 +140,8 @@ fn share_of(program: &Path) -> Option<PathBuf> {
     Some(program.ancestors().nth(2)?.join("share"))
 }
 
-fn all_data_folders(shared: &str, own: Option<PathBuf>, user: PathBuf) -> Vec<PathBuf> {
-    let mut roots: Vec<PathBuf> = shared.split(':').rev().map(PathBuf::from).collect();
+fn all_data_folders(shared: Vec<PathBuf>, own: Option<PathBuf>, user: PathBuf) -> Vec<PathBuf> {
+    let mut roots: Vec<PathBuf> = shared.into_iter().rev().collect();
     // If it is one of those of the system, someone has chosen its place.
     let own = own.filter(|f| !roots.contains(f));
     roots.extend(own);
@@ -354,7 +353,8 @@ mod tests {
     #[test]
     fn where_data_is() {
         let of = |program: &str| share_of(Path::new(program));
-        let all = |own| all_data_folders("/usr/local/share:/usr/share", own, "/home/ana/d".into());
+        let shared = || ["/usr/local/share", "/usr/share"].map(PathBuf::from).into();
+        let all = |own| all_data_folders(shared(), own, "/home/ana/d".into());
         let paths = |all: &[&str]| all.iter().map(PathBuf::from).collect::<Vec<_>>();
         let usual = ["/usr/share", "/usr/local/share", "/home/ana/d"];
         assert_eq!(all(of("/usr/bin/byo-icons")), paths(&usual));

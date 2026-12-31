@@ -4,13 +4,23 @@
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, Metadata, OpenOptions};
 use std::io::{self, Seek as _, Write};
-use std::os::unix::ffi::{OsStrExt as _, OsStringExt as _};
+#[cfg(unix)]
 use std::os::unix::fs::{MetadataExt as _, OpenOptionsExt as _};
+#[cfg(windows)]
+use std::os::windows::{fs::OpenOptionsExt as _, io::AsRawHandle as _};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 
+#[cfg(unix)]
 use rustix::fs::{CWD, OFlags, RenameFlags, renameat_with};
+#[cfg(unix)]
 use rustix::io::Errno;
+#[cfg(windows)]
+use windows::Win32::Foundation::HANDLE;
+#[cfg(windows)]
+use windows::Win32::Storage::FileSystem::{
+    FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
+};
 
 // -- Writing --------------------------------------------------------------------------------------
 
@@ -68,7 +78,31 @@ pub fn write_unlinked(path: &Path, data: impl AsRef<[u8]>) -> io::Result<()> {
     finish(&mut file, &new, path, data)
 }
 
+/// Nobody can say here who owns a file or how many names it has, so it is always changed itself.
+#[cfg(not(unix))]
+fn can_replace(_: &File, _: &Metadata) -> bool {
+    false
+}
+
+#[cfg(not(unix))]
+fn open_unlinked(path: &Path) -> io::Result<File> {
+    if !fs::symlink_metadata(path)?.is_file() {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    OpenOptions::new().write(true).open(path)
+}
+
+#[cfg(not(unix))]
+pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
+    match fs::symlink_metadata(to) {
+        Ok(_) => Err(io::ErrorKind::AlreadyExists.into()),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => fs::rename(from, to),
+        Err(e) => Err(e),
+    }
+}
+
 /// Another file couldn't have the same owner, or wouldn't be the one that other names lead to.
+#[cfg(unix)]
 fn can_replace(file: &File, old: &Metadata) -> bool {
     let is_same = |new: Metadata| (new.uid(), new.gid()) == (old.uid(), old.gid());
     old.nlink() <= 1 && file.metadata().is_ok_and(is_same)
@@ -87,7 +121,11 @@ fn new_next_to(path: &Path, mode: u32) -> io::Result<(File, PathBuf)> {
     // One that is left from a crash could have other permissions.
     let _ = fs::remove_file(&new);
     let mut options = OpenOptions::new();
-    let file = options.write(true).create_new(true).mode(mode).open(&new)?;
+    #[cfg(unix)]
+    options.mode(mode);
+    #[cfg(not(unix))]
+    let _ = mode;
+    let file = options.write(true).create_new(true).open(&new)?;
     Ok((file, new))
 }
 
@@ -100,6 +138,7 @@ fn finish(file: &mut File, new: &Path, path: &Path, data: &[u8]) -> io::Result<(
     })
 }
 
+#[cfg(unix)]
 fn open_unlinked(path: &Path) -> io::Result<File> {
     let flags = (OFlags::NOFOLLOW | OFlags::NONBLOCK).bits();
     let mut options = OpenOptions::new();
@@ -134,32 +173,189 @@ const MOST: u32 = 10_000;
 /// A name with a number, before what says which kind of file it is
 fn numbered(name: &[u8], is_folder: bool, number: u32) -> OsString {
     if number == 1 {
-        return OsString::from_vec(name.to_vec());
+        return joined(&[name]);
     }
     let archive = name.windows(5).position(|part| part == b".tar.");
     let dot = archive.or_else(|| name.iter().rposition(|b| *b == b'.'));
     // What begins with a dot is hidden, and folders have no kind.
     let dot = dot.filter(|at| *at > 0 && !is_folder);
     let (start, end) = name.split_at(dot.unwrap_or(name.len()));
-    OsString::from_vec([start, format!(" {number}").as_bytes(), end].concat())
+    joined(&[start, format!(" {number}").as_bytes(), end])
+}
+
+/// Parts of a name that was cut before a dot, with text between them
+fn joined(parts: &[&[u8]]) -> OsString {
+    // SAFETY: All come from `as_encoded_bytes`, cut only next to characters of ASCII, or are UTF-8.
+    unsafe { OsString::from_encoded_bytes_unchecked(parts.concat()) }
 }
 
 /// `name`, and then others that are like it: `a.txt`, `a 2.txt` and so on. This is for trying one after the other, so that
 /// nobody else can take one in between.
 pub fn names(name: impl AsRef<OsStr>, is_folder: bool) -> impl Iterator<Item = OsString> {
-    let name = name.as_ref().as_bytes().to_vec();
+    let name = name.as_ref().as_encoded_bytes().to_vec();
     (1..MOST).map(move |number| numbered(&name, is_folder, number))
 }
 
 /// Where a file can be in a folder without replacing another one. Links that lead nowhere count, too.
 pub fn free(folder: &Path, name: impl AsRef<OsStr>) -> PathBuf {
-    let name = name.as_ref().as_bytes();
+    let name = name.as_ref().as_encoded_bytes();
     let mut all = (1..).map(|number| folder.join(numbered(name, false, number)));
     let free = all.find(|path| fs::symlink_metadata(path).is_err());
     free.expect("there are enough numbers")
 }
 
+/// Why nothing can have a name on this system that would be fine elsewhere. Unix takes all but those with a slash, which nobody
+/// sees as one name.
+pub fn reserved(name: &str) -> Option<&'static str> {
+    cfg!(windows).then(|| reserved_on_windows(name)).flatten()
+}
+
+fn reserved_on_windows(name: &str) -> Option<&'static str> {
+    // What comes after a dot doesn't matter: `con.txt` is the console, too.
+    let start = name.split('.').next().unwrap_or(name).trim_end();
+    let start = start.to_ascii_uppercase();
+    let is_port = |number: &str| {
+        let mut digits = number.chars();
+        let is_digit = digits
+            .next()
+            .is_some_and(|c| matches!(c, '1'..='9' | '¹' | '²' | '³'));
+        is_digit && digits.next().is_none()
+    };
+    let port = start.strip_prefix("COM").or(start.strip_prefix("LPT"));
+    if name.contains(is_never_in_names) {
+        Some("Names can’t contain < > : \" / \\ | ? *")
+    } else if name.ends_with(['.', ' ']) {
+        Some("Names can’t end with a period or a space")
+    } else if matches!(&*start, "CON" | "PRN" | "AUX" | "NUL") || port.is_some_and(is_port) {
+        Some("This name is reserved by Windows")
+    } else {
+        None
+    }
+}
+
+/// The characters that names can't have on Windows
+fn is_never_in_names(c: char) -> bool {
+    c < ' ' || "<>:\"/\\|?*".contains(c)
+}
+
+/// Why a file can't have a name that someone has typed
+pub fn problem_with(name: &str) -> Option<&'static str> {
+    match (
+        name.contains('/') || matches!(name, "." | ".."),
+        reserved(name),
+    ) {
+        (_, Some(problem)) => Some(problem),
+        (true, None) => Some("Names can’t contain “/”"),
+        (false, None) => None,
+    }
+}
+
+/// A name that a file can have, as much as possible like this one, which may be from anywhere. It is empty if nothing is left.
+pub fn allowed(name: &str) -> String {
+    match cfg!(windows) {
+        true => allowed_on_windows(name),
+        false => name.replace('/', "-"),
+    }
+}
+
+fn allowed_on_windows(name: &str) -> String {
+    let name = name.replace(is_never_in_names, "-");
+    let name = name.trim_end_matches(['.', ' ']);
+    match reserved_on_windows(name) {
+        Some(_) => format!("_{name}"),
+        None => name.to_owned(),
+    }
+}
+
+/// What is before and after the first `separator`, a character of ASCII, in a name or path that may not be text
+pub fn split_once(text: &OsStr, separator: u8) -> Option<(&OsStr, &OsStr)> {
+    assert!(separator.is_ascii());
+    let bytes = text.as_encoded_bytes();
+    let at = bytes.iter().position(|b| *b == separator)?;
+    // SAFETY: Both come from `as_encoded_bytes`, cut next to a character of ASCII.
+    let part = |bytes| unsafe { OsStr::from_encoded_bytes_unchecked(bytes) };
+    Some((part(&bytes[..at]), part(&bytes[at + 1..])))
+}
+
+// -- Which file it is -----------------------------------------------------------------------------
+
+/// What a file or folder is, whatever it is called
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Identity {
+    pub disk: u64,
+    /// Its number on the disk
+    pub number: u64,
+    /// How many names it has
+    pub names: u64,
+}
+
+impl Identity {
+    /// Whether both are the same file
+    pub fn is(&self, other: &Self) -> bool {
+        (self.disk, self.number) == (other.disk, other.number)
+    }
+}
+
+#[cfg(unix)]
+impl Identity {
+    /// Links count as what they lead to.
+    pub fn of(path: &Path) -> io::Result<Self> {
+        fs::metadata(path).map(|info| Self::from(&info))
+    }
+
+    /// Links aren't followed.
+    pub fn of_link(path: &Path) -> io::Result<Self> {
+        fs::symlink_metadata(path).map(|info| Self::from(&info))
+    }
+}
+
+#[cfg(unix)]
+impl From<&Metadata> for Identity {
+    fn from(info: &Metadata) -> Self {
+        Self {
+            disk: info.dev(),
+            number: info.ino(),
+            names: info.nlink(),
+        }
+    }
+}
+
+#[cfg(windows)]
+impl Identity {
+    /// Links count as what they lead to.
+    pub fn of(path: &Path) -> io::Result<Self> {
+        Self::with(path, 0)
+    }
+
+    /// Links aren't followed.
+    pub fn of_link(path: &Path) -> io::Result<Self> {
+        Self::with(path, FILE_FLAG_OPEN_REPARSE_POINT.0)
+    }
+
+    fn with(path: &Path, flags: u32) -> io::Result<Self> {
+        use windows::Win32::Storage::FileSystem::{
+            BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle,
+        };
+
+        let mut options = OpenOptions::new();
+        // It is only asked about, and can be a folder.
+        options.access_mode(0);
+        options.custom_flags(flags | FILE_FLAG_BACKUP_SEMANTICS.0);
+        let file = options.open(path)?;
+        let mut info = BY_HANDLE_FILE_INFORMATION::default();
+        // SAFETY: The file is open, and `info` is what it wants.
+        unsafe { GetFileInformationByHandle(HANDLE(file.as_raw_handle()), &mut info) }?;
+        let number = u64::from(info.nFileIndexHigh) << 32 | u64::from(info.nFileIndexLow);
+        Ok(Self {
+            disk: info.dwVolumeSerialNumber.into(),
+            number,
+            names: info.nNumberOfLinks.into(),
+        })
+    }
+}
+
 /// Give a file or folder another name or place on the same disk. Nothing is replaced: it is an error if something is there.
+#[cfg(unix)]
 pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
     match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
         // Not every kind of disk can do that.
@@ -174,6 +370,7 @@ pub fn rename(from: &Path, to: &Path) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use std::fs::Permissions;
+    use std::os::unix::ffi::OsStrExt as _;
     use std::os::unix::fs::{PermissionsExt as _, symlink};
 
     use super::*;
@@ -293,7 +490,58 @@ mod tests {
         // Not everything is UTF-8.
         let odd = OsStr::from_bytes(b"\xff.txt");
         let second = names(odd, false).nth(1).unwrap();
-        assert_eq!(second.as_bytes(), b"\xff 2.txt");
+        assert_eq!(second.as_encoded_bytes(), b"\xff 2.txt");
+    }
+
+    #[test]
+    fn names_on_windows() {
+        for name in [
+            "a", "a.txt", ".hidden", "console", "com", "com10", "a con", "ü 1.0",
+        ] {
+            assert_eq!(reserved_on_windows(name), None, "{name}");
+            assert_eq!(allowed_on_windows(name), name);
+        }
+        for (name, like) in [
+            ("a:b", "a-b"),
+            ("a\\b/c", "a-b-c"),
+            ("Why?", "Why-"),
+            ("a.", "a"),
+            ("CON", "_CON"),
+            ("nul.tar.gz", "_nul.tar.gz"),
+            ("Com1.txt", "_Com1.txt"),
+            ("...", ""),
+        ] {
+            assert!(reserved_on_windows(name).is_some(), "{name}");
+            assert_eq!(allowed_on_windows(name), like);
+            assert_eq!(reserved_on_windows(like), None, "{like}");
+        }
+    }
+
+    #[test]
+    fn parts_of_paths() {
+        let odd = OsStr::from_bytes(b"a:\xff:b");
+        let (before, after) = split_once(odd, b':').unwrap();
+        assert_eq!(
+            (before.as_bytes(), after.as_bytes()),
+            (&b"a"[..], &b"\xff:b"[..])
+        );
+        assert_eq!(split_once(odd, b'x'), None);
+    }
+
+    #[test]
+    fn the_same_file() {
+        let folder = Folder::new("same");
+        let at = |name: &str| folder.0.join(name);
+        fs::write(at("a"), "1").unwrap();
+        fs::write(at("c"), "1").unwrap();
+        fs::hard_link(at("a"), at("b")).unwrap();
+        symlink("a", at("link")).unwrap();
+        let a = Identity::of(&at("a")).unwrap();
+        assert_eq!(a.names, 2);
+        assert!(a.is(&Identity::of(&at("b")).unwrap()));
+        assert!(a.is(&Identity::of(&at("link")).unwrap()));
+        assert!(!a.is(&Identity::of_link(&at("link")).unwrap()));
+        assert!(!a.is(&Identity::of(&at("c")).unwrap()));
     }
 
     #[test]

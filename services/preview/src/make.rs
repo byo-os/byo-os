@@ -10,6 +10,7 @@ use std::time::{Duration, SystemTime};
 use byo_kit::icons::{self, Picture};
 use byo_kit::programs;
 use byo_kit::types;
+use byo_kit::uri::written;
 use md5::{Digest, Md5};
 
 /// The largest picture that is read as a whole.
@@ -40,7 +41,17 @@ pub fn is_in_cloud(path: &Path) -> bool {
     {
         crate::mac::is_in_cloud(path)
     }
-    #[cfg(not(target_os = "macos"))]
+    // Such as those of OneDrive
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt as _;
+        const OFFLINE: u32 = 0x1000;
+        const RECALL_ON_OPEN: u32 = 0x4_0000;
+        const RECALL_ON_DATA_ACCESS: u32 = 0x40_0000;
+        let is_away = OFFLINE | RECALL_ON_OPEN | RECALL_ON_DATA_ACCESS;
+        std::fs::metadata(path).is_ok_and(|i| i.file_attributes() & is_away != 0)
+    }
+    #[cfg(not(any(target_os = "macos", windows)))]
     {
         let _ = path;
         false
@@ -418,9 +429,8 @@ impl Cache {
 }
 
 fn uri_of(path: &Path) -> String {
-    use std::os::unix::ffi::OsStrExt;
     let mut uri = "file://".to_owned();
-    for byte in path.as_os_str().as_bytes() {
+    for byte in written(path).iter() {
         // As GLib writes them, so that the names are the same.
         match byte {
             b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' => uri.push(char::from(*byte)),

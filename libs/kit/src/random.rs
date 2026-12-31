@@ -16,6 +16,24 @@ pub fn id() -> String {
     hex(&bytes::<16>())
 }
 
+/// Wasmer’s target has none of the names that the crate knows, so it has to be told where random numbers come from.
+#[cfg(all(target_os = "wasi", target_env = ""))]
+#[unsafe(no_mangle)]
+unsafe extern "Rust" fn __getrandom_v03_custom(
+    ptr: *mut u8,
+    len: usize,
+) -> Result<(), getrandom::Error> {
+    #[link(wasm_import_module = "wasi_snapshot_preview1")]
+    unsafe extern "C" {
+        fn random_get(ptr: *mut u8, len: usize) -> u32;
+    }
+    // SAFETY: there are `len` bytes that may be written to.
+    match unsafe { random_get(ptr, len) } {
+        0 => Ok(()),
+        _ => Err(getrandom::Error::UNEXPECTED),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -6,7 +6,7 @@
 
 use byo::Prop;
 
-use crate::out::val;
+use crate::dialog::Actions;
 use crate::page::{self, Page};
 use crate::props::get;
 
@@ -66,44 +66,35 @@ impl Question<'_> {
             only_people: true,
             ..page::Sheet::new(self.app, self.title, WIDTH)
         };
-        sheet.window(page, |page| {
-            page.text("consent-title", self.title, page::SHEET_TITLE);
-            page.middle("consent-middle", |page| {
-                page.text("consent-text", self.text, "text-sm text-fg w-full");
-                let class = "text-xs text-fg-muted w-full";
-                let once = "You’re only asked once. You can change this in Settings.";
-                page.text("consent-once", once, class);
-                // It stays there, as what isn't mentioned when it is drawn again would.
-                let (more, class) = match self.shows_more {
-                    true => (self.more, class),
-                    false => ("", "hidden"),
-                };
-                page.text("consent-all", more, class);
-            });
-            self.buttons(page);
-        });
-    }
-
-    fn buttons<I>(&self, page: &mut Page<I>) {
-        let class = "w-full shrink-0 flex-row items-center gap-buttons";
-        page.view("consent-row", class, |page| {
-            let label = match self.shows_more {
-                true => "Hide Details",
-                false => "Show Details",
+        let content = |page: &mut Page<I>| {
+            page.text("consent-text", self.text, "text-sm text-fg w-full");
+            let class = "text-xs text-fg-muted w-full";
+            let once = "You’re only asked once. You can change this in Settings.";
+            page.text("consent-once", once, class);
+            // It stays there, as what isn't mentioned when it is drawn again would.
+            let (more, class) = match self.shows_more {
+                true => (self.more, class),
+                false => ("", "hidden"),
             };
-            let props = [val("label", label), val("variant", "ghost")];
-            page.put("button", MORE, &props);
-            page.view("consent-between", "flex-1", |_| ());
-            page.put("button", NO, &[val("label", "Cancel")]);
-            let props = [val("label", self.yes), val("variant", "primary")];
-            page.put("button", YES, &props);
-        });
+            page.text("consent-all", more, class);
+        };
+        let label = match self.shows_more {
+            true => "Hide Details",
+            false => "Show Details",
+        };
+        let actions = Actions::new()
+            .extra(MORE, label)
+            .variant("ghost")
+            .cancel(NO, "Cancel")
+            .confirm(YES, self.yes);
+        sheet.draw(page, content, actions);
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::out::val;
 
     #[test]
     fn only_people_answer() {

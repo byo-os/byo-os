@@ -1,7 +1,6 @@
 //! What someone shares, and which of it a target can take.
 
 use std::io::Read;
-use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
@@ -144,7 +143,7 @@ impl Content {
         let mut paths: Vec<PathBuf> = text("paths")
             .unwrap_or_default()
             .lines()
-            .filter(|p| p.starts_with('/'))
+            .filter(|p| Path::new(p).is_absolute())
             .map(PathBuf::from)
             .collect();
         let url = text("url").and_then(read_url);
@@ -293,10 +292,10 @@ pub fn file_name(name: &str) -> String {
         .map(|c| if c == '/' || c.is_control() { '-' } else { c })
         .take(80)
         .collect();
-    let name = name.trim().trim_start_matches('.');
+    let name = byo_kit::files::allowed(name.trim().trim_start_matches('.'));
     match name.is_empty() {
         true => "Shared".to_owned(),
-        false => name.to_owned(),
+        false => name,
     }
 }
 
@@ -329,10 +328,7 @@ fn place(folder: &Path, name: &str) -> std::io::Result<PathBuf> {
     let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH);
     let time = time.unwrap_or_default().as_nanos();
     let own = folder.join(format!("{time}-{}", std::process::id()));
-    std::fs::DirBuilder::new()
-        .recursive(true)
-        .mode(0o700)
-        .create(&own)?;
+    byo_kit::folders::make_private(&own)?;
     Ok(own.join(file_name(name)))
 }
 

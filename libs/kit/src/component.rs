@@ -10,7 +10,9 @@
 pub mod items;
 pub mod list;
 
+use std::env::consts::EXE_SUFFIX;
 use std::io::{BufRead as _, BufReader, Read, Result};
+#[cfg(unix)]
 use std::os::unix::process::CommandExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -54,11 +56,42 @@ pub fn program(name: &str) -> Option<PathBuf> {
         .into_iter()
         .chain(FOLDERS.map(PathBuf::from))
         .filter(|folder| folder.is_absolute())
-        .map(|folder| folder.join(name))
+        .map(|folder| folder.join(file_of(name)))
         .find(|path| is_program(path))
 }
 
+/// Whether a file with the name of a program is in the `PATH`, or at the path that it says
+pub fn is_installed(program: &str) -> bool {
+    let file = file_of(program);
+    if program.contains(std::path::is_separator) {
+        return Path::new(&file).is_file();
+    }
+    let paths = std::env::var_os("PATH").unwrap_or_default();
+    std::env::split_paths(&paths).any(|p| p.join(&file).is_file())
+}
+
+/// Programs of Windows end with `.exe`, and those of others with nothing.
+fn file_of(program: &str) -> String {
+    match program.ends_with(EXE_SUFFIX) {
+        true => program.to_owned(),
+        false => format!("{program}{EXE_SUFFIX}"),
+    }
+}
+
+/// Only the name of a file says here whether it can be started. In a browser, none can.
+#[cfg(not(unix))]
+pub fn is_program(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e == "exe") && path.is_file()
+}
+
+/// Nobody knows here who has put it there.
+#[cfg(not(unix))]
+pub fn system_program(_: &str) -> Option<PathBuf> {
+    None
+}
+
 /// Whether it is a file that can be started
+#[cfg(unix)]
 pub fn is_program(path: &Path) -> bool {
     use std::os::unix::fs::PermissionsExt as _;
     let found = std::fs::metadata(path);
@@ -66,6 +99,7 @@ pub fn is_program(path: &Path) -> bool {
 }
 
 /// A program that nobody but the system itself could have put there
+#[cfg(unix)]
 pub fn system_program(name: &str) -> Option<PathBuf> {
     use std::os::unix::fs::MetadataExt as _;
     let mut paths = SYSTEM_FOLDERS.iter().map(|f| Path::new(f).join(name));
@@ -396,11 +430,12 @@ impl Job {
         command: &mut Command,
         mut tell: impl FnMut(What) + Send + 'static,
     ) -> Result<Self> {
+        #[cfg(unix)]
+        command.process_group(0);
         let mut child = command
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
-            .process_group(0)
             .spawn()?;
         let (said, errors) = (child.stdout.take(), child.stderr.take());
         let job = Self(child.id());

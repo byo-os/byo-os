@@ -13,6 +13,16 @@ pub fn has(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| p.key() == name)
 }
 
+/// What `@` does: set those that are mentioned, and take away those with `~`.
+pub fn patch(props: &mut Vec<Prop>, new: Vec<Prop>) {
+    for prop in new {
+        props.retain(|p| p.key() != prop.key());
+        if !matches!(prop, Prop::Remove { .. }) {
+            props.push(prop);
+        }
+    }
+}
+
 pub fn number(props: &[Prop], name: &str) -> Option<f64> {
     get(props, name)?
         .parse()

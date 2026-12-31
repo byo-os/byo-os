@@ -5,12 +5,16 @@
 //! This is not for what asks people for a password, or works as long as there is something to do.
 
 use std::io::{self, Read};
+#[cfg(unix)]
 use std::os::unix::process::CommandExt;
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
 use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
 
-use rustix::process::{Pid, Signal, kill_process_group};
+#[cfg(unix)]
+use rustix::process::{Pid, Signal, kill_process_group, test_kill_process};
 
 /// More than that is an error.
 const LARGEST: usize = 256 << 20;
@@ -20,6 +24,10 @@ const ERRORS: u64 = 1 << 20;
 
 /// How often to look whether it has ended
 const BEAT: Duration = Duration::from_millis(100);
+
+/// Without it, there would be the window of a console for a moment.
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 /// What a program has said, once it has ended
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -54,18 +62,69 @@ pub fn run(command: &mut Command, patience: Duration) -> io::Result<Done> {
 /// The same, for what may say up to `largest` bytes. If it says more, the error is `FileTooLarge`.
 pub fn run_up_to(command: &mut Command, patience: Duration, largest: usize) -> io::Result<Done> {
     command.stdin(Stdio::null());
+    #[cfg(unix)]
+    command.process_group(0);
+    #[cfg(windows)]
+    command.creation_flags(CREATE_NO_WINDOW);
     let mut child = command
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .process_group(0)
         .spawn()?;
     let done = listen(&mut child, Instant::now() + patience, largest);
     if done.is_err() {
         // With all that it has started
+        #[cfg(not(unix))]
+        let _ = child.kill();
+        #[cfg(unix)]
         let _ = kill_process_group(Pid::from_child(&child), Signal::KILL);
         let _ = child.wait();
     }
     done
+}
+
+/// Have another program go on in place of this one. It only returns if that doesn't work.
+#[cfg(unix)]
+pub fn become_one(command: &mut Command) -> io::Error {
+    command.exec()
+}
+
+/// Nothing can take the place of a program here, so this waits for the other one, and ends as it did.
+#[cfg(not(unix))]
+pub fn become_one(command: &mut Command) -> io::Error {
+    match command.status() {
+        Ok(status) => std::process::exit(status.code().unwrap_or(1)),
+        Err(e) => e,
+    }
+}
+
+/// Whether there is a process with this number, whoever it belongs to
+#[cfg(unix)]
+pub fn is_there(process: i32) -> bool {
+    let process = Pid::from_raw(process);
+    process.is_some_and(|p| test_kill_process(p) != Err(rustix::io::Errno::SRCH))
+}
+
+#[cfg(windows)]
+pub fn is_there(process: i32) -> bool {
+    use windows::Win32::Foundation::{CloseHandle, ERROR_INVALID_PARAMETER, STILL_ACTIVE};
+    use windows::Win32::System::Threading::{
+        GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
+    };
+
+    let number = process.cast_unsigned();
+    // SAFETY: The handle is only used here, and closed at the end.
+    unsafe {
+        let handle = match OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, number) {
+            Ok(handle) => handle,
+            // We may not be allowed to look at one that is there.
+            Err(e) => return e.code() != ERROR_INVALID_PARAMETER.to_hresult(),
+        };
+        // One that has ended is kept as long as somebody has a handle.
+        let mut code = 0;
+        let is_known = GetExitCodeProcess(handle, &mut code).is_ok();
+        let _ = CloseHandle(handle);
+        !is_known || code == STILL_ACTIVE.0.cast_unsigned()
+    }
 }
 
 /// What it writes if all goes well, or nothing

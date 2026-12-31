@@ -443,3 +443,5 @@ may ask them, as they could read files for others that those can't read themselv
   told from two.
 - Owners of files, and what they have besides their content, such as ACLs, aren't copied. What was
   deleted for good can't be undone.
+- On Windows, what is deleted goes to the Recycle Bin, and undoing brings it back, but it isn't shown here. If a
+  volume has none, nothing is deleted. Tags and the app that a file is from aren't known there.

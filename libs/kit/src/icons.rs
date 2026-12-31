@@ -533,8 +533,9 @@ pub fn dimensions(data: &[u8]) -> Option<(u32, u32)> {
 /// A name, a path or a `file:` URI, and maybe where the app has its own icons.
 pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     let path = match icon.strip_prefix("file://") {
+        Some(uri) if cfg!(windows) => crate::uri::to_path(uri)?,
         Some(uri) => PathBuf::from(crate::uri::decode(uri)),
-        None if icon.starts_with('/') => icon.into(),
+        None if Path::new(icon).is_absolute() => icon.into(),
         None => find(icon, own, size)?,
     };
     match read(&path, size) {

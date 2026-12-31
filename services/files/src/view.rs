@@ -7,7 +7,7 @@ mod keys;
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::{Path, PathBuf, is_separator};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -234,8 +234,8 @@ fn own_items(lines: &str) -> Vec<(String, String)> {
 fn special_name(path: &Path) -> Option<&'static str> {
     match path {
         path if path == home() => Some("Home"),
-        path if path == crate::ops::trash_files() => Some("Trash"),
-        path if path.parent().is_none() => Some("Computer"),
+        path if Some(path) == crate::ops::trash_files().as_deref() => Some("Trash"),
+        path if path.parent().is_none() && crate::system::root().is_some() => Some("Computer"),
         _ => None,
     }
 }
@@ -282,9 +282,11 @@ pub fn patterns(text: &str) -> Vec<String> {
 
 fn expand_home(path: &str) -> PathBuf {
     match path.strip_prefix('~') {
-        Some(rest) if rest.is_empty() || rest.starts_with('/') => {
-            home().join(rest.trim_start_matches('/'))
+        Some(rest) if rest.is_empty() || rest.starts_with(is_separator) => {
+            home().join(rest.trim_start_matches(is_separator))
         }
+        // On Windows, that would be the drive of whatever folder this program is in.
+        _ if path == "/" => byo_kit::folders::root(),
         _ => path.into(),
     }
 }
@@ -1889,7 +1891,7 @@ impl View {
         let seen: HashSet<&Path> = files.chain(stacks).map(|f| f.path.as_path()).collect();
         let shows_hidden = self.show_hidden;
         let is_lost = |p: &PathBuf| {
-            let is_hidden = !shows_hidden && place::name_of(p).starts_with('.');
+            let is_hidden = !shows_hidden && crate::folder::is_hidden(p);
             // Others may be in a folder that isn't read yet.
             let is_below = p.ancestors().skip(1).any(|a| seen.contains(a));
             !seen.contains(p.as_path()) && (is_hidden || is_below)
@@ -1948,6 +1950,6 @@ const SHOWN: [Sort; 3] = [Sort::Size, Sort::Modified, Sort::Kind];
 
 /// The paths of files, in the way that events have them.
 pub fn join_paths(paths: &[PathBuf]) -> String {
-    let paths = paths.iter().map(|p| p.to_string_lossy());
+    let paths = paths.iter().map(|p| place::text(p));
     paths.collect::<Vec<_>>().join("\n")
 }

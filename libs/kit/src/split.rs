@@ -2,7 +2,7 @@
 //! `services/controls/CONTROLS.md`. If there is only space for one, the rest slides over the sidebar, and the app gets
 //! `!back` for `split` if someone swipes it away.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 
 use byo::Prop;
 
@@ -39,6 +39,24 @@ impl Panes {
     }
 }
 
+/// Where someone is, for the address of a page and so on, see `platforms/ROUTES.md`
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Route<'a> {
+    /// Such as `/notes/Work`, see [`crate::routes`]. The app gets `("split", "navigate")` for another one.
+    At(&'a str),
+    /// This one is only about the layout. Something else has the route.
+    Private,
+}
+
+impl Route<'_> {
+    fn prop(self) -> Prop {
+        match self {
+            Self::At(route) => val("route", route),
+            Self::Private => flag("private"),
+        }
+    }
+}
+
 /// The view `side`, and what is next to it. `app_id` is what the width is remembered as, which is `width` until
 /// someone changes it.
 pub fn split<I>(
@@ -48,7 +66,28 @@ pub fn split<I>(
     side: impl FnOnce(&mut Page<I>),
     rest: impl FnOnce(&mut Page<I>),
 ) {
-    draw(page, app_id, width, side_class(Panes::Both), side, rest);
+    draw(
+        page,
+        app_id,
+        width,
+        side_class(Panes::Both),
+        None,
+        side,
+        rest,
+    );
+}
+
+/// The same with a route
+pub fn split_at<I>(
+    page: &mut Page<I>,
+    app_id: &str,
+    width: u32,
+    route: Route,
+    side: impl FnOnce(&mut Page<I>),
+    rest: impl FnOnce(&mut Page<I>),
+) {
+    let class = side_class(Panes::Both);
+    draw(page, app_id, width, class, Some(route), side, rest);
 }
 
 /// The same for what is below a toolbar, which has the upper corners of the window
@@ -59,7 +98,28 @@ pub fn split_below<I>(
     side: impl FnOnce(&mut Page<I>),
     rest: impl FnOnce(&mut Page<I>),
 ) {
-    draw(page, app_id, width, class_below(Panes::Both), side, rest);
+    draw(
+        page,
+        app_id,
+        width,
+        class_below(Panes::Both),
+        None,
+        side,
+        rest,
+    );
+}
+
+/// The same with a route
+pub fn split_below_at<I>(
+    page: &mut Page<I>,
+    app_id: &str,
+    width: u32,
+    route: Route,
+    side: impl FnOnce(&mut Page<I>),
+    rest: impl FnOnce(&mut Page<I>),
+) {
+    let class = class_below(Panes::Both);
+    draw(page, app_id, width, class, Some(route), side, rest);
 }
 
 fn draw<I>(
@@ -67,23 +127,38 @@ fn draw<I>(
     app_id: &str,
     width: u32,
     class: &'static str,
+    route: Option<Route>,
     side: impl FnOnce(&mut Page<I>),
     rest: impl FnOnce(&mut Page<I>),
 ) {
     SAID.set(Some((Panes::Both, class)));
-    let props = [
+    PLACE.set(match route {
+        Some(Route::At(route)) => route.to_owned(),
+        _ => String::new(),
+    });
+    let mut props = vec![
         val("name", app_id),
         val("sidebar-width", width.to_string()),
         val("panes", "both"),
         flag("collapsible"),
         val("class", "w-full h-full"),
     ];
+    props.extend(route.map(Route::prop));
     page.put_with("navigation-view", SPLIT, &props, |page| {
         page.slot("sidebar", |page| {
             page.view("side", class, side);
         });
         rest(page);
     });
+}
+
+/// Where someone is now. Apps can say it whenever they draw, as it is only sent if it is another place than before.
+pub fn go<I>(page: &mut Page<I>, route: &str) {
+    if PLACE.with_borrow(|place| place == route) {
+        return;
+    }
+    PLACE.set(route.to_owned());
+    page.patch("navigation-view", SPLIT, &[val("route", route)]);
 }
 
 /// What the sidebar looks like, for apps that make their `navigation-view` themselves. The view that fills it has this class,
@@ -115,6 +190,8 @@ pub fn show_below<I>(page: &mut Page<I>, panes: Panes) {
 thread_local! {
     /// What was said last, as apps draw everything whenever something changes
     static SAID: Cell<Option<(Panes, &'static str)>> = const { Cell::new(None) };
+    /// The same for the route
+    static PLACE: RefCell<String> = const { RefCell::new(String::new()) };
 }
 
 fn patch<I>(page: &mut Page<I>, panes: Panes, class: &'static str) {
@@ -285,5 +362,26 @@ mod tests {
         assert!(out.contains("+navigation-view split name=org.a sidebar-width=200 panes=both"));
         assert!(out.find("::sidebar") < out.find("+view right"));
         assert!(out.contains("@navigation-view split panes=content"));
+        assert!(!out.contains("route") && !out.contains("private"));
+    }
+
+    #[test]
+    fn places_and_layout() {
+        let nothing = |_: &mut Page| ();
+        let mut page = Page::new(());
+        let route = Route::At("/a/b");
+        split_at(&mut page, "org.a", 200, route, nothing, nothing);
+        go(&mut page, "/a/b");
+        go(&mut page, "/c");
+        go(&mut page, "/c");
+        split_below_at(&mut page, "org.a", 200, Route::Private, nothing, nothing);
+        let out = String::from_utf8(page.commands).unwrap();
+        let (first, second) = out.split_once("@navigation-view split route=").unwrap();
+        assert!(
+            first.contains(" route=") && !first.contains("private"),
+            "{out}"
+        );
+        assert!(second.contains(" private"), "{out}");
+        assert!(!second.contains(" route="), "{out}");
     }
 }

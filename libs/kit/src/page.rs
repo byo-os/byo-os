@@ -47,7 +47,7 @@ pub const SHEET: &str = "w-full h-full flex-col gap-3 p-dialog skin-window-conte
 pub const SHEET_TITLE: &str =
     "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
 
-/// The row of buttons at the end of a sheet
+/// The row of buttons at the end of a sheet, which the `dialog` of the controls daemon draws. Others use `dialog::Actions`.
 pub const BUTTONS: &str = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
 
 /// A sheet that is as high as what is in it, so nobody has to know how high that is. See “Windows as high as their
@@ -98,31 +98,21 @@ impl<'a> Sheet<'a> {
         });
     }
 
-    /// All of it: the title, what scrolls, and a row of buttons.
+    /// All of it: the title, what scrolls, and the buttons, in the `dialog` `{id}-dialog`.
     pub fn draw<I>(
         &self,
         page: &mut Page<I>,
         content: impl FnOnce(&mut Page<I>),
-        buttons: impl FnOnce(&mut Page<I>),
+        actions: Actions,
     ) {
-        let id = |part: &str| format!("{}-{part}", self.id);
+        let id = format!("{}-dialog", self.id);
         self.window(page, |page| {
-            page.text(&id("title"), self.title, SHEET_TITLE);
-            page.middle(&id("middle"), content);
-            page.view(&id("buttons"), BUTTONS, buttons);
+            Dialog::new(&id, self.title, actions).draw(page, content);
         });
     }
 }
 
-/// The same as `Page::middle` for sheets that are drawn in parts
-pub fn middle(id: &str, parts: Vec<Part>) -> Part {
-    Part::new("scroll-view", format!("{id}-scroll"), |_, page| {
-        page.middle(id, |page| {
-            parts.into_iter().for_each(|part| part.draw(page))
-        });
-    })
-}
-
+use crate::dialog::{Actions, Dialog};
 use crate::out::{SharedOut, flag, val};
 use crate::props::get;
 
@@ -223,7 +213,7 @@ impl<I> Page<I> {
         f(&mut Emitter::new(&mut self.commands)).expect("there is memory");
     }
 
-    fn inside(&mut self, f: impl FnOnce(&mut Self)) {
+    pub(crate) fn inside(&mut self, f: impl FnOnce(&mut Self)) {
         self.commands.extend(b" {");
         self.places.around.push(self.places.last.clone());
         f(self);
@@ -562,32 +552,26 @@ mod tests {
             ..Sheet::new("org.byo.Notes", "Export", 400)
         };
         let mut page = Page::new(());
-        let button = |page: &mut Page| page.put("button", "sheet-no", &[]);
-        sheet.draw(&mut page, |page| page.text("a", "b", "c"), button);
+        let actions = Actions::new().cancel("sheet-no", "Cancel");
+        sheet.draw(&mut page, |page| page.text("a", "b", "c"), actions);
         let out = String::from_utf8(page.commands).unwrap();
         assert!(out.contains("width=400 fit-height sheet modal"), "{out}");
         assert!(out.contains("+view sheet-body ") && out.contains("only-people"));
         assert!(!out.contains(" height="), "{out}");
-        // Only the middle scrolls.
-        let at = |part: &str| out.find(part).expect(part);
-        assert!(at("+text sheet-title") < at("+scroll-view sheet-middle-scroll"));
-        assert!(at("events=none fits {") < at("+text a"));
-        assert!(at("+text a") < at("+view sheet-buttons"));
+        assert!(out.contains("+dialog sheet-dialog title=Export"), "{out}");
 
         // The same in parts
         let text = |id: &str| Part::new("text", id, |id, page| page.text(id, "b", "c"));
+        let dialog = Dialog::new("d", "Export", Actions::default());
         let mut parts = Parts::default();
         let mut page: Page = Page::new(());
-        parts.update(
-            "sheet-body",
-            vec![middle("m", vec![text("a"), text("b")])],
-            &mut page,
-        );
+        let all = vec![dialog.part(vec![text("a"), text("b")])];
+        parts.update("sheet-body", all, &mut page);
         let mut page: Page = Page::new(());
-        parts.update("sheet-body", vec![middle("m", vec![text("b")])], &mut page);
+        parts.update("sheet-body", vec![dialog.part(vec![text("b")])], &mut page);
         let out = String::from_utf8(page.commands).unwrap();
-        assert!(out.trim().starts_with("-text a"), "{out}");
-        assert!(out.contains("+scroll-view m-scroll"), "{out}");
+        assert!(out.contains("-text a"), "{out}");
+        assert!(out.contains("+dialog d "), "{out}");
     }
 
     #[test]

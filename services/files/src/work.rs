@@ -2,7 +2,6 @@
 //! and apps that can open something.
 
 use std::collections::{HashMap, VecDeque};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -12,6 +11,7 @@ use std::time::{Duration, Instant};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
+use byo_kit::files::{Identity, reserved};
 use byo_kit::out::{clean, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
@@ -243,7 +243,7 @@ fn action_for(paths: &[PathBuf], folder: &Path, props: &[Prop]) -> &'static str 
 
 /// Whether both are on the same disk, so that moving is only another name.
 fn is_same_disk(a: &Path, b: &Path) -> bool {
-    let disk = |p: &Path| std::fs::metadata(p).map(|i| i.dev()).ok();
+    let disk = |p: &Path| Identity::of(p).map(|i| i.disk).ok();
     disk(a).is_some_and(|d| Some(d) == disk(b))
 }
 
@@ -596,7 +596,7 @@ impl Files {
                 if let Some((_, path, apps)) = &self.work.menu
                     && let Some(app) = apps.get(index).cloned()
                 {
-                    let paths = path.to_string_lossy().into_owned();
+                    let paths = place::text(path);
                     self.ask("launch", &app, &[val("paths", paths)]);
                 }
             }
@@ -642,7 +642,7 @@ impl Files {
             val("title", "Extract To"),
             val("accept", "Extract"),
         ];
-        props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
+        props.extend(folder.map(|f| val("folder", place::text(f))));
         let window = view.settings.window.as_deref();
         props.extend(window.map(|w| val("parent", w)));
         let id = format!("ask{}", self.work.number());
@@ -839,7 +839,7 @@ impl Files {
         let file = file.filter(|e| place::is_local(&e.path));
         if let Some(file) = file {
             let path = file.path.clone();
-            let paths = val("paths", path.to_string_lossy());
+            let paths = val("paths", place::text(&path));
             self.work.menu = Some((object.to_owned(), path, Vec::new()));
             if let Some(opener) = self.work.opener.clone() {
                 self.ask("apps", &opener, &[paths]);
@@ -1022,7 +1022,7 @@ impl Files {
         let name = pasting
             .name
             .clone()
-            .filter(|n| !n.contains('/') && !n.is_empty());
+            .filter(|n| !n.contains('/') && !n.is_empty() && reserved(n).is_none());
         let name = name.unwrap_or_else(|| {
             let kind = kind.split(';').next().unwrap_or(kind);
             let end = match kind {

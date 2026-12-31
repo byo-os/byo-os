@@ -102,7 +102,7 @@ impl Out {
         if let Err(e) = result.and_then(|()| self.writer.flush()) {
             // Nobody is there any more.
             tracing::error!("can't write to stdout: {e}");
-            std::process::exit(1);
+            byo::pipes::exit(1);
         }
     }
 

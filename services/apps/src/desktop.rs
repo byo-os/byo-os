@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
+pub use byo_kit::component::is_installed as exists;
 use byo_kit::uri;
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -287,34 +288,20 @@ impl App {
 
 pub fn as_path(item: &str) -> String {
     match item.strip_prefix("file://") {
-        // There can be a host before the path.
-        Some(rest) => uri::decode(&rest[rest.find('/').unwrap_or(0)..]),
+        Some(rest) => match uri::to_path(rest) {
+            Some(path) => path.to_string_lossy().into_owned(),
+            None => uri::decode(rest),
+        },
         None => item.to_owned(),
     }
 }
 
 pub fn as_url(item: &str) -> String {
-    if !item.starts_with('/') {
-        return item.to_owned();
+    let path = Path::new(item);
+    match path.is_absolute() {
+        true => uri::of_path(path),
+        false => item.to_owned(),
     }
-    let mut url = String::from("file://");
-    for byte in item.bytes() {
-        match byte {
-            b'/' | b'-' | b'.' | b'_' | b'~' => url.push(byte.into()),
-            _ if byte.is_ascii_alphanumeric() => url.push(byte.into()),
-            _ => url += &format!("%{byte:02X}"),
-        }
-    }
-    url
-}
-
-/// Whether a program is installed.
-pub fn exists(program: &str) -> bool {
-    if program.contains('/') {
-        return Path::new(program).is_file();
-    }
-    let paths = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&paths).any(|p| p.join(program).is_file())
 }
 
 /// All files in `folder` and those in it, with their IDs.
