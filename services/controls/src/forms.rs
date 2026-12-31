@@ -7,6 +7,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::aria;
 use crate::expand::{control_height, control_text};
 use crate::keys;
 use crate::state::{Daemon, expansion_prefix, number};
@@ -256,10 +257,42 @@ impl Form {
         } else if self.has_focus {
             props.push(Prop::val("events", "focus, blur"));
         }
-        if let Some(name) = self.props.get("aria-label") {
+        let label = self.props.get("aria-label");
+        let label = label.or(self.props.get("label").filter(|_| self.kind != "switch"));
+        if let Some(name) = label.filter(|l| !l.is_empty()) {
             props.push(Prop::val("aria-label", name.clone()));
         }
+        props.extend(self.meaning());
         props
+    }
+
+    /// What it is called in ARIA, and in which state it is
+    fn meaning(&self) -> Vec<Prop> {
+        let mut props = match self.kind.as_str() {
+            "switch" => vec![
+                aria::role("switch"),
+                aria::state("aria-checked", self.is_on()),
+            ],
+            "radio-group" | "segmented" => vec![aria::role("radiogroup")],
+            "tabs" => vec![aria::role("tablist")],
+            "stepper" => {
+                let range = aria::range(self.amount(), self.number("min"), self.number("max"));
+                std::iter::once(aria::role("spinbutton"))
+                    .chain(range)
+                    .collect()
+            }
+            _ => Vec::new(),
+        };
+        props.extend(aria::disabled(self.is("disabled")));
+        props
+    }
+
+    /// The same for one of the options
+    fn option_meaning(&self, is_chosen: bool) -> [Prop; 2] {
+        match self.kind.as_str() {
+            "tabs" => [aria::role("tab"), aria::state("aria-selected", is_chosen)],
+            _ => [aria::role("radio"), aria::state("aria-checked", is_chosen)],
+        }
     }
 
     fn draw(&self, em: &mut Em) -> io::Result<()> {
@@ -427,9 +460,12 @@ impl Form {
                 // Without one that is chosen, the first one is where the keys begin.
                 let has_ring = is_chosen || chosen.is_none() && i == 0;
                 let ring = if has_ring { self.ring() } else { "" };
+                let [role, checked] = self.option_meaning(is_chosen);
                 let props = [
                     class("flex-row items-center gap-group"),
                     Prop::val("events", "pointerenter, pointerleave"),
+                    role,
+                    checked,
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let look = format!(
@@ -505,9 +541,12 @@ impl Form {
                     "{grow} items-center justify-center px-tab {}{place}",
                     skins(item, "")
                 );
+                let [role, checked] = self.option_meaning(chosen == Some(i));
                 let props = [
                     class(look),
                     Prop::val("events", "pointerenter, pointerleave"),
+                    role,
+                    checked,
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let size = control_text(self.get("size"));
@@ -848,7 +887,16 @@ impl Form {
 
     fn draw_progress(&self, em: &mut Em) -> io::Result<()> {
         let look = format!("flex flex-col gap-1 {}", self.get("class"));
-        em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
+        let mut root = vec![class(look), aria::role("progressbar")];
+        root.extend(
+            self.done()
+                .into_iter()
+                .flat_map(|done| aria::range(done * 100.0, Some(0.0), Some(100.0))),
+        );
+        let label = ["aria-label", "label"].map(|name| self.get(name));
+        let label = label.into_iter().find(|l| !l.is_empty());
+        root.extend(label.map(|l| Prop::val("aria-label", l.to_owned())));
+        em.upsert_with("view", &self.part("root"), &root, |em| {
             self.draw_header(em)?;
             let look = "w-full relative h-track overflow-clip skin-progress-track";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {

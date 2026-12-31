@@ -1,0 +1,9 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "lib": ["ES2022", "DOM", "DOM.Iterable", "DOM.AsyncIterable", "ESNext.Disposable"],
+        "module": "ES2022", "moduleResolution": "bundler", "noUnusedLocals": false, "outFile": null, "outDir": "../../../target/web-desktop/modules"
+    },
+    "files": ["../wasix/pipes.d.ts", "../types.ts", "../icons.ts", "../layout.ts", "../safe.ts", "../text.ts", "../classes.ts",
+        "protocol.ts", "tree.ts", "input.ts", "edit.ts", "compositor.ts", "start.ts"]
+}

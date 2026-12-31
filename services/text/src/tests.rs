@@ -1051,3 +1051,38 @@ fn long_texts_with_styles() {
     // It was more than two seconds when styles were looked up from the start for each paragraph.
     assert!(start.elapsed() < std::time::Duration::from_secs(1));
 }
+
+#[test]
+fn whoever_shows_a_field_can_edit_its_text() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.0.is_native = true;
+    let out = t.send("?expand 0 app:f kind=text-field value=ab placeholder=Name");
+    has(&out, "+text-edit app_-f-edit ");
+    has(
+        &out,
+        "placeholder=Name focusable events=\"focus,blur,input,keydown\" value=ab revision=1",
+    );
+    has_not(&out, "+text ");
+    let mut event =
+        |kind: &str, props: &str| t.send(&format!("!{kind} 0 app_-f-edit seat=c:s {props}"));
+    event("focus", "");
+    // What it says itself isn't sent back.
+    let out = event("input", "value=abc");
+    has(&out, "!input 0 app:f value=abc seat=c:s");
+    has_not(&out, "text-edit");
+    let out = event("keydown", "key=Enter");
+    has(&out, "!change 0 app:f value=abc seat=c:s entered");
+    has(&out, "!ack keydown 0 handled=false");
+    // The app wants something else.
+    let out = t.send("?expand 1 app:f kind=text-field value=\"\"");
+    has(&out, "value=\"\" revision=2");
+    has(
+        &t.send(".focus app:f seat=c:s"),
+        ".focus app_-f-edit seat=c:s",
+    );
+    has(
+        &t.send(".select app:f seat=c:s"),
+        ".select app_-f-edit seat=c:s",
+    );
+}

@@ -9,6 +9,7 @@ mod edit;
 mod field;
 mod html;
 mod menu;
+mod native;
 mod rich;
 mod speech;
 mod verb;
@@ -163,6 +164,8 @@ struct Daemon {
     clipboards: HashMap<(String, bool), Clipboard>,
     /// Not everyone wants the latter.
     has_primary: bool,
+    /// Whoever shows a field edits its text.
+    is_native: bool,
     /// Fields and seats that wait for the answer to a `?paste`.
     pasting: HashMap<u64, Pasting>,
     /// How often something was copied here.
@@ -268,6 +271,7 @@ impl Daemon {
             next_hit: 0,
             clipboards: HashMap::new(),
             has_primary: true,
+            is_native: false,
             pasting: HashMap::new(),
             copies: 0,
             sequences: HashMap::new(),
@@ -499,7 +503,7 @@ impl Daemon {
                 MessageKind::Focus | MessageKind::Blur | MessageKind::Text | MessageKind::Compose
             ) && self.fields.contains_key(target.as_ref()) =>
             {
-                let root = format!("{}-root", id_prefix(&target));
+                let root = self.fields[target.as_ref()].focus_part();
                 let kind = kind.as_str();
                 Emitter::new(&mut self.out).frame(|em| em.message(kind, &root, &props[..]))
             }
@@ -562,6 +566,12 @@ impl Daemon {
                 props,
                 ..
             } => match Verb::from_message(&kind, &props) {
+                // Only the element knows where the caret is.
+                Some(_) if self.native_part(&target).is_some() => {
+                    let part = self.native_part(&target).unwrap_or_default();
+                    Emitter::new(&mut self.out)
+                        .frame(|em| em.message(kind.as_str(), &part, &props[..]))
+                }
                 Some(verb) => self.verb(verb, &target, &props),
                 None => Ok(()),
             },
@@ -629,6 +639,9 @@ impl Daemon {
                 });
         field.spelling = self.spelling.clone();
         field.search = sign;
+        if self.is_native && field.native.is_none() {
+            field.native = Some(Default::default());
+        }
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))?;
@@ -681,6 +694,9 @@ impl Daemon {
         let (Some(field), Some(seat)) = (self.fields.get_mut(id), prop(props, "seat")) else {
             return Ok(Handled::No);
         };
+        if field.is_native() {
+            return self.native_event(kind, id, seat, props);
+        }
         let old = field.editor.snapshot();
         let mut commit = false;
         let mut handled = true;
@@ -836,10 +852,57 @@ impl Daemon {
     /// Ask for the focus, if that is `needed`, after something in the field was pressed.
     fn take_focus(&mut self, id: &str, seat: &str, needed: bool) -> io::Result<Handled> {
         if needed {
-            let root = format!("{}-root", id_prefix(id));
+            let field = self.fields.get(id);
+            let root = field.map_or_else(String::new, Field::focus_part);
             Emitter::new(&mut self.out)
                 .frame(|em| em.message("focus", &root, &[Prop::val("seat", seat)]))?;
         }
+        Ok(Handled::Yes)
+    }
+
+    /// The element that has the text of a field, if that isn't drawn here
+    fn native_part(&self, target: &str) -> Option<String> {
+        let field = self.fields.get(target)?;
+        field.is_native().then(|| field.focus_part())
+    }
+
+    /// The same as [`Self::event`] for a field whose text is edited by whoever shows it
+    fn native_event(
+        &mut self,
+        kind: &EventKind,
+        id: &str,
+        seat: &str,
+        props: &[Prop],
+    ) -> io::Result<Handled> {
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(Handled::No);
+        };
+        let old = field.editor.snapshot();
+        let mut commit = false;
+        match kind {
+            EventKind::Focus => field.focus(seat),
+            EventKind::Blur => {
+                field.blur(seat);
+                commit = true;
+            }
+            EventKind::Input => field.typed(prop(props, "value").unwrap_or_default()),
+            EventKind::KeyDown => {
+                // The app may do something else with it.
+                let is_enter = prop(props, "key") == Some("Enter") && !field.editor.is_multiline;
+                if is_enter {
+                    self.report(id, seat, old, true)?;
+                }
+                return Ok(Handled::No);
+            }
+            // Next to the text, such as on the sign for searching
+            EventKind::PointerDown if prop(props, "button") == Some("0") => {
+                return self.take_focus(id, seat, true);
+            }
+            _ => return Ok(Handled::No),
+        }
+        Emitter::new(&mut self.out).frame(|em| field.update(em))?;
+        self.save(id)?;
+        self.report(id, seat, old, commit)?;
         Ok(Handled::Yes)
     }
 
@@ -1500,6 +1563,8 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "text".into());
     let mut daemon = Daemon::new(io::stdout(), client);
+    // For compositors with text fields of their own, such as a browser
+    daemon.is_native = std::env::args().any(|a| a == "--native-text");
     daemon.has_primary = !std::env::args().any(|a| a == "--no-primary");
     Emitter::new(io::stdout())
         .frame(|em| {

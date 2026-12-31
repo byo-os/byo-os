@@ -6,6 +6,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::aria;
 use crate::expand::{control_height, control_text};
 use crate::keys;
 use crate::state::{Daemon, expansion_prefix};
@@ -99,6 +100,9 @@ impl Select {
     fn with_class(&self, class: String) -> Vec<Prop> {
         let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
         let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
+        props.push(aria::role("combobox"));
+        props.push(Prop::val("aria-haspopup", "listbox"));
+        props.extend(aria::disabled(self.is_disabled()));
         if !self.is_disabled() {
             props.push(Prop::val("cursor", "pointer"));
             props.extend(keys::focusable(false));

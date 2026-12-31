@@ -480,6 +480,13 @@ does that for [windows as high as their content](../../services/windows/WINDOWS.
 !fit 0 body width=460 height=381.4
 ```
 
+### Fields of whoever shows them
+
+With `byo-text --native-text`, the daemon still draws the frame of a `text-field` and what is around the text, but the text itself is a `text-edit`, which the
+compositor edits. That is for browsers, where only an `<input>` gets the keyboard of a phone, autofill and input methods. Both say to each other what
+the text is, with a number that tells which one is newer. `services/text/src/native.rs` describes it. A `rich` field is drawn by the daemon as usual. The usual
+compositor has no `text-edit`.
+
 ## Focus over focus
 
 An input method can have fields of its own: think of the search field of an emoji

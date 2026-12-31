@@ -17,14 +17,18 @@ use std::time::{Duration, Instant};
 use byo::byo_vec;
 use byo::protocol::{Command, Prop};
 
-use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender};
-use crate::process::{ProcessId, WriteMsg};
-use crate::router::RouterMsg;
+#[cfg(not(target_os = "wasi"))]
+use crate::{
+    channel::{TrackedUnboundedReceiver, TrackedUnboundedSender},
+    process::{ProcessId, WriteMsg},
+    router::RouterMsg,
+};
 
 /// Main timer service loop. Runs as a tokio task.
 ///
 /// Receives observer projections of `timer` objects via `write_rx`,
 /// tracks deadlines, and fires events when timers expire.
+#[cfg(not(target_os = "wasi"))]
 pub async fn timer_service(
     pid: ProcessId,
     mut write_rx: TrackedUnboundedReceiver<WriteMsg>,
@@ -36,53 +40,59 @@ pub async fn timer_service(
         commands: byo_vec! { #observe timer },
     });
 
-    // qid → deadline
-    let mut timers: HashMap<String, Instant> = HashMap::new();
-    let mut event_seq: u64 = 0;
-
+    let mut timers = Timers::default();
     loop {
-        // Compute sleep duration until the next timer fires.
-        let sleep_dur = timers
-            .values()
-            .map(|d| d.saturating_duration_since(Instant::now()))
-            .min()
-            .unwrap_or(Duration::from_secs(3600));
-
+        let next = timers.next(Instant::now());
         tokio::select! {
             msg = write_rx.recv() => {
                 match msg {
-                    Some(WriteMsg::Byo(commands)) => {
-                        process_observer_commands(&commands, &mut timers);
-                    }
+                    Some(WriteMsg::Byo(commands)) => timers.take(&commands),
                     None => break, // channel closed
                     _ => {} // Graphics/Passthrough — ignore
                 }
             }
-            _ = tokio::time::sleep(sleep_dur) => {
-                let now = Instant::now();
-                let expired: Vec<String> = timers
-                    .iter()
-                    .filter(|(_, deadline)| **deadline <= now)
-                    .map(|(qid, _)| qid.clone())
-                    .collect();
-
-                for qid in expired {
-                    timers.remove(&qid);
-                    let seq = event_seq;
-                    event_seq += 1;
-
-                    // Fire the event and auto-destroy the timer.
-                    let qid_ref = qid.as_str();
-                    let _ = router_tx.send(RouterMsg::Byo {
-                        from: pid,
-                        commands: byo_vec! {
-                            !fire {seq} {qid_ref}
-                            -timer {qid_ref}
-                        },
-                    });
+            _ = tokio::time::sleep(next.unwrap_or(Duration::from_secs(3600))) => {
+                for commands in timers.expired(Instant::now()) {
+                    let _ = router_tx.send(RouterMsg::Byo { from: pid, commands });
                 }
             }
         }
+    }
+}
+
+/// The timers that there are, without anything that waits for them
+#[derive(Default)]
+pub struct Timers {
+    /// qid → deadline
+    all: HashMap<String, Instant>,
+    event_seq: u64,
+}
+
+impl Timers {
+    /// What the orchestrator says about `timer` objects
+    pub fn take(&mut self, commands: &[Command]) {
+        process_observer_commands(commands, &mut self.all);
+    }
+
+    /// How long it is until the next one is over
+    pub fn next(&self, now: Instant) -> Option<Duration> {
+        let all = self.all.values();
+        all.map(|d| d.saturating_duration_since(now)).min()
+    }
+
+    /// Tell whoever has made those that are over. They are gone then.
+    pub fn expired(&mut self, now: Instant) -> Vec<Vec<Command>> {
+        let over = self.all.extract_if(|_, deadline| *deadline <= now);
+        let over: Vec<String> = over.map(|(qid, _)| qid).collect();
+        let tell = over.iter().map(|qid| {
+            let (seq, qid) = (self.event_seq, qid.as_str());
+            self.event_seq += 1;
+            byo_vec! {
+                !fire {seq} {qid}
+                -timer {qid}
+            }
+        });
+        tell.collect()
     }
 }
 

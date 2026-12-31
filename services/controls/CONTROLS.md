@@ -80,6 +80,13 @@ Each is a single stop. So is a `button-group` or a [`toolbar`](TOOLBARS.md): lef
 is `disabled` is left out. Apps get the same events as with a pointer. A window with a default button handles Enter itself, in a
 `keydown` of its body, which hears of it before the button that has the focus is pressed.
 
+## What they are
+
+The views of a control say what it is, with the names of ARIA: `role=switch aria-checked=true`. So whoever shows them, such as a
+[page in a browser](../../platforms/web/desktop/README.md), can tell that to a screen reader. The compositor on a computer ignores these props.
+`aria-label` of a control is its name for those who can't see it. Without one, it is the `label`, or the `tooltip` of a toolbar button that only has
+an icon. A new control needs a `role`, and its state next to it. `aria.rs` has the functions for that.
+
 ## Scrolling
 
 What scrolls is a `scroll-view`, so it has the scroll bars of the theme:

@@ -1,0 +1,6 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": { "outFile": "../../../target/web-desktop/compositor.js" },
+    "files": ["../wasix/pipes.d.ts", "../types.ts", "../icons.ts", "../layout.ts", "../safe.ts", "../text.ts", "../classes.ts",
+        "protocol.ts", "tree.ts", "input.ts", "edit.ts", "compositor.ts"]
+}

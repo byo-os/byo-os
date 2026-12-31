@@ -16,6 +16,7 @@ use byo::protocol::{EventKind, Prop};
 use byo_kit::spelling::Spelling;
 
 use crate::edit::{Editor, SpanKind};
+use crate::native::Shown;
 use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
 use crate::verb::{Habit, Keys};
 use crate::vim::Vim;
@@ -35,7 +36,7 @@ const COLORS: [(&str, &str); 5] = [
 const MAX_ECHOES: usize = 256;
 const MAX_ECHOED: usize = 4 << 20;
 
-const TEXT: &str = "text-sm text-fg leading-[1.4]";
+pub const TEXT: &str = "text-sm text-fg leading-[1.4]";
 
 /// All of the text is saved whenever it changes, so there is an end to that.
 const MAX_SAVED: usize = 1 << 20;
@@ -126,9 +127,11 @@ pub struct Field {
     /// The sign that it has if it is for that, and whether it is there
     pub search: Option<SearchSign>,
     has_sign: bool,
-    prefix: String,
+    /// Whoever shows it edits the text, see `native.rs`.
+    pub native: Option<Shown>,
+    pub prefix: String,
     pub editor: Editor,
-    props: Vec<Prop>,
+    pub props: Vec<Prop>,
     events: EventSubscriptionSet,
     /// Seats that are selecting with the pointer.
     pub dragging: HashSet<String>,
@@ -187,6 +190,7 @@ impl Field {
         Self {
             search: None,
             has_sign: false,
+            native: None,
             prefix: id_prefix(id),
             committed: editor.snapshot(),
             value: prop(props, "value").map(str::to_owned),
@@ -297,7 +301,7 @@ impl Field {
 
     /// The seats that get the focus when the field is new to the compositor, because
     /// that or this process has crashed. Until someone was there, the app decides.
-    fn autofocus(&self) -> Option<Prop> {
+    pub fn autofocus(&self) -> Option<Prop> {
         if !self.touched {
             return flag(&self.props, "autofocus").then(|| Prop::flag("autofocus"));
         }
@@ -988,18 +992,20 @@ impl Field {
         let class = self.root_class();
         let purpose = prop(&self.props, "purpose").map(str::to_owned);
         let enabled = !self.is_disabled();
+        let is_native = self.is_native();
         em.upsert_with(
             "view",
             &root,
             &[
                 Some(Prop::val("class", class)),
                 self.height(),
-                enabled.then(|| match self.waits_for_click() {
+                (enabled && !is_native).then(|| match self.waits_for_click() {
                     true => Prop::val("focusable", "tab"),
                     false => Prop::flag("focusable"),
                 }),
-                self.autofocus(),
-                enabled.then(|| {
+                self.autofocus().filter(|_| !is_native),
+                (enabled && is_native).then(|| Prop::val("events", self.native_events())),
+                (enabled && !is_native).then(|| {
                     let events = "focus,blur,keydown,textinput,composition,pointerdown,\
                                   pointermove,pointerup,lostpointercapture,dblclick,dragover";
                     let click = if self.waits_for_click() { ",click" } else { "" };
@@ -1012,7 +1018,9 @@ impl Field {
             .collect::<Vec<_>>(),
             |em| {
                 let class = [Prop::val("class", self.line_class())];
-                if self.editor.is_multiline {
+                if is_native {
+                    self.draw_native(em, true)?;
+                } else if self.editor.is_multiline {
                     let scroll = format!("{}-scroll", self.prefix);
                     let props = self.scroll();
                     em.upsert_with("scroll-view", &scroll, &props, |em| {
@@ -1034,8 +1042,14 @@ impl Field {
             format!("{}-line", self.prefix),
         );
         self.returning.clear();
-        let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
         let class = Prop::val("class", self.root_class());
+        if self.is_native() {
+            return em.patch_with("view", &root, &[class], |em| {
+                self.draw_search_sign(em)?;
+                self.draw_native(em, false)
+            });
+        }
+        let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
         em.patch_with("view", &root, &[class, autofocus], |em| {
             self.draw_search_sign(em)?;
             self.status(em)

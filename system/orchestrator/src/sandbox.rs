@@ -18,6 +18,7 @@ use mac as system;
 use none as system;
 
 /// Variables that say where others are who could do something for a program
+#[cfg(not(target_os = "wasi"))]
 const WAYS_OUT: [&str; 6] = [
     "BYO_SOCKET",
     "DBUS_SESSION_BUS_ADDRESS",
@@ -63,6 +64,7 @@ impl Report {
         }
     }
 
+    #[cfg(not(target_os = "wasi"))]
     fn note(&mut self, what: &'static str, is_kept: bool) {
         match is_kept {
             true => self.keeps.push(what),
@@ -162,6 +164,7 @@ pub struct Sandbox {
     /// What comes before its arguments
     pub arguments: Vec<String>,
     pub report: Report,
+    #[cfg_attr(target_os = "wasi", allow(dead_code))]
     ready: system::Ready,
 }
 

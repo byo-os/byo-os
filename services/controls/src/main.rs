@@ -6,6 +6,7 @@
 //! (`press`, `change`, `input`) for apps.
 
 mod alert;
+mod aria;
 mod bars;
 mod bottom;
 mod customize;

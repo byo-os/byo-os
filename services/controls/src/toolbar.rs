@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::aria;
 use crate::bars::Place;
 use crate::expand::sign_of;
 use crate::keys;
@@ -633,9 +634,16 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         root.extend(opens_menu(button).then(|| Prop::val("touch-action", "none")));
     }
     let sign = sign_of(button);
-    if let Some(label) = props.get("label").filter(|_| sign.is_some()) {
-        root.push(Prop::val("aria-label", label.clone()));
+    // What it says is its name, unless there is only a picture.
+    let is_picture = sign.is_some() || props.contains_key("icon");
+    let label = props.get("label").filter(|_| is_picture);
+    let name = props.get("aria-label").or(label);
+    if let Some(name) = name.or(props.get("tooltip").filter(|_| is_picture)) {
+        root.push(Prop::val("aria-label", name.clone()));
     }
+    root.push(aria::role("button"));
+    root.extend(opens_menu(button).then(|| Prop::val("aria-haspopup", "menu")));
+    root.extend(aria::disabled(button.disabled));
     draw_placed(em, button, root, vec![class(root_class(button))], |em| {
         draw_inside(em, button)
     })

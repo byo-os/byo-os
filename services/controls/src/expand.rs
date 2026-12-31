@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use std::collections::HashMap;
 
+use crate::aria;
 use crate::keys;
 use crate::phone;
 use crate::refresh;
@@ -154,8 +155,10 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             } else {
                 if state.has_focus { events={BLUR} }
             }
-            if crate::toolbar::opens_menu(state) { touch-action=none }
+            if crate::toolbar::opens_menu(state) { touch-action=none aria-haspopup=menu }
             if !name.is_empty() { aria-label={name} }
+            role=button
+            if state.disabled { aria-disabled=true }
         {
             +text {format!("{id}-label")} content={label} class={text_class}
         }
@@ -183,6 +186,8 @@ fn expand_sign<W: io::Write>(
     if !name.is_empty() {
         root.push(Prop::val("aria-label", name.to_owned()));
     }
+    root.push(aria::role("button"));
+    root.extend(aria::disabled(state.disabled));
     let color = match state.disabled {
         true => "skin-button-sign skin-button-sign-disabled",
         false => "skin-button-sign",
@@ -223,6 +228,14 @@ fn tick_class(state: &ControlState) -> &'static str {
     }
 }
 
+fn checked_name(state: &ControlState) -> &'static str {
+    match state.checked().unwrap_or(false) {
+        true => "true",
+        false if state.is_mixed() => "mixed",
+        false => "false",
+    }
+}
+
 /// The colors of the text next to a control
 pub fn label_skins(is_disabled: bool) -> &'static str {
     match is_disabled {
@@ -257,6 +270,9 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
                 if state.has_focus { events={BLUR} }
             }
             if !name.is_empty() { aria-label={name} }
+            role=checkbox
+            aria-checked={checked_name(state)}
+            if state.disabled { aria-disabled=true }
         {
             +view {format!("{id}-box")} class={box_class} {
                 +view {format!("{id}-check")} class={tick}
@@ -375,7 +391,12 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             } else {
                 if state.has_focus { events={BLUR} }
             }
-            if !name.is_empty() { aria-label={name} }
+            aria-label={if name.is_empty() { label } else { name }}
+            role=slider
+            aria-valuenow={value_display.as_str()}
+            aria-valuemin={state.slider_min().to_string()}
+            aria-valuemax={state.slider_max().to_string()}
+            if state.disabled { aria-disabled=true }
         {
             +view {format!("{id}-header")} class={header_class} {
                 +text {format!("{id}-label")} content={label} class={label_class}
@@ -461,6 +482,7 @@ pub fn patch_checkbox_state<W: io::Write>(
     let tick = tick_class(state);
 
     byo_write!(em,
+        @view {format!("{id}-root")} aria-checked={checked_name(state)}
         @view {format!("{id}-box")} class={box_class}
         @view {format!("{id}-check")} class={tick}
     )
@@ -481,6 +503,7 @@ pub fn patch_slider_state<W: io::Write>(
     let value_display = format_value(value, state.slider_step());
 
     byo_write!(em,
+        @view {format!("{id}-root")} aria-valuenow={value_display.as_str()}
         @text {format!("{id}-value")} content={value_display.as_str()}
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}

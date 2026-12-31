@@ -1137,6 +1137,8 @@ impl Window {
                 "events",
                 "pointerdown,pointerup,click,pointerenter,pointerleave",
             ),
+            Prop::val("role", "button"),
+            Prop::val("aria-label", spoken(action)),
         ];
         let moves = "transition-all duration-200 ease-out pointer-events-none";
         em.upsert_with("view", &part(""), &cell, |em| {
@@ -1308,5 +1310,15 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
             let ring = shown(class("a", &ring), !has_arrows);
             std::iter::once(ring).chain(arrows).collect()
         }
+    }
+}
+
+/// What a button is called for those who don't see it
+fn spoken(action: &str) -> &str {
+    match action {
+        "close" => "Close",
+        "minimize" => "Minimize",
+        "maximize" => "Zoom",
+        _ => action,
     }
 }
