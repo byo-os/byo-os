@@ -130,6 +130,13 @@ impl Daemon {
 
     /// How large the content of a window can be to fit on the screen.
     pub(super) fn most(&self, window: &Window) -> Size {
+        if window.native.is_some() {
+            // Its screen is only as large as it is. The system knows how large it can be.
+            return Size {
+                w: f64::INFINITY,
+                h: f64::INFINITY,
+            };
+        }
         let Area { at, size } = self.free(window.space);
         let Size { w, h } = size;
         let h = match window.is_sheet() {
@@ -251,6 +258,9 @@ impl Daemon {
         let most = self.most(&self.windows[id]);
         let window = self.windows.get_mut(id).expect("it is there");
         if window.mode != Mode::Floating {
+            return None;
+        }
+        if window.native.is_some() {
             return None;
         }
         window.keep_reachable(free);

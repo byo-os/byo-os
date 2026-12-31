@@ -503,7 +503,7 @@ impl Daemon {
             return self.activate(&top, seat);
         }
         self.deactivate()?;
-        if seat.is_empty() {
+        if seat.is_empty() || self.alone.is_some() {
             return Ok(());
         }
         // Or else someone would go on typing into what they don't see any more.

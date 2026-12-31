@@ -144,6 +144,8 @@ pub struct ControlState {
     pub has_focus: bool,
     /// It is pressed with the space bar, and not with a pointer.
     is_held: bool,
+    /// It is a widget of the platform instead of a drawing of ours, see `native.rs`.
+    pub is_native: bool,
     /// Kind-specific interaction and layout state.
     pub kind_state: KindState,
 }
@@ -245,6 +247,7 @@ impl ControlState {
             disabled,
             has_focus: false,
             is_held: false,
+            is_native: false,
             kind_state,
         }
     }
@@ -417,7 +420,7 @@ impl ControlState {
     }
 
     /// Forget hover and press. A disabled control isn't told when they end.
-    fn release(&mut self) {
+    pub fn release(&mut self) {
         self.is_held = false;
         match &mut self.kind_state {
             KindState::Button { hover, pressed }

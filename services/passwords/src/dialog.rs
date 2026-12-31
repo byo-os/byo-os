@@ -1,6 +1,6 @@
 //! Asks for the password of a file. Nobody else ever gets to see it.
 
-use byo::Prop;
+use byo_kit::dialog::{self, Actions};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
 use zeroize::Zeroizing;
@@ -143,7 +143,14 @@ impl Dialog {
                     val("class", "shrink-0"),
                 ];
                 page.put("icon", "ask-icon", &icon);
-                page.view("ask-main", "flex-1 min-w-0 flex-col gap-2", |page| {
+                let actions = Actions::new()
+                    .cancel("ask-cancel", "Cancel")
+                    .confirm("ask-accept", accept)
+                    .disabled_if(self.is_busy);
+                // The title is next to the icon.
+                let dialog = dialog::Dialog::new("ask-dialog", "", actions);
+                let dialog = dialog.fills().question();
+                let inside = |page: &mut Page| {
                     // What has the focus isn't cut off.
                     let outside = "flex-1 min-h-0 -mx-1 -my-1";
                     let inside = "flex-col gap-2 px-1 py-1";
@@ -169,17 +176,9 @@ impl Dialog {
                             page.text("ask-error", text, class);
                         });
                     });
-                    let class = "shrink-0 flex-row justify-end gap-buttons";
-                    page.view("ask-row", class, |page| {
-                        let button = |label: &str, variant: &str| -> Vec<Prop> {
-                            vec![val("label", label), val("variant", variant)]
-                        };
-                        page.put("button", "ask-cancel", &button("Cancel", "default"));
-                        let mut props = button(accept, "primary");
-                        flag_if(&mut props, "disabled", self.is_busy);
-                        page.put("button", "ask-accept", &props);
-                    });
-                });
+                };
+                let class = "flex-1 min-w-0 flex-col gap-2";
+                page.view("ask-main", class, |page| dialog.draw(page, inside));
             });
         });
         self.is_shown = true;

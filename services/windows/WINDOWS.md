@@ -76,14 +76,13 @@ or the content has changed:
 
 ```
 +app-window ask parent=w sheet modal fixed fit-height width=360 height=140 {
-  +view ask-body class="w-full h-full flex-col" {
-    +scroll-view ask-all fits class="flex-1 min-h-0" { … }
-    +view ask-buttons class="w-full shrink-0 flex-row justify-end" { … }
+  +view ask-body class="w-full h-full flex-col gap-3 p-dialog" {
+    +dialog ask-dialog title="Export" actions="confirm=Done" { … ::confirm { … } }
   }
 }
 ```
 
-- Something in it has to scroll, such as all but the title and the buttons. That is what doesn't fit on a low screen, and without it,
+- Something in it has to scroll, such as all but the title and the buttons, as in a [`dialog`](../controls/DIALOGS.md). That is what doesn't fit on a low screen, and without it,
   nobody knows how high the content is, so `height` counts, or the last height that was known.
 - What fills the space that there is, with `h-full` or `flex-1`, only counts as high as what is in it. Give a list or a picture that should
   be larger a height of its own, such as `min-h-[200px]`.
@@ -784,6 +783,38 @@ the icon is on another page of the home screen, the window fades.
 
 There are no spaces, no minimized windows, tiles, corners of the screen or menu Window. `.minimize` goes home, `.maximize`, `.move`, `.resize` and `.tile` do nothing, and
 `.show-windows` shows the cards.
+
+## Without a desktop
+
+`byo-windows --alone` is for a session with only one app, see [`PLATFORMS.md`](../../platforms/PLATFORMS.md). Each `app-window` is a real window of the system then, and apps
+don't have to know: they make the same objects, and get the same events. Instead of a frame, there is a `native-window` around the content, which the compositor makes a
+window with a `screen` of its own for. The code is in `alone.rs`.
+
+```
++native-window app_-main-native title=Notes app-id=org.byo.Notes width=900 height=628 min-width=400 min-height=328 { … }
+```
+
+| Prop | |
+|---|---|
+| `width`, `height` | how large all of it should be, with the row for the menus. They only change if the app or the theme wants another size, or some time after people have changed it |
+| `min-width`, `min-height`, `max-width`, `max-height`, `resizable=false` | as the app says |
+| `parent`, `modal`, `sheet` | the `native-window` that a dialog belongs to, and what it is |
+| `minimizable=false` | for dialogs, and those whose `buttons` don't have it |
+| `decorations` | `overlay` if the buttons of the system are on top of the content, or `none` |
+
+- `!resize width= height= state=` becomes `!configure`. The `state` is `normal`, `maximized`, `fullscreen` or `minimized`. The first three are the `mode`, which only changes once the
+  compositor says so. `minimized` is a flag in `!configure`, and the size and `mode` stay.
+- `safe-area` (top, right, bottom and left) and `safe-corners` (from the top left one clockwise) in `!resize` say what the platform has on top of the window, such as its
+  buttons. Without them, that is nothing. The view with the content has them, without what is above it in the row for the menus, and so has `!configure`. On a phone, they count like the status bar.
+- `!close` becomes `!close`, `!focus` `!activate`,
+  and `!blur` `!configure` without `active`.
+- `.minimize`, `.maximize`, `.fullscreen`, `.move`, `.resize` and `.activate` are passed on as `.minimize`, `.maximize`, `.fullscreen`, `.move`, `.resize edge=top-left` and
+  `.raise`. `.unmaximize` and `.unfullscreen` are `.restore`. `.tile`, `.to-space` and `.to-screen` do nothing.
+- Menus are in a row at the top of the window, unless `native-widgets` has `menu-bar`. With that row, `decorations=overlay` gets a title bar.
+- Sheets, panels and menus are drawn in the window that they belong to, as always. If `native-widgets` has `dialog`, sheets are windows, too.
+- On a phone, there is one `native-window`, `native`, and all windows are in it as [above](#on-a-phone), without a home screen, cards and the bar at the bottom. `!close` of it goes to the
+  window that one sees, and `.minimize` to it.
+- Spaces, the overview, snapping, the switcher, corners of the screen, flying windows and their keys aren't there. Nothing remembers where windows were but the system.
 
 ## Keys
 

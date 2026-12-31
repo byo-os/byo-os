@@ -168,7 +168,12 @@ fn draw_level(
             LEVEL_EVENTS,
         ),
     };
-    let mut props = vec![val("class", class), val("events", events)];
+    let role = if is_list { "listbox" } else { "menu" };
+    let mut props = vec![
+        val("class", class),
+        val("events", events),
+        val("role", role),
+    ];
     props.extend(popups.device_of(open));
     props.extend(popups.accent_of(open));
     page.put_with("view", &level_id(number, index), &props, |page| {
@@ -314,6 +319,18 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             },
         ),
     ];
+    let is_checked = is(item, "checked");
+    let checked = if is_checked { "true" } else { "false" };
+    // For those who don't see it
+    let meaning: &[(&str, &str)] = match (is_list, text(item, "type")) {
+        (true, _) => &[("role", "option"), ("aria-selected", checked)],
+        (_, "radio") => &[("role", "menuitemradio"), ("aria-checked", checked)],
+        _ if has_marks && is_checked => &[("role", "menuitemcheckbox"), ("aria-checked", checked)],
+        _ => &[("role", "menuitem")],
+    };
+    let mut props = props.to_vec();
+    props.extend(meaning.iter().map(|(name, value)| val(name, *value)));
+    props.extend(is_disabled.then(|| val("aria-disabled", "true")));
     page.put_with("view", id, &props, |page| {
         if has_marks {
             let mark = match (is(item, "checked"), text(item, "type")) {

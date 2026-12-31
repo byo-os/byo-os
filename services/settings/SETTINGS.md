@@ -123,6 +123,9 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
 
+If our apps run on their own in another system, `color-scheme` and `accent` are what that has, as long as nobody has chosen something else here (see [`WIDGETS.md`](../../platforms/WIDGETS.md)).
+A theme has its own accent color.
+
 The domain `region` has `locale`, `clock` (`12` or `24`), `date` (`day-first` or `month-first`), `temperature` (`c` or `f`) and `units`
 (`metric`, `us` or `uk`). What isn't set there is as in the country of `locale`, or as the system says. The object has the result, so
 nobody else has to know what is usual where. In Rust, observe `byo_kit::formats::OBSERVED`, write times with

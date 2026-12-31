@@ -3,6 +3,7 @@
 use std::any::Any;
 
 use byo::Prop;
+use byo_kit::dialog::{self, Actions};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has, number};
@@ -230,15 +231,16 @@ impl Modal {
             props.extend([val("parent", &**parent), flag("modal"), flag("sheet")]);
         }
         let tabs = self.chooser.tabs();
-        let mut parts: Vec<Part> = tabs.into_iter().chain(self.chooser.body(cx)).collect();
-        parts.push(Part::new("view", self.id("buttons"), |id, page| {
-            let class = "w-full flex-row justify-end gap-buttons shrink-0";
-            page.view(id, class, |page| {
-                page.put("button", &self.id("cancel"), &[val("label", "Cancel")]);
-                let props = [val("label", "Choose"), val("variant", "primary")];
-                page.put("button", &self.id("choose"), &props);
-            });
-        }));
+        let parts: Vec<Part> = tabs.into_iter().chain(self.chooser.body(cx)).collect();
+        let actions = Actions::new()
+            .cancel(&self.id("cancel"), "Cancel")
+            .confirm(&self.id("choose"), "Choose");
+        // Another window says its title itself, also on a phone.
+        let title = if is_sheet { &*self.title } else { "" };
+        let dialog = dialog::Dialog::new(&self.id("dialog"), title, actions)
+            .fills()
+            .title_in_bar()
+            .part(parts);
         let body = Part::new("view", self.id("body"), |id, page| {
             let corners = match is_sheet {
                 true => "rounded-concentric",
@@ -252,7 +254,7 @@ impl Modal {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
-                column(page, &self.id("column"), "items-center pt-3", parts);
+                column(page, &self.id("column"), "items-center pt-3", vec![dialog]);
             });
         });
         (props, vec![body])

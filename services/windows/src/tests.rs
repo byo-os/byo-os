@@ -1212,7 +1212,7 @@ fn overview_of_windows() {
     has(&out, ".focus overview seat=c:s");
     // What is behind them gets out of focus from nothing on.
     has(&out, "backdrop-blur=0.00");
-    assert!(!out.contains("-label"));
+    assert!(!out.contains("-label content"));
     let (a, b) = (t.window("a").shift, t.window("b").shift);
     assert!(a.scale < 0.8 && a.scale == b.scale);
     has(&t.later(100), "~backdrop-blur ~background-color");
@@ -3284,6 +3284,8 @@ fn screens_show_their_numbers() {
     has(&out, "-view identify2");
 }
 
+/// Without a desktop
+mod alone;
 /// Phones next to desktops
 mod devices;
 mod fitted;

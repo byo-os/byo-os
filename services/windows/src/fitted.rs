@@ -116,6 +116,9 @@ impl Daemon {
                 Ok(())
             };
         }
+        if window.native.is_some() {
+            return self.fit_native(id);
+        }
         let (old, drawn) = (window.size, window.drawn());
         let before = (window.at, window.limit);
         let is_sheet = window.is_sheet();

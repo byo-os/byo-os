@@ -226,6 +226,8 @@ impl Window {
     fn menus(&self) -> Menus {
         let is_row = self.chosen_menu_bar.or(self.wants_menu_bar);
         match self.look.menus {
+            // There are no buttons of ours that another one could be next to.
+            Menus::Auto | Menus::Button if self.native.is_some() => Menus::Rows,
             Menus::Auto if is_row.unwrap_or(self.decorations == Decorations::Bar) => Menus::Rows,
             Menus::Auto => Menus::Button,
             menus => menus,
@@ -242,7 +244,10 @@ impl Window {
 
     /// People can choose for each app. The choice is remembered by its name.
     fn can_change_menus(&self) -> bool {
-        self.look.menus == Menus::Auto && self.phone.is_none() && is_name(&self.app)
+        self.look.menus == Menus::Auto
+            && self.phone.is_none()
+            && self.native.is_none()
+            && is_name(&self.app)
     }
 
     /// Whether it can have menus of its own. Dialogs don't, and an app that draws its own frame may have

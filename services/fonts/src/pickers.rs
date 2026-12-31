@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::objects::{local, owner};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -254,15 +255,16 @@ impl Object {
         if let Some(parent) = parent {
             props.extend([val("parent", parent), flag("modal"), flag("sheet")]);
         }
-        let mut parts = self.chooser.draw(known, "h-[218px] shrink-0");
-        parts.push(Part::new("view", self.id("buttons"), |id, page| {
-            let class = "w-full shrink-0 flex-row justify-end gap-buttons";
-            page.view(id, class, |page| {
-                page.put("button", &self.id("cancel"), &[val("label", "Cancel")]);
-                let props = [val("label", "Choose"), val("variant", "primary")];
-                page.put("button", &self.id("choose"), &props);
-            });
-        }));
+        let parts = self.chooser.draw(known, "h-[218px] shrink-0");
+        let actions = Actions::new()
+            .cancel(&self.id("cancel"), "Cancel")
+            .confirm(&self.id("choose"), "Choose");
+        // Another window says its title itself, also on a phone.
+        let title = parent.map_or(String::new(), |_| self.title());
+        let dialog = Dialog::new(&self.id("dialog"), &title, actions)
+            .fills()
+            .title_in_bar()
+            .part(parts);
         let corners = match parent {
             Some(_) => "rounded-concentric",
             None => "rounded-b-concentric",
@@ -276,7 +278,7 @@ impl Object {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
-                column(&self.id("column"), "pt-3", parts, page);
+                column(&self.id("column"), "pt-3", vec![dialog], page);
             });
         });
         (props, vec![body])

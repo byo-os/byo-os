@@ -5,9 +5,10 @@ use std::fmt;
 use std::sync::atomic::Ordering;
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::form;
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, Sent, flag_if};
+use byo_kit::page::{Page, Part, Parts, flag_if};
 
 use crate::begin::{self, Begin, Provider, Step};
 use crate::model::{Device, Invite, Person, State};
@@ -384,8 +385,7 @@ pub struct Drawn {
     title: String,
     head: Parts,
     parts: Parts,
-    buttons: Parts,
-    sent: Sent,
+    actions: Actions,
 }
 
 /// What nobody can press from another device, whatever they are allowed
@@ -427,9 +427,9 @@ impl Drawn {
             Sheet::Allow { .. } | Sheet::Setup { .. } | Sheet::Confirm { .. } => here(),
             _ => flag("only-people"),
         };
-        self.sent.patch("view", "dp-sheet-buttons", &[people], page);
-        let buttons = buttons(look.left, look.right);
-        self.buttons.update("dp-sheet-buttons", buttons, page);
+        // No other program may agree to anything here.
+        let actions = actions(look.left, look.right).all_with(&people);
+        actions.update(&mut self.actions, "dp-sheet-dialog", page);
     }
 }
 
@@ -445,41 +445,43 @@ fn open(app: &Pages, title: &str, page: &mut Page) {
         flag("modal"),
     ];
     let body = byo_kit::page::sheet("keydown");
+    // Its title is below a symbol, so it is in the content.
+    let dialog = Dialog::new("dp-sheet-dialog", "", Actions::new()).fills();
     page.put_with("app-window", "dp-sheet", &window, |page| {
         page.put_with("view", "dp-sheet-body", &body, |page| {
-            page.view("dp-sheet-head", "w-full shrink-0 flex-col gap-2", |_| ());
-            page.middle("dp-sheet-all", |page| {
-                page.view("dp-sheet-main", "w-full shrink-0 flex-col gap-3", |_| ());
+            dialog.draw(page, |page| {
+                page.view("dp-sheet-head", "w-full shrink-0 flex-col gap-2", |_| ());
+                page.middle("dp-sheet-all", |page| {
+                    page.view("dp-sheet-main", "w-full shrink-0 flex-col gap-3", |_| ());
+                });
             });
-            // No other program may agree to anything here.
-            let row = [
-                val(
-                    "class",
-                    "w-full shrink-0 flex-row items-center justify-end gap-buttons",
-                ),
-                flag("only-people"),
-            ];
-            page.put_with("view", "dp-sheet-buttons", &row, |_| ());
         });
     });
 }
 
-fn buttons(left: Option<Button>, right: Vec<Button>) -> Vec<Part> {
-    let button = |(name, label, variant, is_possible): Button| {
-        Part::new("button", format!("dp-sheet-{name}"), |id, page| {
-            let mut props = vec![val("label", label), val("class", "shrink-0")];
-            props.extend((!variant.is_empty()).then(|| val("variant", variant)));
-            flag_if(&mut props, "disabled", !is_possible);
-            page.put("button", id, &props);
-        })
+/// What each of the buttons is for
+fn actions(left: Option<Button>, right: Vec<Button>) -> Actions {
+    let looks = |all: Actions, (_, _, variant, is_possible): Button| {
+        let variant = if variant.is_empty() {
+            "default"
+        } else {
+            variant
+        };
+        all.variant(variant).disabled_if(!is_possible)
     };
-    let mut all: Vec<_> = left.into_iter().map(button).collect();
-    if !all.is_empty() {
-        all.push(Part::new("view", "dp-sheet-space", |id, page| {
-            page.view(id, "flex-1", |_| ());
-        }));
+    let mut all = Actions::new();
+    if let Some(left) = left {
+        all = looks(all.extra(&format!("dp-sheet-{}", left.0), left.1), left);
     }
-    all.extend(right.into_iter().map(button));
+    for one in right {
+        let id = format!("dp-sheet-{}", one.0);
+        let added = match (one.0, one.2) {
+            ("cancel" | "no" | "begin-skip", "") => all.cancel(&id, one.1),
+            ("copy", _) => all.also(&id, one.1),
+            _ => all.confirm(&id, one.1),
+        };
+        all = looks(added, one);
+    }
     all
 }
 

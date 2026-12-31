@@ -916,6 +916,10 @@ impl Window {
 
     /// `part` is how much of the space for the buttons there is.
     fn covered_with(&self, part: f64) -> Covered {
+        if self.native.is_some() {
+            // No button of ours is there.
+            return Covered::default();
+        }
         let top = self.strip();
         let (left, right) = match top > 0.0 {
             true => self.corners_with_buttons(),
@@ -948,6 +952,9 @@ impl Window {
     pub fn draw_controls<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         if self.phone.is_some() {
             return self.draw_row_button(em);
+        }
+        if self.native.is_some() {
+            return Ok(());
         }
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let none: [Prop; 0] = [];
@@ -1139,6 +1146,8 @@ impl Window {
                 "events",
                 "pointerdown,pointerup,click,pointerenter,pointerleave",
             ),
+            Prop::val("role", "button"),
+            Prop::val("aria-label", spoken(action)),
         ];
         let moves = "transition-all duration-200 ease-out pointer-events-none";
         em.upsert_with("view", &part(""), &cell, |em| {
@@ -1298,5 +1307,15 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
             );
             vec![class("a", &ring), class("b", &dot)]
         }
+    }
+}
+
+/// What a button is called for those who don't see it
+fn spoken(action: &str) -> &str {
+    match action {
+        "close" => "Close",
+        "minimize" => "Minimize",
+        "maximize" => "Zoom",
+        _ => action,
     }
 }

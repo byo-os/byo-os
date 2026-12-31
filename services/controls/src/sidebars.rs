@@ -119,6 +119,11 @@ pub struct Sidebars {
     chosen: Option<String>,
     /// How many there have been
     count: usize,
+    /// Which `!navigate` of ours an app hasn't answered yet, and the one that it is for
+    asked: HashMap<u64, u64>,
+    /// Someone wants to know about those without a route, and has heard about these.
+    warns: bool,
+    warned: HashSet<String>,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -525,14 +530,35 @@ impl Side {
         em.patch("button", &self.part("back"), &[back])
     }
 
-    fn draw(&self, em: &mut Em) -> io::Result<()> {
+    fn has_route(&self) -> bool {
+        !self.is("private") && self.props.contains_key("route")
+    }
+
+    /// Where someone is, for a compositor that has an address for that. See `platforms/ROUTES.md`.
+    fn route(&self, id: &str) -> Vec<Prop> {
+        if !self.has_route() {
+            return Vec::new();
+        }
+        let key = self.get("name").rsplit_once('/').map(|(_, key)| key);
+        let key = key.filter(|k| !k.is_empty()).unwrap_or(local(id));
+        let mut route = vec![Prop::val("route", self.get("route").to_owned())];
+        if !self.get("route-part").is_empty() {
+            route.push(Prop::val("route-part", self.get("route-part").to_owned()));
+        }
+        route.push(Prop::val("route-name", key.to_owned()));
+        route
+    }
+
+    fn draw(&self, em: &mut Em, id: &str) -> io::Result<()> {
         let looks: HashMap<_, _> = self.looks().into_iter().collect();
         let look = |name: &str| {
             let mut props = looks.get(name).cloned().unwrap_or_default();
             props.retain(|p| !matches!(p, Prop::Remove { .. }));
             props
         };
-        em.upsert_with("view", &self.part("root"), &look("root"), |em| {
+        let mut root = look("root");
+        root.extend(self.route(id));
+        em.upsert_with("view", &self.part("root"), &root, |em| {
             let is_first = self.first() == Page::Content;
             if is_first {
                 self.draw_content(em, &look("content"))?;
@@ -630,6 +656,9 @@ impl Sidebars {
         id: &str,
         props: HashMap<String, String>,
     ) -> io::Result<()> {
+        if let Some(warning) = self.complaint(id, &props) {
+            tracing::warn!("{warning}");
+        }
         let name = props.get("name").cloned().unwrap_or_default();
         if !name.is_empty() && !self.saved.contains_key(&name) {
             let setting = format!("{SETTING}{}", self.saved.len());
@@ -688,7 +717,7 @@ impl Sidebars {
         let side = &self.sides[id];
         frame(out, |em| {
             let mut inside = Em::new(Vec::new());
-            side.draw(&mut inside)?;
+            side.draw(&mut inside, id)?;
             em.expanded_with(seq, |em| em.raw(&inside.into_inner()))?;
             if turns {
                 side.arm_slide(em)?;
@@ -698,6 +727,56 @@ impl Sidebars {
                 false => Ok(()),
             }
         })
+    }
+
+    /// Say which ones have no route.
+    pub fn warn(&mut self) {
+        self.warns = true;
+    }
+
+    /// What is wrong with one, once for each
+    pub fn complaint(&mut self, id: &str, props: &HashMap<String, String>) -> Option<String> {
+        let is_known = props.contains_key("route") || props.contains_key("private");
+        if !self.warns || is_known || !self.warned.insert(id.to_owned()) {
+            return None;
+        }
+        Some(format!(
+            "{}: the navigation-view '{}' has neither “route” nor “private”, see platforms/ROUTES.md",
+            client_of(id),
+            local(id)
+        ))
+    }
+
+    /// Someone wants to go somewhere else, such as back in a browser, which only the app can do. Returns whether it was asked,
+    /// so that `seq` is answered once it has.
+    pub fn navigate(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        seq: u64,
+        id: &str,
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let has_route = self.sides.get(id).is_some_and(Side::has_route);
+        let Some(route) = get(props, "route").filter(|_| has_route) else {
+            return Ok(false);
+        };
+        let mut place = vec![Prop::val("route", route.to_owned())];
+        place.extend(get(props, "seat").map(|s| Prop::val("seat", s.to_owned())));
+        let own = daemon.next_seq("navigate");
+        self.asked.insert(own, seq);
+        frame(out, |em| em.event("navigate", own, id, &place))?;
+        Ok(true)
+    }
+
+    /// The app has answered `!navigate`, or whoever answers for one that has ended.
+    pub fn answered(&mut self, out: Out, own: u64, props: &[Prop]) -> io::Result<()> {
+        let Some(seq) = self.asked.remove(&own) else {
+            return Ok(());
+        };
+        let handled = get(props, "handled") == Some("true");
+        let handled = [Prop::val("handled", handled.to_string())];
+        frame(out, |em| em.ack("navigate", seq, &handled))
     }
 
     /// The view that a part of an expansion belongs to, and which part that is

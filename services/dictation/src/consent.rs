@@ -3,8 +3,9 @@
 
 use byo::Prop;
 use byo_kit::address::Address;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE, flag_if, middle};
+use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE};
 use byo_kit::props::get;
 
 use crate::online::{is_key, is_model};
@@ -201,28 +202,17 @@ impl Form {
                 }
             });
         });
-        let foot = Part::new("view", "online-foot", |id, page| {
-            page.view(
-                id,
-                "w-full shrink-0 flex-row items-center gap-buttons",
-                |page| {
-                    if self.is_allowed {
-                        page.put(
-                            "button",
-                            "online-revoke",
-                            &[val("label", "Don’t Allow Anymore")],
-                        );
-                    }
-                    page.view("online-between", "flex-1", |_| ());
-                    page.put("button", "online-no", &[val("label", "Cancel")]);
-                    let mut yes = vec![val("label", "Allow"), val("variant", "primary")];
-                    flag_if(&mut yes, "disabled", self.address().is_none());
-                    page.put("button", "online-yes", &yes);
-                },
-            );
-        });
-        let all = middle("online-middle", vec![head, fields, note]);
-        parts.update("online-body", vec![all, foot], page);
+        let actions = Actions::new()
+            .when(self.is_allowed, |all| {
+                all.extra("online-revoke", "Don’t Allow Anymore")
+            })
+            .cancel("online-no", "Cancel")
+            .confirm("online-yes", "Allow")
+            .disabled_if(self.address().is_none());
+        // The title is closer to the text than usual, so it is in the content.
+        let dialog = Dialog::new("online-dialog", "", actions).question();
+        let all = dialog.part(vec![head, fields, note]);
+        parts.update("online-body", vec![all], page);
     }
 }
 

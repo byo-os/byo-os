@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use byo::parser::parse;
 use byo::{Command, Prop};
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::icons::Picture;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
@@ -281,7 +282,11 @@ impl Print {
         self.pictures.begin();
         let preview = self.draw_preview(cx);
         let form = self.draw_form(cx);
-        let foot = self.draw_foot();
+        // Another window says its title itself, also on a phone.
+        let title = self.parent.as_ref().map_or("", |_| "Print");
+        let dialog_id = self.id("dialog");
+        let dialog = Dialog::new(&dialog_id, title, self.actions());
+        let dialog = dialog.fills().title_in_bar().at_edge(true);
         let way = match self.is_narrow() {
             true => "flex-col",
             false => "flex-row",
@@ -301,11 +306,12 @@ impl Print {
             ];
             page.put_with("view", id, &props, |page| {
                 let class = format!("w-full flex-1 min-h-0 {way}");
-                page.view(&format!("{id}-main"), &class, |page| {
-                    preview.draw(page);
-                    form.draw(page);
+                dialog.draw(page, |page| {
+                    page.view(&format!("{id}-main"), &class, |page| {
+                        preview.draw(page);
+                        form.draw(page);
+                    });
                 });
-                foot.draw(page);
             });
         });
         (self.window(), vec![body])
@@ -556,31 +562,23 @@ impl Print {
         page.put("select", &self.id("preset"), &props);
     }
 
-    fn draw_foot(&self) -> Part {
+    fn actions(&self) -> Actions {
         let can_print = self.error.is_none() && !self.sheets.is_empty();
         let has_printer = self.printer.is_some();
         let part = |name: &str| self.id(name);
-        Part::new("view", self.id("foot"), |id, page| {
-            let class =
-                "w-full flex-row items-center gap-buttons p-3 shrink-0 border-t border-line-faint";
-            page.view(id, class, |page| {
-                if has_printer {
-                    let mut props = vec![val("label", "Save as PDF…")];
-                    flag_if(&mut props, "disabled", !can_print);
-                    page.put("button", &part("pdf"), &props);
-                }
-                page.view(&format!("{id}-space"), "flex-1", |_| ());
-                page.put("button", &part("cancel"), &[val("label", "Cancel")]);
-                let label = if has_printer {
-                    "Print"
-                } else {
-                    "Save as PDF…"
-                };
-                let mut props = vec![val("label", label), val("variant", "primary")];
-                flag_if(&mut props, "disabled", !can_print);
-                page.put("button", &part("print"), &props);
-            });
-        })
+        let label = if has_printer {
+            "Print"
+        } else {
+            "Save as PDF…"
+        };
+        Actions::new()
+            .when(has_printer, |all| {
+                all.extra(&part("pdf"), "Save as PDF…")
+                    .disabled_if(!can_print)
+            })
+            .cancel(&part("cancel"), "Cancel")
+            .confirm(&part("print"), label)
+            .disabled_if(!can_print)
     }
 
     fn redraw(&mut self, cx: &mut Cx) {

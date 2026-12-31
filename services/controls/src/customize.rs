@@ -327,7 +327,15 @@ impl Bars {
                     Prop::val("events", "keydown,dragover"),
                     Prop::flag("focusable"),
                 ];
+                // It is one of our own, but still expanded like those of apps.
+                let around = [
+                    Prop::val("title", "Customize Toolbar"),
+                    Prop::val("actions", "also=Restore Defaults\nconfirm=Done"),
+                    Prop::flag("title-in-bar"),
+                    Prop::flag("fills"),
+                ];
                 em.upsert_with("view", "bars_-body", &body, |em| {
+                    em.upsert_with("dialog", "bars_-dialog", &around, |em| {
                     let hint =
                         "Drag items into the toolbar to add them, or out of it to remove them.";
                     text(em, "bars_-hint", hint, "text-sm text-fg-muted")?;
@@ -355,15 +363,17 @@ impl Bars {
                             })
                         })?;
                     }
-                    let foot = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
-                    em.upsert_with("view", "bars_-foot", &[class(foot)], |em| {
-                        let mut usual = vec![Prop::val("label", "Restore Defaults")];
-                        if self.custom(&dialog.name).is_none() {
-                            usual.push(Prop::flag("disabled"));
-                        }
-                        em.upsert("button", "bars_-usual", &usual)?;
-                        let done = [Prop::val("label", "Done"), Prop::val("variant", "primary")];
-                        em.upsert("button", "bars_-done", &done)
+                    let mut usual = vec![Prop::val("label", "Restore Defaults")];
+                    if self.custom(&dialog.name).is_none() {
+                        usual.push(Prop::flag("disabled"));
+                    }
+                    em.slot_push("also")?;
+                    em.upsert("button", "bars_-usual", &usual)?;
+                    em.pop()?;
+                    let done = [Prop::val("label", "Done"), Prop::val("variant", "primary")];
+                    em.slot_push("confirm")?;
+                    em.upsert("button", "bars_-done", &done)?;
+                    em.pop()
                     })
                 })
             })

@@ -7,7 +7,7 @@ use byo::protocol::{EventKind, Prop};
 use byo::{byo_read_props, byo_write};
 use tracing::debug;
 
-use crate::expand::{patch_checkbox_state, patch_slider_state, resolve_scrollbar_style};
+use crate::expand::resolve_scrollbar_style;
 use crate::scrolling::{FIRST_AGAIN, ScrollbarTarget, emit_scroll_to};
 use crate::state::{ControlKind, KindState};
 use crate::{StdinHandler, ack_only, emit_visual_patch, expand, get_f64, toolbar};
@@ -620,7 +620,7 @@ impl StdinHandler {
             let mut em = Emitter::new(&mut self.stdout);
             em.frame(|em| {
                 byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
-                patch_checkbox_state(em, state)?;
+                emit_visual_patch(em, state)?;
                 if let Some(seq) = change_seq {
                     byo_write!(em, !change {seq} {source_qid} checked={new_checked.to_string()})?;
                 }
@@ -643,11 +643,8 @@ impl StdinHandler {
         byo_read_props!(props, x: f64 = "x", width: f64 = "width");
 
         let state = self.daemon.get(source_qid).unwrap();
-        let is_controlled = state.is_controlled_slider();
         let min = state.slider_min();
         let max = state.slider_max();
-        let wants_input = state.app_wants_event(&EventKind::Input);
-        let prev_value = state.slider_position();
 
         // Compute raw value from pointer position
         let ratio = if width > 0.0 {
@@ -656,6 +653,22 @@ impl StdinHandler {
             0.0
         };
         let raw_value = min + ratio * (max - min);
+        self.drag_slider(ack_kind, ack_seq, source_qid, raw_value, request_capture)
+    }
+
+    /// Someone drags a slider to this value, or close to it.
+    pub fn drag_slider(
+        &mut self,
+        ack_kind: &str,
+        ack_seq: u64,
+        source_qid: &str,
+        raw_value: f64,
+        request_capture: bool,
+    ) -> io::Result<()> {
+        let state = self.daemon.get(source_qid).unwrap();
+        let is_controlled = state.is_controlled_slider();
+        let wants_input = state.app_wants_event(&EventKind::Input);
+        let prev_value = state.slider_position();
         let snapped = state.slider_value_at(raw_value);
 
         // Skip if value hasn't changed (reduces pipe traffic during drag)
@@ -707,7 +720,7 @@ impl StdinHandler {
                     !ack {ack_kind} {ack_seq} handled=true
                         if request_capture { capture=true }
                 )?;
-                patch_slider_state(em, state)?;
+                emit_visual_patch(em, state)?;
                 if let Some(seq) = input_seq {
                     byo_write!(em, !input {seq} {source_qid} value={snapped.to_string()})?;
                 }

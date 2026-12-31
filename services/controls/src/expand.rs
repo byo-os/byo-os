@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use std::collections::HashMap;
 
+use crate::aria;
 use crate::keys;
 use crate::phone;
 use crate::refresh;
@@ -97,7 +98,7 @@ pub fn sign_of(state: &ControlState) -> Option<Sign> {
 }
 
 /// What a control is called for those who can't see its label
-fn spoken(state: &ControlState) -> &str {
+pub fn spoken(state: &ControlState) -> &str {
     let get = |name: &str| state.props.get(name).map_or("", String::as_str);
     match (get("aria-label"), sign_of(state)) {
         ("", Some(_)) => get("label"),
@@ -144,6 +145,18 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     }
     let text_class = button_label_class(state);
     let name = spoken(state);
+    let icon = state.props.get("icon").map_or("", String::as_str);
+    let look = match (label.is_empty(), state.disabled) {
+        (true, false) => "shrink-0",
+        (false, false) => "shrink-0 mr-1",
+        (true, true) => "shrink-0 opacity-50",
+        (false, true) => "shrink-0 mr-1 opacity-50",
+    };
+    let size = match button_size(state) {
+        "sm" => "12",
+        "lg" | "xl" => "16",
+        _ => "14",
+    };
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -154,9 +167,12 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             } else {
                 if state.has_focus { events={BLUR} }
             }
-            if crate::toolbar::opens_menu(state) { touch-action=none }
+            if crate::toolbar::opens_menu(state) { touch-action=none aria-haspopup=menu }
             if !name.is_empty() { aria-label={name} }
+            role=button
+            if state.disabled { aria-disabled=true }
         {
+            if !icon.is_empty() { +icon {format!("{id}-icon")} name={icon} size={size} class={look} }
             +text {format!("{id}-label")} content={label} class={text_class}
         }
     )
@@ -183,6 +199,8 @@ fn expand_sign<W: io::Write>(
     if !name.is_empty() {
         root.push(Prop::val("aria-label", name.to_owned()));
     }
+    root.push(aria::role("button"));
+    root.extend(aria::disabled(state.disabled));
     let color = match state.disabled {
         true => "skin-button-sign skin-button-sign-disabled",
         false => "skin-button-sign",
@@ -223,6 +241,14 @@ fn tick_class(state: &ControlState) -> &'static str {
     }
 }
 
+fn checked_name(state: &ControlState) -> &'static str {
+    match state.checked().unwrap_or(false) {
+        true => "true",
+        false if state.is_mixed() => "mixed",
+        false => "false",
+    }
+}
+
 /// The colors of the text next to a control
 pub fn label_skins(is_disabled: bool) -> &'static str {
     match is_disabled {
@@ -257,6 +283,9 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
                 if state.has_focus { events={BLUR} }
             }
             if !name.is_empty() { aria-label={name} }
+            role=checkbox
+            aria-checked={checked_name(state)}
+            if state.disabled { aria-disabled=true }
         {
             +view {format!("{id}-box")} class={box_class} {
                 +view {format!("{id}-check")} class={tick}
@@ -303,7 +332,7 @@ const MOST_TICKS: f64 = 21.0;
 
 /// How many lines there are below a slider, if the theme has any: as many as `ticks` says, or one for each
 /// step.
-fn slider_ticks(state: &ControlState) -> usize {
+pub fn slider_ticks(state: &ControlState) -> usize {
     let asked = state
         .props
         .get("ticks")
@@ -375,7 +404,12 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
             } else {
                 if state.has_focus { events={BLUR} }
             }
-            if !name.is_empty() { aria-label={name} }
+            aria-label={if name.is_empty() { label } else { name }}
+            role=slider
+            aria-valuenow={value_display.as_str()}
+            aria-valuemin={state.slider_min().to_string()}
+            aria-valuemax={state.slider_max().to_string()}
+            if state.disabled { aria-disabled=true }
         {
             +view {format!("{id}-header")} class={header_class} {
                 +text {format!("{id}-label")} content={label} class={label_class}
@@ -425,7 +459,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 }
 
 /// Format a slider's value for display, with as many decimals as its steps have.
-fn format_value(v: f64, step: f64) -> String {
+pub fn format_value(v: f64, step: f64) -> String {
     let step = step.to_string();
     let decimals = step.split_once('.').map_or(0, |(_, d)| d.len());
     let text = format!("{v:.*}", decimals.clamp(1, 6));
@@ -461,6 +495,7 @@ pub fn patch_checkbox_state<W: io::Write>(
     let tick = tick_class(state);
 
     byo_write!(em,
+        @view {format!("{id}-root")} aria-checked={checked_name(state)}
         @view {format!("{id}-box")} class={box_class}
         @view {format!("{id}-check")} class={tick}
     )
@@ -481,6 +516,7 @@ pub fn patch_slider_state<W: io::Write>(
     let value_display = format_value(value, state.slider_step());
 
     byo_write!(em,
+        @view {format!("{id}-root")} aria-valuenow={value_display.as_str()}
         @text {format!("{id}-value")} content={value_display.as_str()}
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}

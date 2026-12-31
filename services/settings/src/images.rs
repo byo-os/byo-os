@@ -258,6 +258,7 @@ mod tests {
         assert!(find("card").0.is_err());
         // Something outside of the folder
         fs::write(folder.join("secret.png"), png(12, 20)).unwrap();
+        #[cfg(unix)]
         std::os::unix::fs::symlink(folder.join("secret.png"), own.join("list.png")).unwrap();
         assert!(find("list").0.is_err());
         fs::remove_dir_all(&folder).unwrap();

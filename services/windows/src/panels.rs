@@ -4,7 +4,6 @@
 use byo_kit::floating::Rect;
 
 use super::*;
-use crate::phone::HOME;
 use crate::screens::Display;
 use crate::signs::Signs;
 use crate::window::{id_prefix, length, window_skin};
@@ -532,7 +531,11 @@ impl Daemon {
         if self.display(space).is_phone() {
             let space = self.phone_space(space);
             let Area { at, size } = space.screen;
-            let foot = if space.keyboard > 0.0 { 0.0 } else { HOME };
+            let foot = if space.keyboard > 0.0 {
+                0.0
+            } else {
+                self.home_height()
+            };
             let most = (size.h - space.top - ABOVE - space.keyboard).max(HEAD_ON_PHONE);
             let (from, width) = space.sheet();
             return Spot {
@@ -660,7 +663,11 @@ impl Daemon {
             is_unseen: panel.is_waiting || !self.knows_screen(),
             screens,
             screen: self.size.h,
-            foot: if is_phone && !has_keyboard { HOME } else { 0.0 },
+            foot: if is_phone && !has_keyboard {
+                self.home_height()
+            } else {
+                0.0
+            },
         }
     }
 

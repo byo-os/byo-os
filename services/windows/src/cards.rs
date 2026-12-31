@@ -514,7 +514,7 @@ impl Daemon {
         let awaits = stage.view == View::Page && !self.saved.is_empty();
         // The cards can also be there for the one on the desktop.
         let has_cards = stage.view == View::Cards && has_other;
-        if stage.pages.is_empty() && !awaits && !has_cards {
+        if stage.pages.is_empty() && !awaits && !has_cards && self.alone.is_none() {
             stage.view = View::Home;
         }
         self.aim_on(s);
@@ -540,7 +540,7 @@ impl Daemon {
         let stage = &mut self.stages[s];
         if let Some(page) = page {
             (stage.view, stage.current) = (View::Page, Some(page));
-        } else if !stage.pages.is_empty() {
+        } else if !stage.pages.is_empty() && self.alone.is_none() {
             // Someone uses the desktop.
             (stage.view, stage.current) = (View::Home, None);
         }
@@ -590,6 +590,10 @@ impl Daemon {
     }
 
     fn draw_home_bar(&mut self, s: usize) -> io::Result<()> {
+        if self.alone.is_some() {
+            // There is nothing else to go to.
+            return Ok(());
+        }
         let stage = &self.stages[s];
         let class = "absolute left-0 bottom-0 w-full flex-row items-end justify-center pb-[7px]";
         let mut bar = vec![
@@ -713,13 +717,19 @@ impl Daemon {
         let stage = &mut self.stages[s];
         stage.away.take_if(|(window, _)| window == id);
         if stage.current.as_deref() == Some(id) && stage.view != View::Cards {
-            (stage.view, stage.current) = (View::Home, None);
+            if self.alone.is_none() {
+                (stage.view, stage.current) = (View::Home, None);
+            }
+            // With only one app, the window before it comes up.
             (stage.finger, stage.glide) = (None, None);
         }
     }
 
     /// `.go-home`: the window goes back into its icon.
     pub fn go_home(&mut self, s: usize, seat: &str) -> io::Result<()> {
+        if self.alone.is_some() {
+            return Ok(());
+        }
         let now = Instant::now();
         let from = self.stages[s].pose_now(now);
         self.fly_home_from(s, from, Pose::STILL, now);

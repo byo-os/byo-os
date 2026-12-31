@@ -434,6 +434,10 @@ impl Window {
 
     /// Draw a title bar that is there as it is now, without its buttons.
     pub fn draw_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if self.native.is_some() {
+            // That of the platform is there instead.
+            return Ok(());
+        }
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let class = [Prop::val("class", self.bar_class())];
         em.patch("view", &part("bar"), &class)?;

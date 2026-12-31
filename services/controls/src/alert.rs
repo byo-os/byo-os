@@ -6,6 +6,7 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::native::Native;
 
 use crate::state::{Daemon, expansion_prefix, number};
 
@@ -75,6 +76,7 @@ pub struct Alerts {
     prefixes: HashMap<String, String>,
     /// What the theme says about that
     around: Option<f64>,
+    has_widgets: bool,
     gap: Option<f64>,
 }
 
@@ -370,6 +372,22 @@ impl Alert {
 
     // -- What one sees --------------------------------------------------------
 
+    /// What is in it has another height now.
+    fn fit(&mut self, out: Out) -> io::Result<()> {
+        let Some((mut shape, new)) = self.shape.zip(self.measured()) else {
+            return Ok(());
+        };
+        if (shape.height - new.height).abs() < 1.0 {
+            return Ok(());
+        }
+        shape.height = new.height;
+        self.shape = Some(shape);
+        let size = self.size(shape);
+        frame(out, |em| {
+            em.patch("app-window", &self.part("window"), &size)
+        })
+    }
+
     fn size(&self, shape: Shape) -> [Prop; 2] {
         [
             Prop::val("width", shape.width.to_string()),
@@ -609,6 +627,11 @@ impl Alerts {
     }
 
     /// Those that are already there stay as they are.
+    /// Whether its buttons are those of the platform
+    pub fn set_native(&mut self, native: &Native) {
+        self.has_widgets = native.has("button");
+    }
+
     pub fn set_around(&mut self, around: Option<f64>) {
         self.around = around;
     }
@@ -715,16 +738,21 @@ impl Alerts {
             // Fonts can have changed since, or what the app has put into it.
             ("column", "resize") if !alert.is_trying => {
                 alert.column = size();
-                if let (Some(mut shape), Some(new)) = (alert.shape, alert.measured())
-                    && (shape.height - new.height).abs() >= 1.0
-                {
-                    shape.height = new.height;
-                    alert.shape = Some(shape);
-                    let size = alert.size(shape);
-                    frame(out, |em| {
-                        em.patch("app-window", &alert.part("window"), &size)
-                    })?;
+                alert.fit(out)?;
+            }
+            // Buttons of a platform can be higher than ours, which the trial has.
+            ("row" | "stack", "resize") if self.has_widgets && !alert.is_trying => {
+                let height = size().map(|(_, height)| match part.as_str() {
+                    "stack" => {
+                        let count = alert.buttons().len().max(1) as f64;
+                        (height - (count - 1.0) * alert.gap) / count
+                    }
+                    _ => height,
+                });
+                if let (Some(row), Some(height)) = (&mut alert.row, height) {
+                    row.1 = height;
                 }
+                alert.fit(out)?;
             }
             // The theme has changed. That of the trial can always be another height, such as without the frame of the default button.
             ("row" | "stack", "resize") if !alert.is_trying => {

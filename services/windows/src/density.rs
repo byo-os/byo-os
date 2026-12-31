@@ -54,7 +54,7 @@ impl Density {
     }
 }
 
-fn is_near(a: Size, b: Size) -> bool {
+pub fn is_near(a: Size, b: Size) -> bool {
     (a.w - b.w).abs() <= ROUNDING && (a.h - b.h).abs() <= ROUNDING
 }
 
@@ -161,6 +161,9 @@ impl Daemon {
     /// Make a window as large as the theme needs it, and keep it on the screen. Its content stays where it is
     /// if it can, and gets back to where it was with the next theme if it couldn't.
     pub fn follow_theme(&mut self, id: &str) -> io::Result<()> {
+        if self.windows[id].native.is_some() {
+            return self.follow_theme_in_native(id);
+        }
         let window = &self.windows[id];
         if !window.is_placed || window.is_grabbed || window.is_sheet() || window.is_box() {
             return Ok(());
@@ -230,6 +233,9 @@ impl Daemon {
             return;
         }
         if window.is_sheet() || window.is_box() || window.is_grabbed || !self.knows_screen() {
+            return;
+        }
+        if window.native.is_some() {
             return;
         }
         let size = size.or(window.wanted).unwrap_or(window.size);

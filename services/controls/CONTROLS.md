@@ -1,7 +1,7 @@
 # Controls
 
 The controls daemon draws these for every app, so they look and work the same everywhere. There
-is more about [alerts and confirmations](ALERTS.md), [buttons](BUTTONS.md), [lists and tables](LISTS.md), and the [tabs of a window's documents](TABS.md).
+is more about [alerts and confirmations](ALERTS.md), [dialogs](DIALOGS.md), [buttons](BUTTONS.md), [lists and tables](LISTS.md), and the [tabs of a window's documents](TABS.md).
 
 ```
 +switch wifi label="Wi-Fi" checked
@@ -54,6 +54,9 @@ scroll, neither the bars nor that space are there: they come at once, and go hal
 With `scroll-bar-side=left`, vertical ones are at the left of the content.
 With `scroll-arrows`, they have buttons, one at each end (`ends`), both after the track (`together`), or both on a thumb that is always equally long (`thumb`), with more at the ends of the track that go there.
 
+On another platform, some controls can be widgets of that instead of our drawings, with the same props and events for apps. What the daemon and the
+platform say to each other then is in [`WIDGETS.md`](../../platforms/WIDGETS.md).
+
 Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
 where one presses.
 A `slider` is filled up to its value from the left, or from another value with `from`, such as `from=0` for −100 to 100.
@@ -79,6 +82,13 @@ unless the control is in something `focusable`, such as the body of a window.
 Each is a single stop. So is a `button-group` or a [`toolbar`](TOOLBARS.md): left and right go to the other controls in it. What
 is `disabled` is left out. Apps get the same events as with a pointer. A window with a default button handles Enter itself, in a
 `keydown` of its body, which hears of it before the button that has the focus is pressed.
+
+## What they are
+
+The views of a control say what it is, with the names of ARIA: `role=switch aria-checked=true`. So whoever shows them, such as a
+[page in a browser](../../platforms/web/README.md), can tell that to a screen reader. The compositor on a computer ignores these props.
+`aria-label` of a control is its name for those who can't see it. Without one, it is the `label`, or the `tooltip` of a toolbar button that only has
+an icon. A new control needs a `role`, and its state next to it. `aria.rs` has the functions for that.
 
 ## Scrolling
 
@@ -272,6 +282,9 @@ isn't shown again. If it doesn't within 1.5 seconds, as it may have to ask somet
 several are inside each other, the innermost that can go back does. With `can-go-back=false`, there is nothing to go back to, although the
 content is all that there is to see. If it is the other way round, and the sidebar is about something in the content, say
 `first=content`.
+
+`route` says where someone is, as an address such as `/folders/12`, and `!navigate` asks the app to go to one. Those that are only for the layout are `private`. See
+[`ROUTES.md`](../../platforms/ROUTES.md).
 
 ### Tabs at the bottom
 

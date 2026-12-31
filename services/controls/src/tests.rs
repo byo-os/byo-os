@@ -1,6 +1,8 @@
 use super::*;
 
+mod dialogs;
 mod phones;
+mod widgets;
 
 struct Test(StdinHandler, Gathered);
 
@@ -732,6 +734,70 @@ fn navigation() {
     let out = t.send("!click 0 controls_-app_-n-back-root seat=c:s");
     has(&out, "!back 0 app:n seat=c:s");
     has_not(&out, "!press");
+}
+
+#[test]
+fn places_have_an_address() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:n kind=navigation-view name=org.a panes=both route=\"/a/b\"");
+    let root = |out: &str| {
+        let mut lines = out.lines().map(str::to_owned);
+        lines.find(|l| l.contains("view app_-n-root")).unwrap()
+    };
+    has(&root(&out), "route=\"/a/b\" route-name=n");
+    has_not(&out, "route-part");
+    let props = "name=org.a/info panes=both route-part=query route=history";
+    let out = t.send(&format!("?expand 1 app:n kind=navigation-view {props}"));
+    has(
+        &root(&out),
+        "route=history route-part=query route-name=info",
+    );
+    // It isn't said again each time that something else changes.
+    has_not(&t.send("!resize 0 app_-n-root width=400"), "route");
+
+    // The app says whether it has gone there, and only then whoever has asked hears of it.
+    let out = t.send("!navigate 7 app_-n-root route=\"/c d\" seat=c:s");
+    has(&out, "!navigate 0 app:n route=\"/c d\" seat=c:s");
+    has_not(&out, "!ack");
+    let out = t.send("!navigate 8 app_-n-root route=\"/e\"");
+    has(&out, "!navigate 1 app:n");
+    has(
+        &t.send("!ack navigate 1 handled=true"),
+        "!ack navigate 8 handled=true",
+    );
+    has(
+        &t.send("!ack navigate 0 handled=false"),
+        "!ack navigate 7 handled=false",
+    );
+    assert_eq!(t.send("!ack navigate 0 handled=true"), "", "only once");
+}
+
+#[test]
+fn some_places_have_no_address() {
+    let mut t = Test::new();
+    for (i, props) in ["private", "private route=\"/a\"", ""].iter().enumerate() {
+        let out = t.send(&format!("?expand {i} app:n kind=navigation-view {props}"));
+        has_not(&out, "route");
+        let out = t.send(&format!("!navigate {i} app_-n-root route=\"/b\""));
+        has(&out, &format!("!ack navigate {i} handled=false"));
+        has_not(&out, "!navigate");
+    }
+}
+
+#[test]
+fn it_says_what_has_no_route() {
+    let mut sides = Sidebars::default();
+    let props = |names: &[&str]| -> HashMap<String, String> {
+        names.iter().map(|n| (n.to_string(), "x".into())).collect()
+    };
+    assert_eq!(sides.complaint("app:a", &props(&[])), None);
+    sides.warn();
+    assert_eq!(sides.complaint("app:a", &props(&["route"])), None);
+    assert_eq!(sides.complaint("app:a", &props(&["private"])), None);
+    let warning = sides.complaint("app:a", &props(&["name"])).unwrap();
+    assert!(warning.starts_with("app: the navigation-view 'a' has neither"));
+    assert_eq!(sides.complaint("app:a", &props(&[])), None);
+    assert!(sides.complaint("app:b", &props(&[])).is_some());
 }
 
 /// A narrow one that shows the content, with a list in it

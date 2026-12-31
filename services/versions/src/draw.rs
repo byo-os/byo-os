@@ -12,7 +12,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
 use byo_kit::plain;
-use byo_kit::split::{self, Panes};
+use byo_kit::split::{self, Panes, Route};
 use jiff::Zoned;
 
 use crate::look::{Item, Loaded, MOST, Preview};
@@ -82,7 +82,8 @@ pub fn window(path: &Path, title: &str, page: &mut Page) {
                 page.put("list-view", "list", &list);
                 page.view("side-end", "w-full flex-col shrink-0", |_| ());
             };
-            split::split(page, NAME, 300, side, |page| {
+            // It is about a folder on this computer, which means nothing elsewhere.
+            split::split_at(page, NAME, 300, Route::Private, side, |page| {
                 page.view("right", "w-full flex-1 min-h-0 flex-col", |page| {
                     let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                     let bar = [val("name", NAME), val("window", "w"), val("class", class)];

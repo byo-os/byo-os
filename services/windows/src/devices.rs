@@ -83,6 +83,9 @@ impl Daemon {
     /// Which device each screen is. As long as nobody has ever said that about a screen, the `appearance` says it for the
     /// only one.
     pub fn read_devices(&mut self, displays: &mut [Display]) {
+        if self.alone.is_some() {
+            return self.read_own_device(displays);
+        }
         self.has_devices |= self.known.iter().any(|s| s.device.is_some());
         for display in displays.iter_mut() {
             let known = match display.id.is_empty() {
@@ -108,6 +111,7 @@ impl Daemon {
 
     /// Put up what each phone has besides its windows, and have each window be what fits the screen that it is on now.
     pub fn update_devices(&mut self) -> io::Result<()> {
+        self.follow_own_device()?;
         self.convert(None)
     }
 

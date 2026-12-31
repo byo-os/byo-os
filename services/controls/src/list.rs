@@ -14,6 +14,7 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo_kit::opening;
 
+use crate::aria;
 use crate::expand::split_classes;
 use crate::phone;
 use crate::state::{expansion_prefix, number};
@@ -603,6 +604,9 @@ impl List {
             item.class
         );
         props.push(Prop::val("class", class.trim().to_owned()));
+        let is_selected = self.selected.contains(item.index);
+        props.push(aria::role("option"));
+        props.push(aria::state("aria-selected", is_selected));
         if self.is_grid() {
             // What is left over goes between them.
             let width = self.length("item-width", 112.0);
@@ -904,8 +908,9 @@ impl Lists {
             list.root_look(),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
             Prop::flag("focusable"),
+            aria::role("listbox"),
         ];
-        for name in ["width", "height", "autofocus"] {
+        for name in ["width", "height", "autofocus", "aria-label"] {
             if let Some(value) = list.props.get(name) {
                 root.push(match value.is_empty() {
                     true => Prop::flag(name),

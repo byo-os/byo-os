@@ -6,13 +6,17 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::native::Native;
 
+use crate::aria;
 use crate::expand::{control_height, control_text};
 use crate::keys;
 use crate::state::{Daemon, expansion_prefix, number};
 
 #[path = "choice.rs"]
 mod choice;
+#[path = "widgets.rs"]
+mod widgets;
 
 const KINDS: [&str; 7] = [
     "switch",
@@ -89,6 +93,8 @@ struct Form {
     is_open: bool,
     /// The values in that menu, as the options can be others by the time that one is chosen
     offered: Vec<String>,
+    /// Which widget of the platform it is, if it is one
+    native: Option<&'static str>,
 }
 
 #[derive(Default)]
@@ -101,6 +107,7 @@ pub struct Forms {
     switch_look: SwitchLook,
     /// See [`Form::block`]
     block: Option<f64>,
+    native: Native,
 }
 
 type Out<'a> = &'a mut dyn Write;
@@ -256,13 +263,48 @@ impl Form {
         } else if self.has_focus {
             props.push(Prop::val("events", "focus, blur"));
         }
-        if let Some(name) = self.props.get("aria-label") {
+        let label = self.props.get("aria-label");
+        let label = label.or(self.props.get("label").filter(|_| self.kind != "switch"));
+        if let Some(name) = label.filter(|l| !l.is_empty()) {
             props.push(Prop::val("aria-label", name.clone()));
         }
+        props.extend(self.meaning());
         props
     }
 
+    /// What it is called in ARIA, and in which state it is
+    fn meaning(&self) -> Vec<Prop> {
+        let mut props = match self.kind.as_str() {
+            "switch" => vec![
+                aria::role("switch"),
+                aria::state("aria-checked", self.is_on()),
+            ],
+            "radio-group" | "segmented" => vec![aria::role("radiogroup")],
+            "tabs" => vec![aria::role("tablist")],
+            "stepper" => {
+                let range = aria::range(self.amount(), self.number("min"), self.number("max"));
+                std::iter::once(aria::role("spinbutton"))
+                    .chain(range)
+                    .collect()
+            }
+            _ => Vec::new(),
+        };
+        props.extend(aria::disabled(self.is("disabled")));
+        props
+    }
+
+    /// The same for one of the options
+    fn option_meaning(&self, is_chosen: bool) -> [Prop; 2] {
+        match self.kind.as_str() {
+            "tabs" => [aria::role("tab"), aria::state("aria-selected", is_chosen)],
+            _ => [aria::role("radio"), aria::state("aria-checked", is_chosen)],
+        }
+    }
+
     fn draw(&self, em: &mut Em) -> io::Result<()> {
+        if let Some(widget) = self.native {
+            return em.upsert("native", &self.part("root"), &self.native_props(widget));
+        }
         match self.kind.as_str() {
             "switch" => self.draw_switch(em),
             "radio-group" => self.draw_radios(em),
@@ -287,6 +329,8 @@ impl Form {
     fn look(&self) -> Option<SwitchLook> {
         let has_label = !self.get("label").is_empty();
         (self.kind == "switch").then_some(match self.switch_look {
+            // Our themes don't matter for it.
+            _ if self.native.is_some() => SwitchLook::Slide,
             SwitchLook::Radios | SwitchLook::Segments if has_label => SwitchLook::Check,
             look => look,
         })
@@ -427,9 +471,12 @@ impl Form {
                 // Without one that is chosen, the first one is where the keys begin.
                 let has_ring = is_chosen || chosen.is_none() && i == 0;
                 let ring = if has_ring { self.ring() } else { "" };
+                let [role, checked] = self.option_meaning(is_chosen);
                 let props = [
                     class("flex-row items-center gap-group"),
                     Prop::val("events", "pointerenter, pointerleave"),
+                    role,
+                    checked,
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let look = format!(
@@ -505,9 +552,12 @@ impl Form {
                     "{grow} items-center justify-center px-tab {}{place}",
                     skins(item, "")
                 );
+                let [role, checked] = self.option_meaning(chosen == Some(i));
                 let props = [
                     class(look),
                     Prop::val("events", "pointerenter, pointerleave"),
+                    role,
+                    checked,
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
                     let size = control_text(self.get("size"));
@@ -848,7 +898,16 @@ impl Form {
 
     fn draw_progress(&self, em: &mut Em) -> io::Result<()> {
         let look = format!("flex flex-col gap-1 {}", self.get("class"));
-        em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
+        let mut root = vec![class(look), aria::role("progressbar")];
+        root.extend(
+            self.done()
+                .into_iter()
+                .flat_map(|done| aria::range(done * 100.0, Some(0.0), Some(100.0))),
+        );
+        let label = ["aria-label", "label"].map(|name| self.get(name));
+        let label = label.into_iter().find(|l| !l.is_empty());
+        root.extend(label.map(|l| Prop::val("aria-label", l.to_owned())));
+        em.upsert_with("view", &self.part("root"), &root, |em| {
             self.draw_header(em)?;
             let look = "w-full relative h-track overflow-clip skin-progress-track";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
@@ -916,7 +975,20 @@ impl Form {
 
     /// Whether it moves by itself
     fn sweeps(&self) -> bool {
-        self.kind == "progress-bar" && self.done().is_none() && self.get("state").is_empty()
+        self.kind == "progress-bar"
+            && self.native.is_none()
+            && self.done().is_none()
+            && self.get("state").is_empty()
+    }
+
+    /// Begin to move by itself, or stop that, after something has changed.
+    fn set_sweep(&self, em: &mut Em, has_swept: bool) -> io::Result<()> {
+        let timer = self.part("sweep");
+        match (has_swept, self.sweeps()) {
+            (false, true) => arm(em, &timer, 50),
+            (true, false) => em.destroy("timer", &timer),
+            _ => Ok(()),
+        }
     }
 }
 
@@ -972,6 +1044,7 @@ impl Forms {
                 is_menu: false,
                 is_open: false,
                 offered: Vec::new(),
+                native: None,
             }
         });
         form.block = self.block;
@@ -986,6 +1059,7 @@ impl Forms {
             (form.hover, form.held, form.is_pressed) = (None, None, false);
         }
         form.is_menu = form.wants_menu();
+        form.native = form.widget(&self.native);
         // It is on a desktop now, or its options are others.
         let closes = form.is_open && !form.is_menu;
         self.prefixes.insert(form.prefix.clone(), id.to_owned());
@@ -997,12 +1071,7 @@ impl Forms {
                 form.close_menu(em)?;
                 form.is_open = false;
             }
-            let timer = form.part("sweep");
-            match (swept, form.sweeps()) {
-                (false, true) => arm(em, &timer, 50),
-                (true, false) => em.destroy("timer", &timer),
-                _ => Ok(()),
-            }
+            form.set_sweep(em, swept)
         })
     }
 
@@ -1052,6 +1121,9 @@ impl Forms {
             for form in forms {
                 form.block = block;
                 form.room = None;
+                if form.native.is_some() {
+                    continue;
+                }
                 form.draw_progress(em)?;
                 if block.is_none() {
                     em.destroy("view", &form.part("room"))?;
@@ -1129,7 +1201,7 @@ impl Forms {
             "keydown" => matches!(get("key"), Some("Enter" | " ")),
             _ => false,
         };
-        if form.is_menu && opens {
+        if form.is_menu && opens && form.native.is_none() {
             if form.is_open {
                 return Ok(true);
             }
@@ -1157,6 +1229,7 @@ impl Forms {
                 form.is_pressed = false;
             }
             ("focus" | "blur", _) => form.has_focus = kind == "focus",
+            ("press" | "change", "root") if form.native.is_some() => value = form.wanted(props),
             ("activate", part) => {
                 let index = part.strip_prefix("pick").and_then(|i| i.parse().ok());
                 let chosen = index.and_then(|i: usize| form.offered.get(i));
@@ -1319,6 +1392,9 @@ impl Forms {
 impl Form {
     /// Draw it again, after the theme has changed how it is made, and remove what only the other way needs.
     fn draw_differently(&self, em: &mut Em) -> io::Result<()> {
+        if self.native.is_some() {
+            return Ok(());
+        }
         if self.kind == "tabs" {
             let [root, top] = self.tab_looks().map(|look| [class(look)]);
             em.patch("view", &self.part("root"), &root)?;

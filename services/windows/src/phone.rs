@@ -767,6 +767,14 @@ impl Window {
 }
 
 impl Daemon {
+    /// How high the bar at the bottom is, with which one goes home. The phone itself has one if there is only one app.
+    pub fn home_height(&self) -> f64 {
+        match self.alone.is_some() {
+            true => self.covered_in_host(2),
+            false => HOME,
+        }
+    }
+
     /// What covers the screen of the phone that a space is on
     pub fn phone_space(&self, here: u64) -> Space {
         let most = |side: usize, is_keyboard: bool| {
@@ -784,10 +792,13 @@ impl Daemon {
         Space {
             screen: self.screen(here),
             device: device.unwrap_or("phone"),
-            top: most(1, false),
-            bottom: most(3, false).max(HOME),
+            top: most(1, false).max(self.below_camera(here)),
+            bottom: most(3, false).max(self.home_height()),
             keyboard: most(3, true),
-            sides: (beside(0), beside(2)),
+            sides: (
+                beside(0).max(self.covered_in_host(3)),
+                beside(2).max(self.covered_in_host(1)),
+            ),
         }
     }
 
@@ -1061,6 +1072,9 @@ impl Daemon {
 
     /// Go home from a window.
     pub fn leave_page(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        if self.alone.is_some() {
+            return self.minimize_native(id);
+        }
         match self.stage_of(id) {
             Some(s) => self.go_home(s, seat),
             None => Ok(()),
@@ -1130,7 +1144,7 @@ impl Daemon {
             return Ok(());
         }
         self.deactivate()?;
-        if seat.is_empty() || has_cards {
+        if seat.is_empty() || has_cards || self.alone.is_some() {
             return Ok(());
         }
         // Or else someone would go on typing into what they don't see any more.

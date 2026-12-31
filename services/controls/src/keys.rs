@@ -111,7 +111,7 @@ impl StdinHandler {
     }
 
     /// A key has moved a slider, which is done at once.
-    fn slide_to(&mut self, id: &str, new: f64) -> io::Result<()> {
+    pub fn slide_to(&mut self, id: &str, new: f64) -> io::Result<()> {
         let Some(state) = self.daemon.get_mut(id) else {
             return Ok(());
         };

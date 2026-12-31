@@ -9,6 +9,7 @@ use byo::protocol::Prop;
 
 pub use byo_kit::motion::Point;
 
+use crate::alone::Own;
 use crate::appmenu::AppItem;
 use crate::controls::Opening;
 use crate::controls::{Corners, Look, Sheets, Toolbars, Use};
@@ -281,6 +282,8 @@ pub struct Window {
     /// Where it is on a phone, for as long as it is on one. All else here stays as it was on the desktop then, but for
     /// the size, which is what the app says.
     pub phone: Option<OnPhone>,
+    /// Its real window, if there is no desktop
+    pub native: Option<Own>,
     /// The size that it had on the desktop, if it was on a phone before the daemon was started again
     pub desk: Option<Size>,
     /// It had all of the phone that it was on last, also the status bar.
@@ -289,7 +292,7 @@ pub struct Window {
     pub fills: bool,
     /// How large the content is, as the app says.
     pub size: Size,
-    min: Size,
+    pub min: Size,
     pub max: Size,
     /// Top left corner of the frame.
     pub at: Point,
@@ -449,6 +452,7 @@ impl Window {
             is_closable: true,
             has_detents: false,
             phone: None,
+            native: None,
             desk: None,
             fills_phone: false,
             fills: false,
@@ -895,6 +899,8 @@ impl Window {
 
     fn usual_title_bar(&self) -> f64 {
         match self.decorations {
+            // That of the platform is outside of what it is for us.
+            _ if self.native.is_some() => 0.0,
             Decorations::Bar => self.look.bar(),
             // Menus are below one.
             Decorations::Overlay if self.look.has_titlebars || self.has_menus_row() => {
@@ -1263,7 +1269,7 @@ impl Window {
     /// Radius of the corners at the bottom, which the app has to round itself.
     pub fn radius(&self) -> f64 {
         match (self.is_undecorated(), self.mode) {
-            _ if self.look.has_frame() => 0.0,
+            _ if self.look.has_frame() || self.native.is_some() => 0.0,
             (false, Mode::Floating) => 12.0,
             _ => 0.0,
         }
@@ -1432,6 +1438,9 @@ impl Window {
         if self.phone.is_some() {
             return self.write_on_phone(em);
         }
+        if self.native.is_some() {
+            return self.write_native(em);
+        }
         let root = format!("{}-root", self.prefix);
         if self.is_sheet() {
             let props = [
@@ -1546,6 +1555,9 @@ impl Window {
     /// The frame with its content. `is_answer` says that this answers `?expand`, so what the app has in the window
     /// needs a place.
     fn draw<W: Write>(&self, em: &mut Emitter<W>, is_answer: bool) -> io::Result<()> {
+        if let Some(own) = &self.native {
+            return self.draw_native(em, own, is_answer);
+        }
         if !self.is_wrapped() {
             return self.expand_frame(em, is_answer);
         }

@@ -5,9 +5,12 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::native::Native;
 
+use crate::aria;
 use crate::expand::{control_height, control_text};
 use crate::keys;
+use crate::native;
 use crate::state::{Daemon, expansion_prefix};
 use crate::toolbar::{SOLID, bubble_skins};
 
@@ -21,11 +24,14 @@ struct Select {
     /// The values in the menu that is open, as the options can be others by the time that one is chosen
     offered: Vec<String>,
     has_focus: bool,
+    /// It is a widget of the platform, which has a menu itself.
+    is_native: bool,
 }
 
 #[derive(Default)]
 pub struct Selects {
     selects: HashMap<String, Select>,
+    native: Native,
     /// By the start of the IDs of its parts
     prefixes: HashMap<String, String>,
 }
@@ -121,6 +127,9 @@ impl Select {
     fn with_class(&self, class: String) -> Vec<Prop> {
         let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
         let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
+        props.push(aria::role("combobox"));
+        props.push(Prop::val("aria-haspopup", "listbox"));
+        props.extend(aria::disabled(self.is_disabled()));
         if !self.is_disabled() {
             props.push(Prop::val("cursor", "pointer"));
             props.extend(keys::focusable(false));
@@ -158,7 +167,33 @@ impl Select {
         })
     }
 
+    /// Those in toolbars look like our buttons there.
+    fn is_widget(&self, native: &Native) -> bool {
+        native.has("select") && self.props.get("variant").is_none_or(|v| v != "bubble")
+    }
+
+    fn native_props(&self) -> Vec<Prop> {
+        let mut props = native::common("select", &self.props);
+        props.push(native::options(self.lines(), Some(SEPARATOR)));
+        if self.options().iter().any(|(v, _)| *v == self.value()) {
+            props.push(Prop::val("value", self.value().to_owned()));
+        }
+        for name in ["placeholder", "icons", "width", "autofocus"] {
+            if let Some(value) = self.props.get(name) {
+                props.push(match value.is_empty() {
+                    true => Prop::flag(name),
+                    false => Prop::val(name, value.clone()),
+                });
+            }
+        }
+        props.extend(native::input(self.is_disabled(), self.has_focus, false, ""));
+        props
+    }
+
     fn draw(&self, em: &mut Emitter<Vec<u8>>) -> io::Result<()> {
+        if self.is_native {
+            return em.upsert("native", &self.part("root"), &self.native_props());
+        }
         let options = self.options();
         let at = options.iter().position(|(v, _)| *v == self.value());
         let chosen = at.map(|i| &options[i]);
@@ -206,6 +241,32 @@ impl Select {
     }
 }
 
+impl Select {
+    /// Someone has chosen this.
+    fn choose(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        value: String,
+        seat: Option<Prop>,
+    ) -> io::Result<()> {
+        let is_there = self.options().iter().any(|(v, _)| *v == value);
+        if !is_there || value == self.value() {
+            return Ok(());
+        }
+        self.value.clone_from(&value);
+        let mut props = vec![Prop::val("value", value)];
+        props.extend(seat);
+        let seq = daemon.next_seq("change");
+        frame(out, |em| {
+            // What an app says itself, it has to change itself.
+            self.draw(em)?;
+            em.event("change", seq, id, &props)
+        })
+    }
+}
+
 fn frame(out: Out, write: impl FnOnce(&mut Emitter<Vec<u8>>) -> io::Result<()>) -> io::Result<()> {
     let mut em = Emitter::new(Vec::new());
     write(&mut em)?;
@@ -231,9 +292,11 @@ impl Selects {
                 is_open: false,
                 offered: Vec::new(),
                 has_focus: false,
+                is_native: false,
             }
         });
         select.props = props;
+        select.is_native = select.is_widget(&self.native);
         // Nobody says when the pointer leaves one that is off.
         select.hover &= !select.is_disabled();
         self.prefixes.insert(select.prefix.clone(), id.to_owned());
@@ -242,6 +305,28 @@ impl Selects {
             select.draw(&mut inside)?;
             em.expanded_with(seq, |em| em.raw(&inside.into_inner()))
         })
+    }
+
+    /// There are other widgets now, or people want another look.
+    pub fn set_native(&mut self, out: Out, native: &Native) -> io::Result<()> {
+        self.native = native.clone();
+        for select in self.selects.values_mut() {
+            let is_native = select.is_widget(native);
+            if select.is_native == is_native {
+                continue;
+            }
+            select.is_native = is_native;
+            // Nobody says when the pointer leaves what isn't there any more.
+            select.hover = false;
+            let was_open = std::mem::take(&mut select.is_open);
+            frame(out, |em| {
+                if was_open {
+                    em.destroy("popup", &select.part("popup"))?;
+                }
+                select.draw(em)
+            })?;
+        }
+        Ok(())
     }
 
     /// The select that an object belongs to, and which part of it that is.
@@ -276,6 +361,18 @@ impl Selects {
             return Ok(false);
         }
         let seat = get("seat").map(|s| Prop::val("seat", s.to_owned()));
+        if select.is_native {
+            match kind {
+                "focus" | "blur" => select.has_focus = kind == "focus",
+                "change" => {
+                    let value = get("value").unwrap_or_default().to_owned();
+                    select.choose(out, daemon, id, value, seat)?;
+                }
+                // The widget opens its menu itself.
+                _ => return Ok(false),
+            }
+            return Ok(true);
+        }
         match (kind, part.as_str()) {
             ("focus" | "blur", "root") => select.has_focus = kind == "focus",
             ("pointerenter", _) => select.hover = true,
@@ -329,23 +426,10 @@ impl Selects {
             ("activate", option) => {
                 let index = option.strip_prefix("option").and_then(|i| i.parse().ok());
                 let value = index.and_then(|i: usize| select.offered.get(i)).cloned();
-                let is_there = |value: &String| select.options().iter().any(|(v, _)| v == value);
-                let Some(value) = value.filter(is_there) else {
-                    return Ok(true);
-                };
-                if value == select.value() {
-                    return Ok(true);
+                if let Some(value) = value {
+                    select.choose(out, daemon, id, value, seat)?;
                 }
-                select.value.clone_from(&value);
-                let mut props = vec![Prop::val("value", value)];
-                props.extend(seat);
-                let seq = daemon.next_seq("change");
-                return frame(out, |em| {
-                    // What an app says itself, it has to change itself.
-                    select.draw(em)?;
-                    em.event("change", seq, id, &props)
-                })
-                .map(|()| true);
+                return Ok(true);
             }
             ("close", _) => {
                 select.is_open = false;

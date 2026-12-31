@@ -1,0 +1,146 @@
+//! Fields whose text is edited by whoever shows it. In a browser, that is an element of its own, with what people expect
+//! there: the caret, selecting, input methods, undo, spelling and what screen readers say. If `text-edit` is in the `types`
+//! of `native-widgets`, this daemon still draws all that is around the text, but not the text itself. That is a `text-edit`, which nobody claims:
+//!
+//! ```text
+//! +text-edit app_-name-edit class="…" value=Ana revision=1 placeholder=Name focusable autofocus
+//! ```
+//!
+//! - `!input` says what is in it now, with `value`.
+//! - It has another content if `revision` has changed. `value` by itself says nothing, as it may be older than what
+//!   someone has typed since.
+//! - Messages for the field, such as `.focus` and `.select`, go on to it.
+//!
+//! Fields with `rich` text are always drawn here.
+
+use std::io::{self, Write};
+
+use byo::emitter::Emitter;
+use byo::protocol::Prop;
+
+use crate::field::Field;
+use crate::{flag, prop};
+
+/// The type of the element, and what it is called in `types` of `native-widgets`
+pub const PART: &str = "text-edit";
+
+/// What the element was last told, or has told us
+#[derive(Default)]
+pub struct Shown {
+    text: String,
+    revision: u64,
+    /// All of its other props
+    props: Vec<Prop>,
+}
+
+impl Field {
+    /// The part that gets the focus
+    pub fn focus_part(&self) -> String {
+        let name = if self.is_native() { "edit" } else { "root" };
+        format!("{}-{name}", self.prefix)
+    }
+
+    /// Draw it in the other way, if it isn't drawn like that yet.
+    pub fn set_native<W: Write>(&mut self, em: &mut Emitter<W>, is_native: bool) -> io::Result<()> {
+        if self.native.is_some() == is_native {
+            return Ok(());
+        }
+        let was_native = self.is_native();
+        self.native = is_native.then(Shown::default);
+        if was_native == self.is_native() {
+            return Ok(());
+        }
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        match (was_native, self.editor.is_multiline) {
+            (true, _) => em.destroy(PART, &part("edit"))?,
+            (_, true) => em.destroy("scroll-view", &part("scroll"))?,
+            _ => em.destroy("view", &part("line"))?,
+        }
+        self.expand(em)
+    }
+
+    pub fn is_native(&self) -> bool {
+        self.native.is_some() && !self.editor.is_rich
+    }
+
+    /// Someone has typed.
+    pub fn typed(&mut self, text: &str) {
+        self.editor.set_text(text);
+        if let Some(shown) = &mut self.native {
+            shown.text = self.editor.text().to_owned();
+            // It may have something in it that a field can't have, such as line breaks in a single line.
+            if shown.text != text {
+                shown.revision += 1;
+            }
+        }
+    }
+
+    pub fn native_events(&self) -> &'static str {
+        "pointerdown"
+    }
+
+    fn native_props(&self) -> Vec<Prop> {
+        let said = |name: &str| prop(&self.props, name).unwrap_or_default().to_owned();
+        let is_multiline = self.editor.is_multiline;
+        let space = match (is_multiline, said("variant") == "plain") {
+            (false, _) => "",
+            (_, true) => "px-4 py-3",
+            _ => "px-field py-1.5",
+        };
+        let look = format!(
+            "w-full h-full min-w-0 {space} {} {}",
+            crate::field::TEXT,
+            said("text-class")
+        );
+        let mut props = vec![Prop::val("class", look)];
+        for name in [
+            "placeholder",
+            "purpose",
+            "lang",
+            "enter",
+            "capitals",
+            "font-family",
+        ] {
+            let value = said(name);
+            props.extend((!value.is_empty()).then(|| Prop::val(name, value)));
+        }
+        let label = ["aria-label", "label"].map(said).into_iter();
+        let label = label.into_iter().find(|l| !l.is_empty());
+        props.extend(label.map(|l| Prop::val("aria-label", l)));
+        for name in ["disabled", "read-only", "multiline"] {
+            props.extend(flag(&self.props, name).then(|| Prop::flag(name)));
+        }
+        props.extend((said("wrap") == "off").then(|| Prop::val("wrap", "off")));
+        props.extend((said("spelling") == "none").then(|| Prop::val("spelling", "none")));
+        if !flag(&self.props, "disabled") {
+            props.push(Prop::flag("focusable"));
+            props.push(Prop::val("events", "focus,blur,input,keydown"));
+        }
+        props.extend(self.autofocus());
+        props
+    }
+
+    /// The text, in place of the lines of others. Only what the element doesn't know is sent.
+    pub fn draw_native<W: Write>(&mut self, em: &mut Emitter<W>, is_new: bool) -> io::Result<()> {
+        let id = format!("{}-edit", self.prefix);
+        let props = self.native_props();
+        let text = self.editor.text().to_owned();
+        let Some(shown) = &mut self.native else {
+            return Ok(());
+        };
+        let is_changed = shown.text != text;
+        if is_changed {
+            shown.text = text;
+            shown.revision += 1;
+        } else if !is_new && shown.props == props {
+            return Ok(());
+        }
+        shown.props.clone_from(&props);
+        let content = [
+            Prop::val("value", shown.text.as_str()),
+            Prop::val("revision", shown.revision.to_string()),
+        ];
+        let props: Vec<Prop> = props.into_iter().chain(content).collect();
+        em.upsert(PART, &id, &props)
+    }
+}

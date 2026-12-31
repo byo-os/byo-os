@@ -11,7 +11,7 @@
 | `size` | `sm`, `md`, `lg` or `xl`: 20, 24, 28 or 36 px high, as on a Mac |
 | `class` | more classes, for where it is and how large |
 | `pressed` | a flag: it looks pressed, such as while someone holds its key on the keyboard |
-| `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
+| `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups, and before it on others |
 | `sign` | `close` for a cross or `add` for a plus, instead of the label, in the color of text. For closing panels and find bars, as the icon `sf:xmark` can have any color. Not with `variant=primary` or `danger`, or a `tone` |
 | `disabled` | |
 | `opens-menu` | a flag: it opens a [`popup`](../popups/POPUPS.md). `!press` comes as soon as it is pressed, so that one can go on to an item and release it there. Leave it out in something that scrolls, as fingers can't scroll from such a button |

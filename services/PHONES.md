@@ -15,7 +15,8 @@ byo-settings write appearance device phone
 ```
 
 `device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px. Each other screen has its own, in the list
-`screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. People choose all of them in Settings > Display. The `screen`
+`screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. The window of an app on [another platform](../platforms/PLATFORMS.md) is a `screen`, too, but never a
+phone, however small it is, unless the host sets `BYO_DEVICE=auto`, as on iOS, where all windows are as large as the screen. People choose all of them in Settings > Display. The `screen`
 objects say what comes out of that, and `appearance` what the main one is:
 
 ```
@@ -112,6 +113,8 @@ what is behind it gets smaller and darker.
 One can drag it down to close it: by the bar at its top, by whatever does nothing else with a drag, or by a list in it that is at its top. That is the same `!close` as from
 Cancel. If the app doesn't close it, it springs back. An app that knows that it can't be closed now, as something would be lost, says `closable=false`; then it
 only gives way a bit. Pulling an `alert` down is its Cancel button. One with several buttons but no Cancel can't be dragged away.
+
+The buttons are at its top, with Cancel at the left, if there are few enough and it is no question. The [`dialog`](controls/DIALOGS.md) in it does that.
 
 With `detents="medium large"`, it opens at half the height, and can be dragged to the full one.
 

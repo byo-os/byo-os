@@ -54,6 +54,10 @@ pub struct Switcher {
 
 impl Daemon {
     pub fn write_shortcuts(&mut self) -> io::Result<()> {
+        if self.alone.is_some() {
+            // There is nothing to choose from.
+            return Ok(());
+        }
         let is_mac = self.keys == KeyStyle::Mac;
         Emitter::new(&mut self.out).frame(|em| {
             for (name, mac, other) in SHORTCUTS {

@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use byo::Prop;
+use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::icons::Picture;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
@@ -371,7 +372,13 @@ impl ImagePicker {
             Step::Choose | Step::Read => self.draw_choice(),
             Step::Adjust(_) | Step::Make(_) => self.draw_editor(cx),
         };
-        let foot = self.draw_foot();
+        // Another window says its title itself, also on a phone.
+        let title = self.wish.parent.as_ref().map_or("", |_| &*self.wish.title);
+        let dialog = Dialog::new(&self.id("dialog"), title, self.actions())
+            .fills()
+            .title_in_bar()
+            .at_edge(false)
+            .part(content);
         let corners = match (self.has_corners, self.wish.parent.is_some()) {
             (false, _) => "",
             (true, true) => "rounded-concentric",
@@ -386,8 +393,7 @@ impl ImagePicker {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
-                content.into_iter().for_each(|part| part.draw(page));
-                foot.draw(page);
+                dialog.draw(page);
             });
         });
         (self.window(), vec![body])
@@ -598,7 +604,7 @@ impl ImagePicker {
         vec![stage, tools]
     }
 
-    fn draw_foot(&self) -> Part {
+    fn actions(&self) -> Actions {
         let part = |name: &str| self.id(name);
         let is_choosing = matches!(self.step, Step::Choose | Step::Read);
         let can_go_on = match &self.step {
@@ -618,24 +624,14 @@ impl ImagePicker {
         } else {
             &*self.wish.accept
         };
-        Part::new("view", self.id("foot"), |id, page| {
-            let class = "w-full flex-row items-center gap-buttons p-3 shrink-0";
-            page.view(id, class, |page| {
-                if !is_choosing {
-                    let props = [val("label", "Choose Another…")];
-                    page.put("button", &part("back"), &props);
-                }
-                let class = "flex-1 min-w-0 overflow-clip";
-                page.view(&format!("{id}-space"), class, |page| {
-                    let class = "text-sm text-fg-muted truncate";
-                    page.text(&format!("{id}-note"), &note, class);
-                });
-                page.put("button", &part("cancel"), &[val("label", "Cancel")]);
-                let mut props = vec![val("label", accept), val("variant", "primary")];
-                flag_if(&mut props, "disabled", !can_go_on);
-                page.put("button", &part("accept"), &props);
-            });
-        })
+        Actions::new()
+            .when(!is_choosing, |all| {
+                all.extra(&part("back"), "Choose Another…")
+            })
+            .note(&part("note"), &note)
+            .cancel(&part("cancel"), "Cancel")
+            .confirm(&part("accept"), accept)
+            .disabled_if(!can_go_on)
     }
 
     // -- What people do -----------------------------------------------------------

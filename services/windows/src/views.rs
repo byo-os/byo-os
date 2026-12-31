@@ -518,6 +518,7 @@ impl Daemon {
             self.phone_wakes(),
             self.handing_ends(),
             self.full_edges_wake(),
+            self.natives_settle(),
         ];
         windows.chain(others).flatten().min()
     }
@@ -576,6 +577,7 @@ impl Daemon {
         self.wake_handing(now)?;
         self.wake_full_edges(now);
         self.wake_pushed(now)?;
+        self.wake_natives(now);
         if is_due(self.handles_rest) {
             self.rest_handles(true)?;
         }

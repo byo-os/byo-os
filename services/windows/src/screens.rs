@@ -96,6 +96,49 @@ fn displays(known: &Screens, size: Size) -> Vec<Display> {
     all
 }
 
+/// The same if each window is a real one, which its screen names. Until it is known where that is, only its size is.
+fn screens_of(known: &Screens, windows: Vec<(String, Size)>) -> Vec<Display> {
+    let main = known.main().map(|s| s.id.as_str());
+    let display = |(key, size): (String, Size)| {
+        let is_its = |s: &&byo::screens::Screen| {
+            let of = s.of.as_deref().unwrap_or_default();
+            of.rsplit(':').next() == Some(key.as_str())
+        };
+        let Some(screen) = known.iter().find(is_its) else {
+            let at = Point::default();
+            return Display {
+                key,
+                area: Area { at, size },
+                ..Display::default()
+            };
+        };
+        let place = screen.place;
+        Display {
+            key,
+            id: screen.id.clone(),
+            name: screen.name.clone(),
+            area: Area {
+                at: Point {
+                    x: place.x,
+                    y: place.y,
+                },
+                size: Size {
+                    w: place.width,
+                    h: place.height,
+                },
+            },
+            scale: screen.scale,
+            device: String::new(),
+        }
+    };
+    let mut all: Vec<_> = windows.into_iter().map(display).collect();
+    all.sort_by_key(|d| Some(d.id.as_str()) != main);
+    if all.is_empty() {
+        all.push(Display::default());
+    }
+    all
+}
+
 fn minus(a: Point, b: Point) -> Point {
     Point {
         x: a.x - b.x,
@@ -171,8 +214,16 @@ impl Daemon {
     /// The screens are others now, or somewhere else. Windows stay where they are on theirs.
     /// Returns whether that is so.
     pub fn read_screens(&mut self) -> io::Result<bool> {
-        let mut new = displays(&self.known, self.size);
+        let windows = self.native_windows();
+        let is_alone = windows.is_some();
+        let mut new = match windows {
+            Some(windows) => screens_of(&self.known, windows),
+            None => displays(&self.known, self.size),
+        };
         self.read_devices(&mut new);
+        if is_alone {
+            self.size = new[0].area.size;
+        }
         if new == self.displays {
             return Ok(false);
         }
@@ -182,7 +233,9 @@ impl Daemon {
         let old = std::mem::replace(&mut self.displays, new);
         // Those that are gone still count, as what is there goes somewhere else.
         self.set_apart(&old);
-        self.has_other_scale |= self.has_several()
+        // The system fits real windows to their screens.
+        self.has_other_scale |= !is_alone
+            && self.has_several()
             && had_several
             && self.displays.iter().any(|d| {
                 let was = old.iter().find(|o| o.key == d.key);
@@ -220,6 +273,11 @@ impl Daemon {
         }
         self.spaces
             .mend(self.displays.iter().map(|d| d.key.as_str()));
+        if is_alone {
+            // Whoever calls this puts the rest where it belongs.
+            self.pin();
+            return Ok(true);
+        }
         if had_several || self.has_several() {
             for id in self.stack.clone() {
                 self.write_position(&id)?;
@@ -359,6 +417,9 @@ impl Daemon {
     }
 
     pub fn arrange_again(&mut self, id: &str) -> io::Result<()> {
+        if self.windows[id].native.is_some() {
+            return self.tell_place(id);
+        }
         let space = self.windows[id].space;
         let (whole, free) = (self.whole(space), self.free(space));
         let window = self.windows.get_mut(id).expect("it is there");
@@ -425,7 +486,7 @@ impl Daemon {
 
     /// Someone drags a window onto another screen. Returns whether it is there now.
     pub fn drag_across(&mut self, id: &str, pointer: Point) -> bool {
-        if !self.has_several() {
+        if !self.has_several() || self.alone.is_some() {
             return false;
         }
         let to = self.desk_at(pointer).key.clone();

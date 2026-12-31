@@ -100,8 +100,8 @@ impl Daemon {
     /// Make a window as large as its content, or the screen if that has no size, or as it was.
     fn fit_to_content(&mut self, id: &str) -> io::Result<()> {
         let window = &self.windows[id];
-        if window.fills || window.mode != Mode::Floating || !window.resizable || window.is_wrapped()
-        {
+        let is_free = window.mode == Mode::Floating && window.native.is_none();
+        if window.fills || !is_free || !window.resizable || window.is_wrapped() {
             return self.toggle_maximized(id);
         }
         let size = window.wanted.unwrap_or(window.size);

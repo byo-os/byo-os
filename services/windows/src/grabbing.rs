@@ -30,6 +30,10 @@ impl Daemon {
             Some(_) if self.windows[id].is_sheet() => return Ok(()),
             Some(_) => id,
         };
+        // Until the pointer moves, two clicks may still mean something else.
+        if pending.is_none() && self.windows[id].native.is_some() {
+            return self.drag_native(id, edges);
+        }
         if let Some(old) = self.drags.remove(seat).map(|d| d.window) {
             // Such as with another finger.
             self.let_go(&old);
@@ -76,6 +80,10 @@ impl Daemon {
         let from = *drag.from.get_or_insert(to);
         let (dx, dy) = (to.x - from.x, to.y - from.y);
         let id = drag.window.clone();
+        let is_native = self.windows.get(&id).is_some_and(|w| w.native.is_some());
+        if is_native && dx.abs().max(dy.abs()) >= CLICK {
+            return self.hand_drag_over(seat, &id);
+        }
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
         };
