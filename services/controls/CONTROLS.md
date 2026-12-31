@@ -27,7 +27,7 @@ auto=As it is outside" value=auto
 
 All of them can be `disabled`, and have a `class` for where they are. `select`, `segmented`, `tabs` and `stepper` are as
 high as [buttons](BUTTONS.md), and have the same `size`: `sm`, `md`, `lg` or `xl`. `options` has one per line,
-as `value=label`.
+as `value=label`. In those of a `select`, a line that is only `-` is a separator in the menu.
 
 If the app says a `value` or `checked`, only it can change that: it answers `!change` with a patch.
 Otherwise they remember by themselves, and begin with `default-value` or `default-checked`.
@@ -188,7 +188,7 @@ a:other=Other" icons="app:browser sf:app.fill
 app:other sf:app.fill"
 ```
 
-`icons` has a line for each option, in the same order, which is empty if it has none. In it are names as for an
+`icons` has a line for each option (not for separators), in the same order, which is empty if it has none. In it are names as for an
 [`icon`](../icons/ICONS.md), or a picture such as `$img(3)`. They are 16 px large.
 
 ## Shares

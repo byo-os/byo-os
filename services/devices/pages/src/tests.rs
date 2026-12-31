@@ -335,11 +335,15 @@ fn a_local_account() {
     test.send("+linked-device devices:phone name=Phone kind=phone own state=online");
     test.has(&["Phone", "label=Continue"]);
     test.press("sheet-next");
-    test.has(&["Step 3 of 3", "An adult", "A child", "Adults approve"]);
+    let out = test.has(&["Step 3 of 3", "label=\"Set Up Family\"", "label=Skip"]);
+    assert!(!out.contains("An adult"), "{out}");
+    test.press("sheet-next");
+    test.has(&["An adult", "A child", "Adults approve"]);
     test.press("sheet-begin-child");
     test.has(&["Child’s Name", ".focus dp-in-name"]);
     test.press("sheet-cancel");
-    test.has(&["Step 3 of 3"]);
+    // It doesn’t ask again.
+    test.has(&["Step 3 of 3", "An adult"]);
     test.press("sheet-next");
     test.has(&["-app-window dp-sheet"]);
 }
@@ -348,14 +352,20 @@ fn a_local_account() {
 fn a_cloud_account() {
     let mut test = Test::empty(Home::Settings);
     test.press("go-cloud-account");
-    test.has(&["Step 1 of 4", "This Computer", "Other…", "None (Local)"]);
+    let out = test.has(&["Step 1 of 4", "Test Server", "Other…", "Local Account"]);
+    // There is no address yet.
+    assert!(!out.contains("dp-begin-address"), "{out}");
     test.event("input", "in-name value=\"Ana Silva\"");
     test.has(&["ana@localhost"]);
     test.press("sheet-next");
     test.answer("server-info", &["address=localhost"], "error=no-server");
     test.has(&["+text dp-sheet-error"]);
     test.event("change", "provider value=other");
-    test.has(&["+text-field dp-in-provider", ".focus dp-in-provider"]);
+    test.has(&[
+        "+text-field dp-in-provider",
+        ".focus dp-in-provider",
+        "-text dp-begin-address",
+    ]);
     test.event("input", "in-provider value=\"not one\"");
     test.press("sheet-next");
     test.has_no(&["?server-info"]);
@@ -399,6 +409,36 @@ fn a_cloud_account() {
     test.has(&["Done", "label=Continue"]);
     test.press("sheet-next");
     test.has(&["Step 3 of 4"]);
+    test.press("sheet-next");
+    test.has(&["Step 4 of 4", "label=\"Set Up Family\""]);
+    test.press("sheet-begin-skip");
+    test.has(&["-app-window dp-sheet"]);
+}
+
+/// Nobody has to type a name that the computer knows, but they can.
+#[test]
+fn the_name_of_the_user() {
+    let mut test = Test::empty(Home::Settings);
+    test.send(
+        "+user-account hardware:user-1001 name=Ben login=ben
+         +user-account hardware:user-1000 name=\"Ana Silva\" login=ana own",
+    );
+    test.press("go-cloud-account");
+    test.has(&[
+        "default-value=\"Ana Silva\"",
+        "placeholder=\"e.g. Ana Silva\"",
+        "ana@localhost",
+    ]);
+    test.press("sheet-cancel");
+    test.press("go-local-account");
+    test.press("sheet-next");
+    test.has(&["?create-account", "name=\"Ana Silva\""]);
+    test.press("sheet-cancel");
+    // An empty field is not the same as the name.
+    test.press("go-local-account");
+    test.event("input", "in-name value=\"\"");
+    test.press("sheet-next");
+    test.has_no(&["?create-account"]);
 }
 
 /// What the account has already is shown, and nobody has to go through it again.

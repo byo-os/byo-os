@@ -71,10 +71,13 @@ impl Pages {
         let turn = self.turn;
         let now = self.now;
         let is_ready = self.model.is_ready();
+        let user = self.model.user.clone();
         let Some(Sheet::Pair(pair)) = &mut self.sheet else {
             return;
         };
         pair.turn = turn;
+        pair.name.clone_from(&user);
+        pair.first_name = user;
         pair.is_new = match &pair.child {
             // Its new device may have an account from the last try, which goes away again.
             Some((group, _)) => group.is_empty(),

@@ -153,8 +153,10 @@ impl Pages {
                     self.open_pair(true, seat);
                     return true;
                 }
+                let first = self.model.user.clone();
                 let sheet = Sheet::Name {
-                    name: String::new(),
+                    name: first.clone(),
+                    first,
                     error: String::new(),
                     is_busy: false,
                 };

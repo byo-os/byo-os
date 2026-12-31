@@ -1418,6 +1418,25 @@ fn keys_on_checkboxes_and_sliders() {
 }
 
 #[test]
+fn separators_in_the_menu_of_a_select() {
+    let mut t = Test::new();
+    let options = "options=\"-\na=A\n-\n-\nb=B\nc=C\n-\" icons=\"\nsf:star\n\"";
+    t.send(&format!("?expand 0 app:s kind=select {options}"));
+    let out = t.send("!pointerdown 0 app_-s-root button=0");
+    assert_eq!(out.matches("type=separator").count(), 1, "{out}");
+    let at = |part: &str| {
+        out.find(part)
+            .unwrap_or_else(|| panic!("no {part} in {out}"))
+    };
+    assert!(at("app_-s-option0") < at("app_-s-line1"), "{out}");
+    assert!(at("app_-s-line1") < at("app_-s-option1"), "{out}");
+    // They don't count, neither for icons nor for what was chosen.
+    has(&out, "label=B type=radio icon=sf:star");
+    let out = t.send("!activate 0 app_-s-option1");
+    has(&out, "!change 0 app:s value=b");
+}
+
+#[test]
 fn options_that_change_while_the_menu_is_open() {
     let mut t = Test::new();
     t.send("?expand 0 app:s kind=select options=\"a=A\nb=B\nc=C\"");

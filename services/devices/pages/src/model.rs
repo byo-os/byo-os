@@ -6,7 +6,7 @@ use byo::tree::ObjectTree;
 use byo_kit::objects::{Object, is, text};
 
 /// What we look at of others
-pub const TYPES: [&str; 16] = [
+pub const TYPES: [&str; 17] = [
     "link-account",
     "linked-device",
     "linked-person",
@@ -23,6 +23,7 @@ pub const TYPES: [&str; 16] = [
     "link-use",
     "nearby-device",
     "contacts",
+    "user-account",
 ];
 
 /// How many of each are shown. Nobody has that many.
@@ -305,6 +306,8 @@ pub struct Model {
     pub uses: Vec<Use>,
     /// Devices in the same network that could be paired: IDs, names and kinds
     pub nearby: Vec<(String, String, String)>,
+    /// What the user of this computer is called, for the name of a new account
+    pub user: String,
 }
 
 /// One line, without anything that changes the direction of the text around it
@@ -600,7 +603,9 @@ impl Model {
             })
             .collect();
         nearby.sort_by_key(|(id, name, _)| (name.to_lowercase(), id.clone()));
+        let user = all("user-account").find(|u| is_on(u, "own"));
         Self {
+            user: user.map_or(String::new(), |u| clean(text(u, "name"))),
             account: all("link-account").next().map(account),
             devices,
             people,

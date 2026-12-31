@@ -59,6 +59,8 @@ pub struct Pair {
     pub seen: String,
     /// Someone enters a name for the new account here, not on the other device.
     pub is_found: bool,
+    /// What was in the field for it at first
+    pub first_name: String,
     pub name: String,
     pub typed: String,
     /// Something was entered, chosen or confirmed, and there is no answer yet.
@@ -95,6 +97,7 @@ impl Pair {
             is_new: false,
             seen: String::new(),
             is_found: false,
+            first_name: String::new(),
             name: String::new(),
             typed: String::new(),
             is_busy: false,
@@ -226,6 +229,8 @@ pub enum Sheet {
     Begin(Begin),
     /// What others see, before connecting with the first person
     Name {
+        /// What was in the field at first
+        first: String,
         name: String,
         error: String,
         is_busy: bool,
@@ -500,6 +505,11 @@ pub(crate) fn field(name: &str, label: &str, placeholder: &str, is_long: bool) -
     field_with(name, label, placeholder, is_long, "")
 }
 
+/// What someone wants to be called, with the name of their user account on this computer as `first`
+pub(crate) fn own_name(first: &str) -> Part {
+    field_with("name", "Your name", "e.g. Ana Silva", false, first)
+}
+
 /// `first` is what is in it at first.
 fn field_with(name: &str, label: &str, placeholder: &str, is_long: bool, first: &str) -> Part {
     Part::new("view", format!("dp-field-{name}"), |id, page| {
@@ -617,6 +627,9 @@ fn sign(icon: &'static str) -> Part {
 /// What a sheet is about, as a picture above its title
 fn symbol(app: &Pages, sheet: &Sheet) -> Option<&'static str> {
     Some(match sheet {
+        Sheet::Begin(begin) if begin.step == Step::Family && app.asks_about_family() => {
+            begin::FAMILY
+        }
         Sheet::Name { .. } => PERSON,
         Sheet::BackIn { .. }
         | Sheet::Digits { .. }
@@ -651,15 +664,13 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
     match sheet {
         Sheet::Begin(begin) => begin::look(app, begin),
         Sheet::Name {
+            first,
             name,
             error,
             is_busy,
         } => {
             let note = "People you connect with see this name.";
-            let mut parts = vec![
-                text("dp-sheet-note", note, NOTE),
-                field("name", "Your name", "Ana Silva", false),
-            ];
+            let mut parts = vec![text("dp-sheet-note", note, NOTE), own_name(first)];
             parts.extend(problem(error));
             let can = !name.trim().is_empty() && !is_busy;
             Look {
@@ -883,7 +894,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             let note = "Have the child’s device in front of you.";
             let mut parts = vec![
                 text("dp-sheet-note", note, TEXT),
-                field("name", "Name of the child", "Ben", false),
+                field("name", "Name of the child", "e.g. Ben", false),
             ];
             parts.extend(problem(&naming.error));
             Look {
@@ -1962,7 +1973,7 @@ fn your_name(pair: &Pair) -> Look {
     let note = "People you connect with see this name.";
     let mut parts = vec![
         text("dp-sheet-note", note, TEXT),
-        field("name", "Your name", "Ana Silva", false),
+        own_name(&pair.first_name),
     ];
     if pair.is_busy {
         parts.push(text("dp-pair-busy", "Connecting…", NOTE));

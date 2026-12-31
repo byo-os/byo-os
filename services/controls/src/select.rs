@@ -32,12 +32,34 @@ pub struct Selects {
 
 type Out<'a> = &'a mut dyn Write;
 
+/// What stands for a line between options in the menu, as an option of its own
+const SEPARATOR: &str = "-";
+
 impl Select {
+    /// The options and separators, as the app has written them
+    fn lines(&self) -> impl Iterator<Item = &str> {
+        let lines = self.props.get("options").map_or("", String::as_str).lines();
+        lines.filter(|l| !l.is_empty())
+    }
+
     /// The values and what they are called.
     fn options(&self) -> Vec<(&str, &str)> {
-        let lines = self.props.get("options").map_or("", String::as_str).lines();
-        let lines = lines.filter(|l| !l.is_empty());
+        let lines = self.lines().filter(|l| *l != SEPARATOR);
         lines.map(|l| l.split_once('=').unwrap_or((l, l))).collect()
+    }
+
+    /// Before which options there is a separator
+    fn separators(&self) -> Vec<usize> {
+        let mut count = 0;
+        let mut before = Vec::new();
+        for line in self.lines() {
+            match line == SEPARATOR {
+                true => before.push(count),
+                false => count += 1,
+            }
+        }
+        before.dedup();
+        before
     }
 
     /// The icon of an option, if it has one. There is a line in `icons` for each.
@@ -281,7 +303,12 @@ impl Selects {
                 return frame(out, |em| {
                     em.patch("view", &select.part("root"), &select.root_props())?;
                     em.upsert_with("popup", &select.part("popup"), &popup, |em| {
+                        let separators = select.separators();
                         for (i, (value, label)) in select.options().iter().enumerate() {
+                            if i > 0 && separators.contains(&i) {
+                                let line = [Prop::val("type", "separator")];
+                                em.upsert("menu-item", &select.part(&format!("line{i}")), &line)?;
+                            }
                             let mut props = vec![
                                 Prop::val("label", (*label).to_owned()),
                                 Prop::val("type", "radio"),

@@ -37,7 +37,8 @@ what one can see anyway.
 - No trademarks of others for things of ours, also not in identifiers and names of programs: “Continue on Other Devices” (not Handoff), “Workspaces”
   (not Spaces), “Show Screen” (not AirPlay), “Send” (not AirDrop), “Backups” (not Time Machine), “Search” (not Spotlight). Apple has
   [a list](https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html). Naming what others make is fine: “an AirPrint printer”.
-- No colon after labels. No “e.g.”, “etc.” or slashes for “or”.
+- No colon after labels. No “e.g.”, “etc.” or slashes for “or”. Only the example of a name in an empty field has “e.g.”, so that nobody takes it for
+  what is in there: “e.g. Ana Silva”.
 
 ## Messages
 

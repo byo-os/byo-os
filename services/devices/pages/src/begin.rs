@@ -5,14 +5,19 @@ use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
-use crate::sheets::{self, CANCEL, Look, NOTE, Sheet, TEXT, choices, field, problem, text};
+use crate::sheets::{
+    self, CANCEL, Look, NOTE, Sheet, TEXT, choices, field, own_name, problem, text,
+};
 use crate::{Asked, LINK, Pages, draw, model, words};
 
 pub const CLOUD: &str = "sf:cloud fd:network-server";
 pub const LOCAL: &str = "sf:house fd:user-home";
+pub const FAMILY: &str = "sf:figure.2.and.child.holdinghands fd:system-users";
+const ADULT: &str = "sf:figure.stand sf:person.fill fd:avatar-default";
+const CHILD: &str = "sf:figure.child sf:person fd:avatar-default";
 
 /// Those that people can choose without knowing an address. The one for trying things out runs on this computer.
-const PROVIDERS: [(&str, &str); 1] = [("localhost", "This Computer")];
+const PROVIDERS: [(&str, &str); 1] = [("localhost", "Test Server")];
 const OTHER: &str = "other";
 /// An account without a server
 const NONE: &str = "none";
@@ -68,7 +73,7 @@ impl Provider {
         }
         options += &format!("{OTHER}=Other…");
         if can_be_none {
-            options += &format!("\n{NONE}=None (Local)");
+            options += &format!("\n-\n{NONE}=Local Account");
         }
         let choice = self.choice.clone();
         Part::new("view", "dp-sheet-corner", move |id, page| {
@@ -115,15 +120,19 @@ pub struct Begin {
     pub host: String,
     pub needs_invitation: bool,
     pub invitation: String,
+    /// What was in the field for the name at first
+    pub first_name: String,
     pub name: String,
     /// What is before the `@`
     pub user: String,
     pub error: String,
     pub is_busy: bool,
+    /// Someone wants to set up a family now, so they see who can be added.
+    pub has_family: bool,
 }
 
 impl Begin {
-    fn new(is_cloud: bool) -> Self {
+    fn new(is_cloud: bool, name: &str) -> Self {
         Self {
             step: Step::Account,
             provider: Provider::new(is_cloud),
@@ -132,10 +141,12 @@ impl Begin {
             host: String::new(),
             needs_invitation: false,
             invitation: String::new(),
-            name: String::new(),
+            first_name: name.to_owned(),
+            name: name.to_owned(),
             user: String::new(),
             error: String::new(),
             is_busy: false,
+            has_family: false,
         }
     }
 
@@ -203,7 +214,8 @@ impl Begin {
 impl Pages {
     pub(crate) fn open_begin(&mut self, is_cloud: bool, seat: &str) {
         self.begun = None;
-        self.open_sheet(Sheet::Begin(Begin::new(is_cloud)), seat);
+        let begin = Begin::new(is_cloud, &self.model.user);
+        self.open_sheet(Sheet::Begin(begin), seat);
     }
 
     /// Someone who has an account already sees what is in it after that.
@@ -212,7 +224,7 @@ impl Pages {
         self.open_sheet(Sheet::BackIn { provider }, seat);
         self.begun = Some(Begin {
             is_signing_in: true,
-            ..Begin::new(true)
+            ..Begin::new(true, "")
         });
     }
 
@@ -283,13 +295,27 @@ impl Pages {
         }
     }
 
+    /// Whether the step for the family only asks if one should be set up now
+    pub(crate) fn asks_about_family(&self) -> bool {
+        let has_family = matches!(&self.sheet, Some(Sheet::Begin(b)) if b.has_family);
+        let family = self.model.family();
+        !has_family && family.is_none_or(|f| self.model.members_of(&f.id).is_empty())
+    }
+
     /// The button that Enter means
     pub(crate) fn next_begin(&mut self) {
+        let only_asks = self.asks_about_family();
+        let can_add = self.can("family-member");
         let Some(begin) = self.begin_mut() else {
             return;
         };
         match begin.step {
             Step::Account => self.create(),
+            Step::Family if only_asks => {
+                begin.has_family = can_add;
+                self.draw();
+                self.focus_step();
+            }
             Step::Recovery | Step::Devices | Step::Family | Step::There => match begin.next() {
                 Some(step) => self.go_to_step(step),
                 None => self.close_sheet(),
@@ -424,6 +450,7 @@ impl Pages {
             }
             ("password" | "print-kit" | "save-kit" | "trust", Step::Recovery)
             | ("add-device", Step::Devices) => return self.act(name, seat),
+            ("skip", Step::Family) => self.close_sheet(),
             ("adult" | "child", Step::Family) => {
                 let family = self.model.family().map(|f| f.id.clone());
                 let family = family.unwrap_or_default();
@@ -508,22 +535,23 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
     let title = match begin.step {
         Step::Account => {
             parts.extend(begin.provider.field());
-            parts.push(field("name", "Your name", "Ana Silva", false));
+            parts.push(own_name(&begin.first_name));
             if begin.is_cloud() {
                 let user = begin.user();
                 let hint = match begin.user.trim().is_empty() {
-                    true => user.as_deref().unwrap_or("ana"),
+                    true => user.as_deref().unwrap_or("e.g. ana"),
                     false => "",
                 };
                 parts.push(field("user", "Address", hint, false));
-                let host = begin.provider.host().unwrap_or("…");
-                let address = match &user {
-                    None if !begin.user.trim().is_empty() => {
-                        "Only letters from a to z, digits, dots, and dashes".to_owned()
+                // The whole address, once there is one
+                let address = match (&user, begin.provider.host()) {
+                    (None, _) if !begin.user.trim().is_empty() => {
+                        Some("Only letters from a to z, digits, dots, and dashes".to_owned())
                     }
-                    _ => format!("{}@{host}", user.as_deref().unwrap_or("…")),
+                    (Some(user), Some(host)) => Some(format!("{user}@{host}")),
+                    _ => None,
                 };
-                parts.push(text("dp-begin-address", &address, NOTE));
+                parts.extend(address.map(|a| text("dp-begin-address", &a, NOTE)));
             } else {
                 let note = "Your devices only find each other in the same network.";
                 parts.push(text("dp-begin-local", note, NOTE));
@@ -615,6 +643,18 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
         Step::Family => {
             let note = "Share folders and calendars, and help each other.";
             parts.push(text("dp-sheet-note", note, TEXT));
+            if app.asks_about_family() {
+                right = vec![
+                    ("begin-skip", "Skip", "", true),
+                    ("next", "Set Up Family", "primary", app.can("family-member")),
+                ];
+                return Look {
+                    title: "Family".to_owned(),
+                    parts,
+                    left,
+                    right,
+                };
+            }
             let family = app.model.family();
             let members = family
                 .map(|f| app.model.members_of(&f.id))
@@ -631,11 +671,21 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                         form::row_with_icon(&id, sheets::PERSON, name, role, page, |_| ());
                     }
                     let can = app.can("family-member");
-                    for (role, label, note) in [
-                        ("adult", "An adult", "Has their own account"),
-                        ("child", "A child", "Adults approve who they get to know"),
+                    for (role, icon, label, note) in [
+                        ("adult", ADULT, "An adult", "Has their own account"),
+                        (
+                            "child",
+                            CHILD,
+                            "A child",
+                            "Adults approve who they get to know",
+                        ),
                     ] {
-                        thing(role, label, note, &[(role, "Add…", can)], page);
+                        let id = format!("dp-begin-{role}");
+                        form::row_with_icon(&id, icon, label, note, page, |page| {
+                            let mut props = vec![val("label", "Add…"), val("size", "sm")];
+                            props.extend((!can).then(|| flag("disabled")));
+                            page.put("button", &format!("dp-sheet-begin-{role}"), &props);
+                        });
                     }
                 },
             ));
