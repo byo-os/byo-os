@@ -370,6 +370,8 @@ pub struct Window {
     pub rests: bool,
     /// Something in it was pressed that can be dragged, so it isn't in front yet.
     pub raises_on_click: bool,
+    /// It has the keyboard while someone is at the buttons of a window, so it also hears when Alt is released.
+    pub hears_release: bool,
     /// All windows are shown, and this one can be chosen.
     pub in_overview: bool,
     /// The menus of its app, if it shows them itself, and which of them is open
@@ -495,6 +497,7 @@ impl Window {
             room: Room::default(),
             rests: false,
             raises_on_click: false,
+            hears_release: false,
             in_overview: false,
             titles: Vec::new(),
             app_items: Vec::new(),
@@ -998,8 +1001,13 @@ impl Window {
     }
 
     /// Events are only asked for while they matter, as there are many of them.
-    fn events(&self) -> &'static str {
-        match self.is_grabbed || self.in_overview {
+    pub fn events(&self) -> String {
+        let release = if self.hears_release {
+            ", keyup capture"
+        } else {
+            ""
+        };
+        let events = match self.is_grabbed || self.in_overview {
             _ if self.in_overview => {
                 "pointerdown capture, keydown capture, pointermove capture, pointerup capture, pointerenter, lostpointercapture"
             }
@@ -1012,7 +1020,8 @@ impl Window {
                 "pointerdown capture, keydown capture, pointermove capture, pointerleave"
             }
             false => "pointerdown capture, keydown capture",
-        }
+        };
+        format!("{events}{release}")
     }
 
     /// Only what is in the window in front reflects its surroundings. That takes pictures of

@@ -191,8 +191,8 @@ window, and our buttons are on top of it, so that they can be in the toolbar of 
 - `title` is still there for docks and so on.
 
 The buttons are three dots, until the pointer is there, or a finger touches them. Then they
-become ×, ▽ and ⤢ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock. The arrows are a ○ if
-the button [does something else](#the-button-for-the-size) than the full screen, and point to each other in the full screen, which it leaves.
+become ×, ▽ and ○ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock. The circle is the
+same whatever [the button does](#the-button-for-the-size), and has a dot in it while someone holds ⌥ (Alt), as it does the opposite then.
 
 In the full screen, there is a [bar at the bottom for fingers](#for-fingers). Usually it is only there
 once someone has used touch.
@@ -708,13 +708,14 @@ It is “Maximize button” in Settings > Appearance, and `window-zoom` in the d
 | `window-zoom` | The button | With ⌥ (Alt) | Two clicks on the title |
 |---|---|---|---|
 | `full`, without a theme | Full screen | Maximizes | Maximize |
-| `fill` | Maximizes | [Fits the content](#zoom) | Maximize |
-| `fit` | [Fits the content](#zoom) | Maximizes | Fit the content |
+| `fill` | Maximizes | Full screen | Maximize |
+| `fit` | [Fits the content](#zoom) | Full screen | Fit the content |
 
 - The second time, a window is as before. In the full screen, the button always leaves that, as do two clicks on the title bar that comes
   at the top, and ⌃⌘F.
 - With `full`, a window with a `parent` is only maximized, as it stays with that one, and one with a `max-width` or
-  `max-height` gets as large as its content. `fixed` ones have no such button.
+  `max-height` gets as large as its content. `fixed` ones have no such button. With ⌥, those two never get the full screen either: they are
+  maximized, or fit their content if they would be maximized otherwise.
 - A window in the full screen has a [space](#spaces) for itself. One that is maximized stays in its space.
 
 ## Zoom

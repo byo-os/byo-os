@@ -19,9 +19,9 @@ While text is read aloud, the panel for speaking also shows how fast that is. Pr
 
 - To have a window fill the whole screen, press its green button. The window gets a workspace of its own.
 - To leave the full screen, move the pointer to the top of the screen, and press the green button again. Or press ⌃⌘F.
-- To maximize the window instead, hold ⌥ while you press the button, or press the title bar twice.
+- To maximize the window instead, hold ⌥ while you press the button, or press the title bar twice. The button shows a dot while you hold ⌥.
 
-To choose what the button does, open “Maximize button” in [Appearance](byo-settings:looks).
+To choose what the button does, open “Maximize button” in [Appearance](byo-settings:looks). If it doesn’t use the full screen, hold ⌥ to do that.
 
 ## Fill a part of the screen
 

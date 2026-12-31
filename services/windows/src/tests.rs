@@ -577,8 +577,9 @@ fn controls_over_the_content() {
     // They grow while the pointer is there.
     let out = t.send("!pointerenter 0 app_-a-buttons seat=c:s");
     has(&out, "skin-window-tray ");
-    let sign =
-        |alpha| format!("dark:bg-[#00e600]/{alpha} light:bg-[#00a82d]/{alpha} transition-colors");
+    let sign = |alpha| {
+        format!("dark:border-[#00e600]/{alpha} light:border-[#00a82d]/{alpha} transition-colors")
+    };
     has(&out, &sign(100));
     let out = t.send("!pointerleave 0 app_-a-buttons seat=c:s");
     has(&out, &sign(0));
@@ -2615,16 +2616,17 @@ fn what_the_button_for_the_size_does() {
     assert_eq!(t.window("a").mode, Mode::Floating);
 
     t.send("+appearance settings:look window-zoom=fill");
-    has(&t.press_size("a", "mod-alt").0, "?measure 1 ");
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Fullscreen);
+    assert_eq!(t.press_size("a", "").1, Mode::Floating);
     assert_eq!(t.press_size("a", "").1, Mode::Maximized);
     assert_eq!(t.press_size("a", "").1, Mode::Floating);
     t.send("+appearance settings:look window-zoom=fit");
-    has(&t.press_size("a", "").0, "?measure 2 ");
+    has(&t.press_size("a", "").0, "?measure 1 ");
     has(
         &t.pointer("dblclick", "app_-a-bar", 150, 110),
-        "?measure 3 ",
+        "?measure 2 ",
     );
-    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Maximized);
+    assert_eq!(t.press_size("a", "mod-alt").1, Mode::Fullscreen);
 }
 
 #[test]
@@ -2645,24 +2647,41 @@ fn windows_that_arent_for_the_full_screen() {
 }
 
 #[test]
-fn the_sign_for_the_full_screen() {
+fn the_sign_of_the_button_for_the_size() {
     let mut t = Test::new();
-    // A ring, and the lines of two arrows
-    let has_arrows = |out: &str| {
-        let shown =
-            |name: &str| !out.contains(&format!("+view app_-a-maximize{name} class=hidden"));
-        assert!(out.contains("+view app_-a-maximizeg "), "{out}");
-        assert_ne!(shown("a"), shown("g"), "{out}");
-        shown("g")
+    let has_dot = |out: &str| {
+        let dot = out.split("+view app_-a-maximizeb ").nth(1);
+        let dot = dot.unwrap_or_else(|| panic!("no dot in {out}"));
+        dot.split('+').next().unwrap().contains("scale-100")
     };
-    assert!(has_arrows(&t.open("a", "width=400 height=300")));
-    let out = t.send("+appearance settings:look window-zoom=fill");
-    assert!(!has_arrows(&out));
-    let out = t.send("+appearance settings:look window-zoom=fit");
-    assert!(!has_arrows(&out));
-    // Whatever it does otherwise, it leaves the full screen.
+    // It is the same circle, whatever it does.
+    let out = t.open("a", "width=400 height=300");
+    assert!(!has_dot(&out));
+    has(&out, "+view app_-a-maximizea ");
+    for zoom in ["fill", "fit", "full"] {
+        let look = format!("+appearance settings:look window-zoom={zoom}");
+        assert!(!has_dot(&t.send(&look)), "{zoom}");
+    }
+    // Alt only counts while someone is at the buttons.
+    let out = t.send("!keydown 0 app_-a-root key=Alt code=AltLeft seat=c:s");
+    assert!(!out.contains("maximize") && out.contains("handled=false"));
+    let out = t.pointer("pointerenter", "app_-a-buttons", 10, 10);
+    assert!(!has_dot(&out));
+    has(&out, "keyup capture");
+    let out = t.send("!keydown 1 app_-a-root key=Alt code=AltLeft seat=c:s");
+    assert!(has_dot(&out));
+    has(&out, "!ack keydown 1 handled=false");
+    let out = t.send("!keyup 0 app_-a-root key=Alt code=AltLeft seat=c:s");
+    assert!(!has_dot(&out));
+    let out = t.send("!pointerenter 1 app_-a-maximize client-x=0 client-y=0 mod-alt seat=c:s");
+    assert!(has_dot(&out));
+    let out = t.pointer("pointerleave", "app_-a-buttons", 10, 90);
+    assert!(!has_dot(&out));
+    has(&out, "events=\"pointerdown capture, keydown capture\"");
+    // It always leaves the full screen, so there is nothing else to show.
     t.send(".fullscreen app:a");
-    assert!(has_arrows(&t.send("+reserve panel:space top=32 over=32")));
+    let out = t.send("!pointerenter 2 app_-a-buttons client-x=0 client-y=0 mod-alt seat=c:s");
+    assert!(!out.contains("scale-100"), "{out}");
 }
 
 /// A taskbar has all that a panel would, so nothing at the top brings the title bar.

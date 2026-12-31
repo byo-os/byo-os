@@ -19,16 +19,6 @@ pub enum Zoom {
     Fit,
 }
 
-impl Zoom {
-    /// What it does with Alt (Option)
-    fn other(self) -> Self {
-        match self {
-            Self::Full | Self::Fit => Self::Fill,
-            Self::Fill => Self::Fit,
-        }
-    }
-}
-
 impl Window {
     /// What the button for the size does with this one. Windows that belong to another one don't leave it alone, and one that
     /// can only get so large wouldn't fill a screen.
@@ -37,6 +27,17 @@ impl Window {
             Zoom::Full if self.max.w > 0.0 || self.max.h > 0.0 => Zoom::Fit,
             Zoom::Full if self.parent.is_some() => Zoom::Fill,
             zoom => zoom,
+        }
+    }
+
+    /// What it does with Alt (Option), which is the opposite: a window that would only get larger gets the full screen, and
+    /// the other way round. Those that aren't for the full screen do something else.
+    fn other_size(&self) -> Zoom {
+        let can_be_full = self.max.w <= 0.0 && self.max.h <= 0.0 && self.parent.is_none();
+        match self.size_button() {
+            Zoom::Fill | Zoom::Fit if can_be_full => Zoom::Full,
+            Zoom::Full | Zoom::Fit => Zoom::Fill,
+            Zoom::Fill => Zoom::Fit,
         }
     }
 }
@@ -69,9 +70,9 @@ impl Daemon {
         if window.mode == Mode::Fullscreen {
             return self.leave_full_screen(id);
         }
-        let does = match (window.size_button(), has_alt) {
-            (usual, false) => usual,
-            (usual, true) => usual.other(),
+        let does = match has_alt {
+            true => window.other_size(),
+            false => window.size_button(),
         };
         match does {
             Zoom::Full => self.set_mode(id, Mode::Fullscreen),
