@@ -39,6 +39,8 @@ use crate::hdr::color::to_sdr;
 use crate::io::StdoutEmitter;
 use crate::locked::Locked;
 use crate::pointer::Pointer;
+use crate::render::backdrop::Painted;
+use crate::render::keep::Changed;
 use crate::render::mirror::Mirror;
 use crate::tree::ByoNode;
 use crate::wake::Waker;
@@ -59,6 +61,8 @@ struct State {
     is_stale: bool,
     /// They still have to answer, or a picture is on its way.
     is_busy: bool,
+    /// The last one hasn't arrived, so the next one has to have everything.
+    is_broken: bool,
     /// Where the pointer was in the last one
     pointer: Option<IVec2>,
     /// The pointer that they know of, and where it is in a view, in tenths of logical pixels
@@ -100,6 +104,8 @@ struct Copy {
     image: AssetId<Image>,
     /// Which pixels of the picture
     part: URect,
+    /// Only some of it is enough, if it is known what has changed since the last one.
+    can_be_part: bool,
     taken: Taken,
 }
 
@@ -132,7 +138,8 @@ struct Picture {
     /// 0 while it isn't there yet, 1 if it is, and 2 if it never will be
     state: Arc<AtomicU8>,
     size: UVec2,
-    row: usize,
+    /// What of it there is, one after another in the memory
+    areas: Vec<URect>,
     /// It has light in floating-point numbers, see [`crate::hdr`]
     is_hdr: bool,
     taken: Taken,
@@ -282,6 +289,7 @@ pub fn is_due(world: &mut World, is_new: bool) -> (bool, bool) {
         if let Some(state) = outputs.states.get_mut(&entity) {
             state.is_busy = false;
             state.is_stale |= has_failed;
+            state.is_broken |= has_failed;
         }
     }
     for state in outputs.states.values_mut() {
@@ -384,6 +392,7 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
             outputs.due.push(Copy {
                 image: view.mirror.image.id(),
                 part: URect::from_corners(UVec2::ZERO, size),
+                can_be_part: false,
                 taken: Taken {
                     entity,
                     id: id.clone(),
@@ -435,9 +444,13 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
         let secrets = secrets
             .into_iter()
             .map(|r| Rect::from_corners(r.min - drawn.min, r.max - drawn.min));
+        let part = part.as_urect();
+        let is_exact = part.size() == screen.pixels && pointer.is_none() && copy.is_none();
+        let was_broken = std::mem::take(&mut state.is_broken);
         outputs.due.push(Copy {
             image: plane.image.id(),
-            part: part.as_urect(),
+            part,
+            can_be_part: is_exact && !was_broken,
             taken: Taken {
                 entity,
                 id: id.clone(),
@@ -465,8 +478,47 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
 #[derive(Resource, Default)]
 struct Copies {
     due: Vec<Copy>,
+    seen: HashMap<Entity, Seen>,
     worker: Option<Sender<Work>>,
     shared: Arc<Mutex<Shared>>,
+}
+
+const MOST_SEEN: usize = 32;
+
+const MOST_PARTS: usize = 4;
+
+/// What was copied last for someone
+struct Seen {
+    image: AssetId<Image>,
+    part: URect,
+    /// What of the picture was drawn again since then. `None` is for all of it.
+    drawn: Option<Vec<URect>>,
+}
+
+impl Seen {
+    /// Something was drawn again.
+    fn add(&mut self, parts: Option<&[URect]>) {
+        let (Some(drawn), Some(parts)) = (&mut self.drawn, parts) else {
+            self.drawn = None;
+            return;
+        };
+        let min = self.part.min;
+        let parts = parts.iter().map(|p| p.intersect(self.part));
+        for mut part in parts.filter(|p| !p.is_empty()) {
+            part = URect::from_corners(part.min - min, part.max - min);
+            // They must not overlap. If there are many, a few large ones are less work.
+            loop {
+                let is_full = drawn.len() >= MOST_PARTS;
+                let near = drawn.iter();
+                let near = near.map(|d| is_full || !d.intersect(part).is_empty());
+                let Some(at) = near.into_iter().position(|is_near| is_near) else {
+                    break;
+                };
+                part = part.union(drawn.swap_remove(at));
+            }
+            drawn.push(part);
+        }
+    }
 }
 
 fn extract(mut world: ResMut<MainWorld>, mut copies: ResMut<Copies>) {
@@ -485,22 +537,53 @@ fn extract(mut world: ResMut<MainWorld>, mut copies: ResMut<Copies>) {
 /// Everything of this frame was sent to the GPU, so the copies are of what is on the screen now.
 fn copy(
     mut copies: ResMut<Copies>,
+    (changed, painted): (Res<Changed>, Res<Painted>),
     images: Res<RenderAssets<GpuImage>>,
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
 ) {
-    for Copy { image, part, taken } in std::mem::take(&mut copies.due) {
-        let entity = taken.entity;
+    let copies = &mut *copies;
+    // Nobody says here which are gone. Without knowing, all of them only get a whole one once.
+    if copies.seen.len() > MOST_SEEN {
+        copies.seen.clear();
+    }
+    let parts = painted.parts(changed.frame);
+    for seen in copies.seen.values_mut() {
+        seen.add(parts.as_deref());
+    }
+    for due in std::mem::take(&mut copies.due) {
+        let entity = due.taken.entity;
+        let (image, can_be_part) = (due.image, due.can_be_part);
+        let new = Seen {
+            image,
+            part: due.part,
+            drawn: Some(Vec::new()),
+        };
+        let old = copies.seen.insert(entity, new);
+        let old = old.filter(|s| can_be_part && (s.image, s.part) == (image, due.part));
+        let areas = old.and_then(|s| s.drawn);
+        if areas.as_ref().is_some_and(Vec::is_empty) {
+            // It was only drawn for something else.
+            lock(&copies.shared).done.push((entity, false));
+            if let Some(waker) = &due.taken.waker {
+                waker.wake();
+            }
+            continue;
+        }
         let picture = images.get(image).and_then(|image| {
             let all = URect::new(0, 0, image.texture.width(), image.texture.height());
-            let part = part.intersect(all);
-            (!part.is_empty()).then(|| read(&device, &queue, image, part, taken))
+            let part = due.part.intersect(all);
+            let whole = URect::from_corners(UVec2::ZERO, part.size());
+            let areas = areas.filter(|_| part == due.part);
+            let areas = areas.unwrap_or_else(|| vec![whole]);
+            (!part.is_empty()).then(|| read(&device, &queue, image, part, areas, due.taken))
         });
         let is_sent = match (picture, &copies.worker) {
             (Some(picture), Some(worker)) => worker.send(Work::Picture(Box::new(picture))).is_ok(),
             _ => false,
         };
         if !is_sent {
+            copies.seen.remove(&entity);
             lock(&copies.shared).done.push((entity, true));
         }
     }
@@ -514,45 +597,50 @@ fn read(
     queue: &RenderQueue,
     image: &GpuImage,
     part: URect,
+    areas: Vec<URect>,
     taken: Taken,
 ) -> Picture {
     let size = part.size();
     let is_hdr = image.texture.format() == TextureFormat::Rgba16Float;
-    let row = (size.x as usize * bytes(is_hdr)).next_multiple_of(ROW);
+    let length: usize = areas.iter().map(|a| length_of(a, is_hdr)).sum();
     let buffer = device.create_buffer(&BufferDescriptor {
         label: Some("byo_screen"),
-        size: (row * size.y as usize) as u64,
+        size: length as u64,
         usage: BufferUsages::MAP_READ | BufferUsages::COPY_DST,
         mapped_at_creation: false,
     });
     let mut encoder = device.create_command_encoder(&CommandEncoderDescriptor {
         label: Some("byo_screen"),
     });
-    encoder.copy_texture_to_buffer(
-        TexelCopyTextureInfo {
-            texture: &image.texture,
-            mip_level: 0,
-            origin: Origin3d {
-                x: part.min.x,
-                y: part.min.y,
-                z: 0,
+    let mut offset = 0;
+    for area in &areas {
+        encoder.copy_texture_to_buffer(
+            TexelCopyTextureInfo {
+                texture: &image.texture,
+                mip_level: 0,
+                origin: Origin3d {
+                    x: part.min.x + area.min.x,
+                    y: part.min.y + area.min.y,
+                    z: 0,
+                },
+                aspect: TextureAspect::All,
             },
-            aspect: TextureAspect::All,
-        },
-        TexelCopyBufferInfo {
-            buffer: &buffer,
-            layout: TexelCopyBufferLayout {
-                offset: 0,
-                bytes_per_row: Some(row as u32),
-                rows_per_image: None,
+            TexelCopyBufferInfo {
+                buffer: &buffer,
+                layout: TexelCopyBufferLayout {
+                    offset: offset as u64,
+                    bytes_per_row: Some(row(area, is_hdr) as u32),
+                    rows_per_image: None,
+                },
             },
-        },
-        Extent3d {
-            width: size.x,
-            height: size.y,
-            depth_or_array_layers: 1,
-        },
-    );
+            Extent3d {
+                width: area.width(),
+                height: area.height(),
+                depth_or_array_layers: 1,
+            },
+        );
+        offset += length_of(area, is_hdr);
+    }
     queue.submit([encoder.finish()]);
     let state = Arc::new(AtomicU8::new(0));
     let new = state.clone();
@@ -564,7 +652,7 @@ fn read(
         buffer,
         state,
         size,
-        row,
+        areas,
         is_hdr,
         taken,
     }
@@ -573,6 +661,15 @@ fn read(
 /// For a pixel
 fn bytes(is_hdr: bool) -> usize {
     if is_hdr { 8 } else { 4 }
+}
+
+/// From one row of an area to the next, in bytes
+fn row(area: &URect, is_hdr: bool) -> usize {
+    (area.width() as usize * bytes(is_hdr)).next_multiple_of(ROW)
+}
+
+fn length_of(area: &URect, is_hdr: bool) -> usize {
+    row(area, is_hdr) * area.height() as usize
 }
 
 // -- The thread ----------------------------------------------------------------------
@@ -599,10 +696,23 @@ fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
                 }
             };
             let entity = picture.taken.entity;
-            let result = pixels(&picture).and_then(|data| {
+            let began = Instant::now();
+            let mut copied = Duration::ZERO;
+            let result = pixels(&picture).and_then(|parts| {
+                copied = began.elapsed();
                 let memory = memory.entry(entity).or_default();
-                memory.update(data, picture.taken.size)
+                memory.update(parts, picture.taken.size)
             });
+            debug!(
+                "{} pixels of {} came after {copied:?}, and were written after {:?}",
+                picture
+                    .areas
+                    .iter()
+                    .map(|a| a.size().element_product())
+                    .sum::<u32>(),
+                picture.size,
+                began.elapsed()
+            );
             let has_failed = result.is_err();
             let damage = result.unwrap_or_else(|e| {
                 warn!("can't copy a screen: {e}");
@@ -665,8 +775,8 @@ fn tell(shared: &Mutex<Shared>, taken: &Taken, memory: &Memory, damage: &[URect]
     (taken.emitter).frame(|em| em.event("frame", seq, &taken.id, &props));
 }
 
-/// What the GPU has copied, with all that belongs to it, and as many pixels as the screen has
-fn pixels(picture: &Picture) -> io::Result<Vec<u8>> {
+/// What the GPU has copied, with all that belongs to it: where each part is on the screen, and its pixels
+fn pixels(picture: &Picture) -> io::Result<Vec<(URect, Vec<u8>)>> {
     let since = Instant::now();
     while picture.state.load(Ordering::Acquire) == 0 {
         if since.elapsed() > PATIENCE {
@@ -681,32 +791,46 @@ fn pixels(picture: &Picture) -> io::Result<Vec<u8>> {
     }
     let mapped = picture.buffer.slice(..).get_mapped_range();
     let mapped = mapped.map_err(|e| io::Error::other(format!("{e:?}")))?;
-    let width = picture.size.x as usize * bytes(picture.is_hdr);
-    let mut data = Vec::with_capacity(width * picture.size.y as usize);
-    for row in mapped.chunks_exact(picture.row) {
-        data.extend_from_slice(&row[..width]);
+    let mut all = Vec::with_capacity(picture.areas.len());
+    let mut offset = 0;
+    for area in &picture.areas {
+        let width = area.width() as usize * bytes(picture.is_hdr);
+        let length = length_of(area, picture.is_hdr);
+        let mut data = Vec::with_capacity(width * area.height() as usize);
+        for row in mapped[offset..offset + length].chunks_exact(row(area, picture.is_hdr)) {
+            data.extend_from_slice(&row[..width]);
+        }
+        offset += length;
+        all.push((*area, data));
     }
     drop(mapped);
     picture.buffer.unmap();
-    if picture.is_hdr {
-        data = to_sdr(&data);
-    }
     let taken = &picture.taken;
-    if taken.has_alpha {
-        premultiply(&mut data);
-    }
-    for pixel in data.as_chunks_mut::<4>().0 {
-        pixel.swap(0, 2);
-        if !taken.has_alpha {
-            pixel[3] = 255;
+    for (area, data) in &mut all {
+        if picture.is_hdr {
+            *data = to_sdr(data);
         }
+        if taken.has_alpha {
+            premultiply(data);
+        }
+        for pixel in data.as_chunks_mut::<4>().0 {
+            pixel.swap(0, 2);
+            if !taken.has_alpha {
+                pixel[3] = 255;
+            }
+        }
+        if area.size() != picture.size {
+            continue;
+        }
+        // The rest is only for whole ones, see `can_be_part`.
+        crate::capture::hide(data, picture.size, Vec2::ZERO, &taken.secrets);
+        *data = reduce(std::mem::take(data), picture.size, taken.size);
+        if let Some((at, pointer)) = &taken.pointer {
+            pointer.draw(data, taken.size, UVec2::ZERO, *at);
+        }
+        *area = URect::from_corners(UVec2::ZERO, taken.size);
     }
-    crate::capture::hide(&mut data, picture.size, Vec2::ZERO, &taken.secrets);
-    let mut data = reduce(data, picture.size, taken.size);
-    if let Some((at, pointer)) = &taken.pointer {
-        pointer.draw(&mut data, taken.size, UVec2::ZERO, *at);
-    }
-    Ok(data)
+    Ok(all)
 }
 
 /// Multiply colors by alpha, as others expect it.
@@ -782,18 +906,31 @@ struct Memory {
 }
 
 impl Memory {
-    /// Write what has changed, and say where that is. Another size gets other memory.
-    fn update(&mut self, data: Vec<u8>, size: UVec2) -> io::Result<Vec<URect>> {
+    /// Write what has changed, and say where that is. Another size gets other memory, and needs all of it.
+    fn update(&mut self, parts: Vec<(URect, Vec<u8>)>, size: UVec2) -> io::Result<Vec<URect>> {
         let all = URect::from_corners(UVec2::ZERO, size);
-        let damage = match self.file.is_some() && self.size == size {
-            true => changes(&self.data, &data, size),
-            false => {
+        let mut damage = Vec::new();
+        for (area, data) in parts {
+            if self.file.is_some() && self.size == size {
+                let changed = changes(&self.data, size, &data, area);
+                for rect in &changed {
+                    let length = rect.width() as usize * 4;
+                    for y in rect.min.y..rect.max.y {
+                        let from = at(rect.min.x - area.min.x, y - area.min.y, area.width());
+                        let to = at(rect.min.x, y, size.x);
+                        self.data[to..to + length].copy_from_slice(&data[from..from + length]);
+                    }
+                }
+                damage.extend(changed);
+            } else if area == all {
                 self.file = None;
                 self.file = Some(byo::memory::anonymous()?);
-                vec![all]
+                (self.data, self.size) = (data, size);
+                damage.push(all);
+            } else {
+                return Err(io::Error::other("only a part is there"));
             }
-        };
-        (self.data, self.size) = (data, size);
+        }
         let Some(file) = &mut self.file else {
             return Ok(Vec::new());
         };
@@ -806,33 +943,38 @@ impl Memory {
             if from >= to {
                 continue;
             }
-            let row = size.x as usize * 4;
-            file.seek(SeekFrom::Start((from as usize * row) as u64))?;
-            file.write_all(&self.data[from as usize * row..to as usize * row])?;
+            let (from, end) = (at(0, from, size.x), at(0, to, size.x));
+            file.seek(SeekFrom::Start(from as u64))?;
+            file.write_all(&self.data[from..end])?;
             done = to;
         }
         Ok(damage)
     }
 }
 
+/// Where a pixel is in memory that is so wide
+fn at(x: u32, y: u32, width: u32) -> usize {
+    (y as usize * width as usize + x as usize) * 4
+}
+
 /// The size of the tiles that are compared
 const TILE: u32 = 64;
 
-/// Where two pictures of the same size differ, in rectangles that don't overlap
-fn changes(old: &[u8], new: &[u8], size: UVec2) -> Vec<URect> {
-    let row = size.x as usize * 4;
+/// Where an area of a picture is another one now, in rectangles that don't overlap
+fn changes(old: &[u8], size: UVec2, new: &[u8], area: URect) -> Vec<URect> {
     let mut found: Vec<URect> = Vec::new();
     // Those that end where the next tiles begin
     let mut open: Vec<usize> = Vec::new();
-    for top in (0..size.y).step_by(TILE as usize) {
-        let bottom = (top + TILE).min(size.y);
+    for top in (area.min.y..area.max.y).step_by(TILE as usize) {
+        let bottom = (top + TILE).min(area.max.y);
         let mut runs: Vec<(u32, u32)> = Vec::new();
-        for left in (0..size.x).step_by(TILE as usize) {
-            let right = (left + TILE).min(size.x);
+        for left in (area.min.x..area.max.x).step_by(TILE as usize) {
+            let right = (left + TILE).min(area.max.x);
+            let length = (right - left) as usize * 4;
             let is_other = (top..bottom).any(|y| {
-                let start = y as usize * row;
-                let range = start + left as usize * 4..start + right as usize * 4;
-                old[range.clone()] != new[range]
+                let before = at(left, y, size.x);
+                let now = at(left - area.min.x, y - area.min.y, area.width());
+                old[before..before + length] != new[now..now + length]
             });
             match runs.last_mut() {
                 _ if !is_other => {}
@@ -867,17 +1009,61 @@ mod tests {
         let size = UVec2::new(200, 150);
         let old = vec![7; (size.x * size.y) as usize * 4];
         let mut new = old.clone();
-        assert!(changes(&old, &new, size).is_empty());
+        let all = URect::from_corners(UVec2::ZERO, size);
+        assert!(changes(&old, size, &new, all).is_empty());
         let mut change = |x: u32, y: u32| new[((y * size.x + x) * 4) as usize] = 8;
         // Two tiles next to each other, the same ones below them, and the last one
         for (x, y) in [(63, 0), (64, 63), (0, 64), (100, 100), (199, 149)] {
             change(x, y);
         }
-        let found = changes(&old, &new, size);
+        let found = changes(&old, size, &new, all);
         assert_eq!(
             found,
             [URect::new(0, 0, 128, 128), URect::new(192, 128, 200, 150)]
         );
+        // Only a part of the new one is there.
+        let area = URect::new(90, 90, 110, 120);
+        let part: Vec<u8> = (area.min.y..area.max.y)
+            .flat_map(|y| new[at(90, y, 200)..at(110, y, 200)].to_vec())
+            .collect();
+        assert_eq!(changes(&old, size, &part, area), [area]);
+        let mut memory = Memory::default();
+        memory.update(vec![(all, old.clone())], size).unwrap();
+        assert_eq!(memory.update(vec![(area, part)], size).unwrap(), [area]);
+        let is_new = |x, y| memory.data[at(x, y, 200)] == 8;
+        assert!(is_new(100, 100) && !is_new(63, 0));
+        assert!(memory.update(vec![(area, vec![])], UVec2::ONE).is_err());
+    }
+
+    #[test]
+    fn what_is_drawn_adds_up() {
+        let mut seen = Seen {
+            image: AssetId::default(),
+            part: URect::new(100, 0, 300, 200),
+            drawn: Some(Vec::new()),
+        };
+        seen.add(Some(&[
+            URect::new(0, 0, 50, 50),
+            URect::new(90, 10, 120, 20),
+        ]));
+        assert_eq!(seen.drawn, Some(vec![URect::new(0, 10, 20, 20)]));
+        seen.add(Some(&[
+            URect::new(110, 15, 130, 40),
+            URect::new(200, 50, 210, 60),
+        ]));
+        let two = [URect::new(0, 10, 30, 40), URect::new(100, 50, 110, 60)];
+        assert_eq!(seen.drawn, Some(two.to_vec()));
+        for x in 0..20 {
+            seen.add(Some(&[URect::new(100 + x * 10, 190, 105 + x * 10, 200)]));
+        }
+        let drawn = seen.drawn.clone().unwrap();
+        assert!(drawn.len() <= MOST_PARTS, "{drawn:?}");
+        for (i, a) in drawn.iter().enumerate() {
+            assert!(drawn[..i].iter().all(|b| a.intersect(*b).is_empty()));
+        }
+        seen.add(None);
+        seen.add(Some(&[]));
+        assert_eq!(seen.drawn, None, "all of it");
     }
 
     #[test]
@@ -892,16 +1078,30 @@ mod tests {
             data
         };
         let all = URect::new(0, 0, 2, 2);
-        assert_eq!(memory.update(vec![1; 16], size).unwrap(), [all]);
+        assert_eq!(
+            memory.update(vec![(all, vec![1; 16])], size).unwrap(),
+            [all]
+        );
         assert_eq!(read(&memory), [1; 16]);
-        assert!(memory.update(vec![1; 16], size).unwrap().is_empty());
+        assert!(
+            memory
+                .update(vec![(all, vec![1; 16])], size)
+                .unwrap()
+                .is_empty()
+        );
         let mut new = vec![1; 16];
         new[9] = 2;
-        assert_eq!(memory.update(new.clone(), size).unwrap(), [all]);
+        assert_eq!(
+            memory.update(vec![(all, new.clone())], size).unwrap(),
+            [all]
+        );
         assert_eq!(read(&memory), new);
         let other = UVec2::new(1, 2);
         let all = URect::new(0, 0, 1, 2);
-        assert_eq!(memory.update(vec![3; 8], other).unwrap(), [all]);
+        assert_eq!(
+            memory.update(vec![(all, vec![3; 8])], other).unwrap(),
+            [all]
+        );
         assert_eq!(read(&memory), [3; 8]);
     }
 

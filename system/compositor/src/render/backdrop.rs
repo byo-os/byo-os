@@ -77,6 +77,7 @@ impl Plugin for GroupPlugin {
             .init_resource::<Backdrops>()
             .init_resource::<Shadows>()
             .init_resource::<Picture>()
+            .init_resource::<Painted>()
             .add_systems(
                 RenderStartup,
                 (
@@ -658,6 +659,18 @@ fn reduce(
 #[derive(Resource, Default)]
 struct Picture(Mutex<Option<OldPicture>>);
 
+/// What was really drawn of the main camera's picture, for those who copy it
+#[derive(Resource, Default)]
+pub struct Painted(Mutex<(u64, Option<Vec<URect>>)>);
+
+impl Painted {
+    /// In pixels of the picture, in the frame of [`Changed::frame`]. `None` if it is everything, or nobody knows.
+    pub fn parts(&self, frame: u64) -> Option<Vec<URect>> {
+        let painted = self.0.lock().ok()?;
+        painted.1.clone().filter(|_| painted.0 == frame)
+    }
+}
+
 struct OldPicture {
     texture: Texture,
     view: TextureView,
@@ -733,7 +746,7 @@ fn ui_pass(
     targets: Query<(&ViewTarget, &ExtractedCamera, &Msaa)>,
     phases: Res<ViewSortedRenderPhases<TransparentUi>>,
     (backdrops, shadows, drawings): (Res<Backdrops>, Res<Shadows>, Res<Drawings>),
-    (picture, changed): (Res<Picture>, Res<Changed>),
+    (picture, painted, changed): (Res<Picture>, Res<Painted>, Res<Changed>),
     images: Res<RenderAssets<GpuImage>>,
     blur: Res<BlurPipeline>,
     pipelines: Res<PipelineCache>,
@@ -774,6 +787,9 @@ fn ui_pass(
     let old = old.filter(|_| damage.is_some());
     let drawn = drawings.0.get(&this_camera).copied().unwrap_or_default();
     let parts = damage.map(|damage| damaged(damage, &drawn.drawn, size));
+    if is_main && let Ok(mut painted) = painted.0.lock() {
+        *painted = (changed.frame, parts.clone());
+    }
     if let (Some(old), Some(parts)) = (old, &parts) {
         // What is behind everything
         for part in parts {

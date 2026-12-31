@@ -158,7 +158,7 @@ made one gets them:
 !ack frame 7
 ```
 
-The numbers are pixels. `damage` is what is different from the picture before, and the memory has everything. It is only drawn to
+The numbers are pixels. `damage` is what is different from the picture before, and the memory has everything. Only what was drawn again is copied from the GPU, if the picture is all of a screen without a pointer in it. It is only drawn to
 again after the `!ack`, and there is no other `!frame` before that, so slow programs get fewer pictures, and only
 the last one. If nothing changes, nothing is sent. `path` is the same one until the size changes.
 
