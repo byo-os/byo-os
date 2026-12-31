@@ -1,0 +1,92 @@
+// A window of the platform, with one picture of all that is in it
+#pragma once
+
+#include "scene.h"
+
+#include <QHash>
+#include <QWidget>
+
+#include <optional>
+
+class Host;
+class QTouchEvent;
+class Widget;
+
+class Window : public QWidget {
+    Q_OBJECT
+
+public:
+    Window(Host &host, const WindowState &state);
+
+    NodeId id() const { return m_id; }
+    Host &host() const { return m_host; }
+    void apply(const WindowState &state, Window *parent);
+    /// The one it belongs to goes away.
+    void leaveParent();
+    void ask(const WindowAsk &ask);
+    void drawAgain(const QRectF &rect);
+    /// Another field takes text now, or none does.
+    void typingChanged();
+    /// Something else can be below the pointer now.
+    void treeChanged();
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
+    void closeEvent(QCloseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void leaveEvent(QEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void keyReleaseEvent(QKeyEvent *event) override;
+    void inputMethodEvent(QInputMethodEvent *event) override;
+    QVariant inputMethodQuery(Qt::InputMethodQuery query) const override;
+    bool focusNextPrevChild(bool) override { return false; }
+    bool event(QEvent *event) override;
+
+private:
+    /// A finger on a widget, until it is clear that it doesn't scroll
+    struct Finger {
+        int id = -1;
+        NodeId widget = 0;
+        QPointF start;
+    };
+
+    void sendSize();
+    /// Whether it is minimized and so on
+    void sendState();
+    void key(QKeyEvent *event, bool isDown);
+    void pointer(QPointF at);
+    void button(Qt::MouseButton button, bool isDown);
+    /// All others aren't pressed any more.
+    void keepDown(Qt::MouseButtons down);
+    void touch(QTouchEvent *event);
+    void finger(int id, const char *phase, QPointF at);
+    void setHovered(QPointF at);
+    void setHovered(NodeId id);
+    /// The widget at a point, if nothing is on top of it
+    Widget *widgetAt(QPointF at) const;
+    /// A place in the window, in the coordinates of an element
+    QPointF inside(NodeId id, QPointF at) const;
+
+    Host &m_host;
+    NodeId m_id;
+    bool m_isShown = false;
+    /// What the engine knows
+    QSize m_sentSize;
+    double m_sentRatio = 0;
+    Qt::WindowStates m_sentState;
+    /// Widgets that the mouse is on, and that it was pressed on. 0 if there is none.
+    NodeId m_hovered = 0, m_pressed = 0;
+    std::optional<QPointF> m_mouse;
+    /// Those that the engine knows to be down
+    Qt::MouseButtons m_buttons;
+    Finger m_finger;
+    /// Fingers that the engine knows about
+    QHash<int, QPointF> m_fingers;
+    /// The engine has unfinished text of an input method.
+    bool m_isComposing = false;
+    bool m_isExactScroll = false;
+};

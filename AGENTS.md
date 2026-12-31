@@ -677,6 +677,10 @@ Questions, confirmations and errors are an `alert`, which makes its own window, 
 everywhere: `+alert ask parent=w title=… text=… buttons="delete=Delete\ncancel=Cancel" danger=delete`, answered with
 `!press`. See [`services/controls/ALERTS.md`](services/controls/ALERTS.md). In Rust, there is `byo_kit::alert`.
 
+What is in a sheet is a `dialog`, whose buttons are in slots that say what each is for: `::confirm`, `::cancel`, `::danger` and so on. They are in a row at the end on a
+computer, and in a bar at the top on a phone, so never draw that row yourself. In Rust, use `byo_kit::page::Sheet` and `dialog::Actions`. See
+[`services/controls/DIALOGS.md`](services/controls/DIALOGS.md).
+
 ### Words in the interface
 
 All text for people follows [`services/WORDING.md`](services/WORDING.md): standard terms as on macOS (“Restore Defaults”, not “As usual”), Title Case for
@@ -928,6 +932,10 @@ Text from other programs, files and devices goes through `plain::line` (names an
 `folders::temporary` one that goes away by itself. `random::id`, `bytes` and `hex` are for what nobody should guess. `objects::local` and `owner` are the two parts of an
 ID, and `objects::is_metered` says whether the network costs something. `out::lines` is a prop with a line for each thing in a list. `formats::ago`, `names` and `initials`, and
 `dates::day` write “5 minutes ago”, “Ana, Ben and 3 more”, “AL” and “Yesterday”. `libs/cameras` (`byo-cameras`) has pictures of cameras, and `libs/codes` (`byo-codes`) finds QR codes in pictures. With the feature `paper`, `qr` makes QR codes, and `paper` pages to print, such as recovery kits.
+
+A program can be a thread of another one, so `main` only calls `byo::pipes::main("notes", byo_notes::run)`, and `run(io, args)` in `lib.rs` uses `io` instead of stdin and stdout,
+`byo::pipes::exit` instead of `std::process::exit`, and no `static` that changes. `byo_kit::routes` makes the addresses of places in an app, such as `/notes/Work`, and takes them apart. Give them to
+`split::split_at`, or `Route::Private`, and answer `!navigate`, see [`ROUTES.md`](platforms/ROUTES.md).
 
 `libs/link` (`byo-link`) has the accounts, pairing, grants and groups of connected devices, without a network, a clock or files, see
 [`LINK.md`](libs/link/LINK.md). Nothing else should decide who may do what. `libs/peers` (`byo-peers`, see [`API.md`](libs/peers/API.md)) is for services that talk to other devices.
@@ -1239,6 +1247,12 @@ like `.move` and `.delete`, which keys are only bound to. A `shortcut` object is
 wherever the focus is. See
 [`system/compositor/INPUT.md`](system/compositor/INPUT.md).
 
+### Apps on other platforms
+
+Our apps also run on their own on Linux, macOS, Windows, iOS and the web, with the look of the platform or ours, see [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md). There is
+one version of each. `byo-native run gtk notes` builds and starts one, see [`TOOL.md`](platforms/tool/TOOL.md). All that there is to say about an app is in its `app.toml`, also which services it needs and
+what a platform has to allow. The `.desktop` files are made from that with `byo-native entries`, so never change them by hand. See [`APPS.md`](platforms/tool/APPS.md).
+
 ### Parsing layering
 
 - `byo` library: intercepts APC sequences, routes BYO/OS protocol messages
@@ -1251,6 +1265,7 @@ libs/       — Shared libraries (byo escape code lib, `kit` for daemons and app
 system/     — Core infrastructure (compositor, orchestrator)
 services/   — System daemons (controls, text, windows, clipboard, files, icons, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)
+platforms/  — Our apps on their own on other platforms: hosts, and the tool that builds them
 ```
 
 ### Tier definitions

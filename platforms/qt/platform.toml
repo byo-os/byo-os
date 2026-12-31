@@ -1,0 +1,57 @@
+title = "Qt"
+builds-on = ["linux"]
+runs-on = ["linux"]
+bundle = "folder"
+programs = "processes"
+looks = ["native", "byo"]
+provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
+
+[lacks]
+screen = "Only our own desktop gives pictures of the whole screen so far."
+clipboard = "Only our own desktop keeps what is copied in other programs."
+
+[host]
+package = "byo-engine"
+program = "byo-qt"
+made = "{work}/host/byo-qt"
+
+[[step]]
+run = ["cmake", "-S", "platforms/qt", "-B", "{work}/host", "-DBYO_ENGINE_LIBRARY={built}/libbyo_engine.a"]
+after = true
+
+[[step]]
+run = ["cmake", "--build", "{work}/host", "--parallel"]
+after = true
+
+[[requires]]
+name = "pkg-config"
+program = "pkg-config"
+on = "linux"
+get = { apt = "pkg-config", dnf = "pkgconf", pacman = "pkgconf" }
+
+[[requires]]
+name = "ALSA"
+library = "alsa"
+on = "linux"
+get = { apt = "libasound2-dev", dnf = "alsa-lib-devel", pacman = "alsa-lib" }
+
+[[requires]]
+name = "Qt 6"
+library = "Qt6Widgets"
+version = "6.4"
+get = { apt = "qt6-base-dev", dnf = "qt6-qtbase-devel", pacman = "qt6-base" }
+
+[[requires]]
+name = "CMake"
+program = "cmake"
+get = { apt = "cmake", dnf = "cmake", pacman = "cmake" }
+
+[[requires]]
+name = "FreeType"
+library = "freetype2"
+get = { apt = "libfreetype-dev", dnf = "freetype-devel", pacman = "freetype2" }
+
+[[requires]]
+name = "xkbcommon"
+library = "xkbcommon"
+get = { apt = "libxkbcommon-dev", dnf = "libxkbcommon-devel", pacman = "libxkbcommon" }

@@ -1,0 +1,33 @@
+title = "macOS"
+builds-on = ["macos"]
+runs-on = ["macos"]
+bundle = "app-bundle"
+programs = "processes"
+looks = ["native", "byo"]
+provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
+
+[lacks]
+screen = "Only our own desktop gives pictures of the whole screen so far."
+clipboard = "Only our own desktop keeps what is copied in other programs."
+
+[host]
+package = "byo-apple"
+program = "byo-apple"
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.0"
+
+[info]
+# The Dock would wait for the orchestrator, which macOS starts. The host puts itself there.
+LSUIElement = true
+LSMinimumSystemVersion = "14.0"
+NSHighResolutionCapable = true
+
+[reasons]
+camera = "NSCameraUsageDescription"
+microphone = "NSMicrophoneUsageDescription"
+
+[[requires]]
+name = "Xcode"
+program = "xcodebuild"
+get = { any = "get it from the App Store" }

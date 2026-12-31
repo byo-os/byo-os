@@ -1,0 +1,9 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "lib": ["ES2023", "DOM", "DOM.Iterable", "DOM.AsyncIterable", "ESNext.Disposable"],
+        "module": "ES2022", "moduleResolution": "bundler", "noUnusedLocals": false, "outFile": null, "outDir": "../../target/web/modules"
+    },
+    "files": ["types.ts", "layout.ts", "safe.ts", "classes.ts", "text.ts", "icons.ts", "protocol.ts", "native.ts", "windows.ts",
+        "routes.ts", "tree.ts", "input.ts", "edit.ts", "compositor.ts", "start.ts"]
+}

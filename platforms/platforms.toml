@@ -1,0 +1,113 @@
+# What all platforms have in common. See tool/APPS.md.
+
+# Every app has these besides those in its `app.toml`, by their names in system/orchestrator/config/system.toml. `menus` has the menus
+# Edit and Window, and `apps` those of the app itself, such as Settings, and opens files and links.
+every = ["settings", "controls", "text", "windows", "icons", "popups", "menus", "apps"]
+
+# What people are asked for by the platform itself. An app has to say in `reasons` what it wants it for.
+asks = ["camera", "microphone"]
+
+# What a service can't do without, in the same way
+[with]
+backup = ["devices"]
+capture = ["files", "preview"]
+files = ["preview"]
+folders = ["devices", "files", "transfer"]
+mail = ["passwords"]
+messages = ["devices", "transfer"]
+pickers = ["files", "preview"]
+reach = ["devices"]
+remote = ["devices"]
+remote-host = ["devices"]
+share = ["files", "preview"]
+transfer = ["devices"]
+webview = ["files"]
+
+# What a service is told if it is only there for one app
+[args]
+windows = ["--alone"]
+controls = ["--alone"]
+
+# What an app can need from a platform. Each `platform.toml` says whether it has it, or why not.
+[needs]
+own-files = "Its own files, and those that someone chooses"
+system-files = "Files and folders anywhere, as far as the person may open them"
+web = "Getting things from websites"
+network = "Connections of its own, also those that others make to it"
+other-programs = "Starting programs that aren’t a part of it, or seeing and ending those that run"
+camera = "Pictures from cameras"
+microphone = "Sound from microphones"
+screen = "What is on the screen, also in windows of others"
+clipboard = "Everything that is copied, also in other programs"
+hardware = "Loudspeakers, networks, the battery and so on"
+disks = "Changing disks and partitions"
+other-devices = "Connected devices of the same person or others"
+
+# Files that programs look for, with the place in the folder `share` next to them. `*` is the same name in both. With `service`, it is only
+# there with that one, and with `for`, if it is in `data` of the app.
+[[data]]
+from = "assets/fonts"
+to = "byo-os/assets/fonts"
+
+[[data]]
+from = "assets/nudge/NudgeEmoji.ttf"
+to = "byo-os/assets/nudge/NudgeEmoji.ttf"
+
+[[data]]
+from = "assets/nudge/icons/Nudge"
+to = "icons/Nudge"
+
+[[data]]
+from = "assets/nudge/symbols/Nudge"
+to = "symbols/Nudge"
+
+[[data]]
+from = "assets/nudge/flat/icons/NudgeFlat"
+to = "icons/NudgeFlat"
+
+[[data]]
+from = "assets/nudge/flat/symbols/NudgeFlat"
+to = "symbols/NudgeFlat"
+
+[[data]]
+from = "assets/nudge/flat/symbols/NudgeMonochrome"
+to = "symbols/NudgeMonochrome"
+
+[[data]]
+from = "assets/themes"
+to = "byo-os/themes"
+
+[[data]]
+from = "assets/nudge/themes"
+to = "byo-os/theme-images"
+
+[[data]]
+from = "assets/nudge/crayons"
+to = "byo-os/crayons"
+service = "pickers"
+
+[[data]]
+from = "services/share/targets"
+to = "byo-os/share"
+service = "share"
+
+[[data]]
+from = "assets/nudge/games"
+to = "byo-os/games"
+for = "games"
+
+[[data]]
+from = "apps/help/pages/*.md"
+to = "byo-os/help/*.md"
+for = "help"
+
+[[data]]
+from = "apps/*/HELP.md"
+to = "byo-os/help/*.md"
+for = "help"
+
+# ./build.sh writes it.
+[[data]]
+from = "target/share/byo-os/licenses.json"
+to = "byo-os/licenses.json"
+for = "licenses"

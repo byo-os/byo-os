@@ -1,0 +1,59 @@
+# Our own compositor, with Bevy and wgpu. What others are compared with.
+title = "any computer, drawn by BYO/OS"
+builds-on = ["linux", "macos"]
+runs-on = ["linux", "macos"]
+bundle = "folder"
+programs = "processes"
+looks = ["byo"]
+provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
+
+[lacks]
+screen = "Only our own desktop gives pictures of the whole screen so far."
+clipboard = "Only our own desktop keeps what is copied in other programs."
+
+[host]
+package = "byo-compositor"
+program = "byo-compositor"
+args = ["--alone"]
+
+[[requires]]
+name = "pkg-config"
+program = "pkg-config"
+on = "linux"
+get = { apt = "pkg-config", dnf = "pkgconf", pacman = "pkgconf" }
+
+[[requires]]
+name = "ALSA"
+library = "alsa"
+on = "linux"
+get = { apt = "libasound2-dev", dnf = "alsa-lib-devel", pacman = "alsa-lib" }
+
+[[requires]]
+name = "X11"
+library = "x11"
+on = "linux"
+get = { apt = "libx11-dev", dnf = "libX11-devel", pacman = "libx11" }
+
+[[requires]]
+name = "udev"
+library = "libudev"
+on = "linux"
+get = { apt = "libudev-dev", dnf = "systemd-devel", pacman = "systemd-libs" }
+
+[[requires]]
+name = "Wayland"
+library = "wayland-client"
+on = "linux"
+get = { apt = "libwayland-dev", dnf = "wayland-devel", pacman = "wayland" }
+
+[[requires]]
+name = "xkbcommon"
+library = "xkbcommon"
+on = "linux"
+get = { apt = "libxkbcommon-dev", dnf = "libxkbcommon-devel", pacman = "libxkbcommon" }
+
+[[requires]]
+name = "Fontconfig"
+library = "fontconfig"
+on = "linux"
+get = { apt = "libfontconfig1-dev", dnf = "fontconfig-devel", pacman = "fontconfig" }

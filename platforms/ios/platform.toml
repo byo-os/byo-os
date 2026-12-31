@@ -1,0 +1,49 @@
+title = "iOS"
+builds-on = ["macos"]
+# Not as a program of a Mac
+runs-on = []
+start = [["xcrun", "simctl", "install", "booted", "{bundle}"], ["xcrun", "simctl", "launch", "booted", "{id}"]]
+# The simulator. For a device, it is `--target aarch64-apple-ios`, and has to be signed.
+target = "aarch64-apple-ios-sim"
+bundle = "app-bundle"
+programs = "threads"
+looks = ["native", "byo"]
+provides = ["own-files", "camera", "microphone", "network"]
+
+[lacks]
+web = "Websites are asked with the program curl, and iOS doesn’t let apps start programs."
+other-programs = "iOS doesn’t let apps start or see others."
+system-files = "iOS only shows an app its own files, and those that someone chooses."
+screen = "iOS doesn’t let apps see what others show."
+clipboard = "iOS only tells an app what was copied when someone pastes it."
+hardware = "iOS doesn’t let apps change these settings."
+disks = "iOS doesn’t let apps change disks."
+other-devices = "Connections between devices need programs of their own, which iOS doesn’t start."
+
+[host]
+package = "byo-apple"
+
+[env]
+IPHONEOS_DEPLOYMENT_TARGET = "17.0"
+
+[info]
+LSRequiresIPhoneOS = true
+MinimumOSVersion = "17.0"
+UIDeviceFamily = [1, 2]
+UILaunchScreen = {}
+UIApplicationSceneManifest = { UIApplicationSupportsMultipleScenes = false }
+UISupportedInterfaceOrientations = ["UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
+
+[reasons]
+camera = "NSCameraUsageDescription"
+microphone = "NSMicrophoneUsageDescription"
+
+[[requires]]
+name = "Xcode"
+program = "xcodebuild"
+get = { any = "get it from the App Store" }
+
+[[requires]]
+name = "Rust for iOS"
+target = "aarch64-apple-ios-sim"
+get = { any = "rustup target add aarch64-apple-ios-sim" }

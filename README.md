@@ -33,6 +33,7 @@ services/windows      window daemon (app-window)
 services/keyboard     on-screen keyboard, for phones
 services/wayland      Wayland and X11 apps
 system/boot           starts it as the whole screen, for a custom distribution
+platforms             our apps on their own, on Linux, macOS, Windows, iOS and the web
 examples/ime          simple input methods and an on-screen keyboard, in Python
 ```
 
@@ -63,6 +64,16 @@ downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple sil
 
 These need Linux: Wayland and X11 apps, the lock and login screens, and sound, networks, Bluetooth and the
 battery in the panel. macOS takes some keys before we get them, such as ⌘Tab, ⌘Space and ⌃⌘Q.
+
+## Apps on other platforms
+
+Our apps can also run without the desktop, with their own look or that of the platform:
+
+```sh
+cargo run -p byo-native -- run gtk notes
+```
+
+See [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md) and [`platforms/tool/TOOL.md`](platforms/tool/TOOL.md).
 
 ## License
 

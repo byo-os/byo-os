@@ -1,0 +1,88 @@
+# The host for macOS and iOS
+
+Draws what [the engine](../../system/compositor/ENGINE.md) says with SwiftUI: one view for each element, exactly where the engine has put it. Boxes and letters are drawn, and
+[widgets](../WIDGETS.md) are the controls of the system. AppKit and UIKit are only below that, for windows, input and the pop-up button of a Mac.
+
+| | |
+|---|---|
+| `src`, `build.rs` | The crate `byo-apple`, which is a program on macOS and a library on iOS. It has `build.sh` compile what is in Swift |
+| `Engine` | The engine through [its interface in C](../engine-c/byo_engine.h), and an `Item` for each element, which is changed in place |
+| `Drawing` | Boxes, text, and the view of an element |
+| `Widgets` | Controls, what they say, and how large they want to be |
+| `Mac`, `Phone` | Windows, input and keys |
+
+It needs macOS 14 or iOS 17, and Xcode 16. With Xcode 26, sliders have ticks, marks and `from` on the systems of the same year. On older ones, they are left out.
+
+## Building
+
+`cargo build -p byo-apple` on a Mac, or `byo-native`, which also knows the variables with the oldest system (`[env]` in `platform.toml`). The Swift part alone, to see its errors:
+
+```
+sh platforms/apple/build.sh macos|ios-simulator|ios <library.a> [arm64|x86_64] [release|debug]
+```
+
+It writes a static library with one function, `byo_host_run`. That calls the engine, so it only links together with `byo-engine`, which cargo does. Swift says itself which frameworks it needs.
+
+## How it runs
+
+**On a Mac**, it is a program that the orchestrator starts, with the protocol on stdin and stdout.
+
+**On iOS**, everything is one process. `byo-native` makes a crate with the app and its daemons, whose `main` calls `byo_apple::run(session, programs, look)`. That starts the orchestrator as a thread, with a pipe in each
+direction to the engine, and then UIKit on the main thread. It also says where the files are: `share` in the bundle, and `Library/Application Support` for what is written.
+
+The first window fills the screen. A `modal` one with a `parent` is a sheet that is as high as its window wants to be, others cover all of the screen, and each is on top of those before it.
+
+## Input
+
+A widget gets the left button of the mouse, or a finger, if it is what is in front there. Everything else goes to the engine, also scrolling over widgets. On iOS, a finger that begins on a widget and moves belongs
+to the engine, except on a slider. A `button` with `opens-menu` is pressed as soon as the button of the mouse is down on a Mac, and when the finger is lifted on iOS, as there.
+
+All keys go to the engine on a Mac, except ⌘Q, ⌘H, ⌥⌘H, ⌘M and ⌘\`, which are about the system and also work if the app doesn't answer. Those that nobody has used come back in `keys`: a pop-up button with the
+focus opens with Space and arrows, and the menu bar gets all others with ⌘ or ⌃, such as ⌘W. Quit asks each window without a parent to close, so an app can still ask whether to save.
+
+Nothing sends `take-focus` when it is pressed, as only text fields get the focus from that on these systems. VoiceOver does, before it changes a slider that we draw.
+
+### Text
+
+While `typing` is on, keys go through the input method first. What it hasn't finished is `compose`, and what it has is `text`. A key that only writes a letter stays a key on a Mac. Lists of words are at the caret, or
+below the whole field if `typing` has no `caret`. What AppKit and UIKit think is the text is only what isn't finished. While someone types a password, macOS keeps the keys from other programs, and only offers Latin keyboards.
+
+On iOS, a view that nobody sees brings the keyboard, which depends on `purpose`. Of a real keyboard, the engine gets keys such as arrows and those with ⌘ then, and all others as text.
+
+Holding a key repeats it, instead of offering accents: the system would have to change a letter that is in the text already.
+
+## Screen readers
+
+Texts say what is in them, widgets what they are, and `Drawing/Spoken.swift` says `role` and `aria-…` of what we draw. Something like a button, a tab or an item of a list is one element, called like the texts in it if it has no
+`aria-label`. Pressing it is a click in its middle, and a slider gets arrow keys. Everything else with a role is a group.
+
+## Fonts
+
+The engine is asked for `system-ui`, so what we draw has San Francisco as well. Core Text only gets the file of a font, with all its axes. It would choose the optical size (`opsz`) by itself, so that is said a second time.
+
+## Widgets
+
+All in the first table of WIDGETS.md are announced. Where iOS has nothing of that name, it is what its own apps use:
+
+| | macOS | iOS |
+|---|---|---|
+| `checkbox` | a checkbox | a switch |
+| `radio-group` | radio buttons | rows with a checkmark, or a segmented control if `inline` |
+| `select` | a pop-up button | a button with a menu |
+| `progress-bar` without `value` | a bar that moves | a spinner |
+
+## Pictures for tests
+
+`BYO_HOST_SHOT=<path.png>` writes what is in the first window once nothing has changed for 700 ms, and `BYO_HOST_SHOT_EXIT=1` ends after that. It is drawn again for this, without the title bar.
+
+## When the system changes
+
+If its text size, colors or contrast are others, all widgets are measured again (`restyle`).
+
+## What is missing
+
+- **Menus of the app.** The menu bar only has the application menu, File with Close, Edit and Window. The engine would have to give the tree of `menu` objects, and take what was chosen.
+- **Whether the system is dark**, and its accent color. `is_dark` only goes the other way.
+- **Opening a `select` with keys on iOS**, as SwiftUI can't open a menu. That only matters with a real keyboard.
+- **Repeating keys of a real keyboard on iOS** that aren't text, such as arrows: UIKit doesn't repeat them.
+- **Pictures in `icons`** of a `select` that aren't names of symbols, such as `$img(3)`. They are left out.

@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "strict": true, "noEmitOnError": true, "noImplicitReturns": true, "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true, "noUnusedParameters": true,
+        "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable", "DOM.AsyncIterable"], "types": [],
+        "module": "none", "outFile": "../../target/web/compositor.js"
+    },
+    "files": ["types.ts", "layout.ts", "safe.ts", "classes.ts", "text.ts", "icons.ts", "protocol.ts", "native.ts", "windows.ts",
+        "routes.ts", "tree.ts", "input.ts", "edit.ts", "compositor.ts"]
+}

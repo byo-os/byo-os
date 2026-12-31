@@ -1,0 +1,120 @@
+# Our apps on their own on each platform: builds one, starts it, and keeps a picture of it. See platforms/PLATFORMS.md.
+name: Platforms
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  APP: calculator
+  BYO_HOST_SHOT: ${{ github.workspace }}/shot.png
+  BYO_HOST_SHOT_EXIT: 1
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: gtk
+            packages: libgtk-4-dev libadwaita-1-dev
+          - platform: qt
+            packages: qt6-base-dev cmake libfreetype-dev
+    name: ${{ matrix.platform }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: sudo apt-get update && sudo apt-get install -y xvfb dbus-x11 pkg-config libx11-dev libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev ${{ matrix.packages }}
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.platform }}
+      - run: cargo run -p byo-native -- build ${{ matrix.platform }} $APP
+      - run: timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$APP/$APP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: shot.png
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build macos $APP
+      - run: ls -R target/native/macos/$APP | head -40
+      - name: Start it
+        run: |
+          app=$(find target/native/macos/$APP -name '*.app' -maxdepth 1 | head -1)
+          program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
+          "$program" & pid=$!
+          for i in $(seq 60); do [ -s shot.png ] && break; kill -0 $pid || break; sleep 1; done
+          [ -s shot.png ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: shot.png
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: rustup toolchain install && rustup target add aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build ios $APP
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build win32 $APP
+      - name: Start it
+        run: |
+          (cd target/native/win32/$APP && cmd //c $APP.cmd)
+          for i in $(seq 60); do [ -s shot.png ] && break; sleep 1; done
+          [ -s shot.png ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: shot.png
+          if-no-files-found: error
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install cargo-wasix --locked && cargo wasix download-toolchain
+      - run: npm ci --prefix platforms/web && npm run check --prefix platforms/web
+      - run: cargo run -p byo-native -- build web $APP notes
+      - name: Test it
+        run: |
+          npm install --no-save --prefix platforms/web playwright
+          npx --prefix platforms/web playwright install --with-deps chromium
+          node platforms/web/test.cjs

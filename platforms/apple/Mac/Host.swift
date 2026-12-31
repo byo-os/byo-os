@@ -1,0 +1,186 @@
+// The host on a Mac: a program that the orchestrator starts, with a window of AppKit for each of ours
+
+import AppKit
+
+@MainActor private var running: MacHost?
+
+@MainActor func runHost(input: Int, output: Int) -> Int32 {
+  signal(SIGPIPE, SIG_IGN)
+  // Keys repeat while they are held. The list of accents would have to change what is in the text already.
+  UserDefaults.standard.register(defaults: ["ApplePressAndHoldEnabled": false])
+  let app = NSApplication.shared
+  let host = MacHost()
+  guard let engine = Engine(input: input, output: output, types: widgetTypes, assets: nil) else {
+    return 1
+  }
+  let session = Session(engine: engine, windows: host)
+  session.onEnd = { exit(0) }
+  host.session = session
+  session.tell(host.surroundings)
+  // The application doesn't keep it.
+  running = host
+  app.setActivationPolicy(.regular)
+  app.delegate = host
+  app.run()
+  return 0
+}
+
+@MainActor final class MacHost: NSObject, NSApplicationDelegate, Windows {
+  var session: Session?
+  private var panes: [NodeID: Pane] = [:]
+  /// In the order in which they have come
+  private var order: [NodeID] = []
+  private let keys = KeyWatch()
+  private let menus = Menus()
+  private let shot = Shot()
+  private var isPassword = false
+  /// One of our windows has the keyboard.
+  private var hasKeyboard = false
+
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    keys.start()
+    menus.make(for: self)
+    let colors: Notification.Name = NSColor.systemColorsDidChangeNotification
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(restyle(_:)), name: colors, object: nil)
+    DistributedNotificationCenter.default().addObserver(
+      self, selector: #selector(restyle(_:)),
+      name: Notification.Name("AppleInterfaceThemeChangedNotification"), object: nil)
+    let contrast: Notification.Name =
+      NSWorkspace.accessibilityDisplayOptionsDidChangeNotification
+    NSWorkspace.shared.notificationCenter.addObserver(
+      self, selector: #selector(restyle(_:)), name: contrast, object: nil)
+    session?.update()
+  }
+
+  @objc private func restyle(_ notification: Notification) {
+    session?.tell(surroundings)
+    session?.restyle()
+  }
+
+  /// The appearance of the app can be another one, so this asks the settings. Without a color that someone has chosen, each app
+  /// has its own.
+  var surroundings: Surroundings {
+    let settings = UserDefaults.standard
+    let isDark: Bool = settings.string(forKey: "AppleInterfaceStyle") == "Dark"
+    let hasAccent: Bool = settings.object(forKey: "AppleAccentColor") != nil
+    let color: NSColor? = hasAccent ? NSColor.controlAccentColor.usingColorSpace(.sRGB) : nil
+    let accent: String? = color.map { (color: NSColor) -> String in
+      let parts: [CGFloat] = [color.redComponent, color.greenComponent, color.blueComponent]
+      let bytes: [Int] = parts.map { Int((min(max($0, 0), 1) * 255).rounded()) }
+      return "#" + bytes.map { String(format: "%02x", $0) }.joined()
+    }
+    return Surroundings(isDark: isDark, accent: accent)
+  }
+
+  /// The app may want to save something, so its windows are closed as if someone had closed each. It ends with the last one.
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    let main: [Pane] = order.compactMap { panes[$0] }.filter { $0.state.parent == nil }
+    if main.isEmpty { return .terminateNow }
+    for pane in main { session?.send(Input.close(pane.id)) }
+    return .terminateCancel
+  }
+
+  func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+    if !hasVisibleWindows, let pane = order.compactMap({ panes[$0] }).first {
+      pane.window.deminiaturize(nil)
+    }
+    return true
+  }
+
+  func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
+
+  /// The one that keys go to
+  var keyPane: Pane? { panes.values.first { $0.window.isKeyWindow } }
+
+  func apply(_ state: WindowState, _ item: Item) {
+    if let pane = panes[state.id] {
+      pane.apply(state)
+      return
+    }
+    guard let session = session else { return }
+    let pane = Pane(state: state, item: item, session: session)
+    pane.onKey = { [weak self] (isKey: Bool) in
+      self?.hasKeyboard = isKey
+      self?.keepSecret()
+    }
+    panes[state.id] = pane
+    order.append(state.id)
+    let id: NodeID = state.id
+    // It appears with what is in it, but not never.
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+      MainActor.assumeIsolated { self.show(id) }
+    }
+  }
+
+  private func show(_ id: NodeID) {
+    guard let pane = panes[id], !pane.isShown else { return }
+    let parent: Pane? = pane.state.parent.flatMap { panes[$0] }
+    let last: Pane? = order.compactMap { panes[$0] }.last { $0.isShown }
+    pane.show(parent: parent, after: last)
+  }
+
+  /// While someone types a password, no other program may listen.
+  private func keepSecret() { SecretKeys.set(isPassword && hasKeyboard) }
+
+  /// Keys that nobody in the app had a use for: a widget with the focus gets them, or else the menu bar.
+  private func use(_ left: [KeyLeft]) {
+    let focused: Item? = session?.focused
+    // A menu stays open for as long as someone wants. The engine has to go on then, which it can't during an update.
+    RunLoop.main.perform(inModes: [.common]) {
+      MainActor.assumeIsolated {
+        for key in left { self.use(key, focused) }
+      }
+    }
+  }
+
+  private func use(_ key: KeyLeft, _ focused: Item?) {
+    if key.isPlain, let onKey = focused?.onKey {
+      let stage: Stage? = keyPane?.stage
+      // Nobody has told us when it went up while a menu was open.
+      if onKey(key.key) {
+        let up = Key(key: key.key, code: key.code, text: nil)
+        stage?.sendKey(up, isDown: false, isRepeated: false)
+      }
+    } else if let event = keys.giveBack(key) {
+      menus.perform(event)
+    }
+  }
+
+  func close(_ id: NodeID) {
+    if panes[id]?.window.isKeyWindow == true {
+      // It doesn't say this itself any more.
+      hasKeyboard = false
+      keepSecret()
+    }
+    panes[id]?.close()
+    panes[id] = nil
+    order.removeAll { $0 == id }
+  }
+
+  func ask(_ id: NodeID, _ what: String) {
+    show(id)
+    panes[id]?.ask(what)
+  }
+
+  func finish(_ frame: Frame) {
+    if let isDark = frame.isDark {
+      NSApp.appearance = NSAppearance(named: isDark ? .darkAqua : .aqua)
+    }
+    for id in order where panes[id]?.hasContent == true { show(id) }
+    if let name = frame.cursor {
+      Pointer.shared.set(name)
+      for pane in panes.values { pane.stage.updateCursor() }
+    }
+    if let typing = frame.typing {
+      for pane in panes.values { pane.stage.setTyping(typing) }
+      isPassword = typing.isOn && typing.purpose == "password"
+      keepSecret()
+    }
+    if !frame.keys.isEmpty { use(frame.keys) }
+    guard let shot = shot, !frame.isEmpty, let first = order.first, let pane = panes[first],
+      pane.isShown
+    else { return }
+    shot.wait { pane.picture() }
+  }
+}

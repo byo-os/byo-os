@@ -1,0 +1,56 @@
+# The host for Qt
+
+A compositor whose windows and widgets are those of Qt, so our apps look like others in KDE, with the style that people have chosen there. [`PLATFORMS.md`](../PLATFORMS.md) says what a host is, and
+[`ENGINE.md`](../../system/compositor/ENGINE.md) how it works with the engine.
+
+```sh
+cargo build --release -p byo-engine
+cmake -S platforms/qt -B target/qt
+cmake --build target/qt
+```
+
+The result is `target/qt/byo-qt`, which the orchestrator starts as its process `compositor`. It needs Qt 6.4 or newer, FreeType and xkbcommon. `BYO_ENGINE_LIBRARY` is where the engine is, if not in `target/release`.
+`QT_STYLE_OVERRIDE` chooses another style, as in all programs with Qt.
+
+## Why Qt Widgets, and not Qt Quick
+
+What makes a program look like one of KDE is its `QStyle`, such as Breeze. Qt Quick has no such thing: its styles are drawn again in QML, and the one for the desktop asks a `QStyle` to draw into a picture, too. So with Widgets, there is one step
+less, and nothing else to install.
+
+There is only one `QWidget` for each window, and no others in it. Everything is drawn into it from the back to the front, and a widget is just one of the things that are drawn, with `QStyle::drawControl`. So between any two of our own
+views, there can be a widget of the platform, and it is cut off, scrolled, covered and faded like everything else. Real child widgets are always above all that their window draws, so a menu of ours couldn't be on top of a button.
+
+The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. The menu of a `select` is a real `QMenu`.
+
+## Files
+
+| In `src` | |
+|---|---|
+| `engine` | The only one that knows `byo_engine.h` |
+| `scene` | What a frame says, from its JSON |
+| `tree` | All elements, where they are, what is below a point, and what has to be drawn again |
+| `host` | When the engine is updated, and what is done with a frame |
+| `window`, `keys`, `cursor` | Windows, and what people do in them |
+| `drawing`, `lines`, `shadows`, `pictures`, `glyphs` | Draw everything |
+| `widgets/` | A file for each kind of widget |
+| `appearance` | Dark or light |
+| `access` | Screen readers |
+
+## Good to know
+
+- **Letters** are made by FreeType. `QRawFont` can't be told where a font is on its axes, and ours are variable. They are at quarters of a pixel, without hinting, as in our own compositor. Large or turned ones are drawn as shapes.
+- **Colors**: our compositor mixes translucent colors as light, and `QPainter` mixes their numbers. Black that is translucent, such as in shadows, gets another alpha, with which it is the same. The edges of letters are corrected, too.
+  Other translucent colors are a bit lighter or darker.
+- **Groups**: only what is translucent as a whole gets a picture of its own, and what is cut off at round corners while one of these corners is drawn.
+- **Dark or light** is what the engine says. If the colors of the platform fit, they are used as they are. Otherwise, there are those of Breeze, with the accent of the platform. Before Qt 6.8, title bars can't be told.
+
+## What is missing
+
+- `switch`: Qt has none, so we draw it.
+- `variant=danger` looks like an ordinary button, and `from` of a slider and `size` do nothing, as no style has anything for these.
+- `decorations=overlay` has an ordinary title bar above the content, as Qt 6.4 can't put anything below it. So nothing ever covers the content, and `Covered` isn't sent.
+- What an input method hasn't finished is `compose`, and shown by the text daemon. Its panel is at the `caret` of `typing`.
+- Keys go to the engine first. What nobody there wants comes back in `keys`, for the widget with the focus.
+- Roles and states for screen readers come from `aria`, see `access.cpp`.
+- Screen readers get widgets and texts one after the other. The engine doesn't say what other views are, such as lists.
+- If someone chooses another style or font while an app runs, widgets are drawn with it, but keep their sizes until they change.

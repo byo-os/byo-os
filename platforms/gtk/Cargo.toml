@@ -1,0 +1,21 @@
+[package]
+name = "byo-host-gtk"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[features]
+# The program itself. Without it, there is only what needs neither GTK nor a display, so that the workspace builds everywhere.
+gtk = ["dep:adw", "dep:gtk"]
+
+[[bin]]
+name = "byo-host-gtk"
+path = "src/main.rs"
+required-features = ["gtk"]
+
+[dependencies]
+byo-compositor = { path = "../../system/compositor" }
+ttf-parser = { version = "0.25", features = ["gvar-alloc"] }
+# The versions of the two belong together.
+adw = { package = "libadwaita", version = "0.8", features = ["v1_5"], optional = true }
+gtk = { package = "gtk4", version = "0.10", features = ["v4_14"], optional = true }

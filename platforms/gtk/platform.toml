@@ -1,0 +1,40 @@
+title = "GTK"
+builds-on = ["linux"]
+runs-on = ["linux"]
+bundle = "folder"
+programs = "processes"
+looks = ["native", "byo"]
+provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
+
+[lacks]
+screen = "Only our own desktop gives pictures of the whole screen so far."
+clipboard = "Only our own desktop keeps what is copied in other programs."
+
+[host]
+package = "byo-host-gtk"
+program = "byo-host-gtk"
+features = ["gtk"]
+
+[[requires]]
+name = "pkg-config"
+program = "pkg-config"
+on = "linux"
+get = { apt = "pkg-config", dnf = "pkgconf", pacman = "pkgconf" }
+
+[[requires]]
+name = "ALSA"
+library = "alsa"
+on = "linux"
+get = { apt = "libasound2-dev", dnf = "alsa-lib-devel", pacman = "alsa-lib" }
+
+[[requires]]
+name = "GTK 4"
+library = "gtk4"
+version = "4.14"
+get = { apt = "libgtk-4-dev", dnf = "gtk4-devel", pacman = "gtk4" }
+
+[[requires]]
+name = "libadwaita"
+library = "libadwaita-1"
+version = "1.5"
+get = { apt = "libadwaita-1-dev", dnf = "libadwaita-devel", pacman = "libadwaita" }
