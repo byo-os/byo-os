@@ -128,7 +128,7 @@
         #endif
         try? await Task.sleep(for: .milliseconds(900))
         #if os(macOS)
-          if let path = environment["BYO_REMINDER_CAPTURE"], !path.isEmpty,
+          if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
             let window = app.desktopWindow
           {
             guard

@@ -134,7 +134,7 @@
             separator: " ")
       }
       #if os(macOS)
-        if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty,
+        if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
           let window = host.desktopWindow
         {
           try? await Task.sleep(for: .milliseconds(600))
@@ -149,7 +149,7 @@
       #else
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           try? await Task.sleep(for: .milliseconds(600))
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           for _ in 0..<200 {
             if FileManager.default.fileExists(atPath: file.path + ".captured") { break }

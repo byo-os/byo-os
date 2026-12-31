@@ -34,7 +34,7 @@
       lock.lock()
       defer { lock.unlock() }
       #if targetEnvironment(simulator)
-        if ProcessInfo.processInfo.environment["BYO_SIMULATOR_TEST"] == "1" {
+        if environment["BYO_CHECK"] == "recording" {
           if denied {
             denied = false
             return 0

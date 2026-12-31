@@ -4,7 +4,7 @@
 
   @MainActor extension Library {
     func checkBrowser() async -> String? {
-      guard let data = environment["XDG_DATA_HOME"], environment["BYO_BROWSER_TEST"] == "1"
+      guard let data = environment["XDG_DATA_HOME"]
       else { return "browser isolation" }
       let file = URL(fileURLWithPath: data).appendingPathComponent("byo-os/browser/open.jsonl")
       func wait(_ condition: () -> Bool) async -> Bool {
@@ -197,7 +197,7 @@
         guard let bar = surface.findBarView, bar.frame.minY >= page.frame.maxY - 1,
           abs(bar.frame.width - surface.bounds.width) < 1
         else { return "find bar layout" }
-        if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty, let window = page.window {
+        if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty, let window = page.window {
           func hasQuery(_ view: NSView) -> Bool {
             if let field = view as? NSTextField, field.isEditable && !field.stringValue.isEmpty {
               return true
@@ -297,7 +297,7 @@
           let sheet = current.desktopWindow?.attachedSheet
         else { return "tabs sheet" }
         try? await Task.sleep(for: .milliseconds(600))
-        if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty {
+        if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty {
           guard
             let data = try? windowImage(sheet, background: .windowBackgroundColor).representation(
               using: .png, properties: [:])
@@ -312,7 +312,7 @@
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           try? await Task.sleep(for: .milliseconds(650))
           let signal = FileManager.default.temporaryDirectory.appendingPathComponent(
-            "byo-smoke.txt")
+            "byo-check.txt")
           try? "preview".write(to: signal, atomically: true, encoding: .utf8)
           guard await wait({ FileManager.default.fileExists(atPath: signal.path + ".captured") })
           else { return "tab capture" }

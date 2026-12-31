@@ -132,7 +132,6 @@ extension Host {
 
 struct WindowBar: ToolbarContent {
   @ObservedObject private var activities = Activities.shared
-  @Environment(\.supportsMultipleWindows) var multiple
   @ObservedObject var host: Host
   let library: Library
   var inTabs = false
@@ -276,21 +275,9 @@ struct WindowBar: ToolbarContent {
     }
     ToolbarItem(placement: backAction == nil ? .navigation : .primaryAction) {
       Menu {
-        Button("Applications", systemImage: "square.grid.2x2") { library.open("") }
         Button("Notifications", systemImage: host.notices.isEmpty ? "bell" : "bell.badge") {
           host.showNotices = true
         }
-        #if os(iOS)
-          if multiple {
-            Button("New Window", systemImage: "plus.rectangle.on.rectangle") {
-              library.separate("")
-            }
-            .keyboardShortcut("n", modifiers: host.launcherModifiers)
-            if let close = library.closeWindow {
-              Button("Close Window", systemImage: "xmark.rectangle", action: close)
-            }
-          }
-        #endif
         if host.windows.count > 1 {
           Section("Windows") {
             ForEach(host.windows) { window in Button(window.title) { host.active = window.id } }

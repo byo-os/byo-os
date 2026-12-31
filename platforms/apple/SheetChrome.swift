@@ -2,7 +2,7 @@ import SwiftUI
 
 // The kit marks sheet headings and button rows, but a row can also contain
 // extra actions, custom views or destructive choices. Only lift a simple pair
-// with a recognizable cancellation action and an explicit primary button.
+// of Cancel, which has the same label everywhere (see WORDING.md), and a primary button.
 struct SheetChrome {
   let heading: Node
   let row: Node
@@ -34,8 +34,7 @@ struct SheetChrome {
     }
     guard buttons.count == 2,
       let cancel = buttons.first(where: {
-        $0["role"] == "cancel" || $0["name"] == "cancel"
-          || $0.id.split(separator: "-").last == "cancel"
+        $0.title == "Cancel"
       }), ["", "default"].contains(cancel["variant"]),
       let accept = buttons.first(where: { $0.id != cancel.id }), accept["variant"] == "primary"
     else { return nil }

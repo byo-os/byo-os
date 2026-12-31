@@ -70,7 +70,7 @@
       try? await Task.sleep(for: .milliseconds(750))
       #if os(macOS)
         guard let sheet = host.desktopWindow?.attachedSheet else { return "site sheet" }
-        if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty {
+        if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty {
           guard
             let data = try? windowImage(sheet, background: .windowBackgroundColor).representation(
               using: .png, properties: [:])
@@ -82,7 +82,7 @@
           return "site sheet"
         }
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           guard await wait({ FileManager.default.fileExists(atPath: file.path + ".captured") })
           else { return "capture" }
@@ -97,22 +97,27 @@
       guard existing.existing == id, existing.name == "My Garden", existing.save() == id else {
         return "duplicate install"
       }
-      browser.finishInstall(id)
-      guard
-        await wait({
-          self.current.name == "web-app"
-            && self.current.nodes.values.contains {
-              $0.kind == "web-view" && $0["url"] == launch && $0["scope"] == root + "/garden/"
-            }
-            && self.current.webDocuments.values.contains {
-              $0.web.title == "Garden Calendar" && $0.finished
-            }
-        })
-      else {
-        return "web app launch " + current.name + " " + current.issue + " "
-          + String(current.webDocuments.count)
-      }
       return nil
+    }
+
+    /// The bundle for websites, with the one that the check above has installed
+    func checkInstalledSite(_ port: UInt16) async -> String? {
+      let root = "http://127.0.0.1:\(port)"
+      guard let site = SiteLibrary().sites.first else { return "no installed site" }
+      open("web-app", arguments: [site.id])
+      for _ in 0..<200 {
+        let ready =
+          current.nodes.values.contains {
+            $0.kind == "web-view" && $0["url"] == root + "/garden/home"
+              && $0["scope"] == root + "/garden/"
+          }
+          && current.webDocuments.values.contains {
+            $0.web.title == "Garden Calendar" && $0.finished
+          }
+        if ready { return nil }
+        try? await Task.sleep(for: .milliseconds(75))
+      }
+      return "web app launch " + current.issue + " " + String(current.webDocuments.count)
     }
   }
 #endif

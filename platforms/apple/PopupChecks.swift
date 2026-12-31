@@ -137,10 +137,10 @@
         guard popup.items.contains(where: { $0.node.id == "pop-bold" && !$0.disabled }) else {
           return "bold popup action"
         }
-        if environment["BYO_CAPTURE_MENU"] == "1" {
+        if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           try? await Task.sleep(for: .milliseconds(700))
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
-          try? "menu".write(to: file, atomically: true, encoding: .utf8)
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
+          try? "preview".write(to: file, atomically: true, encoding: .utf8)
           guard
             await wait(
               attempts: 600, { FileManager.default.fileExists(atPath: file.path + ".captured") })

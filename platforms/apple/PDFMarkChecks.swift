@@ -120,9 +120,9 @@
             groups, widths: widths, available: 1000, menuWidth: 42, eligible: candidates
           ).isEmpty
         else { return "PDF toolbar priority" }
-        if environment["BYO_SIGN_TEST"] != "1" {
+        if environment["BYO_CHECK"] != "sign" {
           #if os(macOS)
-            if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty,
+            if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
               let window = viewer.desktopWindow,
               let data = try windowImage(window, background: .windowBackgroundColor).representation(
                 using: .png, properties: [:])
@@ -132,7 +132,7 @@
           #endif
           if environment["BYO_CAPTURE_PREVIEW"] == "1" {
             let signal = FileManager.default.temporaryDirectory.appendingPathComponent(
-              "byo-smoke.txt")
+              "byo-check.txt")
             try "preview".write(to: signal, atomically: true, encoding: .utf8)
             guard await wait({ FileManager.default.fileExists(atPath: signal.path + ".captured") })
             else { return "capture" }
@@ -167,7 +167,7 @@
           last.points.first == shifted.points.first,
           last.props["at"]?.contains(",0.5") == true
         else { return "PDF moved ink reopen" }
-        if environment["BYO_SIGN_TEST"] == "1" {
+        if environment["BYO_CHECK"] == "sign" {
           return try await checkSignature(viewer, id: id, folder: folder)
         }
         return nil

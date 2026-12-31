@@ -2,8 +2,9 @@
 //! and Reminders). Project only service-owned data, never daemon UI or
 //! instructions for other processes. The main thread serializes access.
 use byo::{
-    Command,
+    Command, Prop,
     emitter::Emitter,
+    protocol::PragmaKind,
     tree::{ObjectTree, map_to_props},
 };
 use byo_runtime::Frames;
@@ -17,6 +18,14 @@ pub struct Relay {
     objects: ObjectTree,
     next: u64,
     pending: BTreeMap<u64, (u32, u64)>,
+    /// What the service has put on the clipboard, and the request for it
+    copied: Option<Copied>,
+}
+
+struct Copied {
+    id: String,
+    request: u64,
+    is_secret: bool,
 }
 
 pub fn frame(commands: &[Command]) -> String {
@@ -27,6 +36,36 @@ pub fn frame(commands: &[Command]) -> String {
     out.frame(|e| e.commands(commands))
         .expect("in-memory writer");
     String::from_utf8(out.into_inner()).expect("BYO text")
+}
+
+/// Which kinds of objects each service has. `build.py` reads the same file.
+const PROVIDERS: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/providers.txt"));
+
+fn service_of(kind: &str) -> Option<&'static str> {
+    PROVIDERS
+        .lines()
+        .filter(|line| !line.starts_with('#'))
+        .find_map(|line| {
+            let mut words = line.split_whitespace();
+            let service = words.next()?;
+            words.any(|word| word == kind).then_some(service)
+        })
+}
+
+/// The services that a controller wants something from, as it observes what
+/// they have. The one that it is about comes first.
+pub fn needed(commands: &[Command]) -> Vec<&'static str> {
+    let mut found = Vec::new();
+    for command in commands {
+        if let Command::Pragma(PragmaKind::Observe(kinds)) = command {
+            for service in kinds.iter().filter_map(|kind| service_of(kind)) {
+                if !found.contains(&service) {
+                    found.push(service);
+                }
+            }
+        }
+    }
+    found
 }
 
 fn local(target: &str) -> Option<&str> {
@@ -113,6 +152,40 @@ impl Relay {
                         {
                             tasks.push(cmd)
                         }
+                        // Services copy on their own, such as passwords, which the
+                        // app never sees. The native pasteboard takes the text.
+                        Command::Upsert { kind, id, props }
+                            if *kind == "clipboard" && self.clipboard.is_none() =>
+                        {
+                            self.next += 1;
+                            let id = id.to_string();
+                            let props_of = [Prop::val("type", "text/plain")];
+                            let mut out = Emitter::new(Vec::new());
+                            out.frame(|e| e.request("paste", self.next, &id, &props_of))
+                                .expect("in-memory writer");
+                            let frame = String::from_utf8(out.into_inner()).expect("BYO text");
+                            extra.push(json!({"client":0,"frame":frame}));
+                            self.copied = Some(Copied {
+                                id,
+                                request: self.next,
+                                is_secret: byo_kit::props::has(props, "secret"),
+                            });
+                        }
+                        Command::Destroy { kind, id }
+                            if *kind == "clipboard"
+                                && self.copied.as_ref().is_some_and(|c| *id == *c.id) =>
+                        {
+                            self.copied = None;
+                            extra.push(json!({"forget":true}));
+                        }
+                        Command::Response { seq, props, .. }
+                            if self.copied.as_ref().is_some_and(|c| c.request == *seq) =>
+                        {
+                            if let Some(text) = byo_kit::props::get(props, "text") {
+                                let is_secret = self.copied.as_ref().is_some_and(|c| c.is_secret);
+                                extra.push(json!({"copied":{"text":text,"secret":is_secret}}));
+                            }
+                        }
                         Command::Response { seq, .. } => {
                             if let Some((to, original)) = self.pending.remove(seq) {
                                 *seq = original;
@@ -122,33 +195,7 @@ impl Relay {
                         Command::Upsert { kind, id, .. }
                         | Command::Patch { kind, id, .. }
                         | Command::Destroy { kind, id }
-                            if matches!(
-                                &**kind,
-                                "contacts"
-                                    | "address-book"
-                                    | "calendar"
-                                    | "calendars"
-                                    | "reminder-list"
-                                    | "mail"
-                                    | "mail-account"
-                                    | "mail-folder"
-                                    | "weather"
-                                    | "weather-place"
-                                    | "dictionary"
-                                    | "font-library"
-                                    | "clipboard-history"
-                                    | "conversation"
-                                    | "messages"
-                                    | "vault"
-                                    | "vaults"
-                                    | "backup"
-                                    | "backup-place"
-                                    | "backup-rule"
-                                    | "backup-source"
-                                    | "backup-offer"
-                                    | "backup-recovery"
-                                    | "backup-recovery-fixed"
-                            ) =>
+                            if service_of(kind).is_some() =>
                         {
                             let scope = match &**kind {
                                 "conversation" | "messages" => "messages",
@@ -193,6 +240,32 @@ mod tests {
             assert!(result[0].get("client").is_none());
             assert_eq!(relay.run(3, b""), json!([]));
         }
+    }
+    #[test]
+    fn services_by_what_apps_observe() {
+        let of = |text: &str| needed(&byo::parser::parse(text).unwrap());
+        assert_eq!(of("#observe calendars,reminder-list"), ["calendar"]);
+        assert_eq!(
+            of("#observe opener #observe mail,contacts"),
+            ["mail", "contacts"]
+        );
+        assert!(of("#observe opener,screen").is_empty());
+    }
+    #[test]
+    fn passwords_reach_the_pasteboard_and_leave_it() {
+        let mut relay = Relay::default();
+        let asked = relay.run(0, b"\x1b_B+clipboard copied types=text/plain secret\x1b\\");
+        assert_eq!(asked[0]["client"], 0);
+        assert!(
+            asked[0]["frame"]
+                .as_str()
+                .unwrap()
+                .contains("?paste 1 copied")
+        );
+        let text = relay.run(0, b"\x1b_B.paste 1 text=pear\x1b\\");
+        assert_eq!(text, json!([{"copied":{"text":"pear","secret":true}}]));
+        let gone = relay.run(0, b"\x1b_B-clipboard copied\x1b\\");
+        assert_eq!(gone, json!([{"forget":true}]));
     }
     #[test]
     fn concurrent_request_numbers_and_late_join() {

@@ -11,19 +11,22 @@
         }
         return false
       }
-      guard environment["BYO_SHOT_TEST"] == "1" else { return "isolation" }
+      guard environment["BYO_CHECK"] == "screenshot" else { return "isolation" }
       defer { UIPasteboard.remove(withName: NativeClipboard.board.name) }
       open("screenshot")
       guard await wait({ self.current.captureMode == "window" }) else { return "service" }
-      let caller = current
-      capture("calculator", from: caller, delay: 2)
-      guard await wait({ self.current === caller && self.screenshot != nil }),
+      // The picker of the system runs outside of the app. Begin with what it returns.
+      let picture = UIGraphicsImageRenderer(size: CGSize(width: 390, height: 844)).image {
+        UIColor.systemTeal.setFill()
+        $0.fill(CGRect(x: 0, y: 0, width: 390, height: 844))
+      }
+      guard !show(Data("text".utf8)), let bytes = picture.pngData(), show(bytes),
         let shot = screenshot, let image = shot.cgImage, image.width > 300, image.height > 300,
         let presenter = sceneWindow?.rootViewController
       else { return "capture" }
       try? await Task.sleep(for: .milliseconds(750))
       if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
         try? "preview".write(to: file, atomically: true, encoding: .utf8)
         guard await wait({ FileManager.default.fileExists(atPath: file.path + ".captured") }) else {
           return "preview"

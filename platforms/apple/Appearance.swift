@@ -329,9 +329,6 @@ struct SceneAppearance: ViewModifier {
       .tint(appearance.accent.flatMap { Color.resolve($0) })
       .onAppear {
         Provider.startSettings()
-        #if !SNAPSHOT
-          Provider.startHistory()
-        #endif
       }
     #if os(iOS)
       scene.dynamicTypeSize(options.size(relativeTo: systemSize))

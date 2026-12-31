@@ -11,7 +11,7 @@
         Motion("opacity NaNms").timings.isEmpty
       else { return "motion timing" }
       let environment = ProcessInfo.processInfo.environment
-      guard environment["BYO_SIMULATOR_TEST"] == "1", let root = environment["XDG_DATA_HOME"] else {
+      guard let root = environment["XDG_DATA_HOME"] else {
         return "missing isolated recording profile"
       }
       library.open("audio-recorder")

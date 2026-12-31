@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 /// The controller only asks the system to show its capture tool. Recording
@@ -20,38 +21,47 @@ struct Capture: View {
       }.padding()
     }
   #else
-    @State private var delay = 5
-    @State private var query = ""
+    // An app can't take pictures of others here. The buttons of the device do
+    // that, and this one crops, marks up and saves what they made.
+    @State private var chosen: PhotosPickerItem?
+    @State private var message = ""
     var body: some View {
       if let shot = library.screenshot, let image = shot.cgImage {
         ScreenshotResult(editor: library.captureEditor, shot: shot, image: image)
       } else {
-        List {
-          Section {
-            Picker("Timer", systemImage: "timer", selection: $delay) {
-              ForEach([3, 5, 10], id: \.self) { seconds in Text("\(seconds) seconds").tag(seconds) }
-            }
-          } footer: {
-            Text("Choose a BYO app to capture its window. Switching apps cancels the timer.")
+        ContentUnavailableView {
+          Label("No Screenshot", systemImage: "camera.viewfinder")
+        } description: {
+          Text(message.isEmpty ? "Choose a screenshot to crop, mark up or save." : message)
+        } actions: {
+          PhotosPicker("Choose Screenshot", selection: $chosen, matching: .screenshots)
+            .buttonStyle(.borderedProminent)
+        }
+        .onChange(of: chosen) { _, item in
+          guard let item else { return }
+          Task { @MainActor in
+            defer { chosen = nil }
+            do {
+              guard let data = try await item.loadTransferable(type: Data.self),
+                library.show(data)
+              else { throw CocoaError(.fileReadCorruptFile) }
+              message = ""
+            } catch { message = error.localizedDescription }
           }
-          Section("Capture Window") {
-            ForEach(
-              catalog.keys.filter { name in
-                name != host.name && apps[name] != nil
-                  && (query.isEmpty
-                    || (catalog[name]?["Name"] ?? name).localizedCaseInsensitiveContains(query))
-              }.sorted { (catalog[$0]?["Name"] ?? $0) < (catalog[$1]?["Name"] ?? $1) }, id: \.self
-            ) { name in
-              Button {
-                library.capture(name, from: host, delay: delay)
-              } label: {
-                Label(
-                  catalog[name]?["Name"] ?? name, systemImage: catalog[name]?["Symbol"] ?? "app")
-              }
-            }
-          }
-        }.searchable(text: $query)
+        }
       }
     }
   #endif
 }
+
+#if os(iOS)
+  extension Library {
+    /// Edit this picture. Returns whether it is one.
+    func show(_ data: Data) -> Bool {
+      guard let image = UIImage(data: data) else { return false }
+      captureEditor.reset()
+      screenshot = image
+      return true
+    }
+  }
+#endif

@@ -85,13 +85,14 @@
       #if os(macOS)
         NSColorPanel.shared.performClose(nil)
       #else
-        if environment["BYO_CAPTURE_PICKER"] == "1" {
+        if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           // UIKit renders the picker in its own surface. Let simctl
           // capture the display while the picker is still presented.
           try? await Task.sleep(for: .milliseconds(900))
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
-          try? "picker".write(to: file, atomically: true, encoding: .utf8)
-          guard await wait({ (try? String(contentsOf: file, encoding: .utf8)) == "painted" }) else {
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
+          try? "preview".write(to: file, atomically: true, encoding: .utf8)
+          guard await wait({ FileManager.default.fileExists(atPath: file.path + ".captured") })
+          else {
             return "picker capture timeout"
           }
         }

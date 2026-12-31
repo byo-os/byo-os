@@ -106,7 +106,7 @@ import SwiftUI
         AVSpeechUtteranceMinimumSpeechRate,
         AVSpeechUtteranceDefaultSpeechRate * Float(rate)))
     #if (os(macOS) && !SNAPSHOT) || targetEnvironment(simulator)
-      if environment["BYO_READER_PHASE"] != nil { next.volume = 0 }
+      if environment["BYO_CHECK"] != nil { next.volume = 0 }
     #endif
     utterance = next
     engine.speak(next)

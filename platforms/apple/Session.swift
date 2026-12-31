@@ -3,11 +3,18 @@ import Foundation
 import SwiftUI
 
 typealias Object = [String: Any]
+/// Which of the checks this process runs, see Checks.swift. People have none.
+let requestedCheck = environment["BYO_CHECK"]
 #if SNAPSHOT
   let resources = Bundle(
-    path: FileManager.default.currentDirectoryPath + "/target/apple/macosx/BYO.app")!
+    path: FileManager.default.currentDirectoryPath + "/target/apple/macosx/BYOHost.framework")!
+  /// The snapshot tool looks at any of them.
+  let application: String? = nil
 #else
-  let resources = Bundle.main
+  /// The framework with the host, which has what is the same for all apps
+  let resources = Bundle(for: Host.self)
+  /// Each bundle is one app, and says here which.
+  let application = Bundle.main.object(forInfoDictionaryKey: "BYOApplication") as? String
 #endif
 let apps = resources.object(forInfoDictionaryKey: "Controllers") as? [String: String] ?? [:]
 let environment = ProcessInfo.processInfo.environment
@@ -16,12 +23,7 @@ let sessionDefaults: UserDefaults? = {
   #if SNAPSHOT
     return nil
   #else
-    if environment["BYO_DOCUMENT_TEST"] == "1" || environment["BYO_WINDOWS_TEST"] == "1"
-      || environment["BYO_SIMULATOR_TEST"] == "1"
-    {
-      return nil
-    }
-    return .standard
+    return environment["BYO_CHECK"] == nil ? .standard : nil
   #endif
 }()
 func json(_ value: Any) -> String {
@@ -227,12 +229,8 @@ final class Host: ObservableObject {
         return
       }
     #endif
-    let secret = source?.has("secret") == true || name == "keyring" || name == "passwords"
+    let secret = source?.has("secret") == true
     NativeClipboard.write(text, secret: secret)
-    guard !secret, source?.has("primary") != true, source?.has("remote") != true,
-      source?.has("again") != true
-    else { return }
-    Provider.running["clipboard"]?.offer(text, app: name, types: source?["types"] ?? "text/plain")
   }
   func pasteText() -> String? {
     #if targetEnvironment(simulator)
@@ -394,9 +392,13 @@ final class Host: ObservableObject {
     var recover: ((Data) -> Bool)?
   #endif
   func start(_ app: String, arguments: [String] = [], recovery: Data = Data()) {
-    guard let binary = receive == nil ? apps[app] : Optional("byo-" + app.dropFirst(8)),
+    guard var binary = receive == nil ? apps[app] : Optional("byo-" + app.dropFirst(8)),
       name.isEmpty
     else { return }
+    #if SNAPSHOT
+      // Its own program has a pattern instead of a camera.
+      if app == "camera" { binary = "byo-camera" }
+    #endif
     name = app
     if app == "web-app" {
       let installed = SiteLibrary()
@@ -417,11 +419,7 @@ final class Host: ObservableObject {
     channel = transport
     let read = transport.output.fileHandleForReading
     #if os(macOS)
-      #if SNAPSHOT
-        let embedded = binary.isEmpty || ["calculator", "character-map"].contains(app)
-      #else
-        let embedded = binary.isEmpty || ["calculator", "character-map", "camera"].contains(app)
-      #endif
+      let embedded = binary.isEmpty
       if !embedded {
         let child = transport.process
         #if SNAPSHOT
@@ -433,11 +431,17 @@ final class Host: ObservableObject {
           child.currentDirectoryURL = URL(fileURLWithPath: environment["TEST_HOME"]!)
           child.arguments = arguments
         #else
-          child.executableURL = Bundle.main.url(forAuxiliaryExecutable: binary)
+          guard let program = Bundle.main.url(forAuxiliaryExecutable: binary) else {
+            issue = "This app is damaged. Install it again. (\(binary) is missing.)"
+            return
+          }
+          child.executableURL = program
           child.arguments = arguments
         #endif
         if let assets = resources.resourceURL?.appendingPathComponent("Assets") {
           var vars = child.environment ?? environment
+          // Checks are for the host, not for what runs in it.
+          vars["BYO_CHECK"] = nil
           vars["BYO_ASSETS"] = assets.path
           let shared = assets.deletingLastPathComponent().appendingPathComponent("Share")
           vars["XDG_DATA_DIRS"] =
@@ -465,9 +469,9 @@ final class Host: ObservableObject {
         issue = "Unable to create controller pipes."
         return
       }
-      let state = app == "calculator" ? Locale.current.identifier : ""
+      let locale = Locale.current.identifier
       let args = json(arguments)
-      let thread = Thread { _ = apple_run(app, state, args, reader, writer) }
+      let thread = Thread { _ = apple_run(app, locale, args, reader, writer) }
       thread.stackSize = 16 * 1024 * 1024
       thread.start()
     }
@@ -517,7 +521,6 @@ final class Host: ObservableObject {
     }
     if receive != nil { return }
     if !recovery.isEmpty { transport.write(recovery) }
-    if forward == nil { Provider.connect(self) }
     transport.write(
       Data(
         "\u{1b}_B+capture-tool host:capture pixels +clipboard host:clipboard types=\"\(NativeClipboard.currentType)\" +icons icons:all version=1 theme=Apple +appearance host:look color-scheme=auto +key-bindings host:keys style=mac\n\u{1b}\\"
@@ -526,9 +529,6 @@ final class Host: ObservableObject {
     NativeAppearance.shared.attach(transport)
     SpokenText.shared.attach(transport)
     if launch == nil { publishApplications() }
-    if ["commands", "launcher"].contains(app) {
-      transport.write(Data("\u{1b}_B!activate 0 key\n\u{1b}\\".utf8))
-    }
     observeDisplays()
   }
 
@@ -561,6 +561,12 @@ final class Host: ObservableObject {
       if let kinds = batch["hardware"] as? [String] { hardware.subscribe(kinds, host: self) }
       if let watch = batch["audio"] as? Bool { watchAudio(watch) }
       if let frame = batch["settings"] as? String { Provider.settings(self, frame) }
+      // Others that it could use, such as pictures of contacts, are left out.
+      if forward == nil,
+        let domain = (batch["needs"] as? [String])?.first(where: Provider.ships)
+      {
+        Provider.connect(self, to: domain)
+      }
       if let frame = batch["provider"] as? String { forward?(Data(frame.utf8)) }
       if let error = batch["error"] as? String {
         issue = error
@@ -765,10 +771,6 @@ final class Host: ObservableObject {
           } else if let encoded = copied["png"], let data = Data(base64Encoded: encoded) {
             NativeClipboard.writePNG(data, except: channel)
             let node = pendingCopy.node
-            if !node.has("secret") && !node.has("remote") && !node.has("again") {
-              Provider.running["clipboard"]?.offer(
-                encoded, app: name, types: node["types"], png: true)
-            }
           }
         }
         for task in batch["services"] as? [Object] ?? [] { service(task) }
@@ -866,14 +868,7 @@ extension Host {
     guard let channel else { return }
     var snapshot = ["opener apps:opener": ""]
 
-    // Embedded controllers share one process. Attribute its resource
-    // usage once, without assigning the same PID to every logical app.
-    if !running.isEmpty {
-      snapshot["application apps:byo-native"] =
-        " name=\"BYO/OS\" app-id=org.byo.Native hidden running"
-      snapshot["process host:app-byo-native"] = " pid=\(ProcessInfo.processInfo.processIdentifier)"
-    }
-    for key in catalog.keys.sorted() {
+    for key in catalog.keys.sorted() where key == name || Installed.has(key) {
       let entry = catalog[key]!
       let id = entry["StartupWMClass"] ?? ""
       let appId = quote(id.isEmpty ? key : id)
@@ -882,12 +877,8 @@ extension Host {
       let state = running[key] == nil ? "" : " running windows=\(window)"
       snapshot["application apps:\(key)"] =
         " name=\(title) app-id=\(appId) icon=sf:\(entry["Symbol"] ?? "app") categories=\(quote((entry["Categories"] ?? "").replacingOccurrences(of:";",with:" "))) comment=\(quote(entry["Comment"] ?? ""))\(state)"
-      guard let session = running[key] else { continue }
-      #if os(macOS)
-        if let child = session.channel?.process, child.isRunning {
-          snapshot["process host:app-\(key)"] = " pid=\(child.processIdentifier)"
-        }
-      #endif
+      guard running[key] != nil else { continue }
+      snapshot["process host:app-\(key)"] = " pid=\(ProcessInfo.processInfo.processIdentifier)"
       // Only the application name is public. Document titles and URLs
       // stay inside the originating session.
       let focus = key == active ? " active" : ""

@@ -81,7 +81,7 @@
       #if os(iOS)
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           try? await Task.sleep(for: .milliseconds(500))
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           for _ in 0..<200 {
             if FileManager.default.fileExists(atPath: file.path + ".captured") { break }

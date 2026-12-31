@@ -90,7 +90,7 @@ import WebKit
       request["temporary"] = true
     #elseif targetEnvironment(simulator)
       request["temporary"] =
-        environment["BYO_SIMULATOR_TEST"] == "1" && environment["BYO_BROWSER_TEST"] != "1"
+        ["local-page", "html"].contains(environment["BYO_CHECK"] ?? "")
     #endif
     guard let data = storage.exchange(Data(json(request).utf8), feed: false),
       let result = try? JSONSerialization.jsonObject(with: data) as? Object

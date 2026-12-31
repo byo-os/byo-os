@@ -71,7 +71,7 @@
         func capture(_ name: String) async {
           try? await Task.sleep(for: .milliseconds(650))
           #if os(macOS)
-            if let path = environment["BYO_POINTER_CAPTURE"],
+            if let path = environment["BYO_CHECK_CAPTURE"],
               let view = book.desktopWindow?.contentView,
               let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
             {
@@ -133,13 +133,13 @@
         else { return "contact draft recovery" }
         #if os(macOS)
           let previous = book
-          guard environment["BYO_DOCUMENT_TEST"] == "1", previous.name == "contacts",
+          guard previous.name == "contacts",
             let window = previous.desktopWindow, let child = previous.channel?.process,
             child.isRunning
           else { return "missing isolated Contacts controller" }
           child.terminate()
           guard await wait({ self.current !== previous }),
-            let successor = controller(named: "contacts"), current === successor
+            case let successor = current, successor.name == "contacts"
           else { return "contact relaunch " + diagnostic() }
           book = successor
           book.probeFrames = true

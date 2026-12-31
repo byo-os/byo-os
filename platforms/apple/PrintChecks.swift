@@ -91,7 +91,7 @@
         else { return "print preview" }
         try? await Task.sleep(for: .milliseconds(1500))
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           guard await wait({ FileManager.default.fileExists(atPath: file.path + ".captured") })
           else { return "capture" }

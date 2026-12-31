@@ -1,0 +1,12 @@
+# Each service, and the kinds of objects that an app gets from it by observing them.
+# build.py ships the services that an app needs, and src/relay.rs connects them.
+passwords vaults vault
+backup backup backup-place backup-rule backup-source backup-offer backup-recovery backup-recovery-fixed
+messages messages conversation
+mail mail mail-account mail-folder
+contacts contacts address-book
+calendar calendars calendar reminder-list
+weather weather weather-place
+dictionary dictionary
+fonts font-library
+clipboard clipboard-history

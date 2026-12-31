@@ -5,7 +5,7 @@
     // An account without credentials reads its cache. Keep the fixture local,
     // with no remote images, links, recipient or send operation.
     func checkDraft() async -> String? {
-      guard let data = environment["XDG_DATA_HOME"], environment["BYO_DRAFT_TEST"] == "1"
+      guard let data = environment["XDG_DATA_HOME"]
       else { return "missing isolated Mail account" }
       let root = URL(fileURLWithPath: data).appendingPathComponent("byo-os/mail")
       let account = root.appendingPathComponent("a1")
@@ -132,7 +132,7 @@
       try? await Task.sleep(for: .milliseconds(750))
       do {
         #if os(macOS)
-          if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty,
+          if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
             let window = app.desktopWindow,
             let data = try await composedImage(window).representation(using: .png, properties: [:])
           {
@@ -140,7 +140,7 @@
           }
         #else
           if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-            let signal = fm.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+            let signal = fm.temporaryDirectory.appendingPathComponent("byo-check.txt")
             try "preview".write(to: signal, atomically: true, encoding: .utf8)
             guard await wait({ fm.fileExists(atPath: signal.path + ".captured") }) else {
               return "Mail message capture"

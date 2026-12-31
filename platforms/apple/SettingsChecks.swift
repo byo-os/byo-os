@@ -62,8 +62,9 @@
   #endif
 
   extension RowProbe {
-    static let indexTest = ProcessInfo.processInfo.environment["BYO_INDEX_TEST"] == "1"
-    static let enabled = ProcessInfo.processInfo.environment["BYO_SETTINGS_PHASE"] != nil
+    static let indexTest = requestedCheck == "letters"
+    static let enabled =
+      ["appearance", "sorting", "sorted", "following", "editing"].contains(requestedCheck ?? "")
   }
 
   @MainActor extension Library {
@@ -129,7 +130,9 @@
       }
       return nil
     }
-    func checkPreferences(_ phase: String) async -> String? {
+    /// Task Manager and Settings write, then both and Configuration Editor
+    /// read it as processes of their own.
+    func checkSettings(_ step: String) async -> String? {
       guard let home = environment["XDG_CONFIG_HOME"] else { return "missing test profile" }
       func saved() -> String {
         (try? String(contentsOfFile: home + "/byo-os/settings/task-manager.toml", encoding: .utf8))
@@ -162,7 +165,12 @@
             == (scheme == .dark ? .dark : .light)
         #endif
       }
-      if phase == "write" {
+      func sorted(_ down: Bool) -> Bool {
+        current.nodes.values.contains {
+          $0.kind == "list-view" && $0["sort"] == "memory" && $0.has("descending") == down
+        }
+      }
+      if step == "sorting" {
         guard look.scheme == nil, look.accent == nil else {
           return "unexpected appearance override"
         }
@@ -175,7 +183,10 @@
         #if os(macOS)
           guard saved().contains("cpu=137") else { return "missing saved widths " + saved() }
         #endif
-        let manager = current
+        return nil
+      }
+      if step == "appearance" {
+        guard look.scheme == nil, look.accent == nil else { return "unexpected appearance" }
         open("preferences")
         let prefs = current
         if prefs.phone {
@@ -194,7 +205,7 @@
         }
         #if os(macOS)
           func sample(_ mode: String) async {
-            guard let base = environment["BYO_SETTINGS_CAPTURE"], !base.isEmpty,
+            guard let base = environment["BYO_CHECK_CAPTURE"], !base.isEmpty,
               let window = prefs.desktopWindow
             else { return }
             try? await Task.sleep(for: .milliseconds(400))
@@ -248,10 +259,7 @@
         guard
           await wait({ look.accent == "#3b82f6" && prefs.nodes["accent-row"]?["note"] == "Blue" })
         else { return "accent selection" }
-        if let issue = await checkReading(prefs) { return issue }
-        open("task-manager")
-        guard await wait({ visible(manager, .dark) }) else { return "appearance across windows" }
-        return nil
+        return await checkReading(prefs)
       }
       guard look.reading == Reading(scale: 1.3, reduceMotion: true, highContrast: true) else {
         return "reading after relaunch " + String(describing: look.reading)
@@ -259,23 +267,26 @@
       guard look.scheme == .dark, look.accent == "#3b82f6" else {
         return "appearance after relaunch"
       }
-      open("task-manager")
-      let manager = current
-      func sorted(_ down: Bool) -> Bool {
-        manager.nodes.values.contains {
-          $0.kind == "list-view" && $0["sort"] == "memory" && $0.has("descending") == down
+      if step == "sorted" || step == "following" {
+        open("task-manager")
+        guard await wait({ sorted(true) && visible(self.current, .dark) }) else {
+          return "sort after restart " + saved()
         }
+        #if os(macOS)
+          guard
+            await wait({
+              self.current.nodes.values.contains { $0["columns"].contains("cpu=CPU 137 right") }
+            })
+          else { return "width after restart " + saved() }
+        #endif
+        guard step == "following" else { return nil }
+        // Configuration Editor changes it in another process, and takes it back.
+        let ready = environment["BYO_CHECK_READY"] ?? ""
+        FileManager.default.createFile(atPath: ready, contents: nil)
+        guard await wait({ sorted(false) }) else { return "edit in another process " + saved() }
+        guard await wait({ sorted(true) }) else { return "undo in another process " + saved() }
+        return nil
       }
-      guard await wait({ sorted(true) && visible(manager, .dark) }) else {
-        return "sort after restart " + saved()
-      }
-      #if os(macOS)
-        guard
-          await wait({
-            manager.nodes.values.contains { $0["columns"].contains("cpu=CPU 137 right") }
-          })
-        else { return "width after restart " + saved() }
-      #endif
       open("config-editor")
       let editor = current
       editor.probeFrames = true
@@ -326,11 +337,17 @@
         else { return "select failed to scroll back " + visibleIDs() }
       }
       editor.event(list, "open", ["index": list["selected"]])
-      guard await wait({ sorted(false) && saved().contains("descending = false") }),
+      guard await wait({ saved().contains("descending = false") }) else {
+        return "live edit " + saved()
+      }
+      // Leave time for whoever follows it to see this state.
+      try? await Task.sleep(for: .milliseconds(1200))
+      // The file can change before the editor has enabled Undo.
+      guard await wait({ editor.nodes["menu-undo"]?.has("disabled") == false }),
         let undo = editor.nodes["menu-undo"]
-      else { return "live edit " + saved() }
+      else { return "undo is disabled" }
       editor.event(undo, "activate")
-      guard await wait({ sorted(true) && saved().contains("descending = true") })
+      guard await wait({ saved().contains("descending = true") })
       else { return "undo " + saved() }
       if !editor.phone {
         // Rebuild the list without the frame-probing modifier. Check the

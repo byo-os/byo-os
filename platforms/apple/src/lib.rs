@@ -106,6 +106,7 @@ impl Handler for State {
         };
         let audio = self.audio.observe(&commands);
         let hardware = self.hardware.observe(&commands);
+        let services = relay::needed(&commands);
         let settings = self.subscriptions.split(&mut commands);
         let outbound = commands
             .iter()
@@ -251,6 +252,9 @@ impl Handler for State {
         }
         if !settings.is_empty() {
             delta["settings"] = json!(settings);
+        }
+        if !services.is_empty() {
+            delta["needs"] = json!(services);
         }
         if !outbound.is_empty() {
             delta["provider"] = json!(relay::frame(&outbound));

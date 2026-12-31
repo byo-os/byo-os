@@ -134,7 +134,7 @@
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
           try? await Task.sleep(for: .milliseconds(600))
           let status = FileManager.default.temporaryDirectory.appendingPathComponent(
-            "byo-smoke.txt")
+            "byo-check.txt")
           try? "preview".write(to: status, atomically: true, encoding: .utf8)
           for _ in 0..<200 {
             if FileManager.default.fileExists(atPath: status.path + ".captured") { break }
@@ -207,7 +207,7 @@
           abs(scroll.bounds.midX - middle.x * 2.5) < 2, abs(scroll.bounds.midY - middle.y * 2.5) < 2
         else { return "iOS preview zoom \(scroll.zoomScale) \(scroll.bounds) \(size)" }
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           for _ in 0..<200 {
             if FileManager.default.fileExists(atPath: file.path + ".captured") { break }

@@ -106,7 +106,7 @@
       else { return "reopen event" }
       try? await Task.sleep(for: .milliseconds(650))
       #if os(macOS)
-        if let path = environment["BYO_POINTER_CAPTURE"],
+        if let path = environment["BYO_CHECK_CAPTURE"],
           let view = calendar.desktopWindow?.contentView,
           let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
         {

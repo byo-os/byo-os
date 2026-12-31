@@ -59,7 +59,7 @@
       try? await Task.sleep(for: .milliseconds(700))
       do {
         #if os(macOS)
-          if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty, let window = input.window,
+          if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty, let window = input.window,
             let data = try windowImage(window, background: .windowBackgroundColor).representation(
               using: .png, properties: [:])
           {
@@ -68,7 +68,7 @@
         #else
           if environment["BYO_CAPTURE_PREVIEW"] == "1" {
             let signal = FileManager.default.temporaryDirectory.appendingPathComponent(
-              "byo-smoke.txt")
+              "byo-check.txt")
             try "preview".write(to: signal, atomically: true, encoding: .utf8)
             // simctl may take several seconds to encode and write a full-resolution
             // screenshot. Keep this allowance separate from the UI deadlines.

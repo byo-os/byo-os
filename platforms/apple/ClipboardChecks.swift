@@ -3,7 +3,7 @@
 
   @MainActor extension Library {
     func checkClipboard() async -> String? {
-      guard environment["BYO_CLIP_TEST"] == "1", environment["XDG_DATA_HOME"] != nil
+      guard environment["XDG_DATA_HOME"] != nil
       else { return "clipboard test isolation" }
       defer {
         #if os(macOS)
@@ -26,45 +26,41 @@
       do { try (first + " extra").write(to: file, atomically: true, encoding: .utf8) } catch {
         return "test text"
       }
-      open("editor", document: file)
-      let editor = current
-      func session() -> TextSession? {
-        editor.editors.values.first { $0.storage?.string == first + " extra" }
+      // The same as another app copying something, which this one watches
+      let board = NativeClipboard.board
+      func copy(_ text: String, rtf: Data? = nil, secret: Bool = false) {
+        #if os(macOS)
+          board.clearContents()
+          board.setString(text, forType: .string)
+          if let rtf { board.setData(rtf, forType: .rtf) }
+          if secret {
+            board.setString("", forType: .init("org.nspasteboard.ConcealedType"))
+          }
+        #else
+          var item: [String: Any] = ["public.utf8-plain-text": text]
+          if let rtf { item["public.rtf"] = rtf }
+          if secret { item["org.nspasteboard.ConcealedType"] = Data() }
+          board.items = [item]
+        #endif
       }
-      guard
-        await wait({
-          session()?.view?.window != nil && Provider.running["clipboard"]?.historyReady == true
-        }),
-        let field = session(), field.view is DocumentTextView
-      else {
-        return "editor or settings " + String(editor.editors.count) + " "
-          + String(Provider.running["clipboard"]?.historyValues.count ?? -1)
-      }
-      field.selection = NSRange(location: 0, length: first.utf16.count)
-      field.withCopy { NativeClipboard.write(first) }
       open("clipboard-history")
       let history = current
-      guard editor.name == "editor", history.name == "clipboard-history",
+      guard await wait({ Provider.running["clipboard"]?.historyReady == true }),
         let service = Provider.running["clipboard"]
-      else { return "history startup " + editor.name + " " + history.name + " " + history.issue }
+      else { return "history startup " + history.issue }
+      copy(first)
       func status() -> String {
         "rows=" + (history.nodes["list"]?["count"] ?? "-") + " offers="
           + String(service.offers.count)
           + " " + history.issue + " " + service.daemon.issue
       }
-      func copy(_ text: String, _ extra: String = "") {
-        let frame = "\u{1b}_B+clipboard copied types=text/plain text=\"\(text)\" \(extra)\n\u{1b}\\"
-        editor.apply(Data(frame.utf8))
-      }
-      // Only the disposable named pasteboard is read by this process.
-      guard await wait({ service.historyReady }) else {
-        return "history settings " + String(service.historyKeys.count) + "/"
-          + String(service.historyValues.count)
-      }
       guard await wait({ history.nodes["list"]?["count"] == "1" }), NativeClipboard.text == first
-      else { return "first local copy " + status() }
-      copy("Private", "secret")
-      guard NativeClipboard.text == "Private", service.offers.isEmpty else { return "secret copy" }
+      else { return "first copy " + status() }
+      copy("Private", secret: true)
+      try? await Task.sleep(for: .milliseconds(1200))
+      guard NativeClipboard.text == "Private", service.offers.isEmpty,
+        history.nodes["list"]?["count"] == "1"
+      else { return "secret copy" }
       let second = "Café by the river"
       copy(second)
       guard await wait({ history.nodes["list"]?["count"] == "2" }),
@@ -94,7 +90,10 @@
         return "pause delivery"
       }
       copy("While paused")
-      guard service.offers.isEmpty else { return "retained paused text" }
+      try? await Task.sleep(for: .milliseconds(1200))
+      guard service.offers.isEmpty, history.nodes["list"]?["count"] == "2" else {
+        return "retained paused text"
+      }
       guard let resume = history.nodes["do-pause"] else { return "resume button" }
       history.control(resume, 0)
       guard
@@ -120,6 +119,13 @@
         try second.write(to: next, atomically: true, encoding: .utf8)
         let expected = try [file, next].map(FileReference.init)
         FileClipboard.shared.put(expected, cut: true)
+        #if os(macOS)
+          // Only its own process knows that files were cut. From others, it is a copy.
+          board.clearContents()
+          board.writeObjects([file, next] as [NSURL])
+        #else
+          board.itemProviders = [file, next].compactMap { NSItemProvider(contentsOf: $0) }
+        #endif
         guard await wait({ history.nodes["list"]?["count"] == "4" }) else {
           return "file history " + status()
         }
@@ -155,34 +161,100 @@
       history.control(find, 2, "")
       guard await wait({ history.nodes["list"]?["count"] == "3" }) else { return "clear search" }
       guard NativeClipboard.currentType == "text/uri-list" else { return "file type lost" }
-      if let issue = await checkPaint() { return issue }
-      let paint = current
-      guard paint.nodes["do1-new-clipboard-m"]?.has("disabled") == false,
-        let copyImage = paint.nodes["do1-copy-m"]
-      else { return "image copy command" }
-      paint.event(copyImage, "activate")
-      guard await wait({ NativeClipboard.containsPNG && history.nodes["list"]?["count"] == "4" }),
-        let original = NativeClipboard.png
-      else { return "image offer " + status() }
+      let canvas = CGContext(
+        data: nil, width: 64, height: 32, bitsPerComponent: 8, bytesPerRow: 0,
+        space: CGColorSpaceCreateDeviceRGB(),
+        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+      canvas?.setFillColor(CGColor(red: 0.2, green: 0.6, blue: 0.4, alpha: 1))
+      canvas?.fill(CGRect(x: 0, y: 0, width: 40, height: 32))
+      guard let image = canvas?.makeImage(),
+        let png = try? PictureFile.encode(image, format: "png")
+      else { return "image fixture" }
+      #if os(macOS)
+        board.clearContents()
+        board.setData(png, forType: .png)
+      #else
+        board.setData(png, forPasteboardType: "public.png")
+      #endif
+      guard await wait({ history.nodes["list"]?["count"] == "4" }) else {
+        return "image offer " + status()
+      }
       NativeClipboard.write("Replace image")
-      guard await wait({ paint.nodes["do1-new-clipboard-m"]?.has("disabled") == true })
-      else { return "image replacement" }
-      open("clipboard-history")
       history.event(list, "select", ["selected": "1"])
       guard await wait({ history.nodes["one-picture-in"]?.has("background-image") == true }),
         let imageButton = history.nodes["do-copy"]
       else { return "image preview " + status() }
       history.control(imageButton, 0)
+      guard await wait({ NativeClipboard.png == png }) else { return "image restore " + status() }
+      let phrase = "Fresh pears 🍐"
+      let rich = NSMutableAttributedString(string: phrase)
+      #if os(macOS)
+        let bold = NSFont.boldSystemFont(ofSize: 13)
+      #else
+        let bold = UIFont.boldSystemFont(ofSize: 13)
+      #endif
+      rich.addAttribute(.font, value: bold, range: NSRange(location: 0, length: 5))
       guard
-        await wait({
-          NativeClipboard.png == original
-            && paint.nodes["do1-new-clipboard-m"]?.has("disabled") == false
-        }),
-        let newImage = paint.nodes["do1-new-clipboard-m"]
-      else { return "image restore " + status() }
+        let rtf = try? rich.data(
+          from: NSRange(location: 0, length: rich.length),
+          documentAttributes: [.documentType: NSAttributedString.DocumentType.rtf])
+      else { return "rich fixture" }
+      copy(phrase, rtf: rtf)
+      guard await wait({ history.nodes["list"]?["count"] == "5" })
+      else { return "rich offer " + status() }
+      NativeClipboard.write("Replace formatting")
+      history.event(list, "select", ["selected": "1"])
+      guard await wait({ history.nodes["menu-copy-plain"]?.has("disabled") == false }),
+        let plain = history.nodes["menu-copy-plain"], let copyRich = history.nodes["do-copy"]
+      else { return "rich selection " + status() }
+      history.control(copyRich, 0)
+      guard await wait({ NativeClipboard.text == phrase && NativeClipboard.richText == rtf })
+      else { return "rich restore " + status() }
+      NativeClipboard.write("Replace rich text")
+      history.event(plain, "activate")
+      guard await wait({ NativeClipboard.text == phrase && NativeClipboard.richText == nil })
+      else { return "plain restore " + status() }
+      return nil
+    }
+
+    /// Paint takes pictures from the pasteboard, and puts them there.
+    func checkPaintClipboard() async -> String? {
+      func wait(_ ready: () -> Bool) async -> Bool {
+        for _ in 0..<180 {
+          if ready() { return true }
+          try? await Task.sleep(for: .milliseconds(60))
+        }
+        return false
+      }
+      if let issue = await checkPaint() { return issue }
+      let paint = current
+      func canPaste() -> Bool { paint.nodes["do1-new-clipboard-m"]?.has("disabled") == false }
+      guard let copyImage = paint.nodes["do1-copy-m"] else { return "image copy command" }
+      paint.event(copyImage, "activate")
+      guard await wait({ NativeClipboard.containsPNG && canPaste() }),
+        let original = NativeClipboard.png
+      else { return "image copy" }
+      NativeClipboard.write("Replace image")
+      guard await wait({ !canPaste() }) else { return "image replacement" }
+      NativeClipboard.writePNG(original)
+      guard await wait({ canPaste() }), let newImage = paint.nodes["do1-new-clipboard-m"] else {
+        return "image offer"
+      }
       paint.event(newImage, "activate")
       guard await wait({ paint.nodes.values.filter { $0.kind == "app-window" }.count >= 2 })
       else { return "image paste " + paint.issue }
+      return nil
+    }
+
+    /// Notes copies its formatting along with the text.
+    func checkRichCopy() async -> String? {
+      func wait(_ ready: () -> Bool) async -> Bool {
+        for _ in 0..<180 {
+          if ready() { return true }
+          try? await Task.sleep(for: .milliseconds(60))
+        }
+        return false
+      }
       open("notes")
       let notes = current
       guard await wait({ notes.nodes["do-new"] != nil }), let new = notes.nodes["do-new"]
@@ -201,30 +273,56 @@
       note.selection = NSRange(location: 0, length: 5)
       note.command("format", ["style": "bold"])
       note.selection = NSRange(location: 0, length: phrase.utf16.count)
-      note.withCopy { NativeClipboard.write(phrase) }
-      guard await wait({ history.nodes["list"]?["count"] == "5" })
-      else { return "rich offer " + status() }
-      NativeClipboard.write("Replace formatting")
-      open("clipboard-history")
-      history.event(list, "select", ["selected": "1"])
-      guard await wait({ history.nodes["menu-copy-plain"]?.has("disabled") == false }),
-        let plain = history.nodes["menu-copy-plain"], let copyRich = history.nodes["do-copy"]
-      else { return "rich selection " + status() }
-      history.control(copyRich, 0)
-      guard await wait({ NativeClipboard.text == phrase && NativeClipboard.richText != nil }),
-        let data = NativeClipboard.richText,
+      // What the view copies, but on a pasteboard that is only for this check on a Mac
+      #if os(macOS)
+        guard let view = note.view else { return "native view" }
+        guard
+          view.writeSelection(to: NativeClipboard.board, types: view.writablePasteboardTypes)
+        else { return "native copy" }
+        let copied: () -> Data? = { NativeClipboard.richText }
+      #else
+        note.view?.copy(nil)
+        let copied: () -> Data? = { NativeClipboard.richText(on: .general) }
+      #endif
+      guard await wait({ copied() != nil }), let data = copied(),
         let decoded = try? NSAttributedString(
           data: data, options: [.documentType: NSAttributedString.DocumentType.rtf],
           documentAttributes: nil),
         decoded.string == phrase,
         note.styles(decoded.attributes(at: 0, effectiveRange: nil)).contains("bold"),
         !note.styles(decoded.attributes(at: 6, effectiveRange: nil)).contains("bold")
-      else { return "rich restore " + status() }
-      NativeClipboard.write("Replace rich text")
-      history.event(plain, "activate")
-      guard await wait({ NativeClipboard.text == phrase && NativeClipboard.richText == nil })
-      else { return "plain restore " + status() }
+      else {
+        #if os(macOS)
+          return "formatting"
+        #else
+          return "formatting " + UIPasteboard.general.types.joined(separator: ",")
+        #endif
+      }
       return nil
+    }
+
+    /// What the password service copies gets to the pasteboard, as concealed.
+    func checkSecretCopy() async -> String? {
+      func wait(_ ready: () -> Bool) async -> Bool {
+        for _ in 0..<150 {
+          if ready() { return true }
+          try? await Task.sleep(for: .milliseconds(60))
+        }
+        return false
+      }
+      open("keyring")
+      let app = current
+      guard await wait({ app.window != nil && Provider.running["passwords"] != nil }),
+        let forward = app.forward
+      else { return "password service " + app.issue }
+      try? await Task.sleep(for: .milliseconds(500))
+      // The same request as that of the Copy button, whose events have no seat here
+      let request = "?copy 900 provider:all text=\"pear 🍐\" seat=\"\""
+      forward(Data("\u{1b}_B\(request)\n\u{1b}\\".utf8))
+      guard await wait({ NativeClipboard.text == "pear 🍐" }) else {
+        return "nothing was copied " + (Provider.running["passwords"]?.daemon.issue ?? "")
+      }
+      return NativeClipboard.isSecret ? nil : "copied without being concealed"
     }
   }
 #endif

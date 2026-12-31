@@ -1,168 +1,119 @@
 import SwiftUI
 
 #if !SNAPSHOT
-  @main
-  struct BYO: App {
-    #if os(macOS)
-      @StateObject var library = Library()
-      @Environment(\.openWindow) var openWindow
-      init() {
-        if ProcessInfo.processInfo.environment["BYO_WINDOWS_TEST"] == "1"
-          || ProcessInfo.processInfo.environment["BYO_DOCUMENT_TEST"] == "1"
-        {
-          Task { @MainActor in
-            let activity = ProcessInfo.processInfo.beginActivity(
-              options: .userInitiatedAllowingIdleSystemSleep,
-              reason: "Native window integration tests")
-            defer { ProcessInfo.processInfo.endActivity(activity) }
-            // The document suite opens and exercises several controllers sequentially.
-            let attempts =
-              ProcessInfo.processInfo.environment["BYO_DOCUMENT_TEST"] == "1" ? 450 : 100
-            for _ in 0..<attempts {
-              try? await Task.sleep(for: .milliseconds(200))
-              for window in NSApp.windows where window.isVisible { window.displayIfNeeded() }
-            }
-            print(
-              "Window test timed out",
-              NSApp.windows.map { ($0.title, $0.isVisible, $0.isKeyWindow) })
-            exit(1)
-          }
-        }
+  /// The executable of each bundle only calls this.
+  @_cdecl("byo_main") public func byoMain() {
+    MainActor.assumeIsolated { HostedApp.main() }
+  }
+
+  struct HostedApp: App {
+    @StateObject private var library = Library()
+    init() {
+      signal(SIGPIPE, SIG_IGN)
+      if let folder = resources.resourceURL {
+        Faces.register(folder.appendingPathComponent("Assets/fonts"))
+        setenv("BYO_ASSETS", folder.appendingPathComponent("Assets").path, 1)
+        #if os(iOS)
+          setenv("XDG_DATA_DIRS", folder.appendingPathComponent("Share").path, 1)
+        #endif
       }
-    #else
-      init() {
-        if let assets = resources.resourceURL?.appendingPathComponent("Assets") {
-          setenv("BYO_ASSETS", assets.path, 1)
-          setenv(
-            "XDG_DATA_DIRS",
-            assets.deletingLastPathComponent().appendingPathComponent("Share").path, 1)
+      #if os(iOS)
+        shareFolders()
+      #endif
+    }
+    #if os(iOS)
+      /// Apps that the same people sign can have a folder in common, so that
+      /// Calendar and Reminders have the same calendars, as on a Mac.
+      private func shareFolders() {
+        guard let group = Bundle.main.object(forInfoDictionaryKey: "BYOGroup") as? String,
+          let folder = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: group)
+        else { return }
+        for (key, path) in [
+          ("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"), ("XDG_STATE_HOME", "state"),
+        ] {
+          setenv(key, folder.appendingPathComponent(path).path, 0)
         }
       }
     #endif
     var body: some Scene {
       #if os(macOS)
-        desktop
-      #else
-        mobile
-      #endif
-    }
-    #if os(macOS)
-      var desktop: some Scene {
-        WindowGroup(id: "session", for: String.self) { $key in
-          DesktopScene(key: $key).environmentObject(library).modifier(SceneAppearance())
+        WindowGroup(id: "session", for: String.self) { _ in
+          DesktopScene().environmentObject(library).modifier(SceneAppearance())
         } defaultValue: {
-          ""
+          application ?? ""
         }
         .defaultSize(width: 850, height: 630)
         .windowResizability(.contentSize)
         .commands { ApplicationCommands(library: library) }
-        // SwiftUI can suppress the default scene when positional arguments
-        // are present. Route those requests before any window has appeared.
-        .onChange(of: CommandLine.arguments, initial: true) { _, args in
-          guard let app = args.dropFirst().first, !app.hasPrefix("-") else { return }
-          Task { @MainActor in openWindow(id: "session", value: apps[app] == nil ? "" : app) }
-        }
-      }
-    #else
-      var mobile: some Scene {
-        WindowGroup(id: "mobile", for: MobileRequest.self) { $request in
-          MobileScene(request: request).modifier(SceneAppearance())
+      #else
+        WindowGroup {
+          MobileScene(library: library).modifier(SceneAppearance())
         }.commands { ApplicationCommands() }
-      }
-    #endif
+      #endif
+    }
   }
 
+  private enum Faces {
+    static func register(_ folder: URL) {
+      let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)
+      let fonts = (files?.compactMap { $0 as? URL } ?? []).filter {
+        ["ttf", "otf", "ttc"].contains($0.pathExtension.lowercased())
+      }
+      CTFontManagerRegisterFontURLs(fonts as CFArray, .process, true) { errors, _ in
+        for error in errors as? [CFError] ?? [] { print("Could not register a font:", error) }
+        return true
+      }
+    }
+  }
 #endif
+
+/// The one app of this bundle: its controller, and the window that shows it
 @MainActor final class Library: ObservableObject {
   @Published var current = Host()
   var launched = false
   #if os(iOS)
     weak var sceneWindow: UIWindow?
-    var createWindow: ((String) -> Void)?
-    var closeWindow: (() -> Void)?
     let captureEditor = ScreenshotEditor()
     @Published var screenshot: UIImage?
-    private var pendingCapture: Task<Void, Never>?
-    func capture(_ source: String, from caller: Host, delay: Int) {
-      guard source != caller.name, apps[source] != nil, owner(of: source) == nil else { return }
-      pendingCapture?.cancel()
-      captureEditor.reset()
-      screenshot = nil
-      open(source)
-      let expected = current
-      pendingCapture = Task { @MainActor [weak self] in
-        do { try await Task.sleep(for: .seconds(delay)) } catch { return }
-        // Never capture another app if the user switched away during the countdown.
-        guard let self, self.current === expected, let window = self.sceneWindow,
-          window.isKeyWindow, window.windowScene?.activationState == .foregroundActive
-        else { return }
-        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
-          window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
-        }
-        self.screenshot = image
-        self.current = caller
-        self.publishWindows()
-      }
-    }
-    func cancelCapture() {
-      pendingCapture?.cancel()
-      pendingCapture = nil
-    }
   #endif
   #if os(macOS)
-    var showWindow: ((String) -> Void)?
-    private(set) var visible: Set<String> = []
-    func attach(_ key: String) -> Host {
-      if let session = running[key] { return session }
-      let parts = key.split(separator: ":", maxSplits: 1).map(String.init)
-      open(parts.first ?? "", arguments: Array(parts.dropFirst()), present: false)
-      return current
-    }
-    func visibility(_ key: String, shown: Bool) {
-      if shown { visible.insert(key) } else { visible.remove(key) }
+    var showWindow: (() -> Void)?
+    private(set) var visible = false
+    func visibility(_ shown: Bool) {
+      visible = shown
       publishWindows()
     }
-    func focus(_ session: Host) {
-      guard current !== session else { return }
-      current = session
-      publishWindows()
-    }
-    @Published private var running: [String: Host] = [:]
     #if !SNAPSHOT
-      private var restarts: [String: [TimeInterval]] = [:]
+      private var restarts: [TimeInterval] = []
+      private var identity: [String] = []
       private func replace(_ old: Host, draft: Data) -> Bool {
-        guard let key = running.first(where: { $0.value === old })?.key else { return false }
+        guard current === old else { return false }
         let now = ProcessInfo.processInfo.systemUptime
-        let recent = (restarts[key] ?? []).filter { now - $0 < 60 }
-        guard recent.count < 3 else { return false }
-        restarts[key] = recent + [now]
+        restarts = restarts.filter { now - $0 < 60 }
+        guard restarts.count < 3 else { return false }
+        restarts.append(now)
         let next = Host()
         next.files = old.files
         next.inheritedWindow = old.desktopWindow
         next.fullScreen = old.fullScreen
         bind(next)
-        running[key] = next
-        if current === old { current = next }
+        current = next
         // Keep the installed site's identity, never repeat a document import.
-        let identity = old.name == "web-app" ? [String(key.dropFirst("web-app:".count))] : []
-        next.start(old.name, arguments: identity, recovery: draft)
+        next.start(old.name, arguments: old.name == "web-app" ? identity : [], recovery: draft)
         publishWindows()
         return true
       }
     #endif
-  #else
-    private var running: [String: Host] { MobileSessions.shared.running }
   #endif
-  func controller(named key: String) -> Host? { running[key] }
   private func publishWindows() {
+    guard !current.name.isEmpty else { return }
     #if os(macOS)
-      let windows = showWindow == nil ? running : running.filter { visible.contains($0.key) }
+      let shown = showWindow == nil || visible
     #else
-      let windows = running
+      let shown = true
     #endif
-    for controller in running.values {
-      controller.publishApplications(windows, active: current.name)
-    }
+    current.publishApplications(shown ? [current.name: current] : [:], active: current.name)
   }
   private func bind(_ session: Host) {
     #if os(iOS)
@@ -177,52 +128,46 @@ import SwiftUI
     session.launch = { [weak self] name in self?.open(name) }
     session.openFile = { [weak self] url, name in self?.openDocument(url, with: name) ?? false }
   }
-  func open(_ app: String, document: URL? = nil, arguments: [String] = [], present: Bool = true) {
-    #if os(iOS)
-      cancelCapture()
-    #endif
-    guard app.isEmpty || apps[app] != nil else { return }
-    let key = app == "web-app" && !arguments.isEmpty ? app + ":" + arguments[0] : app
-    #if os(iOS)
-      if let owner = owner(of: key), owner !== self {
-        if let document { owner.open(app, document: document, arguments: arguments) }
-        activate(owner)
-        return
+  /// Start the app of this bundle, or show it if it runs. Others are apps of
+  /// their own, so the system opens them.
+  func open(_ app: String, document: URL? = nil, arguments: [String] = [], link: URL? = nil) {
+    guard apps[app] != nil else { return }
+    if let application, app != application {
+      Installed.open(app, documents: document.map { [$0] } ?? [], arguments: arguments) {
+        [weak self] issue in self?.current.issue = issue
       }
-    #endif
+      return
+    }
     defer {
       #if os(macOS)
-        if present { showWindow?(key) }
+        showWindow?()
       #endif
       publishWindows()
     }
-    if app.isEmpty {
-      current = Host()
-      return
-    }
-    if let existing = running[key] {
-      bind(existing)
-      current = existing
+    // A website that was chosen in the list of them takes its place.
+    if current.name == app, current.sites == nil || arguments.isEmpty {
       if let document {
-        if let browser = existing.browser {
+        if let browser = current.browser {
           browser.openFile(document)
           return
         }
-        existing.files.allowed.insert(document)
-        existing.send(["event": "open", "id": "main", "props": ["paths": document.path]])
+        current.files.allowed.insert(document)
+        current.send(["event": "open", "id": "main", "props": ["paths": document.path]])
+      }
+      if let link {
+        current.send(["event": "open", "id": "main", "props": ["url": link.absoluteString]])
       }
       return
     }
     let session = Host()
     bind(session)
-    #if os(iOS)
-      MobileSessions.shared.running[key] = session
-    #else
-      running[key] = session
-    #endif
     current = session
+    #if os(macOS) && !SNAPSHOT
+      identity = arguments
+    #endif
     if let document { session.files.allowed.insert(document) }
-    session.start(app, arguments: document.map { [$0.path] } ?? arguments)
+    session.start(
+      app, arguments: document.map { [$0.path] } ?? link.map { [$0.absoluteString] } ?? arguments)
   }
 }
 private struct ChildWindow: View {
@@ -288,9 +233,6 @@ struct Shell: View {
   @Environment(\.scenePhase) var phase
   @Environment(\.colorScheme) var scheme
   @Environment(\.displayScale) var scale
-  @Environment(\.supportsMultipleWindows) var multiple
-  @State var query = ""
-  @State private var importing = false
   var base: some View {
     VStack(spacing: 0) {
       if let error = host.documentError ?? (host.issue.isEmpty ? nil : host.issue) {
@@ -302,7 +244,7 @@ struct Shell: View {
         }.padding(8)
       }
       if host.name.isEmpty {
-        launcher
+        ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
       } else {
         WindowChrome { workspace }.safeAreaInset(edge: .bottom, spacing: 0) { SpeechBar() }
           .background {
@@ -323,15 +265,12 @@ struct Shell: View {
       }
     #endif
     .onChange(of: phase, initial: true) { _, value in
-      #if os(iOS)
-        if value != .active { library.cancelCapture() }
-      #endif
       if value != .active { host.pixelSampler?.stop() }
-      if host.name == "camera" { cameraVisibility(value == .active) }
+      cameraVisibility(value == .active)
     }
     .onDisappear {
       host.pixelSampler?.stop()
-      if host.name == "camera" { cameraVisibility(false) }
+      cameraVisibility(false)
     }
     .onChange(of: scheme, initial: true) { _, value in
       // A root layer is over the system window background. Tell observers
@@ -403,47 +342,6 @@ struct Shell: View {
           }.padding().frame(minWidth: 300, minHeight: 350)
         }
       }
-  }
-  var launcher: some View {
-    NavigationStack {
-      List(
-        applicationsByTitle.filter {
-          query.isEmpty || $0.localizedCaseInsensitiveContains(query)
-            || applicationTitle($0).localizedCaseInsensitiveContains(query)
-        }, id: \.self
-      ) { name in
-        Button {
-          library.open(name)
-        } label: {
-          Label(
-            applicationTitle(name),
-            systemImage: catalog[name]?["Symbol"] ?? "app"
-          ).frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }.buttonStyle(.plain).padding(5)
-          #if os(iOS)
-            .contextMenu {
-              if multiple {
-                Button("Open in New Window", systemImage: "plus.rectangle.on.rectangle") {
-                  library.separate(name)
-                }
-              }
-            }
-          #endif
-      }.navigationTitle("BYO/OS").searchable(text: $query)
-        .toolbar {
-          Button("Open Document", systemImage: "folder") { importing = true }
-            .keyboardShortcut("o")
-        }
-        .fileImporter(
-          isPresented: $importing, allowedContentTypes: Handlers.contentTypes,
-          allowsMultipleSelection: true
-        ) { result in
-          do { for url in try result.get() { library.receiveDocument(url) } } catch {
-            host.issue = error.localizedDescription
-          }
-        }
-    }
   }
   @ViewBuilder var workspace: some View {
     if let sites = host.sites {

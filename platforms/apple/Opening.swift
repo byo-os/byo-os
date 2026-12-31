@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import UniformTypeIdentifiers
 
 /// BYO descriptors supply the handlers and defaults. Uniform Type Identifiers
@@ -67,6 +67,19 @@ enum Handlers {
 }
 
 extension Library {
+  /// Whatever the system has for this app: a file, one of its own addresses,
+  /// or, on iOS, another of our apps that wants it to open
+  func receive(_ url: URL) {
+    guard let application else { return }
+    if let arguments = Installed.arguments(url) {
+      if current.name.isEmpty || !arguments.isEmpty { open(application, arguments: arguments) }
+    } else if url.isFileURL {
+      receiveDocument(url)
+    } else if Installed.owns(url) {
+      open(application, link: url)
+    }
+  }
+
   // Only system-delivered file URLs reach this entry. Hold the security scope
   // with the controller while its tabs can still save to the original file.
   @discardableResult func receiveDocument(_ url: URL) -> Bool {
@@ -76,15 +89,14 @@ extension Library {
     var acquired = url.startAccessingSecurityScopedResource()
     defer { if acquired { url.stopAccessingSecurityScopedResource() } }
     guard (try? url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true,
-      let name = Handlers.choices(url).first, openDocument(url, with: name),
-      let host = controller(named: name)
+      let name = application ?? Handlers.choices(url).first, openDocument(url, with: name)
     else {
       current.documentError =
         CocoaError(.fileReadUnknown, userInfo: [NSURLErrorKey: url]).localizedDescription
       return false
     }
-    host.documentError = nil
-    if acquired && host.files.scoped.insert(url).inserted { acquired = false }
+    current.documentError = nil
+    if acquired && current.files.scoped.insert(url).inserted { acquired = false }
     return true
   }
 
@@ -92,10 +104,17 @@ extension Library {
     guard Handlers.choices(url).contains(name), !url.path.contains("\n"),
       FileManager.default.isReadableFile(atPath: url.path)
     else { return false }
+    if let application, name != application {
+      // iOS has no way to hand a file to a certain app. Show it here instead.
+      #if os(macOS)
+        guard Installed.has(name) else { return NSWorkspace.shared.open(url) }
+        open(name, document: url)
+        return true
+      #else
+        return false
+      #endif
+    }
     open(name, document: url)
-    #if os(iOS)
-      if let owner = owner(of: name) { return owner.current.issue.isEmpty }
-    #endif
     return current.name == name && current.issue.isEmpty
   }
 }

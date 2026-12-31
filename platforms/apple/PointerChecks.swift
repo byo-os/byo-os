@@ -167,7 +167,7 @@
       if let window = board.window {
         try? await Task.sleep(for: .milliseconds(450))
         #if os(macOS)
-          if let path = environment["BYO_POINTER_CAPTURE"], let view = window.contentView,
+          if let path = environment["BYO_CHECK_CAPTURE"], let view = window.contentView,
             let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
           {
             view.cacheDisplay(in: view.bounds, to: bitmap)

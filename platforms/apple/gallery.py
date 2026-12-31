@@ -5,7 +5,8 @@ from pathlib import Path
 import plistlib
 import struct
 
-DEVICES = [("iPhone", "ios-"), ("iPad", "pad-"), ("macOS", "")]
+# The folders are those in README.md for the captures of check.py.
+DEVICES = [("iPhone", "phone/ios-"), ("iPad", "pad/ios-"), ("macOS", "mac/mac-")]
 OUT = Path("target/apple")
 HEADER = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
@@ -75,7 +76,7 @@ def main():
     parser.add_argument("--since", type=int, default=0)
     args = parser.parse_args()
     catalog = {}
-    info = OUT / "macosx/BYO.app/Contents/Info.plist"
+    info = OUT / "macosx/BYOHost.framework/Resources/Info.plist"
     if info.exists():
         catalog = plistlib.loads(info.read_bytes()).get("Applications", {})
     parts = [HEADER]
@@ -91,7 +92,7 @@ def main():
             parts.append(f'<figure data-device="{device}"{attr}><figcaption>{device}</figcaption>')
             if size:
                 width, height = size
-                name = escape(file.name)
+                name = escape(f"{prefix}{app}.png")
                 parts.append(f'<a href="{name}"><img loading="lazy" decoding="async" src="{name}" width="{width}" height="{height}" alt="{escape(title)} on {device}"></a>')
             else:
                 missing.append(file.name)

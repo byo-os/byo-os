@@ -325,7 +325,7 @@ struct Scroller: View {
   @State var extent = CGSize.zero
   func report() {
     #if targetEnvironment(simulator)
-      if ProcessInfo.processInfo.environment["BYO_SIMULATOR_TEST"] == "1" {
+      if requestedCheck != nil {
         host.testScroll[n.id] = CGSize(
           width: extent.width - viewport.width, height: extent.height - viewport.height)
       }

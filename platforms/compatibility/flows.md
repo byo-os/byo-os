@@ -37,7 +37,7 @@ When adding tests, link the evidence from this table and distinguish simulated s
 | help | Search an app guide and follow a link. The [Apple check](../apple/ProseChecks.swift) finds the sharing guide, clicks a character in its Clipboard link, verifies the destination and checks heading positions from Contents. | Bundle help pages and index. Supply pre-rendered manuals instead of calling man. |
 | icon-browser | Find and preview an icon | Embed icon catalog and licensed assets. |
 | keyring | Unlock a test vault and read a test entry | A trusted vault service with explicit permission. Never substitute plain browser storage. |
-| launcher | Find and open an app | Register bundled apps and navigate within the host. OS-wide launch needs integration. |
+| launcher | Find and open an app | On macOS and iOS, each app is a bundle of its own that the system opens. The web host still needs its own navigation. |
 | lexicon | Look up a known word | Bundled dictionary indexed by a worker or an authorized dictionary provider. |
 | licenses | Search packages and open a license | Bundle notices and package metadata at build time. |
 | machines | Boot a test image and show its console | Authorized VM service or a browser-compatible emulator. Host virtualization needs a host. |

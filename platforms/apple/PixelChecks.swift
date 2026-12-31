@@ -82,7 +82,7 @@
       guard await wait({ meter.nodes["value"]?.title.lowercased() == "#3366cc" }),
         let hold = meter.nodes["do-hold"]
       else { return "move" }
-      guard environment["BYO_PIXEL_TEST"] == "1", let copy = meter.nodes["do-copy"] else {
+      guard let copy = meter.nodes["do-copy"] else {
         return "copy control"
       }
       meter.control(copy, 0)
@@ -110,7 +110,7 @@
         return "stale status " + (meter.nodes["place"]?.title ?? "")
       }
       #if os(macOS)
-        if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty,
+        if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
           let window = meter.desktopWindow
         {
           guard
@@ -120,7 +120,7 @@
         }
       #else
         if environment["BYO_CAPTURE_PREVIEW"] == "1" {
-          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-smoke.txt")
+          let file = FileManager.default.temporaryDirectory.appendingPathComponent("byo-check.txt")
           try? "preview".write(to: file, atomically: true, encoding: .utf8)
           guard await wait({ FileManager.default.fileExists(atPath: file.path + ".captured") })
           else { return "sample capture" }

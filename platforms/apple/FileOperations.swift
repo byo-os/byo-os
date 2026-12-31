@@ -33,7 +33,7 @@ struct FileReference: Equatable, Sendable {
   let board: Board
   private var written: (version: Int, files: [FileReference], cut: Bool)?
   init(_ board: Board) { self.board = board }
-  func put(_ files: [FileReference], cut: Bool, record: Bool = true) {
+  func put(_ files: [FileReference], cut: Bool) {
     guard !files.isEmpty else { return }
     let urls = files.map(\.url)
     #if os(macOS)
@@ -44,11 +44,6 @@ struct FileReference: Equatable, Sendable {
     #endif
     written = (board.changeCount, files, cut)
     if self === FileClipboard.shared { NativeClipboard.announce("text/uri-list") }
-    if record && self === FileClipboard.shared {
-      let list = urls.map(\.absoluteString).joined(separator: "\r\n") + "\r\n"
-      Provider.running["clipboard"]?.offer(
-        list, app: "explorer", types: "text/uri-list", files: true)
-    }
   }
   func contents() throws -> (files: [FileReference], cut: Bool, local: Bool) {
     if let written, written.version == board.changeCount {

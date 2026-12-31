@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// Controllers share only the explicit provider for their domain. Two
@@ -29,14 +30,13 @@ import Foundation
     }
     provider.route(id, Data(frame.utf8), app: app.name)
   }
-  static func connect(_ app: Host) {
-    let domains = [
-      "keyring": "passwords", "backup": "backup", "chat": "messages", "contacts": "contacts",
-      "reminders": "calendar", "agenda": "calendar",
-      "forecast": "weather", "lexicon": "dictionary", "mail": "mail",
-      "font-book": "fonts", "clipboard-history": "clipboard",
-    ]
-    guard let domain = domains[app.name] else { return }
+  private static let shipped = Bundle.main.object(forInfoDictionaryKey: "BYOServices") as? [String]
+  /// Whether the bundle has this service. The snapshot tool has all of them.
+  static func ships(_ domain: String) -> Bool { shipped?.contains(domain) ?? true }
+  /// An app that observes what a service has, such as calendars, gets that
+  /// service. The Rust side knows which kinds of objects belong to which.
+  static func connect(_ app: Host, to domain: String) {
+    guard app.channel != nil, !app.name.isEmpty, app.receive == nil else { return }
     if running[domain] == nil { running[domain] = Provider(domain) }
     let provider = running[domain]!
     provider.next += 1
@@ -58,12 +58,18 @@ import Foundation
   var offerBytes = 0
   var copyNumber: UInt64 = 0
   var restoreVersion: Int?
+  /// What this service has put on the pasteboard, such as a password
+  private var copiedVersion: Int?
+  var watcher: AnyCancellable?
   let isSettings: Bool
   init(_ domain: String) {
     isSettings = domain == "settings"
     daemon.receive = { [weak self] data in self?.route(0, data) }
     daemon.start("service-" + domain)
-    if domain == "clipboard" { route(.max, Data()) }
+    if domain == "clipboard" {
+      route(.max, Data())
+      watchPasteboard()
+    }
     if isSettings {
       let frame =
         "\u{1b}_B+setting native-notifications-quiet domain=panel key=do-not-disturb default=false +setting native-speech-voice domain=speech key=voice default=auto +setting native-speech-rate domain=speech key=rate default=1 +setting native-speech-controls domain=speech key=controls default=true\n\u{1b}\\"
@@ -103,6 +109,17 @@ import Foundation
         } else {
           handleClipboard(transfer, offered: offered)
         }
+        continue
+      }
+      if let copied = transfer["copied"] as? Object, let text = copied["text"] as? String {
+        NativeClipboard.write(text, secret: copied["secret"] as? Bool == true)
+        copiedVersion = NativeClipboard.version
+        continue
+      }
+      if transfer["forget"] as? Bool == true {
+        // Only if nobody has copied something else since then
+        if let copiedVersion, copiedVersion == NativeClipboard.version { NativeClipboard.clear() }
+        copiedVersion = nil
         continue
       }
       if let quiet = transfer["quiet"] as? Bool {

@@ -1,4 +1,9 @@
-"""Build the native shell and controllers. Run from the repository root."""
+"""Build one native app bundle for each application. Run from the repository root.
+
+    python3 platforms/apple/build.py <sdk> [--swift | --bridge] [--app NAME]...
+
+The host is a framework. Every bundle has a copy of it (an APFS clone, which
+takes no space), a tiny executable, and only the programs that its app needs."""
 import os
 from pathlib import Path
 import plistlib
@@ -10,9 +15,11 @@ import sys
 ROOT = Path.cwd()
 HERE = Path(__file__).resolve().parent
 TARGET = ROOT / "target"
+# These parts of the desktop are what macOS and iOS have themselves.
+SHELL = ("commands", "desktop", "launcher", "panel")
 APPS = {p.parent.name: re.search(r'^name = "([^"]+)"', p.read_text(), re.M)[1]
-        for p in sorted(ROOT.glob("apps/*/Cargo.toml"))}
-PROVIDERS = ["calendar","contacts","mail","fonts","weather","dictionary","clipboard","passwords","messages","backup","settings"]
+        for p in sorted(ROOT.glob("apps/*/Cargo.toml"))
+        if p.parent.name not in SHELL}
 SDK = sys.argv[1] if len(sys.argv) > 1 else "macosx"
 RUST, SWIFT = {
     "macosx": ("", "arm64-apple-macos14"),
@@ -20,7 +27,14 @@ RUST, SWIFT = {
     "iphoneos": ("aarch64-apple-ios", "arm64-apple-ios17.0")
 }[SDK]
 WORK = TARGET / "apple" / SDK
-BUNDLE = WORK / "BYO.app"
+FRAMEWORK = WORK / "BYOHost.framework"
+BUNDLES = WORK / "Applications"
+EXAMPLES = ("trails", "tally", "gallery", "filepad")
+ONLY = [sys.argv[i + 1] for i, arg in enumerate(sys.argv[:-1]) if arg == "--app"]
+# Which kinds of objects each service has. The host uses the same list.
+KINDS = {line.split()[0]: line.split()[1:] for line in
+         (HERE / "providers.txt").read_text().splitlines() if line and line[0] != "#"}
+PROVIDERS = [*KINDS, "settings"]
 CARGO = ["cargo"]
 if RUST:
     os.environ.setdefault("IPHONEOS_DEPLOYMENT_TARGET","17.0")
@@ -80,6 +94,21 @@ pub fn run_embedded(input: std::fs::File, output: std::fs::File, args: &[String]
     write(target / "site.rs", body)
 
 
+def check_streams(name, source):
+    # Only main.rs gets the streams of its own app below. Anything else that
+    # used those of the process would break it silently, so stop here instead.
+    for path in sorted((source / "src").rglob("*.rs")):
+        relative = path.relative_to(source / "src")
+        if str(relative) == "main.rs" or relative.parts[0] == "bin" or "test" in path.name:
+            continue
+        if (name, str(relative)) == ("remote-desktop", "ask.rs"):
+            continue  # The program that ssh starts to ask for a password
+        body = path.read_text().split("#[cfg(test)]")[0]
+        for used in ("io::stdout()", "io::stdin()", "input::read(", "env::args", "process::exit("):
+            if used in body:
+                raise SystemExit(f"{path} uses {used}, which has to be in main.rs")
+
+
 def manifest():
     web_controller()
     # Give each binary a library entry point without changing desktop crates.
@@ -135,6 +164,7 @@ flate2 = "1"
         write(WORK / f"{name}.rs",source)
         modules.append(f'#[path="{WORK}/{name}.rs"] mod {name};')
     write(WORK / "portable.rs","\n".join(modules))
+    write(WORK / "providers.txt", (HERE / "providers.txt").read_text())
     arms = ['"web-app" => entry_web_app::run_embedded(input,output,&arguments),']
     if RUST:
         config += f'byo-capture = {{ path = "{ROOT}/services/capture" }}\n'
@@ -183,6 +213,7 @@ sysinfo = {{ version = "0.39.6", default-features = false, features = ["apple-sa
             link = dest / path.relative_to(source)
             if not link.exists() and path.name not in ("main.rs", "Cargo.toml"):
                 link.symlink_to(path)
+        check_streams(name, source)
         body = (source / "src/main.rs").read_text()
         body = body.replace("io::stdout()", "apple_io::output()").replace("io::stdin()", "apple_io::input()")
         body = body.replace("byo_kit::input::read(", "byo_kit::input::read_from(apple_io::input(), ")
@@ -207,10 +238,75 @@ if __name__ == "__main__":
     if "--swift" not in sys.argv:
         rust()
 
-def package():
+def clone(source, dest):
+    if dest.is_dir() and not dest.is_symlink():
+        shutil.rmtree(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.check_call(["cp", "-cR", source, dest])
+
+
+def descriptors():
+    """What the .desktop files say, by the name of the folder"""
+    aliases = dict(line.split() for line in (HERE / "icons.txt").read_text().splitlines() if line.strip())
+    catalog = {}
+    for name in APPS:
+        desktop = next((ROOT / "apps" / name).glob("*.desktop"), None)
+        if desktop:
+            data = dict(line.split("=", 1) for line in desktop.read_text().split("\n[", 1)[0].splitlines() if "=" in line)
+            catalog[name] = {k: data.get(k, "") for k in ("Name", "StartupWMClass", "Categories", "Comment", "MimeType")}
+            catalog[name]["Symbol"] = aliases.get(data.get("Icon"), "app")
+            catalog[name]["Icon"] = data.get("Icon", "")
+            catalog[name]["Accent"] = data.get("X-BYO-Accent", "")
+    catalog["web-app"] = dict(Name="Web App", StartupWMClass="org.byo.WebApp", Categories="Network;",
+                              Comment="Websites as apps", MimeType="", Symbol="globe", Icon="web-browser", Accent="")
+    return catalog, aliases
+
+
+def signing():
+    """The identity, and what gives each app its identifier and entitlements"""
+    profile = os.environ.get("APPLE_PROFILE") if SDK == "iphoneos" else None
+    if not profile:
+        return None, "-", lambda identifier, name: (identifier, None)
+    identity = os.environ.get("APPLE_IDENTITY")
+    if not identity:
+        raise SystemExit("An iOS signing identity is required with APPLE_PROFILE")
+    mobile = plistlib.loads(subprocess.check_output(["security", "cms", "-D", "-i", profile]))
+    grants = mobile["Entitlements"]
+    prefix, allowed = grants["application-identifier"].split(".", 1)
+
+    def covers(identifier):
+        return identifier == allowed or allowed.endswith("*") and identifier.startswith(allowed[:-1])
+
+    def of(identifier, name):
+        if chosen := os.environ.get("APPLE_BUNDLE_ID"):
+            if len(ONLY) != 1:
+                raise SystemExit("APPLE_BUNDLE_ID is for one app. Choose it with --app.")
+            identifier = chosen
+        elif not covers(identifier) and allowed.endswith(".*"):
+            identifier = allowed[:-1] + name
+        if not covers(identifier):
+            raise SystemExit(f"The provisioning profile does not cover {identifier}")
+        permissions = {"application-identifier": prefix + "." + identifier,
+                       "com.apple.developer.team-identifier": mobile["TeamIdentifier"][0],
+                       "get-task-allow": bool(grants.get("get-task-allow"))}
+        groups = grants.get("com.apple.security.application-groups", [])
+        if groups:
+            permissions["com.apple.security.application-groups"] = groups[:1]
+        return identifier, permissions
+    return profile, identity, of
+
+
+def framework(catalog, aliases, identity):
+    """The host, with all that is the same for every app"""
     mac = not RUST
-    executable = BUNDLE / "Contents/MacOS" if mac else BUNDLE
-    executable.mkdir(exist_ok=True, parents=True)
+    inside = FRAMEWORK / "Versions/A" if mac else FRAMEWORK
+    resources = inside / "Resources" if mac else inside
+    resources.mkdir(parents=True, exist_ok=True)
+    if mac:
+        for link, target in (("Versions/Current", "A"), ("BYOHost", "Versions/Current/BYOHost"),
+                             ("Resources", "Versions/Current/Resources")):
+            if not (FRAMEWORK / link).is_symlink():
+                (FRAMEWORK / link).symlink_to(target)
     palette = (ROOT/"system/compositor/src/style/palette.rs").read_text()
     theme = (ROOT/"system/compositor/src/style/theme.rs").read_text()
     def spacings(section):
@@ -226,36 +322,6 @@ def package():
     for source in ("apps","services","libs/kit"):
         for path in (ROOT/source).rglob("*.rs"):
             symbols.update(re.findall(r"sf:([a-zA-Z0-9.]+)",path.read_text()))
-    # Freedesktop icon names in the installed application descriptors.
-    aliases = dict(line.split() for line in (HERE / "icons.txt").read_text().splitlines() if line.strip())
-    catalog = {}
-    for name in APPS:
-        desktop = next((ROOT/"apps"/name).glob("*.desktop"),None)
-        if desktop:
-            data = dict(line.split("=",1) for line in desktop.read_text().split("\n[",1)[0].splitlines() if "=" in line)
-            catalog[name] = {k:data.get(k,"") for k in ("Name","StartupWMClass","Categories","Comment","MimeType")}
-            catalog[name]["Symbol"] = aliases.get(data.get("Icon"),"app")
-    profile = os.environ.get("APPLE_PROFILE") if SDK == "iphoneos" else None
-    identifier = "org.byo.Native"
-    sign_options = []
-    if profile:
-        if not os.environ.get("APPLE_IDENTITY"):
-            raise SystemExit("An iOS signing identity is required with APPLE_PROFILE")
-        mobile = plistlib.loads(subprocess.check_output(["security","cms","-D","-i",profile]))
-        grants = mobile["Entitlements"]
-        prefix, allowed = grants["application-identifier"].split(".",1)
-        identifier = os.environ.get("APPLE_BUNDLE_ID",identifier if allowed.endswith("*") else allowed)
-        if not (identifier == allowed or allowed.endswith("*") and identifier.startswith(allowed[:-1])):
-            raise SystemExit("The provisioning profile does not cover APPLE_BUNDLE_ID")
-        permissions = {"application-identifier":prefix+"."+identifier,
-                       "com.apple.developer.team-identifier":mobile["TeamIdentifier"][0],
-                       "get-task-allow":bool(grants.get("get-task-allow"))}
-        entitlements = WORK / "Entitlements.plist"
-        entitlements.write_bytes(plistlib.dumps(permissions))
-        sign_options = ["--entitlements",entitlements]
-        shutil.copyfile(profile,BUNDLE / "embedded.mobileprovision")
-    elif SDK == "iphoneos":
-        (BUNDLE / "embedded.mobileprovision").unlink(missing_ok=True)
     handlers = {}
     for line in (ROOT/"services/apps/src/mimeapps.list").read_text().splitlines():
         if "=" in line and not line.startswith("#"):
@@ -263,8 +329,7 @@ def package():
             name = descriptor.removeprefix("byo-").removesuffix(".desktop")
             if name in catalog:
                 handlers[mime] = name
-    # Only claim formats advertised by a controller. Alternate rank keeps
-    # the user's preferred handler in charge of double-clicks.
+    # Only claim formats advertised by a controller.
     mimes = sorted({mime for entry in catalog.values() for mime in entry["MimeType"].split(";")
                     if mime and not mime.startswith(("x-scheme-handler/", "inode/"))})
     resolver = WORK / "document-extensions"
@@ -275,21 +340,22 @@ def package():
     document_types = registry["mime"]
     if "public.plain-text" not in document_types:
         raise SystemExit("The Apple type registry has no plain-text handler")
-    info = dict(PortableMIMETypes=registry["portable"], DocumentExtensions=registry["extensions"], DocumentMIMETypes=document_types, CFBundleDocumentTypes=[dict(
-                CFBundleTypeName="BYO Documents", CFBundleTypeRole="Viewer",
-                LSHandlerRank="Alternate", LSItemContentTypes=sorted(document_types))],
-                Paddings=padding, PhonePaddings=phone_padding, DefaultHandlers=handlers, Applications=catalog,IconAliases=aliases,Palette=colors, Symbols=sorted(symbols), CFBundleIdentifier=identifier, CFBundleName="BYO",
-                CFBundleExecutable="BYO", CFBundlePackageType="APPL",
-                CFBundleVersion="1", CFBundleShortVersionString="1.0",
-                Controllers={**APPS, **{name:"" for name in ("trails","tally","gallery","filepad")}}, NSCameraUsageDescription="Take pictures and record video.",
-                NSMicrophoneUsageDescription="Record sound and video.",
-                NSPhotoLibraryUsageDescription="Open photos and videos.")
-    # Ship the same faces and licenses used by the fonts provider. Never
-    # depend on the compile-time checkout path on a device.
-    assets = (BUNDLE / "Contents/Resources" if mac else BUNDLE) / "Assets"
+    # An empty name is a controller inside of the host: always on iOS, and on
+    # a Mac those that are embedded or need its AVFoundation session.
+    controllers = {**APPS, **{name: "" for name in EXAMPLES}}
+    for name in ("calculator", "character-map", "camera"):
+        controllers[name] = ""
+    info = dict(PortableMIMETypes=registry["portable"], DocumentExtensions=registry["extensions"],
+                DocumentMIMETypes=document_types, Paddings=padding, PhonePaddings=phone_padding,
+                DefaultHandlers=handlers, Applications=catalog, IconAliases=aliases, Palette=colors,
+                Symbols=sorted(symbols), Controllers=controllers,
+                CFBundleIdentifier="org.byo.Host", CFBundleName="BYOHost", CFBundleExecutable="BYOHost",
+                CFBundlePackageType="FMWK", CFBundleVersion="1", CFBundleShortVersionString="1.0")
+    if RUST:
+        info.update(MinimumOSVersion="17.0", CFBundleSupportedPlatforms=[PLATFORM])
     # Installed builds use the same data-directory lookup as Linux. The
     # source checkout is unavailable to a sandboxed phone or a copied app.
-    guides = assets.parent / "Share/byo-os/help"
+    guides = resources / "Share/byo-os/help"
     guides.mkdir(parents=True, exist_ok=True)
     topics = {p.stem: p for p in (ROOT / "apps/help/pages").glob("*.md")}
     for page in (ROOT / "apps").glob("*/HELP.md"):
@@ -301,46 +367,182 @@ def package():
     for stale in guides.glob("*.md"):
         if stale.stem not in topics:
             stale.unlink()
+    # Ship the same faces and licenses used by the fonts provider. Never
+    # depend on the compile-time checkout path on a device.
     source = ROOT / "assets/fonts"
-    faces = []
+    faces = 0
     for item in sorted(source.rglob("*")):
         if not item.is_file() or item.suffix.lower() not in (".ttf", ".otf", ".ttc", ".txt"):
             continue
-        dest = assets / "fonts" / item.relative_to(source)
+        dest = resources / "Assets/fonts" / item.relative_to(source)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(item, dest)
-        if item.suffix.lower() != ".txt":
-            faces.append(str(dest.relative_to(BUNDLE)))
+        faces += item.suffix.lower() != ".txt"
     if not faces:
         raise SystemExit("Missing BYO fonts in assets/fonts")
-    if mac:
-        info.update(ATSApplicationFontsPath="Assets/fonts")
-    else:
-        info.update(UIAppFonts=faces)
-    if mac:
-        info.update(LSMinimumSystemVersion="14.0", NSPrincipalClass="NSApplication")
-        for binary in list(APPS.values()) + ["byo-"+n for n in PROVIDERS]:
-            shutil.copy2(TARGET / "debug" / binary, executable / binary)
-    else:
-        info.update(MinimumOSVersion="17.0", UIApplicationSupportsIndirectInputEvents=True, UIDeviceFamily=[1,2], UILaunchScreen={},
-                    LSSupportsOpeningDocumentsInPlace=True,
-                    UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=True),
-                    UISupportedInterfaceOrientations=["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"],
-                    **{"UISupportedInterfaceOrientations~ipad":["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]},
-                    CFBundleSupportedPlatforms=["iPhoneOS" if SDK=="iphoneos" else "iPhoneSimulator"])
-    ((BUNDLE / "Contents" if mac else BUNDLE) / "Info.plist").write_bytes(plistlib.dumps(info))
+    (resources / "Info.plist").write_bytes(plistlib.dumps(info))
     sdkpath = subprocess.check_output(["xcrun","--sdk",SDK,"--show-sdk-path"],text=True).strip()
     subprocess.check_call(["xcrun","--sdk",SDK,"swiftc","-sdk",sdkpath,"-target",SWIFT,"-swift-version","5",
         "-whole-module-optimization", "-num-threads", str(min(4, os.cpu_count() or 1)),
+        "-emit-library", "-module-name", "BYOHost",
         "-import-objc-header", HERE / "Apple.h", "-parse-as-library", *sorted(HERE.glob("*.swift")),
-        TARGET / RUST / "debug/libbyo_apple.a","-o",executable/"BYO","-Xlinker","-dead_strip",
+        TARGET / RUST / "debug/libbyo_apple.a","-o",inside/"BYOHost","-Xlinker","-dead_strip",
+        "-Xlinker","-install_name","-Xlinker",
+        "@rpath/BYOHost.framework/" + ("Versions/A/BYOHost" if mac else "BYOHost"),
+        "-Xlinker","-exported_symbol","-Xlinker","_byo_main",
         "-framework","Security","-framework","CoreFoundation","-framework","SystemConfiguration","-lc++",
         "-lz","-liconv","-lresolv"])
+    if SDK != "iphoneos" or identity != "-":
+        subprocess.check_call(["codesign", "--force", "--sign", identity, FRAMEWORK])
+    main = WORK / "main.c"
+    write(main, "void byo_main(void);\nint main(void) { byo_main(); return 0; }\n")
+    # A simulator takes entitlements from this section, not from the signature.
+    shared = []
+    if SDK == "iphonesimulator":
+        (WORK / "Shared.plist").write_bytes(plistlib.dumps({"com.apple.security.application-groups": [GROUP]}))
+        shared = [f"-Wl,-sectcreate,__TEXT,__entitlements,{WORK / 'Shared.plist'}"]
+    subprocess.check_call(["xcrun", "--sdk", SDK, "clang", "-isysroot", sdkpath, "-target", SWIFT, main,
+        "-F", WORK, "-framework", "BYOHost", "-o", WORK / "main",
+        "-Wl,-rpath," + ("@executable_path/../Frameworks" if mac else "@executable_path/Frameworks"), *shared])
+    return document_types
+
+
+# Apps on iOS only see the same calendars, contacts and so on in a common folder.
+GROUP = "group.org.byo"
+PLATFORM = "iPhoneOS" if SDK == "iphoneos" else "iPhoneSimulator"
+
+
+def providers(name):
+    """The services whose objects an app mentions in its source"""
+    body = "".join(p.read_text() for p in (ROOT / "apps" / name / "src").rglob("*.rs"))
+    return ["settings", *(domain for domain, kinds in KINDS.items()
+                          if any(f'"{kind}"' in body for kind in kinds))]
+
+
+def bundle(name, entry, document_types, sign):
+    mac = not RUST
+    profile, identity, permit = sign
+    title = entry["Name"]
+    path = BUNDLES / (title + ".app")
+    if path.exists():
+        shutil.rmtree(path)
+    contents = path / "Contents" if mac else path
+    executable = contents / "MacOS" if mac else path
+    resources = contents / "Resources" if mac else path
+    executable.mkdir(parents=True)
+    resources.mkdir(exist_ok=True)
+    clone(FRAMEWORK, contents / "Frameworks/BYOHost.framework")
+    shutil.copy2(WORK / "main", executable / title)
+    declared = [m for m in entry["MimeType"].split(";") if m]
+    identifier, permissions = permit(entry["StartupWMClass"], name)
+    own = sorted(uti for uti, mimes in document_types.items() if set(mimes) & set(declared))
+    # The scheme of an app itself is how the others open it on iOS.
+    schemes = [identifier.lower()] if RUST else []
+    schemes += [m.removeprefix("x-scheme-handler/") for m in declared if m.startswith("x-scheme-handler/")
+                and m.removeprefix("x-scheme-handler/") not in ("http", "https", "about")]
+    info = dict(BYOApplication=name, CFBundleIdentifier=identifier, CFBundleName=title,
+                CFBundleDisplayName=title, CFBundleExecutable=title, CFBundlePackageType="APPL",
+                CFBundleVersion="1", CFBundleShortVersionString="1.0", **devices(name))
+    if name in APPS:
+        info["BYOServices"] = [p for p in providers(name) if p != "settings"]
+    if own:
+        # Alternate rank keeps the user's preferred handler in charge of double-clicks.
+        info["CFBundleDocumentTypes"] = [dict(CFBundleTypeName=title + " Document", CFBundleTypeRole="Viewer",
+                                              LSHandlerRank="Alternate", LSItemContentTypes=own)]
+    if schemes:
+        info["CFBundleURLTypes"] = [dict(CFBundleURLName=identifier, CFBundleURLSchemes=schemes)]
+    if mac:
+        info.update(LSMinimumSystemVersion="14.0", NSPrincipalClass="NSApplication",
+                    LSApplicationCategoryType=category(entry["Categories"]))
+        programs = ["byo-" + p for p in providers(name)] if name in APPS else ["byo-settings"]
+        if name in APPS and name not in ("calculator", "character-map", "camera", "browser"):
+            programs.append(APPS[name])
+        for program in programs:
+            clone(TARGET / "debug" / program, executable / program)
+    else:
+        info.update(MinimumOSVersion="17.0", UIApplicationSupportsIndirectInputEvents=True, UIDeviceFamily=[1,2],
+                    UILaunchScreen={}, UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=False),
+                    UISupportedInterfaceOrientations=["UIInterfaceOrientationPortrait","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"],
+                    **{"UISupportedInterfaceOrientations~ipad":["UIInterfaceOrientationPortrait","UIInterfaceOrientationPortraitUpsideDown","UIInterfaceOrientationLandscapeLeft","UIInterfaceOrientationLandscapeRight"]},
+                    CFBundleSupportedPlatforms=[PLATFORM])
+        if own:
+            info["LSSupportsOpeningDocumentsInPlace"] = True
+    picture = WORK / "icons" / (name + (".icns" if mac else ".png"))
+    if picture.exists():
+        clone(picture, resources / picture.name)
+        info["CFBundleIconFile"] = picture.name
+        if not mac:
+            info["CFBundleIcons"] = dict(CFBundlePrimaryIcon=dict(CFBundleIconFiles=[picture.name]))
+    if permissions and (groups := permissions.get("com.apple.security.application-groups")):
+        info["BYOGroup"] = groups[0]
+    elif SDK == "iphonesimulator":
+        info["BYOGroup"] = GROUP
+    options = []
+    if permissions:
+        entitlements = WORK / "Entitlements.plist"
+        entitlements.write_bytes(plistlib.dumps(permissions))
+        options = ["--entitlements", entitlements]
+        shutil.copyfile(profile, path / "embedded.mobileprovision")
+    (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     if SDK != "iphoneos" or profile:
-        identity = os.environ["APPLE_IDENTITY"] if profile else "-"
-        subprocess.check_call(["codesign","--force","--sign",identity,*sign_options,BUNDLE])
-        subprocess.check_call(["codesign","--verify",BUNDLE])
-    print(BUNDLE)
+        subprocess.check_call(["codesign", "--force", "--sign", identity, *options, path],
+                              stderr=subprocess.DEVNULL)
+        subprocess.check_call(["codesign", "--verify", "--strict", path])
+    return title
+
+
+def devices(name):
+    """Why an app wants the camera and the microphone, if anything in it can use them"""
+    folder = ROOT / "apps" / name
+    needs = (folder / "Cargo.toml").read_text() if (folder / "Cargo.toml").exists() else ""
+    source = "".join(p.read_text() for p in folder.glob("src/**/*.rs"))
+    web = name in ("browser", "web-app")
+    reasons = {}
+    if web or "byo-cameras" in needs or "code-scanner" in source:
+        reasons["NSCameraUsageDescription"] = "Take pictures and record video."
+    if web or "byo-capture" in needs:
+        reasons["NSMicrophoneUsageDescription"] = "Record sound and video."
+    return reasons
+
+
+def category(names):
+    known = dict(Game="games", Development="developer-tools", Graphics="graphics-design", Music="music",
+                 Audio="music", Video="video", AudioVideo="entertainment", Education="education",
+                 Finance="finance", News="news", Network="social-networking", Office="productivity")
+    found = next((known[c] for c in names.split(";") if c in known), "utilities")
+    return "public.app-category." + found
+
+
+def icons(catalog):
+    """Pictures of Nudge if they were fetched, or else a tile with the first letter"""
+    folder = WORK / "icons"
+    folder.mkdir(exist_ok=True)
+    jobs = []
+    for name, entry in catalog.items():
+        found = sorted((ROOT / "assets/nudge/icons/Nudge").glob(f"512x512/apps/{entry['Icon']}.png"))
+        accent = entry["Accent"] or "#64748b"
+        jobs += [name, entry["Name"], accent, str(found[0]) if found else ""]
+    subprocess.run(["xcrun", "swift", HERE / "tools/AppIcons.swift", folder, "mac" if not RUST else "ios"],
+                   input="\n".join(jobs).encode(), check=True)
+
+
+def package():
+    catalog, aliases = descriptors()
+    for name in EXAMPLES:
+        catalog[name] = dict(Name=name.capitalize(), StartupWMClass="org.byo.examples." + name.capitalize(),
+                             Categories="", Comment="", MimeType="", Symbol="app", Icon="", Accent="")
+    if unknown := set(ONLY) - set(catalog):
+        raise SystemExit("There is no app " + ", ".join(sorted(unknown)))
+    sign = signing()
+    documents = framework(catalog, aliases, sign[1])
+    icons(catalog)
+    titles = [bundle(name, entry, documents, sign) for name, entry in sorted(catalog.items())
+              if not ONLY or name in ONLY]
+    if not ONLY:
+        for path in BUNDLES.glob("*.app"):
+            if path.stem not in titles:
+                shutil.rmtree(path)
+    print(f"{len(titles)} apps in {BUNDLES}")
 
 if __name__ == "__main__" and "--bridge" not in sys.argv:
     package()

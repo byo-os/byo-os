@@ -81,373 +81,85 @@
 
   // Run inside the real SwiftUI scene lifecycle. Do not inspect other apps.
   extension Library {
-    func checkExternalDocument() async {
-      if environment["BYO_PROSE_TEST"] == "1" {
-        if let issue = await checkLinks() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Help links")
-        exit(0)
+    /// The bundle was opened with a document by Launch Services.
+    func checkExternalDocument() async -> String? {
+      func field(_ test: (Node) -> Bool) -> Bool {
+        current.nodes.values.contains { $0.kind == "text-field" && test($0) }
       }
-      if environment["BYO_FONT_TEST"] == "1" {
-        if let issue = await checkFontBook() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed font specimen")
-        exit(0)
-      }
-      if environment["BYO_PREVIEW_TEST"] == "1" {
-        if let issue = await checkDocumentPreview() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed document preview")
-        exit(0)
-      }
-      if environment["BYO_REACTION_TEST"] == "1" {
-        if let issue = await checkReaction() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed reaction panel")
-        exit(0)
-      }
-      if environment["BYO_DRAFT_TEST"] == "1" {
-        if let issue = await checkDraft() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Mail draft")
-        exit(0)
-      }
-      if environment["BYO_MAIL_TEST"] == "1" {
-        if let issue = await checkMail() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Mail sheet")
-        exit(0)
-      }
-      if environment["BYO_CHARACTER_TEST"] == "1" {
-        if let issue = await checkCharacters() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Character Map")
-        exit(0)
-      }
-      if environment["BYO_GRID_TEST"] == "1" {
-        if let issue = await checkGrid() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed grid selection and opening")
-        exit(0)
-      }
-      if environment["BYO_TASK_TEST"] == "1" {
-        if let issue = await checkTasks() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed background tasks")
-        exit(0)
-      }
-      if environment["BYO_NOTICE_TEST"] == "1" {
-        if let issue = await checkNotices() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed notifications")
-        exit(0)
-      }
-      if environment["BYO_DEVICE_TEST"] == "1" {
-        if let issue = await checkDevices() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed device data")
-        exit(0)
-      }
-      if environment["BYO_AUDIO_TEST"] == "1" {
-        if let issue = await checkAudioDevices() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed audio devices")
-        exit(0)
-      }
-      if environment["BYO_PIXEL_TEST"] == "1" {
-        if let issue = await checkPixels() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed pixel sampling")
-        exit(0)
-      }
-      if environment["BYO_NUMERIC_TEST"] == "1" {
-        if let issue = await checkNumbers() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed numeric controls")
-        exit(0)
-      }
-      if environment["BYO_ALERT_TEST"] == "1" {
-        if let issue = await checkAlerts() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed native alerts")
-        exit(0)
-      }
-      if environment["BYO_PDF_TEST"] == "1" {
-        if let issue = await checkPDFMarks() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed PDF annotations")
-        exit(0)
-      }
-      if environment["BYO_CROP_TEST"] == "1" {
-        if let issue = await checkCrop() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed image cropping")
-        exit(0)
-      }
-      if environment["BYO_PRINT_TEST"] == "1" {
-        if let issue = await checkPrint() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Print preview")
-        exit(0)
-      }
-      if environment["BYO_WRAP_TEST"] == "1" {
-        if let issue = await checkWrap() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Editor wrapping")
-        exit(0)
-      }
-      if environment["BYO_FIELD_TEST"] == "1" {
-        if let issue = await checkFields() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Multiline fields")
-        exit(0)
-      }
-      if environment["BYO_BROWSER_TEST"] == "1" {
-        if let issue = await checkBrowser() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Browser sessions")
-        exit(0)
-      }
-      if environment["BYO_CLIP_TEST"] == "1" {
-        if let issue = await checkClipboard() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Clipboard History")
-        exit(0)
-      }
-      if environment["BYO_PAINT_TEST"] == "1" {
-        if let issue = await checkPaint() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Paint pencil, undo, redo and PNG export")
-        exit(0)
-      }
-      if environment["BYO_INDEX_TEST"] == "1" {
-        if let issue = await checkLetters() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed section index and keyboard selection")
-        exit(0)
-      }
-      if let phase = environment["BYO_READER_PHASE"] {
-        if let issue = await checkReader(phase) {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Reader", phase)
-        exit(0)
-      }
-      if let phase = environment["BYO_REMINDER_PHASE"] {
-        if let issue = await checkReminders(phase) {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed reminders", phase)
-        exit(0)
-      }
-      if let phase = environment["BYO_SETTINGS_PHASE"] {
-        if let issue = await checkPreferences(phase) {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed settings", phase)
-        exit(0)
-      }
-      if environment["BYO_TABLE_TEST"] == "1" {
-        if let issue = await checkTable() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed native table sizing and sorting")
-        exit(0)
-      }
-      if environment["BYO_TERMINAL_TEST"] == "1" {
-        if let issue = await checkTerminalKeys() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed Terminal composition, keys, multiple file URLs and plain text drops")
-        exit(0)
-      }
-      if environment["BYO_POINTER_TEST"] == "1" {
-        if let issue = await checkPointer() {
-          print("Failed", issue)
-          exit(1)
-        }
-        print("Passed pointer flag, reveal, cancellation and restart")
-        exit(0)
-      }
-      for _ in 0..<100 {
-        if let editor = controller(named: "editor"), editor.desktopWindow?.isVisible == true,
-          editor.nodes.values.contains(where: {
-            $0.kind == "text-field" && $0["value"] == "Orchard 🍐"
-          })
-        {
-          guard
-            let menu = editor.nodes.values.first(where: {
-              $0.kind == "menu-item" && $0.id.hasSuffix("-fonts-m")
-            })
-          else {
-            print("Missing Fonts menu item")
-            exit(1)
-          }
-          editor.control(menu, 0)
-          let manager = NSFontManager.shared
-          for _ in 0..<80 {
-            if manager.target is FontPanel && manager.fontPanel(false)?.isVisible == true { break }
-            try? await Task.sleep(for: .milliseconds(50))
-          }
-          guard let panel = manager.fontPanel(false), panel.isVisible, manager.target is FontPanel,
-            let dialog = editor.nodes.values.first(where: { $0.kind == "font-dialog" }),
-            editor.modal == nil
-          else {
-            print("Missing nonmodal font panel")
-            exit(1)
-          }
-          var choice = FontChoice(dialog)
-          choice.family = "Georgia"
-          choice.size = 18
-          choice.send(to: dialog, via: editor)
-          for _ in 0..<80 {
-            if editor.nodes.values.contains(where: {
-              $0.kind == "text-field" && $0["font-family"].contains("Georgia")
-                && $0["text-class"].contains("18px")
-            }) {
-              break
-            }
-            try? await Task.sleep(for: .milliseconds(50))
-          }
-          guard
-            editor.nodes.values.contains(where: {
-              $0.kind == "text-field" && $0["font-family"].contains("Georgia")
-                && $0["text-class"].contains("18px")
-            })
-          else {
-            print("Font change missing")
-            exit(1)
-          }
-          panel.performClose(nil)
-          for _ in 0..<80 {
-            if editor.nodes[dialog.id] == nil { break }
-            try? await Task.sleep(for: .milliseconds(50))
-          }
-          guard editor.nodes[dialog.id] == nil, !(manager.target is FontPanel) else {
-            print("Font panel not released")
-            exit(1)
-          }
-          print("Passed AppKit font panel, document size change and close")
-          if let issue = await checkContacts() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print(
-            "Passed Contacts import, controller termination, draft recovery, save and vCard export")
-          if environment["BYO_CONTACT_TEST"] == "1" { exit(0) }
-          if let issue = await checkFiles() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print(
-            "Passed Explorer navigation, rename, search, refresh, transfers, clipboard formats and history"
-          )
-          fflush(stdout)
-          if environment["BYO_FILE_TEST"] == "1" { exit(0) }
-          if let issue = await checkPopups() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print("Passed Notes menu, formatting and dismissal")
-          if let issue = await checkCalendar() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print("Passed calendar create, edit, reload, search and reopen")
-          fflush(stdout)
-          if let issue = await checkPointer() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print("Passed pointer flag, reveal, cancellation and restart")
-          if let issue = await checkTerminalKeys() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print("Passed Terminal composition, keys, multiple file URLs and plain text drops")
-          if let issue = await checkTable() {
-            print("Failed", issue)
-            exit(1)
-          }
-          print("Passed native table sizing and sorting")
-          print("Passed Launch Services document delivery")
-          exit(0)
-        }
+      for _ in 0..<100 where !field({ $0["value"] == "Orchard 🍐" }) {
         try? await Task.sleep(for: .milliseconds(100))
       }
-      print("Failed Launch Services document delivery", current.name, current.issue)
-      exit(1)
+      let editor = current
+      guard editor.name == "editor", field({ $0["value"] == "Orchard 🍐" }) else {
+        return "Launch Services document delivery " + editor.name + " " + editor.issue
+      }
+      guard
+        let menu = editor.nodes.values.first(where: {
+          $0.kind == "menu-item" && $0.id.hasSuffix("-fonts-m")
+        })
+      else {
+        return "Missing Fonts menu item"
+      }
+      editor.control(menu, 0)
+      let manager = NSFontManager.shared
+      for _ in 0..<80 {
+        if manager.target is FontPanel && manager.fontPanel(false)?.isVisible == true { break }
+        try? await Task.sleep(for: .milliseconds(50))
+      }
+      guard let panel = manager.fontPanel(false), panel.isVisible, manager.target is FontPanel,
+        let dialog = editor.nodes.values.first(where: { $0.kind == "font-dialog" }),
+        editor.modal == nil
+      else {
+        return "Missing nonmodal font panel"
+      }
+      var choice = FontChoice(dialog)
+      choice.family = "Georgia"
+      choice.size = 18
+      choice.send(to: dialog, via: editor)
+      for _ in 0..<80 {
+        if editor.nodes.values.contains(where: {
+          $0.kind == "text-field" && $0["font-family"].contains("Georgia")
+            && $0["text-class"].contains("18px")
+        }) {
+          break
+        }
+        try? await Task.sleep(for: .milliseconds(50))
+      }
+      guard
+        editor.nodes.values.contains(where: {
+          $0.kind == "text-field" && $0["font-family"].contains("Georgia")
+            && $0["text-class"].contains("18px")
+        })
+      else {
+        return "Font change missing"
+      }
+      panel.performClose(nil)
+      for _ in 0..<80 {
+        if editor.nodes[dialog.id] == nil { break }
+        try? await Task.sleep(for: .milliseconds(50))
+      }
+      guard editor.nodes[dialog.id] == nil, !(manager.target is FontPanel) else {
+        return "Font panel not released"
+      }
+      return nil
     }
 
-    func checkWindows() async {
-      func windows() -> [NSWindow] {
-        NSApp.windows.filter { $0.isVisible && $0.canBecomeMain && !($0 is NSPanel) }
+    private func wait(_ check: () -> Bool) async -> Bool {
+      for _ in 0..<80 {
+        if check() { return true }
+        try? await Task.sleep(for: .milliseconds(100))
       }
-      func expect(_ stage: String, _ check: () -> Bool) async {
-        for _ in 0..<80 {
-          if check() { return }
-          try? await Task.sleep(for: .milliseconds(100))
-        }
-        print(
-          "Failed at", stage, "visible", visible, "current", current.name,
-          "windows", windows().map { ($0.title, $0.isKeyWindow) })
-        exit(1)
-      }
-      await expect("launch") {
-        self.visible == ["calculator"] && windows().count == 1 && self.current.window != nil
+      return false
+    }
+    private var mainWindows: [NSWindow] {
+      NSApp.windows.filter { $0.isVisible && $0.canBecomeMain && !($0 is NSPanel) }
+    }
+
+    /// Calculator: a window of a fixed size, its keyboard, closing and reopening
+    func checkWindow() async -> String? {
+      open("calculator")
+      guard await wait({ mainWindows.count == 1 && current.window != nil }) else {
+        return "launch, windows: " + mainWindows.map(\.title).joined(separator: ", ")
       }
       // Native layout can report a second size before the first wire
       // reply. Both replies acknowledge layout. A later app request wins.
@@ -463,84 +175,42 @@
         let update = sized(width)
         sizing.receivedSize(update)
         guard (sizing.acknowledgedSizes["win"] != nil) == (width != 500) else {
-          print("Failed window configuration acknowledgment")
-          exit(1)
+          return "window configuration acknowledgment"
         }
         sizing.nodes["win"] = update
       }
       let original = current
-      let first = windows()[0]
+      let window = mainWindows[0]
       try? await Task.sleep(for: .milliseconds(450))
-      if let issue = await KeyboardChecks.calculator(original) {
-        print(issue)
-        exit(1)
-      }
-      print("Passed keyboard calculation, mode changes and focus routing")
-      open("character-map")
-      await expect("separate windows") {
-        self.visible.count == 2 && windows().count == 2 && self.current.name == "character-map"
-          && self.current.window != nil
-      }
-      let second = windows().first { $0 !== first }!
-      await expect("independent sizing") { second.contentMinSize != second.contentMaxSize }
-      try? await Task.sleep(for: .milliseconds(800))
-      if let path = environment["BYO_WINDOW_CAPTURES"] {
-        for (name, window) in [("calculator", first), ("character-map", second)] {
-          let url = URL(fileURLWithPath: path).appendingPathComponent("window-" + name + ".png")
-          do {
-            let bitmap = try windowImage(window)
-            guard let png = bitmap.representation(using: .png, properties: [:]) else {
-              throw CocoaError(.fileWriteUnknown)
-            }
-            try png.write(to: url, options: .atomic)
-          } catch {
-            print(error)
-            exit(1)
-          }
-        }
-      }
-      let otherSize = second.frame.size
+      if let issue = await KeyboardChecks.calculator(original) { return issue }
       for (mode, width, height) in [
         ("regular", 244, 391), ("scientific", 500, 300), ("programmer", 400, 540),
         ("regular", 244, 391),
       ] {
-        guard let control = original.nodes["mode"] else { exit(1) }
+        guard let control = original.nodes["mode"] else { return "missing modes" }
         original.control(control, 3, mode)
-        await expect("fixed dimensions for " + mode) {
-          first.contentMinSize == first.contentMaxSize
-            && first.contentLayoutRect.size == CGSize(width: width, height: height)
-            && second.frame.size == otherSize
-        }
-        print(mode, first.contentLayoutRect.size)
+        guard
+          await wait({
+            window.contentMinSize == window.contentMaxSize
+              && window.contentLayoutRect.size == CGSize(width: width, height: height)
+          })
+        else { return "fixed dimensions for " + mode + " \(window.contentLayoutRect.size)" }
       }
       open("calculator")
       try? await Task.sleep(for: .milliseconds(450))
-      await expect("reuse") {
-        windows().count == 2 && first.isVisible && second.isVisible && self.current === original
-      }
-      if NSApp.isActive {
-        await expect("key window") { first.isKeyWindow }
-        second.makeKeyAndOrderFront(nil)
-        await expect("focus") { self.current.name == "character-map" }
-        print("Passed key window focus")
-      } else {
-        print("Skipped key window focus because AppKit is inactive")
-      }
-      first.performClose(nil)
-      await expect("close") { !self.visible.contains("calculator") && windows().count == 1 }
+      guard mainWindows.count == 1, current === original else { return "second window" }
+      window.performClose(nil)
+      guard await wait({ !self.visible && mainWindows.isEmpty }) else { return "close" }
       open("calculator")
-      await expect("reopen") {
-        self.current === original && self.visible.count == 2 && windows().count == 2
-      }
-      open("")
-      await expect("launcher") { self.visible.contains("") && windows().count == 3 }
-      open("")
-      try? await Task.sleep(for: .milliseconds(450))
-      await expect("reuse launcher") { windows().count == 3 }
+      guard await wait({ self.visible && mainWindows.count == 1 && self.current === original })
+      else { return "reopen" }
+      return nil
+    }
+
+    /// Trails: the sidebar is that of the system
+    func checkSidebar() async -> String? {
       open("trails")
-      await expect("guide launch") {
-        self.current.name == "trails" && self.current.desktopWindow?.isVisible == true
-      }
+      guard await wait({ current.desktopWindow?.isVisible == true }) else { return "launch" }
       let guide = current
       func split(in view: NSView?) -> NSSplitView? {
         if let split = view as? NSSplitView, split.isVertical, split.arrangedSubviews.count == 2 {
@@ -557,22 +227,16 @@
         else { return -1 }
         return split.isSubviewCollapsed(first) ? 0 : first.frame.width
       }
-      await expect("native split") { sidebar() > 0 }
+      guard await wait({ sidebar() > 0 }) else { return "native split \(sidebar())" }
       try? await Task.sleep(for: .milliseconds(500))
-      await expect("initial sidebar width") { abs(sidebar() - 240) <= 1 }
-      print("Guide sidebar", sidebar())
-      guide.toggle("trails")
-      await expect("collapse sidebar") { sidebar() == 0 }
-      guide.toggle("trails")
-      await expect("restore sidebar") { abs(sidebar() - 240) <= 1 }
-      print("Passed native sidebar collapse and restoration")
-      if let failure = await checkColors() {
-        print("Failed at", failure)
-        exit(1)
+      guard await wait({ abs(sidebar() - 240) <= 1 }) else {
+        return "initial sidebar width \(sidebar())"
       }
-      print("Passed native AppKit color panel, change and close")
-      print("Passed independent windows, sizing, reuse, close, reopen and launcher")
-      exit(0)
+      guide.toggle("trails")
+      guard await wait({ sidebar() == 0 }) else { return "collapse sidebar \(sidebar())" }
+      guide.toggle("trails")
+      guard await wait({ abs(sidebar() - 240) <= 1 }) else { return "restore sidebar \(sidebar())" }
+      return nil
     }
   }
 #endif

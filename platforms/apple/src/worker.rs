@@ -18,13 +18,9 @@ fn settings_path(name: &str) -> Option<PathBuf> {
     };
     if std::env::var_os("TEST_HOME").is_some()
         || (std::env::var_os("XDG_DATA_HOME").is_none()
-            && [
-                "BYO_WINDOWS_TEST",
-                "BYO_DOCUMENT_TEST",
-                "BYO_SIMULATOR_TEST",
-            ]
-            .iter()
-            .any(|key| std::env::var_os(key).is_some()))
+            && ["BYO_CHECK"]
+                .iter()
+                .any(|key| std::env::var_os(key).is_some()))
     {
         return None;
     }
@@ -93,7 +89,7 @@ fn drive(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn apple_run(
     app: *const std::ffi::c_char,
-    saved: *const std::ffi::c_char,
+    locale: *const std::ffi::c_char,
     args: *const std::ffi::c_char,
     reader: i32,
     writer: i32,
@@ -104,7 +100,7 @@ pub unsafe extern "C" fn apple_run(
     let name = unsafe { std::ffi::CStr::from_ptr(app) }
         .to_str()
         .unwrap_or("");
-    let saved = unsafe { std::ffi::CStr::from_ptr(saved) }
+    let locale = unsafe { std::ffi::CStr::from_ptr(locale) }
         .to_str()
         .unwrap_or("");
     let raw = unsafe { std::ffi::CStr::from_ptr(args) }.to_bytes();
@@ -142,18 +138,13 @@ pub unsafe extern "C" fn apple_run(
         }
         match name {
             "calculator" => {
-                let mut fields = saved.splitn(3, '\n');
-                let style =
-                    byo_calculator::format::Style::of_place(fields.next().unwrap_or_default());
-                let draft = fields.next().unwrap_or_default();
-                let mut app = byo_calculator::app::Embedded::new(
-                    stored.unwrap_or_else(|| fields.next().unwrap_or_default().to_owned()),
+                let style = byo_calculator::format::Style::of_place(locale);
+                run!(byo_calculator::app::Embedded::new(
+                    stored.unwrap_or_default(),
                     style,
-                );
-                app.restore_draft(draft);
-                run!(app);
+                ));
             }
-            "character-map" => run!(characters::App::new(stored.as_deref().unwrap_or(saved))),
+            "character-map" => run!(characters::App::new(stored.as_deref().unwrap_or_default())),
             "tally" => run!(tally::Tally::default()),
             "trails" => run!(trails::App),
             "gallery" => run!(gallery::App::default()),

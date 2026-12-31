@@ -188,7 +188,7 @@ extension Host {
     }
     if kind == "launch", target.hasPrefix("apps:"), let launch {
       let key = String(target.dropFirst(5))
-      guard apps[key] != nil else {
+      guard apps[key] != nil, key == name || Installed.has(key) else {
         reply(["error": "Unknown application"])
         return
       }
@@ -248,7 +248,8 @@ extension Host {
       return
     }
     if target == "apps:opener", let raw = p["url"] as? String, let url = URL(string: raw),
-      ["https", "http", "mailto"].contains(url.scheme?.lowercased() ?? "")
+      let scheme = url.scheme?.lowercased(),
+      ["https", "http", "mailto"].contains(scheme) || Installed.schemes.contains(scheme)
     {
       #if os(macOS)
         reply(NSWorkspace.shared.open(url) ? [:] : ["error": "Cannot open URL"])

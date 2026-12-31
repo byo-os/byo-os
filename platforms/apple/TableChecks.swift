@@ -25,7 +25,10 @@
         manager.nodes.values.first { $0.kind == "list-view" && $0.has("columns") }
       }
       guard
-        await wait({ manager.nodes.values.contains { $0["content"] == "BYO/OS" } && list() != nil }
+        await wait({
+          manager.nodes.values.contains { $0["content"] == applicationTitle("task-manager") }
+            && list() != nil
+        }
         ),
         let first = list()
       else { return "task manager process grouping " + manager.issue }
@@ -146,7 +149,7 @@
           })
         else { return "restored widths " + (list()?["columns"] ?? "-") }
         try? await Task.sleep(for: .milliseconds(500))
-        if let path = environment["BYO_POINTER_CAPTURE"],
+        if let path = environment["BYO_CHECK_CAPTURE"],
           let view = manager.desktopWindow?.contentView,
           let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
         {

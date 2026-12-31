@@ -104,11 +104,7 @@ extension Node {
     }
     var body: some Commands {
       #if os(macOS)
-        CommandGroup(replacing: .newItem) {
-          section("file")
-          Button("Applications") { library.open("") }.keyboardShortcut(
-            "n", modifiers: host?.launcherModifiers ?? [.command, .shift])
-        }
+        CommandGroup(replacing: .newItem) { section("file") }
       #else
         CommandGroup(after: .newItem) { section("file") }
       #endif
@@ -124,13 +120,6 @@ extension Node {
       CommandGroup(after: .toolbar) { section("view") }
       CommandGroup(after: .windowArrangement) { section("window") }
       CommandGroup(before: .help) { section("help") }
-      #if os(macOS)
-        CommandMenu("Applications") {
-          ForEach(applicationsByTitle, id: \.self) { name in
-            Button(applicationTitle(name)) { library.open(name) }
-          }
-        }
-      #endif
       if let host, host.browser == nil, let menu = host.menu {
         AppMenuHeadings(host: host, menu: menu)
       }
@@ -170,54 +159,34 @@ extension Node {
 #endif
 #if os(macOS) && !SNAPSHOT
   struct DesktopScene: View {
-    @Binding var key: String
     @EnvironmentObject var library: Library
     @Environment(\.openWindow) var openWindow
-    @State private var session: Host?
     var body: some View {
-      ZStack {
-        if let session = library.controller(named: key) ?? session {
-          DesktopContent(host: session).id(ObjectIdentifier(session))
-        } else {
-          ProgressView()
-        }
-      }
-      .onAppear {
-        signal(SIGPIPE, SIG_IGN)
-        library.showWindow = { [openWindow] id in openWindow(id: "session", value: id) }
-        if !library.launched {
-          library.launched = true
-          if ProcessInfo.processInfo.environment["BYO_WINDOWS_TEST"] == "1" {
-            Task { await library.checkWindows() }
+      DesktopContent(host: library.current).id(ObjectIdentifier(library.current))
+        .onAppear {
+          library.showWindow = { [openWindow] in
+            openWindow(id: "session", value: application ?? "")
           }
-          NSApp.setActivationPolicy(.regular)
-          NSApp.activate(ignoringOtherApps: true)
-          let args = CommandLine.arguments.dropFirst()
-          if let app = args.first, apps[app] != nil, key == app {
-            let arguments = Array(args.dropFirst().prefix { $0 != "-ApplePersistenceIgnoreState" })
-            library.open(app, arguments: arguments, present: false)
-            key = app == "web-app" && !arguments.isEmpty ? app + ":" + arguments[0] : app
+          if !library.launched, let application {
+            library.launched = true
+            if requestedCheck != nil { Task { await library.runCheck() } }
+            // A document or an address that this was opened with comes right after.
+            Task { @MainActor in
+              let given = CommandLine.arguments.dropFirst().prefix { !$0.hasPrefix("-Apple") }
+              if library.current.name.isEmpty, Library.opensApp {
+                library.open(application, arguments: Array(given))
+              }
+            }
           }
+          library.visibility(true)
         }
-        let attached = library.attach(key)
-        session = key.isEmpty ? attached : nil
-        library.visibility(key, shown: true)
-      }
-      .onOpenURL { url in
-        library.showWindow = { [openWindow] id in openWindow(id: "session", value: id) }
-        library.receiveDocument(url)
-        if ProcessInfo.processInfo.environment["BYO_DOCUMENT_TEST"] == "1" {
-          Task { await library.checkExternalDocument() }
-        }
-      }
-      .onDisappear { library.visibility(key, shown: false) }
+        .onOpenURL { library.receive($0) }
+        .onDisappear { library.visibility(false) }
     }
   }
 
   private struct DesktopContent: View {
     @ObservedObject var host: Host
-    @EnvironmentObject var library: Library
-    @Environment(\.controlActiveState) var activity
     var body: some View {
       let fixed = host.window?.has("fixed") == true
       Shell().environmentObject(host).focusedSceneObject(host)
@@ -244,9 +213,6 @@ extension Node {
           if let window = note.object as? NSWindow, window === host.desktopWindow {
             host.fullScreen = false
           }
-        }
-        .onChange(of: activity, initial: true) { _, state in
-          if state == .key { library.focus(host) }
         }
     }
   }

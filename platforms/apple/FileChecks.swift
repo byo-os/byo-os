@@ -84,7 +84,7 @@
         guard await wait({ files.entries.count == 6 }) else { return "Explorer hidden reset" }
         try await Task.sleep(for: .milliseconds(850))
         #if os(macOS)
-          if let path = environment["BYO_POINTER_CAPTURE"],
+          if let path = environment["BYO_CHECK_CAPTURE"],
             let view = host.desktopWindow?.contentView,
             let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
           {

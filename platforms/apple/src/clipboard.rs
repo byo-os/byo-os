@@ -57,7 +57,7 @@ impl Clipboard {
         if app.is_empty()
             || !app
                 .bytes()
-                .all(|c| c.is_ascii_alphanumeric() || b"-_.".contains(&c))
+                .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
             || matches!(app, "keyring" | "passwords" | "clipboard-history")
             || mime::is_secret(&types)
         {

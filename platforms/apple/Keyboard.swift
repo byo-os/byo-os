@@ -127,18 +127,6 @@ struct AppleKey {
 }
 
 extension Host {
-  var launcherModifiers: EventModifiers {
-    func matches(_ item: Node) -> Bool {
-      if let shortcut = item.shortcut, shortcut.key == "n",
-        shortcut.modifiers == [.command, .shift]
-      {
-        return true
-      }
-      return children(item).contains(where: matches)
-    }
-    return menu.map(matches) == true ? [.command, .shift, .option] : [.command, .shift]
-  }
-
   // Search in protocol order. Detached windows and inactive tabs can keep
   // their autofocus flags while another document is in front.
   func keyTarget(_ event: String) -> Node? {

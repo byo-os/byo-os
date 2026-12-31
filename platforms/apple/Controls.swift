@@ -478,7 +478,7 @@ struct MenuHeadings {
   init(_ items: [Node]) {
     for item in items where item.menuSection == "actions" {
       if standalone.count < 6, !item.children.isEmpty, !item.title.isEmpty,
-        !["Actions", "Applications"].contains(item.title),
+        item.title != "Actions",
         !standalone.contains(where: { $0.title == item.title })
       {
         standalone.append(item)

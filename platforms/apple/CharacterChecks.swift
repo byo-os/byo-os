@@ -3,44 +3,13 @@
 
   @MainActor extension Library {
     func checkCharacters() async -> String? {
-      guard environment["BYO_CHARACTER_TEST"] == "1" else { return "isolated clipboard required" }
+      guard environment["BYO_CHECK"] == "characters" else { return "isolated clipboard required" }
       func wait(_ ready: () -> Bool) async -> Bool {
         for _ in 0..<160 {
           if ready() { return true }
           try? await Task.sleep(for: .milliseconds(65))
         }
         return false
-      }
-      if let phase = environment["BYO_CHARACTER_PHASE"], !phase.isEmpty {
-        guard environment["XDG_DATA_HOME"] != nil else { return "missing test profile" }
-        open("calculator")
-        let calculator = current
-        guard await wait({ calculator.nodes["key-6"] != nil }) else { return "calculator startup" }
-        if phase == "write" {
-          for key in ["clear", "6", "multiply", "7", "equals"] {
-            guard let button = calculator.nodes["key-" + key] else { return "missing key " + key }
-            calculator.control(button, 0)
-          }
-          guard await wait({ calculator.nodes["result"]?["content"] == "42" }) else {
-            return "calculator result"
-          }
-        } else {
-          guard let history = calculator.nodes["do-tape"] else {
-            return "calculator history action"
-          }
-          calculator.control(history, 0)
-          guard
-            await wait({
-              calculator.nodes.values.contains {
-                $0.id.hasPrefix("item-") && $0.id.hasSuffix("-r") && $0["content"] == "42"
-              }
-            }), let tape = calculator.nodes["tape"]
-          else { return "missing saved calculation" }
-          calculator.event(tape, "open", ["index": "0"])
-          guard await wait({ calculator.nodes["result"]?["content"] == "42" }) else {
-            return "restored result"
-          }
-        }
       }
       open("character-map")
       let app = current
@@ -76,7 +45,7 @@
         return "character selection " + app.issue + String(describing: app.nodes["chars"]?.props)
       }
       guard let star = app.nodes["do-favor"] else { return "favorite action" }
-      if environment["BYO_CHARACTER_PHASE"] != "read" {
+      if environment["BYO_CHECK_PHASE"] != "read" {
         guard star.symbol == "star" else { return "unexpected initial favorite" }
         app.control(star, 0)
       }
@@ -90,7 +59,7 @@
       try? await Task.sleep(for: .milliseconds(800))
       do {
         #if os(macOS)
-          if let path = environment["BYO_CROP_CAPTURE"], !path.isEmpty,
+          if let path = environment["BYO_CHECK_CAPTURE"], !path.isEmpty,
             let window = app.desktopWindow,
             let data = try await composedImage(window).representation(using: .png, properties: [:])
           {
@@ -100,13 +69,54 @@
           guard editor(sceneWindow)?.text == "U+2192" else { return "search lost after selection" }
           if environment["BYO_CAPTURE_PREVIEW"] == "1" {
             let signal = FileManager.default.temporaryDirectory.appendingPathComponent(
-              "byo-smoke.txt")
+              "byo-check.txt")
             try "preview".write(to: signal, atomically: true, encoding: .utf8)
             guard await wait({ FileManager.default.fileExists(atPath: signal.path + ".captured") })
             else { return "character capture" }
           }
         #endif
       } catch { return "character capture failed" }
+      return nil
+    }
+
+    /// A calculation is still there after another start.
+    func checkCalculations() async -> String? {
+      func wait(_ ready: () -> Bool) async -> Bool {
+        for _ in 0..<160 {
+          if ready() { return true }
+          try? await Task.sleep(for: .milliseconds(65))
+        }
+        return false
+      }
+      guard environment["XDG_DATA_HOME"] != nil else { return "missing test profile" }
+      open("calculator")
+      let calculator = current
+      guard await wait({ calculator.nodes["key-6"] != nil }) else { return "calculator startup" }
+      if environment["BYO_CHECK_PHASE"] == "write" {
+        for key in ["clear", "6", "multiply", "7", "equals"] {
+          guard let button = calculator.nodes["key-" + key] else { return "missing key " + key }
+          calculator.control(button, 0)
+        }
+        guard await wait({ calculator.nodes["result"]?["content"] == "42" }) else {
+          return "calculator result"
+        }
+      } else {
+        guard let history = calculator.nodes["do-tape"] else {
+          return "calculator history action"
+        }
+        calculator.control(history, 0)
+        guard
+          await wait({
+            calculator.nodes.values.contains {
+              $0.id.hasPrefix("item-") && $0.id.hasSuffix("-r") && $0["content"] == "42"
+            }
+          }), let tape = calculator.nodes["tape"]
+        else { return "missing saved calculation" }
+        calculator.event(tape, "open", ["index": "0"])
+        guard await wait({ calculator.nodes["result"]?["content"] == "42" }) else {
+          return "restored result"
+        }
+      }
       return nil
     }
   }
