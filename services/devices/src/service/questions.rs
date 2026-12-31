@@ -358,6 +358,7 @@ impl Service {
     /// What `byo-permissions` needs to know to ask whether another device can use something here
     fn permission(&self, question: &Question) -> Option<Vec<Prop>> {
         const LONGEST: usize = 200;
+        let mut code = String::new();
         let (key, name, wish, note, is_once) = match &question.about {
             About::Stream(stream) => {
                 let there = self.streams.get(stream)?;
@@ -382,12 +383,12 @@ impl Service {
             About::Pair(invite) => {
                 let invite = self.invites.get(invite)?;
                 let wish = "see your screen";
-                let note = match super::pair::spaced(&invite.digits) {
-                    digits if digits.is_empty() => {
-                        "They have entered your code. Only allow this if you know them.".to_owned()
-                    }
-                    digits => format!("Both devices have to show the same number: {digits}"),
-                };
+                code = super::pair::spaced(&invite.digits);
+                let note = match code.is_empty() {
+                    true => "They have entered your code. Only allow this if you know them.",
+                    false => "Only allow this if both devices show the same number.",
+                }
+                .to_owned();
                 let key = invite.peer(&self.streams);
                 (key, invite.name.clone(), wish, note, true)
             }
@@ -408,6 +409,7 @@ impl Service {
             val("question", wish),
             val("note", note),
         ]);
+        props.extend((!code.is_empty()).then(|| val("code", code)));
         props.extend(is_once.then(|| flag("once")));
         Some(props)
     }
@@ -461,13 +463,11 @@ impl Service {
                     ),
                 };
                 let text = match (&*digits, invite.is_for_person()) {
-                    ("", _) => String::new(),
-                    (digits, true) => {
-                        format!("Both devices have to show the same number: {digits}")
+                    ("", _) => "",
+                    (_, true) => "Both devices have to show the same number.",
+                    (_, false) => {
+                        "It has to show the same number. If you aren’t adding a device, someone else may know your password."
                     }
-                    (digits, false) => format!(
-                        "It has to show the same number: {digits}. If you aren’t adding a device, someone else may know your password."
-                    ),
                 };
                 // With numbers, the yes is about them.
                 let (yes, no) = match digits.is_empty() {
@@ -475,7 +475,8 @@ impl Service {
                     false => ("Numbers Match", "Numbers Don’t Match"),
                 };
                 Alert::new(&title)
-                    .text(&note(&text))
+                    .text(&note(text))
+                    .number(&digits)
                     .button("yes", yes)
                     .button("cancel", no)
             }

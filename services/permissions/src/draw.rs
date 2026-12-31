@@ -38,6 +38,8 @@ pub struct Question<'a> {
     pub icon: &'a str,
     pub question: &'a str,
     pub note: &'a str,
+    /// A number that the other device has to show, too
+    pub code: &'a str,
     pub program: &'a str,
     /// It is asked again anyway, so there is no answer for ever.
     pub is_once: bool,
@@ -97,6 +99,13 @@ pub fn question(of: &Question, page: &mut Page) {
         let title = format!("Allow “{}” to {}?", cut(&of.name, 60), of.question);
         page.text(&format!("title-{number}"), &title, TITLE);
         page.text(&format!("note-{number}"), of.note, NOTE);
+        if !of.code.is_empty() {
+            page.text(
+                &format!("code-{number}"),
+                &cut(of.code, 20),
+                byo_kit::alert::NUMBER,
+            );
+        }
         // Devices have none, and an empty text would still be as high as a line.
         if !of.program.is_empty() {
             page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);

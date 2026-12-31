@@ -19,7 +19,11 @@ pub struct Alert {
     props: Vec<Prop>,
     buttons: Vec<String>,
     dangers: Vec<String>,
+    number: String,
 }
+
+/// What numbers look like that people compare with those on another device, or type there
+pub const NUMBER: &str = "w-full py-2 text-[40px] font-semibold text-fg text-center";
 
 impl Alert {
     pub fn new(title: &str) -> Self {
@@ -27,6 +31,7 @@ impl Alert {
             props: vec![val("title", clean(title, false))],
             buttons: Vec::new(),
             dangers: Vec::new(),
+            number: String::new(),
         }
     }
 
@@ -36,6 +41,12 @@ impl Alert {
             "" => self,
             text => self.with("text", &clean(text, true)),
         }
+    }
+
+    /// A number that people compare with that on another device, which is shown large below the text
+    pub fn number(mut self, number: &str) -> Self {
+        self.number = clean(number, false);
+        self
     }
 
     /// The order doesn't matter, as they are always placed in the same way. Without any, there is “OK”.
@@ -77,14 +88,24 @@ impl Alert {
         self
     }
 
-    pub fn put<I>(mut self, id: &str, page: &mut Page<I>) {
+    pub fn put<I>(self, id: &str, page: &mut Page<I>) {
+        self.put_with(id, page, |_| {});
+    }
+
+    /// With something of one's own between the text and the buttons
+    pub fn put_with<I>(mut self, id: &str, page: &mut Page<I>, more: impl FnOnce(&mut Page<I>)) {
         if !self.buttons.is_empty() {
             self.props.push(val("buttons", self.buttons.join("\n")));
         }
         if !self.dangers.is_empty() {
             self.props.push(val("danger", self.dangers.join(" ")));
         }
-        page.put("alert", id, &self.props);
+        page.put_with("alert", id, &self.props, |page| {
+            if !self.number.is_empty() {
+                page.text(&format!("{id}-number"), &self.number, NUMBER);
+            }
+            more(page);
+        });
     }
 }
 
@@ -137,6 +158,20 @@ mod tests {
             out.contains(r#"buttons="delete=Delete\ncancel=Cancel" danger=delete"#),
             "{out}"
         );
+    }
+
+    #[test]
+    fn numbers_are_large() {
+        let mut page = Page::new(());
+        let alert = Alert::new("Same?").number("123 456");
+        alert.put_with("ask", &mut page, |page| page.text("more", "Hm", ""));
+        let out = String::from_utf8(page.commands).unwrap();
+        let (_, inside) = out.split_once('{').unwrap();
+        assert!(
+            inside.contains("+text ask-number content=\"123 456\""),
+            "{out}"
+        );
+        assert!(inside.contains("+text more content=Hm"), "{out}");
     }
 
     #[test]

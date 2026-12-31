@@ -733,7 +733,6 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             error,
             is_busy,
         } => {
-            let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
             let has_digits = !digits.is_empty();
             let what = "Turn on one of your other devices. It asks you to confirm.";
             let mut parts = vec![text("dp-sheet-note", what, TEXT)];
@@ -741,7 +740,11 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
                 true => {
                     let same = "Only confirm if both show the same numbers:";
                     parts.push(text("dp-approve-same", same, TEXT));
-                    parts.push(text("dp-approve-digits", &words::digits(digits), class));
+                    parts.push(text(
+                        "dp-approve-digits",
+                        &words::digits(digits),
+                        byo_kit::alert::NUMBER,
+                    ));
                 }
                 false if error.is_empty() => parts.push(middle("Waiting for the other device…")),
                 false => {}
@@ -1067,11 +1070,14 @@ fn look_of_digits(digits: &str, error: &str, is_filled: bool, is_busy: bool) -> 
     let mut parts = Vec::new();
     if !digits.is_empty() {
         let what = "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you.";
-        let class = "text-[40px] font-semibold text-fg text-center w-full py-4";
         let long =
             "You may have to wait after that. Your other devices are told, and can refuse it.";
         parts.push(text("dp-sheet-note", what, TEXT));
-        parts.push(text("dp-back-digits", &words::digits(digits), class));
+        parts.push(text(
+            "dp-back-digits",
+            &words::digits(digits),
+            byo_kit::alert::NUMBER,
+        ));
         parts.push(text("dp-back-long", long, NOTE));
     } else {
         let note = "The person you trust finds both addresses in Settings: they choose People and Groups, and then you.";
@@ -1995,10 +2001,7 @@ fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
     let digits = words::digits(&invite.digits);
     let has_digits = invite.state == "compare";
     let is_waiting = pair.is_busy || invite.is_confirmed;
-    let large = || {
-        let class = "text-[40px] font-semibold text-fg text-center w-full py-2";
-        text("dp-pair-digits", &digits, class)
-    };
+    let large = || text("dp-pair-digits", &digits, byo_kit::alert::NUMBER);
     if is_waiting {
         let mut parts = Vec::new();
         // The numbers stay, as someone may still have to compare them there.

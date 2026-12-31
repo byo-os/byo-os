@@ -172,6 +172,7 @@ impl Asker {
             },
             question,
             note: text(of, "note"),
+            code: text(of, "code"),
             program,
             is_once: is(of, "once"),
             change,

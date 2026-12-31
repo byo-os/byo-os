@@ -31,6 +31,17 @@ until the app destroys the alert, which is what it should do with every `!press`
 | `app-id` | The app of the window. For what a service asks, it doesn't matter |
 | `only-people` | Other programs can't answer it, see [PERMISSIONS.md](../../system/orchestrator/PERMISSIONS.md) |
 
+Whatever is inside the alert is shown between the text and the field or buttons, and can be anything, such as a number to compare or
+a picture. The alert gets as large as it needs:
+
+```
++alert ask title="Add “Laptop” to your devices?" text="It has to show the same number." buttons="yes=Numbers Match\ncancel=Numbers Don’t Match" {
+  +text ask-number content="123 456" class="w-full py-2 text-[40px] font-semibold text-fg text-center"
+}
+```
+
+In Rust, that is `Alert::put_with`, or `number` for exactly this. An alert has to be at the top level, not in a view.
+
 `title`, `text` and `buttons` can change while it is there, such as if a password was wrong.
 
 ## Where the buttons are

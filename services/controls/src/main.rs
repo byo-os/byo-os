@@ -298,7 +298,7 @@ impl StdinHandler {
                     && !self.rows.destroy(&id)
                     && !self.sources.destroy(&id)
                     && !self.sidebars.destroy(&mut self.stdout, &id)?
-                    && !self.alerts.destroy(&mut self.stdout, &id)?
+                    && !self.alerts.destroy(&id)
                 {
                     self.handle_destroy(&id)?;
                 }

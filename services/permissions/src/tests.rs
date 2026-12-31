@@ -364,9 +364,10 @@ fn devices_ask_like_apps() {
     // The next one is also from a device, and can't have an answer for good.
     let out = t.send(
         "-permission-question devices:question4
-         +permission-question devices:question5 name=Ana kind=phone question='see your screen' once",
+         +permission-question devices:question5 name=Ana kind=phone question='see your screen' code='123 456' once",
     );
     has(&out, "Allow “Ana” to see your screen?");
+    has(&out, "content=\"123 456\"");
     assert!(!out.contains("+button allow-2"), "{out}");
     t.wait();
     has(

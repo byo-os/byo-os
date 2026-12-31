@@ -14,6 +14,9 @@ const WIDTH: (f64, f64) = (300.0, 420.0);
 /// The space around everything, and that above the buttons
 const AROUND: f64 = 20.0;
 const ABOVE: f64 = 16.0;
+/// What everything that is drawn is in. Nobody draws this one, so windows in it are at the top level. It is there because
+/// slots only work in expansions, and what is in one can be moved from the trial to the window.
+const PARTS: &str = "alert-parts";
 /// Between two buttons
 const GAP: f64 = 8.0;
 
@@ -51,6 +54,8 @@ struct Alert {
     /// The sizes of what is above the buttons, and of the buttons next to each other
     column: Option<(f64, f64)>,
     row: Option<(f64, f64)>,
+    /// How high what the app has put into it is
+    more: f64,
     /// What the window has, once there is one
     shape: Option<Shape>,
     /// How high the screen, or the window behind it, lets it be
@@ -209,8 +214,35 @@ impl Alert {
 
     // -- How large it is ------------------------------------------------------
 
+    /// What the app puts into it, below the words. The place for it can only be made in an expansion, and is only moved later. If there
+    /// is nothing, it takes no space: the margin takes back the gap above it, as the first view in it has no height.
+    fn draw_more(&self, em: &mut Em, is_expansion: bool) -> io::Result<()> {
+        let look = "w-full -mt-2 shrink-0 flex-col gap-2";
+        let props = [class(look), Prop::val("events", "resize")];
+        let id = self.part("more");
+        if !is_expansion {
+            return em.upsert("view", &id, &props);
+        }
+        em.upsert_with("view", &id, &props, |em| {
+            em.upsert("view", &self.part("more-top"), &[class("h-0 shrink-0")])?;
+            em.slot_push("_")?;
+            em.pop()
+        })
+    }
+
+    /// Outside of an expansion
+    fn frame_parts(
+        &self,
+        out: Out,
+        write: impl FnOnce(&mut Em) -> io::Result<()>,
+    ) -> io::Result<()> {
+        frame(out, |em| {
+            em.patch_with(PARTS, &self.part("all"), &[], write)
+        })
+    }
+
     /// The same as in the window, but without anything that does something
-    fn draw_trial(&self, em: &mut Em) -> io::Result<()> {
+    fn draw_trial(&self, em: &mut Em, is_expansion: bool) -> io::Result<()> {
         let look = "absolute left-0 top-0 opacity-0 pointer-events-none flex-col items-start";
         em.upsert_with("view", &self.part("try"), &[class(look)], |em| {
             let (min, max) = (WIDTH.0 - 2.0 * self.around, WIDTH.1 - 2.0 * self.around);
@@ -218,6 +250,14 @@ impl Alert {
             let props = [class(look), Prop::val("events", "resize")];
             em.upsert_with("view", &self.part("try-column"), &props, |em| {
                 self.draw_column(em, "try-", |em| {
+                    match self.shape {
+                        None => self.draw_more(em, is_expansion)?,
+                        // It stays in the window that is there.
+                        Some(_) => {
+                            let look = format!("-mt-2 h-[{}px] shrink-0", self.more);
+                            em.upsert("view", &self.part("try-more"), &[class(look)])?;
+                        }
+                    }
                     if self.has_field() {
                         em.upsert(
                             "view",
@@ -343,7 +383,7 @@ impl Alert {
         !of_people.iter().any(|p| self.client.starts_with(p))
     }
 
-    fn draw_window(&self, em: &mut Em, shape: Shape) -> io::Result<()> {
+    fn draw_window(&self, em: &mut Em, shape: Shape, is_expansion: bool) -> io::Result<()> {
         let mut window = vec![
             Prop::val("title", self.get("title").to_owned()),
             Prop::flag("heading"),
@@ -405,7 +445,10 @@ impl Alert {
                         Prop::val("events", "resize"),
                     ];
                     em.upsert_with("view", &self.part("column"), &props, |em| {
-                        self.draw_column(em, "", |em| self.draw_input(em))
+                        self.draw_column(em, "", |em| {
+                            self.draw_more(em, is_expansion)?;
+                            self.draw_input(em)
+                        })
                     })
                 })?;
                 self.draw_buttons(em, shape.is_stacked)
@@ -574,7 +617,7 @@ impl Alerts {
         self.gap = gap;
     }
 
-    /// Nothing is drawn in its place. The window comes once it is known how large it has to be.
+    /// The window comes once it is known how large it has to be.
     pub fn expand(
         &mut self,
         out: Out,
@@ -582,7 +625,6 @@ impl Alerts {
         id: &str,
         props: HashMap<String, String>,
     ) -> io::Result<()> {
-        Emitter::new(&mut *out).frame(|em| em.expanded_with(seq, |_| Ok(())))?;
         let is_new = !self.alerts.contains_key(id);
         let around = self.around.unwrap_or(AROUND);
         let gap = self.gap.unwrap_or(GAP);
@@ -597,14 +639,15 @@ impl Alerts {
             is_trying: false,
             column: None,
             row: None,
+            more: 0.0,
             shape: None,
             limit: f64::MAX,
             seen: None,
             around,
             gap,
         });
-        if alert.props == props {
-            return Ok(());
+        if !is_new && alert.props == props {
+            return alert.draw_expansion(out, seq);
         }
         (alert.around, alert.gap) = (around, gap);
         let old = std::mem::replace(&mut alert.props, props);
@@ -622,7 +665,7 @@ impl Alerts {
             (alert.column, alert.row) = (None, None);
         }
         self.prefixes.insert(alert.prefix.clone(), id.to_owned());
-        frame(out, |em| alert.draw_trial(em))
+        alert.draw_expansion(out, seq)
     }
 
     /// The alert that a part belongs to, and the name of the part
@@ -668,7 +711,8 @@ impl Alerts {
                 alert.row = size();
                 alert.show(out)?;
             }
-            // Fonts can have changed since.
+            ("more", "resize") => alert.more = size().map_or(0.0, |(_, height)| height),
+            // Fonts can have changed since, or what the app has put into it.
             ("column", "resize") if !alert.is_trying => {
                 alert.column = size();
                 if let (Some(mut shape), Some(new)) = (alert.shape, alert.measured())
@@ -692,7 +736,7 @@ impl Alerts {
                     (alert.around, alert.gap) = (around, gap);
                     (alert.column, alert.row) = (None, None);
                     alert.is_trying = true;
-                    frame(out, |em| alert.draw_trial(em))?;
+                    alert.frame_parts(out, |em| alert.draw_trial(em, false))?;
                 }
             }
             ("window", "configure") => {
@@ -737,25 +781,31 @@ impl Alerts {
         Ok(true)
     }
 
-    pub fn destroy(&mut self, out: Out, id: &str) -> io::Result<bool> {
-        let Some(alert) = self.alerts.remove(id) else {
-            return Ok(false);
-        };
-        self.prefixes.remove(&alert.prefix);
-        frame(out, |em| {
-            if alert.is_trying {
-                em.destroy("view", &alert.part("try"))?;
-            }
-            if alert.shape.is_some() {
-                em.destroy("app-window", &alert.part("window"))?;
-            }
-            Ok(())
-        })?;
-        Ok(true)
+    /// All that was drawn is gone with its expansion. Returns whether it was one.
+    pub fn destroy(&mut self, id: &str) -> bool {
+        let alert = self.alerts.remove(id);
+        let prefix = alert.map(|a| self.prefixes.remove(&a.prefix));
+        prefix.is_some()
     }
 }
 
 impl Alert {
+    /// All that there is now
+    fn draw_expansion(&self, out: Out, seq: u64) -> io::Result<()> {
+        let mut em = Emitter::new(Vec::new());
+        em.upsert_with(PARTS, &self.part("all"), &[], |em| {
+            if let Some(shape) = self.shape {
+                self.draw_window(em, shape, true)?;
+            }
+            if self.is_trying {
+                self.draw_trial(em, true)?;
+            }
+            Ok(())
+        })?;
+        let commands = em.into_inner();
+        Emitter::new(out).frame(|em| em.expanded_with(seq, |em| em.raw(&commands)))
+    }
+
     /// Open the window as soon as its size is known, or change it.
     fn show(&mut self, out: Out) -> io::Result<()> {
         let Some(shape) = self.measured() else {
@@ -765,15 +815,20 @@ impl Alert {
         self.is_trying = false;
         let seat = self.get("seat");
         let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat.to_owned()));
+        if old.is_some() {
+            self.seen = None;
+        }
         frame(out, |em| {
-            em.destroy("view", &self.part("try"))?;
             if let Some(old) = old {
                 let gone = if old.is_stacked { "stack" } else { "row" };
                 // Those that are the same get new places, and others may not be there any more.
                 em.destroy("view", &self.part(gone))?;
-                self.seen = None;
             }
-            self.draw_window(em, shape)?;
+            em.patch_with(PARTS, &self.part("all"), &[], |em| {
+                self.draw_window(em, shape, false)
+            })?;
+            // What the app has put into it is in the window now.
+            em.destroy("view", &self.part("try"))?;
             match old {
                 Some(_) => Ok(()),
                 None => {

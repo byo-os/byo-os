@@ -863,11 +863,9 @@ impl<W: Work> Service<W> {
         if view.digits.is_empty() || view.waits != Some(Waits::Answer) || is_known {
             return;
         }
-        let alert = Alert::new(&format!("Compare the digits with “{}”", shown.who))
-            .text(&format!(
-                "{}\n\nIf the other device shows other digits, don’t accept it there.",
-                view.digits
-            ))
+        let alert = Alert::new(&format!("Compare numbers with “{}”", shown.who))
+            .text("If the other device shows another number, don’t accept it there.")
+            .number(&view.digits)
             .button("close", "OK")
             .button("cancel", "Cancel Sending");
         self.out
@@ -1169,16 +1167,17 @@ fn question(view: &incoming::View) -> Alert {
         lines.push(line(text, 200));
     }
     if !view.digits.is_empty() {
-        lines.push(format!(
-            "Only accept it if the other device shows {}. It isn’t one of your contacts.",
-            view.digits
-        ));
+        lines.push(
+            "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+                .to_owned(),
+        );
     }
     if !peer.name.is_empty() && !peer.person_name.is_empty() {
         lines.push(format!("Sent from “{}”.", line(&peer.name, 60)));
     }
     let alert = Alert::new(&title)
         .text(&lines.join("\n"))
+        .number(&view.digits)
         .button("accept", "Accept")
         .button("cancel", "Decline")
         .with("only-people", "true");
@@ -1494,7 +1493,7 @@ mod tests {
         (view.to, view.digits) = (To::Device("near-phone".into()), "123 456".into());
         let out = test.views(&[view.clone()], &[]);
         assert!(
-            out.contains("+alert near-k1") && out.contains("123 456"),
+            out.contains("+alert near-k1") && out.contains("content=\"123 456\""),
             "{out}"
         );
         view.waits = None;
@@ -1509,7 +1508,7 @@ mod tests {
         incoming.digits = "654 321".into();
         let out = test.views(&[], &[incoming]);
         assert!(
-            out.contains("654 321") && !out.contains("Always accept"),
+            out.contains("content=\"654 321\"") && !out.contains("Always accept"),
             "{out}"
         );
     }

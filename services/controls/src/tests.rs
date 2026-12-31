@@ -2318,7 +2318,42 @@ fn alerts_are_as_large_as_what_is_in_them() {
     has(&out, "-view app_-ask-al-try");
     let out = t.send("!resize 2 app_-ask-al-column width=351 height=80");
     has(&out, "width=391 height=164");
-    has(&t.send("-alert app:ask"), "-app-window app_-ask-al-window");
+    // All of it is in the expansion, so nobody has to take it away.
+    has_not(&t.send("-alert app:ask"), "window");
+}
+
+#[test]
+fn alerts_can_have_more_in_them() {
+    let mut t = Test::new();
+    let ask = |title: &str| format!("?expand 0 app:ask kind=alert title={title}");
+    // What the app has put into it counts for how large it is.
+    let out = t.send(&ask("Hm"));
+    has(
+        &out,
+        ".expand 0 {\n+alert-parts app_-ask-al-all {\n+view app_-ask-al-try ",
+    );
+    has(&out, "+view app_-ask-al-more ");
+    has(&out, "::_ {");
+    t.send("!resize 0 app_-ask-al-try-column width=260 height=100");
+    let out = t.send("!resize 1 app_-ask-al-try-row width=200 height=28");
+    // It is moved into the window before the trial goes.
+    let more = out.find("+view app_-ask-al-more ").unwrap();
+    assert!(more < out.find("-view app_-ask-al-try").unwrap(), "{out}");
+    has_not(&out, "::_");
+    // It stays there when something else changes, and the trial only has its height.
+    t.send("!resize 2 app_-ask-al-more width=260 height=56");
+    let out = t.send(&ask("New"));
+    assert_eq!(out.matches("::_ {").count(), 1, "{out}");
+    assert!(
+        out.find("+app-window").unwrap() < out.find("::_ {").unwrap(),
+        "{out}"
+    );
+    has(
+        &out,
+        "+view app_-ask-al-try-more class=\"-mt-2 h-[56px] shrink-0\"",
+    );
+    // The same once more, such as after a restart of the orchestrator, is all there again.
+    has(&t.send(&ask("New")), "+app-window app_-ask-al-window");
 }
 
 #[test]

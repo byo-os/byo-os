@@ -75,14 +75,14 @@ with the profile `permissions`:
 ```
 
 `byo-devices` asks the same way if another device wants to use this one, so people see one kind of question. Its objects have the `name` and
-`kind` of the device instead of an app, and `?decide` goes to the question itself:
+`kind` of the device instead of an app, a `code` if both devices have to show the same number, and `?decide` goes to the question itself:
 
 ```
 +permission-question devices:question4 device=devices:… name=Laptop kind=laptop question="use your files, apps and terminal" note="…"
 ?decide 1 devices:question4 answer=allow
 ```
 
-Nobody else can have such objects, as `byo-permissions` ignores them, too. What was allowed is in the app Devices.
+Nobody else can have such objects, as `byo-permissions` ignores them, too. What was allowed is in Settings, on the page of the device.
 
 `answer` is `allow`, `once` (until the process ends), `deny`, or `later` (no until it ends, and asked again
 after that). While someone thinks about it:
