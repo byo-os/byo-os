@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "Bestand"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "Wijzig"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "Weergave"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "Voeg in"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "Opmaak"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "Ga"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "Venster"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "Help"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "Extra"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Annuleer"
 
 msgid "Done"
-msgstr ""
+msgstr "Gereed"
 
 msgid "Save"
-msgstr ""
+msgstr "Bewaar"
 
 msgid "Save As…"
-msgstr ""
+msgstr "Bewaar als…"
 
 msgid "Save…"
-msgstr ""
+msgstr "Bewaar…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "Bewaar niet"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "Bewaar niet"
 
 msgid "Delete"
-msgstr ""
+msgstr "Verwijder"
 
 msgid "Delete…"
-msgstr ""
+msgstr "Verwijder…"
 
 msgid "Remove"
-msgstr ""
+msgstr "Verwijder"
 
 msgid "Remove…"
-msgstr ""
+msgstr "Verwijder…"
 
 msgid "Add"
-msgstr ""
+msgstr "Voeg toe"
 
 msgid "Add…"
-msgstr ""
+msgstr "Voeg toe…"
 
 msgid "Create"
-msgstr ""
+msgstr "Maak aan"
 
 msgid "Continue"
-msgstr ""
+msgstr "Ga door"
 
 msgid "Skip"
-msgstr ""
+msgstr "Sla over"
 
 msgid "Try Again"
-msgstr ""
+msgstr "Probeer opnieuw"
 
 msgid "Allow"
-msgstr ""
+msgstr "Sta toe"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "Sta niet toe"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "Sta niet toe"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "Sta eenmaal toe"
 
 msgid "More Info"
-msgstr ""
+msgstr "Meer info"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "Herstel standaardinstellingen"
 
 msgid "Settings"
-msgstr ""
+msgstr "Instellingen"
 
 msgid "Settings…"
-msgstr ""
+msgstr "Instellingen…"
 
 msgid "Search"
-msgstr ""
+msgstr "Zoek"
 
 msgid "Print"
-msgstr ""
+msgstr "Druk af"
 
 msgid "Print…"
-msgstr ""
+msgstr "Druk af…"
 
 msgid "Share"
-msgstr ""
+msgstr "Deel"
 
 msgid "Share…"
-msgstr ""
+msgstr "Deel…"
 
 msgid "Undo"
-msgstr ""
+msgstr "Ongedaan maken"
 
 msgid "Redo"
-msgstr ""
+msgstr "Opnieuw"
 
 msgid "Cut"
-msgstr ""
+msgstr "Knip"
 
 msgid "Copy"
-msgstr ""
+msgstr "Kopieer"
 
 msgid "Paste"
-msgstr ""
+msgstr "Plak"
 
 msgid "Select All"
-msgstr ""
+msgstr "Selecteer alles"
 
 msgid "Quit"
-msgstr ""
+msgstr "Stop"
 
 msgid "Find"
-msgstr ""
+msgstr "Zoek"
 
 msgid "Find…"
-msgstr ""
+msgstr "Zoek…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "Zoek volgende"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Zoek vorige"
 
 msgid "Replace"
-msgstr ""
+msgstr "Vervang"
 
 msgid "Replace…"
-msgstr ""
+msgstr "Vervang…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "Vervang alles"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "Sluit"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Sluit venster"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "Open"
 
 msgid "Open…"
-msgstr ""
+msgstr "Open…"
 
 msgid "Open With"
-msgstr ""
+msgstr "Open met"
 
 msgid "Open With…"
-msgstr ""
+msgstr "Open met…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "Terug"
 
 msgid "Forward"
-msgstr ""
+msgstr "Vooruit"
 
 msgid "Next"
-msgstr ""
+msgstr "Volgende"
 
 msgid "Previous"
-msgstr ""
+msgstr "Vorige"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "Wijzig"
 
 msgid "Edit…"
-msgstr ""
+msgstr "Wijzig…"
 
 msgid "Rename"
-msgstr ""
+msgstr "Wijzig naam"
 
 msgid "Rename…"
-msgstr ""
+msgstr "Wijzig naam…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "Dupliceer"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "Nieuw"
 
 msgid "New Window"
-msgstr ""
+msgstr "Nieuw venster"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Nieuw tabblad"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Nieuwe map"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Sluit tabblad"
 
 msgid "Choose…"
-msgstr ""
+msgstr "Kies…"
 
 msgid "Change…"
-msgstr ""
+msgstr "Wijzig…"
 
 msgid "Apply"
-msgstr ""
+msgstr "Pas toe"
 
 msgid "Reset"
-msgstr ""
+msgstr "Stel opnieuw in"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "Wis"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Vernieuw"
 
 msgid "Reload"
-msgstr ""
+msgstr "Laad opnieuw"
 
 msgid "Update"
-msgstr ""
+msgstr "Werk bij"
 
 msgid "Install"
-msgstr ""
+msgstr "Installeer"
 
 msgid "Install…"
-msgstr ""
+msgstr "Installeer…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "Verwijder"
 
 msgid "Download"
-msgstr ""
+msgstr "Download"
 
 msgid "Export…"
-msgstr ""
+msgstr "Exporteer…"
 
 msgid "Import…"
-msgstr ""
+msgstr "Importeer…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "Toon"
 
 msgid "Hide"
-msgstr ""
+msgstr "Verberg"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "Toon in Bestanden"
 
 msgid "Show Info"
-msgstr ""
+msgstr "Toon info"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "Verplaats naar prullenmand"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Zoom in"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Zoom uit"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Werkelijke grootte"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "Passend in venster"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Activeer schermvullende weergave"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "Sluit schermvullende weergave"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "Pas werkbalk aan…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Verberg zijbalk"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Toon zijbalk"
 
 msgid "Play"
-msgstr ""
+msgstr "Speel af"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pauzeer"
 
 msgid "Resume"
-msgstr ""
+msgstr "Hervat"
 
 msgid "Stop"
-msgstr ""
+msgstr "Stop"
 
 msgid "Mute"
-msgstr ""
+msgstr "Zet geluid uit"
 
 msgid "Connect"
-msgstr ""
+msgstr "Verbind"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Verbind…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Verbreek verbinding"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Verbinden…"
 
 msgid "Connected"
-msgstr ""
+msgstr "Verbonden"
 
 msgid "Not connected"
-msgstr ""
+msgstr "Niet verbonden"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Laden…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "Wachten…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Zoeken…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Gepauzeerd"
 
 msgid "No Results"
-msgstr ""
+msgstr "Geen resultaten"
 
 msgid "No results"
-msgstr ""
+msgstr "Geen resultaten"
 
 msgid "Untitled"
-msgstr ""
+msgstr "Naamloos"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "Geen"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "Overige"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatisch"
 
 msgid "Default"
-msgstr ""
+msgstr "Standaard"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "Aangepast"
 
 msgid "Custom…"
-msgstr ""
+msgstr "Aangepast…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "Aan"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "Uit"
 
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 msgid "No"
-msgstr ""
+msgstr "Nee"
 
 msgid "Never"
-msgstr ""
+msgstr "Nooit"
 
 msgid "Always"
-msgstr ""
+msgstr "Altijd"
 
 msgid "Today"
-msgstr ""
+msgstr "Vandaag"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Gisteren"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "Morgen"
 
 msgid "Name"
-msgstr ""
+msgstr "Naam"
 
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 msgid "Size"
-msgstr ""
+msgstr "Grootte"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "Soort"
 
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 msgid "Time"
-msgstr ""
+msgstr "Tijd"
 
 msgid "Description"
-msgstr ""
+msgstr "Beschrijving"
 
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 msgid "Version"
-msgstr ""
+msgstr "Versie"
 
 msgid "Password"
-msgstr ""
+msgstr "Wachtwoord"
 
 msgid "Username"
-msgstr ""
+msgstr "Gebruikersnaam"
 
 msgid "Email"
-msgstr ""
+msgstr "E-mail"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "Adres"
 
 msgid "Folder"
-msgstr ""
+msgstr "Map"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "Bestand"
 
 msgid "Files"
-msgstr ""
+msgstr "Bestanden"
 
 msgid "Device"
-msgstr ""
+msgstr "Apparaat"
 
 msgid "Devices"
-msgstr ""
+msgstr "Apparaten"
 
 msgid "Computer"
-msgstr ""
+msgstr "Computer"
 
 msgid "Phone"
-msgstr ""
+msgstr "Telefoon"
 
 msgid "Color"
-msgstr ""
+msgstr "Kleur"
 
 msgid "Font"
-msgstr ""
+msgstr "Lettertype"
 
 msgid "Language"
-msgstr ""
+msgstr "Taal"
 
 msgid "Region"
-msgstr ""
+msgstr "Regio"
 
 msgid "General"
-msgstr ""
+msgstr "Algemeen"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Weergave"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Geavanceerd"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privacy"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Meldingen"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Toetsenbord"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "Beeldscherm"
 
 msgid "Sound"
-msgstr ""
+msgstr "Geluid"
 
 msgid "Network"
-msgstr ""
+msgstr "Netwerk"
 
 msgid "Battery"
-msgstr ""
+msgstr "Batterij"
 
 msgid "Storage"
-msgstr ""
+msgstr "Opslag"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "Geheugen"
 
 msgid "Help"
-msgstr ""
+msgstr "Help"
 
 msgid "Learn More"
-msgstr ""
+msgstr "Meer informatie"
 
 msgid "Get Started"
-msgstr ""
+msgstr "Aan de slag"
 
 msgid "Sign In"
-msgstr ""
+msgstr "Log in"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "Log in…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "Log uit"
 
 msgid "Turn On"
-msgstr ""
+msgstr "Zet aan"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Zet uit"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "Links"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "Rechts"
 
 msgid "Center"
-msgstr ""
+msgstr "Midden"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "Boven"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Onder"
 
 msgid "Small"
-msgstr ""
+msgstr "Klein"
 
 msgid "Medium"
-msgstr ""
+msgstr "Middelgroot"
 
 msgid "Large"
-msgstr ""
+msgstr "Groot"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "Licht"
 
 msgid "Dark"
-msgstr ""
+msgstr "Donker"
 
 msgid "Desktop"
-msgstr ""
+msgstr "Bureaublad"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Downloads"
 
 msgid "Documents"
-msgstr ""
+msgstr "Documenten"
 
 msgid "Pictures"
-msgstr ""
+msgstr "Afbeeldingen"
 
 msgid "Music"
-msgstr ""
+msgstr "Muziek"
 
 msgid "Videos"
-msgstr ""
+msgstr "Video’s"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "Prullenmand"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "Snelle weergave"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "Stuur"
 
 msgid "Send…"
-msgstr ""
+msgstr "Stuur…"
 
 msgid "Receive"
-msgstr ""
+msgstr "Ontvang"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "Recent"
 
 msgid "Favorites"
-msgstr ""
+msgstr "Favorieten"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sorteer op"
 
 msgid "View As"
-msgstr ""
+msgstr "Toon als"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "Lijst"
 
 msgid "Grid"
-msgstr ""
+msgstr "Raster"
 
 msgid "Error"
-msgstr ""
+msgstr "Fout"
 
 msgid "Warning"
-msgstr ""
+msgstr "Waarschuwing"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "Gekopieerd"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Verplaats omhoog"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Verplaats omlaag"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "Roteer linksom"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "Roteer rechtsom"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "Vorig tabblad"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "Volgend tabblad"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "Zet vast"
 
 msgid "Unpin"
-msgstr ""
+msgstr "Maak los"
 
 msgid "Preview"
-msgstr ""
+msgstr "Voorvertoning"
 
 msgid "Options"
-msgstr ""
+msgstr "Opties"
 
 msgid "Not Now"
-msgstr ""
+msgstr "Niet nu"
