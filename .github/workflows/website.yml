@@ -8,7 +8,8 @@ on:
 
 concurrency:
   group: website-${{ github.ref }}
-  cancel-in-progress: true
+  # The apps take long to build, so let it finish.
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
