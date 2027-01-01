@@ -140,6 +140,8 @@ struct App {
     targets: Vec<Target>,
     /// Why there is no list of disks
     problem: String,
+    /// The step that was drawn last
+    shown: Option<Step>,
     search: Search,
     sent: Sent,
     actions: byo_kit::dialog::Actions,
@@ -272,6 +274,7 @@ impl App {
             own: HashMap::new(),
             targets: Vec::new(),
             problem: String::new(),
+            shown: None,
             search: Search::default(),
             sent: Sent::default(),
             actions: byo_kit::dialog::Actions::new(),
@@ -307,7 +310,16 @@ impl App {
 
     /// The page as a whole, whenever there is another one
     fn show(&mut self) {
-        self.search = Search::default();
+        // If this page is drawn again, such as in another language, its list is still the same one, and doesn't ask for its items again.
+        let range = match self.shown == Some(self.step) {
+            true => std::mem::take(&mut self.search.range),
+            false => 0..0,
+        };
+        self.shown = Some(self.step);
+        self.search = Search {
+            range,
+            ..Search::default()
+        };
         self.sent = Sent::default();
         self.find();
         let mut page = Page::new(());
@@ -1044,5 +1056,24 @@ mod tests {
         assert!(take().contains("words-title"));
         // Without the service, there is no step for devices.
         assert_eq!(app.steps().0.len(), 6);
+    }
+
+    #[test]
+    fn a_page_that_is_drawn_again_keeps_its_list() {
+        // Only where there is a list of layouts
+        if layouts::all().is_empty() {
+            return;
+        }
+        let (out, take) = byo_kit::out::test_out();
+        let (sender, _inputs) = mpsc::channel();
+        let mut app = App::new(out, sender);
+        app.go(Step::Keyboard);
+        app.event("range", "list", &[val("first", "0"), val("last", "9")]);
+        drop(take());
+        // As when the language changes. The list still has its size, so it doesn't ask again.
+        app.show();
+        assert!(take().contains("+list-item item-9"));
+        app.go(Step::Zone);
+        assert!(!take().contains("+list-item"));
     }
 }
