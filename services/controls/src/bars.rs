@@ -679,6 +679,8 @@ pub struct Bars {
     saved: HashMap<String, Saved>,
     pub dialog: Option<Dialog>,
     drawn_by: DrawnBy,
+    /// The `navigation-view`s that there is only space for one page of
+    paged: HashSet<String>,
 }
 
 pub fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Result<()> {
@@ -982,7 +984,18 @@ impl Bars {
         };
         let name = bar.get("name").to_owned();
         let custom = self.saved.get(&name).and_then(|s| s.custom.as_ref());
-        let shown = bar.shown(custom);
+        let mut shown = bar.shown(custom);
+        let is_open = self.dialog.as_ref().is_some_and(|d| d.bar == id);
+        // The sidebar is a page of its own then, and one gets there by going back.
+        let app = id.split_once(':').map_or("", |(app, _)| app);
+        let is_idle = |item: &Item| {
+            let side = item.props.get("toggles").filter(|_| !is_open);
+            side.is_some_and(|side| self.paged.contains(&format!("{app}:{side}")))
+        };
+        let idle: HashSet<String> = (bar.items.iter().filter(|i| is_idle(i)))
+            .map(|i| i.name().to_owned())
+            .collect();
+        shown.retain(|name| !idle.contains(name));
         let over = bar.too_much(&shown);
         let is_custom = custom.is_some();
         let has_more = over.iter().any(|n| {
@@ -990,7 +1003,6 @@ impl Bars {
             item.is_some_and(|i| !self.buttons_of(i).is_empty())
         });
         let dialog = self.dialog.as_ref().filter(|d| d.bar == id);
-        let is_open = dialog.is_some();
         let held = dialog.and_then(Dialog::held_at);
         let held_name = held.and_then(|h| shown.get(h)).cloned();
         let bar = self.bars.get_mut(id).expect("it was there");
@@ -1040,7 +1052,10 @@ impl Bars {
                     },
                     false => Place {
                         order: before,
-                        is_hidden: item.is("hidden") || is_left_out || over.contains(&name),
+                        is_hidden: item.is("hidden")
+                            || is_left_out
+                            || over.contains(&name)
+                            || idle.contains(&name),
                         is_held: !item.is_common() && held_name.as_ref() == Some(&name),
                         is_open,
                         is_on_phone,
@@ -1092,14 +1107,23 @@ impl Bars {
         out: Out,
         daemon: &mut Daemon,
         mut heads: HashMap<String, Head>,
+        paged: HashSet<String>,
     ) -> io::Result<()> {
+        let is_new = self.paged != paged;
+        self.paged = paged;
         let mut changed = Vec::new();
         for (id, bar) in &mut self.bars {
+            let has_toggle = || bar.items.iter().any(|i| i.props.contains_key("toggles"));
+            if is_new && has_toggle() {
+                changed.push(id.clone());
+            }
             let head = heads.remove(id).unwrap_or_default();
             if bar.head != head {
                 let old = std::mem::replace(&mut bar.head, head);
                 frame(&mut *out, |em| bar.draw_head(em, &old))?;
-                changed.push(id.clone());
+                if changed.last() != Some(id) {
+                    changed.push(id.clone());
+                }
             }
         }
         changed
