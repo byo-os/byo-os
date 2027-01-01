@@ -80,7 +80,7 @@ def desktop(only=None):
 def small(desk):
     """The same for 1024 x 640, which is as large as screens once were"""
     desk.launch("byo-photos", 2.5)
-    desk.place("org.byo.Photos", 30, 44, 640, 400)
+    desk.place("org.byo.Photos", 30, 44, 654, 400)  # Narrower, and its toolbar has room for other buttons in some modes
     desk.launch("byo-notes", 2.5)
     desk.place("org.byo.Notes", 300, 150, 690, 380)
     desk.launch("byo-calculator", 2)
