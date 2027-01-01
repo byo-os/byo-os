@@ -356,6 +356,31 @@ fn letters_drawn_by_hand_are_right() {
 }
 
 #[test]
+fn no_letter_loses_its_accent() {
+    use bevy::text::{hard::HardCx, tuned::Tuned};
+    let mut hard = HardCx::default();
+    hard.tuned = std::sync::Arc::new(Tuned::new(crate::font::folders_of_tuned()));
+    let fonts = ["Inter", "LiberationSans-Regular", "LiberationMono-Regular"];
+    for (i, name) in fonts.into_iter().enumerate() {
+        let data = font(name);
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        for size in [11.0, 12.0, 13.0, 14.0, 16.0] {
+            for (base, accented) in ["dď", "lľ", "tť", "LĽ", "eé", "cç", "aą"].map(|p| {
+                let mut all = p.chars();
+                (all.next().unwrap(), all.next().unwrap())
+            }) {
+                let mut glyph = |c| {
+                    let id = face.glyph_index(c).unwrap().0;
+                    hard.glyph((&data, i as u64, 0), size, &[], id).unwrap()
+                };
+                let (own, other) = (glyph(base), glyph(accented));
+                assert_ne!(own.pixels, other.pixels, "{name} {size}: {accented}");
+            }
+        }
+    }
+}
+
+#[test]
 fn letters_can_be_drawn_by_hand() {
     use bevy::text::{hard::HardCx, tuned::Tuned};
     use parley::WholeAdvances;
@@ -363,7 +388,11 @@ fn letters_can_be_drawn_by_hand() {
     std::fs::create_dir_all(&folder).unwrap();
     let file = "u+0065:\n    @@@@\n    @@@@\n\n    left-bearing: 1\n    right-bearing: 9\n\
         \n'T':\n    @@@\n    .@.\n\n    left-bearing: 0\n    right-kerning:\n        'o' -3\n\
-        \nu+0301:\n    @\n    @\n\n    shift-up: 1\n";
+        \nu+0301:\n    @\n    @\n\n    shift-up: 1\n\
+        \n'l':\n"
+        .to_owned()
+        + &"    @@\n".repeat(9)
+        + "\n    left-bearing: 1\n";
     std::fs::write(folder.join("Inter-400-13.yaff"), file).unwrap();
     std::fs::write(folder.join("Inter.strokes"), "Inter 400 20 =4 # thick\n").unwrap();
     assert_eq!(bevy::text::tuned::mistakes(&folder), [""; 0]);
@@ -388,6 +417,10 @@ fn letters_can_be_drawn_by_hand() {
         .map(|row| row.iter().filter(|p| **p).count())
         .collect();
     assert_eq!(first, [1, 1, 0, 4, 4]);
+    // That of these is next to the letter.
+    let (l, with_caron) = (glyph('l', 13.0), glyph('ľ', 13.0));
+    assert_eq!((l.width, l.height), (2, 9));
+    assert!(with_caron.width > l.width && with_caron.left == l.left);
     // Another size stays as it is, and strokes follow the rule.
     assert_ne!(glyph('e', 14.0).pixels.len(), 8);
     let thick = glyph('I', 20.0);
@@ -444,4 +477,101 @@ fn flags() {
     assert!(parse("--software=plain", true).unwrap().unwrap().is_plain);
     assert!(parse("--software=fast", true).is_err());
     assert!(parse("--eink=pink", true).is_err());
+    let colors = |flags| parse(flags, true).map(|s| s.and_then(|s| s.paper));
+    assert_eq!(colors("--colors=565"), Ok(Some(Screen::Bits(5, 6, 5))));
+    assert_eq!(colors("--colors=256"), Ok(Some(Screen::Indexed)));
+    assert_eq!(colors("--colors=all"), Ok(None));
+    assert!(colors("--colors=many").is_err() && colors("--colors").is_err());
+    let Ok(Some(Screen::Inks(inks))) = colors("--eink=inks:black,white,orange") else {
+        panic!("there are inks");
+    };
+    assert_eq!(inks.all().len(), 3);
+    let fast = parse("--software=direct --colors=mono", true);
+    assert!(fast.is_ok_and(|s| s.is_some_and(|s| s.is_direct && !s.is_eink && !s.is_simple)));
+}
+
+#[test]
+fn shadows_are_crisp_with_few_colors() {
+    let mut app = drawing(Software {
+        paper: Some(Screen::Mono),
+        ..default()
+    });
+    let view = |shadow: &str| {
+        format!(
+            "+view w class=\"absolute left-0 top-0 w-full h-full bg-white\"
+             +view a class=\"absolute left-10 top-10 w-20 h-20 bg-white\" box-shadow=\"{shadow}\""
+        )
+    };
+    // The box ends at 120, 120, and its shadow so many pixels after that.
+    for (shadow, wide) in [
+        ("0 22px 70px rgba(0,0,0,0.8)", 4),
+        ("0 10px 30px rgba(0,0,0,0.5)", 2),
+        ("0 1px 3px rgba(0,0,0,0.8)", 0),
+    ] {
+        send(&mut app, &view(shadow));
+        app.update();
+        let picture = picture(&mut app);
+        let is_black = |x: u32, y: u32| picture.row(y)[x as usize] == 0xff00_0000;
+        for y in [70, 71] {
+            let found: Vec<u32> = (100..140).filter(|x| is_black(*x, y)).collect();
+            assert_eq!(found.len(), wide / 2, "{shadow}: {found:?}");
+            assert!(found.iter().all(|x| (120..120 + wide as u32).contains(x)));
+        }
+        assert!(!(0..40).any(|x| is_black(x, 70)), "nothing at the left");
+        check(&mut app, shadow);
+    }
+}
+
+#[test]
+fn bubbles_have_a_line_of_dots_below() {
+    bubbles_have_dots(true);
+    bubbles_have_dots(false);
+}
+
+fn bubbles_have_dots(is_plain: bool) {
+    let mut app = drawing(Software {
+        paper: Some(Screen::Mono),
+        is_plain,
+        ..default()
+    });
+    let view = |class: &str| {
+        format!(
+            "+view w class=\"absolute left-0 top-0 w-full h-full bg-white\"
+             +view a class=\"absolute left-10 top-10 w-20 h-20 bg-white {class}\""
+        )
+    };
+    for (class, dots) in [("bubble", 1), ("bubble-0", 0)] {
+        send(&mut app, &view(class));
+        app.update();
+        let picture = picture(&mut app);
+        let black = |at: [(u32, u32); 2]| {
+            let found = at.map(|(x, y)| picture.row(y)[x as usize] == 0xff00_0000);
+            found.into_iter().filter(|is_black| *is_black).count()
+        };
+        // The box ends at 120, 120.
+        assert_eq!(black([(120, 80), (120, 81)]), dots, "{class}: right");
+        assert_eq!(black([(80, 120), (81, 120)]), dots, "{class}: below");
+        assert_eq!(black([(121, 80), (121, 81)]), 0, "{class}: farther right");
+        assert_eq!(black([(39, 80), (39, 81)]), 0, "{class}: left");
+        check(&mut app, class);
+    }
+}
+
+#[test]
+fn bit_by_bit_is_the_same_with_few_colors() {
+    for screen in [
+        Screen::Mono,
+        Screen::Bits(5, 6, 5),
+        Screen::Inks(byo_raster::Inks::vga()),
+    ] {
+        let mut app = drawing(Software {
+            paper: Some(screen),
+            ..default()
+        });
+        for step in STEPS {
+            send(&mut app, step);
+            app.update();
+            check(&mut app, &format!("{screen:?}: {step}"));
+        }
+    }
 }

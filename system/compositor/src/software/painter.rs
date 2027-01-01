@@ -18,6 +18,7 @@ use byo_raster::{
 };
 
 use super::Software;
+use super::areas::Areas;
 use super::collect::{Kept, Parts, Placed, Target, collect};
 use super::pictures::{Pictures, bytes, unmultiplied};
 use super::present::Windows;
@@ -35,6 +36,9 @@ const FRAME: Duration = Duration::from_micros(16_667);
 
 /// The same for e-ink, which takes at least that long to show something
 const PAPER_FRAME: Duration = Duration::from_millis(120);
+
+/// A screen with 256 colors gets others at most that often, as all is drawn twice for that.
+const PALETTE: Duration = Duration::from_millis(700);
 
 /// How many pictures of letters may be gone before they are looked for
 const MOST_KEPT: usize = 4096;
@@ -74,8 +78,18 @@ pub struct Painter {
     shadows: EntityHashMap<ShadowBlur>,
     mirrors: EntityHashMap<(Entity, Vec2, f32, UVec2, Vec<URect>)>,
     windows: Windows,
-    /// The picture of all screens with the colors of e-ink, for those who get copies of it
+    /// The picture of all screens with the colors that these have, for those who get copies of it
     paper: Option<(Paper, Pixmap)>,
+    areas: Areas,
+    /// Everything with only one color, and how many pixels it has, for a screen with 256 colors
+    solid: HashMap<u32, i64>,
+    /// All is put into the colors of the screen again, not only what is new.
+    is_other: bool,
+    /// When it was last asked which colors a screen with 256 of them should have
+    asked: Option<Instant>,
+    /// Another frame is needed then, even if nothing changes.
+    later: Option<Instant>,
+    is_eink: bool,
     options: Options,
     /// When the last frame was drawn
     drawn: Option<Instant>,
@@ -97,13 +111,19 @@ impl Painter {
             canvases: EntityHashMap::default(),
             shadows: EntityHashMap::default(),
             mirrors: EntityHashMap::default(),
-            windows: Windows::new(software.paper),
+            windows: Windows::default(),
             options: Options {
                 clear: 0,
                 is_smooth: paper.as_ref().is_none_or(Paper::is_smooth),
                 threads: threads.map_or(1, |t| t.get().min(8)),
             },
             paper: paper.map(|paper| (paper, Pixmap::new(UVec2::ZERO))),
+            areas: Areas::default(),
+            solid: HashMap::new(),
+            is_other: false,
+            asked: None,
+            later: None,
+            is_eink: software.is_eink,
             drawn: None,
             is_owed: false,
         }
@@ -129,9 +149,12 @@ impl Painter {
     fn update(&mut self, world: &mut World) {
         self.notice(world);
         let needs_frame = self.last.needs_frame(world);
-        let pause = match self.paper {
-            Some(_) => PAPER_FRAME,
-            None => FRAME,
+        if self.later.is_some_and(|later| later <= Instant::now()) {
+            (self.later, self.is_owed) = (None, true);
+        }
+        let pause = match self.is_eink {
+            true => PAPER_FRAME,
+            false => FRAME,
         };
         let early = self
             .drawn
@@ -140,16 +163,16 @@ impl Painter {
         if !(needs_frame || self.is_owed) {
             // Something that moves without being seen would update as often as it can.
             if let Some(early) = early
-                && self.paper.is_none()
+                && !self.is_eink
                 && is_moving(world)
             {
                 std::thread::sleep(early);
             }
             return;
         }
-        match (early, &self.paper) {
-            (Some(early), None) => std::thread::sleep(early),
-            (Some(early), Some(_)) => {
+        match (early, self.is_eink) {
+            (Some(early), false) => std::thread::sleep(early),
+            (Some(early), true) => {
                 // Input is still handled, and all that changes until then is shown at once.
                 if !self.is_owed {
                     self.is_owed = true;
@@ -193,6 +216,7 @@ impl Painter {
 
     fn frame(&mut self, world: &mut World) {
         let started = Instant::now();
+        self.change_colors();
         convert(world, &mut self.sources, &mut self.pictures);
         self.kept
             .clean(MOST_KEPT, |entity| world.get_entity(entity).is_ok());
@@ -250,6 +274,7 @@ impl Painter {
         let painted = started.elapsed();
         if let Some(main) = main {
             self.present(world, main);
+            self.look_for_colors(world, main);
         }
         self.take_screenshots(world, main);
         self.copy(world, main);
@@ -358,7 +383,9 @@ impl Painter {
         let mut clear = camera.clear;
         if let Some((paper, _)) = &self.paper {
             let color = byo_raster::decode(clear);
-            paper.tidy(&mut items, color);
+            for (color, count) in paper.tidy(&mut items, color) {
+                *self.solid.entry(color).or_default() += count;
+            }
             if color.w >= 1.0 {
                 clear = byo_raster::encode(paper.solid(color));
             }
@@ -628,17 +655,99 @@ impl Painter {
                 canvas.damage = Region::default();
                 canvas.damage.add(pixels.rect());
             }
+            let items = std::mem::take(&mut canvas.items);
+            let groups: HashMap<u64, &[Item]> = (self.canvases.iter())
+                .filter_map(|(_, c)| Some((c.image?.0, c.items.as_slice())))
+                .collect();
+            let inside = |id: u64| groups.get(&id).copied();
+            let now = Instant::now();
+            let other = self.areas.find(&items, &inside, shown.rect(), paper, now);
+            let Some(canvas) = self.canvases.get_mut(&main) else {
+                return;
+            };
+            canvas.items = items;
+            canvas.damage.add_all(&other);
+            if std::mem::take(&mut self.is_other) {
+                canvas.damage.add(shown.rect());
+            }
+            let Some(pixels) = &canvas.pixels else {
+                return;
+            };
             let mut changed = Region::default();
             for part in canvas.damage.rects() {
-                changed.add(paper.show(pixels, shown, *part));
+                changed.add(paper.show(pixels, shown, *part, self.areas.all()));
             }
             canvas.damage = changed;
         }
+        if let Some(later) = self.areas.later {
+            self.wake_at(world, later);
+        }
+        let Some((canvas, pixels)) = self
+            .canvases
+            .get(&main)
+            .and_then(|canvas| Some((canvas, canvas.pixels.as_ref()?)))
+        else {
+            return;
+        };
         let is_late = self.last.is_corrected();
         // Smaller pictures have to be made of the one with all colors.
-        let paper = self.paper.as_ref().map(|(_, shown)| shown);
+        let paper = self.paper.as_ref().map(|(paper, shown)| (shown, paper));
         self.windows
             .present(world, pixels, paper, &canvas.damage, is_late);
+    }
+
+    /// Draw another frame then, whatever happens.
+    fn wake_at(&mut self, world: &World, time: Instant) {
+        if self.later.is_some_and(|later| later <= time) {
+            return;
+        }
+        self.later = Some(time);
+        if let Some(waker) = world.get_resource::<Waker>() {
+            wake_after(waker, time.saturating_duration_since(Instant::now()));
+        }
+    }
+
+    /// What is on the screen now has nothing with the colors that are to be replaced, so this is the time for that.
+    fn change_colors(&mut self) {
+        self.solid.clear();
+        let palette = self.paper.as_mut().and_then(|(p, _)| p.palette_mut());
+        let Some(palette) = palette.filter(|p| p.is_changing()) else {
+            return;
+        };
+        if self.is_other {
+            // They are only left out from this frame on.
+            return;
+        }
+        let new = palette.replace();
+        debug!("{} of 256 colors are others", new.len());
+        self.areas.forget();
+        self.is_other = true;
+    }
+
+    /// Find out whether a screen with 256 colors should have others, now that all is drawn.
+    fn look_for_colors(&mut self, world: &World, main: Entity) {
+        let Some(palette) = self.paper.as_mut().and_then(|(p, _)| p.palette_mut()) else {
+            return;
+        };
+        let now = Instant::now();
+        if palette.is_changing() {
+            self.wake_at(world, now);
+            return;
+        }
+        if let Some(next) = self.asked.map(|asked| asked + PALETTE)
+            && next > now
+        {
+            self.wake_at(world, next);
+            return;
+        }
+        let pixels = self.canvases.get(&main).and_then(|c| c.pixels.as_ref());
+        let is_new = pixels.is_some_and(|pixels| palette.retire(pixels, &self.solid));
+        if is_new {
+            self.asked = Some(now);
+            self.areas.forget();
+            self.is_other = true;
+            self.wake_at(world, now);
+        }
     }
 
     /// The pixels of an image that something was drawn into

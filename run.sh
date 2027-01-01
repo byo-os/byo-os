@@ -8,6 +8,7 @@
 #   ./run.sh --phone --turn-window   has the window turn instead of what is in it if the phone is turned
 #   ./run.sh --software  without a GPU, and --software=plain, =direct or =simple for slow computers, or --eink, see
 #                        system/compositor/SOFTWARE.md. This happens by itself if there is no GPU. --gpu prevents that.
+#                        --colors=565, 256, 16 and so on: as on a screen that has no more
 #
 # What it is told otherwise goes to the orchestrator.
 set -eu
@@ -23,7 +24,7 @@ while :; do
     --phone) phone="--size 390x844" && shift ;;
     --phone-and-desktop) phone="--screens phone,desktop" && shift ;;
     --turn-window) turns=" --turn-window" && shift ;;
-    --software | --software=* | --eink | --eink=* | --gpu) draws=" $1" && shift ;;
+    --software | --software=* | --eink | --eink=* | --colors=* | --gpu) draws="$draws $1" && shift ;;
     *) break ;;
   esac
 done

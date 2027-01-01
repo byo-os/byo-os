@@ -890,6 +890,19 @@ pub struct Glyph {
     pub color: Vec4,
 }
 
+impl Glyph {
+    /// Whether most of the pixel at this point is part of it
+    pub(crate) fn covers(&self, at: Vec2) -> bool {
+        let Mask::Alpha { width, alpha } = &*self.mask else {
+            return false;
+        };
+        let at = (at - self.at).floor().as_ivec2();
+        let is_in = at.x >= 0 && at.y >= 0 && at.x < *width as i32;
+        let index = || at.y as usize * *width as usize + at.x as usize;
+        is_in && alpha.get(index()).is_some_and(|a| *a >= 128)
+    }
+}
+
 impl PartialEq for Glyph {
     fn eq(&self, other: &Self) -> bool {
         Arc::ptr_eq(&self.mask, &other.mask) && (self.at, self.color) == (other.at, other.color)

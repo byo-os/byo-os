@@ -9,7 +9,7 @@ use bevy::prelude::*;
 use bevy::window::{
     PrimaryWindow, RawHandleWrapper, ThreadLockedRawWindowHandleWrapper, WindowRef,
 };
-use byo_raster::{IRect, Paper, Pixmap, Region, Screen, reduce};
+use byo_raster::{IRect, Paper, Pixmap, Region, reduce};
 use softbuffer::{Context, Surface};
 
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
@@ -22,9 +22,9 @@ const MOST_AGE: usize = 4;
 /// With more rectangles than this, one around all of them is less work.
 const MOST_RECTS: usize = 16;
 
+#[derive(Default)]
 pub struct Windows {
     all: EntityHashMap<Presented>,
-    paper: Option<Paper>,
     /// Another way to get to a window won't work, either.
     failed: HashMap<Entity, UVec2>,
 }
@@ -40,21 +40,13 @@ struct Presented {
 }
 
 impl Windows {
-    pub fn new(paper: Option<Screen>) -> Self {
-        Self {
-            all: EntityHashMap::default(),
-            paper: paper.map(Paper::new),
-            failed: HashMap::new(),
-        }
-    }
-
     /// Show `picture`, of which `damage` is new, or `paper`, which is the same in the colors of the screen. With `is_all`,
     /// the window gets everything again, as its system may have forgotten it.
     pub fn present(
         &mut self,
         world: &mut World,
         picture: &Pixmap,
-        paper: Option<&Pixmap>,
+        paper: Option<(&Pixmap, &Paper)>,
         damage: &Region,
         is_all: bool,
     ) {
@@ -107,8 +99,7 @@ impl Windows {
             let Some(shown) = self.all.get_mut(&entity) else {
                 continue;
             };
-            let own = self.paper.as_ref();
-            let new = shown.update(size, parts, picture, paper.zip(own), damage);
+            let new = shown.update(size, parts, picture, paper, damage);
             if new.is_empty() && !is_all {
                 continue;
             }
@@ -215,7 +206,7 @@ impl Presented {
         reduce(from, part.offset, part.ratio, &mut all, needed);
         if let Some(paper) = paper {
             let mut shown = Pixmap::new(content);
-            paper.show(&all, &mut shown, needed);
+            paper.show(&all, &mut shown, needed, &[]);
             all = shown;
         }
         for y in to.y0..to.y1 {

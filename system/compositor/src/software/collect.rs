@@ -563,13 +563,17 @@ impl NodeItems<'_, '_, '_> {
         if effects.is_some_and(|e| e.backdrop_invert) && !has_group && opacity >= 0.5 {
             self.put((stack.0, order::INVERT), place, &clip, Look::Invert(shape));
         }
+        let is_bubble = effects.is_some_and(|e| e.bubble > 0.0) && !has_group;
         let effects =
             effects.filter(|_| self.software.is_plain || (self.software.is_direct && !has_group));
         if let Some(effects) = effects.filter(|_| !has_group) {
             self.soft_shadow(stack.0, effects, node, scale, place, shape, &clip);
         }
-        if let Some(shadows) = shadows {
-            self.shadows(stack.0, shadows, node, scale, window, props, place, &clip);
+        let is_above = shadows.is_some_and(|shadows| {
+            self.shadows(stack.0, shadows, node, scale, window, props, place, &clip)
+        });
+        if is_bubble && !is_above {
+            self.bubble_shadow(stack.0, scale, place, shape, &clip);
         }
         let background = background.map_or(Color::NONE, |b| b.0);
         let background = match effects {
@@ -706,6 +710,7 @@ impl NodeItems<'_, '_, '_> {
         self.put((stack, order::BORDER), place, clip, look);
     }
 
+    /// Returns whether it is far above others, so that it has a [crisp one](Self::crisp_shadow).
     #[allow(clippy::too_many_arguments)]
     fn shadows(
         &mut self,
@@ -717,7 +722,7 @@ impl NodeItems<'_, '_, '_> {
         props: Option<&ViewProps>,
         place: Affine2,
         clip: &Clip,
-    ) {
+    ) -> bool {
         let size = node.size;
         let resolve = |val: Val, all: f32| {
             val.resolve(scale, all, window, node.em_size, node.rem_size)
@@ -727,10 +732,27 @@ impl NodeItems<'_, '_, '_> {
         // See `rings.rs`.
         let has_own = props.is_some_and(|p| p.tw_ring.is_some());
         let ours = shadows.len() - usize::from(has_own).min(shadows.len());
+        let is_crisp = self.software.paper.is_some_and(|p| !p.is_smooth());
+        let mut is_above = false;
+        if is_crisp {
+            // How high something is above others. All windows have large shadows, but that of the one in front is much darker.
+            let all = shadows.iter().filter_map(|s| {
+                let blur = resolve(s.blur_radius, size.x) / scale;
+                let wide = if s.color.alpha() > 0.6 { 4.0 } else { 2.0 };
+                (blur > 10.0 && !s.color.is_fully_transparent()).then_some(wide)
+            });
+            if let Some(wide) = all.reduce(f32::max) {
+                let wide = (wide * scale).round().max(1.0);
+                self.crisp_shadow(stack, wide, size, radii, place, clip);
+                is_above = true;
+            }
+        }
         for (i, shadow) in shadows.iter().enumerate() {
             let blur = resolve(shadow.blur_radius, size.x);
             let spread = resolve(shadow.spread_radius, size.x);
-            if shadow.color.is_fully_transparent() || (self.software.is_simple && blur > 0.0) {
+            if shadow.color.is_fully_transparent()
+                || ((self.software.is_simple || is_crisp) && blur > 0.0)
+            {
                 continue;
             }
             let (new, radii) = if i < ours && spread > 0.0 && blur <= 0.0 {
@@ -762,6 +784,68 @@ impl NodeItems<'_, '_, '_> {
                 color: light(shadow.color, self.opacity),
             });
             self.put((stack, order::SHADOW), place, clip, look);
+        }
+        is_above
+    }
+
+    /// A soft shadow would only be dirt on a screen with few colors. Instead, things that are above others have one with sharp
+    /// edges at the right and below, as on the first desktops. That of the window in front is wider.
+    #[allow(clippy::too_many_arguments)]
+    fn crisp_shadow(
+        &mut self,
+        stack: u32,
+        wide: f32,
+        size: Vec2,
+        corners: Corners,
+        place: Affine2,
+        clip: &Clip,
+    ) {
+        let look = Look::Fill(Fill {
+            shape: RoundBox {
+                min: Vec2::splat(wide),
+                max: size + wide,
+                corners,
+            },
+            color: Vec4::W,
+            is_inverted: false,
+        });
+        let count = self.to.len();
+        self.put((stack, order::SHADOW), place, clip, look);
+        let is_new = self.to.len() > count;
+        // Every other pixel, so that one still sees what is below
+        if let Some(new) = self.to.last_mut().filter(|_| is_new) {
+            new.item.dots = Some(1.0);
+        }
+    }
+
+    /// A bubble is only a bit above what is around it, so with few colors it has a line of dots at the right and below. One can see
+    /// through bubbles, so nothing of it may be below them.
+    fn bubble_shadow(
+        &mut self,
+        stack: u32,
+        scale: f32,
+        place: Affine2,
+        shape: RoundBox,
+        clip: &Clip,
+    ) {
+        if self.software.paper.is_none_or(|p| p.is_smooth()) {
+            return;
+        }
+        let wide = scale.round().max(1.0);
+        let look = Look::Border(Border {
+            shape: RoundBox {
+                min: shape.min + wide,
+                max: shape.max + wide,
+                ..shape
+            },
+            widths: Vec4::new(0.0, 0.0, wide, wide),
+            colors: [Vec4::W; 4],
+        });
+        let count = self.to.len();
+        self.put((stack, order::SHADOW), place, clip, look);
+        let is_new = self.to.len() > count;
+        if let Some(new) = self.to.last_mut().filter(|_| is_new) {
+            new.item.dots = Some(1.0);
         }
     }
 
@@ -828,6 +912,12 @@ impl NodeItems<'_, '_, '_> {
         if is_see_through && !has_outline && lines.outer.is_none() && lines.inner.is_none() {
             let strength = if self.software.is_simple { 0.8 } else { 0.3 };
             let strength = strength * effects.bubble.clamp(0.5, 1.0);
+            // With few colors, a fainter one would be dots, which are for those that can't be used.
+            let is_rough = self.software.paper.is_some_and(|p| !p.is_smooth());
+            let strength = match is_rough && effects.bubble > 0.0 {
+                true => 1.0,
+                false => strength,
+            };
             let color = Color::srgba(0.5, 0.5, 0.5, strength);
             self.line(stack, place, shape, scale.round().max(1.0), color, clip);
         }
@@ -923,6 +1013,25 @@ impl NodeItems<'_, '_, '_> {
                 }
                 false => Corners::default(),
             };
+            let whole = self.space.place * place;
+            let is_crisp = self.software.paper.is_some_and(|p| !p.is_smooth());
+            let is_upright = whole.matrix2.abs_diff_eq(Mat2::IDENTITY, 1e-4);
+            let is_all = from.min == Vec2::ZERO && from.max == all;
+            if is_crisp && is_upright && is_all && is_whole {
+                let size = (max - min).round().as_uvec2();
+                let id = image.image.id();
+                if let Some(symbol) = self.pictures.symbol(id, &self.parts.images, size) {
+                    let corner = (whole.translation + min).round() - whole.translation;
+                    let glyph = Glyph {
+                        mask: symbol.mask,
+                        at: corner + symbol.at.as_vec2(),
+                        color: tint * symbol.color.extend(1.0),
+                    };
+                    let look = Look::Glyphs(Arc::new(Glyphs(vec![glyph])));
+                    self.put((stack, order::IMAGE), place, clip, look);
+                    continue;
+                }
+            }
             let look = Look::Picture(Picture {
                 shape: RoundBox {
                     min,
@@ -979,6 +1088,10 @@ impl NodeItems<'_, '_, '_> {
                 let order = (stack, order::INVERT);
                 self.put(order, place, clip, Look::Invert(group.node));
             }
+        }
+        if effects.is_some_and(|e| e.bubble > 0.0 && e.drop_shadow.is_none()) {
+            let place = Affine2::from_translation(corner) * group.to_node.inverse();
+            self.bubble_shadow(stack, group.unit, place, group.node, clip);
         }
         let key = (self.entity.to_bits(), 0);
         let place = self.space.place * Affine2::from_translation(corner);

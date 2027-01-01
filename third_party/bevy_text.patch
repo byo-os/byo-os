@@ -72,7 +72,7 @@
  /// Information about a glyph in an atlas.
 --- a/src/hard.rs
 +++ b/src/hard.rs
-@@ -0,0 +1,775 @@
+@@ -0,0 +1,887 @@
 +//! BYO/OS: letters for screens that only have a few colors, such as e-ink in black and white. Each pixel is part of a letter
 +//! or not, so strokes have to be right at pixels, and can't be lost or twice as wide because of where they happen to be.
 +
@@ -163,7 +163,7 @@
 +        spaces.min()
 +    }
 +
-+    /// This letter, which is `base` with something above or below, if that is `tuned` instead, and has `mark` above it
++    /// This letter, which is `base` with something above, below or to the right, if that is `tuned` instead, and has `mark` above it
 +    fn with_base(
 +        &self,
 +        base: &HardGlyph,
@@ -200,10 +200,25 @@
 +        });
 +        let marks = marks.flatten();
 +        let has_mark = marks.is_some();
++        // That of ď and ľ is next to the letter, and that of Ľ above its foot. If there is something above or below, others are only what
++        // is different in the letter itself.
++        let has_more = |y: &i32| *y < top || *y > bottom;
++        let can_be_beside = !own.iter().any(|(_, y)| has_more(y));
++        let is_beside = |x: i32, y: i32| can_be_beside && base.iter().filter(|at| at.1 == y).all(|at| at.0 < x);
++        // What is nearly in the middle of a letter should be, also if the letter is drawn a bit wider.
++        let aside = match (middle(&above), middle(&tuned)) {
++            (Some(own), Some(of_letter)) if (own + 2 * by - of_letter).abs() <= 3 => {
++                by - (own + 2 * by - of_letter).div_euclid(2)
++            }
++            _ => by,
++        };
++        let right = |all: &[(i32, i32)]| all.iter().map(|at| at.0).max();
++        let (right, new_right) = (right(&base)?, right(&tuned)?);
 +        let others = own.into_iter().filter_map(|(x, y)| match y {
 +            y if y < top && has_mark => None,
-+            y if y < top => Some((x + by, y + new_top - top)),
++            y if y < top => Some((x + aside, y + new_top - top)),
 +            y if y > bottom => Some((x + by, y + new_bottom - bottom)),
++            _ if is_beside(x, y) => Some((x + new_right - right, y + new_top - top)),
 +            _ => None,
 +        });
 +        let all: Vec<_> = others.chain(marks.into_iter().flatten()).chain(tuned.iter().copied()).collect();
@@ -483,6 +498,72 @@
 +        }
 +    }
 +
++    /// Of a picture in `width` columns, which is how much of each pixel is covered. That says where edges are within a pixel.
++    fn of_alpha(alpha: &[u8], width: u32, scale: f32) -> Self {
++        let (wide, high) = (width as i32, (alpha.len() / width.max(1) as usize) as i32);
++        let at = |x: i32, y: i32| match x >= 0 && y >= 0 && x < wide && y < high {
++            true => f32::from(alpha[(y * wide + x) as usize]),
++            false => 0.0,
++        };
++        let size = [wide, high].map(|v| (v as f32 * scale).ceil() as i32);
++        let mask = (0..size[1]).flat_map(|y| {
++            (0..size[0]).map(move |x| {
++                let [x, y] = [x, y].map(|v| (v as f32 + 0.5) / scale - 0.5);
++                let (left, top) = (x.floor(), y.floor());
++                let (x, y) = (x - left, y - top);
++                let (left, top) = (left as i32, top as i32);
++                let row = |y: i32| at(left, y) * (1.0 - x) + at(left + 1, y) * x;
++                // A line of one pixel that lies between two is only half in each of them.
++                let covered = row(top) * (1.0 - y) + row(top + 1) * y;
++                (covered * 1.1).min(255.0) as u8
++            })
++        });
++        let mask: Vec<u8> = mask.collect();
++        // Without what is empty at the sides
++        let has = |x: i32| (0..size[1]).any(|y| mask[(y * size[0] + x) as usize] >= 128);
++        let left = (0..size[0]).find(|x| has(*x)).unwrap_or(0);
++        let right = (left..size[0]).rev().find(|x| has(*x)).map_or(left, |x| x + 1);
++        let rows = mask.chunks_exact(size[0].max(1) as usize);
++        Self {
++            mask: rows.flat_map(|row| row[left as usize..right as usize].to_vec()).collect(),
++            left,
++            top: 0,
++            width: right - left,
++            height: size[1],
++        }
++    }
++
++    /// How wide most strokes are, in large pixels. There is none if it is only areas.
++    fn stroke(&self, scale: i32) -> Option<f32> {
++        let most = scale * 4;
++        let mut counts = vec![0; most as usize];
++        let mut count = |is_column: bool, lines: i32, until: i32| {
++            for line in (scale / 4..lines).step_by((scale / 2) as usize) {
++                let point = |at: i32| if is_column { (line, at) } else { (at, line) };
++                let mut at = 0;
++                while at < until {
++                    let (x, y) = point(at);
++                    let Some((start, end)) = self.run(x, y, is_column) else {
++                        at += 1;
++                        continue;
++                    };
++                    at = end;
++                    let (x, y) = point((start + end) / 2);
++                    let other = self.run(x, y, !is_column).map_or(0, |(a, b)| b - a);
++                    // Only those that go straight down or to the side say how wide they are.
++                    if end - start < most && other > (end - start) * 2 {
++                        counts[(end - start) as usize] += 1;
++                    }
++                }
++            }
++        };
++        count(false, self.height, self.left + self.width);
++        count(true, self.left + self.width, self.height);
++        let near = |at: usize| counts[at.saturating_sub(1)..(at + 2).min(counts.len())].iter().sum::<i32>();
++        let best = (1..counts.len()).rev().max_by_key(|at| near(*at))?;
++        (near(best) > 0).then(|| best as f32 / scale as f32)
++    }
++
 +    fn has(&self, x: i32, y: i32) -> bool {
 +        let (x, y) = (x - self.left, y - self.top);
 +        let is_in = x >= 0 && y >= 0 && x < self.width && y < self.height;
@@ -542,7 +623,24 @@
 +/// An upright one is `real` pixels wide, but should be `upright`, and others `flat`.
 +fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
 +    let scale = if size > 48.0 { 4 } else { 16 };
-+    let fine = Fine::new(path, scale);
++    draw_fine(&Fine::new(path, scale), scale, real, (upright, flat))
++}
++
++/// A symbol in one color, such as a magnifying glass, from a picture of it with `width` columns of pixels that say how much of each
++/// is covered. It is made `scale` times as large. `left` and `top` are from the corner of the picture.
++pub fn symbol(alpha: &[u8], width: u32, scale: f32) -> HardGlyph {
++    const FINE: i32 = 16;
++    let fine = Fine::of_alpha(alpha, width, scale * FINE as f32);
++    let real = fine.stroke(FINE).unwrap_or(1.0);
++    let wide = real.round().max(1.0);
++    let glyph = draw_fine(&fine, FINE, real, (wide, wide));
++    match fine.is_mirrored() {
++        true => mirror(glyph),
++        false => glyph,
++    }
++}
++
++fn draw_fine(fine: &Fine, scale: i32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
 +    let (left, top) = (fine.left.div_euclid(scale) - 1, fine.top.div_euclid(scale) - 1);
 +    let right = (fine.left + fine.width).div_euclid(scale) + 2;
 +    let bottom = (fine.top + fine.height).div_euclid(scale) + 2;
@@ -609,7 +707,9 @@
 +                    // Where a stroke turns from one direction to the other, it can be missing in both.
 +                    let mut all = start.div_euclid(scale)..=(end - 1).div_euclid(scale);
 +                    let is_there = all.any(|i| index(i).is_some_and(|i| glyph.pixels[i]));
-+                    if is_stroke(length, other) && length > half && !is_there {
++                    // The side of an upright stroke that reaches into the next column isn't missing there.
++                    let is_turning = length < 2 * other;
++                    if is_stroke(length, other) && length > half && is_turning && !is_there {
 +                        for i in pixels(start, end, other).filter_map(index) {
 +                            glyph.pixels[i] = true;
 +                        }
@@ -785,11 +885,23 @@
 +        rows.map(|row| row.contains(&true)).collect()
 +    };
 +    let has_rows = rows(&glyph);
++    // Nor must the middle stroke of a Ш get lost.
++    let strokes = |glyph: &HardGlyph| -> Vec<usize> {
++        let rows = glyph.pixels.chunks_exact(width);
++        let count = |row: &[bool]| row.chunk_by(|a, b| a == b).filter(|run| run[0]).count();
++        rows.map(count).collect()
++    };
++    let own_strokes = strokes(&glyph);
++    let has_strokes = |new: &HardGlyph| {
++        let new = strokes(new);
++        let other = new.iter().zip(&own_strokes).filter(|(a, b)| a != b).count();
++        other * 4 <= has_rows.iter().filter(|has| **has).count()
++    };
 +    let best = [(first, last), (first, last.saturating_sub(1)), (first + 1, last)]
 +        .into_iter()
 +        .filter(|(first, last)| first <= last)
 +        .flat_map(|all| [with(all, true), with(all, false)])
-+        .filter(|new| rows(new) == has_rows)
++        .filter(|new| rows(new) == has_rows && has_strokes(new))
 +        .filter(|new| [true, false].map(|is_ink| new.parts(is_ink)) == parts)
 +        .filter(|new| lumps(new) <= lumpy)
 +        // Small signs such as * would be others with that.
@@ -873,7 +985,7 @@
 +);
 --- a/src/pipeline.rs
 +++ b/src/pipeline.rs
-@@ -11,11 +11,10 @@
+@@ -11,17 +11,16 @@
  use bevy_reflect::{std_traits::ReflectDefault, Reflect};
  use core::hash::BuildHasher;
  use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
@@ -886,6 +998,13 @@
      error::TextError,
      get_glyph_atlas_info,
      parley_context::{FontCx, LayoutCx, ScaleCx},
+     ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
+     Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
+-    TextFont, TextLayout,
++    FontFeatureTag, FontFeatures, TextFont, TextLayout,
+ };
+ use crate::{RemSize, TextBrush};
+ 
 @@ -84,6 +83,7 @@
          base_rem_size: RemSize,
      ) -> Result<(), TextError> {
@@ -906,17 +1025,22 @@
              let text = self.text_buffer.as_str();
              let layout = &mut computed.layout;
  
-@@ -209,6 +214,9 @@
+@@ -209,6 +214,14 @@
                  }
              }
  
 +            // BYO/OS: see `ComputedTextBlock::line_box`.
 +            let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
 +
++            let plain = FontFeatures::builder()
++                .set(FontFeatureTag::STANDARD_LIGATURES, 0)
++                .set(FontFeatureTag::CONTEXTUAL_LIGATURES, 0)
++                .set(FontFeatureTag::CONTEXTUAL_ALTERNATES, 0)
++                .build();
              let mut start = 0;
              for section in sections.drain(..) {
                  match section.text_item {
-@@ -229,6 +237,14 @@
+@@ -229,6 +242,14 @@
  
                          let resolved_family = text_font.font.resolve_font_family(fonts)?;
  
@@ -931,7 +1055,26 @@
                          builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
                          builder.push(
                              StyleProperty::Brush(TextBrush::new(
-@@ -282,6 +298,25 @@
+@@ -258,10 +279,14 @@
+                             StyleProperty::FontStyle(text_font.style.into()),
+                             range.clone(),
+                         );
+-                        builder.push(
+-                            StyleProperty::FontFeatures((&text_font.font_features).into()),
+-                            range.clone(),
+-                        );
++                        // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
++                        // them special. Other scripts can't do without that.
++                        let is_hard = text_font.font_smoothing == FontSmoothing::None;
++                        let features = match is_hard && text.chars().all(|c| c < '\u{590}' || !c.is_alphabetic()) {
++                            true => &plain,
++                            false => &text_font.font_features,
++                        };
++                        builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
+                         builder.push(
+                             StyleProperty::FontVariations((&text_font.font_variations).into()),
+                             range,
+@@ -282,6 +307,25 @@
  
              builder.build_into(layout, text);
              layout_with_bounds(layout, bounds, justify);
@@ -957,7 +1100,7 @@
              Ok(())
          };
  
-@@ -354,11 +389,17 @@
+@@ -354,11 +398,17 @@
          computed.needs_rerender = false;
          layout_info.clear();
  
@@ -977,7 +1120,7 @@
              for item in line.items() {
                  match item {
                      PositionedLayoutItem::GlyphRun(glyph_run) => {
-@@ -368,6 +409,18 @@
+@@ -368,6 +418,18 @@
                          let font = run.font();
                          let font_size = run.font_size();
                          let coords = run.normalized_coords();
@@ -996,7 +1139,7 @@
                          let variations_hash = FixedHasher.hash_one(coords);
                          let font_atlas_key = FontAtlasKey {
                              id: font.data.id() as u32,
-@@ -386,6 +439,17 @@
+@@ -386,6 +448,17 @@
  
                          let mut maybe_scaler = None;
  
@@ -1014,7 +1157,7 @@
                          for glyph in glyph_run.positioned_glyphs() {
                              let Ok(glyph_id) = u16::try_from(glyph.id) else {
                                  continue;
-@@ -413,23 +477,49 @@
+@@ -413,23 +486,49 @@
                                                  .build(),
                                          );
                                      }
@@ -1072,7 +1215,7 @@
                                      } else {
                                          glyph_pos
                                      }
-@@ -437,6 +527,8 @@
+@@ -437,6 +536,8 @@
                                  atlas_info,
                                  section_index,
                                  line_index: line_index as u32,
@@ -1081,7 +1224,7 @@
                              });
                          }
  
-@@ -448,10 +540,10 @@
+@@ -448,10 +549,10 @@
                                  glyph_run.offset() + glyph_run.advance(),
                                  line.metrics().block_max_coord,
                              ),
@@ -1094,7 +1237,7 @@
                              underline_thickness: run.metrics().underline_size,
                          });
                      }
-@@ -476,6 +568,30 @@
+@@ -476,6 +577,30 @@
      }
  }
  
@@ -1125,7 +1268,7 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
-@@ -487,6 +603,9 @@
+@@ -487,6 +612,9 @@
      pub scale_factor: f32,
      /// Scaled and positioned glyphs in screenspace
      pub glyphs: Vec<PositionedGlyph>,
@@ -1135,7 +1278,7 @@
      /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
      /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
      /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
-@@ -511,6 +630,7 @@
+@@ -511,6 +639,7 @@
      pub fn clear(&mut self) {
          self.scale_factor = 1.;
          self.glyphs.clear();
@@ -1143,7 +1286,7 @@
          self.inline_boxes.clear();
          self.run_geometry.clear();
          self.size = Vec2::ZERO;
-@@ -525,6 +645,7 @@
+@@ -525,6 +654,7 @@
          Self {
              scale_factor: 1.,
              glyphs: Default::default(),
@@ -1262,9 +1405,9 @@
 +    ('\u{302}', "AÂEÊIÎOÔUÛaâeêıîoôuûCĈcĉGĜgĝHĤhĥJĴȷĵSŜsŝWŴwŵYŶyŷ"),
 +    ('\u{303}', "AÃNÑOÕaãnñoõIĨıĩUŨuũ"),
 +    ('\u{304}', "AĀaāEĒeēIĪıīOŌoōUŪuū"),
-+    ('\u{306}', "AĂaăEĔeĕGĞgğIĬıĭOŎoŏUŬuŭ"),
++    ('\u{306}', "AĂaăEĔeĕGĞgğIĬıĭOŎoŏUŬuŭИЙийУЎуў"),
 +    ('\u{307}', "CĊcċEĖeėGĠgġIİZŻzż"),
-+    ('\u{308}', "AÄEËIÏOÖUÜaäeëıïoöuüyÿYŸWẄwẅ"),
++    ('\u{308}', "AÄEËIÏOÖUÜaäeëıïoöuüyÿYŸWẄwẅЕЁеёІЇії"),
 +    ('\u{30a}', "AÅaåUŮuů"),
 +    ('\u{30b}', "OŐoőUŰuű"),
 +    ('\u{30c}', "CČcčDĎEĚeěNŇnňRŘrřSŠsšTŤZŽzžAǍaǎGǦgǧ"),
@@ -1553,7 +1696,7 @@
 +        };
 +        // Words have to be farther apart than letters with strokes of this width.
 +        let blank = font.charmap().map(' ').map(|id| id.to_u32());
-+        let between = (size / 4.0).round().max(3.0) as i32;
++        let between = (size * 0.3).ceil().max(3.0) as i32;
 +        let mut before = 0.0;
 +        for (i, advance) in advances.iter_mut().enumerate() {
 +            let glyph = |i: usize| u16::try_from(*glyphs.get(i)?).ok();

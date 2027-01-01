@@ -20,7 +20,7 @@ use crate::{
     parley_context::{FontCx, LayoutCx, ScaleCx},
     ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
     Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
-    TextFont, TextLayout,
+    FontFeatureTag, FontFeatures, TextFont, TextLayout,
 };
 use crate::{RemSize, TextBrush};
 
@@ -217,6 +217,11 @@ impl TextPipeline {
             // BYO/OS: see `ComputedTextBlock::line_box`.
             let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
 
+            let plain = FontFeatures::builder()
+                .set(FontFeatureTag::STANDARD_LIGATURES, 0)
+                .set(FontFeatureTag::CONTEXTUAL_LIGATURES, 0)
+                .set(FontFeatureTag::CONTEXTUAL_ALTERNATES, 0)
+                .build();
             let mut start = 0;
             for section in sections.drain(..) {
                 match section.text_item {
@@ -274,10 +279,14 @@ impl TextPipeline {
                             StyleProperty::FontStyle(text_font.style.into()),
                             range.clone(),
                         );
-                        builder.push(
-                            StyleProperty::FontFeatures((&text_font.font_features).into()),
-                            range.clone(),
-                        );
+                        // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
+                        // them special. Other scripts can't do without that.
+                        let is_hard = text_font.font_smoothing == FontSmoothing::None;
+                        let features = match is_hard && text.chars().all(|c| c < '\u{590}' || !c.is_alphabetic()) {
+                            true => &plain,
+                            false => &text_font.font_features,
+                        };
+                        builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
                         builder.push(
                             StyleProperty::FontVariations((&text_font.font_variations).into()),
                             range,

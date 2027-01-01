@@ -2,11 +2,13 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, TryRecvError, sync_channel};
 
 use bevy::asset::io::file::FileAssetReader;
 use bevy::prelude::*;
-use bevy::text::{FontAtlasSet, FontCx, FontVariationTag, FontVariations};
+use bevy::text::tuned::Tuned;
+use bevy::text::{FontAtlasSet, FontCx, FontVariationTag, FontVariations, LayoutCx, ScaleCx};
 use byo::FromProps;
 use parley::GenericFamily;
 use parley::fontique::{Blob, Collection, FontInfoOverride};
@@ -723,6 +725,13 @@ pub fn folders_of_tuned() -> Vec<PathBuf> {
     let own = folder_of_data().map(|d| d.join("byo/tuned"));
     let ours = assets_dir().join("fonts/tuned");
     std::iter::once(ours).chain(own).collect()
+}
+
+/// Have letters that aren't smooth look as these say.
+pub fn use_tuned(world: &mut World) {
+    let tuned = Arc::new(Tuned::new(folders_of_tuned()));
+    world.get_resource_or_init::<ScaleCx>().1.tuned = tuned.clone();
+    world.get_resource_or_init::<LayoutCx>().0.whole_advances = Some(tuned);
 }
 
 fn folder_of_data() -> Option<PathBuf> {

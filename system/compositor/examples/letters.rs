@@ -126,6 +126,9 @@ fn show(font: &mut Font, tuned: &Arc<Tuned>, out: &str, sizes: &[u32], text: &st
             builder.push_default(parley::StyleProperty::FontSize(*size as f32));
             let weight = parley::FontWeight::new(font.weight);
             builder.push_default(parley::StyleProperty::FontWeight(weight));
+            // As the compositor does it, as joined letters have no drawing of their own
+            let features = parley::FontFeatures::Source(r#""liga" 0, "clig" 0, "calt" 0"#.into());
+            builder.push_default(parley::StyleProperty::FontFeatures(features));
             let mut layout = builder.build(line);
             layout.break_all_lines(None);
             let items = layout.lines().flat_map(|l| l.items().collect::<Vec<_>>());

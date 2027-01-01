@@ -131,6 +131,9 @@ Open [Display](byo-settings:display) and drag the Scale slider. The recommended 
 
 To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
+If letters look blurry on a display with large pixels, turn off Smooth text in [Appearance](byo-settings:looks), or choose Only large text. Letters are then made of whole
+pixels.
+
 ## See videos in high dynamic range
 
 If your display can show it, [Display](byo-settings:display) has High dynamic range. With Automatic, it is on while there is a video or picture that has it. Its bright parts are brighter than white then, and everything else stays as it is.

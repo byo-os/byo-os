@@ -170,6 +170,7 @@ pub fn main() {
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
         .add_systems(Update, screens::frame_layers);
+    font::use_tuned(app.world_mut());
     match software {
         Some(software) => software.build(&mut app),
         None => {

@@ -30,9 +30,9 @@ const WITH_ACCENTS: [(char, &str); 12] = [
     ('\u{302}', "AÂEÊIÎOÔUÛaâeêıîoôuûCĈcĉGĜgĝHĤhĥJĴȷĵSŜsŝWŴwŵYŶyŷ"),
     ('\u{303}', "AÃNÑOÕaãnñoõIĨıĩUŨuũ"),
     ('\u{304}', "AĀaāEĒeēIĪıīOŌoōUŪuū"),
-    ('\u{306}', "AĂaăEĔeĕGĞgğIĬıĭOŎoŏUŬuŭ"),
+    ('\u{306}', "AĂaăEĔeĕGĞgğIĬıĭOŎoŏUŬuŭИЙийУЎуў"),
     ('\u{307}', "CĊcċEĖeėGĠgġIİZŻzż"),
-    ('\u{308}', "AÄEËIÏOÖUÜaäeëıïoöuüyÿYŸWẄwẅ"),
+    ('\u{308}', "AÄEËIÏOÖUÜaäeëıïoöuüyÿYŸWẄwẅЕЁеёІЇії"),
     ('\u{30a}', "AÅaåUŮuů"),
     ('\u{30b}', "OŐoőUŰuű"),
     ('\u{30c}', "CČcčDĎEĚeěNŇnňRŘrřSŠsšTŤZŽzžAǍaǎGǦgǧ"),
@@ -321,7 +321,7 @@ impl WholeAdvances for Tuned {
         };
         // Words have to be farther apart than letters with strokes of this width.
         let blank = font.charmap().map(' ').map(|id| id.to_u32());
-        let between = (size / 4.0).round().max(3.0) as i32;
+        let between = (size * 0.3).ceil().max(3.0) as i32;
         let mut before = 0.0;
         for (i, advance) in advances.iter_mut().enumerate() {
             let glyph = |i: usize| u16::try_from(*glyphs.get(i)?).ok();

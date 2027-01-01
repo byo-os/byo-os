@@ -294,6 +294,12 @@ fn draw_item(
             (cell.x + cell.y) % 2 == 0
         };
         let only = |is_dot: bool, color: Vec4| if is_dot { color } else { Vec4::ZERO };
+        // On the same pixels as the dots of `Paper`, or both together would be stripes
+        let place = item.place;
+        let is_on_dot = |p: Vec2| {
+            let p = place.transform_point2(p).floor().as_ivec2();
+            (p.x + p.y) % 2 != 0
+        };
         match &item.look {
             Look::Fill(l) => to.each(|p| only(checks(p), Hard(l).at(p)), true),
             Look::Border(l) if l.widths.min_element() == l.widths.max_element() => {
@@ -306,19 +312,21 @@ fn draw_item(
             }
             // Only some sides, which are straight
             Look::Border(l) => to.each(|p| only(checks(p), Hard(l).at(p)), true),
+            // Symbols, whose pixels are all or nothing
+            Look::Glyphs(l) => to.each(
+                |p| {
+                    let color = l.0.iter().find_map(|g| g.covers(p).then_some(g.color));
+                    only(is_on_dot(p), color.unwrap_or_default())
+                },
+                true,
+            ),
             Look::Picture(l) => {
-                // On the same pixels as the dots of `Paper`, or both together would be stripes
-                let place = item.place;
-                let is_dot = |p: Vec2| {
-                    let p = place.transform_point2(p).floor().as_ivec2();
-                    (p.x + p.y) % 2 != 0
-                };
                 // A gray would be a pattern, too, and only what is in both would be left.
                 let pure = |c: Vec4| {
                     let light = c.truncate().dot(vec3(0.2126, 0.7152, 0.0722));
                     Vec3::splat(if light < 0.5 * c.w { 0.0 } else { c.w }).extend(c.w)
                 };
-                to.each(|p| only(is_dot(p), pure(l.at(p))), true);
+                to.each(|p| only(is_on_dot(p), pure(l.at(p))), true);
             }
             _ => {}
         }

@@ -40,6 +40,8 @@ pub struct Theme {
     pub is_bare: bool,
     /// There are too few colors for smooth edges, so letters are made of whole pixels.
     pub is_hard: bool,
+    /// The same for text that is smaller than this, in pixels of the display, as someone wants that.
+    smooth_from: f32,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -80,6 +82,7 @@ const DEFAULT: Theme = Theme {
     is_still: false,
     is_bare: false,
     is_hard: false,
+    smooth_from: 0.0,
     is_phone: false,
     has_tool_names: false,
     density: 1.0,
@@ -184,8 +187,10 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 ];
 
 impl Theme {
-    pub fn smoothing(&self) -> bevy::text::FontSmoothing {
-        match self.is_hard {
+    /// For text of this size
+    pub fn smoothing(&self, size: f32) -> bevy::text::FontSmoothing {
+        // A size that is as large as the limit is smooth, also if it was rounded on the way.
+        match self.is_hard || size * self.density + 0.01 < self.smooth_from {
             true => bevy::text::FontSmoothing::None,
             false => bevy::text::FontSmoothing::default(),
         }
@@ -682,6 +687,8 @@ pub struct AppearanceProps {
     pub app_accents: bool,
     pub contrast: Option<String>,
     pub text_scale: Option<f32>,
+    /// `off`, or from how many pixels on it is smooth
+    pub text_smoothing: Option<String>,
     pub reduced_motion: bool,
     pub pixel_fonts: Option<String>,
     /// How much larger the mouse pointer is
@@ -721,6 +728,11 @@ impl Theme {
             is_still: false,
             is_bare: false,
             is_hard: false,
+            smooth_from: match props.text_smoothing.as_deref() {
+                Some("off") => f32::INFINITY,
+                Some(size) => size.parse().unwrap_or(0.0),
+                None => 0.0,
+            },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
@@ -789,11 +801,12 @@ pub fn update_theme(
         theme.has_reduced_motion |= software.is_simple;
         theme.is_still = software.is_simple;
         // Faint lines and gray text would only be a few dots.
-        theme.has_contrast |= software.paper.is_some();
+        let is_rough = software.paper.is_some_and(|p| !p.is_smooth());
+        theme.has_contrast |= software.is_eink || is_rough;
         // Paper is white. `byo-settings` knows that, too, so this is only for as long as there is nobody who says it.
-        theme.is_light |= software.paper.is_some() && last.is_none();
-        theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks));
-        theme.is_hard = software.paper.is_some_and(|p| !p.is_smooth());
+        theme.is_light |= software.is_eink && last.is_none();
+        theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks(_)));
+        theme.is_hard = is_rough;
     }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;
@@ -837,6 +850,34 @@ mod tests {
         assert_eq!(phone.size("control"), Some(34.0));
         assert_eq!(phone.size("item"), Some(60.0));
         assert_eq!(phone.text_size("sm"), Some(16.0));
+    }
+
+    #[test]
+    fn small_text_of_whole_pixels() {
+        use bevy::text::FontSmoothing::{AntiAliased, None as Whole};
+        let with = |smoothing: &str, density| {
+            let props = AppearanceProps {
+                text_smoothing: Some(smoothing.into()),
+                ..AppearanceProps::default()
+            };
+            Theme::new(&props, density, None)
+        };
+        for (value, density, size, is) in [
+            ("18", 1.0, 17.0, Whole),
+            ("18", 1.0, 18.0, AntiAliased),
+            ("18", 2.0, 13.0, AntiAliased),
+            ("off", 1.0, 900.0, Whole),
+            ("on", 1.0, 9.0, AntiAliased),
+            ("much", 1.0, 9.0, AntiAliased),
+        ] {
+            assert_eq!(with(value, density).smoothing(size), is, "{value}, {size}");
+        }
+        // With few colors, there is no choice.
+        let few = Theme {
+            is_hard: true,
+            ..with("on", 1.0)
+        };
+        assert_eq!(few.smoothing(40.0), Whole);
     }
 
     #[test]

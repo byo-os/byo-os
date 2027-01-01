@@ -3,6 +3,7 @@
 //! Everything else stays as it is: layout, groups and glass are arranged as for the GPU. [`collect`] finds out what each
 //! camera would draw, [`painter`] draws what of that has changed, and [`present`] puts it into the windows.
 
+mod areas;
 pub mod collect;
 pub mod painter;
 pub mod pictures;
@@ -10,14 +11,10 @@ mod present;
 #[cfg(test)]
 mod tests;
 
-use std::sync::Arc;
-
 use bevy::prelude::*;
 use bevy::render::RenderPlugin;
 use bevy::render::settings::{RenderCreation, WgpuSettings};
-use bevy::text::tuned::Tuned;
-use bevy::text::{LayoutCx, ScaleCx};
-use byo_raster::Screen;
+use byo_raster::{Inks, Screen};
 
 use crate::render::cover::Cover;
 
@@ -33,6 +30,8 @@ pub struct Software {
     pub is_simple: bool,
     /// The colors that there are, if these are only a few
     pub paper: Option<Screen>,
+    /// It takes a while to show something, and each time leaves traces.
+    pub is_eink: bool,
 }
 
 /// What someone has started the compositor with is wrong.
@@ -68,20 +67,32 @@ impl Software {
                 ("--eink", value) => {
                     let new = found.get_or_insert_default();
                     (new.is_direct, new.is_simple) = (true, true);
+                    new.is_eink = true;
                     new.paper = Some(match value {
                         Some("mono") => Screen::Mono,
                         Some("gray4") => Screen::Gray(4),
                         None | Some("gray16") => Screen::Gray(16),
                         Some("color") => Screen::Color(16),
-                        Some("color6") => Screen::Inks,
-                        _ => return Err(wrong()),
+                        Some("color6") => Screen::Inks(Inks::six()),
+                        Some(list) => {
+                            let inks = list.strip_prefix("inks:").and_then(Inks::parse);
+                            Screen::Inks(inks.ok_or_else(wrong)?)
+                        }
                     });
+                }
+                ("--colors", value) => {
+                    let colors = value.and_then(screen).ok_or_else(wrong)?;
+                    found.get_or_insert_default().paper = colors;
                 }
                 _ => {}
             }
         }
         if found.is_none() && !wants_gpu && !has_gpu() {
             found = Some(Self::default());
+        }
+        if let Some(found) = &mut found {
+            // What is seen through glass would only be dirt, and nobody could say what letters on it look good in.
+            found.is_plain |= found.paper.is_some_and(|p| !p.is_smooth());
         }
         Ok(found)
     }
@@ -102,14 +113,33 @@ impl Software {
         let painter = painter::Painter::new(&self);
         // Nobody would draw the picture that hides a change of the theme.
         app.world_mut().get_resource_or_init::<Cover>().is_off = true;
-        let tuned = Arc::new(Tuned::new(crate::font::folders_of_tuned()));
-        let world = app.world_mut();
-        world.get_resource_or_init::<ScaleCx>().1.tuned = tuned.clone();
-        world.get_resource_or_init::<LayoutCx>().0.whole_advances = Some(tuned);
+        crate::font::use_tuned(app.world_mut());
         app.insert_resource(self)
             .insert_non_send(painter)
             .add_systems(Last, painter::draw);
     }
+}
+
+/// The colors that a screen has, by how many there are or by how many bits each of red, green and blue has. `Some(None)` is
+/// all of them.
+pub fn screen(name: &str) -> Option<Option<Screen>> {
+    Some(Some(match name {
+        "all" | "24" | "32" => return Some(None),
+        "2" | "mono" => Screen::Mono,
+        "gray4" => Screen::Gray(4),
+        "gray16" => Screen::Gray(16),
+        "gray64" => Screen::Gray(64),
+        "cga" => Screen::Inks(Inks::cga()),
+        "8" => Screen::Bits(1, 1, 1),
+        "16" | "vga" => Screen::Inks(Inks::vga()),
+        "64" => Screen::Bits(2, 2, 2),
+        "256" => Screen::Indexed,
+        "332" => Screen::Bits(3, 3, 2),
+        "444" => Screen::Bits(4, 4, 4),
+        "555" => Screen::Bits(5, 5, 5),
+        "565" => Screen::Bits(5, 6, 5),
+        _ => Screen::Inks(name.strip_prefix("inks:").and_then(Inks::parse)?),
+    }))
 }
 
 /// Whether the system knows of a GPU. Drivers that only pretend to be one are slower than what is here.
