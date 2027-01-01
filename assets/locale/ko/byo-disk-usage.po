@@ -50,6 +50,12 @@ msgstr "상위 폴더 선택"
 msgid "Toggle Sidebar"
 msgstr "사이드바 보기/가리기"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "비율"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

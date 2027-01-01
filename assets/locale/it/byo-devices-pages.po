@@ -191,7 +191,7 @@ msgstr "Bloccare “{title}”?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Blocco"
+msgstr "Blocca"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1534,7 +1534,6 @@ msgid "Ask the first time"
 msgstr "Chiedi la prima volta"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "Chiedi"
 
@@ -1923,16 +1922,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Con questa pagina puoi recuperare l’account BYO/OS se perdi tutti i dispositivi."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
-msgstr "Su un nuovo dispositivo, apri Impostazioni e scegli \"Configura account\" e \"Accedi…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "Su un nuovo dispositivo, apri Impostazioni e scegli “Configura account” e “Accedi…”."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Chiunque abbia questa pagina può usare l’account. Conservala in un posto sicuro, non"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "inserire mai il suo contenuto in un sito web e non comunicarlo a nessuno."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Chiunque abbia questa pagina può usare l’account. Conservala in un posto sicuro, non inserire mai ciò che contiene in un sito web e non comunicarlo a nessuno."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2423,6 +2418,11 @@ msgid "Or ask"
 msgstr "Oppure chiedi a"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Chiedi"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Ricevi aiuto"
 
@@ -2848,11 +2848,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Le app potrebbero chiudersi e potrebbe essere necessario riavviare il dispositivo."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Installa app…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Installa app"
 
 #: services/devices/pages/src/tasks.rs
@@ -3124,3 +3124,18 @@ msgstr "L’altro dispositivo non risponde."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "L’altro dispositivo ha una versione diversa di BYO/OS. Aggiorna entrambi, poi riprova."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Su un nuovo dispositivo, apri Impostazioni e scegli \"Configura account\" e \"Accedi…\"."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Chiunque abbia questa pagina può usare l’account. Conservala in un posto sicuro, non"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "inserire mai il suo contenuto in un sito web e non comunicarlo a nessuno."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Installa app…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Installa app"

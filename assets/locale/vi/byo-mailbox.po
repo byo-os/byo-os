@@ -108,6 +108,12 @@ msgstr "Trả lời"
 msgid "Reply to All"
 msgstr "Trả lời tất cả"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Chuyển tiếp"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "Toàn màn hình"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "Thư mục"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "Chuyển tiếp"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -611,7 +611,7 @@ msgstr "30 giây"
 
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "Yêu cầu"
+msgstr "Hỏi"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -648,6 +648,10 @@ msgstr "Soạn thư"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "Thời gian chờ hoàn tác gửi"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Không có (chỉ trên máy tính này)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

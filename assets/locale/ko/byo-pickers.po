@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "메모"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "숫자"
+msgstr "번호"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "중간"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "굵게"
@@ -912,3 +912,6 @@ msgstr "검은색"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "불투명도"
+
+#~ msgid "Number"
+#~ msgstr "숫자"

@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "コンテナ"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "画像"
+msgstr "イメージ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "サブネット"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "画像"
+msgstr "イメージ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "Enterキーを押すと新しいセッションが始まります。"
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "不明なエラー"
+
+#~ msgid "Images"
+#~ msgstr "画像"
+
+#~ msgid "Image"
+#~ msgstr "画像"

@@ -210,7 +210,6 @@ msgstr "A marca tem de ser “seen” ou “flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Arquivar"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Rascunhos"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "Enviada"
+msgstr "Enviadas"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Arquivo"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "A conta com que foi escrita já não existe."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "A mensagem foi enviada, mas não foi possível adicioná-la à pasta Enviadas: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Enviada"

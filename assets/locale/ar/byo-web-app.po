@@ -32,8 +32,9 @@ msgstr "إزالة التطبيق…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "المجلد الرئيسي"
+msgstr "الصفحة الرئيسية"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -208,3 +209,6 @@ msgstr "يمكن لتطبيقات الويب فتح {most} MB كحد أقصى ف
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "من {site}"
+
+#~ msgid "Home"
+#~ msgstr "المجلد الرئيسي"

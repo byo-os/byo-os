@@ -384,11 +384,13 @@ msgstr "Sygnał"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Odebrano"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Wysłano"
 
@@ -528,7 +530,7 @@ msgstr "Poziom"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Stan baterii"
+msgstr "Kondycja"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -654,6 +656,7 @@ msgid "Read-only"
 msgstr "Tylko do odczytu"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Format"
 
@@ -1045,3 +1048,12 @@ msgstr "Nie odpowiada"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Działa"
+
+#~ msgid "Received"
+#~ msgstr "Odebrano"
+
+#~ msgid "Sent"
+#~ msgstr "Wysłano"
+
+#~ msgid "Format"
+#~ msgstr "Format"

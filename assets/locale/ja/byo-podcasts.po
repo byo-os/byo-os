@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "このエピソードはもう利用できません"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "ノート"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "チャプター"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "文字起こし"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "チャプターなし"
 
@@ -526,10 +539,6 @@ msgstr "ブックマーク{number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "ブックマークを取り除く"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "チャプター"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

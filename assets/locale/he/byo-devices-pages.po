@@ -191,7 +191,7 @@ msgstr "לחסום את ״{title}״?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "בלוק"
+msgstr "חסימה"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1536,9 +1536,8 @@ msgid "Ask the first time"
 msgstr "לשאול בפעם הראשונה"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "בקשה"
+msgstr "לשאול"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1928,16 +1927,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "בעזרת הדף הזה תוכלו לשחזר את חשבון BYO/OS שלכם אם תאבדו את כל המכשירים שלכם."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "במכשיר חדש, פתחו את ״הגדרות״ ובחרו ״הגדרת חשבון״ ואז ״התחברות…״."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "כל מי שהדף הזה ברשותו יכול להשתמש בחשבון שלכם. שמרו אותו במקום בטוח, לעולם אל"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "תזינו באתר אינטרנט את מה שכתוב בו, ולעולם אל תמסרו אותו לאיש."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "כל מי שהדף הזה ברשותו יכול להשתמש בחשבון שלכם. שמרו אותו במקום בטוח, לעולם אל תזינו את מה שכתוב בו באתר אינטרנט ואל תמסרו אותו לאיש."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2428,6 +2423,11 @@ msgid "Or ask"
 msgstr "או שליחת בקשה אל"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "בקשה"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "קבלת עזרה"
 
@@ -2853,12 +2853,12 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "ייתכן שיישומים ייסגרו, ושיהיה צורך להפעיל מחדש את המכשיר לאחר מכן."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
-msgstr "התקנת Pages…"
+msgid "Install App…"
+msgstr "התקנת יישום…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
-msgstr "התקנת Pages"
+msgid "Install App"
+msgstr "התקנת יישום"
 
 #: services/devices/pages/src/tasks.rs
 msgid "Lock Screen"
@@ -3129,3 +3129,18 @@ msgstr "המכשיר האחר לא מגיב."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "במכשיר האחר מותקנת גרסה אחרת של BYO/OS. עדכנו את שני המכשירים ונסו שוב."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "במכשיר חדש, פתחו את ״הגדרות״ ובחרו ״הגדרת חשבון״ ואז ״התחברות…״."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "כל מי שהדף הזה ברשותו יכול להשתמש בחשבון שלכם. שמרו אותו במקום בטוח, לעולם אל"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "תזינו באתר אינטרנט את מה שכתוב בו, ולעולם אל תמסרו אותו לאיש."
+
+#~ msgid "Install Pages…"
+#~ msgstr "התקנת Pages…"
+
+#~ msgid "Install Pages"
+#~ msgstr "התקנת Pages"

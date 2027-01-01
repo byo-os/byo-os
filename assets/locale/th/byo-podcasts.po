@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "ตอนนี้ไม่มีให้ฟังแล้ว"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "รายละเอียด"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "บท"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "บทถอดเสียง"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "ไม่มีบท"
 
@@ -526,10 +539,6 @@ msgstr "ที่คั่นหน้า {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "เอาที่คั่นหน้าออก"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "บท"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

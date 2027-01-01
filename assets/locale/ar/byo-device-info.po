@@ -387,13 +387,15 @@ msgstr "الإشارة"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "المستلم"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "أُرسلت"
+msgstr "المرسل"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -660,6 +662,7 @@ msgid "Read-only"
 msgstr "للقراءة فقط"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "التنسيق"
 
@@ -1060,3 +1063,12 @@ msgstr "لا يستجيب"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "قيد التشغيل"
+
+#~ msgid "Received"
+#~ msgstr "المستلم"
+
+#~ msgid "Sent"
+#~ msgstr "أُرسلت"
+
+#~ msgid "Format"
+#~ msgstr "التنسيق"

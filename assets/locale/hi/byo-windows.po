@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "मिनिमाइज़ करें"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "ज़ूम करें"
 
@@ -99,3 +100,6 @@ msgstr "{screen} पर ले जाएँ"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "डेस्कटॉप {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "ज़ूम करें"

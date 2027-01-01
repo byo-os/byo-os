@@ -122,6 +122,7 @@ msgid "Bookmarks"
 msgstr "Zakładki"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
 msgstr "Wyróżnienia"
 
@@ -259,6 +260,11 @@ msgstr "Czytnik"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Nieprzeczytane"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Przeczytane"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -637,3 +643,6 @@ msgstr "Czytaj od tego miejsca"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Wygląd tekstu"
+
+#~ msgid "Highlights"
+#~ msgstr "Wyróżnienia"

@@ -500,6 +500,19 @@ msgid "This episode is no longer available"
 msgstr "Bu bölüm artık kullanılamıyor"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Kısımlar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transkript"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Kısım Yok"
 
@@ -530,10 +543,6 @@ msgstr "Yer imi {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Yer İmini Çıkar"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Kısımlar"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

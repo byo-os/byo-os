@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "رویداد"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "فقط همین"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "موارد آینده"
+msgctxt "events"
+msgid "This and later"
+msgstr "این و بعدی‌ها"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "همه"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -281,3 +288,9 @@ msgstr "هر ماه"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "هر سال"
+
+#~ msgid "Only this"
+#~ msgstr "فقط همین"
+
+#~ msgid "Future"
+#~ msgstr "موارد آینده"

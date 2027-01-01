@@ -177,8 +177,8 @@ msgid "This is too much for a link."
 msgstr "این برای پیوند بیش از حد بزرگ است."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "این تعداد پرونده برای پیوند بیش از حد زیاد است."
+msgid "There are too many files for a link."
+msgstr "تعداد پرونده‌ها برای یک پیوند بیش از حد زیاد است."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -210,7 +210,7 @@ msgstr "این دستگاه دیگر نزدیک نیست."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "تعداد پرونده‌ها بیش از حد زیاد است. ابتدا آن‌ها را در پوشه‌ای بگذارید."
 
 #: services/transfer/src/localsend/desk.rs
@@ -697,3 +697,9 @@ msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count} مورد خوانده نشد و فرستاده نشد."
 msgstr[1] "{count} مورد خوانده نشدند و فرستاده نشدند."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "این تعداد پرونده برای پیوند بیش از حد زیاد است."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "تعداد پرونده‌ها بیش از حد زیاد است. ابتدا آن‌ها را در پوشه‌ای بگذارید."

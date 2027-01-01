@@ -108,6 +108,12 @@ msgstr "پاسخ"
 msgid "Reply to All"
 msgstr "پاسخ به همه"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "هدایت"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "تمام‌صفحه"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "پوشه‌ها"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "هدایت"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -620,7 +620,7 @@ msgstr "۳۰ ثانیه"
 
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "درخواست"
+msgstr "پرسیدن"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -657,6 +657,10 @@ msgstr "نوشتن پیام"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "مهلت واگرد ارسال"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "هیچ‌کدام (فقط روی این رایانه)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

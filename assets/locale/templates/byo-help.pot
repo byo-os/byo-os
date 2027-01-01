@@ -84,6 +84,7 @@ msgid "Apps"
 msgstr ""
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
 msgstr ""
 

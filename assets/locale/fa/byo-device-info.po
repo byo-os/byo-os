@@ -383,13 +383,15 @@ msgstr "سیگنال"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "دریافت‌شده"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "ارسال شد"
+msgstr "فرستاده‌شده"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -652,6 +654,7 @@ msgid "Read-only"
 msgstr "فقط‌خواندنی"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "قالب"
 
@@ -1040,3 +1043,12 @@ msgstr "پاسخ نمی‌دهد"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "در حال اجرا"
+
+#~ msgid "Received"
+#~ msgstr "دریافت‌شده"
+
+#~ msgid "Sent"
+#~ msgstr "ارسال شد"
+
+#~ msgid "Format"
+#~ msgstr "قالب"

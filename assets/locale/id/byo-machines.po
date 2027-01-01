@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Membuat mesin tanpa sistem."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Gambar"
+msgstr "Image"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -637,10 +638,6 @@ msgid "Choose Shared Folder"
 msgstr "Pilih Folder Bersama"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Pilih Image"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Setiap port komputer ini hanya dapat digunakan sekali."
 
@@ -677,8 +674,8 @@ msgid "Machines folder"
 msgstr "Folder mesin"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Folder biasa"
+msgid "Default folder for new machines"
+msgstr "Folder default untuk mesin baru"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -686,7 +683,7 @@ msgstr "Menutup jendela saat ada mesin yang berjalan"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "Minta"
+msgstr "Tanyakan"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -723,3 +720,12 @@ msgstr "Anda tidak memiliki izin untuk menggunakan KVM. Tambahkan akun Anda ke g
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM tidak tersedia. Virtualisasi perangkat keras mungkin dimatikan di pengaturan firmware komputer ini."
+
+#~ msgid "Image"
+#~ msgstr "Gambar"
+
+#~ msgid "Choose Image"
+#~ msgstr "Pilih Image"
+
+#~ msgid "Usual folder"
+#~ msgstr "Folder biasa"

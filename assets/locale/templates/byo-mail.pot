@@ -208,7 +208,6 @@ msgstr ""
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr ""
 
@@ -402,7 +401,13 @@ msgid "Drafts"
 msgstr ""
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
+msgstr ""
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
 msgstr ""
 
 #: services/mail/src/store.rs

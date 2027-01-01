@@ -181,13 +181,11 @@ msgctxt "share"
 msgid "Done"
 msgstr "المكتمل"
 
-#. how much of a torrent someone else has
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Down"
 msgstr "التنزيل"
 
-#. how much of a torrent someone else has
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Up"

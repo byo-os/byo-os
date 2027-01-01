@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Konteynerler"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Görüntüler"
+msgstr "İmajlar"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Alt ağ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Görüntü"
+msgstr "İmaj"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -921,3 +923,9 @@ msgstr "Yeni bir oturum başlatmak için Enter’a basın."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Bilinmeyen hata"
+
+#~ msgid "Images"
+#~ msgstr "Görüntüler"
+
+#~ msgid "Image"
+#~ msgstr "Görüntü"

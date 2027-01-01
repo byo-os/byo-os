@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "Desktop bergantung pada program ini, jadi aturan Anda tidak dapat menolak apa pun untuknya."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "Tolak"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "Diblokir"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Program"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Tindakan"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Hasil"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Jumlah"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "Tolak…"
 
@@ -264,15 +285,6 @@ msgstr "Menampilkan aturan yang menentukan suatu tindakan. Perubahan Anda yang b
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "Menampilkan aturan yang menentukan suatu tindakan."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "Program"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "Tindakan"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "Jawaban Anda atas pertanyaan tentang sambungan muncul di sini."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Aplikasi"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Server"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "Selalu Tolak"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "Hingga dimulai ulang"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "aturan untuk “{app}”"
+msgid "Remove the rule for “{app}”"
+msgstr "Hapus aturan untuk “{app}”"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "Ditentukan oleh aturan Anda “{rule}”."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Tidak ada aturan yang mencakup ini."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "aturan untuk “{app}”"

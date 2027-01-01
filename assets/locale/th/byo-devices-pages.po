@@ -191,7 +191,7 @@ msgstr "ปิดกั้น “{title}” หรือไม่"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "บล็อก"
+msgstr "ปิดกั้น"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,7 +1532,6 @@ msgid "Ask the first time"
 msgstr "ถามครั้งแรก"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "ถาม"
 
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "คุณใช้หน้านี้กู้คืนบัญชี BYO/OS ได้หากทำอุปกรณ์หายทั้งหมด"
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "บนอุปกรณ์ใหม่ ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” และ “ลงชื่อเข้า…”"
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "ใครก็ตามที่มีหน้านี้จะใช้บัญชีของคุณได้ เก็บไว้ในที่ปลอดภัย และอย่า"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "ป้อนข้อมูลในหน้านี้บนเว็บไซต์ หรือบอกข้อมูลนี้กับใคร"
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "ใครก็ตามที่มีหน้านี้จะใช้บัญชีของคุณได้ เก็บไว้ในที่ปลอดภัย อย่าป้อนข้อมูลในหน้านี้บนเว็บไซต์ใดๆ และอย่าบอกให้ใครรู้"
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "หรือถาม"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "ขอ"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "ขอความช่วยเหลือ"
 
@@ -2843,11 +2843,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "แอปอาจปิด และอาจต้องเริ่มระบบของอุปกรณ์ใหม่หลังจากนั้น"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "ติดตั้งแอป…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "ติดตั้งแอป"
 
 #: services/devices/pages/src/tasks.rs
@@ -3119,3 +3119,18 @@ msgstr "อุปกรณ์อีกเครื่องไม่ตอบส
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "อุปกรณ์อีกเครื่องมี BYO/OS คนละเวอร์ชัน อัปเดตทั้งสองเครื่องแล้วลองอีกครั้ง"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "บนอุปกรณ์ใหม่ ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” และ “ลงชื่อเข้า…”"
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "ใครก็ตามที่มีหน้านี้จะใช้บัญชีของคุณได้ เก็บไว้ในที่ปลอดภัย และอย่า"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "ป้อนข้อมูลในหน้านี้บนเว็บไซต์ หรือบอกข้อมูลนี้กับใคร"
+
+#~ msgid "Install Pages…"
+#~ msgstr "ติดตั้งแอป…"
+
+#~ msgid "Install Pages"
+#~ msgstr "ติดตั้งแอป"

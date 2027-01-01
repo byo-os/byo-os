@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "يعتمد سطح المكتب على هذا البرنامج، لذا لا يمكن لقواعدك رفض أي شيء له."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "رفض"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "محظور"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "البرنامج"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "الإجراء"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "النتيجة"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "العدد"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "رفض…"
 
@@ -264,15 +285,6 @@ msgstr "يوضح القاعدة التي تحسم إجراءً ما. تُحتس�
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "يوضح القاعدة التي تحسم إجراءً ما."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "البرنامج"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "الإجراء"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "تظهر هنا إجاباتك عن الأسئلة حول الاتصالات."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "التطبيق"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "خادم"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "الرفض دائمًا"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "حتى إعادة التشغيل"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "قاعدة \"{app}\""
+msgid "Remove the rule for “{app}”"
+msgstr "إزالة قاعدة \"{app}\""
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "حسمته قاعدتك \"{rule}\"."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "لا توجد قاعدة تشمل هذا."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "قاعدة \"{app}\""

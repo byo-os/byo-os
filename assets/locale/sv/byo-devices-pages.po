@@ -191,7 +191,7 @@ msgstr "Vill du blockera ”{title}”?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Block"
+msgstr "Blockera"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1534,7 +1534,6 @@ msgid "Ask the first time"
 msgstr "Fråga första gången"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "Fråga"
 
@@ -1923,16 +1922,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Med den här sidan kan du återställa ditt BYO/OS-konto om du förlorar alla dina enheter."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "Öppna Inställningar på en ny enhet och välj ”Ställ in konto” och ”Logga in …”."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Alla som har den här sidan kan använda ditt konto. Förvara den säkert, ange aldrig"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "det som står på den på en webbplats och berätta det aldrig för någon."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Alla som har den här sidan kan använda ditt konto. Förvara den på en säker plats, skriv aldrig in det som står på den på en webbplats och berätta det aldrig för någon."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2423,6 +2418,11 @@ msgid "Or ask"
 msgstr "Eller fråga"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Begär"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Få hjälp"
 
@@ -2848,11 +2848,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Appar kan stängas och enheten kan behöva startas om efteråt."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Installera app …"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Installera app"
 
 #: services/devices/pages/src/tasks.rs
@@ -3124,3 +3124,18 @@ msgstr "Den andra enheten svarar inte."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Den andra enheten har en annan version av BYO/OS. Uppdatera båda och försök igen."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Öppna Inställningar på en ny enhet och välj ”Ställ in konto” och ”Logga in …”."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Alla som har den här sidan kan använda ditt konto. Förvara den säkert, ange aldrig"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "det som står på den på en webbplats och berätta det aldrig för någon."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Installera app …"
+
+#~ msgid "Install Pages"
+#~ msgstr "Installera app"

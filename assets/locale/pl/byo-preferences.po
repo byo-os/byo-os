@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Pokazuj powiadomienia na innych moich urządzeniach"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Tylko dla tego urządzenia"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Takie same na wszystkich urządzeniach"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Takie same jak na urządzeniu „{name}”"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "Obecne ustawienia tego urządzenia będą przechowywane przez 30 dni."
 
@@ -2459,8 +2471,8 @@ msgstr "miniatury podgląd po wskazaniu aplikacji dock pasek zadań"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "do ich ikony dock aplikacja"
+msgid "dock application program"
+msgstr "dock aplikacja program minimalizuj pasek"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3261,8 +3273,8 @@ msgstr "Zachowuj historię schowka na dysku"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "przechowuj zapisz"
+msgid "keep store remember"
+msgstr "zachowaj zapisz przechowuj pamiętaj zapamiętaj"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3520,6 +3532,7 @@ msgid "Separate"
 msgstr "Osobne"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "Wspólne"
 
@@ -3845,6 +3858,7 @@ msgid "Join"
 msgstr "Dołącz"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
 msgstr "Ustaw"
 
@@ -4942,3 +4956,17 @@ msgstr "Tekst jest wysyłany tylko po wybraniu narzędzia pisania"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Może otrzymywać tekst"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "do ich ikony dock aplikacja"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "przechowuj zapisz"
+
+#~ msgid "Shared"
+#~ msgstr "Wspólne"
+
+#~ msgid "Set"
+#~ msgstr "Ustaw"

@@ -50,6 +50,12 @@ msgstr "Выбрать вышестоящую папку"
 msgid "Toggle Sidebar"
 msgstr "Показать или скрыть боковую панель"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Доля"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

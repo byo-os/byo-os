@@ -1532,9 +1532,8 @@ msgid "Ask the first time"
 msgstr "初回に確認"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "リクエスト"
+msgstr "確認"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "すべてのデバイスを紛失した場合、このページでBYO/OSアカウントを復旧できます。"
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "新しいデバイスで「設定」を開き、「アカウントを設定」、「サインイン…」の順に選択してください。"
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "このページを持っている人は誰でもアカウントを使えます。安全な場所に保管し、"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "書かれている内容をウェブサイトに入力したり、誰かに教えたりしないでください。"
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "このページを持っている人は誰でもアカウントを使えます。安全な場所に保管し、書かれている内容をウェブサイトに入力したり、誰かに教えたりしないでください。"
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "または相手に依頼"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "依頼"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "手伝ってもらう"
 
@@ -2843,12 +2843,12 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "アプリが閉じることがあります。その後、デバイスの再起動が必要になることがあります。"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
-msgstr "Pagesをインストール…"
+msgid "Install App…"
+msgstr "アプリをインストール…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
-msgstr "Pagesをインストール"
+msgid "Install App"
+msgstr "アプリをインストール"
 
 #: services/devices/pages/src/tasks.rs
 msgid "Lock Screen"
@@ -3119,3 +3119,18 @@ msgstr "もう一方のデバイスが応答していません。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "もう一方のデバイスはBYO/OSのバージョンが異なります。両方をアップデートしてからもう一度試してください。"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "新しいデバイスで「設定」を開き、「アカウントを設定」、「サインイン…」の順に選択してください。"
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "このページを持っている人は誰でもアカウントを使えます。安全な場所に保管し、"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "書かれている内容をウェブサイトに入力したり、誰かに教えたりしないでください。"
+
+#~ msgid "Install Pages…"
+#~ msgstr "Pagesをインストール…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Pagesをインストール"

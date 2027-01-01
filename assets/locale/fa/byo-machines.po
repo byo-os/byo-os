@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "ماشینی بدون سامانه ایجاد می‌کند."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "تصویر"
+msgstr "تصویر دیسک"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -638,10 +639,6 @@ msgid "Choose Shared Folder"
 msgstr "انتخاب پوشهٔ مشترک"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "انتخاب تصویر"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "از هر درگاه این رایانه فقط یک بار می‌توان استفاده کرد."
 
@@ -678,8 +675,8 @@ msgid "Machines folder"
 msgstr "پوشهٔ ماشین‌ها"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "پوشهٔ معمول"
+msgid "Default folder for new machines"
+msgstr "پوشهٔ پیش‌فرض برای ماشین‌های جدید"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -687,7 +684,7 @@ msgstr "بستن پنجره هنگام اجرای ماشین‌ها"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "درخواست"
+msgstr "پرسیدن"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -724,3 +721,12 @@ msgstr "اجازهٔ استفاده از KVM را ندارید. حسابتان �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM در دسترس نیست. شاید مجازی‌سازی سخت‌افزاری در تنظیمات میان‌افزار این رایانه خاموش باشد."
+
+#~ msgid "Image"
+#~ msgstr "تصویر"
+
+#~ msgid "Choose Image"
+#~ msgstr "انتخاب تصویر"
+
+#~ msgid "Usual folder"
+#~ msgstr "پوشهٔ معمول"

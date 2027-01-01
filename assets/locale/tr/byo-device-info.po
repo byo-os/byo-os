@@ -383,13 +383,15 @@ msgstr "Sinyal"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Alınan"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Gönderildi"
+msgstr "Gönderilen"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -527,7 +529,7 @@ msgstr "Düzey"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Sağlık"
+msgstr "Sağlık Durumu"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -652,6 +654,7 @@ msgid "Read-only"
 msgstr "Salt okunur"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Biçim"
 
@@ -1040,3 +1043,12 @@ msgstr "Yanıt vermiyor"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Çalışıyor"
+
+#~ msgid "Received"
+#~ msgstr "Alınan"
+
+#~ msgid "Sent"
+#~ msgstr "Gönderildi"
+
+#~ msgid "Format"
+#~ msgstr "Biçim"

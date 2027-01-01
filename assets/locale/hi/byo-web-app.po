@@ -32,8 +32,9 @@ msgstr "ऐप हटाएँ…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "होम"
+msgstr "होम पेज"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "वेब ऐप एक बार में {most} MB तक खोल �
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "{site} से"
+
+#~ msgid "Home"
+#~ msgstr "होम"

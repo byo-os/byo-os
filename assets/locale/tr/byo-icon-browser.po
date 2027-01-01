@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "Dosyalar ve Klasörler"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
 msgstr "Sağlık"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "Ana Klasör"
+msgstr "Ev"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -338,3 +341,9 @@ msgstr "Görüntü oluşturulamadı"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Simge servisi görüntü sağlamadı."
+
+#~ msgid "Health"
+#~ msgstr "Sağlık"
+
+#~ msgid "Home"
+#~ msgstr "Ana Klasör"

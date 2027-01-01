@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "डेस्कटॉप इस प्रोग्राम पर निर्भर है, इसलिए आपके नियम इसे किसी चीज़ से रोक नहीं सकते।"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "अनुमति न दें"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "ब्लॉक किया गया"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "प्रोग्राम"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "कार्रवाई"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "नतीजा"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "संख्या"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "अनुमति न दें…"
 
@@ -264,15 +285,6 @@ msgstr "दिखाता है कि किसी कार्रवाई �
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "दिखाता है कि किसी कार्रवाई के बारे में कौन-सा नियम तय करता है।"
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "प्रोग्राम"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "कार्रवाई"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "कनेक्शन के बारे में सवालों के आपके जवाब यहाँ दिखते हैं।"
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "ऐप"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "कभी अनुमति न दें"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "रीस्टार्ट होने तक"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "“{app}” का नियम"
+msgid "Remove the rule for “{app}”"
+msgstr "“{app}” का नियम हटाएँ"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "आपके नियम “{rule}” से तय होता है
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "इसके लिए कोई नियम नहीं है।"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "“{app}” का नियम"

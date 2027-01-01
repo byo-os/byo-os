@@ -79,12 +79,14 @@ msgid "Minimize"
 msgstr "Згорнути"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Масштаб"
+msgstr "Розгорнути"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
-msgstr "Заповнити"
+msgstr "Заповнити екран"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"
@@ -170,3 +172,9 @@ msgstr "Вікно"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (згорнуто)"
+
+#~ msgid "Zoom"
+#~ msgstr "Масштаб"
+
+#~ msgid "Fill"
+#~ msgstr "Заповнити"

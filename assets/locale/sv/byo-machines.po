@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Skapar en maskin utan system."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Bild"
+msgstr "Avbild"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -638,10 +639,6 @@ msgid "Choose Shared Folder"
 msgstr "Välj delad mapp"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Välj avbild"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Varje port på den här datorn kan bara användas en gång."
 
@@ -678,8 +675,8 @@ msgid "Machines folder"
 msgstr "Mapp för maskiner"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Vanlig mapp"
+msgid "Default folder for new machines"
+msgstr "Förvald mapp för nya maskiner"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -724,3 +721,12 @@ msgstr "Du har inte behörighet att använda KVM. Lägg till ditt konto i gruppe
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM är inte tillgängligt. Maskinvaruvirtualisering kan vara avstängd i inställningarna för datorns fasta programvara."
+
+#~ msgid "Image"
+#~ msgstr "Bild"
+
+#~ msgid "Choose Image"
+#~ msgstr "Välj avbild"
+
+#~ msgid "Usual folder"
+#~ msgstr "Vanlig mapp"

@@ -120,6 +120,7 @@ msgid "Bookmarks"
 msgstr ""
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
 msgstr ""
 
@@ -256,6 +257,11 @@ msgstr ""
 
 #: apps/reader/src/draw.rs
 msgid "Unread"
+msgstr ""
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
 msgstr ""
 
 #: apps/reader/src/draw.rs

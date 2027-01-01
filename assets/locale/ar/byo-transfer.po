@@ -189,8 +189,8 @@ msgid "This is too much for a link."
 msgstr "هذا أكثر مما يسمح به الرابط."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "عدد هذه الملفات أكبر مما يسمح به الرابط."
+msgid "There are too many files for a link."
+msgstr "عدد الملفات أكبر مما يسمح به الرابط."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -222,8 +222,8 @@ msgstr "لم يعد هذا الجهاز قريبًا."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
-msgstr "عدد هذه الملفات كبير جدًا. ضعها في مجلد أولاً."
+msgid "There are too many files. Put them in a folder first."
+msgstr "عدد الملفات كبير جدًا. ضعها في مجلد أولاً."
 
 #: services/transfer/src/localsend/desk.rs
 msgid "Send to “{device}” without encryption?"
@@ -765,3 +765,9 @@ msgstr[2] "تعذرت قراءة عنصرين ولم يُرسلا."
 msgstr[3] "تعذرت قراءة {count} عناصر ولم تُرسل."
 msgstr[4] "تعذرت قراءة {count} عنصرًا ولم تُرسل."
 msgstr[5] "تعذرت قراءة {count} عنصر ولم تُرسل."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "عدد هذه الملفات أكبر مما يسمح به الرابط."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "عدد هذه الملفات كبير جدًا. ضعها في مجلد أولاً."

@@ -71,7 +71,6 @@ msgstr "إظهار الملفات المخفية"
 msgid "Up"
 msgstr "لأعلى"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "المجلد الرئيسي"

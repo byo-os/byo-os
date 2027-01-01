@@ -159,6 +159,7 @@ msgstr "標準"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "簡約"
 
@@ -213,11 +214,12 @@ msgstr "從喜好項目移除"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "寄件人"
+msgstr "起點"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "收件人"
+msgstr "終點"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "地圖樣式"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap 可以看到你檢視的地點。使用「經典」時，OpenStreetMap Foundation 可以看到"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap 可以看到你檢視的地點。使用「經典」時，OpenStreetMap Foundation 可以看到這些地點。"
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "在圓環繼續直行進入{road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "合併"
+msgstr "匯入主線"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "伺服器忙碌中。請稍後再試一次。"
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "伺服器回報錯誤（{status}）"
+
+#~ msgid "Quiet"
+#~ msgstr "簡約"
+
+#~ msgid "To"
+#~ msgstr "收件人"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap 可以看到你檢視的地點。使用「經典」時，OpenStreetMap Foundation 可以看到"
+
+#~ msgid "Merge"
+#~ msgstr "合併"

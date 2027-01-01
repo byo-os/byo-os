@@ -454,12 +454,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Дані від Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "Висока"
+msgctxt "price"
+msgid "Open"
+msgstr "Відкриття"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Максимум"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Низький"
+msgstr "Мінімум"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -467,7 +474,7 @@ msgstr "Попереднє закриття"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "Гучність"
+msgstr "Обсяг"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -645,3 +652,9 @@ msgstr "{label} не має курсів для цього символу."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label}: не вдалося прочитати відповідь."
+
+#~ msgid "High"
+#~ msgstr "Висока"
+
+#~ msgid "Low"
+#~ msgstr "Низький"

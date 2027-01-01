@@ -108,6 +108,12 @@ msgstr "תשובה"
 msgid "Reply to All"
 msgstr "תשובה לכולם"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "העברה"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "מסך מלא"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "תיקיות"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "העברה"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -629,7 +629,7 @@ msgstr "30 שניות"
 
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "בקשה"
+msgstr "לשאול"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -666,6 +666,10 @@ msgstr "כתיבה"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "זמן לביטול שליחה"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "ללא (רק במחשב הזה)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

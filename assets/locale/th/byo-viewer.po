@@ -202,8 +202,9 @@ msgid "Note"
 msgstr "โน้ต"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "ตัวเลข"
+msgstr "หมายเลข"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "ปานกลาง"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "หนา"
@@ -259,3 +259,6 @@ msgstr "การปิดทับข้อมูล"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "ความกว้างเส้น"
+
+#~ msgid "Number"
+#~ msgstr "ตัวเลข"

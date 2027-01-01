@@ -171,13 +171,11 @@ msgctxt "share"
 msgid "Done"
 msgstr "完成度"
 
-#. how much of a torrent someone else has
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Down"
 msgstr "下載"
 
-#. how much of a torrent someone else has
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Up"

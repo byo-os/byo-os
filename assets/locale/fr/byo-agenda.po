@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "Événement"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "Uniquement celui-ci"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "Les suivants"
+msgctxt "events"
+msgid "This and later"
+msgstr "Celui-ci et les suivants"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Tous"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -281,3 +288,9 @@ msgstr "Tous les mois"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Tous les ans"
+
+#~ msgid "Only this"
+#~ msgstr "Uniquement celui-ci"
+
+#~ msgid "Future"
+#~ msgstr "Les suivants"

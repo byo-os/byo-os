@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "फ़ाइलें और फ़ोल्डर"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "हालत"
+msgstr "स्वास्थ्य"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "होम"
+msgstr "घर"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -338,3 +341,9 @@ msgstr "इमेज नहीं बनाई जा सकी"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "आइकन सेवा ने इमेज नहीं दी।"
+
+#~ msgid "Health"
+#~ msgstr "हालत"
+
+#~ msgid "Home"
+#~ msgstr "होम"

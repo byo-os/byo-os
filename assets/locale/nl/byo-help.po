@@ -86,6 +86,7 @@ msgid "Apps"
 msgstr "Apps"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
 msgstr "Handleiding"
 
@@ -160,3 +161,6 @@ msgstr "De pagina ontbreekt of is leeg"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Het duurde te lang"
+
+#~ msgid "Manual"
+#~ msgstr "Handleiding"

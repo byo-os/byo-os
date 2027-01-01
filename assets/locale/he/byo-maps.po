@@ -161,8 +161,9 @@ msgstr "רגיל"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "שקט"
+msgstr "מינימלי"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -215,11 +216,12 @@ msgstr "הסרה מהמועדפים"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "מאת"
+msgstr "מוצא"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "אל"
+msgstr "יעד"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -418,8 +420,8 @@ msgid "Map style"
 msgstr "סגנון המפה"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap יכול לראות באילו מקומות אתם צופים. בסגנון ״קלאסי״, OpenStreetMap Foundation יכולה לראות זאת"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap יכול לראות באילו מקומות אתם צופים. בסגנון ״קלאסי״, OpenStreetMap Foundation יכולה לראות אותם."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -819,8 +821,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "בכיכר, המשיכו ישר אל {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "מיזוג"
+msgstr "השתלבו בתנועה"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -922,3 +925,15 @@ msgstr "השרת עמוס. נסו שוב מאוחר יותר."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "השרת דיווח על שגיאה ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "שקט"
+
+#~ msgid "To"
+#~ msgstr "אל"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap יכול לראות באילו מקומות אתם צופים. בסגנון ״קלאסי״, OpenStreetMap Foundation יכולה לראות זאת"
+
+#~ msgid "Merge"
+#~ msgstr "מיזוג"

@@ -7,12 +7,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "lösenord kan inte kontrolleras på den här datorn"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
-msgstr "det kan inte finnas några anslutningar: {error}"
+msgid "there can’t be any connections: {error}"
+msgstr "det går inte att ansluta: {error}"
 
 #: services/devices/src/main.rs
 msgid "run this with sudo as the person that the account belongs to"
@@ -1035,3 +1035,9 @@ msgstr "Systemet svarar inte."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Den här datorn kan inte startas om från en annan plats."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "lösenord kan inte kontrolleras på den här datorn"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "det kan inte finnas några anslutningar: {error}"

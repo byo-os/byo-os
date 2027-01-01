@@ -32,8 +32,9 @@ msgstr "移除应用…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "个人文件夹"
+msgstr "主页"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -193,3 +194,6 @@ msgstr "网页应用一次最多可以打开 {most} MB。"
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "来自 {site}"
+
+#~ msgid "Home"
+#~ msgstr "个人文件夹"

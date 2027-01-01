@@ -61,7 +61,6 @@ msgctxt "key"
 msgid "Esc"
 msgstr "Esc"
 
-#. What is written on a key
 #: apps/trackpad/src/keys.rs
 msgctxt "key"
 msgid "Tab"

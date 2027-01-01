@@ -171,6 +171,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr ""
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr ""
 
@@ -234,6 +235,26 @@ msgid "Blocked"
 msgstr ""
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr ""
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr ""
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr ""
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr ""
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr ""
 
@@ -261,15 +282,6 @@ msgstr ""
 
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
-msgstr ""
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr ""
-
-#: apps/rules/src/fields.rs
-msgid "Action"
 msgstr ""
 
 #: apps/rules/src/fields.rs
@@ -524,6 +536,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr ""
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr ""
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr ""
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr ""
 
@@ -548,9 +568,8 @@ msgstr ""
 msgid "Until restart"
 msgstr ""
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
+msgid "Remove the rule for “{app}”"
 msgstr ""
 
 #: apps/rules/src/words.rs

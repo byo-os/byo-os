@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "מזעור"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "הגדלה והקטנה"
+msgstr "הגדלת החלון"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "מילוי"
 
@@ -170,3 +172,9 @@ msgstr "חלון"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (ממוזער)"
+
+#~ msgid "Zoom"
+#~ msgstr "הגדלה והקטנה"
+
+#~ msgid "Fill"
+#~ msgstr "מילוי"

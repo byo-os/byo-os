@@ -210,7 +210,6 @@ msgstr "표시는 ‘seen’ 또는 ‘flagged’여야 합니다."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "보관"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "임시 보관함"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "보냄"
+msgstr "보낸 편지함"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "보관함"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "이 메시지를 작성한 계정이 더 이상 존재하지 않습니�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "메시지를 보냈지만 보낸 편지함에 추가할 수 없습니다: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "보냄"

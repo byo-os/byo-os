@@ -50,6 +50,12 @@ msgstr "Selecteer bovenliggende map"
 msgid "Toggle Sidebar"
 msgstr "Toon of verberg zijbalk"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Aandeel"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

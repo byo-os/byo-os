@@ -339,10 +339,12 @@ msgid "Active time"
 msgstr "เวลาที่ใช้งาน"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "อ่านแล้ว"
+msgstr "อ่าน"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "เขียน"
 
@@ -383,12 +385,14 @@ msgid "Total sent"
 msgstr "ส่งทั้งหมด"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "รับแล้ว"
+msgstr "รับ"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "ส่งแล้ว"
+msgstr "ส่ง"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -607,3 +611,15 @@ msgstr "{hours} ชม. {minutes} นาที"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} วัน {hours} ชม."
+
+#~ msgid "Read"
+#~ msgstr "อ่านแล้ว"
+
+#~ msgid "Written"
+#~ msgstr "เขียน"
+
+#~ msgid "Received"
+#~ msgstr "รับแล้ว"
+
+#~ msgid "Sent"
+#~ msgstr "ส่งแล้ว"

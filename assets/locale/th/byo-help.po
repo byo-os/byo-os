@@ -83,8 +83,9 @@ msgid "Apps"
 msgstr "แอป"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "กำหนดเอง"
+msgstr "คู่มือ"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -157,3 +158,6 @@ msgstr "หน้านี้ไม่มีอยู่หรือว่าง
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "ใช้เวลานานเกินไป"
+
+#~ msgid "Manual"
+#~ msgstr "กำหนดเอง"

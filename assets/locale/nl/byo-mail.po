@@ -210,9 +210,8 @@ msgstr "De vlag moet ‘seen’ of ‘flagged’ zijn."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
-msgstr "Archief"
+msgstr "Archiveer"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Concepten"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "Verzonden"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Archief"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "Het account waarmee het is geschreven, bestaat niet meer."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Het bericht is verstuurd, maar kon niet aan de map ‘Verzonden’ worden toegevoegd: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Verzonden"

@@ -484,9 +484,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "將檔案 {path} 翻譯成{language}。"
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "其中有 {count} 個文字尚未完成：沒有譯文的文字，以及標示為模糊的文字。"
+msgstr[0] "其中有 {count} 個文字尚未完成：沒有譯文，或標示為模糊。"
 
 #: apps/translations/src/tools.rs
 msgid "Keep arguments in braces and all other texts as they are."
@@ -555,3 +555,7 @@ msgstr "行數與原文不符。"
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "有隱形字元。"
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "其中有 {count} 個文字尚未完成：沒有譯文的文字，以及標示為模糊的文字。"

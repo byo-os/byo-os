@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "Minimalkan"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Zoom"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "Penuhi"
 
@@ -170,3 +172,9 @@ msgstr "Jendela"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (diminimalkan)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Penuhi"

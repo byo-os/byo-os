@@ -459,14 +459,14 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "سيبدأ أحد المقاطع {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "لن يبدأ أي مقطع قبل موضع قصه. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
-msgstr[1] "سيبدأ مقطع واحد قبل موضع قصه. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
-msgstr[2] "سيبدأ مقطعان قبل موضعي قصهما. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
-msgstr[3] "ستبدأ {count} مقاطع قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
-msgstr[4] "سيبدأ {count} مقطعًا قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
-msgstr[5] "سيبدأ {count} مقطع قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "ستبدأ جميع المقاطع من مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgstr[1] "لن يبدأ مقطع واحد من موضع قصه. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgstr[2] "لن يبدأ مقطعان من موضعي قصهما. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgstr[3] "لن تبدأ {count} مقاطع من مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgstr[4] "لن يبدأ {count} مقطعًا من مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+msgstr[5] "لن يبدأ {count} مقطع من مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -689,3 +689,12 @@ msgstr "أبلغ ffmpeg عن: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "فشل ffmpeg دون رسالة خطأ."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "لن يبدأ أي مقطع قبل موضع قصه. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+#~ msgstr[1] "سيبدأ مقطع واحد قبل موضع قصه. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+#~ msgstr[2] "سيبدأ مقطعان قبل موضعي قصهما. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+#~ msgstr[3] "ستبدأ {count} مقاطع قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+#~ msgstr[4] "سيبدأ {count} مقطعًا قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."
+#~ msgstr[5] "سيبدأ {count} مقطع قبل مواضع قصها. يبدأ الأول {way, select, earlier {قبل} other {بعد}} الموضع المطلوب بمقدار {much} ث، عند {there} بدلاً من {wanted}."

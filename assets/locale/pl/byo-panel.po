@@ -119,7 +119,7 @@ msgstr "Tryb ciemny"
 
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "Spokojna"
+msgstr "Cisza"
 
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"

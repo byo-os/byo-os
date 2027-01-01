@@ -31,6 +31,7 @@ msgid "Code point"
 msgstr "码位"
 
 #: apps/character-map/src/draw.rs
+msgctxt "characters"
 msgid "Block"
 msgstr "区块"
 
@@ -112,3 +113,6 @@ msgstr "关键词"
 #: apps/character-map/src/draw.rs
 msgid "Related"
 msgstr "相关"
+
+#~ msgid "Block"
+#~ msgstr "区块"

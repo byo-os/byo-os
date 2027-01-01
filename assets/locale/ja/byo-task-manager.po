@@ -339,10 +339,12 @@ msgid "Active time"
 msgstr "アクティブな時間"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "既読"
+msgstr "読み込み"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "書き込み"
 
@@ -383,12 +385,14 @@ msgid "Total sent"
 msgstr "送信合計"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "受信済み"
+msgstr "受信"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "送信済み"
+msgstr "送信"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -473,7 +477,7 @@ msgstr "{number} V"
 
 #: apps/task-manager/src/power.rs
 msgid "Health"
-msgstr "状態"
+msgstr "健全性"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -607,3 +611,15 @@ msgstr "{hours}時間{minutes}分"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days}日{hours}時間"
+
+#~ msgid "Read"
+#~ msgstr "既読"
+
+#~ msgid "Written"
+#~ msgstr "書き込み"
+
+#~ msgid "Received"
+#~ msgstr "受信済み"
+
+#~ msgid "Sent"
+#~ msgstr "送信済み"

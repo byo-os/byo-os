@@ -122,6 +122,7 @@ msgid "Bookmarks"
 msgstr "책갈피"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
 msgstr "하이라이트"
 
@@ -259,6 +260,11 @@ msgstr "리더"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "읽지 않음"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "읽음"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -633,3 +639,6 @@ msgstr "여기부터 읽어주기"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "텍스트 모양"
+
+#~ msgid "Highlights"
+#~ msgstr "하이라이트"

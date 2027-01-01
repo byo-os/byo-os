@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "メモ"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "数値"
+msgstr "番号"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "中"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "太い"
@@ -255,7 +255,7 @@ msgstr "マイカラー"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "イメージを選択"
+msgstr "画像を選択"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -912,3 +912,6 @@ msgstr "ブラック"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Number"
+#~ msgstr "数値"

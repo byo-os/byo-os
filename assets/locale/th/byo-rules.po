@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "เดสก์ท็อปต้องใช้โปรแกรมนี้ กฎของคุณจึงปฏิเสธสิ่งใดกับโปรแกรมนี้ไม่ได้"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "ปฏิเสธ"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "ปิดกั้นไว้"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "โปรแกรม"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "การทำงาน"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "ผลลัพธ์"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "จำนวน"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "ปฏิเสธ…"
 
@@ -264,15 +285,6 @@ msgstr "แสดงว่ากฎข้อใดเป็นตัวตัด
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "แสดงว่ากฎข้อใดเป็นตัวตัดสินการทำงาน"
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "โปรแกรม"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "การทำงาน"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "คำตอบของคุณสำหรับคำถามเกี่ยวกับการเชื่อมต่อจะปรากฏที่นี่"
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "แอป"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "ปฏิเสธเสมอ"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "จนกว่าจะเริ่มระบบใหม่"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "กฎสำหรับ “{app}”"
+msgid "Remove the rule for “{app}”"
+msgstr "เอากฎสำหรับ “{app}” ออก"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "ตัดสินโดยกฎของคุณ “{rule}”"
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "ไม่มีกฎที่ครอบคลุมสิ่งนี้"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "กฎสำหรับ “{app}”"

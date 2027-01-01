@@ -50,6 +50,12 @@ msgstr "上位フォルダーを選択"
 msgid "Toggle Sidebar"
 msgstr "サイドバーを表示/非表示"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "割合"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

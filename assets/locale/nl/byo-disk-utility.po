@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "Koppelpunt"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Bestandssysteem"
 
@@ -991,3 +992,6 @@ msgstr[1] "Slechts {done} van {count} wijzigingen zijn aangebracht."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Openen"
+
+#~ msgid "Format"
+#~ msgstr "Bestandssysteem"

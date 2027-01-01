@@ -484,7 +484,7 @@ msgid "Translate the file {path} into {language}."
 msgstr "Terjemahkan file {path} ke dalam {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
 msgstr[0] "{count} teks di dalamnya belum selesai: yang belum memiliki terjemahan, dan yang ditandai sebagai fuzzy."
 
@@ -555,3 +555,7 @@ msgstr "Jumlah baris tidak sesuai dengan teks asli."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Ada karakter yang tidak terlihat."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} teks di dalamnya belum selesai: yang belum memiliki terjemahan, dan yang ditandai sebagai fuzzy."

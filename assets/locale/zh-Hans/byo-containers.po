@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "容器"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "图像"
+msgstr "镜像"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "子网"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "图像"
+msgstr "镜像"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "按下 Enter 键开始新会话。"
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "未知错误"
+
+#~ msgid "Images"
+#~ msgstr "图像"
+
+#~ msgid "Image"
+#~ msgstr "图像"

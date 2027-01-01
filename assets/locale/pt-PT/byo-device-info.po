@@ -383,13 +383,15 @@ msgstr "Sinal"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Recebidos"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Enviada"
+msgstr "Enviados"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -652,6 +654,7 @@ msgid "Read-only"
 msgstr "Só de leitura"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Formato"
 
@@ -1040,3 +1043,12 @@ msgstr "Não responde"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Em execução"
+
+#~ msgid "Received"
+#~ msgstr "Recebidos"
+
+#~ msgid "Sent"
+#~ msgstr "Enviada"
+
+#~ msgid "Format"
+#~ msgstr "Formato"

@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "دربردارها"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "تصویرها"
+msgstr "ایمیج‌ها"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "زیرشبکه"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "تصویر"
+msgstr "ایمیج"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -921,3 +923,9 @@ msgstr "برای شروع نشست جدید، Enter را بزنید."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "خطای ناشناخته"
+
+#~ msgid "Images"
+#~ msgstr "تصویرها"
+
+#~ msgid "Image"
+#~ msgstr "تصویر"

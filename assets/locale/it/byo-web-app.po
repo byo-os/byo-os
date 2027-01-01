@@ -32,8 +32,9 @@ msgstr "Rimuovi app…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Inizio"
+msgstr "Pagina iniziale"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "Le app web possono aprire al massimo {most} MB alla volta."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Da {site}"
+
+#~ msgid "Home"
+#~ msgstr "Inizio"

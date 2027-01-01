@@ -500,6 +500,19 @@ msgid "This episode is no longer available"
 msgstr "Avsnittet är inte längre tillgängligt"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Kapitel"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transkription"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Inga kapitel"
 
@@ -530,10 +543,6 @@ msgstr "Bokmärke {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Ta bort bokmärke"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Kapitel"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

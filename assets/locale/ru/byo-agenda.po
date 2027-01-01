@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "Событие"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "Только это"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "Будущие"
+msgctxt "events"
+msgid "This and later"
+msgstr "Это и последующие"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Все"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -282,3 +289,9 @@ msgstr "Каждый месяц"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Каждый год"
+
+#~ msgid "Only this"
+#~ msgstr "Только это"
+
+#~ msgid "Future"
+#~ msgstr "Будущие"

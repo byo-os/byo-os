@@ -7,12 +7,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "không thể kiểm tra mật khẩu trên máy tính này"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
-msgstr "không thể có kết nối nào: {error}"
+msgid "there can’t be any connections: {error}"
+msgstr "không thể kết nối: {error}"
 
 #: services/devices/src/main.rs
 msgid "run this with sudo as the person that the account belongs to"
@@ -1026,3 +1026,9 @@ msgstr "Hệ thống không phản hồi."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Không thể khởi động lại máy tính này từ nơi khác."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "không thể kiểm tra mật khẩu trên máy tính này"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "không thể có kết nối nào: {error}"

@@ -1534,7 +1534,6 @@ msgid "Ask the first time"
 msgstr "Vraag de eerste keer"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "Vraag"
 
@@ -1923,16 +1922,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Met deze pagina kun je je BYO/OS-account herstellen als je al je apparaten kwijtraakt."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "Open op een nieuw apparaat Instellingen en kies ‘Stel account in’ en ‘Log in…’."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Iedereen die deze pagina heeft, kan je account gebruiken. Bewaar de pagina op een veilige plek, voer"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "nooit op een website in wat erop staat en vertel het nooit aan iemand."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Iedereen die deze pagina heeft, kan je account gebruiken. Bewaar de pagina op een veilige plek, voer nooit op een website in wat erop staat en vertel het aan niemand."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2423,6 +2418,11 @@ msgid "Or ask"
 msgstr "Of vraag"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Vraag"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Krijg hulp"
 
@@ -2848,11 +2848,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Apps worden mogelijk gesloten en het apparaat moet daarna misschien worden herstart."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Installeer app…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Installeer app"
 
 #: services/devices/pages/src/tasks.rs
@@ -3124,3 +3124,18 @@ msgstr "Het andere apparaat reageert niet."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Het andere apparaat heeft een andere versie van BYO/OS. Werk beide bij en probeer het opnieuw."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Open op een nieuw apparaat Instellingen en kies ‘Stel account in’ en ‘Log in…’."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Iedereen die deze pagina heeft, kan je account gebruiken. Bewaar de pagina op een veilige plek, voer"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "nooit op een website in wat erop staat en vertel het nooit aan iemand."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Installeer app…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Installeer app"

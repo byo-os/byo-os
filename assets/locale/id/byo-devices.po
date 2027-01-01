@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "kata sandi tidak dapat diperiksa di komputer ini"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "sambungan tidak dapat dibuat: {error}"
 
 #: services/devices/src/main.rs
@@ -1026,3 +1026,9 @@ msgstr "Sistem tidak menjawab."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Komputer ini tidak dapat dimulai ulang dari tempat lain."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "kata sandi tidak dapat diperiksa di komputer ini"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "sambungan tidak dapat dibuat: {error}"

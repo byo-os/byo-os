@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "العلامات المرجعية"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "المناطق الساطعة"
+msgstr "المقاطع المميزة"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "القارئ"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "غير مقروءة"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "مقروءة"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -643,3 +649,6 @@ msgstr "النطق من هنا"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "مظهر النص"
+
+#~ msgid "Highlights"
+#~ msgstr "المناطق الساطعة"

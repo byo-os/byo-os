@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "ที่คั่นหน้า"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "ส่วนสว่าง"
+msgstr "ไฮไลต์"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "ตัวอ่าน"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "ยังไม่ได้อ่าน"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "อ่านแล้ว"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -633,3 +639,6 @@ msgstr "อ่านออกเสียงจากตรงนี้"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "รูปลักษณ์ข้อความ"
+
+#~ msgid "Highlights"
+#~ msgstr "ส่วนสว่าง"

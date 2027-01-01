@@ -50,6 +50,12 @@ msgstr "Pilih Folder Induk"
 msgid "Toggle Sidebar"
 msgstr "Tampilkan atau Sembunyikan Bar Samping"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Porsi"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

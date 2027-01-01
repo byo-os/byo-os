@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Mostra le notifiche sugli altri miei dispositivi"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Solo per questo dispositivo"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Uguali su tutti i dispositivi"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Come “{name}”"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "Le impostazioni attuali di questo dispositivo vengono conservate per 30 giorni."
 
@@ -2452,8 +2464,8 @@ msgstr "piccole immagini anteprime finestre app dock barra delle applicazioni"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "ridurre a icona dock applicazione"
+msgid "dock application program"
+msgstr "dock app applicazione programma icona"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "Salva la cronologia degli appunti su disco"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "conservare mantenere disco"
+msgid "keep store remember"
+msgstr "conservare mantenere memorizzare ricordare"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3509,8 +3521,9 @@ msgid "Separate"
 msgstr "Separati"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
-msgstr "Condivisa"
+msgstr "Condivisi"
 
 #: apps/preferences/src/screens.rs
 msgid "Shows the number and name of each display on it"
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "Entra"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Impostata"
+msgstr "Imposta"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "Il testo viene inviato solo quando scegli uno strumento di scrittura"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Può ricevere testo"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "ridurre a icona dock applicazione"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "conservare mantenere disco"
+
+#~ msgid "Shared"
+#~ msgstr "Condivisa"
+
+#~ msgid "Set"
+#~ msgstr "Impostata"

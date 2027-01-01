@@ -86,6 +86,7 @@ msgid "Apps"
 msgstr "ऐप"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
 msgstr "मैनुअल"
 
@@ -160,3 +161,6 @@ msgstr "पेज ग़ायब या ख़ाली है"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "इसमें बहुत ज़्यादा समय लगा"
+
+#~ msgid "Manual"
+#~ msgstr "मैनुअल"

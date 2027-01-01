@@ -454,12 +454,19 @@ msgid "Data from Alpha Vantage"
 msgstr "הנתונים מאת Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "גבוהה"
+msgctxt "price"
+msgid "Open"
+msgstr "פתיחה"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "גבוה"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "נמוכה"
+msgstr "נמוך"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -467,7 +474,7 @@ msgstr "הסגירה הקודמת"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "עוצמת השמע"
+msgstr "מחזור"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -645,3 +652,9 @@ msgstr "ל-{label} אין מחירים לסימול הזה."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "לא ניתן לקרוא את התשובה ש-{label} שלח."
+
+#~ msgid "High"
+#~ msgstr "גבוהה"
+
+#~ msgid "Low"
+#~ msgstr "נמוכה"

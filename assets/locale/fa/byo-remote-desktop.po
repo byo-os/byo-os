@@ -291,7 +291,7 @@ msgstr "فقط افرادی که می‌توانند از طریق SSH وارد 
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "درخواست"
+msgstr "پرسیدن"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

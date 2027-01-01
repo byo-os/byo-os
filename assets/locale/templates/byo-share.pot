@@ -16,6 +16,7 @@ msgstr ""
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
 msgstr ""
 

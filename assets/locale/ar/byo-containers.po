@@ -153,6 +153,7 @@ msgid "Containers"
 msgstr "الحاويات"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
 msgstr "الصور"
 
@@ -302,8 +303,9 @@ msgstr "الشبكة الفرعية"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "صورة"
+msgstr "الصورة"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -965,3 +967,9 @@ msgstr "اضغط على مفتاح الإدخال لبدء جلسة جديدة."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "خطأ غير معروف"
+
+#~ msgid "Images"
+#~ msgstr "الصور"
+
+#~ msgid "Image"
+#~ msgstr "صورة"

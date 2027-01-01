@@ -504,6 +504,19 @@ msgid "This episode is no longer available"
 msgstr "Этот выпуск больше недоступен"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Описание"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Главы"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Расшифровка"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Нет глав"
 
@@ -534,10 +547,6 @@ msgstr "Закладка {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Убрать закладку"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Главы"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

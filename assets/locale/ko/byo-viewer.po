@@ -202,8 +202,9 @@ msgid "Note"
 msgstr "메모"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "숫자"
+msgstr "번호"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "중간"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "굵게"
@@ -259,3 +259,6 @@ msgstr "가리기"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "선 두께"
+
+#~ msgid "Number"
+#~ msgstr "숫자"

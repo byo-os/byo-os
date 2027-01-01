@@ -151,6 +151,7 @@ msgid "Containers"
 msgstr ""
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
 msgstr ""
 
@@ -300,6 +301,7 @@ msgstr ""
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
 msgstr ""
 

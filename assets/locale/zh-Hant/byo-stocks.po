@@ -452,12 +452,19 @@ msgid "Data from Alpha Vantage"
 msgstr "資料來自 Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "高"
+msgctxt "price"
+msgid "Open"
+msgstr "開盤"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "最高"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "低"
+msgstr "最低"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -465,7 +472,7 @@ msgstr "前一個收盤價"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "音量"
+msgstr "成交量"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -643,3 +650,9 @@ msgstr "{label} 沒有此代號的價格。"
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} 傳送了無法讀取的回應。"
+
+#~ msgid "High"
+#~ msgstr "高"
+
+#~ msgid "Low"
+#~ msgstr "低"

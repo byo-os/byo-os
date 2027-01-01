@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "נקודת עיגון"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "פורמט"
 
@@ -995,3 +996,6 @@ msgstr[2] "רק {done} מתוך {count} השינויים בוצעו."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "פתיחה"
+
+#~ msgid "Format"
+#~ msgstr "פורמט"

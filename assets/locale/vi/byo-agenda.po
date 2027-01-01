@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "Sự kiện"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
-msgstr "Chỉ sự kiện này"
+msgstr "Chỉ lần này"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "Tương lai"
+msgctxt "events"
+msgid "This and later"
+msgstr "Từ lần này trở đi"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Tất cả"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -280,3 +287,9 @@ msgstr "Hằng tháng"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Hằng năm"
+
+#~ msgid "Only this"
+#~ msgstr "Chỉ sự kiện này"
+
+#~ msgid "Future"
+#~ msgstr "Tương lai"

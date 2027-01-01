@@ -153,6 +153,7 @@ msgid "Containers"
 msgstr "Contentores"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
 msgstr "Imagens"
 
@@ -302,6 +303,7 @@ msgstr "Sub-rede"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
 msgstr "Imagem"
 
@@ -921,3 +923,9 @@ msgstr "Prima Enter para iniciar uma nova sessão."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Erro desconhecido"
+
+#~ msgid "Images"
+#~ msgstr "Imagens"
+
+#~ msgid "Image"
+#~ msgstr "Imagem"

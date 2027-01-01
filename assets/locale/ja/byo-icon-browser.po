@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "ファイルとフォルダー"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "状態"
+msgstr "健康"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "ホーム"
+msgstr "住まい"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -335,3 +338,9 @@ msgstr "画像を作成できませんでした"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "アイコンサービスから画像を受け取れませんでした。"
+
+#~ msgid "Health"
+#~ msgstr "状態"
+
+#~ msgid "Home"
+#~ msgstr "ホーム"

@@ -177,7 +177,7 @@ msgid "This is too much for a link."
 msgstr "Das ist zu viel für einen Link."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
+msgid "There are too many files for a link."
 msgstr "Das sind zu viele Dateien für einen Link."
 
 #: services/transfer/src/links.rs
@@ -210,7 +210,7 @@ msgstr "Dieses Gerät ist nicht mehr in der Nähe."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "Das sind zu viele Dateien. Lege sie zuerst in einen Ordner."
 
 #: services/transfer/src/localsend/desk.rs
@@ -697,3 +697,9 @@ msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count} Objekt konnte nicht gelesen werden und wurde nicht gesendet."
 msgstr[1] "{count} Objekte konnten nicht gelesen werden und wurden nicht gesendet."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "Das sind zu viele Dateien für einen Link."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "Das sind zu viele Dateien. Lege sie zuerst in einen Ordner."

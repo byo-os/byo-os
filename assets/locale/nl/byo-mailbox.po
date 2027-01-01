@@ -108,6 +108,12 @@ msgstr "Antwoord"
 msgid "Reply to All"
 msgstr "Antwoord allen"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Stuur door"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -123,7 +129,7 @@ msgstr "Vat samen"
 
 #: apps/mail/src/draw.rs
 msgid "Archive"
-msgstr "Archief"
+msgstr "Archiveer"
 
 #: apps/mail/src/draw.rs
 msgid "Junk"
@@ -168,12 +174,6 @@ msgstr "Schermvullende weergave"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "Mappen"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "Stuur door"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -657,6 +657,10 @@ msgstr "Opstellen"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "Bedenktijd bij versturen"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Geen (alleen op deze computer)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

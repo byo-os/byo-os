@@ -79,12 +79,14 @@ msgid "Minimize"
 msgstr "کمینه کردن"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "بزرگ‌نمایی"
+msgstr "بیشینه کردن"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
-msgstr "پر کردن"
+msgstr "پر کردن صفحه"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"
@@ -170,3 +172,9 @@ msgstr "پنجره"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (کمینه‌شده)"
+
+#~ msgid "Zoom"
+#~ msgstr "بزرگ‌نمایی"
+
+#~ msgid "Fill"
+#~ msgstr "پر کردن"

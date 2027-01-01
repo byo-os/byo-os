@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "نقطهٔ سوار شدن"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "قالب"
 
@@ -991,3 +992,6 @@ msgstr[1] "فقط {done} از {count} تغییر انجام شد."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "در حال باز کردن"
+
+#~ msgid "Format"
+#~ msgstr "قالب"

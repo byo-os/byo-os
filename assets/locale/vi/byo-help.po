@@ -83,8 +83,9 @@ msgid "Apps"
 msgstr "Ứng dụng"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "Thủ công"
+msgstr "Sách hướng dẫn"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -157,3 +158,6 @@ msgstr "Trang bị thiếu hoặc trống"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Việc này mất quá nhiều thời gian"
+
+#~ msgid "Manual"
+#~ msgstr "Thủ công"

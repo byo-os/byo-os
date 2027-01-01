@@ -71,7 +71,6 @@ msgstr "Afficher les fichiers masqués"
 msgid "Up"
 msgstr "Dossier parent"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Dossier personnel"

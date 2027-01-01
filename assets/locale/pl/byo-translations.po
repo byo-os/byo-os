@@ -496,11 +496,11 @@ msgid "Translate the file {path} into {language}."
 msgstr "Przetłumacz plik {path} na {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "{count} tekst w nim nie jest jeszcze gotowy: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."
-msgstr[1] "{count} teksty w nim nie są jeszcze gotowe: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."
-msgstr[2] "{count} tekstów w nim nie jest jeszcze gotowych: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."
+msgstr[0] "{count} tekst w nim nie jest jeszcze gotowy: nie ma tłumaczenia lub jest oznaczony jako niepewny."
+msgstr[1] "{count} teksty w nim nie są jeszcze gotowe: nie mają tłumaczenia lub są oznaczone jako niepewne."
+msgstr[2] "{count} tekstów w nim nie jest jeszcze gotowych: nie mają tłumaczenia lub są oznaczone jako niepewne."
 
 #: apps/translations/src/tools.rs
 msgid "Keep arguments in braces and all other texts as they are."
@@ -569,3 +569,9 @@ msgstr "Liczba wierszy nie zgadza się z oryginałem."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Jest niewidoczny znak."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} tekst w nim nie jest jeszcze gotowy: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."
+#~ msgstr[1] "{count} teksty w nim nie są jeszcze gotowe: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."
+#~ msgstr[2] "{count} tekstów w nim nie jest jeszcze gotowych: chodzi o teksty bez tłumaczenia i oznaczone jako niepewne."

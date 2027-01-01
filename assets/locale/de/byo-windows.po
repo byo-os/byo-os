@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "Minimieren"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Zoomen"
+msgstr "Maximieren"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "Auf {screen} bewegen"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Schreibtisch {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoomen"

@@ -339,12 +339,14 @@ msgid "Active time"
 msgstr "Thời gian hoạt động"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "Đã đọc"
+msgstr "Đọc"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
-msgstr "Đã ghi"
+msgstr "Ghi"
 
 #: apps/task-manager/src/perf.rs
 msgid "Capacity"
@@ -383,10 +385,12 @@ msgid "Total sent"
 msgstr "Tổng đã gửi"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Đã nhận"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Đã gửi"
 
@@ -607,3 +611,15 @@ msgstr "{hours} giờ {minutes} phút"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} ngày {hours} giờ"
+
+#~ msgid "Read"
+#~ msgstr "Đã đọc"
+
+#~ msgid "Written"
+#~ msgstr "Đã ghi"
+
+#~ msgid "Received"
+#~ msgstr "Đã nhận"
+
+#~ msgid "Sent"
+#~ msgstr "Đã gửi"

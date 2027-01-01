@@ -496,11 +496,11 @@ msgid "Translate the file {path} into {language}."
 msgstr "Переведи файл {path} на язык «{language}»."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "В нем не завершена {count} строка: строки без перевода и строки с пометкой fuzzy."
-msgstr[1] "В нем не завершены {count} строки: строки без перевода и строки с пометкой fuzzy."
-msgstr[2] "В нем не завершено {count} строк: строки без перевода и строки с пометкой fuzzy."
+msgstr[0] "В нем не завершена {count} строка: без перевода или с пометкой fuzzy."
+msgstr[1] "В нем не завершены {count} строки: без перевода или с пометкой fuzzy."
+msgstr[2] "В нем не завершено {count} строк: без перевода или с пометкой fuzzy."
 
 #: apps/translations/src/tools.rs
 msgid "Keep arguments in braces and all other texts as they are."
@@ -569,3 +569,9 @@ msgstr "Количество строк не соответствует ориг
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Есть невидимый символ."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "В нем не завершена {count} строка: строки без перевода и строки с пометкой fuzzy."
+#~ msgstr[1] "В нем не завершены {count} строки: строки без перевода и строки с пометкой fuzzy."
+#~ msgstr[2] "В нем не завершено {count} строк: строки без перевода и строки с пометкой fuzzy."

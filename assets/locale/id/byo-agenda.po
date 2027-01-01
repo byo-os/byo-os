@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "Acara"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "Hanya ini"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "Mendatang"
+msgctxt "events"
+msgid "This and later"
+msgstr "Ini dan setelahnya"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Semua"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -280,3 +287,9 @@ msgstr "Setiap bulan"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Setiap tahun"
+
+#~ msgid "Only this"
+#~ msgstr "Hanya ini"
+
+#~ msgid "Future"
+#~ msgstr "Mendatang"

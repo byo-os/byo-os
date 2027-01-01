@@ -17,8 +17,9 @@ msgstr "내용 없음"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "공유됨"
+msgstr "공유한 항목"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -155,3 +156,6 @@ msgstr "배경화면으로 설정"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "텍스트가 너무 깁니다."
+
+#~ msgid "Shared"
+#~ msgstr "공유됨"

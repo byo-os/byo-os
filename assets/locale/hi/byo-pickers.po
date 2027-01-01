@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "नोट"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "संख्या"
+msgstr "नंबर"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "मध्यम"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "मोटी"
@@ -914,3 +914,6 @@ msgstr "काला"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "अपारदर्शिता"
+
+#~ msgid "Number"
+#~ msgstr "संख्या"

@@ -83,8 +83,9 @@ msgid "Apps"
 msgstr "アプリ"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "手動"
+msgstr "マニュアル"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -157,3 +158,6 @@ msgstr "ページがないか、空です"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "時間がかかりすぎました"
+
+#~ msgid "Manual"
+#~ msgstr "手動"

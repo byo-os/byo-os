@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "Not"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Sayı"
+msgstr "Numara"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Orta"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Kalın"
@@ -255,7 +255,7 @@ msgstr "Renklerim"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "Kalıp Seç"
+msgstr "Görüntü Seç"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -914,3 +914,6 @@ msgstr "Siyah"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opaklık"
+
+#~ msgid "Number"
+#~ msgstr "Sayı"

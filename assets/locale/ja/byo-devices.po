@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "このコンピューターではパスワードを確認できません"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "接続できません：{error}"
 
 #: services/devices/src/main.rs
@@ -1026,3 +1026,9 @@ msgstr "システムが応答しません。"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "このコンピューターはほかの場所から再起動できません。"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "このコンピューターではパスワードを確認できません"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "接続できません：{error}"

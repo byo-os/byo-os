@@ -338,6 +338,7 @@ msgid "Someone has to confirm this computer there first."
 msgstr "Trước tiên phải có người xác nhận máy tính này ở đó."
 
 #: apps/backup/src/draw.rs
+msgctxt "button"
 msgid "Ask"
 msgstr "Yêu cầu"
 
@@ -789,3 +790,6 @@ msgstr "2 MB/giây"
 #: apps/backup/src/settings.rs
 msgid "5 MB/s"
 msgstr "5 MB/giây"
+
+#~ msgid "Ask"
+#~ msgstr "Yêu cầu"

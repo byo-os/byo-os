@@ -160,6 +160,7 @@ msgstr "Padrão"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "Discreto"
 
@@ -217,6 +218,7 @@ msgid "From"
 msgstr "De"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr "Para"
 
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "Estilo do mapa"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "O OpenFreeMap pode ver que locais visualiza. Com Clássico, quem o pode ver é a OpenStreetMap Foundation"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "O OpenFreeMap pode ver que locais visualiza. Com Clássico, quem os pode ver é a OpenStreetMap Foundation."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,8 +820,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Na rotunda, siga em frente para {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Fundir"
+msgstr "Entre na via"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -921,3 +924,15 @@ msgstr "O servidor está ocupado. Tente novamente mais tarde."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "O servidor comunicou um erro ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Discreto"
+
+#~ msgid "To"
+#~ msgstr "Para"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "O OpenFreeMap pode ver que locais visualiza. Com Clássico, quem o pode ver é a OpenStreetMap Foundation"
+
+#~ msgid "Merge"
+#~ msgstr "Fundir"

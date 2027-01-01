@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "Від цієї програми залежить робочий стіл, тому ваші правила не можуть нічого їй забороняти."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "Заборонити"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "Заблоковано"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Програма"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Дія"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Результат"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Кількість"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "Заборонити…"
 
@@ -264,15 +285,6 @@ msgstr "Показує, яке правило визначає дію. Неза�
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "Показує, яке правило визначає дію."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "Програма"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "Дія"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "Тут з’являються ваші відповіді на запитання про з’єднання."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Програма"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "Завжди забороняти"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "До перезапуску"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "правило для «{app}»"
+msgid "Remove the rule for “{app}”"
+msgstr "Прибрати правило для «{app}»"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "Визначено вашим правилом «{rule}»."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Жодне правило цього не охоплює."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "правило для «{app}»"

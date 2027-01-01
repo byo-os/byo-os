@@ -32,8 +32,9 @@ msgstr "Remover App…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Pasta Pessoal"
+msgstr "Página Inicial"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "Apps da web podem abrir até {most} MB de uma vez."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "De {site}"
+
+#~ msgid "Home"
+#~ msgstr "Pasta Pessoal"

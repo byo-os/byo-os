@@ -47,6 +47,7 @@ msgid "Note"
 msgstr "ملاحظة"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
 msgstr "رقم"
 
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "متوسط"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "سميك"
@@ -922,3 +922,6 @@ msgstr "أسود"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "العتامة"
+
+#~ msgid "Number"
+#~ msgstr "رقم"

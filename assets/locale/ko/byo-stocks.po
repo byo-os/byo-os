@@ -452,12 +452,19 @@ msgid "Data from Alpha Vantage"
 msgstr "데이터 제공: Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "높음"
+msgctxt "price"
+msgid "Open"
+msgstr "시가"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "고가"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "낮음"
+msgstr "저가"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -465,7 +472,7 @@ msgstr "전일 종가"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "음량"
+msgstr "거래량"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -643,3 +650,9 @@ msgstr "{label}에 이 종목의 가격이 없습니다."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label}에서 읽을 수 없는 응답을 보냈습니다."
+
+#~ msgid "High"
+#~ msgstr "높음"
+
+#~ msgid "Low"
+#~ msgstr "낮음"

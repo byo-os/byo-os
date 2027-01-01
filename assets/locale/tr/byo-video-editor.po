@@ -459,10 +459,10 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "Bir klip {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "{count} klip kestiğiniz yerden daha erken başlayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
-msgstr[1] "{count} klip kestiğiniz yerden daha erken başlayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} klip kestiğiniz yerden başlamayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
+msgstr[1] "{count} klip kestiğiniz yerden başlamayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -681,3 +681,8 @@ msgstr "ffmpeg’in bildirdiği hata: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg, hata iletisi vermeden başarısız oldu."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} klip kestiğiniz yerden daha erken başlayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."
+#~ msgstr[1] "{count} klip kestiğiniz yerden daha erken başlayacak. İlki {much} sn {way, select, earlier {daha erken} other {daha geç}} başlayacak: {wanted} yerine {there}."

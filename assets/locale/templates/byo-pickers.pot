@@ -45,6 +45,7 @@ msgid "Note"
 msgstr ""
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
 msgstr ""
 
@@ -78,7 +79,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr ""
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr ""

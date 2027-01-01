@@ -18,8 +18,9 @@ msgstr "कोई सामग्री नहीं"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "साझा"
+msgstr "शेयर किया गया आइटम"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -159,3 +160,6 @@ msgstr "वॉलपेपर के रूप में सेट करें"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "टेक्स्ट बहुत लंबा है।"
+
+#~ msgid "Shared"
+#~ msgstr "साझा"

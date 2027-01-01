@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "מזעור"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "הגדלה והקטנה"
+msgstr "הגדלת החלון"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "העברה אל {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "שולחן עבודה {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "הגדלה והקטנה"

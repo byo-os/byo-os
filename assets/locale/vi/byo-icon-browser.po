@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "Tệp và thư mục"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "Tình trạng"
+msgstr "Sức khỏe"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "Thư mục chính"
+msgstr "Nhà"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -335,3 +338,9 @@ msgstr "Không thể tạo hình ảnh"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Dịch vụ biểu tượng không cung cấp hình ảnh."
+
+#~ msgid "Health"
+#~ msgstr "Tình trạng"
+
+#~ msgid "Home"
+#~ msgstr "Thư mục chính"

@@ -18,6 +18,7 @@ msgstr "Geen inhoud"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
 msgstr "Gedeeld"
 
@@ -159,3 +160,6 @@ msgstr "Stel in als achtergrond"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "De tekst is te lang."
+
+#~ msgid "Shared"
+#~ msgstr "Gedeeld"

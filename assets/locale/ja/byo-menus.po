@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "しまう"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "拡大/縮小"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "画面いっぱいに広げる"
 
@@ -170,3 +172,9 @@ msgstr "ウィンドウ"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title}（しまわれています）"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"
+
+#~ msgid "Fill"
+#~ msgstr "画面いっぱいに広げる"

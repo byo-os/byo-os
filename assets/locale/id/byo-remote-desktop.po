@@ -291,7 +291,7 @@ msgstr "Hanya orang yang dapat masuk ke komputer ini melalui SSH yang dapat meng
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Minta"
+msgstr "Tanyakan"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

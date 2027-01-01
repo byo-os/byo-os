@@ -459,11 +459,11 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "Один клип начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "{count} клип начнется не там, где вы его разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
-msgstr[1] "{count} клипа начнутся не там, где вы их разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
-msgstr[2] "{count} клипов начнутся не там, где вы их разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} клип начнется не там, где вы разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
+msgstr[1] "{count} клипа начнутся не там, где вы разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
+msgstr[2] "{count} клипов начнутся не там, где вы разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -683,3 +683,9 @@ msgstr "ffmpeg сообщает: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg завершился ошибкой без сообщения."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} клип начнется не там, где вы его разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
+#~ msgstr[1] "{count} клипа начнутся не там, где вы их разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."
+#~ msgstr[2] "{count} клипов начнутся не там, где вы их разрезали. Первый начнется на {much} с {way, select, earlier {раньше} other {позже}}: в {there} вместо {wanted}."

@@ -191,7 +191,7 @@ msgstr "要封鎖「{title}」嗎？"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "區塊"
+msgstr "封鎖"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,7 +1532,6 @@ msgid "Ask the first time"
 msgstr "第一次時詢問"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "詢問"
 
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "如果遺失所有裝置，你可以使用此頁面復原 BYO/OS 帳號。"
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "在新裝置上，打開「設定」，然後選擇「設定帳號」和「登入…」。"
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "任何擁有此頁面的人都可以使用你的帳號。請妥善保管，切勿"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "在網站上輸入其中的內容，也切勿告訴任何人。"
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "任何擁有此頁面的人都可以使用你的帳號。請將它存放在安全的地方，切勿在網站上輸入其中的內容，也不要告訴任何人。"
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "或詢問"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "請求"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "取得協助"
 
@@ -2843,11 +2843,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "App 可能會關閉，之後裝置可能需要重新啟動。"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "安裝 App…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "安裝 App"
 
 #: services/devices/pages/src/tasks.rs
@@ -3119,3 +3119,18 @@ msgstr "另一部裝置沒有回應。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一部裝置的 BYO/OS 版本不同。請更新兩部裝置，然後再試一次。"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "在新裝置上，打開「設定」，然後選擇「設定帳號」和「登入…」。"
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "任何擁有此頁面的人都可以使用你的帳號。請妥善保管，切勿"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "在網站上輸入其中的內容，也切勿告訴任何人。"
+
+#~ msgid "Install Pages…"
+#~ msgstr "安裝 App…"
+
+#~ msgid "Install Pages"
+#~ msgstr "安裝 App"

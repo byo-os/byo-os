@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "Điểm gắn kết"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Định dạng"
 
@@ -987,3 +988,6 @@ msgstr[0] "Chỉ thực hiện được {done}/{count} thay đổi."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Đang mở"
+
+#~ msgid "Format"
+#~ msgstr "Định dạng"

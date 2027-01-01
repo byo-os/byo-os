@@ -32,8 +32,9 @@ msgstr "Hapus Aplikasi…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Rumah"
+msgstr "Beranda"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -193,3 +194,6 @@ msgstr "Aplikasi web dapat membuka hingga {most} MB sekaligus."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Dari {site}"
+
+#~ msgid "Home"
+#~ msgstr "Rumah"

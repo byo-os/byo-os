@@ -108,6 +108,12 @@ msgstr "जवाब दें"
 msgid "Reply to All"
 msgstr "सभी को जवाब दें"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "फ़ॉरवर्ड करें"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "फ़ुल स्क्रीन"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "फ़ोल्डर"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "फ़ॉरवर्ड करें"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -657,6 +657,10 @@ msgstr "संदेश लिखना"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "भेजना पूर्ववत करने का समय"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "कोई नहीं (सिर्फ़ इसी कंप्यूटर पर)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

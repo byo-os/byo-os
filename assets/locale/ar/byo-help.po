@@ -98,8 +98,9 @@ msgid "Apps"
 msgstr "التطبيقات"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "يدوي"
+msgstr "الدليل"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -172,3 +173,6 @@ msgstr "الصفحة مفقودة أو فارغة"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "استغرق ذلك وقتًا طويلاً جدًا"
+
+#~ msgid "Manual"
+#~ msgstr "يدوي"

@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "Marcadores"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "Altas luzes"
+msgstr "Destaques"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -225,7 +226,7 @@ msgstr "Artigo anterior"
 
 #: apps/reader/src/draw.rs
 msgid "Mark as Read"
-msgstr "Marcar como lida"
+msgstr "Marcar como lido"
 
 #: apps/reader/src/draw.rs
 msgid "Save Article"
@@ -258,7 +259,12 @@ msgstr "Leituras"
 
 #: apps/reader/src/draw.rs
 msgid "Unread"
-msgstr "Não lidas"
+msgstr "Não lidos"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Lido"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -298,7 +304,7 @@ msgstr "Remover feed…"
 
 #: apps/reader/src/draw.rs
 msgid "Mark as Unread"
-msgstr "Marcar como não lida"
+msgstr "Marcar como não lido"
 
 #: apps/reader/src/draw.rs
 msgid "Remove from Saved"
@@ -635,3 +641,6 @@ msgstr "Ler a partir daqui"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Aspeto do texto"
+
+#~ msgid "Highlights"
+#~ msgstr "Altas luzes"

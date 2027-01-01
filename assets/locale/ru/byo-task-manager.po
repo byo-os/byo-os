@@ -347,12 +347,14 @@ msgid "Active time"
 msgstr "Активное время"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "Прочитано"
+msgstr "Чтение"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
-msgstr "Записано"
+msgstr "Запись"
 
 #: apps/task-manager/src/perf.rs
 msgid "Capacity"
@@ -391,10 +393,12 @@ msgid "Total sent"
 msgstr "Всего отправлено"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Получено"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Отправлено"
 
@@ -615,3 +619,15 @@ msgstr "{hours} ч {minutes} мин"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} д {hours} ч"
+
+#~ msgid "Read"
+#~ msgstr "Прочитано"
+
+#~ msgid "Written"
+#~ msgstr "Записано"
+
+#~ msgid "Received"
+#~ msgstr "Получено"
+
+#~ msgid "Sent"
+#~ msgstr "Отправлено"

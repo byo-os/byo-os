@@ -83,8 +83,9 @@ msgid "Apps"
 msgstr "앱"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "수동"
+msgstr "매뉴얼"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -157,3 +158,6 @@ msgstr "페이지가 없거나 비어 있습니다"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "시간이 너무 오래 걸렸습니다"
+
+#~ msgid "Manual"
+#~ msgstr "수동"

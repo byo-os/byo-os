@@ -148,12 +148,12 @@ msgstr "गुलाबी"
 msgid "Purple"
 msgstr "बैंगनी"
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
-msgstr "होम"
+msgstr "घर"
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr "काम"
@@ -191,8 +191,9 @@ msgid "Sports"
 msgstr "खेलकूद"
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "हालत"
+msgstr "स्वास्थ्य"
 
 #: apps/reminders/src/draw.rs
 msgid "Pets"
@@ -520,3 +521,9 @@ msgstr "{every}, आख़िरी दिन"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every}, {day} तारीख़ को"
+
+#~ msgid "Home"
+#~ msgstr "होम"
+
+#~ msgid "Health"
+#~ msgstr "हालत"

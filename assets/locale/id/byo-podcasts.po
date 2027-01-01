@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "Episode ini tidak lagi tersedia"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Bab"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transkrip"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Tidak Ada Bab"
 
@@ -526,10 +539,6 @@ msgstr "Penanda {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Hapus Markah"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Bab"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

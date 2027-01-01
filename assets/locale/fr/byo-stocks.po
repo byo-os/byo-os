@@ -453,10 +453,17 @@ msgid "Data from Alpha Vantage"
 msgstr "Données d’Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Ouverture"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "High"
 msgstr "Plus haut"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
 msgstr "Plus bas"
 
@@ -644,3 +651,9 @@ msgstr "{label} n’a pas de cours pour ce symbole."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} a envoyé une réponse illisible."
+
+#~ msgid "High"
+#~ msgstr "Plus haut"
+
+#~ msgid "Low"
+#~ msgstr "Plus bas"

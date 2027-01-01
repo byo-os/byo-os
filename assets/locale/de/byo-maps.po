@@ -160,6 +160,7 @@ msgstr "Standard"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "Dezent"
 
@@ -217,8 +218,9 @@ msgid "From"
 msgstr "Von"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "An"
+msgstr "Nach"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "Kartenstil"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap kann sehen, welche Orte du ansiehst. Bei „Klassisch“ ist es die OpenStreetMap Foundation"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap kann sehen, welche Orte du ansiehst. Bei „Klassisch“ kann das die OpenStreetMap Foundation sehen."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,8 +820,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Im Kreisverkehr geradeaus weiterfahren auf {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Zusammenführen"
+msgstr "Einfädeln"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -921,3 +924,15 @@ msgstr "Der Server ist ausgelastet. Versuche es später erneut."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Der Server hat einen Fehler gemeldet ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Dezent"
+
+#~ msgid "To"
+#~ msgstr "An"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap kann sehen, welche Orte du ansiehst. Bei „Klassisch“ ist es die OpenStreetMap Foundation"
+
+#~ msgid "Merge"
+#~ msgstr "Zusammenführen"

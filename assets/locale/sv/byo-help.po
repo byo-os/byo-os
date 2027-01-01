@@ -86,8 +86,9 @@ msgid "Apps"
 msgstr "Appar"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "Manuellt"
+msgstr "Manual"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -160,3 +161,6 @@ msgstr "Sidan saknas eller är tom"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Det tog för lång tid"
+
+#~ msgid "Manual"
+#~ msgstr "Manuellt"

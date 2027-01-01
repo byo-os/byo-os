@@ -191,7 +191,7 @@ msgstr "阻止“{title}”？"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "区块"
+msgstr "阻止"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,7 +1532,6 @@ msgid "Ask the first time"
 msgstr "首次询问"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr "询问"
 
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "如果丢失所有设备，可使用此页面恢复你的 BYO/OS 账户。"
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "在新设备上，打开“设置”，然后选择“设置账户”和“登录…”。"
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "任何持有此页面的人都可以使用你的账户。请妥善保管，切勿"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "在网站上输入其中的内容，也切勿告诉任何人。"
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "任何持有此页面的人都可以使用你的账户。请将其妥善保管，切勿在网站上输入其中的内容，也不要告诉任何人。"
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "或询问"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "请求"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "获取帮助"
 
@@ -2843,11 +2843,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "应用可能会关闭，之后可能需要重新启动设备。"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "安装应用…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "安装应用"
 
 #: services/devices/pages/src/tasks.rs
@@ -3119,3 +3119,18 @@ msgstr "另一台设备无响应。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一台设备的 BYO/OS 版本不同。请更新两台设备后重试。"
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "在新设备上，打开“设置”，然后选择“设置账户”和“登录…”。"
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "任何持有此页面的人都可以使用你的账户。请妥善保管，切勿"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "在网站上输入其中的内容，也切勿告诉任何人。"
+
+#~ msgid "Install Pages…"
+#~ msgstr "安装应用…"
+
+#~ msgid "Install Pages"
+#~ msgstr "安装应用"

@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "Bokmärken"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "Högdagrar"
+msgstr "Markeringar"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "Läsare"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Oläst"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Läst"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -635,3 +641,6 @@ msgstr "Läs upp härifrån"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Textens utseende"
+
+#~ msgid "Highlights"
+#~ msgstr "Högdagrar"

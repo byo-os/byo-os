@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Tạo máy không có hệ thống."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Hình ảnh"
+msgstr "Ảnh đĩa"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -637,10 +638,6 @@ msgid "Choose Shared Folder"
 msgstr "Chọn thư mục được chia sẻ"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Chọn ảnh đĩa"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Mỗi cổng của máy tính này chỉ có thể được dùng một lần."
 
@@ -677,8 +674,8 @@ msgid "Machines folder"
 msgstr "Thư mục máy ảo"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Thư mục thông thường"
+msgid "Default folder for new machines"
+msgstr "Thư mục mặc định cho máy mới"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -686,7 +683,7 @@ msgstr "Khi đóng cửa sổ có máy đang chạy"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "Yêu cầu"
+msgstr "Hỏi"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -723,3 +720,12 @@ msgstr "Bạn không có quyền dùng KVM. Hãy thêm tài khoản của bạn 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM không khả dụng. Có thể ảo hóa phần cứng đã bị tắt trong cài đặt firmware của máy tính này."
+
+#~ msgid "Image"
+#~ msgstr "Hình ảnh"
+
+#~ msgid "Choose Image"
+#~ msgstr "Chọn ảnh đĩa"
+
+#~ msgid "Usual folder"
+#~ msgstr "Thư mục thông thường"

@@ -17,8 +17,9 @@ msgstr "内容なし"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "共有"
+msgstr "共有した項目"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -155,3 +156,6 @@ msgstr "壁紙に設定"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "テキストが長すぎます。"
+
+#~ msgid "Shared"
+#~ msgstr "共有"

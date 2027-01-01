@@ -19,8 +19,9 @@ msgstr "אין תוכן"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "משותף"
+msgstr "פריט ששותף"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -163,3 +164,6 @@ msgstr "הגדרה כתמונת רקע"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "הטקסט ארוך מדי."
+
+#~ msgid "Shared"
+#~ msgstr "משותף"

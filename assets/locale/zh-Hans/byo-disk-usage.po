@@ -50,6 +50,12 @@ msgstr "选择上层文件夹"
 msgid "Toggle Sidebar"
 msgstr "显示或隐藏边栏"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "占比"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

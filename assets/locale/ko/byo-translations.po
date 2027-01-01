@@ -484,9 +484,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "{path} 파일을 다음 언어로 번역하세요: {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "이 파일에 아직 완료되지 않은 텍스트가 {count}개 있습니다. 번역이 없는 텍스트와 fuzzy로 표시된 텍스트입니다."
+msgstr[0] "이 파일에 아직 완료되지 않은 텍스트가 {count}개 있습니다. 번역이 없거나 fuzzy로 표시된 텍스트입니다."
 
 #: apps/translations/src/tools.rs
 msgid "Keep arguments in braces and all other texts as they are."
@@ -555,3 +555,7 @@ msgstr "줄 수가 원문과 일치하지 않습니다."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "보이지 않는 문자가 있습니다."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "이 파일에 아직 완료되지 않은 텍스트가 {count}개 있습니다. 번역이 없는 텍스트와 fuzzy로 표시된 텍스트입니다."

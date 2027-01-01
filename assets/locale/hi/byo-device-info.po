@@ -383,11 +383,13 @@ msgstr "सिग्नल"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "प्राप्त"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "भेजा गया"
 
@@ -652,6 +654,7 @@ msgid "Read-only"
 msgstr "सिर्फ़ पढ़ने के लिए"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "फ़ॉर्मैट"
 
@@ -1040,3 +1043,12 @@ msgstr "जवाब नहीं दे रहा"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "चल रहा है"
+
+#~ msgid "Received"
+#~ msgstr "प्राप्त"
+
+#~ msgid "Sent"
+#~ msgstr "भेजा गया"
+
+#~ msgid "Format"
+#~ msgstr "फ़ॉर्मैट"

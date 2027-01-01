@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Cria uma máquina sem sistema."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Imagem"
+msgstr "Imagem de CD/DVD"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -638,10 +639,6 @@ msgid "Choose Shared Folder"
 msgstr "Escolher pasta partilhada"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Escolher imagem"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Cada porta deste computador só pode ser utilizada uma vez."
 
@@ -678,8 +675,8 @@ msgid "Machines folder"
 msgstr "Pasta das máquinas"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Pasta habitual"
+msgid "Default folder for new machines"
+msgstr "Pasta predefinida para novas máquinas"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -724,3 +721,12 @@ msgstr "Não tem permissão para utilizar o KVM. Adicione a sua conta ao grupo �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "O KVM não está disponível. A virtualização por hardware pode estar desativada nas definições de firmware deste computador."
+
+#~ msgid "Image"
+#~ msgstr "Imagem"
+
+#~ msgid "Choose Image"
+#~ msgstr "Escolher imagem"
+
+#~ msgid "Usual folder"
+#~ msgstr "Pasta habitual"

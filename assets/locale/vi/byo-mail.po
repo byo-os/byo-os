@@ -210,7 +210,6 @@ msgstr "Cờ phải là “seen” hoặc “flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Lưu trữ"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "Thư nháp"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "Đã gửi"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Lưu trữ"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "Tài khoản dùng để viết thư này không còn tồn tại."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Thư đã được gửi nhưng không thể thêm vào thư mục Đã gửi: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Đã gửi"

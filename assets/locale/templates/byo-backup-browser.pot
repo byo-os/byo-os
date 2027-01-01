@@ -337,6 +337,7 @@ msgid "Someone has to confirm this computer there first."
 msgstr ""
 
 #: apps/backup/src/draw.rs
+msgctxt "button"
 msgid "Ask"
 msgstr ""
 

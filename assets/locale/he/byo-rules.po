@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "שולחן העבודה תלוי בתוכנית הזו, ולכן הכללים שלכם לא יכולים למנוע ממנה דבר."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "דחייה"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "חסומים"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "תוכנית"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "פעולה"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "תוצאה"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "כמות"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "דחייה…"
 
@@ -264,15 +285,6 @@ msgstr "מציג איזה כלל מחליט על פעולה. שינויים שע
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "מציג איזה כלל מחליט על פעולה."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "תוכנית"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "פעולה"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "התשובות שלכם לשאלות על חיבורים מופיעות כאן."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "יישום"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "שרת"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "לדחות תמיד"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "עד ההפעלה מחדש"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "הכלל עבור ״{app}״"
+msgid "Remove the rule for “{app}”"
+msgstr "הסרת הכלל עבור ״{app}״"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "הוחלט לפי הכלל שלכם ״{rule}״."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "אין כלל שחל על כך."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "הכלל עבור ״{app}״"

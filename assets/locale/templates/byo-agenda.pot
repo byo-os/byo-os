@@ -92,11 +92,18 @@ msgid "Event"
 msgstr ""
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr ""
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
+msgctxt "events"
+msgid "This and later"
+msgstr ""
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
 msgstr ""
 
 #: apps/agenda/src/draw.rs

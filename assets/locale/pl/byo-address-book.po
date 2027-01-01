@@ -203,7 +203,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "Praca"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "Komórkowy służbowy"
@@ -214,7 +213,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "Główny"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "Faks"

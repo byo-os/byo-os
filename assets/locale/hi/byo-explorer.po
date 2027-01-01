@@ -71,7 +71,6 @@ msgstr "छिपी फ़ाइलें दिखाएँ"
 msgid "Up"
 msgstr "ऊपर"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "होम"

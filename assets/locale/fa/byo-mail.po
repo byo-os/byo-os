@@ -210,7 +210,6 @@ msgstr "پرچم باید «seen» یا «flagged» باشد."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "بایگانی"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "پیش‌نویس‌ها"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "ارسال شد"
+msgstr "ارسال‌شده"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "بایگانی"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "حسابی که با آن نوشته شده بود دیگر وجود ن�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "پیام ارسال شد، اما به پوشهٔ «ارسال‌شده» اضافه نشد: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "ارسال شد"

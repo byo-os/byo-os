@@ -5,11 +5,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr ""
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr ""
 
 #: services/devices/src/main.rs

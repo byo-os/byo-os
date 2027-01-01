@@ -382,13 +382,15 @@ msgstr "信号"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "已接收"
+msgstr "接收"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "已发送"
+msgstr "发送"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -650,6 +652,7 @@ msgid "Read-only"
 msgstr "只读"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "格式"
 
@@ -1035,3 +1038,12 @@ msgstr "无响应"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "正在运行"
+
+#~ msgid "Received"
+#~ msgstr "已接收"
+
+#~ msgid "Sent"
+#~ msgstr "已发送"
+
+#~ msgid "Format"
+#~ msgstr "格式"

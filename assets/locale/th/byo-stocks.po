@@ -452,12 +452,19 @@ msgid "Data from Alpha Vantage"
 msgstr "ข้อมูลจาก Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "สูง"
+msgctxt "price"
+msgid "Open"
+msgstr "ราคาเปิด"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "สูงสุด"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "ต่ำ"
+msgstr "ต่ำสุด"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -465,7 +472,7 @@ msgstr "ราคาปิดก่อนหน้า"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "ระดับเสียง"
+msgstr "ปริมาณซื้อขาย"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -643,3 +650,9 @@ msgstr "{label} ไม่มีราคาของสัญลักษณ์�
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} ส่งคำตอบที่อ่านไม่ได้"
+
+#~ msgid "High"
+#~ msgstr "สูง"
+
+#~ msgid "Low"
+#~ msgstr "ต่ำ"

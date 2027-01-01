@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "Notatka"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Liczba"
+msgstr "Numer"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Średnia"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Gruba"
@@ -916,3 +916,6 @@ msgstr "Czarny"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Krycie"
+
+#~ msgid "Number"
+#~ msgstr "Liczba"

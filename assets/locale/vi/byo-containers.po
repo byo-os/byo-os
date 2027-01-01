@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Container"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Hình ảnh"
+msgstr "Ảnh đĩa"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Mạng con"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Hình ảnh"
+msgstr "Ảnh đĩa"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "Nhấn Enter để bắt đầu phiên mới."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Lỗi không xác định"
+
+#~ msgid "Images"
+#~ msgstr "Hình ảnh"
+
+#~ msgid "Image"
+#~ msgstr "Hình ảnh"

@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "إظهار الإشعارات على أجهزتي الأخرى"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "لهذا الجهاز فقط"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "نفسه على جميع الأجهزة"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "مثل \"{name}\""
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "يُحتفظ بالإعدادات الحالية لهذا الجهاز لمدة 30 يومًا."
 
@@ -2480,8 +2492,8 @@ msgstr "صور صغيرة معاينة عند الإشارة إلى التطبي
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "تطبيق أيقونة شريط الأيقونات"
+msgid "dock application program"
+msgstr "شريط الأيقونات دوك تطبيق برنامج تصغير"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3282,8 +3294,8 @@ msgstr "حفظ محفوظات الحافظة على القرص"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "الاحتفاظ على القرص تخزين"
+msgid "keep store remember"
+msgstr "حفظ الاحتفاظ تخزين تذكر"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3553,6 +3565,7 @@ msgid "Separate"
 msgstr "منفصلة"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "مشتركة"
 
@@ -3878,8 +3891,9 @@ msgid "Join"
 msgstr "انضمام"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "معيّنة"
+msgstr "تعيين"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4975,3 +4989,17 @@ msgstr "لا يُرسل النص إلا عند اختيار إحدى أدوات 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "مسموح له باستلام النصوص"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "تطبيق أيقونة شريط الأيقونات"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "الاحتفاظ على القرص تخزين"
+
+#~ msgid "Shared"
+#~ msgstr "مشتركة"
+
+#~ msgid "Set"
+#~ msgstr "معيّنة"

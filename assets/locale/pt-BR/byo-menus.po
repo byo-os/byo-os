@@ -79,12 +79,14 @@ msgid "Minimize"
 msgstr "Minimizar"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Zoom"
+msgstr "Maximizar"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
-msgstr "Preencher"
+msgstr "Preencher Tela"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"
@@ -170,3 +172,9 @@ msgstr "Janela"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (minimizada)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Preencher"

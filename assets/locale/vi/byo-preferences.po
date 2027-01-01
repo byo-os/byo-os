@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Hiển thị thông báo trên các thiết bị khác của tôi"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Chỉ cho thiết bị này"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Giống nhau trên mọi thiết bị"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Giống như “{name}”"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "Cài đặt hiện tại của thiết bị này được giữ trong 30 ngày."
 
@@ -2445,8 +2457,8 @@ msgstr "hình nhỏ khi trỏ vào ứng dụng dock thanh tác vụ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "của dock ứng dụng"
+msgid "dock application program"
+msgstr "dock ứng dụng chương trình thu nhỏ"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3247,8 +3259,8 @@ msgstr "Lưu lịch sử bảng nhớ tạm vào đĩa"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "giữ trên đĩa"
+msgid "keep store remember"
+msgstr "giữ lưu lưu trữ ghi nhớ nhớ"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3498,6 +3510,7 @@ msgid "Separate"
 msgstr "Riêng biệt"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "Dùng chung"
 
@@ -3823,8 +3836,9 @@ msgid "Join"
 msgstr "Tham gia"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Đã đặt"
+msgstr "Đặt"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4920,3 +4934,17 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "của dock ứng dụng"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "giữ trên đĩa"
+
+#~ msgid "Shared"
+#~ msgstr "Dùng chung"
+
+#~ msgid "Set"
+#~ msgstr "Đã đặt"

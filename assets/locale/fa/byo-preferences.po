@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "نمایش اعلان‌ها در دستگاه‌های دیگر من"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "فقط برای این دستگاه"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "یکسان در همهٔ دستگاه‌ها"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "مانند «{name}»"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "تنظیمات کنونی این دستگاه به مدت ۳۰ روز نگه داشته می‌شوند."
 
@@ -2452,8 +2464,8 @@ msgstr "تصویر کوچک پیش‌نمایش اشاره به برنامه د�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "برنامه داک نماد"
+msgid "dock application program"
+msgstr "داک برنامه اپلیکیشن نرم‌افزار کمینه"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "ذخیرهٔ تاریخچهٔ بریده‌دان روی دیسک"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "نگه داشتن"
+msgid "keep store remember"
+msgstr "نگه داشتن ذخیره نگهداری به خاطر سپردن"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3509,6 +3521,7 @@ msgid "Separate"
 msgstr "جداگانه"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "مشترک"
 
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "پیوستن"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "تنظیم شده"
+msgstr "تنظیم"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "متن فقط وقتی فرستاده می‌شود که یک ابزار
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "اجازهٔ دریافت متن"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "برنامه داک نماد"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "نگه داشتن"
+
+#~ msgid "Shared"
+#~ msgstr "مشترک"
+
+#~ msgid "Set"
+#~ msgstr "تنظیم شده"

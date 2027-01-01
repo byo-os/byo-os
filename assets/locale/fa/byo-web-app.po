@@ -32,8 +32,9 @@ msgstr "برداشتن برنامه…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "خانه"
+msgstr "صفحهٔ خانگی"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "برنامه‌های وب هم‌زمان حداکثر {most} MB را �
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "از {site}"
+
+#~ msgid "Home"
+#~ msgstr "خانه"

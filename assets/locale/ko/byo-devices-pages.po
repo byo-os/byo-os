@@ -191,7 +191,7 @@ msgstr "‘{title}’ 님을 차단하겠습니까?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "블록"
+msgstr "차단"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,9 +1532,8 @@ msgid "Ask the first time"
 msgstr "처음에 묻기"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "요청"
+msgstr "묻기"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "모든 기기를 잃어버린 경우 이 페이지로 BYO/OS 계정을 복구할 수 있습니다."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "새 기기에서 설정을 열고 ‘계정 설정’을 선택한 다음 ‘로그인…’을 선택하세요."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "이 페이지를 가진 사람은 누구나 계정을 사용할 수 있습니다. 안전한 곳에 보관하고,"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "여기에 적힌 내용을 웹 사이트에 입력하거나 다른 사람에게 알려 주지 마세요."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "이 페이지를 가진 사람은 누구나 계정을 사용할 수 있습니다. 안전한 곳에 보관하고, 페이지의 내용을 웹 사이트에 입력하거나 다른 사람에게 알려 주지 마세요."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "또는 요청할 사람"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "요청"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "도움 받기"
 
@@ -2843,12 +2843,12 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "앱이 닫힐 수 있으며, 이후에 기기를 다시 시작해야 할 수 있습니다."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
-msgstr "Pages 설치…"
+msgid "Install App…"
+msgstr "앱 설치…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
-msgstr "Pages 설치"
+msgid "Install App"
+msgstr "앱 설치"
 
 #: services/devices/pages/src/tasks.rs
 msgid "Lock Screen"
@@ -3119,3 +3119,18 @@ msgstr "다른 기기가 응답하지 않습니다."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "다른 기기의 BYO/OS 버전이 다릅니다. 둘 다 업데이트한 다음 다시 시도하세요."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "새 기기에서 설정을 열고 ‘계정 설정’을 선택한 다음 ‘로그인…’을 선택하세요."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "이 페이지를 가진 사람은 누구나 계정을 사용할 수 있습니다. 안전한 곳에 보관하고,"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "여기에 적힌 내용을 웹 사이트에 입력하거나 다른 사람에게 알려 주지 마세요."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Pages 설치…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Pages 설치"

@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "คอนเทนเนอร์"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "รูปภาพ"
+msgstr "อิมเมจ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "ซับเน็ต"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "รูปภาพ"
+msgstr "อิมเมจ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "กด Enter เพื่อเริ่มเซสชันใหม�
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "ข้อผิดพลาดที่ไม่รู้จัก"
+
+#~ msgid "Images"
+#~ msgstr "รูปภาพ"
+
+#~ msgid "Image"
+#~ msgstr "รูปภาพ"

@@ -490,9 +490,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "Übersetze die Datei {path} in diese Sprache: {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "{count} Text darin ist noch nicht fertig: Texte ohne Übersetzung und als unscharf (fuzzy) markierte."
+msgstr[0] "{count} Text darin ist noch nicht fertig: Er hat keine Übersetzung oder ist als unscharf (fuzzy) markiert."
 msgstr[1] "{count} Texte darin sind noch nicht fertig: Texte ohne Übersetzung und als unscharf (fuzzy) markierte."
 
 #: apps/translations/src/tools.rs
@@ -562,3 +562,8 @@ msgstr "Die Anzahl der Zeilen stimmt nicht mit dem Original überein."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Der Text enthält ein unsichtbares Zeichen."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} Text darin ist noch nicht fertig: Texte ohne Übersetzung und als unscharf (fuzzy) markierte."
+#~ msgstr[1] "{count} Texte darin sind noch nicht fertig: Texte ohne Übersetzung und als unscharf (fuzzy) markierte."

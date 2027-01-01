@@ -180,8 +180,8 @@ msgid "This is too much for a link."
 msgstr "הכמות גדולה מדי לקישור."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "אלה יותר מדי קבצים לקישור."
+msgid "There are too many files for a link."
+msgstr "יש יותר מדי קבצים לקישור."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -213,8 +213,8 @@ msgstr "המכשיר הזה כבר לא בקרבת מקום."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
-msgstr "אלה יותר מדי קבצים. העבירו אותם קודם לתיקייה."
+msgid "There are too many files. Put them in a folder first."
+msgstr "יש יותר מדי קבצים. העבירו אותם קודם לתיקייה."
 
 #: services/transfer/src/localsend/desk.rs
 msgid "Send to “{device}” without encryption?"
@@ -714,3 +714,9 @@ msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "לא ניתן היה לקרוא פריט אחד והוא לא נשלח."
 msgstr[1] "לא ניתן היה לקרוא שני פריטים והם לא נשלחו."
 msgstr[2] "לא ניתן היה לקרוא {count} פריטים והם לא נשלחו."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "אלה יותר מדי קבצים לקישור."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "אלה יותר מדי קבצים. העבירו אותם קודם לתיקייה."

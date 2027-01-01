@@ -291,7 +291,7 @@ msgstr "SSH를 통해 이 컴퓨터에 로그인할 수 있는 사람만 요청�
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "요청"
+msgstr "묻기"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

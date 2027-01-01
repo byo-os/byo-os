@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "لا يمكن إجراء أي اتصالات: {error}"
 
 #: services/devices/src/main.rs
@@ -1071,3 +1071,9 @@ msgstr "النظام لا يستجيب."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "لا يمكن إعادة تشغيل هذا الكمبيوتر من مكان آخر."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "لا يمكن إجراء أي اتصالات: {error}"

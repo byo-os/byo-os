@@ -32,6 +32,7 @@ msgstr "앱 제거…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
 msgstr "홈"
 
@@ -193,3 +194,6 @@ msgstr "웹 앱은 한 번에 {most} MB까지 열 수 있습니다."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "출처: {site}"
+
+#~ msgid "Home"
+#~ msgstr "홈"

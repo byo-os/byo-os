@@ -50,6 +50,12 @@ msgstr "Seleccionar carpeta contenedora"
 msgid "Toggle Sidebar"
 msgstr "Mostrar u ocultar barra lateral"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Proporción"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

@@ -496,9 +496,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "תרגם את הקובץ {path} לשפה {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "טקסט אחד בו עדיין לא הושלם: ללא תרגום, או מסומן כ-fuzzy."
+msgstr[0] "טקסט אחד בו עדיין לא הושלם: הוא ללא תרגום, או מסומן כ-fuzzy."
 msgstr[1] "שני טקסטים בו עדיין לא הושלמו: כאלה ללא תרגום, וכאלה שמסומנים כ-fuzzy."
 msgstr[2] "{count} טקסטים בו עדיין לא הושלמו: כאלה ללא תרגום, וכאלה שמסומנים כ-fuzzy."
 
@@ -569,3 +569,9 @@ msgstr "מספר השורות לא תואם למקור."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "יש תו בלתי נראה."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "טקסט אחד בו עדיין לא הושלם: ללא תרגום, או מסומן כ-fuzzy."
+#~ msgstr[1] "שני טקסטים בו עדיין לא הושלמו: כאלה ללא תרגום, וכאלה שמסומנים כ-fuzzy."
+#~ msgstr[2] "{count} טקסטים בו עדיין לא הושלמו: כאלה ללא תרגום, וכאלה שמסומנים כ-fuzzy."

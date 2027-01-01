@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "میزکار به این برنامه وابسته است، بنابراین قاعده‌های شما نمی‌توانند چیزی را از آن منع کنند."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "اجازه ندادن"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "مسدودشده"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "برنامه"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "کار"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "نتیجه"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "تعداد"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "اجازه ندادن…"
 
@@ -264,15 +285,6 @@ msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار ت
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار تصمیم می‌گیرد."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "برنامه"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "کار"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "پاسخ‌های شما به پرسش‌ها دربارهٔ اتصال‌ها در اینجا ظاهر می‌شوند."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "برنامه"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "سرور"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "هرگز اجازه ندادن"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "تا راه‌اندازی دوباره"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "قاعدهٔ «{app}»"
+msgid "Remove the rule for “{app}”"
+msgstr "برداشتن قاعدهٔ «{app}»"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "تعیین‌شده توسط قاعدهٔ شما «{rule}»."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "قاعده‌ای برای این وجود ندارد."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "قاعدهٔ «{app}»"

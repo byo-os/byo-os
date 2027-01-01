@@ -32,8 +32,9 @@ msgstr "เอาแอปออก…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "บ้าน"
+msgstr "หน้าแรก"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -193,3 +194,6 @@ msgstr "เว็บแอปเปิดพร้อมกันได้สู
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "จาก {site}"
+
+#~ msgid "Home"
+#~ msgstr "บ้าน"

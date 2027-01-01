@@ -210,7 +210,6 @@ msgstr "旗标必须是“seen”或“flagged”。"
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "归档"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "草稿"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "已发送"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "归档"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "撰写时使用的账户已不存在。"
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "邮件已发送，但无法添加到“已发送”文件夹：{reason}"
+
+#~ msgid "Sent"
+#~ msgstr "已发送"

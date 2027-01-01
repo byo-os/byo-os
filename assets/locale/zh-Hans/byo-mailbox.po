@@ -108,6 +108,12 @@ msgstr "回复"
 msgid "Reply to All"
 msgstr "回复全部"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "转发"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "全屏"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "文件夹"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "转发"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -648,6 +648,10 @@ msgstr "撰写"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "撤销发送的时限"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "无（仅限这台电脑）"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

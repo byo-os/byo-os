@@ -384,11 +384,13 @@ msgstr "Сигнал"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Отримано"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Надіслано"
 
@@ -528,7 +530,7 @@ msgstr "Рівень заряду"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Стан здоров’я"
+msgstr "Стан"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -654,6 +656,7 @@ msgid "Read-only"
 msgstr "Лише для читання"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Формат"
 
@@ -1045,3 +1048,12 @@ msgstr "Не відповідає"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Виконується"
+
+#~ msgid "Received"
+#~ msgstr "Отримано"
+
+#~ msgid "Sent"
+#~ msgstr "Надіслано"
+
+#~ msgid "Format"
+#~ msgstr "Формат"

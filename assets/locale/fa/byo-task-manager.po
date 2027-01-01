@@ -343,10 +343,12 @@ msgid "Active time"
 msgstr "زمان فعال"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "خوانده شد"
+msgstr "خوانده‌شده"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "نوشته‌شده"
 
@@ -387,12 +389,14 @@ msgid "Total sent"
 msgstr "کل فرستاده‌شده"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "دریافت‌شده"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "ارسال شد"
+msgstr "فرستاده‌شده"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -611,3 +615,15 @@ msgstr "{hours} ساعت و {minutes} دقیقه"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} روز و {hours} ساعت"
+
+#~ msgid "Read"
+#~ msgstr "خوانده شد"
+
+#~ msgid "Written"
+#~ msgstr "نوشته‌شده"
+
+#~ msgid "Received"
+#~ msgstr "دریافت‌شده"
+
+#~ msgid "Sent"
+#~ msgstr "ارسال شد"

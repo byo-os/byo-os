@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "Etkinlik"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "Yalnızca bu"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "Gelecektekiler"
+msgctxt "events"
+msgid "This and later"
+msgstr "Bu ve sonrakiler"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Tümü"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -281,3 +288,9 @@ msgstr "Her ay"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Her yıl"
+
+#~ msgid "Only this"
+#~ msgstr "Yalnızca bu"
+
+#~ msgid "Future"
+#~ msgstr "Gelecektekiler"

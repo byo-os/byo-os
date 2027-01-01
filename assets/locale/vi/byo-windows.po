@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "Thu nhỏ"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Thu phóng"
 
@@ -99,3 +100,6 @@ msgstr "Di chuyển đến {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Màn hình nền {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Thu phóng"

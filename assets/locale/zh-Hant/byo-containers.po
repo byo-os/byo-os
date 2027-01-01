@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "容器"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "影像"
+msgstr "映像檔"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "子網路"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "影像"
+msgstr "映像檔"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "按 Enter 開始新的工作階段。"
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "未知的錯誤"
+
+#~ msgid "Images"
+#~ msgstr "影像"
+
+#~ msgid "Image"
+#~ msgstr "影像"

@@ -122,6 +122,7 @@ msgid "Bookmarks"
 msgstr "बुकमार्क"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
 msgstr "हाइलाइट"
 
@@ -259,6 +260,11 @@ msgstr "रीडर"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "बिना पढ़ा"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "पढ़ा हुआ"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -635,3 +641,6 @@ msgstr "यहाँ से बोलें"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "टेक्स्ट का रूप"
+
+#~ msgid "Highlights"
+#~ msgstr "हाइलाइट"

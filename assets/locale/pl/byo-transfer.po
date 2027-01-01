@@ -180,8 +180,8 @@ msgid "This is too much for a link."
 msgstr "To za dużo na jedno łącze."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "To za dużo plików na jedno łącze."
+msgid "There are too many files for a link."
+msgstr "Jest za dużo plików na jedno łącze."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -213,8 +213,8 @@ msgstr "Tego urządzenia nie ma już w pobliżu."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
-msgstr "To za dużo plików. Najpierw umieść je w folderze."
+msgid "There are too many files. Put them in a folder first."
+msgstr "Jest za dużo plików. Najpierw umieść je w folderze."
 
 #: services/transfer/src/localsend/desk.rs
 msgid "Send to “{device}” without encryption?"
@@ -714,3 +714,9 @@ msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "Nie udało się odczytać {count} elementu i nie został wysłany."
 msgstr[1] "Nie udało się odczytać {count} elementów i nie zostały wysłane."
 msgstr[2] "Nie udało się odczytać {count} elementów i nie zostały wysłane."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "To za dużo plików na jedno łącze."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "To za dużo plików. Najpierw umieść je w folderze."

@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "创建不含系统的虚拟机。"
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "图像"
+msgstr "镜像"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -637,10 +638,6 @@ msgid "Choose Shared Folder"
 msgstr "选取共享文件夹"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "选取镜像"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "这台电脑的每个端口只能使用一次。"
 
@@ -677,8 +674,8 @@ msgid "Machines folder"
 msgstr "虚拟机文件夹"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "默认文件夹"
+msgid "Default folder for new machines"
+msgstr "新虚拟机的默认文件夹"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -723,3 +720,12 @@ msgstr "你没有权限使用 KVM。请将你的账户添加到“kvm”组，�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM 不可用。硬件虚拟化可能已在这台电脑的固件设置中关闭。"
+
+#~ msgid "Image"
+#~ msgstr "图像"
+
+#~ msgid "Choose Image"
+#~ msgstr "选取镜像"
+
+#~ msgid "Usual folder"
+#~ msgstr "默认文件夹"

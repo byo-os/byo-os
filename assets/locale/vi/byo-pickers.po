@@ -47,6 +47,7 @@ msgid "Note"
 msgstr "Ghi chú"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
 msgstr "Số"
 
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Vừa"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Dày"
@@ -255,7 +255,7 @@ msgstr "Màu của tôi"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "Chọn ảnh đĩa"
+msgstr "Chọn hình ảnh"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -912,3 +912,6 @@ msgstr "Đen"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Độ mờ đục"
+
+#~ msgid "Number"
+#~ msgstr "Số"

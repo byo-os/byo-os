@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "माउंट पॉइंट"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "फ़ॉर्मैट"
 
@@ -991,3 +992,6 @@ msgstr[1] "{count} में से सिर्फ़ {done} बदलाव �
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "खुल रहा है"
+
+#~ msgid "Format"
+#~ msgstr "फ़ॉर्मैट"

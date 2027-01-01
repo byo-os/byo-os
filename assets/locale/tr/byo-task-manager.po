@@ -343,10 +343,12 @@ msgid "Active time"
 msgstr "Etkin süre"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "Okundu"
+msgstr "Okunan"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "Yazılan"
 
@@ -387,12 +389,14 @@ msgid "Total sent"
 msgstr "Toplam gönderilen"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Alınan"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Gönderildi"
+msgstr "Gönderilen"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -477,7 +481,7 @@ msgstr "{number} V"
 
 #: apps/task-manager/src/power.rs
 msgid "Health"
-msgstr "Sağlık"
+msgstr "Sağlık Durumu"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -611,3 +615,15 @@ msgstr "{hours} sa {minutes} dk"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} g {hours} sa"
+
+#~ msgid "Read"
+#~ msgstr "Okundu"
+
+#~ msgid "Written"
+#~ msgstr "Yazılan"
+
+#~ msgid "Received"
+#~ msgstr "Alınan"
+
+#~ msgid "Sent"
+#~ msgstr "Gönderildi"

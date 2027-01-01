@@ -339,10 +339,12 @@ msgid "Active time"
 msgstr "活动时间"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "已读"
+msgstr "读取"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "写入"
 
@@ -383,12 +385,14 @@ msgid "Total sent"
 msgstr "总发送量"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "已接收"
+msgstr "接收"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "已发送"
+msgstr "发送"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -607,3 +611,15 @@ msgstr "{hours} 小时 {minutes} 分钟"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} 天 {hours} 小时"
+
+#~ msgid "Read"
+#~ msgstr "已读"
+
+#~ msgid "Written"
+#~ msgstr "写入"
+
+#~ msgid "Received"
+#~ msgstr "已接收"
+
+#~ msgid "Sent"
+#~ msgstr "已发送"

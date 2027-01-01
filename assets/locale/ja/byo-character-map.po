@@ -31,6 +31,7 @@ msgid "Code point"
 msgstr "コードポイント"
 
 #: apps/character-map/src/draw.rs
+msgctxt "characters"
 msgid "Block"
 msgstr "ブロック"
 
@@ -112,3 +113,6 @@ msgstr "キーワード"
 #: apps/character-map/src/draw.rs
 msgid "Related"
 msgstr "関連"
+
+#~ msgid "Block"
+#~ msgstr "ブロック"

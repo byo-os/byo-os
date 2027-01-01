@@ -459,9 +459,9 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "클립 하나가 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "클립 {count}개가 나눈 위치보다 일찍 시작됩니다. 첫 번째 클립은 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "클립 {count}개가 자른 위치에서 시작되지 않습니다. 첫 번째 클립은 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -679,3 +679,7 @@ msgstr "ffmpeg에서 보고한 오류: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg가 오류 메시지 없이 실패했습니다."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "클립 {count}개가 나눈 위치보다 일찍 시작됩니다. 첫 번째 클립은 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."

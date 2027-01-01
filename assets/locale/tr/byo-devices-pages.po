@@ -191,7 +191,7 @@ msgstr "“{title}” engellensin mi?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Blok"
+msgstr "Engelle"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1534,9 +1534,8 @@ msgid "Ask the first time"
 msgstr "İlk seferinde sor"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "İste"
+msgstr "Sor"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1923,16 +1922,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Tüm aygıtlarınızı kaybederseniz BYO/OS hesabınızı bu sayfayla kurtarabilirsiniz."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "Yeni bir aygıtta Ayarlar’ı açın, “Hesap Ayarla” ve “Giriş Yap…” komutlarını seçin."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Bu sayfaya sahip olan herkes hesabınızı kullanabilir. Güvenli bir yerde saklayın,"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "üzerindekileri asla bir web sitesine girmeyin ve kimseye söylemeyin."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Bu sayfaya sahip olan herkes hesabınızı kullanabilir. Sayfayı güvenli bir yerde saklayın, üzerindekileri hiçbir web sitesine girmeyin ve kimseye söylemeyin."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2423,6 +2418,11 @@ msgid "Or ask"
 msgstr "Veya isteyin"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "İste"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Yardım Al"
 
@@ -2848,11 +2848,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Uygulamalar kapanabilir, sonrasında aygıtın yeniden başlatılması gerekebilir."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Uygulama Yükle…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Uygulama Yükle"
 
 #: services/devices/pages/src/tasks.rs
@@ -3124,3 +3124,18 @@ msgstr "Diğer aygıt yanıt vermiyor."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Diğer aygıtta BYO/OS’nin farklı bir sürümü var. İkisini de güncelleyip yeniden deneyin."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Yeni bir aygıtta Ayarlar’ı açın, “Hesap Ayarla” ve “Giriş Yap…” komutlarını seçin."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Bu sayfaya sahip olan herkes hesabınızı kullanabilir. Güvenli bir yerde saklayın,"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "üzerindekileri asla bir web sitesine girmeyin ve kimseye söylemeyin."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Uygulama Yükle…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Uygulama Yükle"

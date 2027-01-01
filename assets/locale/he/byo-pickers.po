@@ -47,6 +47,7 @@ msgid "Note"
 msgstr "פתק"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
 msgstr "מספר"
 
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "בינוני"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "עבה"
@@ -255,7 +255,7 @@ msgstr "הצבעים שלי"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "בחירת אימג׳"
+msgstr "בחירת תמונה"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -916,3 +916,6 @@ msgstr "שחור"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "אטימות"
+
+#~ msgid "Number"
+#~ msgstr "מספר"

@@ -158,6 +158,7 @@ msgstr ""
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr ""
 
@@ -215,6 +216,7 @@ msgid "From"
 msgstr ""
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr ""
 
@@ -415,7 +417,7 @@ msgid "Map style"
 msgstr ""
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
 msgstr ""
 
 #: apps/maps/src/settings.rs
@@ -816,6 +818,7 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr ""
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
 msgstr ""
 

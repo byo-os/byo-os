@@ -101,6 +101,18 @@ msgid "Show notifications on my other devices"
 msgstr ""
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr ""
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr ""
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr ""
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr ""
 
@@ -2450,7 +2462,7 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
+msgid "dock application program"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
@@ -3252,7 +3264,7 @@ msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
+msgid "keep store remember"
 msgstr ""
 
 #: apps/preferences/src/pages.rs
@@ -3507,6 +3519,7 @@ msgid "Separate"
 msgstr ""
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr ""
 
@@ -3832,6 +3845,7 @@ msgid "Join"
 msgstr ""
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
 msgstr ""
 

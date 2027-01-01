@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Mostrar notificaciones en mis otros dispositivos"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Solo para este dispositivo"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Igual en todos los dispositivos"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Como “{name}”"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "La configuración actual de este dispositivo se conserva durante 30 días."
 
@@ -2452,8 +2464,8 @@ msgstr "miniaturas imágenes pequeñas al señalar apps dock barra de tareas"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "en el ícono de su dock aplicación"
+msgid "dock application program"
+msgstr "dock app aplicación programa ícono"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "Guardar el historial del portapapeles en el disco"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "conservar en el"
+msgid "keep store remember"
+msgstr "conservar mantener almacenar recordar"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3509,8 +3521,9 @@ msgid "Separate"
 msgstr "Separados"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
-msgstr "Compartida"
+msgstr "Compartidos"
 
 #: apps/preferences/src/screens.rs
 msgid "Shows the number and name of each display on it"
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "Unirse"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Definida"
+msgstr "Ajustar"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "El texto solo se envía cuando eliges una herramienta de escritura"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Puede recibir texto"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "en el ícono de su dock aplicación"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "conservar en el"
+
+#~ msgid "Shared"
+#~ msgstr "Compartida"
+
+#~ msgid "Set"
+#~ msgstr "Definida"

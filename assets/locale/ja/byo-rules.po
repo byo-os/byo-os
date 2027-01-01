@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "デスクトップはこのプログラムに依存しているため、自分のルールで何かを拒否することはできません。"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "拒否"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "ブロック中"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "プログラム"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "操作"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "結果"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "回数"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "拒否…"
 
@@ -264,15 +285,6 @@ msgstr "操作を判断するルールを表示します。適用していない
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "操作を判断するルールを表示します。"
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "プログラム"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "操作"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "接続に関する確認への回答がここに表示されます。"
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "アプリ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "サーバー"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "常に拒否"
 
@@ -550,10 +570,9 @@ msgstr "{app}：{details}"
 msgid "Until restart"
 msgstr "再起動まで"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "「{app}」のルール"
+msgid "Remove the rule for “{app}”"
+msgstr "「{app}」のルールを取り除く"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "自分のルール「{rule}」によって判断されます。"
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "該当するルールはありません。"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "「{app}」のルール"

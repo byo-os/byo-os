@@ -50,6 +50,12 @@ msgstr "Selecionar pasta superior"
 msgid "Toggle Sidebar"
 msgstr "Mostrar ou ocultar barra lateral"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Proporção"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

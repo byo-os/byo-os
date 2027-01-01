@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "최소화"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "확대/축소"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "채우기"
 
@@ -170,3 +172,9 @@ msgstr "창"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title}(최소화됨)"
+
+#~ msgid "Zoom"
+#~ msgstr "확대/축소"
+
+#~ msgid "Fill"
+#~ msgstr "채우기"

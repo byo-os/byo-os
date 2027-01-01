@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Container"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Bilder"
+msgstr "Images"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Subnetz"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Bild"
+msgstr "Image"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -921,3 +923,9 @@ msgstr "Drücke die Eingabetaste, um eine neue Sitzung zu starten."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
+
+#~ msgid "Images"
+#~ msgstr "Bilder"
+
+#~ msgid "Image"
+#~ msgstr "Bild"

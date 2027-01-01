@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "Simge Durumuna Küçült"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Büyüt veya küçült"
+msgstr "Büyüt/Küçült"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "{screen} Ekranına Taşı"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Masaüstü {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Büyüt veya küçült"

@@ -71,7 +71,6 @@ msgstr "顯示隱藏檔案"
 msgid "Up"
 msgstr "上一層"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "個人資料夾"

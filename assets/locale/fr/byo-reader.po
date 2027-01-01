@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "Signets"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "Hautes lumières"
+msgstr "Surlignages"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -258,7 +259,12 @@ msgstr "Liseuse"
 
 #: apps/reader/src/draw.rs
 msgid "Unread"
-msgstr "Non lu"
+msgstr "Non lus"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "Lu"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -635,3 +641,6 @@ msgstr "Énoncer à partir d’ici"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Apparence du texte"
+
+#~ msgid "Highlights"
+#~ msgstr "Hautes lumières"

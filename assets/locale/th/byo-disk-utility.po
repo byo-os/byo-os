@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "จุดเมานท์"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "รูปแบบ"
 
@@ -987,3 +988,6 @@ msgstr[0] "ทำการเปลี่ยนแปลงได้เพีย
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "กำลังเปิด"
+
+#~ msgid "Format"
+#~ msgstr "รูปแบบ"

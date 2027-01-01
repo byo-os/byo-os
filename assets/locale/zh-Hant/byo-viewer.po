@@ -202,8 +202,9 @@ msgid "Note"
 msgstr "附註"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "數字"
+msgstr "編號"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "中"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "粗"
@@ -259,3 +259,6 @@ msgstr "遮蔽"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "線條寬度"
+
+#~ msgid "Number"
+#~ msgstr "數字"

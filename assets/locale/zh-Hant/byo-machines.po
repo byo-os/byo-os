@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "建立沒有系統的虛擬機器。"
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "影像"
+msgstr "映像檔"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -637,10 +638,6 @@ msgid "Choose Shared Folder"
 msgstr "選擇共用資料夾"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "選擇映像檔"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "這部電腦的每個連接埠只能使用一次。"
 
@@ -677,8 +674,8 @@ msgid "Machines folder"
 msgstr "虛擬機器資料夾"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "預設資料夾"
+msgid "Default folder for new machines"
+msgstr "新虛擬機器的預設資料夾"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -723,3 +720,12 @@ msgstr "你沒有使用 KVM 的權限。請將你的帳號加入「kvm」群組�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "無法使用 KVM。硬體虛擬化可能已在這部電腦的韌體設定中關閉。"
+
+#~ msgid "Image"
+#~ msgstr "影像"
+
+#~ msgid "Choose Image"
+#~ msgstr "選擇映像檔"
+
+#~ msgid "Usual folder"
+#~ msgstr "預設資料夾"

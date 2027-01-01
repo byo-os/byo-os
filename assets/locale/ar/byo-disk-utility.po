@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "نقطة التركيب"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "التنسيق"
 
@@ -1007,3 +1008,6 @@ msgstr[5] "أُجري {done} فقط من أصل {count} تغيير."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "جارٍ الفتح"
+
+#~ msgid "Format"
+#~ msgstr "التنسيق"

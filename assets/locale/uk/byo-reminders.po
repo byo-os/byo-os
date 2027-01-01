@@ -148,12 +148,12 @@ msgstr "Рожевий"
 msgid "Purple"
 msgstr "Фіолетовий"
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
-msgstr "Домашня папка"
+msgstr "Дім"
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr "Робота"
@@ -191,8 +191,9 @@ msgid "Sports"
 msgstr "Спорт"
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "Стан здоров’я"
+msgstr "Здоров’я"
 
 #: apps/reminders/src/draw.rs
 msgid "Pets"
@@ -524,3 +525,9 @@ msgstr "{every}, в останній день"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every}, {day}-го числа"
+
+#~ msgid "Home"
+#~ msgstr "Домашня папка"
+
+#~ msgid "Health"
+#~ msgstr "Стан здоров’я"

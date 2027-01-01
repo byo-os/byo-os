@@ -50,6 +50,12 @@ msgstr "Übergeordneten Ordner auswählen"
 msgid "Toggle Sidebar"
 msgstr "Seitenleiste ein-/ausblenden"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Anteil"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

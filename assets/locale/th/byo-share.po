@@ -17,8 +17,9 @@ msgstr "ไม่มีเนื้อหา"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "ใช้ร่วมกัน"
+msgstr "รายการที่แชร์"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -155,3 +156,6 @@ msgstr "ตั้งเป็นภาพพื้นหลัง"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "ข้อความยาวเกินไป"
+
+#~ msgid "Shared"
+#~ msgstr "ใช้ร่วมกัน"

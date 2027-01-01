@@ -175,7 +175,7 @@ msgid "This is too much for a link."
 msgstr ""
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
+msgid "There are too many files for a link."
 msgstr ""
 
 #: services/transfer/src/links.rs
@@ -208,7 +208,7 @@ msgstr ""
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr ""
 
 #: services/transfer/src/localsend/desk.rs

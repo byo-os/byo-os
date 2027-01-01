@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "โน้ต"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "ตัวเลข"
+msgstr "หมายเลข"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "ปานกลาง"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "หนา"
@@ -255,7 +255,7 @@ msgstr "สีของฉัน"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "เลือกอิมเมจ"
+msgstr "เลือกรูปภาพ"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -912,3 +912,6 @@ msgstr "สีดำ"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "ความทึบแสง"
+
+#~ msgid "Number"
+#~ msgstr "ตัวเลข"

@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Показувати сповіщення на інших моїх пристроях"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Лише для цього пристрою"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Однакові на всіх пристроях"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Як на пристрої «{name}»"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "Поточні параметри цього пристрою зберігатимуться 30 днів."
 
@@ -2459,8 +2471,8 @@ msgstr "мініатюри під час наведення на програм�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "у їхню dock програма"
+msgid "dock application program"
+msgstr "dock док програма застосунок згорнути"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3261,8 +3273,8 @@ msgstr "Зберігати історію буфера обміну на дис�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "зберігати на"
+msgid "keep store remember"
+msgstr "зберігати тримати запам’ятовувати пам’ятати"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3520,8 +3532,9 @@ msgid "Separate"
 msgstr "Окремі"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
-msgstr "Спільна"
+msgstr "Спільні"
 
 #: apps/preferences/src/screens.rs
 msgid "Shows the number and name of each display on it"
@@ -3845,8 +3858,9 @@ msgid "Join"
 msgstr "Приєднатися"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Задано"
+msgstr "Задати"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4942,3 +4956,17 @@ msgstr "Текст надсилається лише тоді, коли ви в�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Дозволено отримувати текст"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "у їхню dock програма"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "зберігати на"
+
+#~ msgid "Shared"
+#~ msgstr "Спільна"
+
+#~ msgid "Set"
+#~ msgstr "Задано"

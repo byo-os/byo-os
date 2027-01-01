@@ -71,7 +71,6 @@ msgstr "Mostrar Arquivos Ocultos"
 msgid "Up"
 msgstr "Acima"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Pasta Pessoal"

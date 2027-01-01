@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Sistemsiz bir makine oluşturur."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Görüntü"
+msgstr "Kalıp"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -638,10 +639,6 @@ msgid "Choose Shared Folder"
 msgstr "Paylaşılan Klasör Seç"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Kalıp Seç"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Bu bilgisayarın her portu yalnızca bir kez kullanılabilir."
 
@@ -678,8 +675,8 @@ msgid "Machines folder"
 msgstr "Makineler klasörü"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Olağan klasör"
+msgid "Default folder for new machines"
+msgstr "Yeni makineler için varsayılan klasör"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -687,7 +684,7 @@ msgstr "Makineler çalışırken pencereyi kapatma"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "İste"
+msgstr "Sor"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -724,3 +721,12 @@ msgstr "KVM’yi kullanma izniniz yok. Hesabınızı “kvm” grubuna ekleyin, 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM kullanılamıyor. Donanımsal sanallaştırma bu bilgisayarın ürün yazılımı ayarlarında kapalı olabilir."
+
+#~ msgid "Image"
+#~ msgstr "Görüntü"
+
+#~ msgid "Choose Image"
+#~ msgstr "Kalıp Seç"
+
+#~ msgid "Usual folder"
+#~ msgstr "Olağan klasör"

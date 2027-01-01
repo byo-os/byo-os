@@ -22,8 +22,9 @@ msgstr "لا يوجد محتوى"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "مشتركة"
+msgstr "محتوى للمشاركة"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -175,3 +176,6 @@ msgstr "تعيين كخلفية الشاشة"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "النص طويل جدًا."
+
+#~ msgid "Shared"
+#~ msgstr "مشتركة"

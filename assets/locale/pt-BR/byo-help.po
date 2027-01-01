@@ -86,6 +86,7 @@ msgid "Apps"
 msgstr "Apps"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
 msgstr "Manual"
 
@@ -160,3 +161,6 @@ msgstr "A página não existe ou está vazia"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Demorou demais"
+
+#~ msgid "Manual"
+#~ msgstr "Manual"

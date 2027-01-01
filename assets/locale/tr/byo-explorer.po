@@ -71,7 +71,6 @@ msgstr "Gizli Dosyaları Göster"
 msgid "Up"
 msgstr "Yukarı"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Ana Klasör"

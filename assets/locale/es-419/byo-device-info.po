@@ -383,11 +383,13 @@ msgstr "Señal"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Recibido"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Enviado"
 
@@ -527,7 +529,7 @@ msgstr "Nivel"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Estado"
+msgstr "Salud"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -652,6 +654,7 @@ msgid "Read-only"
 msgstr "Solo lectura"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Formato"
 
@@ -1040,3 +1043,12 @@ msgstr "No responde"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "En ejecución"
+
+#~ msgid "Received"
+#~ msgstr "Recibido"
+
+#~ msgid "Sent"
+#~ msgstr "Enviado"
+
+#~ msgid "Format"
+#~ msgstr "Formato"

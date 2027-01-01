@@ -459,9 +459,9 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "有一個片段會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "有 {count} 個片段會比你剪輯的位置提早開始。第一個會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "有 {count} 個片段不會從你剪輯的位置開始。第一個片段會從 {there} 而非 {wanted} 開始，{way, select, earlier {提早} other {延後}} {much} 秒。"
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -679,3 +679,7 @@ msgstr "ffmpeg 回報：{error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg 失敗，且沒有錯誤訊息。"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "有 {count} 個片段會比你剪輯的位置提早開始。第一個會{way, select, earlier {提早} other {延後}} {much} 秒開始，從 {there} 而非 {wanted}。"

@@ -490,9 +490,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "Vertaal het bestand {path} in het {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "{count} tekst erin is nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."
+msgstr[0] "{count} tekst erin is nog niet klaar: die heeft geen vertaling of is als onzeker gemarkeerd."
 msgstr[1] "{count} teksten erin zijn nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."
 
 #: apps/translations/src/tools.rs
@@ -562,3 +562,8 @@ msgstr "Het aantal regels komt niet overeen met het origineel."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Er staat een onzichtbaar teken in."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} tekst erin is nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."
+#~ msgstr[1] "{count} teksten erin zijn nog niet klaar: teksten zonder vertaling en teksten die als onzeker zijn gemarkeerd."

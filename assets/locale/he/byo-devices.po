@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "לא ניתן ליצור חיבורים: {error}"
 
 #: services/devices/src/main.rs
@@ -1044,3 +1044,9 @@ msgstr "המערכת לא מגיבה."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "לא ניתן להפעיל מחדש את המחשב הזה ממקום אחר."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "לא ניתן ליצור חיבורים: {error}"

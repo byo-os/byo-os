@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "在我的其他裝置上顯示通知"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "僅用於此裝置"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "在所有裝置上相同"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "與「{name}」相同"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "此裝置目前的設定會保留 30 天。"
 
@@ -2445,8 +2457,8 @@ msgstr "縮圖 預覽 指標停在 App dock 工作列"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "dock 應用程式"
+msgid "dock application program"
+msgstr "Dock 應用程式 App 程式 軟體 最小化"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3247,8 +3259,8 @@ msgstr "將剪貼簿記錄儲存到磁碟"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "保留 磁碟"
+msgid "keep store remember"
+msgstr "保留 儲存 保存 記住 記錄"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3498,6 +3510,7 @@ msgid "Separate"
 msgstr "個別"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "共用"
 
@@ -3823,8 +3836,9 @@ msgid "Join"
 msgstr "加入"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "已設定"
+msgstr "設定"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4920,3 +4934,17 @@ msgstr "只有在你選擇書寫工具時才會傳送文字"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允許接收文字"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "dock 應用程式"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "保留 磁碟"
+
+#~ msgid "Shared"
+#~ msgstr "共用"
+
+#~ msgid "Set"
+#~ msgstr "已設定"

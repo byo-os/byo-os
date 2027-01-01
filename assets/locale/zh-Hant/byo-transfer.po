@@ -174,7 +174,7 @@ msgid "This is too much for a link."
 msgstr "內容太大，無法使用連結傳送。"
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
+msgid "There are too many files for a link."
 msgstr "檔案過多，無法使用連結傳送。"
 
 #: services/transfer/src/links.rs
@@ -207,7 +207,7 @@ msgstr "此裝置已不在附近。"
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "檔案過多。請先將檔案放入資料夾。"
 
 #: services/transfer/src/localsend/desk.rs
@@ -680,3 +680,9 @@ msgstr "「{name}」"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "有 {count} 個項目無法讀取，因此未傳送。"
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "檔案過多，無法使用連結傳送。"
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "檔案過多。請先將檔案放入資料夾。"

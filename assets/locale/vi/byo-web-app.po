@@ -32,8 +32,9 @@ msgstr "Gỡ bỏ ứng dụng…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Thư mục chính"
+msgstr "Trang chủ"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -193,3 +194,6 @@ msgstr "Ứng dụng web có thể mở tối đa {most} MB cùng lúc."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Từ {site}"
+
+#~ msgid "Home"
+#~ msgstr "Thư mục chính"

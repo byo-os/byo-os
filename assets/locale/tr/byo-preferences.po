@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Bildirimleri diğer aygıtlarımda göster"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Yalnızca Bu Aygıt İçin"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Tüm Aygıtlarda Aynı"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "“{name}” Aygıtıyla Aynı"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "Bu aygıtın şu anki ayarları 30 gün saklanır."
 
@@ -2452,8 +2464,8 @@ msgstr "üzerine gelince küçük resimler uygulamalar dock görev çubuğu"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "uygulamanın dock"
+msgid "dock application program"
+msgstr "dock uygulama program küçült"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "Pano geçmişini diske kaydet"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "diskte tut"
+msgid "keep store remember"
+msgstr "sakla koru kaydet hatırla"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3502,15 +3514,16 @@ msgstr "Çalışma Alanları"
 
 #: apps/preferences/src/screens.rs
 msgid "Shared ones switch on all displays at once"
-msgstr "Paylaşılanlar tüm ekranlarda aynı anda değişir"
+msgstr "Ortak olanlar tüm ekranlarda aynı anda değişir"
 
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Ayrı"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
-msgstr "Paylaşılan"
+msgstr "Ortak"
 
 #: apps/preferences/src/screens.rs
 msgid "Shows the number and name of each display on it"
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "Katıl"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Ayarlandı"
+msgstr "Ayarla"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Metin almasına izin verildi"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "uygulamanın dock"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "diskte tut"
+
+#~ msgid "Shared"
+#~ msgstr "Paylaşılan"
+
+#~ msgid "Set"
+#~ msgstr "Ayarlandı"

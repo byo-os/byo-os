@@ -18,6 +18,7 @@ msgstr "Inget innehåll"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
 msgstr "Delat"
 
@@ -159,3 +160,6 @@ msgstr "Använd som bakgrundsbild"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "Texten är för lång."
+
+#~ msgid "Shared"
+#~ msgstr "Delat"

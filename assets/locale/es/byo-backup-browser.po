@@ -339,6 +339,7 @@ msgid "Someone has to confirm this computer there first."
 msgstr "Alguien tiene que confirmar allí antes este ordenador."
 
 #: apps/backup/src/draw.rs
+msgctxt "button"
 msgid "Ask"
 msgstr "Solicitar"
 
@@ -796,3 +797,6 @@ msgstr "2 MB/s"
 #: apps/backup/src/settings.rs
 msgid "5 MB/s"
 msgstr "5 MB/s"
+
+#~ msgid "Ask"
+#~ msgstr "Solicitar"

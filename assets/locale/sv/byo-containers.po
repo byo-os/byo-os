@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Containrar"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Bilder"
+msgstr "Avbilder"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Delnät"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Bild"
+msgstr "Avbild"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -921,3 +923,9 @@ msgstr "Tryck på retur för att starta en ny session."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Okänt fel"
+
+#~ msgid "Images"
+#~ msgstr "Bilder"
+
+#~ msgid "Image"
+#~ msgstr "Bild"

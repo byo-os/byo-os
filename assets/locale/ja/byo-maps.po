@@ -159,6 +159,7 @@ msgstr "標準"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "シンプル"
 
@@ -213,11 +214,12 @@ msgstr "お気に入りから取り除く"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "差出人"
+msgstr "出発地"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "宛先"
+msgstr "目的地"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "地図のスタイル"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMapには、表示した場所がわかります。「クラシック」では、OpenStreetMap Foundationにわかります"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMapには、表示した場所がわかります。「クラシック」では、OpenStreetMap Foundationにわかります。"
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "環状交差点を直進して{road}へ"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "統合"
+msgstr "合流"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "サーバーが混み合っています。後でもう一度試してく
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "サーバーがエラーを報告しました（{status}）"
+
+#~ msgid "Quiet"
+#~ msgstr "シンプル"
+
+#~ msgid "To"
+#~ msgstr "宛先"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMapには、表示した場所がわかります。「クラシック」では、OpenStreetMap Foundationにわかります"
+
+#~ msgid "Merge"
+#~ msgstr "統合"

@@ -516,6 +516,19 @@ msgid "This episode is no longer available"
 msgstr "لم تعد هذه الحلقة متوفرة"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "الملاحظات"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "الفصول"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "النص المنطوق"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "لا توجد فصول"
 
@@ -546,10 +559,6 @@ msgstr "العلامة المرجعية {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "إزالة العلامة المرجعية"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "الفصول"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

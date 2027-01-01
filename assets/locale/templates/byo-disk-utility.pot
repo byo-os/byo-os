@@ -181,6 +181,7 @@ msgid "Mount point"
 msgstr ""
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr ""
 

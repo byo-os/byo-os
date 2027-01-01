@@ -210,9 +210,8 @@ msgstr "Penanda harus “seen” atau “flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
-msgstr "Arsip"
+msgstr "Arsipkan"
 
 #: services/mail/src/lists.rs
 msgid "Move to Junk"
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "Draf"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "Terkirim"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Arsip"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "Akun yang digunakan untuk menulisnya tidak ada lagi."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Pesan telah dikirim, tetapi tidak dapat ditambahkan ke folder Terkirim: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Terkirim"

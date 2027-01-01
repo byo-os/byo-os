@@ -159,8 +159,9 @@ msgstr "Tiêu chuẩn"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "Dịu"
+msgstr "Đơn giản"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -216,6 +217,7 @@ msgid "From"
 msgstr "Từ"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr "Đến"
 
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "Kiểu bản đồ"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap có thể thấy những địa điểm bạn xem. Với kiểu Cổ điển, OpenStreetMap Foundation có thể thấy"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap có thể thấy những địa điểm bạn xem. Với kiểu Cổ điển, OpenStreetMap Foundation có thể thấy chúng."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Tại vòng xuyến, đi thẳng vào {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Hợp nhất"
+msgstr "Nhập làn"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "Máy chủ đang bận. Hãy thử lại sau."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Máy chủ báo lỗi ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Dịu"
+
+#~ msgid "To"
+#~ msgstr "Đến"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap có thể thấy những địa điểm bạn xem. Với kiểu Cổ điển, OpenStreetMap Foundation có thể thấy"
+
+#~ msgid "Merge"
+#~ msgstr "Hợp nhất"

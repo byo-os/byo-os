@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "نشانک‌ها"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "بخش‌های روشن"
+msgstr "هایلایت‌ها"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "مطالعه"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "خوانده‌نشده"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "خوانده‌شده"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -635,3 +641,6 @@ msgstr "خواندن از اینجا"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "ظاهر متن"
+
+#~ msgid "Highlights"
+#~ msgstr "بخش‌های روشن"

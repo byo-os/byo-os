@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "掛載點"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "格式"
 
@@ -987,3 +988,6 @@ msgstr[0] "{count} 項更動中只完成了 {done} 項。"
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "正在打開"
+
+#~ msgid "Format"
+#~ msgstr "格式"

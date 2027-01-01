@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "此單集已無法使用"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "簡介"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "章節"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "逐字稿"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "沒有章節"
 
@@ -526,10 +539,6 @@ msgstr "書籤 {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "移除書籤"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "章節"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

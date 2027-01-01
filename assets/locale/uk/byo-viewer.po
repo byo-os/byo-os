@@ -202,8 +202,9 @@ msgid "Note"
 msgstr "Примітка"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Число"
+msgstr "Номер"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Середня"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "Товста"
@@ -259,3 +259,6 @@ msgstr "Приховування"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Товщина лінії"
+
+#~ msgid "Number"
+#~ msgstr "Число"

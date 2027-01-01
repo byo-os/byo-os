@@ -183,8 +183,9 @@ msgid "Mount point"
 msgstr "マウントポイント"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
-msgstr "形式"
+msgstr "フォーマット"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -987,3 +988,6 @@ msgstr[0] "{count}件の変更のうち{done}件だけが行われました。"
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "開いています"
+
+#~ msgid "Format"
+#~ msgstr "形式"

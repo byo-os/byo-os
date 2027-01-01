@@ -174,7 +174,7 @@ msgid "This is too much for a link."
 msgstr "링크로 보내기에는 용량이 너무 큽니다."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
+msgid "There are too many files for a link."
 msgstr "링크로 보내기에는 파일이 너무 많습니다."
 
 #: services/transfer/src/links.rs
@@ -207,7 +207,7 @@ msgstr "이 기기가 더 이상 근처에 없습니다."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "파일이 너무 많습니다. 먼저 폴더에 넣으세요."
 
 #: services/transfer/src/localsend/desk.rs
@@ -680,3 +680,9 @@ msgstr "‘{name}’"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "항목 {count}개를 읽을 수 없어 보내지 않았습니다."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "링크로 보내기에는 파일이 너무 많습니다."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "파일이 너무 많습니다. 먼저 폴더에 넣으세요."

@@ -210,7 +210,6 @@ msgstr "フラグは「seen」または「flagged」である必要がありま�
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "アーカイブ"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "下書き"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "送信済み"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "アーカイブ"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "作成に使ったアカウントはもうありません。"
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "メッセージは送信されましたが、「送信済み」フォルダーに追加できませんでした：{reason}"
+
+#~ msgid "Sent"
+#~ msgstr "送信済み"

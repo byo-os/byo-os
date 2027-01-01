@@ -210,7 +210,6 @@ msgstr "Die Markierung muss „seen“ oder „flagged“ sein."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Archivieren"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Entwürfe"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "Gesendet"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Archiv"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "Das Konto, mit dem sie geschrieben wurde, ist nicht mehr vorhanden."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Die Nachricht wurde gesendet, konnte aber nicht zum Ordner „Gesendet“ hinzugefügt werden: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Gesendet"

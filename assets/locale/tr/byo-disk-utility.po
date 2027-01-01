@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "Bağlama noktası"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Biçim"
 
@@ -991,3 +992,6 @@ msgstr[1] "Yalnızca {done}/{count} değişiklik yapıldı."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Açılıyor"
+
+#~ msgid "Format"
+#~ msgstr "Biçim"

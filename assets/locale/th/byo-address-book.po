@@ -199,7 +199,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "ที่ทำงาน"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "มือถือที่ทำงาน"
@@ -210,7 +209,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "หลัก"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "แฟกซ์"

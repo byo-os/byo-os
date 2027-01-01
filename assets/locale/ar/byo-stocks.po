@@ -457,12 +457,19 @@ msgid "Data from Alpha Vantage"
 msgstr "البيانات من Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "عالية"
+msgctxt "price"
+msgid "Open"
+msgstr "الافتتاح"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "الأعلى"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "منخفضة"
+msgstr "الأدنى"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -470,7 +477,7 @@ msgstr "الإغلاق السابق"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "مستوى الصوت"
+msgstr "حجم التداول"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -648,3 +655,9 @@ msgstr "لا توجد لدى {label} أسعار لهذا الرمز."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "أرسل {label} إجابة لا يمكن قراءتها."
+
+#~ msgid "High"
+#~ msgstr "عالية"
+
+#~ msgid "Low"
+#~ msgstr "منخفضة"

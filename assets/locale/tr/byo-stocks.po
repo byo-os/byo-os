@@ -453,12 +453,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Veriler: Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "Yüksek"
+msgctxt "price"
+msgid "Open"
+msgstr "Açılış"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "En yüksek"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Düşük"
+msgstr "En düşük"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -466,7 +473,7 @@ msgstr "Önceki kapanış"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "Ses yüksekliği"
+msgstr "İşlem hacmi"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -644,3 +651,9 @@ msgstr "{label} bu sembol için fiyat sunmuyor."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} okunamayan bir yanıt gönderdi."
+
+#~ msgid "High"
+#~ msgstr "Yüksek"
+
+#~ msgid "Low"
+#~ msgstr "Düşük"

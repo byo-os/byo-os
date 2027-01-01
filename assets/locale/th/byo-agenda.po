@@ -94,12 +94,19 @@ msgid "Event"
 msgstr "กิจกรรม"
 
 #: apps/agenda/src/draw.rs
+msgctxt "events"
 msgid "Only this"
 msgstr "เฉพาะครั้งนี้"
 
 #: apps/agenda/src/draw.rs
-msgid "Future"
-msgstr "ครั้งต่อๆ ไป"
+msgctxt "events"
+msgid "This and later"
+msgstr "ครั้งนี้และครั้งต่อไป"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "ทั้งหมด"
 
 #: apps/agenda/src/draw.rs
 msgid "Location"
@@ -280,3 +287,9 @@ msgstr "ทุกเดือน"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "ทุกปี"
+
+#~ msgid "Only this"
+#~ msgstr "เฉพาะครั้งนี้"
+
+#~ msgid "Future"
+#~ msgstr "ครั้งต่อๆ ไป"

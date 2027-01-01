@@ -343,12 +343,14 @@ msgid "Active time"
 msgstr "Tempo de atividade"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "Lida"
+msgstr "Lidos"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
-msgstr "Escrita"
+msgstr "Escritos"
 
 #: apps/task-manager/src/perf.rs
 msgid "Capacity"
@@ -387,12 +389,14 @@ msgid "Total sent"
 msgstr "Total enviado"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Recebidos"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Enviada"
+msgstr "Enviados"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -611,3 +615,15 @@ msgstr "{hours} h {minutes} min"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} d {hours} h"
+
+#~ msgid "Read"
+#~ msgstr "Lida"
+
+#~ msgid "Written"
+#~ msgstr "Escrita"
+
+#~ msgid "Received"
+#~ msgstr "Recebidos"
+
+#~ msgid "Sent"
+#~ msgstr "Enviada"

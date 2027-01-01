@@ -504,6 +504,19 @@ msgid "This episode is no longer available"
 msgstr "Цей випуск більше недоступний"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Опис"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Розділи"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Транскрипція"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Немає розділів"
 
@@ -534,10 +547,6 @@ msgstr "Закладка {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Прибрати закладку"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Розділи"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

@@ -347,10 +347,12 @@ msgid "Active time"
 msgstr "זמן פעילות"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
 msgstr "נקרא"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "נכתב"
 
@@ -391,12 +393,14 @@ msgid "Total sent"
 msgstr "סך הכול נשלח"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "התקבלו"
+msgstr "התקבל"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "נשלחה"
+msgstr "נשלח"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -615,3 +619,15 @@ msgstr "{hours} שע׳ ו-{minutes} דק׳"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} י׳ {hours} שע׳"
+
+#~ msgid "Read"
+#~ msgstr "נקרא"
+
+#~ msgid "Written"
+#~ msgstr "נכתב"
+
+#~ msgid "Received"
+#~ msgstr "התקבלו"
+
+#~ msgid "Sent"
+#~ msgstr "נשלחה"

@@ -459,11 +459,11 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "Один кліп почнеться на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "{count} кліп почнеться раніше, ніж ви його обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
-msgstr[1] "{count} кліпи почнуться раніше, ніж ви їх обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
-msgstr[2] "{count} кліпів почнуться раніше, ніж ви їх обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} кліп почнеться не там, де ви розрізали. Перший почнеться на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
+msgstr[1] "{count} кліпи почнуться не там, де ви розрізали. Перший почнеться на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
+msgstr[2] "{count} кліпів почнуться не там, де ви розрізали. Перший почнеться на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -683,3 +683,9 @@ msgstr "ffmpeg повідомляє: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "Помилка ffmpeg без повідомлення."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} кліп почнеться раніше, ніж ви його обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
+#~ msgstr[1] "{count} кліпи почнуться раніше, ніж ви їх обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."
+#~ msgstr[2] "{count} кліпів почнуться раніше, ніж ви їх обрізали. Перший починається на {much} с {way, select, earlier {раніше} other {пізніше}}: {there} замість {wanted}."

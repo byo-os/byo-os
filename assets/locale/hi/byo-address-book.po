@@ -201,7 +201,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "ऑफ़िस"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "ऑफ़िस का मोबाइल"
@@ -212,7 +211,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "मुख्य"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "फ़ैक्स"

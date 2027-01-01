@@ -210,7 +210,6 @@ msgstr "يجب أن تكون العلامة \"seen\" أو \"flagged\"."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "أرشفة"
 
@@ -408,8 +407,14 @@ msgid "Drafts"
 msgstr "المسودات"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "أُرسلت"
+msgstr "المرسل"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "الأرشيف"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -458,3 +463,6 @@ msgstr "لم يعد الحساب الذي كُتبت به موجودًا."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "أُرسلت الرسالة، لكن تعذرت إضافتها إلى مجلد \"المرسل\": {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "أُرسلت"

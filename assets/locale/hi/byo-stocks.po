@@ -453,12 +453,19 @@ msgid "Data from Alpha Vantage"
 msgstr "डेटा: Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "उच्च"
+msgctxt "price"
+msgid "Open"
+msgstr "खुला भाव"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "उच्चतम"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "कम"
+msgstr "न्यूनतम"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -644,3 +651,9 @@ msgstr "{label} के पास इस सिंबल की कोई क़�
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} ने ऐसा जवाब भेजा जिसे पढ़ा नहीं जा सकता।"
+
+#~ msgid "High"
+#~ msgstr "उच्च"
+
+#~ msgid "Low"
+#~ msgstr "कम"

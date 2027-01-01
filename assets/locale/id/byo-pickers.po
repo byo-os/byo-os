@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "Catatan"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Angka"
+msgstr "Nomor"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Sedang"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Tebal"
@@ -255,7 +255,7 @@ msgstr "Warna Saya"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "Pilih Image"
+msgstr "Pilih Gambar"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -912,3 +912,6 @@ msgstr "Hitam"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opasitas"
+
+#~ msgid "Number"
+#~ msgstr "Angka"

@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "파일 및 폴더"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "성능 상태"
+msgstr "건강"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "홈"
+msgstr "집"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -335,3 +338,9 @@ msgstr "이미지를 생성할 수 없습니다"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "아이콘 서비스에서 이미지를 제공하지 않았습니다."
+
+#~ msgid "Health"
+#~ msgstr "성능 상태"
+
+#~ msgid "Home"
+#~ msgstr "홈"

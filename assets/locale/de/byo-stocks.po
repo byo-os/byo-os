@@ -453,12 +453,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Daten von Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Eröffnung"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "High"
 msgstr "Hoch"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Niedrig"
+msgstr "Tief"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -466,7 +473,7 @@ msgstr "Vorheriger Schlusskurs"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "Lautstärke"
+msgstr "Volumen"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -644,3 +651,9 @@ msgstr "{label} hat keine Kurse für dieses Symbol."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} hat eine unlesbare Antwort gesendet."
+
+#~ msgid "High"
+#~ msgstr "Hoch"
+
+#~ msgid "Low"
+#~ msgstr "Niedrig"

@@ -89,8 +89,9 @@ msgid "Apps"
 msgstr "Програми"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "Вручну"
+msgstr "Посібник"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -163,3 +164,6 @@ msgstr "Сторінка відсутня або порожня"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Це тривало задовго"
+
+#~ msgid "Manual"
+#~ msgstr "Вручну"

@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "Punto di montaggio"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Formato"
 
@@ -991,3 +992,6 @@ msgstr[1] "Modifiche apportate: {done} su {count}."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Apertura"
+
+#~ msgid "Format"
+#~ msgstr "Formato"

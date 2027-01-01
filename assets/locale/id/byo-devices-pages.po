@@ -191,7 +191,7 @@ msgstr "Blokir “{title}”?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Blok"
+msgstr "Blokir"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,9 +1532,8 @@ msgid "Ask the first time"
 msgstr "Tanya saat pertama kali"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "Minta"
+msgstr "Tanyakan"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Dengan halaman ini, Anda dapat memulihkan akun BYO/OS jika kehilangan semua perangkat."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
-msgstr "Di perangkat baru, buka Pengaturan, lalu pilih \"Siapkan Akun\" dan \"Masuk…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "Di perangkat baru, buka Pengaturan, lalu pilih “Siapkan Akun” dan “Masuk…”."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda. Simpan di tempat aman, jangan pernah"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "memasukkan isinya di situs web, dan jangan pernah memberitahukannya kepada siapa pun."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda. Simpan di tempat aman, jangan pernah memasukkan isinya di situs web, dan jangan pernah memberitahukannya kepada siapa pun."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "Atau minta"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Minta"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Dapatkan Bantuan"
 
@@ -2843,11 +2843,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Aplikasi mungkin ditutup, dan perangkat mungkin harus dimulai ulang setelahnya."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Instal Aplikasi…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Instal Aplikasi"
 
 #: services/devices/pages/src/tasks.rs
@@ -3119,3 +3119,18 @@ msgstr "Perangkat lain tidak merespons."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Perangkat lain memiliki versi BYO/OS yang berbeda. Perbarui keduanya, lalu coba lagi."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Di perangkat baru, buka Pengaturan, lalu pilih \"Siapkan Akun\" dan \"Masuk…\"."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Siapa pun yang memiliki halaman ini dapat menggunakan akun Anda. Simpan di tempat aman, jangan pernah"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "memasukkan isinya di situs web, dan jangan pernah memberitahukannya kepada siapa pun."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Instal Aplikasi…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Instal Aplikasi"

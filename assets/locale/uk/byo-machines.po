@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "Створює машину без системи."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "Зображення"
+msgstr "Образ"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -639,10 +640,6 @@ msgid "Choose Shared Folder"
 msgstr "Вибір спільної папки"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Вибір образу"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Кожен порт цього комп’ютера можна використати лише один раз."
 
@@ -679,8 +676,8 @@ msgid "Machines folder"
 msgstr "Папка машин"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Типова папка"
+msgid "Default folder for new machines"
+msgstr "Типова папка для нових машин"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -688,7 +685,7 @@ msgstr "Закриття вікна із запущеними машинами"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "Запитати"
+msgstr "Запитувати"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -725,3 +722,12 @@ msgstr "У вас немає дозволу користуватися KVM. До
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM недоступна. Можливо, апаратну віртуалізацію вимкнено в параметрах мікропрограми цього комп’ютера."
+
+#~ msgid "Image"
+#~ msgstr "Зображення"
+
+#~ msgid "Choose Image"
+#~ msgstr "Вибір образу"
+
+#~ msgid "Usual folder"
+#~ msgstr "Типова папка"

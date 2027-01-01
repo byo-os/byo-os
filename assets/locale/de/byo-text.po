@@ -20,13 +20,11 @@ msgctxt "vim"
 msgid "Normal"
 msgstr "Normal"
 
-#. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"
 msgid "Insert"
 msgstr "Einfügen"
 
-#. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"
 msgid "Replace"

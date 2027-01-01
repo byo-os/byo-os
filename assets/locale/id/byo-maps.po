@@ -159,8 +159,9 @@ msgstr "Standar"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "Tenang"
+msgstr "Sederhana"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -216,8 +217,9 @@ msgid "From"
 msgstr "Dari"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "Kepada"
+msgstr "Ke"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "Gaya peta"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap dapat melihat tempat mana yang Anda lihat. Dengan Klasik, OpenStreetMap Foundation yang dapat melihatnya"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap dapat melihat tempat mana yang Anda lihat. Dengan Klasik, OpenStreetMap Foundation yang dapat melihatnya."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Di bundaran, lurus terus ke {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Gabungkan"
+msgstr "Bergabung ke jalan"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "Server sedang sibuk. Coba lagi nanti."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Server melaporkan kesalahan ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Tenang"
+
+#~ msgid "To"
+#~ msgstr "Kepada"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap dapat melihat tempat mana yang Anda lihat. Dengan Klasik, OpenStreetMap Foundation yang dapat melihatnya"
+
+#~ msgid "Merge"
+#~ msgstr "Gabungkan"

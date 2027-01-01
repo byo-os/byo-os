@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "Minimalizuj"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Powiększ"
 
@@ -99,3 +100,6 @@ msgstr "Przenieś na: {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Biurko {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Powiększ"

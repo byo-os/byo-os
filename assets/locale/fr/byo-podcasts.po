@@ -500,6 +500,19 @@ msgid "This episode is no longer available"
 msgstr "Cet épisode n’est plus disponible"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Notes"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Chapitres"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transcription"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Aucun chapitre"
 
@@ -530,10 +543,6 @@ msgstr "Signet {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Retirer le signet"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Chapitres"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

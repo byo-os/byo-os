@@ -459,10 +459,10 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "Un clip inizierà {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "{count} clip inizierà prima del punto in cui lo hai tagliato. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
-msgstr[1] "{count} clip inizieranno prima del punto in cui li hai tagliati. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} clip non inizierà nel punto in cui lo hai tagliato. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
+msgstr[1] "{count} clip non inizieranno nei punti in cui li hai tagliati. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -681,3 +681,8 @@ msgstr "Errore segnalato da ffmpeg: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg non è riuscito, senza alcun messaggio di errore."
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} clip inizierà prima del punto in cui lo hai tagliato. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."
+#~ msgstr[1] "{count} clip inizieranno prima del punto in cui li hai tagliati. Il primo inizia {much} s {way, select, earlier {prima} other {dopo}}, a {there} anziché a {wanted}."

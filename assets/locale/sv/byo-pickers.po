@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "Anteckning"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Tal"
+msgstr "Nummer"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Medel"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Tjock"
@@ -255,7 +255,7 @@ msgstr "Mina färger"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "Välj avbild"
+msgstr "Välj bild"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -914,3 +914,6 @@ msgstr "Svart"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opacitet"
+
+#~ msgid "Number"
+#~ msgstr "Tal"

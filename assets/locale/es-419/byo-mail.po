@@ -210,7 +210,6 @@ msgstr "El indicador debe ser “seen” o “flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Archivar"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Borradores"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "Enviado"
+msgstr "Enviados"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Archivados"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "La cuenta con la que se escribió ya no existe."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "El mensaje se envió, pero no se pudo agregar a la carpeta Enviados: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Enviado"

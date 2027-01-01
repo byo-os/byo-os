@@ -50,6 +50,12 @@ msgstr "انتخاب پوشهٔ دربرگیرنده"
 msgid "Toggle Sidebar"
 msgstr "نمایش یا پنهان کردن نوار کناری"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "سهم"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

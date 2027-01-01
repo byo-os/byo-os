@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "יוצר מכונה ללא מערכת."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "תמונה"
+msgstr "אימג׳"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -639,10 +640,6 @@ msgid "Choose Shared Folder"
 msgstr "בחירת תיקייה משותפת"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "בחירת אימג׳"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "ניתן להשתמש בכל פתחה של המחשב הזה רק פעם אחת."
 
@@ -679,8 +676,8 @@ msgid "Machines folder"
 msgstr "תיקיית המכונות"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "התיקייה הרגילה"
+msgid "Default folder for new machines"
+msgstr "תיקיית ברירת המחדל למכונות חדשות"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -688,7 +685,7 @@ msgstr "סגירת החלון כשמכונות פועלות"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "בקשה"
+msgstr "לשאול"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -725,3 +722,12 @@ msgstr "אין לכם הרשאה להשתמש ב-KVM. הוסיפו את החשב
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM לא זמין. ייתכן שהווירטואליזציה בחומרה כבויה בהגדרות הקושחה של המחשב הזה."
+
+#~ msgid "Image"
+#~ msgstr "תמונה"
+
+#~ msgid "Choose Image"
+#~ msgstr "בחירת אימג׳"
+
+#~ msgid "Usual folder"
+#~ msgstr "התיקייה הרגילה"

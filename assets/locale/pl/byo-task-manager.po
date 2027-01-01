@@ -347,12 +347,14 @@ msgid "Active time"
 msgstr "Czas aktywności"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "Przeczytano"
+msgstr "Odczyt"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
-msgstr "Zapisano"
+msgstr "Zapis"
 
 #: apps/task-manager/src/perf.rs
 msgid "Capacity"
@@ -391,10 +393,12 @@ msgid "Total sent"
 msgstr "Łącznie wysłano"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Odebrano"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Wysłano"
 
@@ -481,7 +485,7 @@ msgstr "{number} V"
 
 #: apps/task-manager/src/power.rs
 msgid "Health"
-msgstr "Stan baterii"
+msgstr "Kondycja"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -615,3 +619,15 @@ msgstr "{hours} godz. {minutes} min"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} d {hours} godz."
+
+#~ msgid "Read"
+#~ msgstr "Przeczytano"
+
+#~ msgid "Written"
+#~ msgstr "Zapisano"
+
+#~ msgid "Received"
+#~ msgstr "Odebrano"
+
+#~ msgid "Sent"
+#~ msgstr "Wysłano"

@@ -210,7 +210,6 @@ msgstr "標旗必須是「seen」或「flagged」。"
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "封存"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "草稿"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "已傳送"
+msgstr "寄件備份"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "封存"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "撰寫此郵件所用的帳號已不存在。"
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "郵件已寄出，但無法加入「寄件備份」資料夾：{reason}"
+
+#~ msgid "Sent"
+#~ msgstr "已傳送"

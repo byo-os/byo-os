@@ -50,6 +50,12 @@ msgstr "Sélectionner le dossier parent"
 msgid "Toggle Sidebar"
 msgstr "Afficher ou masquer la barre latérale"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Part"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

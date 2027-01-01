@@ -160,6 +160,7 @@ msgstr "Standaard"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "Rustig"
 
@@ -217,6 +218,7 @@ msgid "From"
 msgstr "Van"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr "Naar"
 
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "Kaartstijl"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap kan zien welke plaatsen je bekijkt. Bij ‘Klassiek’ kan de OpenStreetMap Foundation dat"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap kan zien welke plaatsen je bekijkt. Bij ‘Klassiek’ kan de OpenStreetMap Foundation dat zien."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,6 +820,7 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Ga op de rotonde rechtdoor naar {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
 msgstr "Voeg in"
 
@@ -921,3 +924,15 @@ msgstr "De server is bezet. Probeer het later opnieuw."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "De server meldde een fout ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Rustig"
+
+#~ msgid "To"
+#~ msgstr "Naar"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap kan zien welke plaatsen je bekijkt. Bij ‘Klassiek’ kan de OpenStreetMap Foundation dat"
+
+#~ msgid "Merge"
+#~ msgstr "Voeg in"

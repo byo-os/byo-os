@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "书签"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "高光"
+msgstr "高亮"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "阅读器"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "未读"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "已读"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -633,3 +639,6 @@ msgstr "从此处开始朗读"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "文本外观"
+
+#~ msgid "Highlights"
+#~ msgstr "高光"

@@ -210,7 +210,6 @@ msgstr "สถานะต้องเป็น “seen” หรือ “flagg
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "เก็บถาวร"
 
@@ -403,8 +402,14 @@ msgid "Drafts"
 msgstr "ฉบับร่าง"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "ส่งแล้ว"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "ที่เก็บถาวร"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -453,3 +458,6 @@ msgstr "ไม่มีบัญชีที่ใช้เขียนข้อ
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "ส่งข้อความแล้ว แต่เพิ่มลงในโฟลเดอร์ “ส่งแล้ว” ไม่ได้: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "ส่งแล้ว"

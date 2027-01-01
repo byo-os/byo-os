@@ -71,7 +71,6 @@ msgstr "隠しファイルを表示"
 msgid "Up"
 msgstr "上へ"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "ホーム"

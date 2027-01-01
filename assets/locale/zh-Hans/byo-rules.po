@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "桌面依赖于此程序，因此你的规则无法拒绝其任何操作。"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "拒绝"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "已阻止"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "程序"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "操作"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "结果"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "次数"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "拒绝…"
 
@@ -264,15 +285,6 @@ msgstr "显示决定某项操作的规则。包含你尚未应用的更改。"
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "显示决定某项操作的规则。"
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "程序"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "操作"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "你对连接询问的回答会显示在此处。"
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "应用"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "服务器"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "始终拒绝"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "直到重新启动"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "“{app}”的规则"
+msgid "Remove the rule for “{app}”"
+msgstr "移除“{app}”的规则"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "由你的规则“{rule}”决定。"
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "没有涵盖此操作的规则。"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "“{app}”的规则"

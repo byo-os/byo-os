@@ -174,7 +174,7 @@ msgid "This is too much for a link."
 msgstr "รายการนี้ใหญ่เกินไปสำหรับลิงก์"
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
+msgid "There are too many files for a link."
 msgstr "มีไฟล์มากเกินไปสำหรับลิงก์"
 
 #: services/transfer/src/links.rs
@@ -207,7 +207,7 @@ msgstr "อุปกรณ์นี้ไม่ได้อยู่ใกล้
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "มีไฟล์มากเกินไป ใส่ไฟล์ไว้ในโฟลเดอร์ก่อน"
 
 #: services/transfer/src/localsend/desk.rs
@@ -680,3 +680,9 @@ msgstr "“{name}”"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "อ่าน {count} รายการไม่ได้และไม่ได้ส่ง"
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "มีไฟล์มากเกินไปสำหรับลิงก์"
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "มีไฟล์มากเกินไป ใส่ไฟล์ไว้ในโฟลเดอร์ก่อน"

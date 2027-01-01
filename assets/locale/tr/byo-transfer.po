@@ -177,8 +177,8 @@ msgid "This is too much for a link."
 msgstr "Bu, bir bağlantı için çok fazla."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "Bu kadar dosya bir bağlantı için çok fazla."
+msgid "There are too many files for a link."
+msgstr "Bir bağlantı için çok fazla dosya var."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -210,7 +210,7 @@ msgstr "Bu aygıt artık yakında değil."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "Çok fazla dosya var. Önce bir klasöre koyun."
 
 #: services/transfer/src/localsend/desk.rs
@@ -697,3 +697,9 @@ msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count} öge okunamadığı için gönderilmedi."
 msgstr[1] "{count} öge okunamadığı için gönderilmedi."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "Bu kadar dosya bir bağlantı için çok fazla."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "Çok fazla dosya var. Önce bir klasöre koyun."

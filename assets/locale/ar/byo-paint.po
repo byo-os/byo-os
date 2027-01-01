@@ -392,7 +392,7 @@ msgstr "ممحاة"
 
 #: apps/paint/src/tools.rs
 msgid "Fill"
-msgstr "ملء"
+msgstr "تعبئة"
 
 #: apps/paint/src/tools.rs
 msgid "Pick Color"

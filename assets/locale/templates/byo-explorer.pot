@@ -69,7 +69,6 @@ msgstr ""
 msgid "Up"
 msgstr ""
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr ""

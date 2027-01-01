@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "이 에피소드를 더 이상 사용할 수 없습니다"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "노트"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "챕터"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "대본"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "챕터 없음"
 
@@ -526,10 +539,6 @@ msgstr "책갈피 {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "책갈피 제거"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "챕터"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

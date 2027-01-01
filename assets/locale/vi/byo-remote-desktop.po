@@ -291,7 +291,7 @@ msgstr "Chỉ những người có thể đăng nhập vào máy tính này qua 
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Yêu cầu"
+msgstr "Hỏi"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

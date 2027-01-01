@@ -343,10 +343,12 @@ msgid "Active time"
 msgstr "Aktiv tid"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
 msgstr "Läst"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "Skrivet"
 
@@ -387,10 +389,12 @@ msgid "Total sent"
 msgstr "Totalt skickat"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Mottaget"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "Skickat"
 
@@ -477,7 +481,7 @@ msgstr "{number} V"
 
 #: apps/task-manager/src/power.rs
 msgid "Health"
-msgstr "Hälsa"
+msgstr "Skick"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -611,3 +615,15 @@ msgstr "{hours} tim {minutes} min"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} d {hours} tim"
+
+#~ msgid "Read"
+#~ msgstr "Läst"
+
+#~ msgid "Written"
+#~ msgstr "Skrivet"
+
+#~ msgid "Received"
+#~ msgstr "Mottaget"
+
+#~ msgid "Sent"
+#~ msgstr "Skickat"

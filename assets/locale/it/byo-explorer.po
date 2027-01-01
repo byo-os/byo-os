@@ -71,7 +71,6 @@ msgstr "Mostra file nascosti"
 msgid "Up"
 msgstr "Su"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Inizio"

@@ -339,10 +339,12 @@ msgid "Active time"
 msgstr "활성 시간"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "읽음"
+msgstr "읽기"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "쓰기"
 
@@ -383,12 +385,14 @@ msgid "Total sent"
 msgstr "총 송신"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "받음"
+msgstr "수신"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "보냄"
+msgstr "송신"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -607,3 +611,15 @@ msgstr "{hours}시간 {minutes}분"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days}일 {hours}시간"
+
+#~ msgid "Read"
+#~ msgstr "읽음"
+
+#~ msgid "Written"
+#~ msgstr "쓰기"
+
+#~ msgid "Received"
+#~ msgstr "받음"
+
+#~ msgid "Sent"
+#~ msgstr "보냄"

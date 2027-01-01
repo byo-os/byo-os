@@ -323,7 +323,6 @@ msgctxt "direction"
 msgid "N"
 msgstr ""
 
-#. These are directions, such as north.
 #: apps/forecast/src/words.rs
 msgctxt "direction"
 msgid "NE"

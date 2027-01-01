@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "เชื่อมต่อไม่ได้: {error}"
 
 #: services/devices/src/main.rs
@@ -1026,3 +1026,9 @@ msgstr "ระบบไม่ตอบ"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "เริ่มระบบของคอมพิวเตอร์เครื่องนี้ใหม่จากที่อื่นไม่ได้"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "เชื่อมต่อไม่ได้: {error}"

@@ -89,8 +89,9 @@ msgid "Apps"
 msgstr "יישומים"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "ידני"
+msgstr "מדריך"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -163,3 +164,6 @@ msgstr "העמוד חסר או ריק"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "הפעולה ארכה יותר מדי זמן"
+
+#~ msgid "Manual"
+#~ msgstr "ידני"

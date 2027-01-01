@@ -39,12 +39,15 @@ msgid "Files and Folders"
 msgstr "Archivos y carpetas"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "Estado"
+msgstr "Salud"
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
-msgstr "Inicio"
+msgstr "Casa"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Media"
@@ -338,3 +341,9 @@ msgstr "No se ha podido crear la imagen"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "El servicio de iconos no ha proporcionado ninguna imagen."
+
+#~ msgid "Health"
+#~ msgstr "Estado"
+
+#~ msgid "Home"
+#~ msgstr "Inicio"

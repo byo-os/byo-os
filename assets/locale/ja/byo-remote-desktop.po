@@ -291,7 +291,7 @@ msgstr "リクエストを送信できるのは、SSH経由でこのコンピュ
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "リクエスト"
+msgstr "確認"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

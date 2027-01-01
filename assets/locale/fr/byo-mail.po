@@ -210,7 +210,6 @@ msgstr "Le marqueur doit être « seen » ou « flagged »."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Archiver"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Brouillons"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "Envoyé"
+msgstr "Envoyés"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Archives"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "Le compte avec lequel il a été rédigé n’existe plus."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Le message a été envoyé, mais n’a pas pu être ajouté au dossier Envoyés : {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Envoyé"

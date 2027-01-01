@@ -71,7 +71,6 @@ msgstr "نمایش پرونده‌های پنهان"
 msgid "Up"
 msgstr "بالا"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "خانه"

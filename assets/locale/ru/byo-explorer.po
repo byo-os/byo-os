@@ -71,7 +71,6 @@ msgstr "Показывать скрытые файлы"
 msgid "Up"
 msgstr "Вверх"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Домашняя папка"

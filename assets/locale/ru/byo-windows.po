@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "Свернуть"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Масштаб"
+msgstr "Развернуть"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "Переместить на {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Рабочий стол {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Масштаб"

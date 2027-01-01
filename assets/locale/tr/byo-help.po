@@ -86,8 +86,9 @@ msgid "Apps"
 msgstr "Uygulamalar"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "Elle"
+msgstr "Kılavuz"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -160,3 +161,6 @@ msgstr "Sayfa eksik veya boş"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Çok uzun sürdü"
+
+#~ msgid "Manual"
+#~ msgstr "Elle"

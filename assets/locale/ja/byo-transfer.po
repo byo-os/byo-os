@@ -174,8 +174,8 @@ msgid "This is too much for a link."
 msgstr "リンクには大きすぎます。"
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "リンクにはファイルが多すぎます。"
+msgid "There are too many files for a link."
+msgstr "リンクにするにはファイルが多すぎます。"
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -207,7 +207,7 @@ msgstr "このデバイスはもう近くにありません。"
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "ファイルが多すぎます。先にフォルダーにまとめてください。"
 
 #: services/transfer/src/localsend/desk.rs
@@ -680,3 +680,9 @@ msgstr "「{name}」"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count}項目を読み取れなかったため、送信しませんでした。"
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "リンクにはファイルが多すぎます。"
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "ファイルが多すぎます。先にフォルダーにまとめてください。"

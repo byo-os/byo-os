@@ -174,8 +174,8 @@ msgid "This is too much for a link."
 msgstr "Ini terlalu besar untuk sebuah tautan."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "File terlalu banyak untuk sebuah tautan."
+msgid "There are too many files for a link."
+msgstr "Terlalu banyak file untuk satu tautan."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -207,8 +207,8 @@ msgstr "Perangkat ini tidak lagi berada di sekitar."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
-msgstr "File terlalu banyak. Masukkan ke dalam folder terlebih dahulu."
+msgid "There are too many files. Put them in a folder first."
+msgstr "Terlalu banyak file. Masukkan ke dalam folder terlebih dahulu."
 
 #: services/transfer/src/localsend/desk.rs
 msgid "Send to “{device}” without encryption?"
@@ -680,3 +680,9 @@ msgstr "“{name}”"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count} item tidak dapat dibaca dan tidak dikirim."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "File terlalu banyak untuk sebuah tautan."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "File terlalu banyak. Masukkan ke dalam folder terlebih dahulu."

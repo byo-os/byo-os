@@ -71,7 +71,6 @@ msgstr "Toon verborgen bestanden"
 msgid "Up"
 msgstr "Omhoog"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Thuismap"

@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "附註"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "數字"
+msgstr "編號"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "中"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "粗"
@@ -255,7 +255,7 @@ msgstr "我的顏色"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "選擇映像檔"
+msgstr "選擇影像"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -912,3 +912,6 @@ msgstr "黑色"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Number"
+#~ msgstr "數字"

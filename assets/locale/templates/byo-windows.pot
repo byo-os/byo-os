@@ -10,6 +10,7 @@ msgid "Minimize"
 msgstr ""
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr ""
 

@@ -199,7 +199,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "公司"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "公司手機"
@@ -210,7 +209,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "主要"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "傳真"

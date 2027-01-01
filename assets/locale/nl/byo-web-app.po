@@ -32,6 +32,7 @@ msgstr "Verwijder app…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
 msgstr "Startpagina"
 
@@ -196,3 +197,6 @@ msgstr "Webapps kunnen maximaal {most} MB tegelijk openen."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Van {site}"
+
+#~ msgid "Home"
+#~ msgstr "Startpagina"

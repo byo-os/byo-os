@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "Minimaliseer"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Zoom"
+msgstr "Maximaliseer"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "Vul scherm"
 
@@ -170,3 +172,9 @@ msgstr "Venster"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (geminimaliseerd)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Vul scherm"

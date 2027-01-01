@@ -29,6 +29,7 @@ msgid "Code point"
 msgstr ""
 
 #: apps/character-map/src/draw.rs
+msgctxt "characters"
 msgid "Block"
 msgstr ""
 

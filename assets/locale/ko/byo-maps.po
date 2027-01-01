@@ -159,8 +159,9 @@ msgstr "표준"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "차분하게"
+msgstr "간결하게"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -213,11 +214,12 @@ msgstr "즐겨찾기에서 제거"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "보낸 사람"
+msgstr "출발"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "받는 사람"
+msgstr "도착"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "지도 스타일"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap에서 사용자가 보는 장소를 알 수 있습니다. ‘클래식’을 사용하면 OpenStreetMap Foundation에서 알 수 있습니다"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap에서 사용자가 보는 장소를 알 수 있습니다. ‘클래식’을 사용하면 OpenStreetMap Foundation에서 알 수 있습니다."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "회전교차로에서 직진하여 {road} 진입"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "병합"
+msgstr "합류"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "서버가 사용 중입니다. 나중에 다시 시도하세요."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "서버에서 오류를 보고했습니다({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "차분하게"
+
+#~ msgid "To"
+#~ msgstr "받는 사람"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap에서 사용자가 보는 장소를 알 수 있습니다. ‘클래식’을 사용하면 OpenStreetMap Foundation에서 알 수 있습니다"
+
+#~ msgid "Merge"
+#~ msgstr "병합"

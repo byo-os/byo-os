@@ -191,7 +191,7 @@ msgstr "«{title}» مسدود شود؟"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "بلوک"
+msgstr "مسدود کردن"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1534,9 +1534,8 @@ msgid "Ask the first time"
 msgstr "پرسیدن در بار نخست"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "درخواست"
+msgstr "پرسیدن"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1923,16 +1922,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "با این صفحه، اگر همهٔ دستگاه‌هایتان را گم کنید می‌توانید حساب BYO/OS خود را بازیابی کنید."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "روی دستگاه جدید، تنظیمات را باز کنید و «راه‌اندازی حساب کاربری» و «ورود…» را انتخاب کنید."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "هر کسی این صفحه را داشته باشد می‌تواند از حساب شما استفاده کند. آن را در جای امنی نگه دارید، هرگز"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "محتوای آن را در وبگاهی وارد نکنید و به هیچ‌کس نگویید."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "هر کسی این صفحه را داشته باشد می‌تواند از حساب شما استفاده کند. آن را در جایی امن نگه دارید، هرگز محتوای آن را در وبگاهی وارد نکنید و هرگز آن را به کسی نگویید."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2423,6 +2418,11 @@ msgid "Or ask"
 msgstr "یا درخواست کنید از"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "درخواست"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "کمک گرفتن"
 
@@ -2848,11 +2848,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "ممکن است برنامه‌ها بسته شوند و پس از آن لازم باشد دستگاه دوباره راه‌اندازی شود."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "نصب برنامه…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "نصب برنامه"
 
 #: services/devices/pages/src/tasks.rs
@@ -3124,3 +3124,18 @@ msgstr "دستگاه دیگر پاسخ نمی‌دهد."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "نسخهٔ BYO/OS دستگاه دیگر متفاوت است. هر دو را به‌روزرسانی و سپس دوباره تلاش کنید."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "روی دستگاه جدید، تنظیمات را باز کنید و «راه‌اندازی حساب کاربری» و «ورود…» را انتخاب کنید."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "هر کسی این صفحه را داشته باشد می‌تواند از حساب شما استفاده کند. آن را در جای امنی نگه دارید، هرگز"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "محتوای آن را در وبگاهی وارد نکنید و به هیچ‌کس نگویید."
+
+#~ msgid "Install Pages…"
+#~ msgstr "نصب برنامه…"
+
+#~ msgid "Install Pages"
+#~ msgstr "نصب برنامه"

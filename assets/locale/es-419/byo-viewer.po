@@ -202,6 +202,7 @@ msgid "Note"
 msgstr "Nota"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
 msgstr "Número"
 
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Medio"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "Grueso"
@@ -259,3 +259,6 @@ msgstr "Censura"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Grosor de línea"
+
+#~ msgid "Number"
+#~ msgstr "Número"

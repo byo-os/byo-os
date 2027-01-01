@@ -32,8 +32,9 @@ msgstr "Uygulamayı Kaldır…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Ana Klasör"
+msgstr "Ana Sayfa"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "Web uygulamaları bir defada en fazla {most} MB açabilir."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Kaynak: {site}"
+
+#~ msgid "Home"
+#~ msgstr "Ana Klasör"

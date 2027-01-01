@@ -160,8 +160,9 @@ msgstr "मानक"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "शांत"
+msgstr "सादा"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -214,11 +215,12 @@ msgstr "पसंदीदा से हटाएँ"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "प्रेषक"
+msgstr "शुरुआत"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "प्रति"
+msgstr "मंज़िल"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "मानचित्र की शैली"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap देख सकता है कि आप कौन-सी जगहें देखते हैं। “क्लासिक” के साथ यह OpenStreetMap Foundation देख सकता है"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap देख सकता है कि आप कौन-सी जगहें देखते हैं। “क्लासिक” के साथ इन्हें OpenStreetMap Foundation देख सकता है।"
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,8 +820,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "गोलचक्कर पर सीधे चलते हुए {road} पर जाएँ"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "मर्ज करें"
+msgstr "मुख्य सड़क में मिल जाएँ"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -921,3 +924,15 @@ msgstr "सर्वर व्यस्त है। बाद में फि�
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "सर्वर ने त्रुटि बताई ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "शांत"
+
+#~ msgid "To"
+#~ msgstr "प्रति"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap देख सकता है कि आप कौन-सी जगहें देखते हैं। “क्लासिक” के साथ यह OpenStreetMap Foundation देख सकता है"
+
+#~ msgid "Merge"
+#~ msgstr "मर्ज करें"

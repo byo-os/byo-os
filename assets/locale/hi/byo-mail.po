@@ -210,7 +210,6 @@ msgstr "फ़्लैग “seen” या “flagged” होना चा�
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "आर्काइव करें"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "ड्राफ़्ट"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "भेजा गया"
+msgstr "भेजे गए"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "आर्काइव"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "जिस खाते से यह लिखा गया था, व�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "संदेश भेजा गया, लेकिन उसे “भेजे गए” फ़ोल्डर में नहीं जोड़ा जा सका: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "भेजा गया"

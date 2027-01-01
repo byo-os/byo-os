@@ -453,12 +453,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Gegevens van Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "Hoog"
+msgctxt "price"
+msgid "Open"
+msgstr "Opening"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Hoogste"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Laag"
+msgstr "Laagste"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -644,3 +651,9 @@ msgstr "{label} heeft geen koersen voor dit symbool."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} stuurde een antwoord dat niet kan worden gelezen."
+
+#~ msgid "High"
+#~ msgstr "Hoog"
+
+#~ msgid "Low"
+#~ msgstr "Laag"

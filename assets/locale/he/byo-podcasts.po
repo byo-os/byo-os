@@ -504,6 +504,19 @@ msgid "This episode is no longer available"
 msgstr "הפרק הזה כבר לא זמין"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "הערות"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "פרקים"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "תמלול"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "אין פרקים"
 
@@ -534,10 +547,6 @@ msgstr "סימנייה {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "הסרת הסימנייה"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "פרקים"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

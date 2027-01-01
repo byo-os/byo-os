@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "Môi trường làm việc phụ thuộc vào chương trình này nên quy tắc của bạn không thể từ chối chương trình này bất cứ điều gì."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "Từ chối"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "Đã chặn"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Chương trình"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Tác vụ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Kết quả"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Số lần"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "Từ chối…"
 
@@ -264,15 +285,6 @@ msgstr "Cho biết quy tắc nào quyết định một tác vụ. Bao gồm c�
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "Cho biết quy tắc nào quyết định một tác vụ."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "Chương trình"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "Tác vụ"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "Câu trả lời của bạn cho các câu hỏi về kết nối xuất hiện tại đây."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Ứng dụng"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "Luôn từ chối"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "Cho đến khi khởi động lại"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "quy tắc cho “{app}”"
+msgid "Remove the rule for “{app}”"
+msgstr "Gỡ bỏ quy tắc cho “{app}”"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "Được quyết định bởi quy tắc “{rule}” của bạn."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Không có quy tắc nào áp dụng cho việc này."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "quy tắc cho “{app}”"

@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "Biurko zależy od tego programu, więc Twoje reguły nie mogą mu niczego zabronić."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "Odmów"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "Zablokowano"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Program"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Czynność"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "Wynik"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "Liczba"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "Zabroń…"
 
@@ -264,15 +285,6 @@ msgstr "Pokazuje, która reguła decyduje o czynności. Uwzględnia niezastosowa
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "Pokazuje, która reguła decyduje o czynności."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "Program"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "Czynność"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "Tutaj pojawią się Twoje odpowiedzi na pytania o połączenia."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "Aplikacja"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "Serwer"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "Zawsze odmawiaj"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "Do ponownego uruchomienia"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "reguła dla „{app}”"
+msgid "Remove the rule for “{app}”"
+msgstr "Usuń regułę dla „{app}”"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "Decyduje Twoja reguła „{rule}”."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Żadna reguła tego nie obejmuje."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "reguła dla „{app}”"

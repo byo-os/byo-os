@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "ينشئ جهازًا بدون نظام."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "صورة"
+msgstr "الصورة"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -642,10 +643,6 @@ msgid "Choose Shared Folder"
 msgstr "اختيار مجلد مشترك"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "اختيار صورة"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "لا يمكن استخدام كل منفذ على هذا الكمبيوتر إلا مرة واحدة."
 
@@ -682,8 +679,8 @@ msgid "Machines folder"
 msgstr "مجلد الأجهزة"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "المجلد المعتاد"
+msgid "Default folder for new machines"
+msgstr "المجلد الافتراضي للأجهزة الجديدة"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -691,7 +688,7 @@ msgstr "إغلاق النافذة مع وجود أجهزة قيد التشغيل
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "طلب"
+msgstr "السؤال"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -728,3 +725,12 @@ msgstr "ليس لديك إذن باستخدام KVM. أضف حسابك إلى ا
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM غير متوفر. قد تكون المحاكاة الافتراضية بالعتاد متوقفة في إعدادات البرنامج الثابت لهذا الكمبيوتر."
+
+#~ msgid "Image"
+#~ msgstr "صورة"
+
+#~ msgid "Choose Image"
+#~ msgstr "اختيار صورة"
+
+#~ msgid "Usual folder"
+#~ msgstr "المجلد المعتاد"

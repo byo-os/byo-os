@@ -210,7 +210,6 @@ msgstr "Flaggan måste vara ”seen” eller ”flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Arkivera"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Utkast"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
 msgstr "Skickat"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Arkiv"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "Kontot som det skrevs med finns inte längre."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Meddelandet skickades men kunde inte läggas till i mappen Skickat: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Skickat"

@@ -146,12 +146,12 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
 msgstr ""
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr ""
@@ -189,6 +189,7 @@ msgid "Sports"
 msgstr ""
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
 msgstr ""
 

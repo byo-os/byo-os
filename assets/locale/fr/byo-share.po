@@ -18,8 +18,9 @@ msgstr "Aucun contenu"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "Partagée"
+msgstr "Partagé"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -159,3 +160,6 @@ msgstr "Utiliser comme fond d’écran"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "Le texte est trop long."
+
+#~ msgid "Shared"
+#~ msgstr "Partagée"

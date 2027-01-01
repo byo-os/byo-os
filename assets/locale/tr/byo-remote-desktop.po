@@ -291,7 +291,7 @@ msgstr "Yalnızca bu bilgisayarda SSH üzerinden oturum açabilen kişiler istek
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "İste"
+msgstr "Sor"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

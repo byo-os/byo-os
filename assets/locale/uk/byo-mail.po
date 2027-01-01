@@ -210,7 +210,6 @@ msgstr "Позначка має бути «seen» або «flagged»."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Архівувати"
 
@@ -405,8 +404,14 @@ msgid "Drafts"
 msgstr "Чернетки"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "Надіслано"
+msgstr "Надіслані"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Архів"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -455,3 +460,6 @@ msgstr "Облікового запису, з якого його написан
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Лист надіслано, але не вдалося додати до папки «Надіслані»: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Надіслано"

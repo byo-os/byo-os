@@ -19,8 +19,9 @@ msgstr "Немає вмісту"
 
 #. The name of a file with something that was shared and has no title
 #: services/share/src/content.rs
+msgctxt "done"
 msgid "Shared"
-msgstr "Спільна"
+msgstr "Поширене"
 
 #: services/share/src/give.rs
 msgid "The file couldn’t be read"
@@ -163,3 +164,6 @@ msgstr "Установити як шпалери"
 #: services/share/src/target.rs
 msgid "The text is too long."
 msgstr "Текст задовгий."
+
+#~ msgid "Shared"
+#~ msgstr "Спільна"

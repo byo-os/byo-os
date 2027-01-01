@@ -199,7 +199,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "Kantor"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "Ponsel kantor"
@@ -210,7 +209,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "Utama"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "Faks"

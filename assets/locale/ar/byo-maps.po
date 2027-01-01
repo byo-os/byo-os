@@ -164,8 +164,9 @@ msgstr "قياسي"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "هادئ"
+msgstr "بسيط"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -221,6 +222,7 @@ msgid "From"
 msgstr "من"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr "إلى"
 
@@ -421,8 +423,8 @@ msgid "Map style"
 msgstr "نمط الخريطة"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "يمكن لـ OpenFreeMap رؤية الأماكن التي تعرضها. مع النمط الكلاسيكي، يمكن لمؤسسة OpenStreetMap ذلك"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "يمكن لـ OpenFreeMap رؤية الأماكن التي تعرضها. مع النمط الكلاسيكي، يمكن لمؤسسة OpenStreetMap رؤيتها."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -822,8 +824,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "عند الدوّار، تابع السير مباشرةً إلى {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "دمج"
+msgstr "اندمج في الطريق"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -925,3 +928,15 @@ msgstr "الخادم مشغول. أعد المحاولة لاحقًا."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "أبلغ الخادم عن خطأ ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "هادئ"
+
+#~ msgid "To"
+#~ msgstr "إلى"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "يمكن لـ OpenFreeMap رؤية الأماكن التي تعرضها. مع النمط الكلاسيكي، يمكن لمؤسسة OpenStreetMap ذلك"
+
+#~ msgid "Merge"
+#~ msgstr "دمج"

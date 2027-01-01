@@ -32,8 +32,9 @@ msgstr "Прибрати програму…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Домашня папка"
+msgstr "Головна"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -199,3 +200,6 @@ msgstr "Вебпрограми можуть відкривати до {most} М�
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Із {site}"
+
+#~ msgid "Home"
+#~ msgstr "Домашня папка"

@@ -504,6 +504,19 @@ msgid "This episode is no longer available"
 msgstr "Ten odcinek nie jest już dostępny"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Opis"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Rozdziały"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Transkrypcja"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Brak rozdziałów"
 
@@ -534,10 +547,6 @@ msgstr "Zakładka {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Usuń zakładkę"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Rozdziały"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

@@ -191,7 +191,7 @@ msgstr "Заблокувати «{title}»?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Блок"
+msgstr "Заблокувати"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1536,9 +1536,8 @@ msgid "Ask the first time"
 msgstr "Запитувати першого разу"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "Запитати"
+msgstr "Запитувати"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1928,16 +1927,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "За допомогою цієї сторінки можна відновити обліковий запис BYO/OS, якщо ви втратите всі свої пристрої."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr "На новому пристрої відкрийте Параметри й виберіть «Налаштувати обліковий запис», а потім «Увійти…»."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Будь-хто з цією сторінкою може користуватися вашим обліковим записом. Зберігайте її в безпечному місці, ніколи"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "не вводьте її вміст на вебсайтах і нікому його не повідомляйте."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Кожен, хто має цю сторінку, може користуватися вашим обліковим записом. Зберігайте її в безпечному місці, ніколи не вводьте вказані на ній дані на вебсайтах і нікому їх не повідомляйте."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2428,6 +2423,11 @@ msgid "Or ask"
 msgstr "Або попросіть"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Попросити"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Отримання допомоги"
 
@@ -2853,11 +2853,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Програми можуть закритися, а потім, можливо, доведеться перезапустити пристрій."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Установити програму…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Установити програму"
 
 #: services/devices/pages/src/tasks.rs
@@ -3129,3 +3129,18 @@ msgstr "Інший пристрій не відповідає."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "На іншому пристрої інша версія BYO/OS. Оновіть обидва й спробуйте ще раз."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "На новому пристрої відкрийте Параметри й виберіть «Налаштувати обліковий запис», а потім «Увійти…»."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Будь-хто з цією сторінкою може користуватися вашим обліковим записом. Зберігайте її в безпечному місці, ніколи"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "не вводьте її вміст на вебсайтах і нікому його не повідомляйте."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Установити програму…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Установити програму"

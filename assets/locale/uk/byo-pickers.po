@@ -47,8 +47,9 @@ msgid "Note"
 msgstr "Примітка"
 
 #: services/pickers/src/annotate.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "Число"
+msgstr "Номер"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
@@ -80,7 +81,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "Середня"
 
-#. How wide a line is
 #: services/pickers/src/annotate.rs
 msgid "Thick"
 msgstr "Товста"
@@ -255,7 +255,7 @@ msgstr "Мої кольори"
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/images.rs
 msgid "Choose Image"
-msgstr "Вибір образу"
+msgstr "Вибір зображення"
 
 #: services/pickers/src/colors.rs
 #: services/pickers/src/images.rs
@@ -916,3 +916,6 @@ msgstr "Чорний"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Непрозорість"
+
+#~ msgid "Number"
+#~ msgstr "Число"

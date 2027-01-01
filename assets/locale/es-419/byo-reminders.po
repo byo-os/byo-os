@@ -148,12 +148,12 @@ msgstr "Rosa"
 msgid "Purple"
 msgstr "Morado"
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
-msgstr "Inicio"
+msgstr "Casa"
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr "Trabajo"
@@ -191,8 +191,9 @@ msgid "Sports"
 msgstr "Deportes"
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "Estado"
+msgstr "Salud"
 
 #: apps/reminders/src/draw.rs
 msgid "Pets"
@@ -520,3 +521,9 @@ msgstr "{every}, el último día"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every}, el día {day}"
+
+#~ msgid "Home"
+#~ msgstr "Inicio"
+
+#~ msgid "Health"
+#~ msgstr "Estado"

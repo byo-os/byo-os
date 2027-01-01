@@ -86,8 +86,9 @@ msgid "Apps"
 msgstr "Apps"
 
 #: apps/help/src/lib.rs
+msgctxt "book"
 msgid "Manual"
-msgstr "Manuell"
+msgstr "Handbuch"
 
 #: apps/help/src/lib.rs
 msgid "“{name}” couldn’t be opened"
@@ -160,3 +161,6 @@ msgstr "Die Seite fehlt oder ist leer"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Das hat zu lange gedauert"
+
+#~ msgid "Manual"
+#~ msgstr "Manuell"

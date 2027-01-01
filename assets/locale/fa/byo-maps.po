@@ -160,8 +160,9 @@ msgstr "استاندارد"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "آرام"
+msgstr "ساده"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -214,11 +215,12 @@ msgstr "برداشتن از برگزیده‌ها"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "از"
+msgstr "مبدأ"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "به"
+msgstr "مقصد"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "سبک نقشه"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap می‌تواند ببیند چه مکان‌هایی را می‌بینید. در «کلاسیک»، بنیاد OpenStreetMap می‌تواند"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap می‌تواند ببیند چه مکان‌هایی را می‌بینید. در «کلاسیک»، بنیاد OpenStreetMap می‌تواند آن‌ها را ببیند."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,8 +820,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "در میدان، مستقیم ادامه دهید و وارد {road} شوید"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "ادغام"
+msgstr "به مسیر اصلی بپیوندید"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -921,3 +924,15 @@ msgstr "سرور مشغول است. بعداً دوباره تلاش کنید."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "سرور خطایی گزارش کرد ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "آرام"
+
+#~ msgid "To"
+#~ msgstr "به"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap می‌تواند ببیند چه مکان‌هایی را می‌بینید. در «کلاسیک»، بنیاد OpenStreetMap می‌تواند"
+
+#~ msgid "Merge"
+#~ msgstr "ادغام"

@@ -122,8 +122,9 @@ msgid "Bookmarks"
 msgstr "סימניות"
 
 #: apps/reader/src/book.rs
+msgctxt "marked text"
 msgid "Highlights"
-msgstr "אזורים בהירים"
+msgstr "הדגשות"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -259,6 +260,11 @@ msgstr "קורא"
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "לא נקרא"
+
+#: apps/reader/src/draw.rs
+msgctxt "state"
+msgid "Read"
+msgstr "נקרא"
 
 #: apps/reader/src/draw.rs
 msgid "Saved"
@@ -637,3 +643,6 @@ msgstr "הקראה מכאן"
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "מראה הטקסט"
+
+#~ msgid "Highlights"
+#~ msgstr "אזורים בהירים"

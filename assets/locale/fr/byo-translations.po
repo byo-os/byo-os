@@ -490,9 +490,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "Traduis le fichier {path} dans la langue suivante : {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "{count} texte n’y est pas encore terminé : ceux sans traduction, et ceux marqués comme à revoir (fuzzy)."
+msgstr[0] "{count} texte n’y est pas encore terminé : il est sans traduction, ou marqué comme à revoir (fuzzy)."
 msgstr[1] "{count} textes n’y sont pas encore terminés : ceux sans traduction, et ceux marqués comme à revoir (fuzzy)."
 
 #: apps/translations/src/tools.rs
@@ -562,3 +562,8 @@ msgstr "Le nombre de lignes ne correspond pas à l’original."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Il y a un caractère invisible."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "{count} texte n’y est pas encore terminé : ceux sans traduction, et ceux marqués comme à revoir (fuzzy)."
+#~ msgstr[1] "{count} textes n’y sont pas encore terminés : ceux sans traduction, et ceux marqués comme à revoir (fuzzy)."

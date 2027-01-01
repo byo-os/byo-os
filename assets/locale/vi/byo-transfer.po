@@ -174,8 +174,8 @@ msgid "This is too much for a link."
 msgstr "Nội dung này quá lớn cho một liên kết."
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "Quá nhiều tệp cho một liên kết."
+msgid "There are too many files for a link."
+msgstr "Có quá nhiều tệp cho một liên kết."
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -207,7 +207,7 @@ msgstr "Thiết bị này không còn ở gần."
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
+msgid "There are too many files. Put them in a folder first."
 msgstr "Có quá nhiều tệp. Trước tiên, hãy đặt chúng vào một thư mục."
 
 #: services/transfer/src/localsend/desk.rs
@@ -680,3 +680,9 @@ msgstr "“{name}”"
 msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "Không thể đọc {count} mục nên các mục đó không được gửi."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "Quá nhiều tệp cho một liên kết."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "Có quá nhiều tệp. Trước tiên, hãy đặt chúng vào một thư mục."

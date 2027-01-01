@@ -452,12 +452,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Dữ liệu từ Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "Cao"
+msgctxt "price"
+msgid "Open"
+msgstr "Mở cửa"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Cao nhất"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Thấp"
+msgstr "Thấp nhất"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -465,7 +472,7 @@ msgstr "Giá đóng cửa trước"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "Âm lượng"
+msgstr "Khối lượng"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -643,3 +650,9 @@ msgstr "{label} không có giá cho mã này."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} đã gửi một phản hồi không thể đọc được."
+
+#~ msgid "High"
+#~ msgstr "Cao"
+
+#~ msgid "Low"
+#~ msgstr "Thấp"

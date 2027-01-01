@@ -32,8 +32,9 @@ msgstr "Ta bort app …"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "Hem"
+msgstr "Startsida"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -196,3 +197,6 @@ msgstr "Webbappar kan öppna högst {most} MB samtidigt."
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "Från {site}"
+
+#~ msgid "Home"
+#~ msgstr "Hem"

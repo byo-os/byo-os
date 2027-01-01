@@ -159,6 +159,7 @@ msgstr "มาตรฐาน"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "เรียบง่าย"
 
@@ -216,6 +217,7 @@ msgid "From"
 msgstr "จาก"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
 msgstr "ถึง"
 
@@ -416,8 +418,8 @@ msgid "Map style"
 msgstr "สไตล์แผนที่"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap เห็นได้ว่าคุณดูสถานที่ใดบ้าง หากใช้แบบคลาสสิก OpenStreetMap Foundation จะเห็นได้"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap เห็นได้ว่าคุณดูสถานที่ใดบ้าง หากใช้แบบคลาสสิก OpenStreetMap Foundation จะเห็นสถานที่เหล่านั้นได้"
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -817,8 +819,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "ที่วงเวียน ตรงไปเข้าสู่ {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "ผสาน"
+msgstr "เข้าช่องทางรวม"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -920,3 +923,15 @@ msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอี�
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "เซิร์ฟเวอร์แจ้งข้อผิดพลาด ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "เรียบง่าย"
+
+#~ msgid "To"
+#~ msgstr "ถึง"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap เห็นได้ว่าคุณดูสถานที่ใดบ้าง หากใช้แบบคลาสสิก OpenStreetMap Foundation จะเห็นได้"
+
+#~ msgid "Merge"
+#~ msgstr "ผสาน"

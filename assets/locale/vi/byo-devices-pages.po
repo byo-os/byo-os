@@ -191,7 +191,7 @@ msgstr "Chặn “{title}”?"
 
 #: services/devices/pages/src/acts.rs
 msgid "Block"
-msgstr "Khối"
+msgstr "Chặn"
 
 #: services/devices/pages/src/acts.rs
 msgid "Can’t change sharing"
@@ -1532,9 +1532,8 @@ msgid "Ask the first time"
 msgstr "Hỏi lần đầu"
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
-msgstr "Yêu cầu"
+msgstr "Hỏi"
 
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
@@ -1918,16 +1917,12 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr "Với trang này, bạn có thể khôi phục tài khoản BYO/OS nếu mất tất cả thiết bị."
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
-msgstr "Trên thiết bị mới, mở Cài đặt, rồi chọn \"Thiết lập tài khoản\" và \"Đăng nhập…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
+msgstr "Trên thiết bị mới, mở Cài đặt, rồi chọn “Thiết lập tài khoản” và “Đăng nhập…”."
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr "Bất kỳ ai có trang này đều có thể dùng tài khoản của bạn. Hãy cất ở nơi an toàn, không bao giờ"
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
-msgstr "nhập nội dung của trang vào một trang web và không bao giờ nói cho bất kỳ ai."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
+msgstr "Bất kỳ ai có trang này đều có thể sử dụng tài khoản của bạn. Hãy cất trang ở nơi an toàn, không bao giờ nhập nội dung trên đó vào trang web và không bao giờ cho người khác biết."
 
 #: services/devices/pages/src/paper.rs
 msgid "The same as words:"
@@ -2418,6 +2413,11 @@ msgid "Or ask"
 msgstr "Hoặc hỏi"
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Yêu cầu"
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr "Nhận trợ giúp"
 
@@ -2843,11 +2843,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr "Các ứng dụng có thể đóng và sau đó có thể phải khởi động lại thiết bị."
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr "Cài đặt ứng dụng…"
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr "Cài đặt ứng dụng"
 
 #: services/devices/pages/src/tasks.rs
@@ -3119,3 +3119,18 @@ msgstr "Thiết bị kia không phản hồi."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Thiết bị kia có phiên bản BYO/OS khác. Hãy cập nhật cả hai rồi thử lại."
+
+#~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+#~ msgstr "Trên thiết bị mới, mở Cài đặt, rồi chọn \"Thiết lập tài khoản\" và \"Đăng nhập…\"."
+
+#~ msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+#~ msgstr "Bất kỳ ai có trang này đều có thể dùng tài khoản của bạn. Hãy cất ở nơi an toàn, không bao giờ"
+
+#~ msgid "enter what is on it on a website, and never tell it to anyone."
+#~ msgstr "nhập nội dung của trang vào một trang web và không bao giờ nói cho bất kỳ ai."
+
+#~ msgid "Install Pages…"
+#~ msgstr "Cài đặt ứng dụng…"
+
+#~ msgid "Install Pages"
+#~ msgstr "Cài đặt ứng dụng"

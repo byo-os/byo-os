@@ -359,10 +359,12 @@ msgid "Active time"
 msgstr "وقت النشاط"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "قُرئت"
+msgstr "المقروء"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "المكتوب"
 
@@ -403,12 +405,14 @@ msgid "Total sent"
 msgstr "إجمالي المرسل"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "المستلم"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "أُرسلت"
+msgstr "المرسل"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -627,3 +631,15 @@ msgstr "{hours} س {minutes} د"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} ي {hours} س"
+
+#~ msgid "Read"
+#~ msgstr "قُرئت"
+
+#~ msgid "Written"
+#~ msgstr "المكتوب"
+
+#~ msgid "Received"
+#~ msgstr "المستلم"
+
+#~ msgid "Sent"
+#~ msgstr "أُرسلت"

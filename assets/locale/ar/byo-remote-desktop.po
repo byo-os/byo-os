@@ -291,7 +291,7 @@ msgstr "لا يمكن إرسال الطلبات إلا لمن يمكنهم تس�
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "طلب"
+msgstr "السؤال"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

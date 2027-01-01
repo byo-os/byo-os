@@ -453,12 +453,19 @@ msgid "Data from Alpha Vantage"
 msgstr "داده‌ها از Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "بالا"
+msgctxt "price"
+msgid "Open"
+msgstr "قیمت آغازین"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "بیشترین"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "کم"
+msgstr "کمترین"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -466,7 +473,7 @@ msgstr "قیمت پایانی قبلی"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Volume"
-msgstr "بلندی صدا"
+msgstr "حجم معاملات"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
@@ -644,3 +651,9 @@ msgstr "{label} قیمتی برای این نماد ندارد."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} پاسخی فرستاد که خوانده نمی‌شود."
+
+#~ msgid "High"
+#~ msgstr "بالا"
+
+#~ msgid "Low"
+#~ msgstr "کم"

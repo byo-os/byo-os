@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Kontainer"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Gambar"
+msgstr "Image"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Subnet"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Gambar"
+msgstr "Image"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -910,3 +912,9 @@ msgstr "Tekan Enter untuk memulai sesi baru."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Kesalahan tidak diketahui"
+
+#~ msgid "Images"
+#~ msgstr "Gambar"
+
+#~ msgid "Image"
+#~ msgstr "Gambar"

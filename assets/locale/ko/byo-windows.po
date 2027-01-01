@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "최소화"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "확대/축소"
 
@@ -99,3 +100,6 @@ msgstr "{screen} 화면으로 이동"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "바탕 화면 {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "확대/축소"

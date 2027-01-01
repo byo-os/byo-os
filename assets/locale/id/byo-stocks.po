@@ -452,12 +452,19 @@ msgid "Data from Alpha Vantage"
 msgstr "Data dari Alpha Vantage"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-msgid "High"
-msgstr "Tinggi"
+msgctxt "price"
+msgid "Open"
+msgstr "Pembukaan"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Tertinggi"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
-msgstr "Rendah"
+msgstr "Terendah"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
 msgid "Previous close"
@@ -643,3 +650,9 @@ msgstr "{label} tidak memiliki harga untuk simbol ini."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} mengirim jawaban yang tidak dapat dibaca."
+
+#~ msgid "High"
+#~ msgstr "Tinggi"
+
+#~ msgid "Low"
+#~ msgstr "Rendah"

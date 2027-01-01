@@ -119,7 +119,7 @@ msgstr "深色模式"
 
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "素雅"
+msgstr "静音"
 
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"

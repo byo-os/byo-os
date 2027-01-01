@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "Minimera"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Zooma"
 
@@ -99,3 +100,6 @@ msgstr "Flytta till {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Skrivbord {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Zooma"

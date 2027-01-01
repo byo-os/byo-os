@@ -77,10 +77,12 @@ msgid "Minimize"
 msgstr ""
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr ""
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr ""
 

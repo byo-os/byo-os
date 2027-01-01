@@ -496,11 +496,11 @@ msgid "Translate the file {path} into {language}."
 msgstr "Переклади файл {path} такою мовою: {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
 msgstr[0] "У ньому ще не готовий {count} текст: без перекладу або позначений як неточний."
-msgstr[1] "У ньому ще не готові {count} тексти: без перекладу та позначені як неточні."
-msgstr[2] "У ньому ще не готові {count} текстів: без перекладу та позначені як неточні."
+msgstr[1] "У ньому ще не готові {count} тексти: без перекладу або позначені як неточні."
+msgstr[2] "У ньому ще не готово {count} текстів: без перекладу або позначені як неточні."
 
 #: apps/translations/src/tools.rs
 msgid "Keep arguments in braces and all other texts as they are."
@@ -569,3 +569,9 @@ msgstr "Кількість рядків не відповідає оригіна
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Є невидимий символ."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "У ньому ще не готовий {count} текст: без перекладу або позначений як неточний."
+#~ msgstr[1] "У ньому ще не готові {count} тексти: без перекладу та позначені як неточні."
+#~ msgstr[2] "У ньому ще не готові {count} текстів: без перекладу та позначені як неточні."

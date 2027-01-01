@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "Контейнеры"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "Изображения"
+msgstr "Образы"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "Подсеть"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "Изображение"
+msgstr "Образ"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -932,3 +934,9 @@ msgstr "Чтобы начать новый сеанс, нажмите Enter."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Неизвестная ошибка"
+
+#~ msgid "Images"
+#~ msgstr "Изображения"
+
+#~ msgid "Image"
+#~ msgstr "Изображение"

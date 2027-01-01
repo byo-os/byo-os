@@ -291,7 +291,7 @@ msgstr "Надсилати запити можуть лише люди, які �
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Запитати"
+msgstr "Запитувати"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

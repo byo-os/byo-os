@@ -32,8 +32,9 @@ msgstr "הסרת היישום…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
-msgstr "תיקיית הבית"
+msgstr "דף הבית"
 
 #: apps/web-app/src/draw.rs
 msgid "Reload Page"
@@ -199,3 +200,6 @@ msgstr "יישומי אינטרנט יכולים לפתוח עד {most} MB בב�
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "מאת {site}"
+
+#~ msgid "Home"
+#~ msgstr "תיקיית הבית"

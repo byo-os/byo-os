@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "Toon meldingen op mijn andere apparaten"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Alleen voor dit apparaat"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Hetzelfde op alle apparaten"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Zoals ‘{name}’"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "De huidige instellingen van dit apparaat worden 30 dagen bewaard."
 
@@ -2452,8 +2464,8 @@ msgstr "kleine afbeeldingen van bij aanwijzen apps dock taakbalk miniaturen"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "van het hun dock programma"
+msgid "dock application program"
+msgstr "dock app applicatie programma pictogram"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "Bewaar klembordgeschiedenis op schijf"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "bewaren de op"
+msgid "keep store remember"
+msgstr "bewaren behouden opslaan onthouden"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3509,6 +3521,7 @@ msgid "Separate"
 msgstr "Apart"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
 msgstr "Gedeeld"
 
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "Neem deel"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "Ingesteld"
+msgstr "Stel in"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "Tekst wordt alleen verstuurd als je een hulpmiddel van Schrijfhulp kiest
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Mag tekst ontvangen"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "van het hun dock programma"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "bewaren de op"
+
+#~ msgid "Shared"
+#~ msgstr "Gedeeld"
+
+#~ msgid "Set"
+#~ msgstr "Ingesteld"

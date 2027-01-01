@@ -79,12 +79,14 @@ msgid "Minimize"
 msgstr "मिनिमाइज़ करें"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "ज़ूम करें"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
-msgstr "भरें"
+msgstr "स्क्रीन भरें"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"
@@ -170,3 +172,9 @@ msgstr "विंडो"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (मिनिमाइज़ की गई)"
+
+#~ msgid "Zoom"
+#~ msgstr "ज़ूम करें"
+
+#~ msgid "Fill"
+#~ msgstr "भरें"

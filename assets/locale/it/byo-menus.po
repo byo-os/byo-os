@@ -79,12 +79,14 @@ msgid "Minimize"
 msgstr "Riduci a icona"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "Zoom"
+msgstr "Ingrandisci"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
-msgstr "Riempi"
+msgstr "Riempi schermo"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"
@@ -170,3 +172,9 @@ msgstr "Finestra"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (ridotta a icona)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Fill"
+#~ msgstr "Riempi"

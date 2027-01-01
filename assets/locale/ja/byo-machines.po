@@ -324,8 +324,9 @@ msgid "Creates a machine without a system."
 msgstr "システムのないマシンを作成します。"
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
-msgstr "画像"
+msgstr "イメージ"
 
 #: apps/machines/src/draw.rs
 msgid "Only takes up space on this computer once it’s used"
@@ -637,10 +638,6 @@ msgid "Choose Shared Folder"
 msgstr "共有フォルダーを選択"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "イメージを選択"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "このコンピューターの各ポートは1回しか使えません。"
 
@@ -677,8 +674,8 @@ msgid "Machines folder"
 msgstr "マシンのフォルダー"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "デフォルトのフォルダー"
+msgid "Default folder for new machines"
+msgstr "新しいマシンのデフォルトのフォルダー"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -686,7 +683,7 @@ msgstr "実行中のマシンがあるウィンドウを閉じたとき"
 
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "リクエスト"
+msgstr "確認"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -723,3 +720,12 @@ msgstr "KVMを使用する権限がありません。アカウントを「kvm」
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVMを利用できません。このコンピューターのファームウェア設定でハードウェア仮想化がオフになっている可能性があります。"
+
+#~ msgid "Image"
+#~ msgstr "画像"
+
+#~ msgid "Choose Image"
+#~ msgstr "イメージを選択"
+
+#~ msgid "Usual folder"
+#~ msgstr "デフォルトのフォルダー"

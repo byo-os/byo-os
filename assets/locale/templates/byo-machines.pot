@@ -322,6 +322,7 @@ msgid "Creates a machine without a system."
 msgstr ""
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
 msgstr ""
 
@@ -636,10 +637,6 @@ msgid "Choose Shared Folder"
 msgstr ""
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr ""
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr ""
 
@@ -676,7 +673,7 @@ msgid "Machines folder"
 msgstr ""
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
+msgid "Default folder for new machines"
 msgstr ""
 
 #: apps/machines/src/settings.rs

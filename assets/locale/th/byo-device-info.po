@@ -382,13 +382,15 @@ msgstr "สัญญาณ"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "รับแล้ว"
+msgstr "รับ"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "ส่งแล้ว"
+msgstr "ส่ง"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -650,6 +652,7 @@ msgid "Read-only"
 msgstr "อ่านอย่างเดียว"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "รูปแบบ"
 
@@ -1035,3 +1038,12 @@ msgstr "ไม่ตอบสนอง"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "กำลังทำงาน"
+
+#~ msgid "Received"
+#~ msgstr "รับแล้ว"
+
+#~ msgid "Sent"
+#~ msgstr "ส่งแล้ว"
+
+#~ msgid "Format"
+#~ msgstr "รูปแบบ"

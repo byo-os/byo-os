@@ -324,6 +324,7 @@ msgid "Creates a machine without a system."
 msgstr "Maakt een machine zonder systeem aan."
 
 #: apps/machines/src/draw.rs
+msgctxt "disc"
 msgid "Image"
 msgstr "Schijfkopie"
 
@@ -638,10 +639,6 @@ msgid "Choose Shared Folder"
 msgstr "Kies gedeelde map"
 
 #: apps/machines/src/main.rs
-msgid "Choose Image"
-msgstr "Kies schijfkopie"
-
-#: apps/machines/src/main.rs
 msgid "Each port of this computer can only be used once."
 msgstr "Elke poort van deze computer kan maar één keer worden gebruikt."
 
@@ -678,8 +675,8 @@ msgid "Machines folder"
 msgstr "Map met machines"
 
 #: apps/machines/src/settings.rs
-msgid "Usual folder"
-msgstr "Gebruikelijke map"
+msgid "Default folder for new machines"
+msgstr "Standaardmap voor nieuwe machines"
 
 #: apps/machines/src/settings.rs
 msgid "Closing the window with running machines"
@@ -724,3 +721,12 @@ msgstr "Je hebt geen toestemming om KVM te gebruiken. Voeg je account toe aan de
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM is niet beschikbaar. Mogelijk staat hardwarevirtualisatie uit in de firmware-instellingen van deze computer."
+
+#~ msgid "Image"
+#~ msgstr "Schijfkopie"
+
+#~ msgid "Choose Image"
+#~ msgstr "Kies schijfkopie"
+
+#~ msgid "Usual folder"
+#~ msgstr "Gebruikelijke map"

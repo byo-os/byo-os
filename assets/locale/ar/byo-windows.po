@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "تصغير"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "التكبير"
+msgstr "تكبير"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "نقل إلى {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "سطح المكتب {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "التكبير"

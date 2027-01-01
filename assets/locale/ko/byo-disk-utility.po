@@ -183,8 +183,9 @@ msgid "Mount point"
 msgstr "마운트 지점"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
-msgstr "형식"
+msgstr "포맷"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -987,3 +988,6 @@ msgstr[0] "변경 사항 {count}개 중 {done}개만 적용되었습니다."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "여는 중"
+
+#~ msgid "Format"
+#~ msgstr "형식"

@@ -160,8 +160,9 @@ msgstr "Standart"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
-msgstr "Sakin"
+msgstr "Sade"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -214,11 +215,12 @@ msgstr "Favorilerden Çıkar"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "Kimden"
+msgstr "Nereden"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "Kime"
+msgstr "Nereye"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -417,8 +419,8 @@ msgid "Map style"
 msgstr "Harita stili"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap hangi yerlere baktığınızı görebilir. Klasik stilde bunu OpenStreetMap Vakfı görebilir"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap hangi yerlere baktığınızı görebilir. Klasik stilde bunu OpenStreetMap Vakfı görebilir."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -818,8 +820,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "Döner kavşakta düz devam edip {road} yoluna girin"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Birleştir"
+msgstr "Yola katılın"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -921,3 +924,15 @@ msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Sunucu bir hata bildirdi ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Sakin"
+
+#~ msgid "To"
+#~ msgstr "Kime"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap hangi yerlere baktığınızı görebilir. Klasik stilde bunu OpenStreetMap Vakfı görebilir"
+
+#~ msgid "Merge"
+#~ msgstr "Birleştir"

@@ -392,7 +392,7 @@ msgstr "消しゴム"
 
 #: apps/paint/src/tools.rs
 msgid "Fill"
-msgstr "画面いっぱいに広げる"
+msgstr "塗りつぶし"
 
 #: apps/paint/src/tools.rs
 msgid "Pick Color"

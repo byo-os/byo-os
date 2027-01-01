@@ -108,6 +108,12 @@ msgstr "Svara"
 msgid "Reply to All"
 msgstr "Svara alla"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Vidarebefordra"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "Helskärm"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "Mappar"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "Vidarebefordra"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -657,6 +657,10 @@ msgstr "Skrivande"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "Tid för att ångra skicka"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Ingen (endast på den här datorn)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

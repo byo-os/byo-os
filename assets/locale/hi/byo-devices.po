@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "इस कंप्यूटर पर पासवर्ड नहीं जाँचे जा सकते"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "कोई कनेक्शन नहीं हो सकता: {error}"
 
 #: services/devices/src/main.rs
@@ -1035,3 +1035,9 @@ msgstr "सिस्टम जवाब नहीं दे रहा है।"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "यह कंप्यूटर कहीं और से रीस्टार्ट नहीं किया जा सकता।"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "इस कंप्यूटर पर पासवर्ड नहीं जाँचे जा सकते"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "कोई कनेक्शन नहीं हो सकता: {error}"

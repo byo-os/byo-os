@@ -71,7 +71,6 @@ msgstr "Visa gömda filer"
 msgid "Up"
 msgstr "Upp"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Hem"

@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "しまう"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "拡大/縮小"
 
@@ -99,3 +100,6 @@ msgstr "{screen}へ移動"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "デスクトップ{number}"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"

@@ -291,7 +291,7 @@ msgstr "Запросы могут отправлять только люди, к
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Запросить"
+msgstr "Спрашивать"
 
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"

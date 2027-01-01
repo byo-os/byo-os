@@ -153,6 +153,7 @@ msgid "Containers"
 msgstr "कंटेनर"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
 msgstr "इमेज"
 
@@ -302,6 +303,7 @@ msgstr "सबनेट"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
 msgstr "इमेज"
 
@@ -921,3 +923,9 @@ msgstr "नया सत्र शुरू करने के लिए Enter 
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "अज्ञात त्रुटि"
+
+#~ msgid "Images"
+#~ msgstr "इमेज"
+
+#~ msgid "Image"
+#~ msgstr "इमेज"

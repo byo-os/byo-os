@@ -148,12 +148,12 @@ msgstr "وردي"
 msgid "Purple"
 msgstr "أرجواني"
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
-msgstr "المجلد الرئيسي"
+msgstr "المنزل"
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr "العمل"
@@ -191,8 +191,9 @@ msgid "Sports"
 msgstr "رياضة"
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
-msgstr "الحالة الصحية"
+msgstr "الصحة"
 
 #: apps/reminders/src/draw.rs
 msgid "Pets"
@@ -536,3 +537,9 @@ msgstr "{every} في اليوم الأخير"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every} في اليوم {day}"
+
+#~ msgid "Home"
+#~ msgstr "المجلد الرئيسي"
+
+#~ msgid "Health"
+#~ msgstr "الحالة الصحية"

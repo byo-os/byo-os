@@ -392,7 +392,7 @@ msgstr "Гумка"
 
 #: apps/paint/src/tools.rs
 msgid "Fill"
-msgstr "Заповнити"
+msgstr "Заливка"
 
 #: apps/paint/src/tools.rs
 msgid "Pick Color"

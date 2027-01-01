@@ -173,6 +173,7 @@ msgid "The desktop depends on this program, so your rules can’t deny it anythi
 msgstr "데스크톱이 이 프로그램에 의존하므로 내 규칙으로 아무것도 거부할 수 없습니다."
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
 msgid "Deny"
 msgstr "거부"
 
@@ -236,6 +237,26 @@ msgid "Blocked"
 msgstr "차단됨"
 
 #: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "프로그램"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "동작"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "결과"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "횟수"
+
+#: apps/rules/src/draw.rs
 msgid "Deny…"
 msgstr "거부…"
 
@@ -264,15 +285,6 @@ msgstr "동작을 결정하는 규칙을 표시합니다. 적용하지 않은 �
 #: apps/rules/src/draw.rs
 msgid "Shows which rule decides about an action."
 msgstr "동작을 결정하는 규칙을 표시합니다."
-
-#: apps/rules/src/draw.rs
-#: apps/rules/src/words.rs
-msgid "Program"
-msgstr "프로그램"
-
-#: apps/rules/src/fields.rs
-msgid "Action"
-msgstr "동작"
 
 #: apps/rules/src/fields.rs
 msgid "Recipient"
@@ -526,6 +538,14 @@ msgid "Your answers to questions about connections appear here."
 msgstr "연결에 대한 질문에 응답한 내용이 여기에 표시됩니다."
 
 #: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "앱"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "서버"
+
+#: apps/rules/src/network_draw.rs
 msgid "Always Deny"
 msgstr "항상 거부"
 
@@ -550,10 +570,9 @@ msgstr "{app} {details}"
 msgid "Until restart"
 msgstr "다시 시작할 때까지"
 
-#. this becomes the {what} in “Remove {what}”
 #: apps/rules/src/network_draw.rs
-msgid "the rule for “{app}”"
-msgstr "‘{app}’ 규칙"
+msgid "Remove the rule for “{app}”"
+msgstr "‘{app}’ 규칙 제거"
 
 #: apps/rules/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
@@ -753,3 +772,6 @@ msgstr "내 규칙 ‘{rule}’에 따라 결정되었습니다."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "이에 해당하는 규칙이 없습니다."
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "‘{app}’ 규칙"

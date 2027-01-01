@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "这台电脑无法验证密码"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "无法建立任何连接：{error}"
 
 #: services/devices/src/main.rs
@@ -1026,3 +1026,9 @@ msgstr "系统无响应。"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "无法从其他位置重新启动这台电脑。"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "这台电脑无法验证密码"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "无法建立任何连接：{error}"

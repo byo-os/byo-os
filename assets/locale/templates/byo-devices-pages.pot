@@ -1532,7 +1532,6 @@ msgid "Ask the first time"
 msgstr ""
 
 #: services/devices/pages/src/features.rs
-#: services/devices/pages/src/sheets.rs
 msgid "Ask"
 msgstr ""
 
@@ -1921,15 +1920,11 @@ msgid "With this page, you can recover your BYO/OS account if you lose all of yo
 msgstr ""
 
 #: services/devices/pages/src/paper.rs
-msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgid "On a new device, open Settings, and choose “Set Up Account” and “Sign In…”."
 msgstr ""
 
 #: services/devices/pages/src/paper.rs
-msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
-msgstr ""
-
-#: services/devices/pages/src/paper.rs
-msgid "enter what is on it on a website, and never tell it to anyone."
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never enter what is on it on a website, and never tell it to anyone."
 msgstr ""
 
 #: services/devices/pages/src/paper.rs
@@ -2421,6 +2416,11 @@ msgid "Or ask"
 msgstr ""
 
 #: services/devices/pages/src/sheets.rs
+msgctxt "button"
+msgid "Ask"
+msgstr ""
+
+#: services/devices/pages/src/sheets.rs
 msgid "Get Help"
 msgstr ""
 
@@ -2846,11 +2846,11 @@ msgid "Apps may close, and the device may have to be restarted afterward."
 msgstr ""
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages…"
+msgid "Install App…"
 msgstr ""
 
 #: services/devices/pages/src/tasks.rs
-msgid "Install Pages"
+msgid "Install App"
 msgstr ""
 
 #: services/devices/pages/src/tasks.rs

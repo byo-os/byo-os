@@ -37,10 +37,13 @@ msgid "Files and Folders"
 msgstr ""
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
 msgid "Health"
 msgstr ""
 
+#. A category of symbols: houses, furniture and so on
 #: apps/icon-browser/src/catalog.rs
+msgctxt "house"
 msgid "Home"
 msgstr ""
 

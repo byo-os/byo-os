@@ -148,12 +148,12 @@ msgstr "Roze"
 msgid "Purple"
 msgstr "Paars"
 
-#. The icon of a house
+#. The icon of a house, for a list of what there is to do at home
 #: apps/reminders/src/draw.rs
+msgctxt "house"
 msgid "Home"
 msgstr "Thuis"
 
-#. The icon of a house
 #: apps/reminders/src/draw.rs
 msgid "Work"
 msgstr "Werk"
@@ -191,6 +191,7 @@ msgid "Sports"
 msgstr "Sport"
 
 #: apps/reminders/src/draw.rs
+msgctxt "medicine"
 msgid "Health"
 msgstr "Gezondheid"
 
@@ -520,3 +521,9 @@ msgstr "{every} op de laatste dag"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every} op dag {day}"
+
+#~ msgid "Home"
+#~ msgstr "Thuis"
+
+#~ msgid "Health"
+#~ msgstr "Gezondheid"

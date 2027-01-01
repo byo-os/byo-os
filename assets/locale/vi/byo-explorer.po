@@ -71,7 +71,6 @@ msgstr "Hiển thị tệp ẩn"
 msgid "Up"
 msgstr "Lên"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Thư mục chính"

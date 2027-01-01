@@ -500,6 +500,19 @@ msgid "This episode is no longer available"
 msgstr "यह एपिसोड अब उपलब्ध नहीं है"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "नोट्स"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "अध्याय"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "ट्रांसक्रिप्ट"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "कोई अध्याय नहीं"
 
@@ -530,10 +543,6 @@ msgstr "बुकमार्क {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "बुकमार्क हटाएँ"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "अध्याय"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

@@ -338,6 +338,7 @@ msgid "Someone has to confirm this computer there first."
 msgstr "먼저 해당 기기에서 이 컴퓨터를 확인해야 합니다."
 
 #: apps/backup/src/draw.rs
+msgctxt "button"
 msgid "Ask"
 msgstr "요청"
 
@@ -789,3 +790,6 @@ msgstr "2 MB/초"
 #: apps/backup/src/settings.rs
 msgid "5 MB/s"
 msgstr "5 MB/초"
+
+#~ msgid "Ask"
+#~ msgstr "요청"

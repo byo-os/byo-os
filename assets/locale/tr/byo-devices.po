@@ -7,12 +7,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "bu bilgisayarda parolalar denetlenemiyor"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
-msgstr "hiç bağlantı kurulamaz: {error}"
+msgid "there can’t be any connections: {error}"
+msgstr "bağlantı kurulamıyor: {error}"
 
 #: services/devices/src/main.rs
 msgid "run this with sudo as the person that the account belongs to"
@@ -1035,3 +1035,9 @@ msgstr "Sistem yanıt vermiyor."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Bu bilgisayar başka bir yerden yeniden başlatılamaz."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "bu bilgisayarda parolalar denetlenemiyor"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "hiç bağlantı kurulamaz: {error}"

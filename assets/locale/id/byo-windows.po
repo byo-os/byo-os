@@ -12,6 +12,7 @@ msgid "Minimize"
 msgstr "Minimalkan"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -99,3 +100,6 @@ msgstr "Pindahkan ke {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Desktop {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"

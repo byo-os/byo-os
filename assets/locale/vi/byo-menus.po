@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "Thu nhỏ"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Thu phóng"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "Lấp đầy"
 
@@ -170,3 +172,9 @@ msgstr "Cửa sổ"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (đã thu nhỏ)"
+
+#~ msgid "Zoom"
+#~ msgstr "Thu phóng"
+
+#~ msgid "Fill"
+#~ msgstr "Lấp đầy"

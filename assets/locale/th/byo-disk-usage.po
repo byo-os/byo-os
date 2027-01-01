@@ -50,6 +50,12 @@ msgstr "เลือกโฟลเดอร์ที่มีรายการ
 msgid "Toggle Sidebar"
 msgstr "สลับแถบด้านข้าง"
 
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "สัดส่วน"
+
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Disk Usage"

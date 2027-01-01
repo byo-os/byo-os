@@ -496,6 +496,19 @@ msgid "This episode is no longer available"
 msgstr "Tập này không còn khả dụng"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Chương"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "Bản chép lời"
+
+#: apps/podcasts/src/pages.rs
 msgid "No Chapters"
 msgstr "Không có chương"
 
@@ -526,10 +539,6 @@ msgstr "Dấu trang {number}"
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
 msgstr "Gỡ bỏ dấu trang"
-
-#: apps/podcasts/src/pages.rs
-msgid "Chapters"
-msgstr "Chương"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} file"

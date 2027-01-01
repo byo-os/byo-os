@@ -161,6 +161,7 @@ msgstr "Стандартно"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+msgctxt "map"
 msgid "Quiet"
 msgstr "Спокійний"
 
@@ -215,11 +216,12 @@ msgstr "Прибрати з обраного"
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
 msgid "From"
-msgstr "Від"
+msgstr "Звідки"
 
 #: apps/maps/src/draw.rs
+msgctxt "route"
 msgid "To"
-msgstr "Кому"
+msgstr "Куди"
 
 #: apps/maps/src/draw.rs
 msgctxt "route"
@@ -418,8 +420,8 @@ msgid "Map style"
 msgstr "Стиль карти"
 
 #: apps/maps/src/settings.rs
-msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
-msgstr "OpenFreeMap бачить, які місця ви переглядаєте. У класичному стилі це бачить OpenStreetMap Foundation"
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap бачить, які місця ви переглядаєте. У класичному стилі це бачить OpenStreetMap Foundation."
 
 #: apps/maps/src/settings.rs
 msgid "Dark map"
@@ -819,8 +821,9 @@ msgid "At the roundabout, continue straight onto {road}"
 msgstr "На кільці рухайтеся прямо на {road}"
 
 #: apps/maps/src/web.rs
+msgctxt "road"
 msgid "Merge"
-msgstr "Об’єднати"
+msgstr "Вливайтеся в потік"
 
 #: apps/maps/src/web.rs
 msgid "Merge onto {road}"
@@ -922,3 +925,15 @@ msgstr "Сервер зайнятий. Спробуйте ще раз пізні
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Сервер повідомив про помилку ({status})"
+
+#~ msgid "Quiet"
+#~ msgstr "Спокійний"
+
+#~ msgid "To"
+#~ msgstr "Кому"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap бачить, які місця ви переглядаєте. У класичному стилі це бачить OpenStreetMap Foundation"
+
+#~ msgid "Merge"
+#~ msgstr "Об’єднати"

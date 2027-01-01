@@ -201,7 +201,6 @@ msgctxt "contact"
 msgid "Work"
 msgstr "Trabajo"
 
-#. A phone number or address at work
 #: apps/contacts/src/draw.rs
 msgid "Work mobile"
 msgstr "Móvil del trabajo"
@@ -212,7 +211,6 @@ msgctxt "contact"
 msgid "Main"
 msgstr "Principal"
 
-#. The main phone number
 #: apps/contacts/src/draw.rs
 msgid "Fax"
 msgstr "Fax"

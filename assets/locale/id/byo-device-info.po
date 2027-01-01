@@ -382,13 +382,15 @@ msgstr "Sinyal"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Diterima"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Terkirim"
+msgstr "Dikirim"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -526,7 +528,7 @@ msgstr "Level"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Kesehatan"
+msgstr "Kondisi"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -650,6 +652,7 @@ msgid "Read-only"
 msgstr "Hanya baca"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Format"
 
@@ -1035,3 +1038,12 @@ msgstr "Tidak merespons"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Berjalan"
+
+#~ msgid "Received"
+#~ msgstr "Diterima"
+
+#~ msgid "Sent"
+#~ msgstr "Terkirim"
+
+#~ msgid "Format"
+#~ msgstr "Format"

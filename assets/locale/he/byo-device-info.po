@@ -384,13 +384,15 @@ msgstr "אות"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Received"
-msgstr "התקבלו"
+msgstr "התקבל"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "נשלחה"
+msgstr "נשלח"
 
 #: apps/device-info/src/linux.rs
 msgid "MTU"
@@ -654,6 +656,7 @@ msgid "Read-only"
 msgstr "לקריאה בלבד"
 
 #: apps/device-info/src/live.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "פורמט"
 
@@ -1045,3 +1048,12 @@ msgstr "לא מגיב"
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "פועל"
+
+#~ msgid "Received"
+#~ msgstr "התקבלו"
+
+#~ msgid "Sent"
+#~ msgstr "נשלחה"
+
+#~ msgid "Format"
+#~ msgstr "פורמט"

@@ -108,6 +108,12 @@ msgstr "返信"
 msgid "Reply to All"
 msgstr "全員に返信"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "転送"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "フルスクリーン"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "フォルダー"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "転送"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -611,7 +611,7 @@ msgstr "30秒"
 
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "リクエスト"
+msgstr "確認"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -648,6 +648,10 @@ msgstr "作成"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "送信取り消しの猶予時間"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "なし（このコンピューター上のみ）"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

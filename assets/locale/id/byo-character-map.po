@@ -31,6 +31,7 @@ msgid "Code point"
 msgstr "Titik kode"
 
 #: apps/character-map/src/draw.rs
+msgctxt "characters"
 msgid "Block"
 msgstr "Blok"
 
@@ -112,3 +113,6 @@ msgstr "Kata kunci"
 #: apps/character-map/src/draw.rs
 msgid "Related"
 msgstr "Terkait"
+
+#~ msgid "Block"
+#~ msgstr "Blok"

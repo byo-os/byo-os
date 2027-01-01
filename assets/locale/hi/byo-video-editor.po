@@ -459,10 +459,10 @@ msgid "One clip will start {much} s {way, select, earlier {earlier} other {later
 msgstr "एक क्लिप {wanted} के बजाय {there} पर शुरू होगा, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
 
 #: apps/video-editor/src/export.rs
-msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
-msgstr[0] "{count} क्लिप वहाँ से पहले शुरू होगा जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
-msgstr[1] "{count} क्लिप वहाँ से पहले शुरू होंगे जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} क्लिप वहाँ से शुरू नहीं होगा जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
+msgstr[1] "{count} क्लिप वहाँ से शुरू नहीं होंगे जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
 
 #: apps/video-editor/src/export.rs
 msgid "Exact cuts require encoding."
@@ -681,3 +681,8 @@ msgstr "ffmpeg ने बताया: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg बिना त्रुटि संदेश के विफल हुआ।"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} क्लिप वहाँ से पहले शुरू होगा जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"
+#~ msgstr[1] "{count} क्लिप वहाँ से पहले शुरू होंगे जहाँ आपने काटा था। पहला {wanted} के बजाय {there} पर शुरू होता है, यानी {much} से॰ {way, select, earlier {पहले} other {बाद में}}।"

@@ -153,8 +153,9 @@ msgid "Containers"
 msgstr "מכולות"
 
 #: apps/containers/src/draw.rs
+msgctxt "container"
 msgid "Images"
-msgstr "תמונות"
+msgstr "אימג׳ים"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -302,8 +303,9 @@ msgstr "תת־רשת"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
+msgctxt "container"
 msgid "Image"
-msgstr "תמונה"
+msgstr "אימג׳"
 
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
@@ -932,3 +934,9 @@ msgstr "לחצו על Enter כדי להתחיל הפעלה חדשה."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "שגיאה לא ידועה"
+
+#~ msgid "Images"
+#~ msgstr "תמונות"
+
+#~ msgid "Image"
+#~ msgstr "תמונה"

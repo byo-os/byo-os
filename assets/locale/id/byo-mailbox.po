@@ -108,6 +108,12 @@ msgstr "Balas"
 msgid "Reply to All"
 msgstr "Balas ke Semua"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Teruskan"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -123,7 +129,7 @@ msgstr "Ringkas"
 
 #: apps/mail/src/draw.rs
 msgid "Archive"
-msgstr "Arsip"
+msgstr "Arsipkan"
 
 #: apps/mail/src/draw.rs
 msgid "Junk"
@@ -168,12 +174,6 @@ msgstr "Layar Penuh"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "Folder"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "Teruskan"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -611,7 +611,7 @@ msgstr "30 detik"
 
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "Minta"
+msgstr "Tanyakan"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -648,6 +648,10 @@ msgstr "Menulis"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "Jeda urungkan pengiriman"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Tidak ada (hanya di komputer ini)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

@@ -108,6 +108,12 @@ msgstr "Odpowiedz"
 msgid "Reply to All"
 msgstr "Odpowiedz wszystkim"
 
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Przekaż"
+
 #. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
@@ -168,12 +174,6 @@ msgstr "Pełny ekran"
 #: apps/mail/src/draw.rs
 msgid "Folders"
 msgstr "Foldery"
-
-#. To send a message on to someone else
-#: apps/mail/src/draw.rs
-msgctxt "mail"
-msgid "Forward"
-msgstr "Przekaż"
 
 #: apps/mail/src/draw.rs
 msgid "Flag"
@@ -666,6 +666,10 @@ msgstr "Tworzenie wiadomości"
 #: apps/mail/src/settings.rs
 msgid "Undo send delay"
 msgstr "Czas na cofnięcie wysłania"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Brak (tylko na tym komputerze)"
 
 #: apps/mail/src/setup.rs
 msgid "Account"

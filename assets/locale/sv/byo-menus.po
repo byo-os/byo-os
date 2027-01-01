@@ -79,10 +79,12 @@ msgid "Minimize"
 msgstr "Minimera"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Zoom"
 msgstr "Zooma"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
 msgid "Fill"
 msgstr "Fyll"
 
@@ -170,3 +172,9 @@ msgstr "Fönster"
 #: services/menus/src/standard.rs
 msgid "{title} (minimized)"
 msgstr "{title} (minimerat)"
+
+#~ msgid "Zoom"
+#~ msgstr "Zooma"
+
+#~ msgid "Fill"
+#~ msgstr "Fyll"

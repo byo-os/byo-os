@@ -31,6 +31,7 @@ msgid "Code point"
 msgstr "Kodpunkt"
 
 #: apps/character-map/src/draw.rs
+msgctxt "characters"
 msgid "Block"
 msgstr "Block"
 
@@ -113,3 +114,6 @@ msgstr "Nyckelord"
 #: apps/character-map/src/draw.rs
 msgid "Related"
 msgstr "Relaterade"
+
+#~ msgid "Block"
+#~ msgstr "Block"

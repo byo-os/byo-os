@@ -30,6 +30,7 @@ msgstr ""
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
 msgstr ""
 

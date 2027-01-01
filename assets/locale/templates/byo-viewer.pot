@@ -200,6 +200,7 @@ msgid "Note"
 msgstr ""
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
 msgstr ""
 
@@ -233,7 +234,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr ""
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr ""

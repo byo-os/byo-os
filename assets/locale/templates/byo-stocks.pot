@@ -451,10 +451,17 @@ msgid "Data from Alpha Vantage"
 msgstr ""
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr ""
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "High"
 msgstr ""
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
 msgid "Low"
 msgstr ""
 

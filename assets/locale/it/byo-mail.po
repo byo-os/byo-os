@@ -210,7 +210,6 @@ msgstr "Il contrassegno deve essere “seen” o “flagged”."
 
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
-#: services/mail/src/store.rs
 msgid "Archive"
 msgstr "Archivia"
 
@@ -404,8 +403,14 @@ msgid "Drafts"
 msgstr "Bozze"
 
 #: services/mail/src/store.rs
+msgctxt "folder"
 msgid "Sent"
-msgstr "Inviato"
+msgstr "Inviata"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Archivio"
 
 #: services/mail/src/store.rs
 msgid "Junk"
@@ -454,3 +459,6 @@ msgstr "L’account con cui è stato scritto non esiste più."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Il messaggio è stato inviato, ma non è stato possibile aggiungerlo alla cartella Inviata: {reason}"
+
+#~ msgid "Sent"
+#~ msgstr "Inviato"

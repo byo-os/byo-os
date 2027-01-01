@@ -32,6 +32,7 @@ msgstr "アプリを取り除く…"
 
 #. The page that an app starts with
 #: apps/web-app/src/draw.rs
+msgctxt "page"
 msgid "Home"
 msgstr "ホーム"
 
@@ -193,3 +194,6 @@ msgstr "ウェブアプリが一度に開けるのは{most} MBまでです。"
 #: apps/web-app/src/store.rs
 msgid "From {site}"
 msgstr "{site}から"
+
+#~ msgid "Home"
+#~ msgstr "ホーム"

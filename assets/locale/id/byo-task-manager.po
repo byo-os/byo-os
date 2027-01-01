@@ -339,10 +339,12 @@ msgid "Active time"
 msgstr "Waktu aktif"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
 msgstr "Dibaca"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "Ditulis"
 
@@ -383,12 +385,14 @@ msgid "Total sent"
 msgstr "Total dikirim"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "Diterima"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
-msgstr "Terkirim"
+msgstr "Dikirim"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
@@ -473,7 +477,7 @@ msgstr "{number} V"
 
 #: apps/task-manager/src/power.rs
 msgid "Health"
-msgstr "Kesehatan"
+msgstr "Kondisi"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -607,3 +611,15 @@ msgstr "{hours} jam {minutes} mnt"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} hr {hours} jam"
+
+#~ msgid "Read"
+#~ msgstr "Dibaca"
+
+#~ msgid "Written"
+#~ msgstr "Ditulis"
+
+#~ msgid "Received"
+#~ msgstr "Diterima"
+
+#~ msgid "Sent"
+#~ msgstr "Terkirim"

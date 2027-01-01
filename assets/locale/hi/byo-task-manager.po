@@ -343,10 +343,12 @@ msgid "Active time"
 msgstr "सक्रिय समय"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Read"
-msgstr "पढ़ लिया गया"
+msgstr "पढ़ा गया"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Written"
 msgstr "लिखा गया"
 
@@ -387,10 +389,12 @@ msgid "Total sent"
 msgstr "कुल भेजा गया"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Received"
 msgstr "प्राप्त"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "bytes"
 msgid "Sent"
 msgstr "भेजा गया"
 
@@ -611,3 +615,15 @@ msgstr "{hours} घं॰ {minutes} मि॰"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} दि॰ {hours} घं॰"
+
+#~ msgid "Read"
+#~ msgstr "पढ़ लिया गया"
+
+#~ msgid "Written"
+#~ msgstr "लिखा गया"
+
+#~ msgid "Received"
+#~ msgstr "प्राप्त"
+
+#~ msgid "Sent"
+#~ msgstr "भेजा गया"

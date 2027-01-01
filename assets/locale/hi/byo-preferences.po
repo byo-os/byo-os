@@ -103,6 +103,18 @@ msgid "Show notifications on my other devices"
 msgstr "मेरे दूसरे डिवाइस पर सूचनाएँ दिखाएँ"
 
 #: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "सिर्फ़ इस डिवाइस के लिए"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "सभी डिवाइस पर एक जैसा"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "“{name}” के जैसा"
+
+#: apps/preferences/src/account.rs
 msgid "The settings that this device has now are kept for 30 days."
 msgstr "इस डिवाइस की मौजूदा सेटिंग्ज़ 30 दिन तक रखी जाती हैं।"
 
@@ -2452,8 +2464,8 @@ msgstr "छोटी तस्वीरें ऐप पर पॉइंटर d
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "the of their dock application"
-msgstr "ऐप्लिकेशन dock डॉक"
+msgid "dock application program"
+msgstr "Dock डॉक ऐप ऐप्लिकेशन प्रोग्राम मिनिमाइज़ minimize"
 
 #: apps/preferences/src/pages.rs
 msgid "Show dock background"
@@ -3254,8 +3266,8 @@ msgstr "क्लिपबोर्ड इतिहास डिस्क पर
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "keep the on"
-msgstr "रखें डिस्क"
+msgid "keep store remember"
+msgstr "रखना सेव स्टोर याद रखना save"
 
 #: apps/preferences/src/pages.rs
 msgid "Share clipboard with host system"
@@ -3509,8 +3521,9 @@ msgid "Separate"
 msgstr "अलग"
 
 #: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
 msgid "Shared"
-msgstr "साझा"
+msgstr "सबके लिए एक"
 
 #: apps/preferences/src/screens.rs
 msgid "Shows the number and name of each display on it"
@@ -3834,8 +3847,9 @@ msgid "Join"
 msgstr "शामिल हों"
 
 #: apps/preferences/src/sheet.rs
+msgctxt "button"
 msgid "Set"
-msgstr "सेट है"
+msgstr "सेट करें"
 
 #: apps/preferences/src/sheet.rs
 msgid "Join “{name}”"
@@ -4931,3 +4945,17 @@ msgstr "टेक्स्ट सिर्फ़ तभी भेजा जा�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "टेक्स्ट पाने की अनुमति है"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "ऐप्लिकेशन dock डॉक"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "रखें डिस्क"
+
+#~ msgid "Shared"
+#~ msgstr "साझा"
+
+#~ msgid "Set"
+#~ msgstr "सेट है"

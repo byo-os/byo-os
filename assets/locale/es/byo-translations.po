@@ -490,9 +490,9 @@ msgid "Translate the file {path} into {language}."
 msgstr "Traduce el archivo {path} a este idioma: {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
-msgstr[0] "Contiene {count} texto sin terminar: los que no tienen traducción y los marcados como dudosos."
+msgstr[0] "Contiene {count} texto sin terminar: no tiene traducción o está marcado como dudoso."
 msgstr[1] "Contiene {count} textos sin terminar: los que no tienen traducción y los marcados como dudosos."
 
 #: apps/translations/src/tools.rs
@@ -562,3 +562,8 @@ msgstr "El número de líneas no coincide con el original."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Hay un carácter invisible."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "Contiene {count} texto sin terminar: los que no tienen traducción y los marcados como dudosos."
+#~ msgstr[1] "Contiene {count} textos sin terminar: los que no tienen traducción y los marcados como dudosos."

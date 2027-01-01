@@ -12,8 +12,9 @@ msgid "Minimize"
 msgstr "کمینه کردن"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
 msgid "Zoom"
-msgstr "بزرگ‌نمایی"
+msgstr "بیشینه کردن"
 
 #: services/windows/src/manager.rs
 msgid "Full Screen"
@@ -99,3 +100,6 @@ msgstr "انتقال به {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "میزکار {number}"
+
+#~ msgid "Zoom"
+#~ msgstr "بزرگ‌نمایی"

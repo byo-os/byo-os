@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "las contraseñas no se pueden verificar en esta computadora"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "no puede haber conexiones: {error}"
 
 #: services/devices/src/main.rs
@@ -1035,3 +1035,9 @@ msgstr "El sistema no responde."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Esta computadora no se puede reiniciar a distancia."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "las contraseñas no se pueden verificar en esta computadora"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "no puede haber conexiones: {error}"

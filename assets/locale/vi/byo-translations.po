@@ -484,7 +484,7 @@ msgid "Translate the file {path} into {language}."
 msgstr "Dịch tệp {path} sang {language}."
 
 #: apps/translations/src/tools.rs
-msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
 msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
 msgstr[0] "Còn {count} văn bản trong tệp chưa hoàn thành: những văn bản chưa có bản dịch và những văn bản được đánh dấu là cần xem lại (fuzzy)."
 
@@ -555,3 +555,7 @@ msgstr "Số dòng không khớp với bản gốc."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Có một ký tự ẩn."
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "Còn {count} văn bản trong tệp chưa hoàn thành: những văn bản chưa có bản dịch và những văn bản được đánh dấu là cần xem lại (fuzzy)."

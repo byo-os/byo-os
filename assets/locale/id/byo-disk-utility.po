@@ -183,6 +183,7 @@ msgid "Mount point"
 msgstr "Titik pemasangan"
 
 #: apps/disk-utility/src/draw.rs
+msgctxt "file system"
 msgid "Format"
 msgstr "Format"
 
@@ -987,3 +988,6 @@ msgstr[0] "Hanya {done} dari {count} perubahan yang dilakukan."
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Membuka"
+
+#~ msgid "Format"
+#~ msgstr "Format"

@@ -7,11 +7,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: services/devices/src/here.rs
-msgid "passwords can't be checked on this computer"
+msgid "passwords can’t be checked on this computer"
 msgstr "паролі на цьому комп’ютері неможливо перевірити"
 
 #: services/devices/src/main.rs
-msgid "there can't be any connections: {error}"
+msgid "there can’t be any connections: {error}"
 msgstr "з’єднання неможливі: {error}"
 
 #: services/devices/src/main.rs
@@ -1044,3 +1044,9 @@ msgstr "Система не відповідає."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Цей комп’ютер неможливо перезапустити з іншого місця."
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "паролі на цьому комп’ютері неможливо перевірити"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "з’єднання неможливі: {error}"

@@ -202,8 +202,9 @@ msgid "Note"
 msgstr "नोट"
 
 #: apps/viewer/src/tools.rs
+msgctxt "mark"
 msgid "Number"
-msgstr "संख्या"
+msgstr "नंबर"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
@@ -235,7 +236,6 @@ msgctxt "line"
 msgid "Medium"
 msgstr "मध्यम"
 
-#. How wide a line is
 #: apps/viewer/src/tools.rs
 msgid "Thick"
 msgstr "मोटी"
@@ -259,3 +259,6 @@ msgstr "जानकारी छिपाना"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "रेखा की चौड़ाई"
+
+#~ msgid "Number"
+#~ msgstr "संख्या"

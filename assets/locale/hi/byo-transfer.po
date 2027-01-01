@@ -177,8 +177,8 @@ msgid "This is too much for a link."
 msgstr "यह एक लिंक के लिए बहुत ज़्यादा है।"
 
 #: services/transfer/src/links.rs
-msgid "These are too many files for a link."
-msgstr "एक लिंक के लिए ये फ़ाइलें बहुत ज़्यादा हैं।"
+msgid "There are too many files for a link."
+msgstr "एक लिंक के लिए फ़ाइलें बहुत ज़्यादा हैं।"
 
 #: services/transfer/src/links.rs
 msgid "The files were changed. Make a new link."
@@ -210,8 +210,8 @@ msgstr "यह डिवाइस अब आस-पास नहीं है।
 
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
-msgid "These are too many files. Put them in a folder first."
-msgstr "ये फ़ाइलें बहुत ज़्यादा हैं। पहले उन्हें एक फ़ोल्डर में डालें।"
+msgid "There are too many files. Put them in a folder first."
+msgstr "फ़ाइलें बहुत ज़्यादा हैं। पहले उन्हें एक फ़ोल्डर में डालें।"
 
 #: services/transfer/src/localsend/desk.rs
 msgid "Send to “{device}” without encryption?"
@@ -697,3 +697,9 @@ msgid "{count} item couldn’t be read and wasn’t sent."
 msgid_plural "{count} items couldn’t be read and weren’t sent."
 msgstr[0] "{count} आइटम नहीं पढ़ा जा सका और नहीं भेजा गया।"
 msgstr[1] "{count} आइटम नहीं पढ़े जा सके और नहीं भेजे गए।"
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "एक लिंक के लिए ये फ़ाइलें बहुत ज़्यादा हैं।"
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "ये फ़ाइलें बहुत ज़्यादा हैं। पहले उन्हें एक फ़ोल्डर में डालें।"

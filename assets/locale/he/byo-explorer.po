@@ -71,7 +71,6 @@ msgstr "הצגת קבצים מוסתרים"
 msgid "Up"
 msgstr "למעלה"
 
-#. to the folder that this one is in
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "תיקיית הבית"
