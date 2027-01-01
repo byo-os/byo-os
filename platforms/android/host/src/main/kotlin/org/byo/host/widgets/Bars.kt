@@ -89,23 +89,26 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
     val taken = row.children.filter { it.look != Look.Nothing || it.children.isNotEmpty() }
         .sumOf { it.rect.c.toDouble() }.toFloat()
     val left = room + inside - GAP - (if (isBack) BUTTON + GAP else 0f)
-    Row(
-        // It isn't there until the space for it is.
-        Modifier.offset(start.dp, y.dp).height(height.dp).alpha(if (start < 0f) 0f else 1f),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    // The bar is often higher than its row, as it also goes below that of the system.
+    Box(Modifier.fillMaxSize()) {
         Row(
-            Modifier.onSizeChanged { width = it.width / density },
-            horizontalArrangement = Arrangement.spacedBy(GAP.dp),
+            // It isn't there until the space for it is.
+            Modifier.offset(start.dp, y.dp).height(height.dp).alpha(if (start < 0f) 0f else 1f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back, Act(item, "back")) }
-            if (title.isNotEmpty()) {
-                Text(
-                    title,
-                    Modifier.widthIn(max = max(left - taken, left / 3).coerceAtLeast(0f).dp).semantics { heading() },
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge,
-                )
+            Row(
+                Modifier.onSizeChanged { width = it.width / density },
+                horizontalArrangement = Arrangement.spacedBy(GAP.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back, Act(item, "back")) }
+                if (title.isNotEmpty()) {
+                    Text(
+                        title,
+                        Modifier.widthIn(max = max(left - taken, left / 3).coerceAtLeast(0f).dp).semantics { heading() },
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge,
+                    )
+                }
             }
         }
     }

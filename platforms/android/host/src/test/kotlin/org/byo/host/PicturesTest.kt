@@ -130,7 +130,8 @@ class PicturesTest {
     private fun controls(): String {
         val made = Made(411, 891)
         val options = "options" to "a=One\nb=Two\nc=Three"
-        made.widget("toolbar", listOf(0, 0, 411, 56), "title" to "Controls", "back" to "").let { bar ->
+        // The bar is higher than what is in it, as on a phone, where it goes on below the clock.
+        made.widget("toolbar", listOf(0, 0, 411, 110), "title" to "Controls", "back" to "").let { bar ->
             val row = made.nothing(listOf(148, 0, 251, 56), bar)
             made.widget("button", listOf(211, 8, 40, 40), "toolbar" to "", "icon" to "sf:magnifyingglass", "label" to "Find", parent = row)
         }
