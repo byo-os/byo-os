@@ -102,11 +102,10 @@ END
   cp -a "$WORK/brand" "$branding"
   mkdir -p "$branding/etc/default/grub.d" "$branding/DEBIAN"
   sed -e "s|@NAME@|$NAME|g" -e "s|@ID@|$ID|g" "$DISTRO/ubuntu/grub.cfg" >"$branding/etc/default/grub.d/50-$ID.cfg"
-  install -D -m 755 "$DISTRO/ubuntu/grub-menu.sh" "$branding/etc/grub.d/31_$ID"
   # Programs of others look at the first ones to know which packages fit. The last one is for people.
   sed "s|^DISTRIB_DESCRIPTION=.*|DISTRIB_DESCRIPTION=\"$NAME $VERSION\"|" /etc/lsb-release >"$branding/etc/lsb-release"
   # The others say what this is, so they always come from us. dpkg would ask about them, as base-files has them, too.
-  printf '%s\n' "/etc/default/grub.d/50-$ID.cfg" "/etc/grub.d/31_$ID" >"$branding/DEBIAN/conffiles"
+  echo "/etc/default/grub.d/50-$ID.cfg" >"$branding/DEBIAN/conffiles"
   # These belong to other packages, which keep theirs under another name.
   diverted="/usr/lib/os-release /etc/lsb-release /etc/issue /etc/issue.net /etc/legal /etc/update-motd.d/10-help-text /etc/update-motd.d/50-motd-news"
   cat >"$branding/DEBIAN/preinst" <<END

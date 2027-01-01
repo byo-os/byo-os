@@ -49,7 +49,7 @@ Open the boot menu while the computer starts, usually with F12, F10 or Esc. If t
 
 With the file system btrfs, the system is kept as it was before each update. Your files in your home folder aren't part of it, and stay as they are.
 
-1. Restart the computer, and press Esc as soon as the maker’s logo is gone.
+1. Restart the computer, and press F4 a few times as soon as the maker’s logo is gone.
 2. Choose *Before Updates*, and the time that you want to go back to.
 3. If everything works, open Terminal, and enter `sudo /usr/lib/byo-os/snapshots restore`. From then on, the computer always starts this one.
 

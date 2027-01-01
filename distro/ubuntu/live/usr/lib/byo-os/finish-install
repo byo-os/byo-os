@@ -21,6 +21,11 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
   if [ -n "$ENCRYPTED" ]; then
     uuid=$(blkid --probe --match-tag UUID --output value "$ENCRYPTED")
     echo "GRUB_CMDLINE_LINUX=\"\$GRUB_CMDLINE_LINUX rd.luks.name=$uuid=byo-root\"" >/etc/default/grub.d/90-encrypted.cfg
+    # The boot loader can only read what is in /boot.
+    theme=$(sed -n 's/^GRUB_THEME=//p' /etc/default/grub.d/50-*.cfg)
+    mkdir -p /boot/grub/themes
+    cp -r "${theme%/*}" /boot/grub/themes/
+    echo "GRUB_THEME=/boot/grub/themes/${theme#/usr/share/grub/themes/}" >>/etc/default/grub.d/90-encrypted.cfg
     # dracut would only add these if it sees by itself that the disk is encrypted.
     mkdir -p /etc/dracut.conf.d
     echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf

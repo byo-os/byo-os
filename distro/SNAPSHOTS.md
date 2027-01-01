@@ -11,7 +11,7 @@ if there is little space. If it fails, the update goes on.
 | In it | the system, its programs and its settings in `/etc`, and what is in `/var` |
 | Not in it | `/home`, so files of people are always the current ones |
 
-They are in the menu of the boot loader, in “Before Updates”. Esc opens that menu while the computer starts. What one starts there is the snapshot itself, and
+They are in the menu of the boot loader, in “Before Updates”. F4 opens that menu while the computer starts. What one starts there is the snapshot itself, and
 what changes in it stays. With `sudo /usr/lib/byo-os/snapshots restore`, the computer starts this one from now on. The system that was replaced
 is then a snapshot, too, in case that was a mistake. `restore <name>` does the same from the current system, and `list` says which there are.
 

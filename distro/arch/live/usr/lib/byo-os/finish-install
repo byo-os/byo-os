@@ -22,6 +22,11 @@ export LC_ALL=C.UTF-8
     # dracut would only add these if it sees by itself that the disk is encrypted.
     mkdir -p /etc/dracut.conf.d
     echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
+    # The boot loader can only read what is in /boot.
+    theme=$(sed -n 's/^GRUB_THEME="\(.*\)"/\1/p' /etc/default/grub)
+    mkdir -p /boot/grub/themes
+    cp -r "${theme%/*}" /boot/grub/themes/
+    sed -i 's|^GRUB_THEME="/usr/share/grub/|GRUB_THEME="/boot/grub/|' /etc/default/grub
   fi
   if [ "$FILES" = btrfs ]; then
     mkdir -p /etc/dracut.conf.d
