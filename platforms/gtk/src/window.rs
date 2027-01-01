@@ -44,6 +44,9 @@ impl Window {
         gtk::prelude::GtkWindowExt::connect_focus_visible_notify(&window, |_| {
             glib::idle_add_local_once(widgets::show_rings);
         });
+        window.connect_focus_widget_notify(|_| {
+            glib::idle_add_local_once(widgets::show_rings);
+        });
         window.connect_realize({
             let content = content.clone();
             move |window| {
