@@ -232,6 +232,8 @@ fn windows_wait_for_the_boxes_in_them() {
     t.open("a", "width=600 height=400");
     let out = t.open("s", "width=300 height=200 parent=a sheet modal");
     has(&out, "@native-window app_-a-native waiting");
+    let scrim = out.lines().find(|l| l.contains("app_-a-scrim")).unwrap();
+    assert!(!scrim.contains("rounded"), "{scrim}");
     assert!(!out.contains("app_-s-native"));
     let out = t.send("-app-window app:s");
     has(&out, "@native-window app_-a-native for=app:a ~waiting");

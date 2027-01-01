@@ -85,7 +85,9 @@ impl Daemon {
         }
         let root = |id: &String| {
             let window = self.windows.get(id)?;
-            Some((window.prefix.clone(), window.has_frame()))
+            // The platform cuts off the corners of its windows.
+            let has_corners = window.native.is_none() && !window.has_frame();
+            Some((window.prefix.clone(), has_corners))
         };
         let gone: Vec<_> = self
             .scrims
@@ -101,8 +103,8 @@ impl Daemon {
             for (prefix, _) in &gone {
                 em.destroy("view", &format!("{prefix}-scrim"))?;
             }
-            for (prefix, has_frame) in &new {
-                let corners = if *has_frame { "" } else { "rounded-window" };
+            for (prefix, has_corners) in &new {
+                let corners = if *has_corners { "rounded-window" } else { "" };
                 let class =
                     format!("absolute inset-0 pointer-events-none {corners} skin-window-scrim");
                 let props = [
