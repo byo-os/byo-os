@@ -7,12 +7,16 @@
 //! effect of a group would.
 
 use bevy::prelude::*;
-use bevy::render::render_resource::*;
-use bevy::shader::ShaderRef;
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 use bevy::window::PrimaryWindow;
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::*,
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
 
 use super::group::Effects;
+use crate::gpu::MaterialNode;
 use crate::props::types::ByoShadow;
 use crate::scale::Scale;
 use crate::screens::Screens;
@@ -24,13 +28,15 @@ const EDGE: f32 = 1.2;
 /// The light leans to the pointer within this distance, in logical pixels.
 const REACH: f32 = 240.0;
 
-#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup))]
+#[derive(Asset, TypePath, Clone, Debug)]
 pub struct ReliefMaterial {
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: Params,
 }
 
-#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Params {
     color: Vec4,
     lean: Vec2,
@@ -63,6 +69,7 @@ impl ReliefMaterial {
     }
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for ReliefMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/relief.wgsl".into()

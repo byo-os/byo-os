@@ -24,12 +24,12 @@ use crate::io::{ByoBatch, StdoutEmitter};
 use crate::locked;
 use crate::measure::MeasureRequest;
 use crate::native::{self, NativeProps};
+use crate::parts;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
-use crate::render::group::Effects;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
@@ -669,20 +669,10 @@ fn set_component<T: Component<Mutability = Mutable> + FromProps>(
 
 /// Create the entity for a new object. It isn't in any parent yet.
 fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::Prop]) -> Entity {
-    let entity = world.spawn(ByoNode::new(id, kind)).id();
-    match kind {
+    let node = ByoNode::new(id, kind);
+    let entity = match kind {
         "view" | "lock" | "hold" | "native" | "native-window" => {
-            world.entity_mut(entity).insert((
-                ByoView,
-                ViewProps::default(),
-                Node::default(),
-                BackgroundColor::default(),
-                BorderColor::default(),
-                BoxShadow::default(),
-                BackgroundGradient::default(),
-                Effects::default(),
-                ActiveTransitions::default(),
-            ));
+            let entity = world.spawn((node, parts::view_parts())).id();
             if kind.starts_with("native") {
                 world.entity_mut(entity).insert(NativeProps::default());
             }
@@ -702,39 +692,32 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 let id = id.to_owned();
                 world.write_message(SeatInput::Autofocus { id, seats });
             }
+            entity
         }
         "text" => {
             let props = TextProps::from_props(props);
-            let content = props.content.clone().unwrap_or_default();
-            world.entity_mut(entity).insert((
-                ByoText,
-                props,
-                Text::new(content),
-                TextFont::default(),
-                TextColor::default(),
-            ));
+            world.spawn((node, parts::text_parts(props))).id()
         }
         "layer" => {
             // `place_layer` adds the rest, which depends on where it is.
-            world.entity_mut(entity).insert((
-                ByoLayer,
-                LayerProps::from_props(props),
-                ViewProps::default(),
-            ));
+            let props = LayerProps::from_props(props);
+            let parts = (ByoLayer, props, ViewProps::default());
+            world.spawn((node, parts, parts::pointer_parts())).id()
         }
         "window" => {
-            world.entity_mut(entity).insert((
+            let parts = (
                 ByoWindow,
                 WindowProps::default(),
                 Transform::IDENTITY,
                 Visibility::default(),
                 ActiveTransitions::default(),
-            ));
+            );
+            world.spawn((node, parts)).id()
         }
         "tty" => {
             let props = TtyProps::from_props(props);
             let resolved = crate::style::resolve_tty_props(&props);
-            world.entity_mut(entity).insert((
+            let parts = (
                 ByoTty,
                 props,
                 TtyState::new(80, 24, resolved.scrollback as usize),
@@ -749,67 +732,48 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                     align_items: AlignItems::Start,
                     ..default()
                 },
-                BackgroundColor(Color::NONE),
-                BorderColor::default(),
-                BoxShadow::default(),
-                BackgroundGradient::default(),
-                Effects::default(),
-                ActiveTransitions::default(),
-            ));
+                parts::box_parts(),
+            );
+            world.spawn((node, parts)).id()
         }
-        "keyboard" | "pointer" | "ime" => {
-            world.entity_mut(entity).insert(SeatMember::default());
-            if kind == "pointer" {
-                world.entity_mut(entity).insert(GuestProps::default());
-            }
+        "keyboard" | "ime" => world.spawn((node, SeatMember::default())).id(),
+        "pointer" => {
+            let parts = (SeatMember::default(), GuestProps::default());
+            world.spawn((node, parts)).id()
         }
-        "seat" | "clipboard" => {}
-        "screen-copy" => {
-            world.entity_mut(entity).insert(CopyProps::default());
-        }
-        "screen-edge" => {
-            world.entity_mut(entity).insert(EdgeProps::default());
-        }
+        "seat" | "clipboard" => world.spawn(node).id(),
+        "screen-copy" => world.spawn((node, CopyProps::default())).id(),
+        "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
         | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {
             let mut all = world.query::<&Made>();
             let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
-            let mut entity = world.entity_mut(entity);
-            entity.insert(Made(last + 1));
+            let node = (node, Made(last + 1));
             match kind {
-                "appearance" => entity.insert(AppearanceProps::default()),
-                "display-settings" => entity.insert(DisplaySettingsProps::default()),
-                "screen-settings" => entity.insert(ScreenSettingsProps::default()),
-                "virtual-screen" => entity.insert(VirtualScreenProps::default()),
+                "appearance" => world.spawn((node, AppearanceProps::default())),
+                "display-settings" => world.spawn((node, DisplaySettingsProps::default())),
+                "screen-settings" => world.spawn((node, ScreenSettingsProps::default())),
+                "virtual-screen" => world.spawn((node, VirtualScreenProps::default())),
                 "screen-orientation" | "orientation-sensor" => {
-                    entity.insert(OrientationProps::default())
+                    world.spawn((node, OrientationProps::default()))
                 }
-                "skin" => entity.insert(SkinProps::default()),
-                "palette" => entity.insert(PaletteProps::default()),
-                "key-bindings" => entity.insert(KeyBindingsProps::default()),
-                _ => entity.insert(ShortcutProps::default()),
-            };
+                "skin" => world.spawn((node, SkinProps::default())),
+                "palette" => world.spawn((node, PaletteProps::default())),
+                "key-bindings" => world.spawn((node, KeyBindingsProps::default())),
+                _ => world.spawn((node, ShortcutProps::default())),
+            }
+            .id()
         }
-        "drag" => {
-            world.entity_mut(entity).insert(drag::parts());
-        }
-        "drag-watcher" => {
-            world.entity_mut(entity).insert(DragWatcherProps::default());
-        }
+        "drag" => world.spawn((node, drag::parts())).id(),
+        "drag-watcher" => world.spawn((node, DragWatcherProps::default())).id(),
         "buffer" => {
             let parts = (BufferProps::default(), buffer::Picture::default());
-            world.entity_mut(entity).insert(parts);
+            world.spawn((node, parts)).id()
         }
-        "font" => {
-            world.entity_mut(entity).insert(FontProps::default());
-        }
-        "font-library" => {
-            world.entity_mut(entity).insert(FontLibraryProps::default());
-        }
-        _ => {
-            world.entity_mut(entity).insert(Node::default());
-        }
-    }
+        "font" => world.spawn((node, FontProps::default())).id(),
+        "font-library" => world.spawn((node, FontLibraryProps::default())).id(),
+        _ => world.spawn((node, Node::default())).id(),
+    };
     set_props(world, entity, props, true);
     entity
 }

@@ -435,9 +435,17 @@ fn flags() {
         let args: Vec<String> = flags.split_whitespace().map(str::to_owned).collect();
         Software::from_args(&args, || has_gpu)
     };
-    assert_eq!(parse("--headless", true), Ok(None));
+    match cfg!(feature = "gpu") {
+        true => {
+            assert_eq!(parse("--headless", true), Ok(None));
+            assert_eq!(parse("--gpu", false), Ok(None));
+        }
+        false => {
+            assert_eq!(parse("--headless", true), Ok(Some(Software::default())));
+            assert!(parse("--gpu", true).is_err());
+        }
+    }
     assert_eq!(parse("", false), Ok(Some(Software::default())));
-    assert_eq!(parse("--gpu", false), Ok(None));
     assert_eq!(parse("--software", true), Ok(Some(Software::default())));
     let found = parse("--eink=mono --fullscreen", true).unwrap().unwrap();
     assert!(found.is_direct && found.is_simple && found.paper == Some(Screen::Mono));

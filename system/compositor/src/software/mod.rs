@@ -3,7 +3,10 @@
 //! Everything else stays as it is: layout, groups and glass are arranged as for the GPU. [`collect`] finds out what each
 //! camera would draw, [`painter`] draws what of that has changed, and [`present`] puts it into the windows.
 
+#[cfg(not(feature = "gpu"))]
+mod cameras;
 pub mod collect;
+pub mod output;
 pub mod painter;
 pub mod pictures;
 mod present;
@@ -13,8 +16,11 @@ mod tests;
 use std::sync::Arc;
 
 use bevy::prelude::*;
-use bevy::render::RenderPlugin;
-use bevy::render::settings::{RenderCreation, WgpuSettings};
+#[cfg(feature = "gpu")]
+use bevy::render::{
+    RenderPlugin,
+    settings::{RenderCreation, WgpuSettings},
+};
 use bevy::text::tuned::Tuned;
 use bevy::text::{LayoutCx, ScaleCx};
 use byo_raster::Screen;
@@ -54,7 +60,9 @@ impl Software {
             };
             let wrong = || WrongFlag(arg.clone());
             match (name, value) {
-                ("--gpu", None) => wants_gpu = true,
+                // Without the feature, there is nothing that could use it.
+                ("--gpu", None) if cfg!(feature = "gpu") => wants_gpu = true,
+                ("--gpu", None) => return Err(wrong()),
                 ("--software", value) => {
                     let new = found.get_or_insert_default();
                     match value {
@@ -80,13 +88,14 @@ impl Software {
                 _ => {}
             }
         }
-        if found.is_none() && !wants_gpu && !has_gpu() {
+        if found.is_none() && !wants_gpu && (cfg!(not(feature = "gpu")) || !has_gpu()) {
             found = Some(Self::default());
         }
         Ok(found)
     }
 
     /// The renderer of Bevy, which doesn't look for a GPU then
+    #[cfg(feature = "gpu")]
     pub fn no_gpu() -> RenderPlugin {
         RenderPlugin {
             render_creation: RenderCreation::Automatic(Box::new(WgpuSettings {
@@ -99,6 +108,8 @@ impl Software {
 
     /// Have the app draw this way.
     pub fn build(self, app: &mut App) {
+        #[cfg(not(feature = "gpu"))]
+        cameras::build(app);
         let painter = painter::Painter::new(&self);
         // Nobody would draw the picture that hides a change of the theme.
         app.world_mut().get_resource_or_init::<Cover>().is_off = true;
@@ -109,6 +120,22 @@ impl Software {
         app.insert_resource(self)
             .insert_non_send(painter)
             .add_systems(Last, painter::draw);
+    }
+}
+
+/// Have the allocator give memory back to the system. Otherwise, glibc has up to eight heaps for each core, and keeps what is
+/// free in each of them, which is a lot after some pictures have come and gone. Only few threads need any memory here.
+///
+/// Call this before there are other threads.
+pub fn keep_little_memory() {
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    // SAFETY: These only change numbers in the allocator.
+    unsafe {
+        /// Larger ones are apart, and are gone as soon as they are free.
+        const LARGE: libc::c_int = 128 * 1024;
+        libc::mallopt(libc::M_ARENA_MAX, 1);
+        libc::mallopt(libc::M_MMAP_THRESHOLD, LARGE);
+        libc::mallopt(libc::M_TRIM_THRESHOLD, LARGE);
     }
 }
 

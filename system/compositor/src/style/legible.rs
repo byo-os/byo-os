@@ -9,11 +9,11 @@ use std::collections::HashMap;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
+use wgpu_types::TextureFormat;
 
 use super::tailwind::any_color;
 use super::theme;
-use crate::props::view::ViewProps;
+use crate::props::view::ViewFields;
 
 /// Pictures that are higher or wider aren't symbols, and only the GPU has them.
 pub const LARGEST: u32 = 128;
@@ -49,7 +49,7 @@ fn contrast(a: Color, b: Color) -> f32 {
 }
 
 /// The color of the symbol, and the one that it has to have instead
-fn needed(props: &ViewProps) -> Option<(Color, Color)> {
+fn needed(props: &ViewFields) -> Option<(Color, Color)> {
     let (key, ink) = (props.background_image_key.as_deref()?, props.ink?);
     let _within = theme::within(props.around);
     let key = any_color(key)?;
@@ -79,7 +79,7 @@ impl Copies {
     pub fn instead_of(
         &mut self,
         image: Handle<Image>,
-        props: &ViewProps,
+        props: &ViewFields,
         images: &mut ResMut<Assets<Image>>,
     ) -> Handle<Image> {
         let Some((key, ink)) = needed(props) else {
@@ -275,7 +275,7 @@ mod tests {
     #[test]
     fn where_it_is_needed() {
         let is_needed = |behind: Option<Color>, ink| {
-            let props = ViewProps {
+            let props = ViewFields {
                 background_image_key: Some("#3b82f6".into()),
                 ink: Some(ink),
                 behind,

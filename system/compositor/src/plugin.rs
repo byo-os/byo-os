@@ -5,10 +5,13 @@ use bevy::camera::CameraUpdateSystems;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::picking::{PickingSystems, events::pointer_events, hover::generate_hovermap};
 use bevy::prelude::*;
-use bevy::render::render_resource::PipelineCache;
-use bevy::render::{Render, RenderApp, RenderSystems};
 use bevy::ui::UiSystems;
 use bevy::window::RequestRedraw;
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::PipelineCache,
+    render::{Render, RenderApp, RenderSystems},
+};
 
 use crate::commands;
 use crate::events;
@@ -17,11 +20,11 @@ use crate::id_map::IdMap;
 use crate::io::{self, ByoBatch};
 use crate::kitty_gfx;
 use crate::measure;
-use crate::render::backdrop::GroupPlugin;
 use crate::render::edges;
 use crate::render::group;
 use crate::render::mirror;
 use crate::render::relief;
+#[cfg(feature = "gpu")]
 use crate::render::skip::NeedsFrame;
 use crate::render::splash;
 use crate::resize;
@@ -76,16 +79,12 @@ impl Plugin for ByoPlugin {
                 crate::text::MarksPlugin,
                 terminal::TerminalPlugin,
             ))
-            .add_plugins(GroupPlugin)
             .add_plugins(crate::frame::FramePlugin)
             .add_plugins(crate::idle::IdlePlugin)
-            .add_plugins(crate::render::rings::RingsPlugin)
             .add_plugins(crate::render::keep::KeepPlugin)
             .add_plugins(crate::render::skip::SkipPlugin)
             .add_plugins(crate::render::cover::CoverPlugin)
-            .add_plugins(crate::hdr::SurfacePlugin)
             .add_plugins(crate::screenshot::ScreenshotPlugin)
-            .add_plugins(crate::buffer::render::BufferPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
             .add_systems(
                 PostUpdate,
@@ -98,6 +97,17 @@ impl Plugin for ByoPlugin {
                 PreUpdate,
                 scroll::track_scroll_touch_phase.before(PickingSystems::Hover),
             );
+
+        #[cfg(feature = "gpu")]
+        app.add_plugins((
+            crate::render::backdrop::GroupPlugin,
+            crate::render::rings::RingsPlugin,
+            crate::hdr::SurfacePlugin,
+            crate::buffer::render::BufferPlugin,
+        ));
+        // What these would do besides drawing
+        #[cfg(not(feature = "gpu"))]
+        crate::render::init_materials(app.init_resource::<crate::buffer::Conversions>());
 
         add_object_systems(app);
         redraw_until_ready(app);
@@ -124,7 +134,13 @@ pub fn redraw_until_ready(app: &mut App) {
             }
         },
     );
+    #[cfg(feature = "gpu")]
+    redraw_until_compiled(app);
+}
 
+/// Shaders are compiled in the background, and what needs them comes one frame later.
+#[cfg(feature = "gpu")]
+fn redraw_until_compiled(app: &mut App) {
     let Some(waker) = app.world().get_resource::<Waker>() else {
         return;
     };

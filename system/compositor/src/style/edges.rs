@@ -3,12 +3,12 @@
 //! them, and patterns of lines and checks along with them.
 
 use bevy::prelude::*;
-use bevy::ui_render::prelude::MaterialNode;
 
 use super::gradient::{self, Pattern};
 use super::shadow::{split_respecting_parens, tokenize_shadow};
 use super::tailwind::any_color;
-use crate::props::view::ViewProps;
+use crate::gpu::MaterialNode;
+use crate::props::view::ViewFields;
 use crate::render::edges::EdgesMaterial;
 
 /// More lines than that aren't drawn. The same as in `edges.wgsl`.
@@ -30,6 +30,7 @@ pub struct Ring {
 
 /// What `render/edges.rs` draws for a node that has it
 #[derive(Component, Debug, Clone, Default, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Edges {
     /// From the outside in
     pub rings: Vec<Ring>,
@@ -90,7 +91,7 @@ fn dots(color: Color) -> [Ring; 2] {
 }
 
 /// Give a node what its props say.
-pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewProps, old: Option<&Edges>) {
+pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewFields, old: Option<&Edges>) {
     let mut rings = props.edges.as_deref().map(parse).unwrap_or_default();
     if props.has_dotted_edge {
         rings.truncate(MOST - 2);
@@ -128,7 +129,7 @@ mod tests {
 
     #[test]
     fn patterns_can_be_anchored() {
-        let mut props = ViewProps::default();
+        let mut props = ViewFields::default();
         apply_classes(
             &mut props,
             "bg-white bg-anchored bg-[repeating-linear-gradient(red_0px,blue_4px)]",
@@ -172,7 +173,7 @@ mod tests {
     #[test]
     fn classes() {
         let edges = |class: &str| {
-            let mut props = ViewProps::default();
+            let mut props = ViewFields::default();
             apply_classes(&mut props, class);
             parse(&props.edges.unwrap_or_default())
         };
@@ -187,7 +188,7 @@ mod tests {
         }
         assert!(edges("edge-raised edge-none").is_empty());
         let dotted = |class: &str| {
-            let mut props = ViewProps::default();
+            let mut props = ViewFields::default();
             apply_classes(&mut props, class);
             props.has_dotted_edge
         };

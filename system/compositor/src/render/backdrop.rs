@@ -40,7 +40,7 @@ use super::detail::{Drawing, Raster};
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
 use super::keep::{Changed, Damage};
-use super::mirror::{self, Mirrors};
+use super::mirror::draw::{self as mirror, Mirrors};
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
 use super::turn::{self, TurnPipeline};

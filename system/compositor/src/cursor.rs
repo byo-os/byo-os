@@ -260,16 +260,16 @@ impl Shapes {
                     *color = (u32::from(*color) * 255 / alpha).min(255) as u8;
                 }
             }
-            let size = bevy::render::render_resource::Extent3d {
+            let size = wgpu_types::Extent3d {
                 width: picture.width,
                 height: picture.height,
                 ..default()
             };
             let image = Image::new(
                 size,
-                bevy::render::render_resource::TextureDimension::D2,
+                wgpu_types::TextureDimension::D2,
                 pixels,
-                bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+                wgpu_types::TextureFormat::Rgba8UnormSrgb,
                 bevy::asset::RenderAssetUsages::MAIN_WORLD,
             );
             let (x, y) = picture.hotspot;
@@ -494,16 +494,16 @@ mod tests {
         window.resolution.set_scale_factor_override(Some(0.75));
         assert_eq!(shrinking(&window), 1.0);
 
-        let extent = bevy::render::render_resource::Extent3d {
+        let extent = wgpu_types::Extent3d {
             width: 4,
             height: 2,
             ..default()
         };
         let image = Image::new(
             extent,
-            bevy::render::render_resource::TextureDimension::D2,
+            wgpu_types::TextureDimension::D2,
             [200, 100, 0, 255].repeat(8),
-            bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+            wgpu_types::TextureFormat::Rgba8UnormSrgb,
             bevy::asset::RenderAssetUsages::MAIN_WORLD,
         );
         let (new, hotspot) = resized(&image, (3, 1), 0.5).unwrap();

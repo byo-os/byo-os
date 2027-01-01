@@ -8,6 +8,7 @@ pub mod color;
 #[cfg(target_os = "macos")]
 mod mac;
 pub mod picture;
+#[cfg(feature = "gpu")]
 mod surface;
 
 use std::sync::{Arc, Mutex, PoisonError};
@@ -19,11 +20,12 @@ use byo::Prop;
 use crate::buffer::{self, BufferProps};
 use crate::render::skip::NeedsFrame;
 use crate::screens::{Screens, Source, arrange, fit_plane};
+#[cfg(feature = "gpu")]
 use crate::wake::Waker;
 use color::Space;
 
 /// How bright something can be on a screen that doesn't say it, as a multiple of white
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", feature = "gpu"))]
 const UNKNOWN: f32 = 4.0;
 
 /// What the display that a window is on can do
@@ -110,12 +112,16 @@ pub struct Lights {
 }
 
 impl Lights {
-    #[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
+    #[cfg_attr(
+        not(all(feature = "gpu", any(target_os = "linux", target_os = "macos"))),
+        allow(dead_code)
+    )]
     fn set(&self, window: Entity, ability: Ability) -> bool {
         let mut known = self.known.lock().unwrap_or_else(PoisonError::into_inner);
         known.insert(window, ability) != Some(ability)
     }
 
+    #[cfg_attr(not(feature = "gpu"), allow(dead_code))]
     fn refuse(&self, window: Entity) {
         let mut refused = self.refused.lock().unwrap_or_else(PoisonError::into_inner);
         refused.push(window);
@@ -172,8 +178,10 @@ pub fn build(app: &mut App) {
 }
 
 /// The surfaces, with the renderer, which tests don't have
+#[cfg(feature = "gpu")]
 pub struct SurfacePlugin;
 
+#[cfg(feature = "gpu")]
 impl Plugin for SurfacePlugin {
     fn build(&self, app: &mut App) {
         let lights = app.world_mut().get_resource_or_init::<Lights>().clone();
