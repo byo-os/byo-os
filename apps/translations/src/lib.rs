@@ -1402,8 +1402,8 @@ impl App {
                 }
             }
             ("term", "press") => {
-                let terms = self.terms().into_iter().map(|t| t.translation.clone());
-                let term = name.parse().ok().and_then(|n: usize| terms.skip(n).next());
+                let mut terms = self.terms().into_iter().map(|t| t.translation.clone());
+                let term = name.parse().ok().and_then(|n: usize| terms.nth(n));
                 match term {
                     Some(term) => self.insert(&term, seat),
                     None => return false,

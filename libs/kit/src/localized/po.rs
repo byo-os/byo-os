@@ -155,6 +155,10 @@ impl Po {
     pub fn len(&self) -> usize {
         self.texts.len()
     }
+
+    pub fn is_empty(&self) -> bool {
+        self.texts.is_empty()
+    }
 }
 
 #[cfg(test)]

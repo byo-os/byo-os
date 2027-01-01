@@ -171,7 +171,7 @@ fn stats(project: &Project) -> std::io::Result<bool> {
             done += document.used().filter(|e| e.is_done()).count();
             fuzzy += document.used().filter(|e| e.is_fuzzy).count();
         }
-        let part = if total == 0 { 100 } else { done * 100 / total };
+        let part = (done * 100).checked_div(total).unwrap_or(100);
         println!("{language:8} {part:3}%  {done} of {total}, {fuzzy} to look at");
     }
     Ok(true)

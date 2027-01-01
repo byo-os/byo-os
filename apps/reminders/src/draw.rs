@@ -653,7 +653,7 @@ fn entry(reminders: &Reminders) -> Vec<Part> {
     if !read.repeat.is_empty() {
         parts.push(words::rule(&read.repeat));
     }
-    parts.extend(match &*read.priority {
+    parts.extend(match read.priority {
         "low" => Some(tr!("Low priority").to_owned()),
         "medium" => Some(tr!("Medium priority").to_owned()),
         "high" => Some(tr!("High priority").to_owned()),

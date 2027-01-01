@@ -889,6 +889,8 @@ impl BracketStack {
     }
 }
 
+// BYO/OS: cargo shows warnings of copies.
+#[allow(deprecated)]
 const fn mask(t: BidiClass) -> u32 {
     1 << (t.to_icu4c_value() as u32)
 }

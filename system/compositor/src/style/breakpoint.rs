@@ -74,13 +74,14 @@ enum Direction {
 /// What the classes of a view say about it
 fn direction(props: &ViewProps) -> Option<Direction> {
     let classes = props.class.as_deref()?.split_whitespace();
-    let found = classes.filter_map(|class| match class {
+    // The last one counts.
+    let mut found = classes.rev().filter_map(|class| match class {
         "dir-ltr" => Some(Direction::Ltr),
         "dir-rtl" => Some(Direction::Rtl),
         "dir-auto" => Some(Direction::Auto),
         _ => None,
     });
-    found.last()
+    found.next()
 }
 
 fn reached(steps: &[(&str, f32)], width: f32) -> u8 {

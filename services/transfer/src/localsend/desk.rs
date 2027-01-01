@@ -325,7 +325,7 @@ impl<W: Work> Desk<W> {
                 tr!("Waiting for “{device}” to accept", device = &**who),
             ),
             Phase::Pin => ("waiting", tr!("“{device}” wants a PIN", device = &**who)),
-            Phase::Done if view.left_out > 0 => ("done", left_out(view.left_out as u64)),
+            Phase::Done if view.left_out > 0 => ("done", left_out(view.left_out)),
             Phase::Done => ("done", tr!("To “{device}”", device = &**who)),
             Phase::Refused => ("failed", tr!("“{device}” declined.", device = &**who)),
             Phase::Failed => ("failed", view.problem.clone()),

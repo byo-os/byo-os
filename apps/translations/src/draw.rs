@@ -194,7 +194,7 @@ pub fn all(app: &mut App, page: &mut Page) {
             drawn.text.update("text", text(app, doc), page);
         }
     }
-    let sheet = app.sheet.iter().map(|s| language_sheet(s));
+    let sheet = app.sheet.iter().map(language_sheet);
     drawn.sheet.update_top(sheet.collect(), page);
     app.drawn = drawn;
 }

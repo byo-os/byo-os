@@ -71,7 +71,7 @@ pub(super) fn allowed(app: &Pages, to: &str) -> Vec<Part> {
             let props = [
                 val(
                     "options",
-                    &options(&[("members", tr!("Members")), ("children", tr!("Children"))]),
+                    options(&[("members", tr!("Members")), ("children", tr!("Children"))]),
                 ),
                 val(
                     "value",

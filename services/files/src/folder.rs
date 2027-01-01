@@ -432,32 +432,28 @@ pub fn describe_kind(kind: &str) -> String {
     // Names of companies and so on are too long.
     let is_short = short.len() <= 10 && !short.is_empty();
     match (group, rest) {
-        _ if kind == FOLDER => return tr!("Folder").to_owned(),
-        _ if kind == types::UNKNOWN => return tr!("File").to_owned(),
-        ("text", "plain") => return tr!("Plain text").to_owned(),
-        ("application", "pdf") => return tr!("PDF document").to_owned(),
-        ("application", "x-executable" | "x-pie-executable") => {
-            return tr!("Executable file").to_owned();
-        }
-        ("application", "x-desktop") => return tr!("Application").to_owned(),
+        _ if kind == FOLDER => tr!("Folder").to_owned(),
+        _ if kind == types::UNKNOWN => tr!("File").to_owned(),
+        ("text", "plain") => tr!("Plain text").to_owned(),
+        ("application", "pdf") => tr!("PDF document").to_owned(),
+        ("application", "x-executable" | "x-pie-executable") => tr!("Executable file").to_owned(),
+        ("application", "x-desktop") => tr!("Application").to_owned(),
         ("application", r) if r.contains("wordprocessing") || r.ends_with("msword") => {
-            return tr!("Text document").to_owned();
+            tr!("Text document").to_owned()
         }
-        ("application", r) if r.contains("opendocument.text") => {
-            return tr!("Text document").to_owned();
-        }
+        ("application", r) if r.contains("opendocument.text") => tr!("Text document").to_owned(),
         ("application", r) if r.contains("spreadsheet") || r.contains("excel") => {
-            return tr!("Spreadsheet").to_owned();
+            tr!("Spreadsheet").to_owned()
         }
         ("application", r) if r.contains("presentation") || r.contains("powerpoint") => {
-            return tr!("Presentation").to_owned();
+            tr!("Presentation").to_owned()
         }
         ("application", r)
             if ["zip", "tar", "7z", "rar", "compress"]
                 .iter()
                 .any(|a| r.contains(a)) =>
         {
-            return trc!("file", "Archive").to_owned();
+            trc!("file", "Archive").to_owned()
         }
         // Translators: {format} is something like PNG or MP4
         ("image", _) if is_short => tr!("{format} image", format = short),
