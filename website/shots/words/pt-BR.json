@@ -1,0 +1,35 @@
+{
+ "notes": {
+  "Balões para Sábado.md": "# Balões para Sábado\n\nPara o jardim. A Mia traz o hélio.\n\n- Encomendar as letras\n- Achar a bomba de encher\n- Barbante, do fininho\n- Pedir uma escada ao Ben\n\nEles precisam de um dia para assentar, então encha na **sexta**, e não até o fim.\n\n> O balão metalizado encolhe no frio. Deixe dentro de casa à noite.\n",
+  "Pão.md": "# Pão\n\n500 g de farinha, 350 g de água, 10 g de sal e uma colher de fermento natural. Misture à noite, dobre duas vezes e asse a 250° no dia seguinte.\n",
+  "Coisas para Criar.md": "# Coisas para Criar\n\n1. Um Dock que é uma prateleira\n2. Um tema com as cores da cozinha\n3. Algo para a velha tela de tinta eletrônica: o tempo, o próximo trem, uma foto por dia\n",
+  "Livros.md": "# Livros\n\n- *Grande Sertão: Veredas*\n- *A Hora da Estrela*\n- *As Cidades Invisíveis*\n",
+  "Trabalho/Oficina.md": "# Oficina\n\nTraga um programa em qualquer linguagem que saiba imprimir. Vamos dar uma janela a ele juntos.\n",
+  "Trabalho/Perguntas.md": "# Perguntas\n\n- Como fica com 16 cores?\n- E por SSH?\n"
+ },
+ "documents": {
+  "Convite.md": "# Você está convidado\n\nSábado às 7, no jardim. Traga o seu.\n",
+  "Orçamento.csv": "Item,Custo\nBalões,24\nBarbante,3\nBomba,12\n",
+  "Carta.txt": "Querido Ben,\n\nobrigada pela escada.\n\nAna\n"
+ },
+ "events": {
+  "Design review": "Revisão de design",
+  "Room 2": "Sala 2",
+  "Lunch with Ben": "Almoço com o Ben",
+  "Harbor": "Porto",
+  "Dentist": "Dentista",
+  "Climbing": "Escalada",
+  "The Wall": "Paredão",
+  "Workshop": "Oficina",
+  "Library": "Biblioteca",
+  "Fill the balloons": "Encher os balões",
+  "Party in the garden": "Festa no jardim",
+  "Home": "Casa",
+  "Planning": "Planejamento",
+  "Call with Mia": "Ligar para a Mia",
+  "Train to Porto": "Ônibus para Paraty",
+  "Market": "Feira",
+  "Concert": "Show",
+  "Work": "Trabalho"
+ }
+}

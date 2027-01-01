@@ -1,14 +1,17 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-interface Props { name?: string; darkName?: string; src: ImageMetadata; dark?: ImageMetadata; alt: string; caption?: string; sizes?: string; eager?: boolean; class?: string; frame?: "phone" | "none" }
+interface Props { name?: string; darkName?: string; src: ImageMetadata; dark?: ImageMetadata; alt: string; caption?: string; sizes?: string; eager?: boolean; class?: string; frame?: "phone" | "none" | "exact" }
 const { name: shot, darkName, src, dark, alt, caption, sizes = "(min-width: 1300px) 1216px, 94vw", eager, class: name, frame } = Astro.props;
+// Pixel by pixel, as it was on the screen
+const isExact = frame === "exact";
 const widths = (i: ImageMetadata) => [...new Set([420, 780, 1216, 1700, 2432].filter((w) => w < i.width).concat(Math.min(i.width, 2432)))];
 const common = { sizes, quality: 88, loading: eager ? "eager" : "lazy", decoding: "async" } as const;
 ---
 <figure class:list={["pic", frame, name]}>
   <div class="in">
-    <Image data-shot={shot} src={src} alt={alt} widths={widths(src)} {...common} class={dark && "light"} fetchpriority={eager ? "high" : undefined} />
+    {isExact ? <img src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" /> :
+    <Image data-shot={shot} src={src} alt={alt} widths={widths(src)} {...common} class={dark && "light"} fetchpriority={eager ? "high" : undefined} />}
     {dark && <Image data-shot={darkName} src={dark} alt={alt} widths={widths(dark)} {...common} class="dark" loading="lazy" />}
   </div>
   {caption && <figcaption class="small">{caption}</figcaption>}
@@ -17,6 +20,7 @@ const common = { sizes, quality: 88, loading: eager ? "eager" : "lazy", decoding
   .pic .in { border-radius: 12px; overflow: hidden; }
   .pic.none .in { border-radius: 0; }
   .pic img { width: 100%; }
+  .pic.exact .in { border-radius: 0; overflow-x: auto; } .pic.exact img { width: auto; max-width: none; image-rendering: pixelated; }
   .pic.phone .in { border-radius: 11% / 5.2%; border: clamp(5px, .7vw, 9px) solid #0b0c0f; background: #0b0c0f; box-shadow: 0 0 0 1.5px #53585f, 0 30px 60px -24px rgb(0 0 0 / .5); }
   .pic.phone img { border-radius: 9% / 4.2%; }
   .pic figcaption { margin-top: 12px; }

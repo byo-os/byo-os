@@ -60,6 +60,13 @@ function prepare(file: string, text: string) {
   return { title: meta.title || title || file, text, description: meta.description || (plain.length > 180 ? plain.slice(0, 177) + "…" : plain) };
 }
 
+/** The icon and the short description of an app, for its page */
+async function about(file: string) {
+  const folder = file.match(/^apps\/([^/]+)\/HELP\.md$/)?.[1];
+  const said = folder && await readFile(join(root, `apps/${folder}/app.toml`), "utf8").catch(() => "");
+  return said ? { folder: folder!, comment: said.match(/^comment = "(.*)"$/m)?.[1] ?? "" } : undefined;
+}
+
 const library: Loader = {
   name: "library",
   async load({ store, renderMarkdown, watcher, logger }) {
@@ -68,7 +75,7 @@ const library: Loader = {
       const id = `${manual}/${page.path}`;
       store.set({
         id,
-        data: { manual, path: page.path, file: page.file, section: page.section, title: page.title || title, description },
+        data: { manual, path: page.path, file: page.file, section: page.section, title: page.title || title, description, app: await about(page.file) },
         body: text,
         rendered: await renderMarkdown(text),
       });
@@ -88,6 +95,7 @@ const library: Loader = {
   },
   schema: z.object({
     manual: z.string(), path: z.string(), file: z.string(), section: z.string(), title: z.string(), description: z.string(),
+    app: z.object({ folder: z.string(), comment: z.string() }).optional(),
   }),
 };
 

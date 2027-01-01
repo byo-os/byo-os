@@ -65,7 +65,13 @@ impl Playground {
     }
 
     fn update(&mut self, command: Command) {
-        let Command::Event { kind, seq, id, props } = command else {
+        let Command::Event {
+            kind,
+            seq,
+            id,
+            props,
+        } = command
+        else {
             return;
         };
         if let EventKind::Other(name) = &kind
@@ -79,22 +85,30 @@ impl Playground {
                 match prop {
                     Prop::Value { key, value } => said += &format!(" {key}={value:?}"),
                     Prop::Boolean { key } => said += &format!(" {key}"),
-                    Prop::Remove { .. } => {}
+                    // Events have neither.
+                    Prop::Remove { .. } | Prop::Refer { .. } => {}
                 }
             }
             self.count += 1;
             let count = self.count.to_string();
             self.say(vec![val("said", said), val("count", count)]);
         }
-        self.out.batch(|em| em.ack(kind.as_str(), seq, &[] as &[Prop]));
+        self.out
+            .batch(|em| em.ack(kind.as_str(), seq, &[] as &[Prop]));
     }
 }
 
 pub fn run(io: Io, _args: Vec<String>) -> i32 {
     let out = SharedOut::new(io.output);
     out.batch(|em| byo_write!(em, +view {PAD} class="hidden" events="run"));
-    let mut all = Playground { out, made: Vec::new(), count: 0 };
-    byo_kit::input::read_from(io.input, |commands| commands.into_iter().for_each(|c| all.update(c)));
+    let mut all = Playground {
+        out,
+        made: Vec::new(),
+        count: 0,
+    };
+    byo_kit::input::read_from(io.input, |commands| {
+        commands.into_iter().for_each(|c| all.update(c))
+    });
     0
 }
 
@@ -107,7 +121,13 @@ mod tests {
         let found = tops("+view a { +button b label=Hi } +view c").unwrap();
         let names: Vec<_> = found.iter().map(|(_, id)| id.as_str()).collect();
         assert_eq!(names, ["a", "c"]);
-        for wrong in ["#claim button", "+view a {", "+view _", "+view playground-pad", "!click 0 a"] {
+        for wrong in [
+            "#claim button",
+            "+view a {",
+            "+view _",
+            "+view playground-pad",
+            "!click 0 a",
+        ] {
             assert!(tops(wrong).is_err(), "{wrong}");
         }
     }

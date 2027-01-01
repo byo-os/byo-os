@@ -1,7 +1,8 @@
 """What is in the home folder of the demo: notes, files, dates and so on, all made up."""
-import os, shutil, time
+import json, os, shutil, time
 from datetime import date, timedelta
 from pathlib import Path
+from photos import ORDER
 
 NOTES = {
     "Balloons for Saturday.md": "# Balloons for Saturday\n\nFor the garden. Mia brings the helium.\n\n- Order the letters\n- Find the pump\n- String, the thin one\n- Ask Ben for a ladder\n\nThey need a day to settle, so fill them on **Friday**, and not all the way.\n\n> Foil shrinks in the cold. Keep them inside overnight.\n",
@@ -23,12 +24,18 @@ EVENTS = [(0, "10:00", 60, "Design review", "Room 2"), (0, "13:00", 60, "Lunch w
           (10, "15:00", 30, "Call with Mia", ""), (12, "08:15", 180, "Train to Porto", ""), (-3, "12:00", 60, "Market", ""), (-6, "19:30", 120, "Concert", "")]
 
 
-from photos import ORDER
+def words(language):
+    """The same in another language, from words/<language>.json. What isn't there is in English."""
+    path = Path(__file__).parent / "words" / f"{language}.json"
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
-def make(home: Path, photos: Path):
+def make(home: Path, photos: Path, language="en"):
+    other = words(language)
+    notes, documents = other.get("notes", NOTES), {**other.get("documents", DOCUMENTS), **{k: v for k, v in DOCUMENTS.items() if "/" in k}}
+    say = lambda text: other.get("events", {}).get(text, text)
     data = home / ".local/share"
-    for folder, files in ((data / "byo-os/notes", NOTES), (home / "Documents", DOCUMENTS)):
+    for folder, files in ((data / "byo-os/notes", notes), (home / "Documents", documents)):
         for i, (name, text) in enumerate(files.items()):
             path = folder / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -43,7 +50,7 @@ def make(home: Path, photos: Path):
     for name, label, color, every in (("home", "Home", "#34a853", 2), ("work", "Work", "#3478f6", 1)):
         folder = data / "calendars" / name
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "displayname").write_text(label)
+        (folder / "displayname").write_text(say(label))
         (folder / "color").write_text(color)
         for i, (day, at, long, title, place) in enumerate(EVENTS):
             if i % 2 != every % 2:
@@ -52,5 +59,5 @@ def make(home: Path, photos: Path):
             start = f"{when:%Y%m%d}T{at.replace(':', '')}00"
             (folder / f"demo-{i}.ics").write_text("\r\n".join([
                 "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:demo", "BEGIN:VEVENT", f"UID:demo-{i}", f"DTSTAMP:{start}Z", f"DTSTART:{start}", f"DURATION:PT{long}M",
-                f"SUMMARY:{title}", *([f"LOCATION:{place}"] if place else []), "END:VEVENT", "END:VCALENDAR", ""]))
+                f"SUMMARY:{say(title)}", *([f"LOCATION:{say(place)}"] if place else []), "END:VEVENT", "END:VCALENDAR", ""]))
     return home

@@ -3,22 +3,30 @@
     python3 photos.py <folder>            first, and only once: photos for the demo
     PHOTOS=<folder> python3 take.py       all pictures
     PHOTOS=<folder> python3 take.py modes themes     only these
+    PHOTOS=<folder> python3 take.py --language pt-BR desktop phone     with the interface and what is in it in another language
+
+Those of another language are in a folder of its name, and the website shows them in that language. Without any, it shows the English ones.
 
 They go to src/assets/shots. What is in them is made up, see home.py. Maps gets a real map from OpenFreeMap.
 """
+import re
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
 from desk import Desk, ROOT
 from home import make
 
 OUT = Path(os.environ.get("OUT", ROOT / "website/src/assets/shots"))
-LIGHT, DARK = {"appearance.color-scheme": "light"}, {"appearance.color-scheme": "dark"}
+LANGUAGE = sys.argv.pop(sys.argv.index("--language") + 1) if "--language" in sys.argv else "en"
+if LANGUAGE != "en":
+    sys.argv.remove("--language")
+    OUT /= LANGUAGE
+LIGHT, DARK = ({"appearance.color-scheme": look, **({"region.language": LANGUAGE} if LANGUAGE != "en" else {})} for look in ("light", "dark"))
 DEMOS = str(Path(__file__).parent / "demos.py")
 THEMES = [p.stem for p in sorted((ROOT / "assets/themes").glob("*.toml"))]
 
 
 def home():
-    return make(Path(tempfile.mkdtemp(prefix="home-", dir=os.environ.get("DESK_TMP"))), Path(os.environ["PHOTOS"]))
+    return make(Path(tempfile.mkdtemp(prefix="home-", dir=os.environ.get("DESK_TMP"))), Path(os.environ["PHOTOS"]), LANGUAGE)
 
 
 def save(desk, name, box=None, small=False, quality=None, **more):
@@ -135,6 +143,34 @@ def apps(only=None):
             time.sleep(1)
 
 
+def language():
+    """One picture for the part about languages: windows of several apps"""
+    with Desk(size=(1120, 700), home=home(), settings=LIGHT) as d:
+        d.launch("byo-agenda", 3)
+        d.place("org.byo.Agenda", 40, 50, 800, 520)
+        d.launch("byo-notes", 3)
+        d.place("org.byo.Notes", 420, 210, 660, 390)
+        save(d, "languages", quality=88)
+
+
+def icons_of_apps():
+    """Those next to the name of each app in the manual, out of our theme"""
+    import tomllib
+    target = ROOT / "website/src/assets/icons"
+    target.mkdir(exist_ok=True)
+    for path in sorted((ROOT / "apps").glob("*/app.toml")):
+        if not (path.parent / "HELP.md").exists():
+            continue
+        name = tomllib.loads(path.read_text())["icon"]
+        # As on the desktop: some have a more general one, until they get one of their own
+        general = re.search(rf'"{re.escape(name)}",\s*"([^"]+)"', (ROOT / "libs/kit/src/icons.rs").read_text())
+        icon = next((p for n in (name, general and general[1], "application-x-executable") if n for p in (ROOT / "assets/nudge/icons").rglob(f"256x256/*/{n}.png")), None)
+        if icon:
+            subprocess.run(["convert", icon, "-resize", "192x192", "-quality", "90", target / f"{path.parent.name}.webp"], check=True)
+        else:
+            print("no icon:", path.parent.name, name)
+
+
 def one(name, size, settings, flags="--software", box=None, wait=3.5, **more):
     with Desk(size=size, settings=settings, flags=flags, without=more.pop("without", ("launcher", "panel")), **more) as d:
         app = d.run("byo-attach", "python3", DEMOS, name)
@@ -163,5 +199,5 @@ def phone():
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or ["desktop", "modes", "themes", "apps", "counter", "card", "scripts", "icons", "layers", "phone"]:
-        name, _, only = name.partition(":")
+        name, _, only = name.replace("-", "_").partition(":") if ":" not in name else name.partition(":")
         globals()[name](*([only.split(",")] if only else []))

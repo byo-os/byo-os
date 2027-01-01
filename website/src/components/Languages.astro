@@ -1,33 +1,31 @@
 ---
-// What is shown depends on which pictures there are: those in i18n/ come from the work on translations.
 import Pic from "./Pic.astro";
 import { shots } from "../lib/shots";
+import Wipe from "./Wipe.astro";
 import { to } from "../lib/site";
-const more = [
-  ["desktop-ar", "Arabic, with everything mirrored that should be: windows, menus, sidebars, and the way back"],
-  ["settings-ja", "Japanese"], ["settings-de", "German"], ["desktop-he", "Hebrew"], ["settings-hi", "Hindi"], ["settings-ko", "Korean"], ["desktop-zh", "Simplified Chinese"],
-].filter(([id]) => shots[`i18n/${id}`]);
-const vertical = !!shots["i18n/mongolian"];
+// Each is the same desktop, made by shots/take.py with --language.
+const desks = [
+  ["ar", "العربية", "Arabic"], ["ja", "日本語", "Japanese"], ["pt-BR", "Português", "Brazilian Portuguese"], ["hi", "हिन्दी", "Hindi"], ["he", "עברית", "Hebrew"], ["ko", "한국어", "Korean"], ["de", "Deutsch", "German"], ["zh-Hans", "简体中文", "Simplified Chinese"],
+].filter(([id]) => shots[`${id}/languages`]).map(([id, name, english]) => ({ image: shots[`${id}/languages`], name, alt: `Calendar and Notes in ${english}` }));
 ---
 <section class="part" id="languages">
   <div class="wide">
-    <div class="head"><h2 class="title">In the direction you read</h2>
-      <p class="lead">Arabic in an English sentence, Hebrew with a number in it, Thai without spaces: text goes where it should, and the cursor follows. Korean, Japanese and Chinese have input methods of their own.</p></div>
-    <Pic name="scripts" alt="A window with the same sentence in many scripts, some from right to left" />
-    {more.length > 0 && <div class="langs">{more.map(([id, text]) => <Pic name={`i18n/${id}`} alt={text} caption={text} sizes="(min-width: 900px) 590px, 94vw" />)}</div>}
-    <div class:list={["next", vertical && "two"]}>
+    <div class="head"><h2 class="title">In your language, in its direction</h2>
+      <p class="lead">The interface comes in 25 languages and variants besides English. In Arabic, Hebrew and Persian, all of it runs from right to left: windows, menus, sidebars, and the way back.</p></div>
+    {desks.length > 1 && <div translate="no"><Wipe shots={desks} label="Language" width={1120} height={700} /></div>}
+    <div class="two">
+      <Pic name="scripts" alt="A window with the same sentence in many scripts, some from right to left" sizes="(min-width: 900px) 590px, 94vw" />
       <div>
+        <h3 class="sub">Any script, in one line</h3>
+        <p class="lead">Arabic in an English sentence, Hebrew with a number in it, Thai without spaces: text goes where it should, and the cursor follows. Korean, Japanese and Chinese have input methods of their own.</p>
         <h3 class="sub">What comes next</h3>
-        <p class="lead">The interface of 0.1 is in English. Translations into 26 languages and variants are being made in the open right now, as are layouts that run from right to left.</p>
-        <p class="lead">There is also an experiment: a whole interface that is laid out from top to bottom, for <strong>Mongolian in its own script</strong>.</p>
+        <p class="lead">An experiment: a whole interface that is laid out from top to bottom, for <strong>Mongolian in its own script</strong>.</p>
         <p class="links"><a href={to("/docs/languages/")}>Languages and input</a></p>
       </div>
-      {vertical && <Pic name="i18n/mongolian" alt="An interface in Mongolian script, in which lines go from top to bottom and columns from left to right" sizes="(min-width: 900px) 590px, 94vw" />}
     </div>
   </div>
 </section>
 <style>
-  .langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
-  .next { margin-top: clamp(40px, 5vw, 72px); } .next > div { display: grid; gap: 16px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 68px); align-items: center; }
-  @media (max-width: 860px) { .langs, .two { grid-template-columns: 1fr; } }
+  .two { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 68px); align-items: center; } .two > div { display: grid; gap: 16px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 </style>

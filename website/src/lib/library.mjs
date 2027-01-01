@@ -13,14 +13,14 @@ export const manuals = {
   docs: {
     title: "User Guide",
     sections: [
-      { title: "Start", pages: [own("docs", ""), own("docs", "try"), own("docs", "install"), own("docs", "add-to-your-system"), app("installer"), topic("welcome")] },
+      { title: "Start", pages: [own("docs", ""), own("docs", "try"), own("docs", "install"), own("docs", "add-to-your-system"), app("installer"), topic("welcome"), own("docs", "apps")] },
       { title: "Everyday", pages: ["windows", "keyboard", "search", "looks", "sharing", "widgets", "phone", "privacy"].map(topic) },
       { title: "Your system", pages: [own("docs", "themes-and-icons"), own("docs", "existing-apps"), own("docs", "displays"), own("docs", "languages"), app("preferences"), app("task-manager"), app("device-info"), app("disk-usage"), app("disk-utility"), app("backup"), app("rules"), app("config-editor"), app("licenses"), app("feedback")] },
       { title: "Your devices", pages: ["devices", "remote-desktop", "remote-apps", "trackpad"].map(app) },
       { title: "Internet and people", pages: ["browser", "mail", "chat", "contacts", "agenda", "reminders", "maps", "forecast", "stocks", "torrents"].map(app) },
       { title: "Files and writing", pages: ["explorer", "notes", "editor", "viewer", "keyring", "clipboard-history", "lexicon", "translate", "character-map", "calculator"].map(app) },
       { title: "Pictures and sound", pages: ["photos", "camera", "paint", "player", "video-editor", "audio-recorder", "mixer", "podcasts", "reader", "screenshot", "color-meter"].map(app) },
-      { title: "For developers", pages: ["terminal", "agents", "containers", "machines", "font-book", "icon-browser"].map(app) },
+      { title: "For developers", pages: ["terminal", "agents", "containers", "machines", "font-book", "icon-browser", "translations"].map(app) },
       { title: "Games", pages: ["solitaire", "minefield"].map(app) },
     ],
   },

@@ -29,4 +29,10 @@ Settings > General > Language and Region decides how times, dates, temperatures 
 
 ## The language of the interface
 
-The interface of version 0.1 is in English. Translations, layouts that run from right to left, and an experimental vertical layout for Mongolian are being developed and aren’t in this version yet.
+Open Settings > General > Language and Region, and choose yours. There are 25 besides American English:
+
+Arabic, Chinese (Simplified and Traditional), Dutch, English (United Kingdom), French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Spain and Latin America), Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+
+In Arabic, Hebrew and Persian, everything runs from right to left: windows, menus, sidebars, and the way back.
+
+Something sounds wrong? [Translations](/docs/apps/translations/) opens and changes the files that these texts are in, and [the repository](https://github.com/byo-os/byo-os/tree/main/assets/locale) is happy about better ones.
