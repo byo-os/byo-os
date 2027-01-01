@@ -196,6 +196,15 @@ impl App {
                 self.page(|page| page.remove("alert", "ask"));
             }
             (_, "press" | "activate") => self.press(id),
+            ("font", "change") => {
+                let (family, size) = (get(props, "family"), get(props, "size"));
+                for (name, value) in [("font", family), ("font-size", size)] {
+                    let value = value.unwrap_or_default();
+                    self.values.insert(name.to_owned(), value.to_owned());
+                }
+                let all = [family, size].map(Option::unwrap_or_default);
+                self.last = format!("{id}: {}", all.join(" "));
+            }
             (_, "change" | "select") => {
                 let names = ["value", "checked", "selected"];
                 let Some(value) = names.into_iter().find_map(|name| get(props, name)) else {

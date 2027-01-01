@@ -191,7 +191,7 @@ fn stage(app: &App) -> Part {
                 match place {
                     Place::Controls => controls(&values, page),
                     Place::Buttons => buttons(page),
-                    Place::Fields => fields(page),
+                    Place::Fields => fields(&values, page),
                     Place::Dialogs => dialogs(page),
                     Place::Lists => {}
                 }
@@ -342,9 +342,9 @@ fn buttons(page: &mut Page) {
     // As in a calculator
     form::card("stretched", "As large as their place", page, |page| {
         form::plain_row("stretched-row", page, |page| {
-            let class = "w-full h-20 flex-row gap-3 p-3";
+            let class = "w-full flex-row flex-wrap gap-3 p-3";
             page.view("stretched-in", class, |page| {
-                let fills = val("class", "flex-1 h-full");
+                let fills = val("class", "flex-1 basis-28 h-14");
                 put(
                     "button-tall",
                     "Ordinary",
@@ -362,7 +362,7 @@ fn buttons(page: &mut Page) {
     });
 }
 
-fn fields(page: &mut Page) {
+fn fields(values: &Values, page: &mut Page) {
     form::card("fields", "Fields", page, |page| {
         for (name, label, more) in [
             ("plain", "Text", vec![val("value", "Some text")]),
@@ -385,6 +385,22 @@ fn fields(page: &mut Page) {
             let text = val("value", "One line\nAnd another one");
             let props = [flag("multiline"), text, val("class", "w-full h-24")];
             page.put("text-field", "field-long", &props);
+        });
+    });
+    form::card("panels", "With a panel", page, |page| {
+        form::row("about-color", "Color", "", page, |page| {
+            let color = value(values, "color", "#336699");
+            page.put("color-well", "color", &[val("label", "Color"), color]);
+        });
+        form::row("about-font", "Font", "", page, |page| {
+            let of = |key: &str, other: &str| values.get(key).map_or(other, |v| v).to_owned();
+            let (family, size) = (of("font", "serif"), of("font-size", "14"));
+            let props = [
+                val("label", "Font"),
+                val("family", family),
+                val("size", size),
+            ];
+            page.put("font-well", "font", &props);
         });
     });
 }
