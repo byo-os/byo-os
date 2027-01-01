@@ -73,7 +73,7 @@ msgstr "Не турбувати"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "Завжди показувати клавіатуру"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "Вийти із системи"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "Установити {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "Усі файли й параметри цього сеансу буде втрачено."
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "Швидкі параметри"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "Активності наживо"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

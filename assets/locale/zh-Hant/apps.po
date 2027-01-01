@@ -600,22 +600,22 @@ msgstr "圖示;符號;圖像;佈景主題;主題;名稱;設計;icon"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "安裝系統"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "系統安裝程式"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "將此系統安裝到磁碟上"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "安裝;安裝程式;系統安裝;設定;磁碟;硬碟;開機碟;灌系統;install;setup;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "自訂你的系統"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "設定;偏好設定;帳號;家人;人員;群組;同步;佈景主題;主題;深色;淺色;強調色;對比;動態效果;鍵盤;快速鍵;背景圖片;桌布;dock;指標;滑鼠;網路;藍牙;聲音;電池;截圖"
+msgstr "設定;偏好設定;帳號;家人;人員;群組;同步;佈景主題;主題;深色;淺色;強調色;對比;動態效果;鍵盤;快速鍵;背景圖片;桌布;dock;指標;滑鼠;網路;藍牙;聲音;電池;截圖;螢幕保護程式;睡眠"
 
 #. The name of an app
 #: apps/reader/app.toml

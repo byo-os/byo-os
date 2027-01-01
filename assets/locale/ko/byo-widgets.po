@@ -8,24 +8,24 @@ msgstr ""
 
 #: services/widgets/src/board.rs
 msgid "Change Size"
-msgstr ""
+msgstr "크기 변경"
 
 #: services/widgets/src/board.rs
 msgid "Add Widgets"
-msgstr ""
+msgstr "위젯 추가"
 
 #: services/widgets/src/board.rs
 #: services/widgets/src/lib.rs
 msgid "Edit Widgets"
-msgstr ""
+msgstr "위젯 편집"
 
 #: services/widgets/src/board.rs
 msgid "Add Widget"
-msgstr ""
+msgstr "위젯 추가"
 
 #: services/widgets/src/board.rs
 msgid "Add {name}"
-msgstr ""
+msgstr "{name} 추가"
 
 #: services/widgets/src/lib.rs
 msgid "Not Available"
@@ -33,15 +33,15 @@ msgstr "사용할 수 없음"
 
 #: services/widgets/src/lib.rs
 msgid "No Data"
-msgstr ""
+msgstr "데이터 없음"
 
 #: services/widgets/src/lib.rs
 msgid "Edit “{name}”…"
-msgstr ""
+msgstr "‘{name}’ 편집…"
 
 #: services/widgets/src/lib.rs
 msgid "Remove Widget"
-msgstr ""
+msgstr "위젯 제거"
 
 #: services/widgets/src/ui.rs
 msgid "{minutes} min"
@@ -57,7 +57,7 @@ msgstr "{hours}시간 {minutes}분"
 
 #: services/widgets/src/ui.rs
 msgid "1 day {hours} h"
-msgstr ""
+msgstr "1일 {hours}시간"
 
 #: services/widgets/src/ui.rs
 msgid "{count} day"

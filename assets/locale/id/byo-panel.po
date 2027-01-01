@@ -73,7 +73,7 @@ msgstr "Jangan Ganggu"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "Selalu Tampilkan Papan Ketik"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "Keluar dari Akun"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "Instal {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "Semua file dan pengaturan sesi ini akan hilang."
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "Pengaturan cepat"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "Aktivitas Langsung"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

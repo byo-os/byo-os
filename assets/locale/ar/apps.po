@@ -600,22 +600,22 @@ msgstr "أيقونات;أيقونة;رموز;رسوم;سمة;أسماء;تصمي
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "تثبيت النظام"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "مُثبِّت النظام"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "تثبيت هذا النظام على قرص"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "تثبيت;تنصيب;إعداد;قرص;مباشر;لينكس;install;setup;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "تخصيص نظامك"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "تفضيلات;إعدادات;ضبط;حساب;عائلة;أشخاص;مجموعات;مزامنة;سمة;داكن;ليلي;فاتح;تمييز;تباين;حركة;لوحة المفاتيح;اختصارات;خلفية;شريط الأيقونات;مؤشر;شبكة;واي فاي;بلوتوث;صوت;بطارية;لقطات الشاشة"
+msgstr "تفضيلات;إعدادات;حساب;عائلة;أشخاص;مجموعات;مزامنة;سمة;داكن;فاتح;لون التمييز;تباين;حركة;لوحة المفاتيح;اختصارات;خلفية الشاشة;شريط الأيقونات;مؤشر;شبكة;بلوتوث;bluetooth;صوت;بطارية;لقطات الشاشة;شاشة التوقف;إسبات"
 
 #. The name of an app
 #: apps/reader/app.toml

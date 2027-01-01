@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "Không phát gì"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,7 +17,7 @@ msgstr "Không có tác vụ"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
+msgstr[0] "{count} tác vụ"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -25,11 +25,11 @@ msgstr "Không thành công"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "Chưa sao chép gì"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "Ứng dụng {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -49,27 +49,27 @@ msgstr "Ghi"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "Đang ghi…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "Chưa thiết lập sao lưu"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "Đang sao lưu…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "Sao lưu không thành công"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "Bản sao lưu đã cũ"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "Đã sao lưu"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -77,7 +77,7 @@ msgstr "Sao lưu ngay"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "Chọn nguồn hình nền trong Cài đặt"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -89,7 +89,7 @@ msgstr "Cả ngày"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "Không có sự kiện sắp tới"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -101,11 +101,11 @@ msgstr "Quá hạn"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "Đã xong tất cả"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "Tuần bắt đầu vào"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -121,144 +121,144 @@ msgstr "Thứ Bảy"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "Anchorage"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "Los Angeles"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "Denver"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "Thành phố Mexico"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "Chicago"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "New York"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "São Paulo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "Buenos Aires"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "Reykjavík"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "Đà Nẵng"
+msgstr "Lisbon"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "London"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "Lagos"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "Paris"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "Berlin"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "Kyiv"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "Cairo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "Nairobi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "Istanbul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "Dubai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "Delhi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "Dhaka"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "Bangkok"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "Thượng Hải"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "Singapore"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "Seoul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "Sydney"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "Ngày ấy"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "Năm mới"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
+msgstr[0] "Còn {count} ngày"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "là hôm nay"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, other {ngày kể từ}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, other {ngày nữa đến}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "Giờ địa phương"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -266,11 +266,11 @@ msgstr "Hiển thị giây"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "Thành phố {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "Chẳng hạn 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -294,7 +294,7 @@ msgstr "Thành phố"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "Mặt đồng hồ"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -314,7 +314,7 @@ msgstr "Micrô"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "Không có đầu ra âm thanh"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -326,7 +326,7 @@ msgstr "Độ sáng"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "Chưa kết nối"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -334,11 +334,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "Thư mục không tồn tại"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name} trống"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -366,19 +366,19 @@ msgstr "Đang dùng pin"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "Máy tính này không có pin"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "Không tìm thấy pin"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "Thêm tài khoản trong Mail"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, other {Email chưa đọc}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -386,15 +386,15 @@ msgstr "Hộp thư đến"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "Hộp thư đến · {count, number} chưa đọc"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "Không có thư"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, other {Tin nhắn chưa đọc}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -403,15 +403,15 @@ msgstr "Không có tin nhắn"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
+msgstr[0] "Sau {count} ngày nữa"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "Sắp tới không có sinh nhật"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · tròn {age} tuổi"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -419,7 +419,7 @@ msgstr "Sinh nhật"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "Tròn {age} tuổi"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -431,11 +431,11 @@ msgstr "{size}/giây"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "Không tìm thấy đĩa"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "còn trống trên {name}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -443,15 +443,15 @@ msgstr "Còn trống {size}"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "Hôm nay mặt trời không lặn"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "Hôm nay mặt trời không mọc"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "Chẳng ai biết khi nào mặt trời lặn ở đây"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -459,7 +459,7 @@ msgstr "Mặt trời mọc"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "Mặt trời đã lặn lúc"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -467,19 +467,19 @@ msgstr "Mặt trời lặn"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "Mở Thời tiết để bật dự báo"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "Không có thông tin thời tiết"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "Thêm một địa điểm trong Thời tiết"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "Giống trên thanh menu"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

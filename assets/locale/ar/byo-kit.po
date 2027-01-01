@@ -20,7 +20,7 @@ msgstr "الأصوات"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "النماذج"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -593,22 +593,22 @@ msgstr "غيّر برنامج آخر هذا في هذه الأثناء، لذا 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "صغير جدًا"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "صغير"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "كبير"
 
 #~ msgid "Speech Models"
 #~ msgstr "نماذج الكلام"

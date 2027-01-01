@@ -8,24 +8,24 @@ msgstr ""
 
 #: services/widgets/src/board.rs
 msgid "Change Size"
-msgstr ""
+msgstr "Змінити розмір"
 
 #: services/widgets/src/board.rs
 msgid "Add Widgets"
-msgstr ""
+msgstr "Додати віджети"
 
 #: services/widgets/src/board.rs
 #: services/widgets/src/lib.rs
 msgid "Edit Widgets"
-msgstr ""
+msgstr "Редагувати віджети"
 
 #: services/widgets/src/board.rs
 msgid "Add Widget"
-msgstr ""
+msgstr "Додати віджет"
 
 #: services/widgets/src/board.rs
 msgid "Add {name}"
-msgstr ""
+msgstr "Додати «{name}»"
 
 #: services/widgets/src/lib.rs
 msgid "Not Available"
@@ -33,15 +33,15 @@ msgstr "Недоступно"
 
 #: services/widgets/src/lib.rs
 msgid "No Data"
-msgstr ""
+msgstr "Немає даних"
 
 #: services/widgets/src/lib.rs
 msgid "Edit “{name}”…"
-msgstr ""
+msgstr "Редагувати «{name}»…"
 
 #: services/widgets/src/lib.rs
 msgid "Remove Widget"
-msgstr ""
+msgstr "Прибрати віджет"
 
 #: services/widgets/src/ui.rs
 msgid "{minutes} min"
@@ -57,7 +57,7 @@ msgstr "{hours} год {minutes} хв"
 
 #: services/widgets/src/ui.rs
 msgid "1 day {hours} h"
-msgstr ""
+msgstr "1 дн. {hours} год"
 
 #: services/widgets/src/ui.rs
 msgid "{count} day"

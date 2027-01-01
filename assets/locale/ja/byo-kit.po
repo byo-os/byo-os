@@ -20,7 +20,7 @@ msgstr "声"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "モデル"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -533,22 +533,22 @@ msgstr "その後ほかのプログラムによって変更されたため、取
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "極小"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "大"
 
 #~ msgid "Speech Models"
 #~ msgstr "音声認識モデル"

@@ -600,22 +600,22 @@ msgstr "צלמיות;אייקונים;סמלים;ערכת נושא;שמות;עי
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "התקנת המערכת"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "מתקין המערכת"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "התקנת המערכת הזו בדיסק"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "התקנה;להתקין;הגדרה;דיסק;כונן;מערכת;live;לינוקס;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "התאמת המערכת להעדפות שלכם"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "העדפות;חשבון;משפחה;אנשים;קבוצות;סנכרון;ערכת נושא;כהה;בהיר;הדגשה;ניגודיות;תנועה;מקלדת;קיצורי מקשים;תמונת רקע;dock;מצביע;רשת;bluetooth;צליל;סוללה;צילומי מסך"
+msgstr "העדפות;הגדרות;חשבון;משפחה;אנשים;קבוצות;סנכרון;ערכת נושא;כהה;בהיר;הדגשה;ניגודיות;תנועה;מקלדת;קיצורים;קיצורי מקשים;תמונת רקע;טפט;dock;מצביע;עכבר;רשת;bluetooth;בלוטות׳;צליל;שמע;סוללה;צילומי מסך;שומר מסך;שינה"
 
 #. The name of an app
 #: apps/reader/app.toml

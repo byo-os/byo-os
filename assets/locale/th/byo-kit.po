@@ -20,7 +20,7 @@ msgstr "เสียงพูด"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "โมเดล"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -533,22 +533,22 @@ msgstr "โปรแกรมอื่นได้เปลี่ยนราย
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "จิ๋ว"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "เล็ก"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "กลาง"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "ใหญ่"
 
 #~ msgid "Speech Models"
 #~ msgstr "โมเดลเสียงพูด"

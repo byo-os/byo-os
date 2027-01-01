@@ -438,19 +438,19 @@ msgstr "Rojo"
 
 #: apps/preferences/src/desktop.rs
 msgid "Graphite"
-msgstr ""
+msgstr "Grafito"
 
 #: apps/preferences/src/desktop.rs
 msgid "Silver"
-msgstr ""
+msgstr "Plata"
 
 #: apps/preferences/src/desktop.rs
 msgid "Teal"
-msgstr ""
+msgstr "Verde azulado"
 
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
-msgstr ""
+msgstr "Azul marino"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -459,7 +459,7 @@ msgstr "Morado"
 
 #: apps/preferences/src/desktop.rs
 msgid "Plum"
-msgstr ""
+msgstr "Ciruela"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -474,29 +474,27 @@ msgstr "Amarillo"
 
 #: apps/preferences/src/desktop.rs
 msgid "Brown"
-msgstr ""
+msgstr "Café"
 
 #: apps/preferences/src/desktop.rs
 msgid "On This Computer"
-msgstr ""
+msgstr "En esta computadora"
 
 #: apps/preferences/src/desktop.rs
 msgid "Changes with Dark Mode"
-msgstr ""
+msgstr "Cambia con el modo oscuro"
 
 #: apps/preferences/src/desktop.rs
 msgid "Drawn for your display"
-msgstr ""
+msgstr "Dibujado para tu pantalla"
 
 #: apps/preferences/src/desktop.rs
-#, fuzzy
-#| msgid "Your Own Image"
 msgid "Your image"
-msgstr "Tu propia imagen"
+msgstr "Tu imagen"
 
 #: apps/preferences/src/desktop.rs
 msgid "Choose File…"
-msgstr ""
+msgstr "Elegir archivo…"
 
 #: apps/preferences/src/desktop.rs
 msgid "Use Default"
@@ -531,7 +529,7 @@ msgstr "Fondo de pantalla"
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/saver.rs
 msgid "Matches {theme}"
-msgstr ""
+msgstr "Combina con {theme}"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/pages.rs
@@ -587,15 +585,15 @@ msgstr "Más idiomas"
 
 #: apps/preferences/src/display.rs
 msgid "{scale} (Recommended)"
-msgstr ""
+msgstr "{scale} (recomendado)"
 
 #: apps/preferences/src/display.rs
 msgid "{scale} ({own} recommended)"
-msgstr ""
+msgstr "{scale} ({own} recomendado)"
 
 #: apps/preferences/src/display.rs
 msgid "Looks like {width} × {height}"
-msgstr ""
+msgstr "Equivale a {width} × {height}"
 
 #: apps/preferences/src/display.rs
 msgid "More space"
@@ -641,7 +639,7 @@ msgstr "Uniforme"
 
 #: apps/preferences/src/display.rs
 msgid "Graphics Processor"
-msgstr ""
+msgstr "Procesador gráfico"
 
 #: apps/preferences/src/display.rs
 msgid "Software"
@@ -649,37 +647,37 @@ msgstr "Software"
 
 #: apps/preferences/src/display.rs
 msgid "Software, without Transparency"
-msgstr ""
+msgstr "Software, sin transparencia"
 
 #: apps/preferences/src/display.rs
 msgid "Software, without Compositing"
-msgstr ""
+msgstr "Software, sin composición"
 
 #: apps/preferences/src/display.rs
 msgid "Software, Simplified"
-msgstr ""
+msgstr "Software, simplificado"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
-msgstr ""
+msgstr "Millones"
 
 #: apps/preferences/src/display.rs
 msgid "Thousands"
-msgstr ""
+msgstr "Miles"
 
 #: apps/preferences/src/display.rs
 msgid "16 Grays"
-msgstr ""
+msgstr "16 grises"
 
 #: apps/preferences/src/display.rs
 msgid "4 Grays"
-msgstr ""
+msgstr "4 grises"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Black and White"
-msgstr ""
+msgstr "Blanco y negro"
 
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -689,25 +687,25 @@ msgstr "Normal"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
 msgid "Rendering"
-msgstr ""
+msgstr "Renderizado"
 
 #: apps/preferences/src/display.rs
 msgid "Show everything with fewer colors"
-msgstr ""
+msgstr "Muestra todo con menos colores"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 msgid "Limit colors"
-msgstr ""
+msgstr "Limitar colores"
 
 #: apps/preferences/src/display.rs
 msgid "Draw fewer, larger pixels, as on old displays"
-msgstr ""
+msgstr "Dibuja menos píxeles y más grandes, como en las pantallas antiguas"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 msgid "Pixel size"
-msgstr ""
+msgstr "Tamaño de los píxeles"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
@@ -924,7 +922,7 @@ msgstr "Mostrar menos"
 
 #: apps/preferences/src/gallery.rs
 msgid "Show All {count, number}"
-msgstr ""
+msgstr "Mostrar los {count, number}"
 
 #: apps/preferences/src/hardware.rs
 msgid "Incorrect password"
@@ -1257,19 +1255,19 @@ msgstr "Barra de título en movimiento"
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Moving windows"
-msgstr ""
+msgstr "Al mover ventanas"
 
 #: apps/preferences/src/looks.rs
 msgid "Show content"
-msgstr ""
+msgstr "Mostrar contenido"
 
 #: apps/preferences/src/looks.rs
 msgid "Show outline"
-msgstr ""
+msgstr "Mostrar contorno"
 
 #: apps/preferences/src/looks.rs
 msgid "Show frame"
-msgstr ""
+msgstr "Mostrar marco"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1319,12 +1317,12 @@ msgstr "Íconos de apps y archivos"
 
 #: apps/preferences/src/looks.rs
 msgid "Such as Calendar with the day on it"
-msgstr ""
+msgstr "Como Calendario con el día en el ícono"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Live app icons"
-msgstr ""
+msgstr "Íconos de apps dinámicos"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/matching.rs
@@ -1362,11 +1360,11 @@ msgstr "Sombreado de los íconos de las apps"
 
 #: apps/preferences/src/looks.rs
 msgid "Sharper on LCDs"
-msgstr ""
+msgstr "Más nítido en pantallas LCD"
 
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
-msgstr ""
+msgstr "Solo texto grande"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1381,11 +1379,11 @@ msgstr "Tamaño del texto"
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Smooth text"
-msgstr ""
+msgstr "Suavizar texto"
 
 #: apps/preferences/src/looks.rs
 msgid "From {value} pixels"
-msgstr ""
+msgstr "A partir de {value} píxeles"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -2098,22 +2096,22 @@ msgstr "fondo de pantalla archivos"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/wallpapers.rs
 msgid "Online Wallpapers"
-msgstr ""
+msgstr "Fondos de pantalla en línea"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "photos paintings commons museum browse download background"
-msgstr ""
+msgstr "fotos pinturas cuadros commons museo explorar descargar fondo"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver"
-msgstr ""
+msgstr "Protector de pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screensaver idle animation pipes flying"
-msgstr ""
+msgstr "protector de pantalla salvapantallas inactividad animación tuberías volar screensaver"
 
 #: apps/preferences/src/pages.rs
 msgid "Dock and Menu Bar"
@@ -2368,7 +2366,7 @@ msgstr "Bloquear pantalla"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
-msgstr ""
+msgstr "bloquear desbloquear contraseñas pin patrón huella digital llave de seguridad yubikey cara reconocimiento facial privacidad"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2432,7 +2430,7 @@ msgstr "íconos fichas color blanco negro"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "widgets dynamic calendar day weather clock changing"
-msgstr ""
+msgstr "widgets dinámico calendario día clima tiempo reloj cambiar"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2462,7 +2460,7 @@ msgstr "abrir cerrar minimizar efectos zoom desvanecer cristal contornos barra d
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "move resize drag outline content live wireframe"
-msgstr ""
+msgstr "mover redimensionar cambiar tamaño arrastrar contorno contenido en vivo marco"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2477,7 +2475,7 @@ msgstr "fuente letra más grande más pequeño escala zoom"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
-msgstr ""
+msgstr "fuente tipo de letra antialiasing suavizado píxeles nítido borroso cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2532,12 +2530,12 @@ msgstr "cuando todo está oscuro fondo imagen foto"
 
 #: apps/preferences/src/pages.rs
 msgid "Solid color as wallpaper"
-msgstr ""
+msgstr "Color sólido como fondo de pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "plain background"
-msgstr ""
+msgstr "fondo liso"
 
 #: apps/preferences/src/pages.rs
 msgid "Wallpaper scaling"
@@ -2769,22 +2767,22 @@ msgstr "notificaciones silencio silencioso concentración"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/programs.rs
 msgid "Refresh apps in the background"
-msgstr ""
+msgstr "Actualizar apps en segundo plano"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "background refresh update fetch news battery data closed"
-msgstr ""
+msgstr "segundo plano actualizar actualización obtener noticias batería datos cerrada"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/programs.rs
 msgid "Show badges on app icons"
-msgstr ""
+msgstr "Mostrar globos en los íconos de las apps"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "badge count number unread dock taskbar red dot"
-msgstr ""
+msgstr "globo insignia contador número sin leer dock barra de tareas punto rojo"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2839,15 +2837,13 @@ msgid "show touch virtual phone tablet"
 msgstr "mostrar táctil virtual celular teléfono tableta"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "On-screen keyboard layout"
 msgid "Add on-screen keyboard"
-msgstr "Distribución del teclado en pantalla"
+msgstr "Agregar teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
-msgstr ""
+msgstr "distribución idioma qwerty azerty qwertz dvorak japonés chino coreano español"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen key size"
@@ -2890,110 +2886,110 @@ msgstr "letras emergentes teclas teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen keyboard position"
-msgstr ""
+msgstr "Posición del teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "one hand left right split floating landscape"
-msgstr ""
+msgstr "una mano izquierda derecha dividido flotante horizontal"
 
 #: apps/preferences/src/pages.rs
 msgid "Suggestions while typing"
-msgstr ""
+msgstr "Sugerencias al escribir"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "words predictive completions on-screen keyboard"
-msgstr ""
+msgstr "palabras predictivo texto completar teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Auto-correction"
-msgstr ""
+msgstr "Corrección automática"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "autocorrect typos mistakes on-screen keyboard"
-msgstr ""
+msgstr "autocorrección autocorrector errores de tipeo errores teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Slide to type"
-msgstr ""
+msgstr "Deslizar para escribir"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "swipe glide gesture on-screen keyboard"
-msgstr ""
+msgstr "deslizar trazar gesto teclado en pantalla swipe"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggest phrases"
-msgstr ""
+msgstr "Sugerir frases"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
-msgstr ""
+msgstr "predecir frases palabras ia modelo de lenguaje teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
-msgstr ""
+msgstr "Puntuación inteligente"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "quotes dashes on-screen keyboard"
-msgstr ""
+msgstr "comillas guiones rayas teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Number row"
-msgstr ""
+msgstr "Fila de números"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "digits on-screen keyboard"
-msgstr ""
+msgstr "dígitos cifras teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen modifier keys"
-msgstr ""
+msgstr "Teclas modificadoras en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "control option command escape tab terminal code"
-msgstr ""
+msgstr "control opción comando escape tabulador terminal código"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
-msgstr ""
+msgstr "Clics de las teclas"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
-msgstr ""
+msgstr "sonido del teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgid "Vibration of the on-screen keyboard"
-msgstr ""
+msgstr "Vibración del teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "haptics haptic feedback touch"
-msgstr ""
+msgstr "háptica respuesta táctil vibrar"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
 msgid "Stickers"
-msgstr ""
+msgstr "Stickers"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "on-screen keyboard pictures"
-msgstr ""
+msgstr "calcomanías pegatinas imágenes teclado en pantalla"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
@@ -3402,27 +3398,27 @@ msgstr "Resolución"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen size pixels refresh rate hz mode"
-msgstr ""
+msgstr "pantalla monitor tamaño píxeles frecuencia de refresco hz modo"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen color depth bits 16 256 palette"
-msgstr ""
+msgstr "pantalla monitor profundidad de color bits 16 256 paleta"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
-msgstr ""
+msgstr "gpu procesador gráfico tarjeta gráfica software aceleración hardware composición directo simple lento rápido"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr ""
+msgstr "pantalla monitor profundidad de color 16 256 miles millones escala de grises blanco negro monocromo paleta retro"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen large pixels double triple retro low resolution integer scaling"
-msgstr ""
+msgstr "pantalla monitor píxeles grandes doble triple retro baja resolución escalado entero"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screens.rs
@@ -3452,41 +3448,41 @@ msgstr "pantalla luz"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/saver.rs
 msgid "Turn the display off"
-msgstr ""
+msgstr "Apagar la pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screen black idle minutes time energy"
-msgstr ""
+msgstr "pantalla negra inactividad minutos tiempo energía"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/saver.rs
 msgid "Sleep on battery power"
-msgstr ""
+msgstr "Reposo con batería"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "suspend idle minutes time standby"
-msgstr ""
+msgstr "suspender inactividad minutos tiempo espera dormir"
 
 #: apps/preferences/src/pages.rs
 msgid "Sleep automatically"
-msgstr ""
+msgstr "Reposo automático"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "suspend when plugged in idle minutes time standby"
-msgstr ""
+msgstr "suspender enchufada conectada inactividad minutos tiempo espera dormir"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/windows.rs
 msgid "Start screen saver"
-msgstr ""
+msgstr "Iniciar protector de pantalla"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screensaver idle minutes time never"
-msgstr ""
+msgstr "protector de pantalla salvapantallas inactividad minutos tiempo nunca"
 
 #: apps/preferences/src/pages.rs
 msgid "Default web browser"
@@ -3705,48 +3701,48 @@ msgstr "archivos enviar desconocidos extraños localsend"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a PIN"
-msgstr ""
+msgstr "Desbloquear con un PIN"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "passcode digits code"
-msgstr ""
+msgstr "código dígitos cifras"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a pattern"
-msgstr ""
+msgstr "Desbloquear con un patrón"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "dots draw gesture"
-msgstr ""
+msgstr "puntos dibujar gesto"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a fingerprint"
-msgstr ""
+msgstr "Desbloquear con la huella digital"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "finger reader touch biometric"
-msgstr ""
+msgstr "dedo lector táctil biométrico"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a security key"
-msgstr ""
+msgstr "Desbloquear con una llave de seguridad"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "yubikey fido u2f usb passkey nitrokey"
-msgstr ""
+msgstr "yubikey fido u2f usb llave de acceso passkey nitrokey"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with your face"
-msgstr ""
+msgstr "Desbloquear con la cara"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "face recognition camera biometric"
-msgstr ""
+msgstr "reconocimiento facial cámara biométrico rostro"
 
 #: apps/preferences/src/pages.rs
 msgid "Lock the screen automatically"
@@ -3935,20 +3931,20 @@ msgstr "Página aparte"
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
-msgstr ""
+msgstr "Globos"
 
 #: apps/preferences/src/programs.rs
 msgid "Such as the number of unread messages, also when the app is closed"
-msgstr ""
+msgstr "Como el número de mensajes sin leer, también cuando la app está cerrada"
 
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Background Refresh"
-msgstr ""
+msgstr "Actualización en segundo plano"
 
 #: apps/preferences/src/programs.rs
 msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
-msgstr ""
+msgstr "Las apps buscan contenido nuevo mientras están cerradas, pero no si queda poca batería o la red es de uso medido"
 
 #: apps/preferences/src/programs.rs
 msgid "Search apps"
@@ -3957,20 +3953,20 @@ msgstr "Buscar apps"
 #: apps/preferences/src/saver.rs
 msgid "After {count} hour"
 msgid_plural "After {count} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Después de {count} hora"
+msgstr[1] "Después de {count} horas"
 
 #: apps/preferences/src/saver.rs
 msgid "When the computer isn’t in use. Videos and presentations keep it awake."
-msgstr ""
+msgstr "Cuando no se usa la computadora. Los videos y las presentaciones la mantienen activa."
 
 #: apps/preferences/src/saver.rs
 msgid "Display and Sleep"
-msgstr ""
+msgstr "Pantalla y reposo"
 
 #: apps/preferences/src/saver.rs
 msgid "Sleep when plugged in"
-msgstr ""
+msgstr "Reposo con la computadora conectada"
 
 #: apps/preferences/src/saver.rs
 msgid "Sleep"
@@ -3978,11 +3974,11 @@ msgstr "Reposo"
 
 #: apps/preferences/src/saver.rs
 msgid "Random"
-msgstr ""
+msgstr "Aleatorio"
 
 #: apps/preferences/src/saver.rs
 msgid "Another one each time."
-msgstr ""
+msgstr "Uno distinto cada vez."
 
 #: apps/preferences/src/saver.rs
 msgid "Start Now"
@@ -3994,7 +3990,7 @@ msgstr "Mensaje"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder…"
-msgstr ""
+msgstr "Elegir carpeta…"
 
 #: apps/preferences/src/saver.rs
 msgid "Start"
@@ -4006,7 +4002,7 @@ msgstr "Elegir carpeta"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Shows several words at once if they are likely to come next"
-msgstr ""
+msgstr "Muestra varias palabras a la vez si es probable que vengan a continuación"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
@@ -4015,31 +4011,31 @@ msgstr "Sugerencias"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Shows words above the keys. Touch and hold one to remove it"
-msgstr ""
+msgstr "Muestra palabras encima de las teclas. Mantén pulsada una para quitarla"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggest emoji"
-msgstr ""
+msgstr "Sugerir emojis"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Combine languages"
-msgstr ""
+msgstr "Combinar idiomas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggests words in all languages that you have added"
-msgstr ""
+msgstr "Sugiere palabras en todos los idiomas que agregaste"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Slide from letter to letter to write a word"
-msgstr ""
+msgstr "Desliza el dedo de letra en letra para escribir una palabra"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Learn new words"
-msgstr ""
+msgstr "Aprender palabras nuevas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Words stay on this device"
-msgstr ""
+msgstr "Las palabras se quedan en este dispositivo"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
@@ -4047,40 +4043,40 @@ msgstr "Presiona dos veces la barra espaciadora para insertar un punto"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
-msgstr ""
+msgstr "Usa comillas y rayas tipográficas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Arrow keys"
-msgstr ""
+msgstr "Teclas de flecha"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Dictation key"
-msgstr ""
+msgstr "Tecla de dictado"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
 msgid "Vibration"
-msgstr ""
+msgstr "Vibración"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
-msgstr ""
+msgstr "En dispositivos que pueden vibrar"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Full Width"
-msgstr ""
+msgstr "Ancho completo"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Left Hand"
-msgstr ""
+msgstr "Mano izquierda"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
-msgstr ""
+msgstr "Mano derecha"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
-msgstr ""
+msgstr "Dividido"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4092,19 +4088,19 @@ msgstr "Inglés (Reino Unido)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Bulgarian (Phonetic)"
-msgstr ""
+msgstr "Búlgaro (fonético)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Serbian (Latin)"
-msgstr ""
+msgstr "Serbio (latino)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Chinese, Simplified"
-msgstr ""
+msgstr "Chino simplificado"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Chinese, Traditional"
-msgstr ""
+msgstr "Chino tradicional"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Japanese"
@@ -4116,47 +4112,47 @@ msgstr "Coreano"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Romaji"
-msgstr ""
+msgstr "Romaji"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Dubeolsik"
-msgstr ""
+msgstr "Dubeolsik"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Full Keyboard"
-msgstr ""
+msgstr "Teclado completo"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "9 Keys"
-msgstr ""
+msgstr "9 teclas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Keyboards"
-msgstr ""
+msgstr "Teclados"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Always there for addresses and passwords"
-msgstr ""
+msgstr "Siempre disponible para direcciones y contraseñas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Add keyboard"
-msgstr ""
+msgstr "Agregar teclado"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
-msgstr ""
+msgstr "Predictivo"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Press Repeatedly"
-msgstr ""
+msgstr "Pulsación repetida"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Typing with 9 keys"
-msgstr ""
+msgstr "Escritura con 9 teclas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
-msgstr ""
+msgstr "Para cambiar de teclado, presiona la tecla del globo terráqueo."
 
 #: apps/preferences/src/screen_keys.rs
 msgid "For phones and touchscreens"
@@ -4168,11 +4164,11 @@ msgstr "En celulares, y en los demás dispositivos al seleccionar un campo de te
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
-msgstr ""
+msgstr "Permanece en pantalla aunque no haya dónde escribir"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
-msgstr ""
+msgstr "En campos de texto"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Key size"
@@ -4180,35 +4176,35 @@ msgstr "Tamaño de las teclas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "While a phone is on its side"
-msgstr ""
+msgstr "Con el celular en horizontal"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Position in landscape"
-msgstr ""
+msgstr "Posición en horizontal"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Typing"
-msgstr ""
+msgstr "Escritura"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Download the most common words of about 40 languages"
-msgstr ""
+msgstr "Descarga las palabras más frecuentes de unos 40 idiomas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Word lists"
-msgstr ""
+msgstr "Listas de palabras"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
-msgstr ""
+msgstr "Obtener…"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
-msgstr ""
+msgstr "Descarga un modelo de lenguaje que sugiere palabras que encajan en la frase. Nada de lo que escribes sale de este dispositivo"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Smarter suggestions"
-msgstr ""
+msgstr "Sugerencias más inteligentes"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/typing.rs
@@ -4217,7 +4213,7 @@ msgstr "Palabras aprendidas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Removed suggestions"
-msgstr ""
+msgstr "Sugerencias quitadas"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/screens.rs
@@ -4231,27 +4227,27 @@ msgstr "Teclas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In terminals and code editors"
-msgstr ""
+msgstr "En terminales y editores de código"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Modifier keys"
-msgstr ""
+msgstr "Teclas modificadoras"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "1 2 3 on Top"
-msgstr ""
+msgstr "1 2 3 arriba"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "7 8 9 on Top"
-msgstr ""
+msgstr "7 8 9 arriba"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Number keyboard"
-msgstr ""
+msgstr "Teclado numérico"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Moves a pointer with your finger"
-msgstr ""
+msgstr "Mueve un puntero con el dedo"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
@@ -4260,51 +4256,51 @@ msgstr "Trackpad"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On large screens"
-msgstr ""
+msgstr "En pantallas grandes"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Navigation Keys"
-msgstr ""
+msgstr "Teclas de navegación"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Navigation Keys and Number Pad"
-msgstr ""
+msgstr "Teclas de navegación y teclado numérico"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Additional keys"
-msgstr ""
+msgstr "Teclas adicionales"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
-msgstr ""
+msgstr "Respuesta al presionar"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
-msgstr ""
+msgstr "Un teclado de computadora para el mouse o una pantalla táctil"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
-msgstr ""
+msgstr "Acoplado"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
-msgstr ""
+msgstr "Pantalla entera"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Panel position"
-msgstr ""
+msgstr "Posición del panel"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Additional panel keys"
-msgstr ""
+msgstr "Teclas adicionales del panel"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Trackpad below the keys"
-msgstr ""
+msgstr "Trackpad debajo de las teclas"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "When the panel is docked or fills a screen"
-msgstr ""
+msgstr "Cuando el panel está acoplado u ocupa una pantalla"
 
 #: apps/preferences/src/screens.rs
 msgid "Arrangement"
@@ -4408,12 +4404,12 @@ msgstr "Alto rango dinámico en {display}"
 #: apps/preferences/src/screens.rs
 msgid "The previous resolution will be restored in {count} second unless you keep the new one."
 msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Se restaurará la resolución anterior en {count} segundo a menos que conserves la nueva."
+msgstr[1] "Se restaurará la resolución anterior en {count} segundos a menos que conserves la nueva."
 
 #: apps/preferences/src/screens.rs
 msgid "Keep This Resolution?"
-msgstr ""
+msgstr "¿Conservar esta resolución?"
 
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
@@ -5167,7 +5163,7 @@ msgstr "Tamaño del texto"
 
 #: apps/preferences/src/undo.rs
 msgid "Text Smoothing"
-msgstr ""
+msgstr "Suavizado del texto"
 
 #: apps/preferences/src/undo.rs
 msgid "App and File Icons"
@@ -5191,7 +5187,7 @@ msgstr "Sombreado de los íconos de las apps"
 
 #: apps/preferences/src/undo.rs
 msgid "Live App Icons"
-msgstr ""
+msgstr "Íconos de apps dinámicos"
 
 #: apps/preferences/src/undo.rs
 msgid "Toolbar Icon Colors"
@@ -5247,7 +5243,7 @@ msgstr "Animaciones de las ventanas"
 
 #: apps/preferences/src/undo.rs
 msgid "Moving Windows"
-msgstr ""
+msgstr "Movimiento de ventanas"
 
 #: apps/preferences/src/undo.rs
 msgid "Maximize Button"
@@ -5327,11 +5323,11 @@ msgstr "Escalado fraccionario"
 
 #: apps/preferences/src/undo.rs
 msgid "Limit Colors"
-msgstr ""
+msgstr "Limitar colores"
 
 #: apps/preferences/src/undo.rs
 msgid "Pixel Size"
-msgstr ""
+msgstr "Tamaño de los píxeles"
 
 #: apps/preferences/src/undo.rs
 msgid "High Dynamic Range"
@@ -5443,87 +5439,87 @@ msgstr "Panel de teclado"
 
 #: apps/preferences/src/undo.rs
 msgid "Auto-Correction"
-msgstr ""
+msgstr "Corrección automática"
 
 #: apps/preferences/src/undo.rs
 msgid "Learning Words"
-msgstr ""
+msgstr "Aprendizaje de palabras"
 
 #: apps/preferences/src/undo.rs
 msgid "Removed Suggestions"
-msgstr ""
+msgstr "Sugerencias quitadas"
 
 #: apps/preferences/src/undo.rs
 msgid "Emoji Suggestions"
-msgstr ""
+msgstr "Sugerencias de emojis"
 
 #: apps/preferences/src/undo.rs
 msgid "Combining Languages"
-msgstr ""
+msgstr "Combinación de idiomas"
 
 #: apps/preferences/src/undo.rs
 msgid "Slide to Type"
-msgstr ""
+msgstr "Deslizar para escribir"
 
 #: apps/preferences/src/undo.rs
 msgid "Suggest Phrases"
-msgstr ""
+msgstr "Sugerir frases"
 
 #: apps/preferences/src/undo.rs
 msgid "Smart Punctuation"
-msgstr ""
+msgstr "Puntuación inteligente"
 
 #: apps/preferences/src/undo.rs
 msgid "Number Row"
-msgstr ""
+msgstr "Fila de números"
 
 #: apps/preferences/src/undo.rs
 msgid "Modifier Keys"
-msgstr ""
+msgstr "Teclas modificadoras"
 
 #: apps/preferences/src/undo.rs
 msgid "Arrow Keys"
-msgstr ""
+msgstr "Teclas de flecha"
 
 #: apps/preferences/src/undo.rs
 msgid "Number Keyboard"
-msgstr ""
+msgstr "Teclado numérico"
 
 #: apps/preferences/src/undo.rs
 msgid "Dictation Key"
-msgstr ""
+msgstr "Tecla de dictado"
 
 #: apps/preferences/src/undo.rs
 msgid "Writing Tools Key"
-msgstr ""
+msgstr "Tecla de herramientas de escritura"
 
 #: apps/preferences/src/undo.rs
 msgid "Typing with 9 Keys"
-msgstr ""
+msgstr "Escritura con 9 teclas"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Position"
-msgstr ""
+msgstr "Posición del teclado"
 
 #: apps/preferences/src/undo.rs
 msgid "Key Clicks"
-msgstr ""
+msgstr "Clics de las teclas"
 
 #: apps/preferences/src/undo.rs
 msgid "Additional Keys"
-msgstr ""
+msgstr "Teclas adicionales"
 
 #: apps/preferences/src/undo.rs
 msgid "Panel Position"
-msgstr ""
+msgstr "Posición del panel"
 
 #: apps/preferences/src/undo.rs
 msgid "Additional Panel Keys"
-msgstr ""
+msgstr "Teclas adicionales del panel"
 
 #: apps/preferences/src/undo.rs
 msgid "Panel Trackpad"
-msgstr ""
+msgstr "Trackpad del panel"
 
 #: apps/preferences/src/undo.rs
 msgid "Function Keys"
@@ -5600,23 +5596,23 @@ msgstr "Pausa de la indexación"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Time"
-msgstr ""
+msgstr "Tiempo hasta el protector de pantalla"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Message"
-msgstr ""
+msgstr "Mensaje del protector de pantalla"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
-msgstr ""
+msgstr "Carpeta del protector de pantalla"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"
-msgstr ""
+msgstr "Tiempo hasta apagar la pantalla"
 
 #: apps/preferences/src/undo.rs
 msgid "Sleep Time"
-msgstr ""
+msgstr "Tiempo hasta el reposo"
 
 #: apps/preferences/src/undo.rs
 msgid "Lock Time"
@@ -5702,51 +5698,51 @@ msgstr "PIN"
 
 #: apps/preferences/src/unlock.rs
 msgid "4 to 16 digits"
-msgstr ""
+msgstr "De 4 a 16 dígitos"
 
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
-msgstr ""
+msgstr "Patrón"
 
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
-msgstr ""
+msgstr "Menos seguro que un PIN"
 
 #: apps/preferences/src/unlock.rs
 msgid "Fingerprint"
-msgstr ""
+msgstr "Huella digital"
 
 #: apps/preferences/src/unlock.rs
 msgid "Security key"
-msgstr ""
+msgstr "Llave de seguridad"
 
 #: apps/preferences/src/unlock.rs
 msgid "Such as a YubiKey, connected with USB"
-msgstr ""
+msgstr "Como una YubiKey, conectada por USB"
 
 #: apps/preferences/src/unlock.rs
 msgid "Face recognition"
-msgstr ""
+msgstr "Reconocimiento facial"
 
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN. A good photo of you may be enough."
-msgstr ""
+msgstr "Menos seguro que un PIN. Una buena foto tuya puede bastar."
 
 #: apps/preferences/src/unlock.rs
 msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
-msgstr ""
+msgstr "La contraseña también funciona siempre y se necesita para agregar cualquiera de estas opciones. Después de 5 intentos fallidos, solo funciona la contraseña."
 
 #: apps/preferences/src/unlock.rs
 msgid "Unlock with"
-msgstr ""
+msgstr "Desbloquear con"
 
 #: apps/preferences/src/unlock.rs
 msgid "No fingerprint reader was found"
-msgstr ""
+msgstr "No se encontró ningún lector de huellas digitales"
 
 #: apps/preferences/src/unlock.rs
 msgid "No camera was found"
-msgstr ""
+msgstr "No se encontró ninguna cámara"
 
 #: apps/preferences/src/unlock.rs
 msgid "Passwords can’t be checked on this computer"
@@ -5770,7 +5766,7 @@ msgstr "Manualmente"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
-msgstr ""
+msgstr "Los fondos de pantalla en línea no están disponibles porque byo-wallpapers no se está ejecutando"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Online sources can see your IP address"
@@ -5786,15 +5782,15 @@ msgstr "Temática"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Nothing is downloaded before you press this button"
-msgstr ""
+msgstr "No se descarga nada hasta que presiones este botón"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Images from {source}"
-msgstr ""
+msgstr "Imágenes de {source}"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Show Images"
-msgstr ""
+msgstr "Mostrar imágenes"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Downloading…"
@@ -5802,15 +5798,15 @@ msgstr "Descargando…"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "No images fit this display"
-msgstr ""
+msgstr "Ninguna imagen se adapta a esta pantalla"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Choose an image to use it as your wallpaper"
-msgstr ""
+msgstr "Elige una imagen para usarla como fondo de pantalla"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Load More"
-msgstr ""
+msgstr "Cargar más"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Web Page"
@@ -5822,7 +5818,7 @@ msgstr "Las imágenes vienen de {server}, que puede ver tu dirección IP"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Your Choice"
-msgstr ""
+msgstr "Tu elección"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Change image"
@@ -5862,7 +5858,7 @@ msgstr "Mostrar escritorio"
 
 #: apps/preferences/src/windows.rs
 msgid "Turn display off"
-msgstr ""
+msgstr "Apagar pantalla"
 
 #: apps/preferences/src/windows.rs
 msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"

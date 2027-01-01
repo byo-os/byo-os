@@ -12,7 +12,7 @@ msgstr "검은색"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Nothing at all. It uses the least energy."
-msgstr ""
+msgstr "아무것도 없습니다. 에너지를 가장 적게 씁니다."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Clock"
@@ -20,7 +20,7 @@ msgstr "시계"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "The time and the day, which wander around slowly."
-msgstr ""
+msgstr "시간과 날짜가 천천히 돌아다닙니다."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -28,172 +28,172 @@ msgstr "메시지"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Your own words, as letters that wave."
-msgstr ""
+msgstr "직접 쓴 문구가 글자가 되어 물결칩니다."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "The pictures of a folder, or our wallpapers."
-msgstr ""
+msgstr "폴더에 있는 그림이나 기본 제공 배경화면입니다."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
-msgstr ""
+msgstr "모서리를 향해"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
-msgstr ""
+msgstr "로고가 이쪽 끝에서 저쪽 끝으로 움직입니다. 과연 모서리에 딱 맞을까요?"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
-msgstr ""
+msgstr "오로라"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Northern lights above quiet mountains."
-msgstr ""
+msgstr "고요한 산 위로 펼쳐지는 북극의 빛."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drift"
-msgstr ""
+msgstr "바람결"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
-msgstr ""
+msgstr "아무도 느끼지 못하는 바람에 몸을 맡긴 수천 개의 부드러운 선."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
-msgstr ""
+msgstr "안녕하세요"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "A friendly word in many languages, written by hand."
-msgstr ""
+msgstr "여러 언어로 손수 쓴 다정한 인사말."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Aquarium"
-msgstr ""
+msgstr "수족관"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Fish that never need to be fed."
-msgstr ""
+msgstr "먹이를 주지 않아도 되는 물고기."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
-msgstr ""
+msgstr "라바 램프"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Warm wax that goes up and comes down again."
-msgstr ""
+msgstr "따뜻한 왁스가 올라갔다가 다시 내려옵니다."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "City Night"
-msgstr ""
+msgstr "도시의 밤"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Lights go on and off behind windows, and sometimes a star falls."
-msgstr ""
+msgstr "창문마다 불이 켜졌다 꺼지고, 가끔 별똥별도 떨어집니다."
 
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
-msgstr ""
+msgstr "노을 드라이브"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "A road that never ends, in a summer that never was."
-msgstr ""
+msgstr "존재한 적 없는 여름의 끝나지 않는 길."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
-msgstr ""
+msgstr "비 오는 창가"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
-msgstr ""
+msgstr "배경화면 앞으로 빗방울이 흘러내립니다."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
-msgstr ""
+msgstr "점균"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of tiny ones that look for each other, and build roads."
-msgstr ""
+msgstr "수천 개의 작은 입자가 서로를 찾아다니며 길을 만듭니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
-msgstr ""
+msgstr "별무리"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Through space, with more and more speed."
-msgstr ""
+msgstr "우주를 가로질러 점점 더 빠르게."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
-msgstr ""
+msgstr "얽힌 선"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
-msgstr ""
+msgstr "선 몇 개로 된 도형이 잔상을 남기며 지나갑니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
-msgstr ""
+msgstr "곡선"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "The same with bends instead of corners."
-msgstr ""
+msgstr "얽힌 선과 같지만 모서리 대신 곡선입니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Flying Logos"
-msgstr ""
+msgstr "날아오는 로고"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Our letters come out of the dark and fly past."
-msgstr ""
+msgstr "로고의 글자가 어둠 속에서 나타나 스쳐 지나갑니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
-msgstr ""
+msgstr "비눗방울"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Bubbles float in front of your wallpaper."
-msgstr ""
+msgstr "비눗방울이 배경화면 앞을 둥둥 떠다닙니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
-msgstr ""
+msgstr "빛의 소용돌이"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
-msgstr ""
+msgstr "빛줄기가 서로를 휘감으며 돕니다."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
-msgstr ""
+msgstr "글자 비"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Green characters fall. You know the movie."
-msgstr ""
+msgstr "초록색 글자가 쏟아집니다. 어떤 영화인지 아시죠?"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
-msgstr ""
+msgstr "생명"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Cells that are born and die, after three simple rules."
-msgstr ""
+msgstr "단순한 규칙 세 가지에 따라 태어나고 죽는 세포."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Strange Attractor"
-msgstr ""
+msgstr "이상한 끌개"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Chaos with a shape, made of millions of points."
-msgstr ""
+msgstr "수백만 개의 점으로 빚어낸, 형태를 가진 혼돈."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Fireworks"
-msgstr ""
+msgstr "불꽃놀이"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Above a lake, without the noise."
-msgstr ""
+msgstr "호수 위에서, 시끄러운 소리 없이."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -201,111 +201,111 @@ msgstr "승리했습니다"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
-msgstr ""
+msgstr "카드 게임의 가장 신나는 순간을 게임도 하지 않고 즐기세요."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
-msgstr ""
+msgstr "배관 공사"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Pipes that grow until there is no space left."
-msgstr ""
+msgstr "빈 공간이 없어질 때까지 파이프가 뻗어 나갑니다."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
-msgstr ""
+msgstr "벽돌 미로"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
-msgstr ""
+msgstr "누군가 출구를 찾고 있습니다. 회색 돌은 건드리지 마세요."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
-msgstr ""
+msgstr "꽃 상자"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "A cube that would rather be a ball, or a flower."
-msgstr ""
+msgstr "공이나 꽃이 되고 싶은 정육면체."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Solid Logo"
-msgstr ""
+msgstr "입체 로고"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Our letters in shiny metal."
-msgstr ""
+msgstr "반짝이는 금속으로 만든 로고 글자."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Checkered Ball"
-msgstr ""
+msgstr "체크무늬 공"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "The ball that once showed what a home computer could do."
-msgstr ""
+msgstr "한때 가정용 컴퓨터의 실력을 보여 주었던 바로 그 공."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Ribbons"
-msgstr ""
+msgstr "리본"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Ribbons of colored silk that fly through the dark."
-msgstr ""
+msgstr "어둠 속을 날아다니는 색색의 비단 리본."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
-msgstr ""
+msgstr "물감 날개"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Turning sheets of color, as on the workstations of the nineties."
-msgstr ""
+msgstr "90년대 워크스테이션에서처럼 빙글빙글 도는 색의 물결."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Winged Breakfast"
-msgstr ""
+msgstr "날개 달린 아침 식사"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "It is the most important meal of the day, and it is leaving."
-msgstr ""
+msgstr "하루 중 가장 중요한 식사가 날아가고 있습니다."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
-msgstr ""
+msgstr "양 세기"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your computer tries to fall asleep."
-msgstr ""
+msgstr "컴퓨터가 잠을 청하고 있습니다."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
-msgstr ""
+msgstr "오류 화면 박물관"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
-msgstr ""
+msgstr "역대 컴퓨터들이 사과하던 방식입니다. 정말로 고장 난 것은 아닙니다."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
-msgstr ""
+msgstr "모래시계"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand falls, and becomes the time."
-msgstr ""
+msgstr "모래가 떨어져 시간이 됩니다."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Black Hole"
-msgstr ""
+msgstr "블랙홀"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Bends light, and eats an office chair from time to time."
-msgstr ""
+msgstr "빛을 휘게 하고, 가끔 사무용 의자도 삼킵니다."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
-msgstr ""
+msgstr "녹아내리는 화면"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
-msgstr ""
+msgstr "배경화면이 더위를 먹었습니다."
 
 #: libs/scenes/src/savers.rs
 msgid "Basic"
@@ -313,24 +313,24 @@ msgstr "기본"
 
 #: libs/scenes/src/savers.rs
 msgid "Classics"
-msgstr ""
+msgstr "클래식"
 
 #: libs/scenes/src/savers.rs
 msgid "Calm"
-msgstr "고요"
+msgstr "차분함"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs
 msgid "Playful"
-msgstr ""
+msgstr "장난기 가득"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
-msgstr ""
+msgstr "쌓아 올린 글자"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Neon Sign"
-msgstr ""
+msgstr "네온사인"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Blueprint"
@@ -338,316 +338,316 @@ msgstr "청사진"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Echo"
-msgstr ""
+msgstr "메아리"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Glass Letters"
-msgstr ""
+msgstr "유리 글자"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Terminal Prompt"
-msgstr ""
+msgstr "터미널 프롬프트"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
-msgstr ""
+msgstr "블룸"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom, Rose"
-msgstr ""
+msgstr "블룸, 로즈"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
-msgstr ""
+msgstr "너울"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell, Sea"
-msgstr ""
+msgstr "너울, 바다"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Satin"
-msgstr ""
+msgstr "새틴"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Satin, Graphite"
-msgstr ""
+msgstr "새틴, 그래파이트"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Soft Colors"
-msgstr ""
+msgstr "부드러운 색"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Facets"
-msgstr ""
+msgstr "패싯"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Facets, Ice"
-msgstr ""
+msgstr "패싯, 얼음"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Contour Lines"
-msgstr ""
+msgstr "등고선"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Marbled Ink"
-msgstr ""
+msgstr "마블링"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Halftone"
-msgstr ""
+msgstr "하프톤"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Cut Paper"
-msgstr ""
+msgstr "종이 오리기"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Cut Paper, Sage"
-msgstr ""
+msgstr "종이 오리기, 세이지"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Aqua"
-msgstr ""
+msgstr "아쿠아"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Aqua, Graphite"
-msgstr ""
+msgstr "아쿠아, 그래파이트"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Afterglow"
-msgstr ""
+msgstr "잔광"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
-msgstr ""
+msgstr "유약"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Orbits"
-msgstr ""
+msgstr "궤도"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Green Hill"
-msgstr ""
+msgstr "푸른 언덕"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Clouds"
-msgstr ""
+msgstr "구름"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Mirror Spheres"
-msgstr ""
+msgstr "거울 구슬"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Misty Ridges"
-msgstr ""
+msgstr "안개 낀 산등성이"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Dunes"
-msgstr ""
+msgstr "모래 언덕"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Northern Lights"
-msgstr ""
+msgstr "북극광"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Ringed Planet"
-msgstr ""
+msgstr "고리 두른 행성"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Good Grazing"
-msgstr ""
+msgstr "풀 뜯기 좋은 날"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Sky Whale"
-msgstr ""
+msgstr "하늘 고래"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Night Shift"
-msgstr ""
+msgstr "야간 근무"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Arcade Carpet"
-msgstr ""
+msgstr "오락실 카펫"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Paper Cup"
-msgstr ""
+msgstr "종이컵"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Saturday Morning"
-msgstr ""
+msgstr "토요일 아침"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Bath Time"
-msgstr ""
+msgstr "목욕 시간"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Cat Among the Stars"
-msgstr ""
+msgstr "별 사이의 고양이"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Somewhere Beyond Mars"
-msgstr ""
+msgstr "화성 너머 어딘가"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Everything Is Fine"
-msgstr ""
+msgstr "다 괜찮습니다"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Paper Planes"
-msgstr ""
+msgstr "종이비행기"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "No Connection"
-msgstr ""
+msgstr "연결 없음"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Windows All the Way Down"
-msgstr ""
+msgstr "끝없이 이어지는 창"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Sleepy Moon"
-msgstr ""
+msgstr "졸린 달"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Desktop Gray"
-msgstr ""
+msgstr "바탕 화면 회색"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Fish Scales"
-msgstr ""
+msgstr "물고기 비늘"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Small Bricks"
-msgstr ""
+msgstr "작은 벽돌"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Clover"
-msgstr ""
+msgstr "클로버"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Happy Machines"
-msgstr ""
+msgstr "행복한 기계"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Confetti"
-msgstr ""
+msgstr "색종이 조각"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Poppies"
-msgstr ""
+msgstr "양귀비꽃"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Flannel"
-msgstr ""
+msgstr "플란넬"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tartan"
-msgstr ""
+msgstr "타탄"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Castle Wall"
-msgstr ""
+msgstr "성벽"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Zigzag"
-msgstr ""
+msgstr "지그재그"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Argyle"
-msgstr ""
+msgstr "아가일"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Thatch"
-msgstr ""
+msgstr "초가지붕"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Houndstooth"
-msgstr ""
+msgstr "하운드투스"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Blue Rivets"
-msgstr ""
+msgstr "파란 리벳"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tumbling Blocks"
-msgstr ""
+msgstr "구르는 블록"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Pool Water"
-msgstr ""
+msgstr "수영장 물결"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Carved Stone"
-msgstr ""
+msgstr "조각한 돌"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lattice"
-msgstr ""
+msgstr "격자"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Root Weave"
-msgstr ""
+msgstr "루트 창 무늬"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Corduroy"
-msgstr ""
+msgstr "코듀로이"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
-msgstr ""
+msgstr "뜨개질"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Water Drops"
-msgstr ""
+msgstr "물방울"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Rice Paper"
-msgstr ""
+msgstr "한지"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Granite"
-msgstr ""
+msgstr "화강암"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Brushed Slate"
-msgstr ""
+msgstr "결을 낸 슬레이트"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Yellow Tabs"
-msgstr ""
+msgstr "노란 탭"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Terrazzo"
-msgstr ""
+msgstr "테라초"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Blue Waves"
-msgstr ""
+msgstr "푸른 물결"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Ten Print"
-msgstr ""
+msgstr "텐 프린트"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Round Tracks"
-msgstr ""
+msgstr "둥근 선로"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tiny Letters"
-msgstr ""
+msgstr "아주 작은 글자"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
-msgstr ""
+msgstr "길 잃은 포인터"
 
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
-msgstr ""
+msgstr "추상"
 
 #: libs/scenes/src/walls.rs
 msgid "Scenes"
-msgstr ""
+msgstr "풍경"
 
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
-msgstr ""
+msgstr "패턴"

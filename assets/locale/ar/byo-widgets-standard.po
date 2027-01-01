@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "لا شيء قيد التشغيل"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,12 +17,12 @@ msgstr "لا توجد مهام"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لا توجد مهام"
+msgstr[1] "مهمة واحدة"
+msgstr[2] "مهمتان"
+msgstr[3] "{count} مهام"
+msgstr[4] "{count} مهمة"
+msgstr[5] "{count} مهمة"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -30,11 +30,11 @@ msgstr "فشل"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "لم يُنسخ أي شيء بعد"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "التطبيق {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -54,27 +54,27 @@ msgstr "تسجيل"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "جارٍ التسجيل…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "لم تُعد النسخ الاحتياطية"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "جارٍ النسخ الاحتياطي…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "فشل النسخ الاحتياطي"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "النسخة الاحتياطية قديمة"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "اكتمل النسخ الاحتياطي"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -82,7 +82,7 @@ msgstr "النسخ الاحتياطي الآن"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "اختر مصدرًا لخلفيات الشاشة في الإعدادات"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -94,7 +94,7 @@ msgstr "طوال اليوم"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "لا توجد أحداث قادمة"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -106,11 +106,11 @@ msgstr "متأخرة"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "اكتمل كل شيء"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "يبدأ الأسبوع يوم"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -126,43 +126,43 @@ msgstr "السبت"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "أنكوريج"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "لوس أنجلوس"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "دنفر"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "مكسيكو سيتي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "شيكاغو"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "نيويورك"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "تورونتو"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "ساو باولو"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "بوينس آيرس"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "ريكيافيك"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
@@ -170,105 +170,105 @@ msgstr "لشبونة"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "لندن"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "لاغوس"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "باريس"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "برلين"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "كييف"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "القاهرة"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "نيروبي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "إسطنبول"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "دبي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "دلهي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "دكا"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "بانكوك"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "شنغهاي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "سنغافورة"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "سول"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "طوكيو"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "سيدني"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "اليوم الموعود"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "رأس السنة"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم يتبقَّ أي يوم"
+msgstr[1] "يتبقى يوم واحد"
+msgstr[2] "يتبقى يومان"
+msgstr[3] "تتبقى {count} أيام"
+msgstr[4] "يتبقى {count} يومًا"
+msgstr[5] "يتبقى {count} يوم"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "اليوم"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, zero {يوم منذ} one {يوم منذ} two {يوم منذ} few {أيام منذ} many {يومًا منذ} other {يوم منذ}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, zero {يوم حتى} one {يوم حتى} two {يوم حتى} few {أيام حتى} many {يومًا حتى} other {يوم حتى}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "التوقيت المحلي"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -276,11 +276,11 @@ msgstr "إظهار الثواني"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "المدينة {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "مثل 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -304,7 +304,7 @@ msgstr "المدينة"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "وجه الساعة"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -324,7 +324,7 @@ msgstr "الميكروفون"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "لا يوجد إخراج للصوت"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -336,7 +336,7 @@ msgstr "السطوع"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "غير متصل"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -344,11 +344,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "المجلد غير موجود"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "المجلد {name} فارغ"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -376,19 +376,19 @@ msgstr "على البطارية"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "لا توجد بطارية في هذا الكمبيوتر"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "لم يُعثر على بطاريات"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "أضف حسابًا في البريد"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, zero {رسالة بريد غير مقروءة} one {رسالة بريد غير مقروءة} two {رسالتا بريد غير مقروءتين} few {رسائل بريد غير مقروءة} many {رسالة بريد غير مقروءة} other {رسالة بريد غير مقروءة}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -396,15 +396,15 @@ msgstr "الوارد"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "الوارد · {count, number} غير مقروءة"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "لا يوجد بريد"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, zero {رسالة غير مقروءة} one {رسالة غير مقروءة} two {رسالتان غير مقروءتين} few {رسائل غير مقروءة} many {رسالة غير مقروءة} other {رسالة غير مقروءة}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -413,20 +413,20 @@ msgstr "لا توجد رسائل"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "اليوم"
+msgstr[1] "خلال يوم واحد"
+msgstr[2] "خلال يومين"
+msgstr[3] "خلال {count} أيام"
+msgstr[4] "خلال {count} يومًا"
+msgstr[5] "خلال {count} يوم"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "لا توجد أعياد ميلاد قريبة"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · العمر: {age}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -434,7 +434,7 @@ msgstr "أعياد الميلاد"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "العمر القادم: {age}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -446,11 +446,11 @@ msgstr "{size}/ث"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "لم يُعثر على أقراص"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "متاحة على {name}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -458,15 +458,15 @@ msgstr "{size} متاحة"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "لا تغرب الشمس اليوم"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "لا تشرق الشمس اليوم"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "لا أحد يعرف متى تغرب الشمس هنا"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -474,7 +474,7 @@ msgstr "الشروق"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "كان الغروب في"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -482,19 +482,19 @@ msgstr "الغروب"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "افتح الطقس لتشغيل توقعات الطقس"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "الطقس غير متوفر"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "أضف مكانًا في الطقس"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "كما في شريط القوائم"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

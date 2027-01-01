@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "Bộ sưu tập BYO/OS"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "Những nơi quen thuộc"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "California"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "Hình mẫu"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "Sa mạc"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "Khoảng trắng"
+msgstr "Vũ trụ"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "Bầu trời và thời tiết"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "Phong cảnh yên bình"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "Động vật có cá tính"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -120,15 +120,15 @@ msgstr "Không thể lưu hình ảnh: {error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "Không rõ nguồn"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "Hình ảnh không còn ở đó nữa"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "Đã chọn hình ảnh khác"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

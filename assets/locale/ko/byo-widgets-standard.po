@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "재생 중인 항목 없음"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,7 +17,7 @@ msgstr "작업 없음"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
+msgstr[0] "작업 {count}개"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -25,11 +25,11 @@ msgstr "실패"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "아직 복사한 항목 없음"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "앱 {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -45,31 +45,31 @@ msgstr "창"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
-msgstr "녹음"
+msgstr "녹화"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "녹화 중…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "백업이 설정되지 않았습니다"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "백업 중…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "백업 실패"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "오래된 백업"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "백업됨"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -77,7 +77,7 @@ msgstr "지금 백업"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "설정에서 배경화면 출처를 선택하세요"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -89,7 +89,7 @@ msgstr "하루 종일"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "예정된 이벤트 없음"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -101,11 +101,11 @@ msgstr "기한 지남"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "모두 완료"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "한 주의 시작"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -121,144 +121,144 @@ msgstr "토요일"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "앵커리지"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "로스앤젤레스"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "덴버"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "멕시코시티"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "시카고"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "뉴욕"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "토론토"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "상파울루"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "부에노스아이레스"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "레이캬비크"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "서울"
+msgstr "리스본"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "런던"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "라고스"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "파리"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "베를린"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "키이우"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "카이로"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "나이로비"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "이스탄불"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "두바이"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "델리"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "다카"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "방콕"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "상하이"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "싱가포르"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "서울"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "도쿄"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "시드니"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "그날"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "새해"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
+msgstr[0] "{count}일 남음"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "오늘입니다"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, other {일 지남}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, other {일 남음}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "현지 시간"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -266,11 +266,11 @@ msgstr "초 표시"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "도시 {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "예: 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -294,7 +294,7 @@ msgstr "시/군/구"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "시계 문자판"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -314,7 +314,7 @@ msgstr "마이크"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "사운드 출력 없음"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -326,7 +326,7 @@ msgstr "밝기"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "연결되지 않음"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -334,11 +334,11 @@ msgstr "이더넷"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "폴더가 존재하지 않습니다"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name} 폴더가 비어 있습니다"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -366,19 +366,19 @@ msgstr "배터리 사용 중"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "이 컴퓨터에는 배터리가 없습니다"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "배터리를 찾을 수 없습니다"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "메일 앱에서 계정을 추가하세요"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, other {읽지 않은 이메일}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -386,15 +386,15 @@ msgstr "받은 편지함"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "받은 편지함 · 읽지 않음 {count, number}개"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "메일 없음"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, other {읽지 않은 메시지}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -403,15 +403,15 @@ msgstr "메시지 없음"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
+msgstr[0] "{count}일 후"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "다가오는 생일 없음"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · {age}세 생일"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -419,7 +419,7 @@ msgstr "생일"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "{age}세 생일"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -431,11 +431,11 @@ msgstr "{size}/초"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "디스크를 찾을 수 없습니다"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "{name}에서 사용 가능"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -443,15 +443,15 @@ msgstr "{size} 사용 가능"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "오늘은 해가 지지 않습니다"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "오늘은 해가 뜨지 않습니다"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "이곳의 일몰 시각은 아무도 모릅니다"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -459,7 +459,7 @@ msgstr "일출"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "일몰 시각"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -467,19 +467,19 @@ msgstr "일몰"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "예보를 켜려면 날씨 앱을 여세요"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "날씨를 사용할 수 없습니다"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "날씨 앱에서 장소를 추가하세요"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "메뉴 막대와 동일"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

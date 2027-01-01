@@ -20,7 +20,7 @@ msgstr "语音"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "模型"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -533,22 +533,22 @@ msgstr "另一个程序已更改此内容，因此无法撤销。"
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "迷你"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "大"
 
 #~ msgid "Speech Models"
 #~ msgstr "语音模型"

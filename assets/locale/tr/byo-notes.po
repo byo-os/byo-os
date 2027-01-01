@@ -314,7 +314,7 @@ msgstr "Not Yok"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "En Yeni Not"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

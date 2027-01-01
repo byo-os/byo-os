@@ -73,7 +73,7 @@ msgstr "勿扰模式"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "始终显示键盘"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "退出登录"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "安装 {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "此会话的所有文件和设置都将丢失。"
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "快速设置"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "实时活动"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "Kolekcja BYO/OS"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "Znajome miejsca"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "Kalifornia"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "Przykładowe obrazy"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "Pustynie"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "Spacja"
+msgstr "Kosmos"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "Niebo i pogoda"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "Ciche krajobrazy"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "Zwierzęta z charakterem"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -120,15 +120,15 @@ msgstr "Nie udało się zachować obrazu: {error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "Źródło jest nieznane"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "Tego obrazu już nie ma"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "Wybrano inny obraz"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

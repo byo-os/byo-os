@@ -438,19 +438,19 @@ msgstr "قرمز"
 
 #: apps/preferences/src/desktop.rs
 msgid "Graphite"
-msgstr ""
+msgstr "گرافیت"
 
 #: apps/preferences/src/desktop.rs
 msgid "Silver"
-msgstr ""
+msgstr "نقره‌ای"
 
 #: apps/preferences/src/desktop.rs
 msgid "Teal"
-msgstr ""
+msgstr "سبزآبی"
 
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
-msgstr ""
+msgstr "سرمه‌ای"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -459,7 +459,7 @@ msgstr "بنفش"
 
 #: apps/preferences/src/desktop.rs
 msgid "Plum"
-msgstr ""
+msgstr "آلویی"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -474,29 +474,27 @@ msgstr "زرد"
 
 #: apps/preferences/src/desktop.rs
 msgid "Brown"
-msgstr ""
+msgstr "قهوه‌ای"
 
 #: apps/preferences/src/desktop.rs
 msgid "On This Computer"
-msgstr ""
+msgstr "روی این رایانه"
 
 #: apps/preferences/src/desktop.rs
 msgid "Changes with Dark Mode"
-msgstr ""
+msgstr "تغییر با حالت تیره"
 
 #: apps/preferences/src/desktop.rs
 msgid "Drawn for your display"
-msgstr ""
+msgstr "رسم‌شده برای نمایشگر شما"
 
 #: apps/preferences/src/desktop.rs
-#, fuzzy
-#| msgid "Your Own Image"
 msgid "Your image"
-msgstr "تصویر خودتان"
+msgstr "تصویر شما"
 
 #: apps/preferences/src/desktop.rs
 msgid "Choose File…"
-msgstr ""
+msgstr "انتخاب پرونده…"
 
 #: apps/preferences/src/desktop.rs
 msgid "Use Default"
@@ -531,7 +529,7 @@ msgstr "کاغذدیواری"
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/saver.rs
 msgid "Matches {theme}"
-msgstr ""
+msgstr "هماهنگ با {theme}"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/pages.rs
@@ -587,15 +585,15 @@ msgstr "زبان‌های بیشتر"
 
 #: apps/preferences/src/display.rs
 msgid "{scale} (Recommended)"
-msgstr ""
+msgstr "{scale} (پیشنهادی)"
 
 #: apps/preferences/src/display.rs
 msgid "{scale} ({own} recommended)"
-msgstr ""
+msgstr "{scale} ({own} پیشنهاد می‌شود)"
 
 #: apps/preferences/src/display.rs
 msgid "Looks like {width} × {height}"
-msgstr ""
+msgstr "مانند {width} × {height} به نظر می‌رسد"
 
 #: apps/preferences/src/display.rs
 msgid "More space"
@@ -641,7 +639,7 @@ msgstr "یکنواخت"
 
 #: apps/preferences/src/display.rs
 msgid "Graphics Processor"
-msgstr ""
+msgstr "پردازندهٔ گرافیکی"
 
 #: apps/preferences/src/display.rs
 msgid "Software"
@@ -649,37 +647,37 @@ msgstr "نرم‌افزار"
 
 #: apps/preferences/src/display.rs
 msgid "Software, without Transparency"
-msgstr ""
+msgstr "نرم‌افزاری، بدون شفافیت"
 
 #: apps/preferences/src/display.rs
 msgid "Software, without Compositing"
-msgstr ""
+msgstr "نرم‌افزاری، بدون ترکیب لایه‌ها"
 
 #: apps/preferences/src/display.rs
 msgid "Software, Simplified"
-msgstr ""
+msgstr "نرم‌افزاری، ساده‌شده"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
-msgstr ""
+msgstr "میلیون‌ها"
 
 #: apps/preferences/src/display.rs
 msgid "Thousands"
-msgstr ""
+msgstr "هزاران"
 
 #: apps/preferences/src/display.rs
 msgid "16 Grays"
-msgstr ""
+msgstr "۱۶ درجهٔ خاکستری"
 
 #: apps/preferences/src/display.rs
 msgid "4 Grays"
-msgstr ""
+msgstr "۴ درجهٔ خاکستری"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Black and White"
-msgstr ""
+msgstr "سیاه و سفید"
 
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -689,25 +687,25 @@ msgstr "معمولی"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
 msgid "Rendering"
-msgstr ""
+msgstr "شیوهٔ رسم"
 
 #: apps/preferences/src/display.rs
 msgid "Show everything with fewer colors"
-msgstr ""
+msgstr "نمایش همه‌چیز با رنگ‌های کمتر"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 msgid "Limit colors"
-msgstr ""
+msgstr "محدود کردن رنگ‌ها"
 
 #: apps/preferences/src/display.rs
 msgid "Draw fewer, larger pixels, as on old displays"
-msgstr ""
+msgstr "رسم پیکسل‌های کمتر و بزرگ‌تر، مانند نمایشگرهای قدیمی"
 
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 msgid "Pixel size"
-msgstr ""
+msgstr "اندازهٔ پیکسل"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
@@ -924,7 +922,7 @@ msgstr "نمایش کمتر"
 
 #: apps/preferences/src/gallery.rs
 msgid "Show All {count, number}"
-msgstr ""
+msgstr "نمایش همه ({count, number})"
 
 #: apps/preferences/src/hardware.rs
 msgid "Incorrect password"
@@ -1257,19 +1255,19 @@ msgstr "نوار عنوان متحرک"
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Moving windows"
-msgstr ""
+msgstr "جابه‌جایی پنجره‌ها"
 
 #: apps/preferences/src/looks.rs
 msgid "Show content"
-msgstr ""
+msgstr "نمایش محتوا"
 
 #: apps/preferences/src/looks.rs
 msgid "Show outline"
-msgstr ""
+msgstr "نمایش خط دور"
 
 #: apps/preferences/src/looks.rs
 msgid "Show frame"
-msgstr ""
+msgstr "نمایش قاب"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1319,12 +1317,12 @@ msgstr "نماد برنامه‌ها و پرونده‌ها"
 
 #: apps/preferences/src/looks.rs
 msgid "Such as Calendar with the day on it"
-msgstr ""
+msgstr "مانند تقویم که روز ماه روی آن است"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Live app icons"
-msgstr ""
+msgstr "نمادهای زندهٔ برنامه‌ها"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/matching.rs
@@ -1362,11 +1360,11 @@ msgstr "سایه‌پردازی نماد برنامه‌ها"
 
 #: apps/preferences/src/looks.rs
 msgid "Sharper on LCDs"
-msgstr ""
+msgstr "واضح‌تر در LCD"
 
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
-msgstr ""
+msgstr "فقط متن بزرگ"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1381,11 +1379,11 @@ msgstr "اندازهٔ متن"
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Smooth text"
-msgstr ""
+msgstr "صاف کردن متن"
 
 #: apps/preferences/src/looks.rs
 msgid "From {value} pixels"
-msgstr ""
+msgstr "از {value} پیکسل"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -2098,22 +2096,22 @@ msgstr "کاغذدیواری پرونده فایل پس‌زمینه"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/wallpapers.rs
 msgid "Online Wallpapers"
-msgstr ""
+msgstr "کاغذدیواری‌های آنلاین"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "photos paintings commons museum browse download background"
-msgstr ""
+msgstr "عکس نقاشی موزه مرور بارگیری دانلود پس‌زمینه commons wikimedia"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver"
-msgstr ""
+msgstr "محافظ صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screensaver idle animation pipes flying"
-msgstr ""
+msgstr "محافظ صفحه اسکرین سیور بیکار پویانمایی انیمیشن لوله پرواز screensaver"
 
 #: apps/preferences/src/pages.rs
 msgid "Dock and Menu Bar"
@@ -2368,7 +2366,7 @@ msgstr "قفل کردن صفحه"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
-msgstr ""
+msgstr "قفل باز کردن گذرواژه رمز پسورد پین pin الگو اثر انگشت کلید امنیتی yubikey تشخیص چهره حریم خصوصی"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2432,7 +2430,7 @@ msgstr "نماد آیکون کاشی رنگ سفید سیاه"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "widgets dynamic calendar day weather clock changing"
-msgstr ""
+msgstr "ابزارک ویجت پویا زنده تقویم روز آب‌وهوا ساعت متغیر"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2462,7 +2460,7 @@ msgstr "باز بسته کمینه جلوه افکت انیمیشن بزرگ‌�
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "move resize drag outline content live wireframe"
-msgstr ""
+msgstr "جابه‌جایی تغییر اندازه کشیدن خط دور محتوا قاب پنجره"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2477,7 +2475,7 @@ msgstr "قلم فونت بزرگ‌تر کوچک‌تر مقیاس بزرگ‌ن
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
-msgstr ""
+msgstr "قلم فونت صاف پیکسل واضح تیز antialiasing cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2532,12 +2530,12 @@ msgstr "وقتی همه‌چیز تیره است دارک پس‌زمینه تص
 
 #: apps/preferences/src/pages.rs
 msgid "Solid color as wallpaper"
-msgstr ""
+msgstr "رنگ ساده به عنوان کاغذدیواری"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "plain background"
-msgstr ""
+msgstr "پس‌زمینهٔ ساده تک‌رنگ"
 
 #: apps/preferences/src/pages.rs
 msgid "Wallpaper scaling"
@@ -2769,22 +2767,22 @@ msgstr "اعلان سکوت بی‌صدا تمرکز"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/programs.rs
 msgid "Refresh apps in the background"
-msgstr ""
+msgstr "تازه‌سازی برنامه‌ها در پس‌زمینه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "background refresh update fetch news battery data closed"
-msgstr ""
+msgstr "پس‌زمینه تازه‌سازی به‌روزرسانی دریافت خبر باتری داده بسته"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/programs.rs
 msgid "Show badges on app icons"
-msgstr ""
+msgstr "نمایش نشان روی نماد برنامه‌ها"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "badge count number unread dock taskbar red dot"
-msgstr ""
+msgstr "نشان تعداد عدد خوانده‌نشده داک نوار وظیفه نقطهٔ قرمز badge"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2839,15 +2837,13 @@ msgid "show touch virtual phone tablet"
 msgstr "نمایش لمسی مجازی تلفن گوشی تبلت"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "On-screen keyboard layout"
 msgid "Add on-screen keyboard"
-msgstr "چیدمان صفحه‌کلید روی صفحه"
+msgstr "افزودن صفحه‌کلید روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
-msgstr ""
+msgstr "چیدمان زبان فارسی qwerty azerty qwertz dvorak ژاپنی چینی کره‌ای"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen key size"
@@ -2890,110 +2886,110 @@ msgstr "بازشو حرف کلید صفحه‌کلید روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen keyboard position"
-msgstr ""
+msgstr "جای صفحه‌کلید روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "one hand left right split floating landscape"
-msgstr ""
+msgstr "یک دست چپ راست دوبخشی شناور افقی"
 
 #: apps/preferences/src/pages.rs
 msgid "Suggestions while typing"
-msgstr ""
+msgstr "پیشنهادها هنگام تایپ"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "words predictive completions on-screen keyboard"
-msgstr ""
+msgstr "واژه کلمه پیش‌بینی تکمیل صفحه‌کلید کیبورد روی صفحه"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Auto-correction"
-msgstr ""
+msgstr "تصحیح خودکار"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "autocorrect typos mistakes on-screen keyboard"
-msgstr ""
+msgstr "تصحیح خودکار غلط املایی اشتباه تایپی صفحه‌کلید کیبورد autocorrect"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Slide to type"
-msgstr ""
+msgstr "تایپ با سُر دادن"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "swipe glide gesture on-screen keyboard"
-msgstr ""
+msgstr "کشیدن سر دادن سوایپ اشاره صفحه‌کلید کیبورد swipe"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggest phrases"
-msgstr ""
+msgstr "پیشنهاد عبارت‌ها"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
-msgstr ""
+msgstr "پیش‌بینی جمله کلمه واژه هوش مصنوعی ai مدل زبانی صفحه‌کلید کیبورد"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
-msgstr ""
+msgstr "نشانه‌گذاری هوشمند"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "quotes dashes on-screen keyboard"
-msgstr ""
+msgstr "گیومه نقل قول خط تیره صفحه‌کلید روی صفحه"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Number row"
-msgstr ""
+msgstr "سطر عددها"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "digits on-screen keyboard"
-msgstr ""
+msgstr "رقم عدد صفحه‌کلید کیبورد روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen modifier keys"
-msgstr ""
+msgstr "کلیدهای تغییردهندهٔ روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "control option command escape tab terminal code"
-msgstr ""
+msgstr "control option command escape tab ctrl alt پایانه ترمینال کد"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
-msgstr ""
+msgstr "صدای کلیدها"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
-msgstr ""
+msgstr "صدای صفحه‌کلید کیبورد روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgid "Vibration of the on-screen keyboard"
-msgstr ""
+msgstr "لرزش صفحه‌کلید روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "haptics haptic feedback touch"
-msgstr ""
+msgstr "لرزش ویبره بازخورد لمسی لمس haptic"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
 msgid "Stickers"
-msgstr ""
+msgstr "برچسب‌ها"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "on-screen keyboard pictures"
-msgstr ""
+msgstr "صفحه‌کلید روی صفحه تصویر استیکر"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
@@ -3402,27 +3398,27 @@ msgstr "وضوح"
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen size pixels refresh rate hz mode"
-msgstr ""
+msgstr "نمایشگر مانیتور اندازه وضوح پیکسل نرخ تازه‌سازی hz حالت"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen color depth bits 16 256 palette"
-msgstr ""
+msgstr "نمایشگر عمق رنگ بیت ۱۶ ۲۵۶ پالت"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
-msgstr ""
+msgstr "پردازندهٔ گرافیکی کارت گرافیک gpu نرم‌افزار سخت‌افزار شتاب ترکیب مستقیم ساده کند سریع"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr ""
+msgstr "نمایشگر عمق رنگ ۱۶ ۲۵۶ هزاران میلیون‌ها خاکستری سیاه سفید تک‌رنگ پالت قدیمی retro"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "display screen large pixels double triple retro low resolution integer scaling"
-msgstr ""
+msgstr "نمایشگر پیکسل بزرگ دوبرابر سه‌برابر قدیمی وضوح کم مقیاس retro"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screens.rs
@@ -3452,41 +3448,41 @@ msgstr "صفحه نمایشگر نور"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/saver.rs
 msgid "Turn the display off"
-msgstr ""
+msgstr "خاموش کردن نمایشگر"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screen black idle minutes time energy"
-msgstr ""
+msgstr "صفحه سیاه بیکار دقیقه زمان انرژی"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/saver.rs
 msgid "Sleep on battery power"
-msgstr ""
+msgstr "خواب هنگام کار با باتری"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "suspend idle minutes time standby"
-msgstr ""
+msgstr "تعلیق بیکار دقیقه زمان آماده‌باش"
 
 #: apps/preferences/src/pages.rs
 msgid "Sleep automatically"
-msgstr ""
+msgstr "خواب خودکار"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "suspend when plugged in idle minutes time standby"
-msgstr ""
+msgstr "تعلیق هنگام اتصال به برق بیکار دقیقه زمان آماده‌باش"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/windows.rs
 msgid "Start screen saver"
-msgstr ""
+msgstr "شروع محافظ صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "screensaver idle minutes time never"
-msgstr ""
+msgstr "محافظ صفحه اسکرین سیور بیکار دقیقه زمان هرگز screensaver"
 
 #: apps/preferences/src/pages.rs
 msgid "Default web browser"
@@ -3705,48 +3701,48 @@ msgstr "پرونده فایل ارسال غریبه localsend ناشناس"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a PIN"
-msgstr ""
+msgstr "باز کردن قفل با پین"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "passcode digits code"
-msgstr ""
+msgstr "رمز کد رقم pin"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a pattern"
-msgstr ""
+msgstr "باز کردن قفل با الگو"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "dots draw gesture"
-msgstr ""
+msgstr "نقطه کشیدن اشاره رمز الگویی"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a fingerprint"
-msgstr ""
+msgstr "باز کردن قفل با اثر انگشت"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "finger reader touch biometric"
-msgstr ""
+msgstr "انگشت حسگر لمس زیست‌سنجی بیومتریک"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with a security key"
-msgstr ""
+msgstr "باز کردن قفل با کلید امنیتی"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "yubikey fido u2f usb passkey nitrokey"
-msgstr ""
+msgstr "yubikey fido u2f usb کلید عبور passkey nitrokey"
 
 #: apps/preferences/src/pages.rs
 msgid "Unlock with your face"
-msgstr ""
+msgstr "باز کردن قفل با چهره"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "face recognition camera biometric"
-msgstr ""
+msgstr "تشخیص چهره صورت دوربین زیست‌سنجی بیومتریک"
 
 #: apps/preferences/src/pages.rs
 msgid "Lock the screen automatically"
@@ -3935,20 +3931,20 @@ msgstr "صفحهٔ جداگانه"
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
-msgstr ""
+msgstr "نشان‌ها"
 
 #: apps/preferences/src/programs.rs
 msgid "Such as the number of unread messages, also when the app is closed"
-msgstr ""
+msgstr "مانند تعداد پیام‌های خوانده‌نشده، حتی وقتی برنامه بسته است"
 
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Background Refresh"
-msgstr ""
+msgstr "تازه‌سازی در پس‌زمینه"
 
 #: apps/preferences/src/programs.rs
 msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
-msgstr ""
+msgstr "برنامه‌ها وقتی بسته‌اند محتوای جدید را بررسی می‌کنند، اما نه وقتی که باتری کم یا شبکه حجمی باشد"
 
 #: apps/preferences/src/programs.rs
 msgid "Search apps"
@@ -3957,20 +3953,20 @@ msgstr "جستجوی برنامه‌ها"
 #: apps/preferences/src/saver.rs
 msgid "After {count} hour"
 msgid_plural "After {count} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "پس از {count} ساعت"
+msgstr[1] "پس از {count} ساعت"
 
 #: apps/preferences/src/saver.rs
 msgid "When the computer isn’t in use. Videos and presentations keep it awake."
-msgstr ""
+msgstr "وقتی از رایانه استفاده نمی‌شود. ویدیوها و ارائه‌ها آن را بیدار نگه می‌دارند."
 
 #: apps/preferences/src/saver.rs
 msgid "Display and Sleep"
-msgstr ""
+msgstr "نمایشگر و خواب"
 
 #: apps/preferences/src/saver.rs
 msgid "Sleep when plugged in"
-msgstr ""
+msgstr "خواب هنگام اتصال به برق"
 
 #: apps/preferences/src/saver.rs
 msgid "Sleep"
@@ -3978,11 +3974,11 @@ msgstr "خواب"
 
 #: apps/preferences/src/saver.rs
 msgid "Random"
-msgstr ""
+msgstr "تصادفی"
 
 #: apps/preferences/src/saver.rs
 msgid "Another one each time."
-msgstr ""
+msgstr "هر بار یکی دیگر."
 
 #: apps/preferences/src/saver.rs
 msgid "Start Now"
@@ -3994,7 +3990,7 @@ msgstr "پیام"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder…"
-msgstr ""
+msgstr "انتخاب پوشه…"
 
 #: apps/preferences/src/saver.rs
 msgid "Start"
@@ -4006,7 +4002,7 @@ msgstr "انتخاب پوشه"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Shows several words at once if they are likely to come next"
-msgstr ""
+msgstr "اگر احتمال داشته باشد که چند واژه پشت سر هم بیایند، آن‌ها را با هم نشان می‌دهد"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
@@ -4015,31 +4011,31 @@ msgstr "پیشنهادها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Shows words above the keys. Touch and hold one to remove it"
-msgstr ""
+msgstr "واژه‌ها را بالای کلیدها نشان می‌دهد. برای برداشتن هر کدام، آن را لمس کنید و نگه دارید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggest emoji"
-msgstr ""
+msgstr "پیشنهاد اموجی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Combine languages"
-msgstr ""
+msgstr "ترکیب زبان‌ها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Suggests words in all languages that you have added"
-msgstr ""
+msgstr "واژه‌ها را به همهٔ زبان‌هایی که افزوده‌اید پیشنهاد می‌دهد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Slide from letter to letter to write a word"
-msgstr ""
+msgstr "برای نوشتن واژه، انگشتتان را از حرفی به حرف دیگر سُر دهید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Learn new words"
-msgstr ""
+msgstr "یادگیری واژه‌های جدید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Words stay on this device"
-msgstr ""
+msgstr "واژه‌ها روی این دستگاه می‌مانند"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
@@ -4047,40 +4043,40 @@ msgstr "برای درج نقطه، کلید فاصله را دو بار بزنی
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
-msgstr ""
+msgstr "از گیومه‌ها و خط تیره‌های حروف‌نگاری استفاده می‌کند"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Arrow keys"
-msgstr ""
+msgstr "کلیدهای جهت‌دار"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Dictation key"
-msgstr ""
+msgstr "کلید دیکته"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
 msgid "Vibration"
-msgstr ""
+msgstr "لرزش"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On devices that can vibrate"
-msgstr ""
+msgstr "در دستگاه‌هایی که می‌توانند بلرزند"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Full Width"
-msgstr ""
+msgstr "تمام‌عرض"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Left Hand"
-msgstr ""
+msgstr "دست چپ"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
-msgstr ""
+msgstr "دست راست"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
-msgstr ""
+msgstr "دوبخشی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4092,19 +4088,19 @@ msgstr "انگلیسی (بریتانیا)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Bulgarian (Phonetic)"
-msgstr ""
+msgstr "بلغاری (آوایی)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Serbian (Latin)"
-msgstr ""
+msgstr "صربی (لاتین)"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Chinese, Simplified"
-msgstr ""
+msgstr "چینی ساده‌شده"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Chinese, Traditional"
-msgstr ""
+msgstr "چینی سنتی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Japanese"
@@ -4116,47 +4112,47 @@ msgstr "کره‌ای"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Romaji"
-msgstr ""
+msgstr "روماجی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Dubeolsik"
-msgstr ""
+msgstr "دوبولسیک"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Full Keyboard"
-msgstr ""
+msgstr "صفحه‌کلید کامل"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "9 Keys"
-msgstr ""
+msgstr "۹ کلید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Keyboards"
-msgstr ""
+msgstr "صفحه‌کلیدها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Always there for addresses and passwords"
-msgstr ""
+msgstr "برای نشانی‌ها و گذرواژه‌ها همیشه هست"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Add keyboard"
-msgstr ""
+msgstr "افزودن صفحه‌کلید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
-msgstr ""
+msgstr "پیش‌بینی‌کننده"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Press Repeatedly"
-msgstr ""
+msgstr "زدن پیاپی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Typing with 9 keys"
-msgstr ""
+msgstr "تایپ با ۹ کلید"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "To switch between keyboards, press the globe key."
-msgstr ""
+msgstr "برای جابه‌جایی بین صفحه‌کلیدها، کلید کرهٔ زمین را بزنید."
 
 #: apps/preferences/src/screen_keys.rs
 msgid "For phones and touchscreens"
@@ -4168,11 +4164,11 @@ msgstr "در تلفن‌ها، و در جاهای دیگر هنگام انتخا
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
-msgstr ""
+msgstr "روی صفحه می‌ماند، حتی اگر جایی برای متن نباشد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
-msgstr ""
+msgstr "در کادرهای متن"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Key size"
@@ -4180,35 +4176,35 @@ msgstr "اندازهٔ کلیدها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "While a phone is on its side"
-msgstr ""
+msgstr "وقتی تلفن به پهلو است"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Position in landscape"
-msgstr ""
+msgstr "جای صفحه‌کلید در حالت افقی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Typing"
-msgstr ""
+msgstr "تایپ"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Download the most common words of about 40 languages"
-msgstr ""
+msgstr "بارگیری رایج‌ترین واژه‌های حدود ۴۰ زبان"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Word lists"
-msgstr ""
+msgstr "فهرست‌های واژه"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
-msgstr ""
+msgstr "دریافت…"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
-msgstr ""
+msgstr "بارگیری مدلی زبانی که واژه‌های مناسب جمله را پیشنهاد می‌دهد. هیچ‌چیز از آنچه تایپ می‌کنید از این دستگاه خارج نمی‌شود"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Smarter suggestions"
-msgstr ""
+msgstr "پیشنهادهای هوشمندتر"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/typing.rs
@@ -4217,7 +4213,7 @@ msgstr "واژه‌های یادگرفته‌شده"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Removed suggestions"
-msgstr ""
+msgstr "پیشنهادهای برداشته‌شده"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/screens.rs
@@ -4231,27 +4227,27 @@ msgstr "کلیدها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In terminals and code editors"
-msgstr ""
+msgstr "در پایانه‌ها و ویرایشگرهای کد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Modifier keys"
-msgstr ""
+msgstr "کلیدهای تغییردهنده"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "1 2 3 on Top"
-msgstr ""
+msgstr "۱ ۲ ۳ در بالا"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "7 8 9 on Top"
-msgstr ""
+msgstr "۷ ۸ ۹ در بالا"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Number keyboard"
-msgstr ""
+msgstr "صفحه‌کلید عددی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Moves a pointer with your finger"
-msgstr ""
+msgstr "اشاره‌گر را با انگشت شما جابه‌جا می‌کند"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/undo.rs
@@ -4260,51 +4256,51 @@ msgstr "صفحهٔ لمسی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On large screens"
-msgstr ""
+msgstr "در صفحه‌نمایش‌های بزرگ"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Navigation Keys"
-msgstr ""
+msgstr "کلیدهای ناوبری"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Navigation Keys and Number Pad"
-msgstr ""
+msgstr "کلیدهای ناوبری و صفحهٔ اعداد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Additional keys"
-msgstr ""
+msgstr "کلیدهای اضافی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
-msgstr ""
+msgstr "بازخورد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
-msgstr ""
+msgstr "صفحه‌کلید رایانه برای موشی یا صفحهٔ لمسی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
-msgstr ""
+msgstr "چسبیده به لبه"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
-msgstr ""
+msgstr "کل صفحه‌نمایش"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Panel position"
-msgstr ""
+msgstr "جای پنل"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Additional panel keys"
-msgstr ""
+msgstr "کلیدهای اضافی پنل"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Trackpad below the keys"
-msgstr ""
+msgstr "صفحهٔ لمسی پایین کلیدها"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "When the panel is docked or fills a screen"
-msgstr ""
+msgstr "وقتی پنل به لبه چسبیده یا صفحه‌نمایش را پر کرده است"
 
 #: apps/preferences/src/screens.rs
 msgid "Arrangement"
@@ -4408,12 +4404,12 @@ msgstr "محدودهٔ دینامیکی بالا در {display}"
 #: apps/preferences/src/screens.rs
 msgid "The previous resolution will be restored in {count} second unless you keep the new one."
 msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "اگر وضوح جدید را نگه ندارید، وضوح قبلی تا {count} ثانیهٔ دیگر بازگردانده می‌شود."
+msgstr[1] "اگر وضوح جدید را نگه ندارید، وضوح قبلی تا {count} ثانیهٔ دیگر بازگردانده می‌شود."
 
 #: apps/preferences/src/screens.rs
 msgid "Keep This Resolution?"
-msgstr ""
+msgstr "این وضوح نگه داشته شود؟"
 
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
@@ -5167,7 +5163,7 @@ msgstr "اندازهٔ متن"
 
 #: apps/preferences/src/undo.rs
 msgid "Text Smoothing"
-msgstr ""
+msgstr "صاف کردن متن"
 
 #: apps/preferences/src/undo.rs
 msgid "App and File Icons"
@@ -5191,7 +5187,7 @@ msgstr "سایه‌پردازی نماد برنامه‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Live App Icons"
-msgstr ""
+msgstr "نمادهای زندهٔ برنامه‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Toolbar Icon Colors"
@@ -5247,7 +5243,7 @@ msgstr "پویانمایی پنجره‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Moving Windows"
-msgstr ""
+msgstr "جابه‌جایی پنجره‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Maximize Button"
@@ -5327,11 +5323,11 @@ msgstr "مقیاس‌بندی کسری"
 
 #: apps/preferences/src/undo.rs
 msgid "Limit Colors"
-msgstr ""
+msgstr "محدود کردن رنگ‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Pixel Size"
-msgstr ""
+msgstr "اندازهٔ پیکسل"
 
 #: apps/preferences/src/undo.rs
 msgid "High Dynamic Range"
@@ -5443,87 +5439,87 @@ msgstr "پنل صفحه‌کلید"
 
 #: apps/preferences/src/undo.rs
 msgid "Auto-Correction"
-msgstr ""
+msgstr "تصحیح خودکار"
 
 #: apps/preferences/src/undo.rs
 msgid "Learning Words"
-msgstr ""
+msgstr "یادگیری واژه‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Removed Suggestions"
-msgstr ""
+msgstr "پیشنهادهای برداشته‌شده"
 
 #: apps/preferences/src/undo.rs
 msgid "Emoji Suggestions"
-msgstr ""
+msgstr "پیشنهاد اموجی"
 
 #: apps/preferences/src/undo.rs
 msgid "Combining Languages"
-msgstr ""
+msgstr "ترکیب زبان‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Slide to Type"
-msgstr ""
+msgstr "تایپ با سُر دادن"
 
 #: apps/preferences/src/undo.rs
 msgid "Suggest Phrases"
-msgstr ""
+msgstr "پیشنهاد عبارت‌ها"
 
 #: apps/preferences/src/undo.rs
 msgid "Smart Punctuation"
-msgstr ""
+msgstr "نشانه‌گذاری هوشمند"
 
 #: apps/preferences/src/undo.rs
 msgid "Number Row"
-msgstr ""
+msgstr "سطر عددها"
 
 #: apps/preferences/src/undo.rs
 msgid "Modifier Keys"
-msgstr ""
+msgstr "کلیدهای تغییردهنده"
 
 #: apps/preferences/src/undo.rs
 msgid "Arrow Keys"
-msgstr ""
+msgstr "کلیدهای جهت‌دار"
 
 #: apps/preferences/src/undo.rs
 msgid "Number Keyboard"
-msgstr ""
+msgstr "صفحه‌کلید عددی"
 
 #: apps/preferences/src/undo.rs
 msgid "Dictation Key"
-msgstr ""
+msgstr "کلید دیکته"
 
 #: apps/preferences/src/undo.rs
 msgid "Writing Tools Key"
-msgstr ""
+msgstr "کلید ابزارهای نگارش"
 
 #: apps/preferences/src/undo.rs
 msgid "Typing with 9 Keys"
-msgstr ""
+msgstr "تایپ با ۹ کلید"
 
 #: apps/preferences/src/undo.rs
 msgid "Keyboard Position"
-msgstr ""
+msgstr "جای صفحه‌کلید"
 
 #: apps/preferences/src/undo.rs
 msgid "Key Clicks"
-msgstr ""
+msgstr "صدای کلیدها"
 
 #: apps/preferences/src/undo.rs
 msgid "Additional Keys"
-msgstr ""
+msgstr "کلیدهای اضافی"
 
 #: apps/preferences/src/undo.rs
 msgid "Panel Position"
-msgstr ""
+msgstr "جای پنل"
 
 #: apps/preferences/src/undo.rs
 msgid "Additional Panel Keys"
-msgstr ""
+msgstr "کلیدهای اضافی پنل"
 
 #: apps/preferences/src/undo.rs
 msgid "Panel Trackpad"
-msgstr ""
+msgstr "صفحهٔ لمسی پنل"
 
 #: apps/preferences/src/undo.rs
 msgid "Function Keys"
@@ -5600,23 +5596,23 @@ msgstr "مکث نمایه‌سازی"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Time"
-msgstr ""
+msgstr "زمان محافظ صفحه"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Message"
-msgstr ""
+msgstr "پیام محافظ صفحه"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
-msgstr ""
+msgstr "پوشهٔ محافظ صفحه"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"
-msgstr ""
+msgstr "زمان خاموش شدن نمایشگر"
 
 #: apps/preferences/src/undo.rs
 msgid "Sleep Time"
-msgstr ""
+msgstr "زمان خواب"
 
 #: apps/preferences/src/undo.rs
 msgid "Lock Time"
@@ -5702,51 +5698,51 @@ msgstr "پین"
 
 #: apps/preferences/src/unlock.rs
 msgid "4 to 16 digits"
-msgstr ""
+msgstr "۴ تا ۱۶ رقم"
 
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
-msgstr ""
+msgstr "الگو"
 
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
-msgstr ""
+msgstr "امنیت کمتر از پین"
 
 #: apps/preferences/src/unlock.rs
 msgid "Fingerprint"
-msgstr ""
+msgstr "اثر انگشت"
 
 #: apps/preferences/src/unlock.rs
 msgid "Security key"
-msgstr ""
+msgstr "کلید امنیتی"
 
 #: apps/preferences/src/unlock.rs
 msgid "Such as a YubiKey, connected with USB"
-msgstr ""
+msgstr "مانند YubiKey که با USB وصل می‌شود"
 
 #: apps/preferences/src/unlock.rs
 msgid "Face recognition"
-msgstr ""
+msgstr "تشخیص چهره"
 
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN. A good photo of you may be enough."
-msgstr ""
+msgstr "امنیت کمتر از پین. شاید عکس خوبی از شما کافی باشد."
 
 #: apps/preferences/src/unlock.rs
 msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
-msgstr ""
+msgstr "گذرواژهٔ شما هم همیشه کار می‌کند و برای افزودن هر یک از این‌ها لازم است. پس از ۵ تلاش نادرست، فقط گذرواژه کار می‌کند."
 
 #: apps/preferences/src/unlock.rs
 msgid "Unlock with"
-msgstr ""
+msgstr "باز کردن قفل با"
 
 #: apps/preferences/src/unlock.rs
 msgid "No fingerprint reader was found"
-msgstr ""
+msgstr "حسگر اثر انگشتی یافت نشد"
 
 #: apps/preferences/src/unlock.rs
 msgid "No camera was found"
-msgstr ""
+msgstr "دوربینی یافت نشد"
 
 #: apps/preferences/src/unlock.rs
 msgid "Passwords can’t be checked on this computer"
@@ -5770,7 +5766,7 @@ msgstr "دستی"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
-msgstr ""
+msgstr "کاغذدیواری‌های آنلاین در دسترس نیستند چون byo-wallpapers در حال اجرا نیست"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Online sources can see your IP address"
@@ -5786,15 +5782,15 @@ msgstr "موضوع"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Nothing is downloaded before you press this button"
-msgstr ""
+msgstr "پیش از زدن این دکمه چیزی بارگیری نمی‌شود"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Images from {source}"
-msgstr ""
+msgstr "تصویرها از {source}"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Show Images"
-msgstr ""
+msgstr "نمایش تصویرها"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Downloading…"
@@ -5802,15 +5798,15 @@ msgstr "در حال بارگیری…"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "No images fit this display"
-msgstr ""
+msgstr "هیچ تصویری با این نمایشگر جور نیست"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Choose an image to use it as your wallpaper"
-msgstr ""
+msgstr "تصویری را انتخاب کنید تا کاغذدیواری شما شود"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Load More"
-msgstr ""
+msgstr "نمایش موارد بیشتر"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Web Page"
@@ -5822,7 +5818,7 @@ msgstr "تصویرها از {server} می‌آیند، که می‌تواند ن
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Your Choice"
-msgstr ""
+msgstr "انتخاب شما"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Change image"
@@ -5862,7 +5858,7 @@ msgstr "نمایش میزکار"
 
 #: apps/preferences/src/windows.rs
 msgid "Turn display off"
-msgstr ""
+msgstr "خاموش کردن نمایشگر"
 
 #: apps/preferences/src/windows.rs
 msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"

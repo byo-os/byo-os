@@ -9,6 +9,7 @@ use byo_kit::out::SharedOut;
 use byo_kit::wallpaper::{self, Fit};
 use byo_scenes::draw::Sheet;
 use byo_scenes::savers::{About, Ask, Now};
+use byo_scenes::text::{Font, has_all};
 
 use crate::memory::Memories;
 use crate::slides;
@@ -140,7 +141,13 @@ impl Clock {
         let minute = jiff::Timestamp::now().as_second() / 60;
         if self.minute.replace(minute) != Some(minute) {
             let time = jiff::Zoned::now();
-            let of = |format| formats::time(&time, format);
+            let of = |format| {
+                let text = formats::time(&time, format);
+                match has_all(&text, Font::Round) {
+                    true => text,
+                    false => time.strftime(&formats::shown(format)).to_string(),
+                }
+            };
             self.now.clock = of("%H:%M");
             self.now.date = of("%A, %-d %B");
         }

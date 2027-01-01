@@ -8,45 +8,45 @@ msgstr ""
 
 #: services/widgets/tiny/src/moon.rs
 msgid "New Moon"
-msgstr ""
+msgstr "Luna nueva"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Crescent"
-msgstr ""
+msgstr "Luna creciente"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "First Quarter"
-msgstr ""
+msgstr "Cuarto creciente"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Gibbous"
-msgstr ""
+msgstr "Gibosa creciente"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full Moon"
-msgstr ""
+msgstr "Luna llena"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Gibbous"
-msgstr ""
+msgstr "Gibosa menguante"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Last Quarter"
-msgstr ""
+msgstr "Cuarto menguante"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Crescent"
-msgstr ""
+msgstr "Luna menguante"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "{share} illuminated"
-msgstr ""
+msgstr "{share} iluminada"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full moon in {count} day"
 msgid_plural "Full moon in {count} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Luna llena en {count} día"
+msgstr[1] "Luna llena en {count} días"
 
 #: services/widgets/tiny/src/photo.rs
 msgid "No Photos"
@@ -59,30 +59,30 @@ msgstr "Temporizador"
 #: services/widgets/tiny/src/timer.rs
 msgid "The timer for {count} minute has ended."
 msgid_plural "The timer for {count} minutes has ended."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "El temporizador de {count} minuto terminó."
+msgstr[1] "El temporizador de {count} minutos terminó."
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Time’s Up"
-msgstr ""
+msgstr "Se acabó el tiempo"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Start Again"
-msgstr ""
+msgstr "Empezar de nuevo"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Button {number, number}"
-msgstr ""
+msgstr "Botón {number, number}"
 
 #: services/widgets/tiny/src/timer.rs
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "min"
 
 #: services/widgets/tiny/src/word.rs
 msgid "WORD OF THE DAY"
-msgstr ""
+msgstr "PALABRA DEL DÍA"
 
 #: services/widgets/tiny/src/word.rs
 msgid "Get a dictionary in the app Dictionary to see what it means."
-msgstr ""
+msgstr "Obtén un diccionario en la app Diccionario para ver qué significa."

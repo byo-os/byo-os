@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "Niente in riproduzione"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,8 +17,8 @@ msgstr "Nessuna attività"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} attività"
+msgstr[1] "{count} attività"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -26,11 +26,11 @@ msgstr "Non riuscito"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "Non è stato ancora copiato nulla"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "App {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -50,27 +50,27 @@ msgstr "Registra"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "Registrazione in corso…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "I backup non sono configurati"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "Backup in corso…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "Backup non riuscito"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "Il backup è vecchio"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "Backup eseguito"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -78,7 +78,7 @@ msgstr "Esegui backup ora"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "Scegli un’origine per gli sfondi in Impostazioni"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -90,7 +90,7 @@ msgstr "Tutto il giorno"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "Nessun evento in programma"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -102,11 +102,11 @@ msgstr "Scaduti"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "Tutto fatto"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "La settimana inizia di"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -122,43 +122,43 @@ msgstr "Sabato"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "Anchorage"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "Los Angeles"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "Denver"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "Città del Messico"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "Chicago"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "New York"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "San Paolo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "Buenos Aires"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "Reykjavík"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
@@ -166,101 +166,101 @@ msgstr "Lisbona"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "Londra"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "Lagos"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "Parigi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "Berlino"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "Kyiv"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "Il Cairo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "Nairobi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "Istanbul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "Dubai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "Delhi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "Dacca"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "Bangkok"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "Shanghai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "Singapore"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "Seul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "Sydney"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "Il gran giorno"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "Capodanno"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} giorno rimanente"
+msgstr[1] "{count} giorni rimanenti"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "è oggi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, one {giorno dopo} other {giorni dopo}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, one {giorno prima di} other {giorni prima di}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "Ora locale"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -268,11 +268,11 @@ msgstr "Mostra secondi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "Città {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "Ad esempio 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -296,7 +296,7 @@ msgstr "Città"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "Quadrante"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -316,7 +316,7 @@ msgstr "Microfono"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "Nessuna uscita audio"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -328,7 +328,7 @@ msgstr "Luminosità"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "Non connesso"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -336,11 +336,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "La cartella non esiste"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name} è vuota"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -368,19 +368,19 @@ msgstr "Alimentazione a batteria"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "Questo computer non ha una batteria"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "Nessuna batteria trovata"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "Aggiungi un account in Mail"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, one {Email non letta} other {Email non lette}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -388,15 +388,15 @@ msgstr "In arrivo"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "In arrivo · {count, plural, one {# non letta} other {# non lette}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "Nessuna email"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, one {Messaggio non letto} other {Messaggi non letti}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -405,16 +405,16 @@ msgstr "Nessun messaggio"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tra {count} giorno"
+msgstr[1] "Tra {count} giorni"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "Nessun compleanno a breve"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · compie {age} anni"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -422,7 +422,7 @@ msgstr "Compleanni"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "Compie {age} anni"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -434,11 +434,11 @@ msgstr "{size}/s"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "Nessun disco trovato"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "disponibili su {name}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -446,15 +446,15 @@ msgstr "{size} disponibili"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "Oggi il sole non tramonta"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "Oggi il sole non sorge"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "Non si sa quando tramonta il sole qui"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -462,7 +462,7 @@ msgstr "Alba"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "Il sole è tramontato alle"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -470,19 +470,19 @@ msgstr "Tramonto"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "Apri Meteo per attivare le previsioni"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "Il meteo non è disponibile"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "Aggiungi un luogo in Meteo"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "Come nella barra dei menu"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

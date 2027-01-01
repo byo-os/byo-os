@@ -600,22 +600,22 @@ msgstr "biểu tượng;ký hiệu;hình tượng;icon;chủ đề;tên;thiết 
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Cài đặt hệ thống"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Trình cài đặt hệ thống"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Cài đặt hệ thống này vào đĩa"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "cài đặt;cài hệ điều hành;thiết lập;đĩa;ổ cứng;setup;install;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Tùy chỉnh hệ thống của bạn"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "tùy chọn;tài khoản;gia đình;người;nhóm;đồng bộ hóa;chủ đề;tối;sáng;màu nhấn;độ tương phản;chuyển động;bàn phím;phím tắt;hình nền;dock;con trỏ;mạng;bluetooth;âm thanh;pin;ảnh chụp màn hình"
+msgstr "tùy chọn;tài khoản;gia đình;người;nhóm;đồng bộ hóa;chủ đề;tối;sáng;màu nhấn;độ tương phản;chuyển động;bàn phím;phím tắt;hình nền;dock;con trỏ;mạng;bluetooth;âm thanh;pin;ảnh chụp màn hình;trình bảo vệ màn hình;ngủ"
 
 #. The name of an app
 #: apps/reader/app.toml

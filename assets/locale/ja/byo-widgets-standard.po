@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "再生していません"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,7 +17,7 @@ msgstr "タスクなし"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
+msgstr[0] "{count}件のタスク"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -25,11 +25,11 @@ msgstr "失敗"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "まだ何もコピーされていません"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "アプリ{number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -45,31 +45,31 @@ msgstr "ウィンドウ"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
-msgstr "録音"
+msgstr "収録"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "収録中…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "バックアップが設定されていません"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "バックアップ中…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "バックアップ失敗"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "バックアップが古くなっています"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "バックアップ済み"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -77,7 +77,7 @@ msgstr "今すぐバックアップ"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "「設定」で壁紙の提供元を選択してください"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -89,7 +89,7 @@ msgstr "終日"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "今後のイベントなし"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -101,11 +101,11 @@ msgstr "期限切れ"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "すべて完了"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "週の始まり"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -121,144 +121,144 @@ msgstr "土曜日"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "アンカレッジ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "ロサンゼルス"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "デンバー"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "メキシコシティ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "シカゴ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "ニューヨーク"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "トロント"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "サンパウロ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "ブエノスアイレス"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "レイキャビク"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "東京"
+msgstr "リスボン"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "ロンドン"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "ラゴス"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "パリ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "ベルリン"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "キーウ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "カイロ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "ナイロビ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "イスタンブール"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "ドバイ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "デリー"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "ダッカ"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "バンコク"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "上海"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "シンガポール"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "ソウル"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "東京"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "シドニー"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "その日"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "新年"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
+msgstr[0] "残り{count}日"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "今日です"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, other {日経過}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, other {日後}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "現地時間"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -266,11 +266,11 @@ msgstr "秒を表示"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "都市{number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "例：2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -294,7 +294,7 @@ msgstr "市区町村"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "文字盤"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -314,7 +314,7 @@ msgstr "マイク"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "サウンド出力なし"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -326,7 +326,7 @@ msgstr "明るさ"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "未接続"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -334,11 +334,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "フォルダーが存在しません"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name}は空です"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -366,19 +366,19 @@ msgstr "バッテリーで動作中"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "このコンピューターにはバッテリーがありません"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "バッテリーが見つかりません"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "「メール」でアカウントを追加してください"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, other {未読メール}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -386,15 +386,15 @@ msgstr "受信"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "受信 · 未読{count, number}件"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "メールなし"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, other {未読メッセージ}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -403,15 +403,15 @@ msgstr "メッセージなし"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
+msgstr[0] "{count}日後"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "近日中の誕生日なし"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · {age}歳の誕生日"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -419,7 +419,7 @@ msgstr "誕生日"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "{age}歳の誕生日"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -431,11 +431,11 @@ msgstr "{size}/秒"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "ディスクが見つかりません"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "{name}の空き"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -443,15 +443,15 @@ msgstr "空き{size}"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "今日は日が沈みません"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "今日は日が昇りません"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "ここの日の入り時刻は不明です"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -459,7 +459,7 @@ msgstr "日の出"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "日の入りの時刻"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -467,19 +467,19 @@ msgstr "日の入り"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "「天気」を開いて予報をオンにしてください"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "天気を利用できません"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "「天気」で場所を追加してください"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "メニューバーと同じ"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

@@ -20,7 +20,7 @@ msgstr "Голоса"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "Модели"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -557,22 +557,22 @@ msgstr "Другая программа уже внесла изменения, 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "Мини"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "Маленький"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "Средний"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "Большой"
 
 #~ msgid "Speech Models"
 #~ msgstr "Речевые модели"

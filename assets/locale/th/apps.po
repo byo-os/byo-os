@@ -600,22 +600,22 @@ msgstr "ไอคอน;icon;สัญลักษณ์;ธีม;ชื่อ;
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "ติดตั้งระบบ"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "ตัวติดตั้งระบบ"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "ติดตั้งระบบนี้ลงบนดิสก์"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "ติดตั้ง;ลงระบบ;ตั้งค่า;ดิสก์;ไลฟ์;install;setup;linux;ลินุกซ์"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "กำหนดระบบให้เป็นแบบของคุ
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "การตั้งค่า;ตั้งค่า;บัญชี;ครอบครัว;คน;กลุ่ม;ซิงค์;ธีม;มืด;สว่าง;สีเน้น;ความคมชัด;การเคลื่อนไหว;แป้นพิมพ์;คีย์บอร์ด;ปุ่มลัด;ภาพพื้นหลัง;วอลเปเปอร์;dock;ตัวชี้;เมาส์;เครือข่าย;บลูทูธ;เสียง;แบตเตอรี่;ภาพหน้าจอ"
+msgstr "การตั้งค่า;บัญชี;ครอบครัว;ผู้คน;กลุ่ม;ซิงค์;ธีม;มืด;สว่าง;สีเน้น;ความคมชัด;การเคลื่อนไหว;แป้นพิมพ์;คีย์บอร์ด;ปุ่มลัด;ภาพพื้นหลัง;วอลเปเปอร์;dock;ตัวชี้;เครือข่าย;บลูทูธ;bluetooth;เสียง;แบตเตอรี่;ภาพหน้าจอ;ภาพพักหน้าจอ;พักเครื่อง"
 
 #. The name of an app
 #: apps/reader/app.toml

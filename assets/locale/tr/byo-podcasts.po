@@ -700,7 +700,7 @@ msgstr "Arama metninizi LibriVox’a gönderir"
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "Yeni Bölüm Yok"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

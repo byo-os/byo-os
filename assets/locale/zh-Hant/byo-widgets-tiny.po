@@ -8,44 +8,44 @@ msgstr ""
 
 #: services/widgets/tiny/src/moon.rs
 msgid "New Moon"
-msgstr ""
+msgstr "新月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Crescent"
-msgstr ""
+msgstr "眉月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "First Quarter"
-msgstr ""
+msgstr "上弦月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Gibbous"
-msgstr ""
+msgstr "盈凸月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full Moon"
-msgstr ""
+msgstr "滿月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Gibbous"
-msgstr ""
+msgstr "虧凸月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Last Quarter"
-msgstr ""
+msgstr "下弦月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Crescent"
-msgstr ""
+msgstr "殘月"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "{share} illuminated"
-msgstr ""
+msgstr "照亮 {share}"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full moon in {count} day"
 msgid_plural "Full moon in {count} days"
-msgstr[0] ""
+msgstr[0] "{count} 天後滿月"
 
 #: services/widgets/tiny/src/photo.rs
 msgid "No Photos"
@@ -58,29 +58,29 @@ msgstr "計時器"
 #: services/widgets/tiny/src/timer.rs
 msgid "The timer for {count} minute has ended."
 msgid_plural "The timer for {count} minutes has ended."
-msgstr[0] ""
+msgstr[0] "{count} 分鐘的計時器已結束。"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Time’s Up"
-msgstr ""
+msgstr "時間到"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Start Again"
-msgstr ""
+msgstr "重新開始"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Button {number, number}"
-msgstr ""
+msgstr "按鈕 {number, number}"
 
 #: services/widgets/tiny/src/timer.rs
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "分鐘"
 
 #: services/widgets/tiny/src/word.rs
 msgid "WORD OF THE DAY"
-msgstr ""
+msgstr "每日一詞"
 
 #: services/widgets/tiny/src/word.rs
 msgid "Get a dictionary in the app Dictionary to see what it means."
-msgstr ""
+msgstr "在「辭典」App 中取得辭典，即可查看詞義。"

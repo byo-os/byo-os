@@ -12,7 +12,7 @@ msgstr "Czarny"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Nothing at all. It uses the least energy."
-msgstr ""
+msgstr "Zupełnie nic. Zużywa najmniej energii."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Clock"
@@ -20,180 +20,180 @@ msgstr "Zegar"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "The time and the day, which wander around slowly."
-msgstr ""
+msgstr "Godzina i dzień, które powoli wędrują po ekranie."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
-msgstr "Napisz"
+msgstr "Wiadomość"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Your own words, as letters that wave."
-msgstr ""
+msgstr "Twoje własne słowa z falujących liter."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "The pictures of a folder, or our wallpapers."
-msgstr ""
+msgstr "Obrazy z folderu albo nasze tapety."
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
-msgstr ""
+msgstr "Prosto w róg"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
-msgstr ""
+msgstr "Nasze logo wędruje od krawędzi do krawędzi. Czy trafi w róg?"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
-msgstr ""
+msgstr "Zorza"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Northern lights above quiet mountains."
-msgstr ""
+msgstr "Zorza polarna nad cichymi górami."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drift"
-msgstr ""
+msgstr "Dryf"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
-msgstr ""
+msgstr "Tysiące miękkich kresek, które obracają się na wietrze, jakiego nikt nie czuje."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
-msgstr ""
+msgstr "Cześć"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "A friendly word in many languages, written by hand."
-msgstr ""
+msgstr "Przyjazne słowo w wielu językach, napisane odręcznie."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Aquarium"
-msgstr ""
+msgstr "Akwarium"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Fish that never need to be fed."
-msgstr ""
+msgstr "Ryby, których nigdy nie trzeba karmić."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
-msgstr ""
+msgstr "Lampa lawa"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Warm wax that goes up and comes down again."
-msgstr ""
+msgstr "Ciepły wosk, który unosi się i znów opada."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "City Night"
-msgstr ""
+msgstr "Miasto nocą"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Lights go on and off behind windows, and sometimes a star falls."
-msgstr ""
+msgstr "Światła w oknach zapalają się i gasną, a czasem spada gwiazda."
 
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
-msgstr ""
+msgstr "Ku zachodowi słońca"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "A road that never ends, in a summer that never was."
-msgstr ""
+msgstr "Droga, która nigdy się nie kończy, w lecie, którego nigdy nie było."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
-msgstr ""
+msgstr "Deszcz za oknem"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Drops run down in front of your wallpaper."
-msgstr ""
+msgstr "Krople spływają przed Twoją tapetą."
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
-msgstr ""
+msgstr "Śluzowiec"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of tiny ones that look for each other, and build roads."
-msgstr ""
+msgstr "Tysiące maleństw, które szukają się nawzajem i budują drogi."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
-msgstr ""
+msgstr "Gwiezdne pole"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Through space, with more and more speed."
-msgstr ""
+msgstr "Przez kosmos, coraz szybciej i szybciej."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
-msgstr ""
+msgstr "Splątane linie"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
-msgstr ""
+msgstr "Kształty z kilku linii, które zostawiają za sobą echo."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
-msgstr ""
+msgstr "Krzywe"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "The same with bends instead of corners."
-msgstr ""
+msgstr "To samo, ale z łukami zamiast rogów."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Flying Logos"
-msgstr ""
+msgstr "Latające logo"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Our letters come out of the dark and fly past."
-msgstr ""
+msgstr "Nasze litery wyłaniają się z ciemności i przelatują obok."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
-msgstr ""
+msgstr "Bańki mydlane"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Bubbles float in front of your wallpaper."
-msgstr ""
+msgstr "Bańki unoszą się przed Twoją tapetą."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
-msgstr ""
+msgstr "Zawierucha"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
-msgstr ""
+msgstr "Strumienie światła, które wirują wokół siebie."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
-msgstr ""
+msgstr "Deszcz znaków"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Green characters fall. You know the movie."
-msgstr ""
+msgstr "Zielone znaki spadają. Znasz ten film."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
-msgstr ""
+msgstr "Życie"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Cells that are born and die, after three simple rules."
-msgstr ""
+msgstr "Komórki, które rodzą się i umierają według trzech prostych reguł."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Strange Attractor"
-msgstr ""
+msgstr "Dziwny atraktor"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Chaos with a shape, made of millions of points."
-msgstr ""
+msgstr "Chaos, który ma kształt, z milionów punktów."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Fireworks"
-msgstr ""
+msgstr "Fajerwerki"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Above a lake, without the noise."
-msgstr ""
+msgstr "Nad jeziorem, tylko bez huku."
 
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -201,111 +201,111 @@ msgstr "Wygrywasz"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
-msgstr ""
+msgstr "Najlepsza część gry w karty, bez konieczności grania."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
-msgstr ""
+msgstr "Hydraulika"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Pipes that grow until there is no space left."
-msgstr ""
+msgstr "Rury, które rosną, aż zabraknie miejsca."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
-msgstr ""
+msgstr "Ceglany labirynt"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
-msgstr ""
+msgstr "Ktoś szuka wyjścia. Nie dotykaj szarych kamieni."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
-msgstr ""
+msgstr "Skrzynka kwiatowa"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "A cube that would rather be a ball, or a flower."
-msgstr ""
+msgstr "Sześcian, który wolałby być piłką albo kwiatem."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Solid Logo"
-msgstr ""
+msgstr "Masywne logo"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Our letters in shiny metal."
-msgstr ""
+msgstr "Nasze litery w lśniącym metalu."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Checkered Ball"
-msgstr ""
+msgstr "Piłka w kratkę"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "The ball that once showed what a home computer could do."
-msgstr ""
+msgstr "Piłka, która kiedyś pokazywała, co potrafi komputer domowy."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Ribbons"
-msgstr ""
+msgstr "Wstążki"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Ribbons of colored silk that fly through the dark."
-msgstr ""
+msgstr "Wstążki z kolorowego jedwabiu, które lecą przez ciemność."
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
-msgstr ""
+msgstr "Malowane skrzydła"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Turning sheets of color, as on the workstations of the nineties."
-msgstr ""
+msgstr "Wirujące płaszczyzny koloru, jak na stacjach roboczych z lat dziewięćdziesiątych."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Winged Breakfast"
-msgstr ""
+msgstr "Skrzydlate śniadanie"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "It is the most important meal of the day, and it is leaving."
-msgstr ""
+msgstr "To najważniejszy posiłek dnia i właśnie odlatuje."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
-msgstr ""
+msgstr "Liczenie owiec"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your computer tries to fall asleep."
-msgstr ""
+msgstr "Twój komputer próbuje zasnąć."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
-msgstr ""
+msgstr "Muzeum awarii"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
-msgstr ""
+msgstr "Jak przepraszały komputery wszystkich epok. Nic się nie zepsuło, naprawdę."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
-msgstr ""
+msgstr "Klepsydra"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand falls, and becomes the time."
-msgstr ""
+msgstr "Piasek opada i zamienia się w godzinę."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Black Hole"
-msgstr ""
+msgstr "Czarna dziura"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Bends light, and eats an office chair from time to time."
-msgstr ""
+msgstr "Zakrzywia światło, a od czasu do czasu zjada krzesło biurowe."
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
-msgstr ""
+msgstr "Topniejący ekran"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
-msgstr ""
+msgstr "Twojej tapecie robi się za gorąco."
 
 #: libs/scenes/src/savers.rs
 msgid "Basic"
@@ -313,24 +313,24 @@ msgstr "Podstawowy"
 
 #: libs/scenes/src/savers.rs
 msgid "Classics"
-msgstr ""
+msgstr "Klasyka"
 
 #: libs/scenes/src/savers.rs
 msgid "Calm"
-msgstr "Bezwietrznie"
+msgstr "Spokojne"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs
 msgid "Playful"
-msgstr ""
+msgstr "Zabawne"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
-msgstr ""
+msgstr "Litery w stosie"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Neon Sign"
-msgstr ""
+msgstr "Neon"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Blueprint"
@@ -338,316 +338,316 @@ msgstr "Plan techniczny"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Echo"
-msgstr ""
+msgstr "Echo"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Glass Letters"
-msgstr ""
+msgstr "Szklane litery"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Terminal Prompt"
-msgstr ""
+msgstr "Wiersz poleceń"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
-msgstr ""
+msgstr "Rozkwit"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom, Rose"
-msgstr ""
+msgstr "Rozkwit, róż"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
-msgstr ""
+msgstr "Martwa fala"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell, Sea"
-msgstr ""
+msgstr "Martwa fala, morze"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Satin"
-msgstr ""
+msgstr "Satyna"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Satin, Graphite"
-msgstr ""
+msgstr "Satyna, grafit"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Soft Colors"
-msgstr ""
+msgstr "Łagodne kolory"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Facets"
-msgstr ""
+msgstr "Fasety"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Facets, Ice"
-msgstr ""
+msgstr "Fasety, lód"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Contour Lines"
-msgstr ""
+msgstr "Poziomice"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Marbled Ink"
-msgstr ""
+msgstr "Marmurkowy atrament"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Halftone"
-msgstr ""
+msgstr "Półtony"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Cut Paper"
-msgstr ""
+msgstr "Wycinanka"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Cut Paper, Sage"
-msgstr ""
+msgstr "Wycinanka, szałwia"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Aqua"
-msgstr ""
+msgstr "Aqua"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Aqua, Graphite"
-msgstr ""
+msgstr "Aqua, grafit"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Afterglow"
-msgstr ""
+msgstr "Ostatni blask"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
-msgstr ""
+msgstr "Szkliwo"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Orbits"
-msgstr ""
+msgstr "Orbity"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Green Hill"
-msgstr ""
+msgstr "Zielone wzgórze"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Clouds"
-msgstr ""
+msgstr "Chmury"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Mirror Spheres"
-msgstr ""
+msgstr "Lustrzane kule"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Misty Ridges"
-msgstr ""
+msgstr "Mgliste grzbiety"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Dunes"
-msgstr ""
+msgstr "Wydmy"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Northern Lights"
-msgstr ""
+msgstr "Zorza polarna"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Ringed Planet"
-msgstr ""
+msgstr "Planeta z pierścieniami"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Good Grazing"
-msgstr ""
+msgstr "Dobre pastwisko"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Sky Whale"
-msgstr ""
+msgstr "Podniebny wieloryb"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Night Shift"
-msgstr ""
+msgstr "Nocna zmiana"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Arcade Carpet"
-msgstr ""
+msgstr "Dywan z salonu gier"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Paper Cup"
-msgstr ""
+msgstr "Papierowy kubek"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Saturday Morning"
-msgstr ""
+msgstr "Sobotni poranek"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Bath Time"
-msgstr ""
+msgstr "Pora kąpieli"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Cat Among the Stars"
-msgstr ""
+msgstr "Kot wśród gwiazd"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Somewhere Beyond Mars"
-msgstr ""
+msgstr "Gdzieś za Marsem"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Everything Is Fine"
-msgstr ""
+msgstr "Wszystko w porządku"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Paper Planes"
-msgstr ""
+msgstr "Papierowe samoloty"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "No Connection"
-msgstr ""
+msgstr "Brak połączenia"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Windows All the Way Down"
-msgstr ""
+msgstr "Okna bez końca"
 
 #: libs/scenes/src/walls/fun.rs
 msgid "Sleepy Moon"
-msgstr ""
+msgstr "Śpiący księżyc"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Desktop Gray"
-msgstr ""
+msgstr "Biurkowa szarość"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Fish Scales"
-msgstr ""
+msgstr "Rybie łuski"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Small Bricks"
-msgstr ""
+msgstr "Małe cegły"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Clover"
-msgstr ""
+msgstr "Koniczyna"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Happy Machines"
-msgstr ""
+msgstr "Szczęśliwe maszyny"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Confetti"
-msgstr ""
+msgstr "Konfetti"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Poppies"
-msgstr ""
+msgstr "Maki"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Flannel"
-msgstr ""
+msgstr "Flanela"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tartan"
-msgstr ""
+msgstr "Tartan"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Castle Wall"
-msgstr ""
+msgstr "Zamkowy mur"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Zigzag"
-msgstr ""
+msgstr "Zygzak"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Argyle"
-msgstr ""
+msgstr "Szkockie romby"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Thatch"
-msgstr ""
+msgstr "Strzecha"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Houndstooth"
-msgstr ""
+msgstr "Pepitka"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Blue Rivets"
-msgstr ""
+msgstr "Niebieskie nity"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tumbling Blocks"
-msgstr ""
+msgstr "Spadające klocki"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Pool Water"
-msgstr ""
+msgstr "Woda w basenie"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Carved Stone"
-msgstr ""
+msgstr "Rzeźbiony kamień"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lattice"
-msgstr ""
+msgstr "Kratownica"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Root Weave"
-msgstr ""
+msgstr "Splot tła"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Corduroy"
-msgstr ""
+msgstr "Sztruks"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
-msgstr ""
+msgstr "Dzianina"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Water Drops"
-msgstr ""
+msgstr "Krople wody"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Rice Paper"
-msgstr ""
+msgstr "Papier ryżowy"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Granite"
-msgstr ""
+msgstr "Granit"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Brushed Slate"
-msgstr ""
+msgstr "Szczotkowany łupek"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Yellow Tabs"
-msgstr ""
+msgstr "Żółte karty"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Terrazzo"
-msgstr ""
+msgstr "Lastryko"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Blue Waves"
-msgstr ""
+msgstr "Niebieskie fale"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Ten Print"
-msgstr ""
+msgstr "Ten Print"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Round Tracks"
-msgstr ""
+msgstr "Okrągłe tory"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Tiny Letters"
-msgstr ""
+msgstr "Maleńkie litery"
 
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
-msgstr ""
+msgstr "Zagubione wskaźniki"
 
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
-msgstr ""
+msgstr "Abstrakcja"
 
 #: libs/scenes/src/walls.rs
 msgid "Scenes"
-msgstr ""
+msgstr "Sceny"
 
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
-msgstr ""
+msgstr "Wzory"

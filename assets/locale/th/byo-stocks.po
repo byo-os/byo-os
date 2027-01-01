@@ -599,7 +599,7 @@ msgstr "อัตราก่อนหน้า"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "เพิ่มสัญลักษณ์หุ้นในแอปหุ้น"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

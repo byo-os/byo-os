@@ -45,27 +45,27 @@ msgstr "Сделать официальнее"
 
 #: services/keyboard/src/service/helping.rs
 msgid "Sticker"
-msgstr ""
+msgstr "Стикер"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Don’t Suggest Again"
-msgstr ""
+msgstr "Больше не предлагать"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
-msgstr ""
+msgstr "Во всю ширину"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Left-Handed"
-msgstr ""
+msgstr "Для левой руки"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Right-Handed"
-msgstr ""
+msgstr "Для правой руки"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
-msgstr ""
+msgstr "Раздельная"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"

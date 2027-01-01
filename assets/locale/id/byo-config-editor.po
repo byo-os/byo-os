@@ -370,7 +370,7 @@ msgstr "Desktop Jarak Jauh"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "Screen saver dan tidur"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -542,7 +542,7 @@ msgstr "Dengan “system”, penunjuk dari tema sistem digunakan."
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, jika tidak ada yang digambar dengan GPU. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -674,7 +674,7 @@ msgstr "Cara jendela dibuka, ditutup, dan diminimalkan. Dengan “outlines”, g
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "Apa yang mengikuti penunjuk saat Anda memindahkan atau mengubah ukuran jendela: jendela itu sendiri, garis luar, atau garis luar selebar bingkai jendela. Jika kosong, ditentukan oleh tema."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1138,15 +1138,15 @@ msgstr "Cara skala pecahan digambar. Dengan “mixed”, hanya aplikasi yang men
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "Apa yang menggambar semuanya: prosesor grafis atau perangkat lunak, dengan “plain” tanpa transparansi, dengan “direct” tanpa pengomposisian, dan dengan “simple” juga tanpa animasi dan bayangan. Dengan “auto”, yang ditemukan saat komputer dinyalakan."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "Jumlah warna yang digunakan untuk menampilkan semuanya. Daftar tinta juga bisa digunakan, seperti “inks:black,white,orange”. Dengan “auto”, semua warna yang dimiliki layar."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "Jumlah piksel layar untuk satu piksel yang digambar, di setiap arah, dari 1 hingga 4. Dengan 2, semuanya digambar dengan seperempat jumlah piksel."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1305,10 +1305,8 @@ msgid "Suggest words that you chose before first."
 msgstr "Sarankan kata yang pernah Anda pilih lebih dahulu."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "Kapan papan ketik di layar muncul. “auto” berarti di telepon, dan di perangkat lain jika Anda menyentuh bidang teks."
+msgstr "Kapan papan ketik di layar muncul. Dengan “auto”, di telepon, dan di perangkat lain saat Anda menyentuh bidang teks. Dengan “pinned”, selalu."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1332,115 +1330,115 @@ msgstr "Tampilkan huruf di atas jari Anda saat menekan tombol."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "Tampilkan kata di atas tombol saat Anda mengetik."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "Perbaiki kata saat Anda menekan bar spasi."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "Pelajari kata yang Anda ketik. Kata-kata itu tetap ada di perangkat ini."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "Kata yang tidak pernah disarankan, satu di setiap baris."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "Sarankan emoji untuk kata."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "Sarankan kata dalam semua bahasa yang memiliki tata letak."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "Tulis kata dengan menggeser jari dari huruf ke huruf."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "Gunakan tanda kutip dan tanda pisah tipografis."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "Tampilkan angka di atas huruf."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Kapan ada tombol seperti Control. Dengan “auto”, di terminal dan editor kode."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "Tampilkan tombol panah di bawah huruf."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "Apakah papan angka memiliki 1 2 3 di atas, seperti di telepon, atau 7 8 9."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "Tampilkan tombol untuk dikte, jika dikte dinyalakan."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "Tampilkan tombol untuk Alat Penulisan."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "Sediakan halaman yang menggerakkan penunjuk, seperti trackpad."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "Tampilkan stiker di sebelah emoji, jika ada."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "Tata letak yang memiliki 9 tombol besar, seperti “en japanese”."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "Cara kerja 9 tombol: kamus menemukan katanya, atau Anda menekan tombol hingga hurufnya benar."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "Letak papan ketik."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "Letaknya saat telepon dimiringkan. Dengan “left” dan “right”, papan ketik ada di sebelah semua yang lain."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "Bergetar saat Anda menekan tombol."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "Putar bunyi klik saat Anda menekan tombol."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "Tombol tambahan di layar besar, seperti pada papan ketik komputer."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "Tampilkan papan ketik komputer dalam panel di desktop."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "Letak panel itu. Dengan “screen”, panel memenuhi satu layar."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "Tombol tambahan pada panel."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "Tampilkan trackpad di bawah tombol panel."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "Tampilkan F1 hingga F12 dan Escape di panel."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1800,31 +1798,31 @@ msgstr "Apa yang terjadi saat komputer lain meminta layar ini: orang ditanya, at
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "Apa yang ditampilkan screen saver. Dengan “random”, selalu berbeda setiap kali."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "Mulai screen saver setelah tidak aktif selama jumlah menit ini. Dengan 0, screen saver tidak pernah mulai sendiri."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "Apa yang ditampilkan screen saver “Pesan”."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "Folder berisi gambar untuk screen saver “Gambar”. Jika kosong, folder gambar Anda."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "Matikan layar setelah tidak aktif selama jumlah menit ini. Dengan 0, layar tetap menyala."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Tidurkan komputer setelah tidak aktif selama jumlah menit ini saat tersambung ke listrik. Dengan 0, komputer tidak pernah tidur sendiri."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Tidurkan komputer setelah tidak aktif selama jumlah menit ini saat menggunakan baterai. Dengan 0, komputer tidak pernah tidur sendiri."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2127,10 +2125,8 @@ msgid "Show keys below the trackpad."
 msgstr "Tampilkan tombol di bawah trackpad."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "Asal gambar desktop daring: Wikimedia Commons, Art Institute of Chicago, atau The Met. Sumber dapat melihat alamat IP Anda."
+msgstr "Dari siapa gambar desktop daring berasal: pilihan kami sendiri dari Wikimedia Commons, seluruh Wikimedia Commons, Art Institute of Chicago, atau The Met. Sumber dapat melihat alamat IP Anda."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2185,28 +2181,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "Aplikasi yang menunya berdampingan atau berada di balik tombol, jika tidak ditentukan oleh tema, seperti byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sudut aktif di kiri atas: tampilkan semua jendela, jendela aplikasi, atau desktop."
+msgstr "Sudut aktif di kiri atas: tampilkan semua jendela, jendela aplikasi, atau desktop, mulai screen saver, atau matikan layar."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sudut aktif di kanan atas: tampilkan semua jendela, jendela aplikasi, atau desktop."
+msgstr "Sudut aktif di kanan atas: tampilkan semua jendela, jendela aplikasi, atau desktop, mulai screen saver, atau matikan layar."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sudut aktif di kiri bawah: tampilkan semua jendela, jendela aplikasi, atau desktop."
+msgstr "Sudut aktif di kiri bawah: tampilkan semua jendela, jendela aplikasi, atau desktop, mulai screen saver, atau matikan layar."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sudut aktif di kanan bawah: tampilkan semua jendela, jendela aplikasi, atau desktop."
+msgstr "Sudut aktif di kanan bawah: tampilkan semua jendela, jendela aplikasi, atau desktop, mulai screen saver, atau matikan layar."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

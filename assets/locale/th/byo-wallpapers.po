@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "คอลเลกชัน BYO/OS"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "สถานที่คุ้นตา"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "แคลิฟอร์เนีย"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "รูปภาพตัวอย่าง"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "ทะเลทราย"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "ช่องว่าง"
+msgstr "อวกาศ"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "ท้องฟ้าและสภาพอากาศ"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "ทิวทัศน์อันเงียบสงบ"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "สัตว์มีเอกลักษณ์"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -120,15 +120,15 @@ msgstr "บันทึกรูปภาพไม่ได้: {error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "ไม่รู้จักแหล่งที่มานี้"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "รูปภาพไม่อยู่ที่นั่นแล้ว"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "มีการเลือกรูปภาพอื่นแล้ว"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

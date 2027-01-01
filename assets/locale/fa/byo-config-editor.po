@@ -374,7 +374,7 @@ msgstr "میزکار راه دور"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "محافظ صفحه و خواب"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -546,7 +546,7 @@ msgstr "با «system»، از اشاره‌گرهای زمینهٔ سامانه
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "با «off»، حروف از پیکسل‌های کامل ساخته می‌شوند. با «subpixel»، اگر چیزی با پردازندهٔ گرافیکی رسم نشود، از نوارهای قرمز و سبز و آبی LCD استفاده می‌کنند. یک عدد، مانند «18»، اندازه‌ای به پیکسل است که حروف از آن به بعد صاف می‌شوند."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -678,7 +678,7 @@ msgstr "نحوهٔ باز، بسته و کمینه شدن پنجره‌ها. ب�
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "آنچه هنگام جابه‌جایی یا تغییر اندازهٔ پنجره اشاره‌گر را دنبال می‌کند: خود پنجره، یک خط دور، یا خط دوری به پهنای قاب پنجره. اگر خالی باشد، زمینه تعیین می‌کند."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1142,15 +1142,15 @@ msgstr "نحوهٔ ترسیم مقیاس‌های کسری. با «mixed»، ف�
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "آنچه همه‌چیز را رسم می‌کند: پردازندهٔ گرافیکی یا نرم‌افزار، که با «plain» بدون شفافیت، با «direct» بدون ترکیب لایه‌ها و با «simple» بدون پویانمایی و سایه هم هست. با «auto»، همان چیزی است که هنگام راه‌اندازی یافت شده است."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "تعداد رنگ‌هایی که همه‌چیز با آن‌ها نمایش داده می‌شود. فهرستی از جوهرها نیز پذیرفته است، مانند «inks:black,white,orange». با «auto»، همهٔ رنگ‌هایی که نمایشگر دارد."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "هر پیکسل رسم‌شده در هر جهت چند پیکسل نمایشگر را می‌گیرد، از ۱ تا ۴. با ۲، همه‌چیز با یک‌چهارم پیکسل‌ها رسم می‌شود."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1309,10 +1309,8 @@ msgid "Suggest words that you chose before first."
 msgstr "پیشنهاد واژه‌های انتخاب‌شدهٔ قبلی در ابتدا."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "زمان ظاهر شدن صفحه‌کلید روی صفحه. «auto» در تلفن‌ها، و در جاهای دیگر وقتی کادر متنی را لمس کنید."
+msgstr "زمان ظاهر شدن صفحه‌کلید روی صفحه. «auto» در تلفن‌هاست، و در جاهای دیگر وقتی کادر متنی را لمس کنید. «pinned» یعنی همیشه."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1336,115 +1334,115 @@ msgstr "نمایش حرف بالای انگشت هنگام زدن کلید."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "نمایش واژه‌ها بالای کلیدها هنگام تایپ."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "تصحیح واژه‌ها هنگام زدن کلید فاصله."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "یادگیری واژه‌هایی که تایپ می‌کنید. آن‌ها روی این دستگاه می‌مانند."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "واژه‌هایی که هرگز پیشنهاد نمی‌شوند، هر کدام در یک خط."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "پیشنهاد اموجی برای واژه‌ها."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "پیشنهاد واژه به همهٔ زبان‌هایی که چیدمان دارند."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "نوشتن واژه‌ها با سُر دادن انگشت از حرفی به حرف دیگر."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "استفاده از گیومه‌ها و خط تیره‌های حروف‌نگاری."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "نمایش رقم‌ها بالای حروف."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "زمان نمایش کلیدهایی مانند Control. «auto» در پایانه‌ها و ویرایشگرهای کد است."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "نمایش کلیدهای جهت‌دار پایین حروف."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "اینکه سطر بالای صفحه‌کلید عددی مانند تلفن ۱ ۲ ۳ باشد یا ۷ ۸ ۹."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "نمایش کلیدی برای دیکته، اگر روشن باشد."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "نمایش کلیدی برای ابزارهای نگارش."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "داشتن صفحه‌ای که اشاره‌گر را مانند صفحهٔ لمسی جابه‌جا می‌کند."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "نمایش برچسب‌ها کنار اموجی، اگر وجود داشته باشند."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "چیدمان‌هایی که ۹ کلید بزرگ دارند، مانند «en japanese»."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "روش کار ۹ کلید: واژه‌نامه واژه را پیدا می‌کند، یا کلید را آن‌قدر می‌زنید تا حرف درست بیاید."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "جای صفحه‌کلید."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "جای آن وقتی تلفن به پهلو است. «left» و «right» یعنی کنار چیزهای دیگر."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "لرزش هنگام زدن کلید."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "پخش صدای کلیک هنگام زدن کلید."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "کلیدهای اضافی در صفحه‌نمایش‌های بزرگ، مانند صفحه‌کلید رایانه."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "نمایش صفحه‌کلید رایانه در یک پنل روی میزکار."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "جای آن پنل. «screen» یک صفحه‌نمایش را کامل پر می‌کند."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "کلیدهای اضافی پنل."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "نمایش صفحهٔ لمسی پایین کلیدهای پنل."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "نمایش F1 تا F12 و Escape در پنل."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1804,31 +1802,31 @@ msgstr "آنچه هنگام درخواست رایانه‌ای دیگر برای
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "آنچه محافظ صفحه نشان می‌دهد. «random» هر بار یکی دیگر است."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "شروع محافظ صفحه پس از این تعداد دقیقه بی‌فعالیتی. با ۰، هرگز خودکار شروع نمی‌شود."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "آنچه محافظ صفحهٔ «پیام» نشان می‌دهد."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "پوشهٔ تصویرهای محافظ صفحهٔ «تصویرها». اگر خالی باشد، پوشهٔ تصویرهای شما."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "خاموش کردن نمایشگر پس از این تعداد دقیقه بی‌فعالیتی. با ۰، روشن می‌ماند."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "به خواب رفتن رایانه پس از این تعداد دقیقه بی‌فعالیتی وقتی به برق وصل است. با ۰، هرگز خودکار به خواب نمی‌رود."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "به خواب رفتن رایانه پس از این تعداد دقیقه بی‌فعالیتی وقتی با باتری کار می‌کند. با ۰، هرگز خودکار به خواب نمی‌رود."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2131,10 +2129,8 @@ msgid "Show keys below the trackpad."
 msgstr "نمایش کلیدها زیر صفحهٔ لمسی."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "منبع کاغذدیواری‌های آنلاین: Wikimedia Commons، مؤسسهٔ هنر شیکاگو یا The Met. منبع می‌تواند نشانی IP شما را ببیند."
+msgstr "منبع کاغذدیواری‌های آنلاین: گزیدهٔ خود ما از Wikimedia Commons، همهٔ آن، مؤسسهٔ هنر شیکاگو یا The Met. منبع می‌تواند نشانی IP شما را ببیند."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2189,28 +2185,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "برنامه‌هایی که منوهایشان کنار هم یا پشت یک دکمه است، اگر زمینه این را باز گذاشته باشد، مانند byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "گوشهٔ فعال بالا سمت چپ: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه، یا میزکار."
+msgstr "گوشهٔ فعال بالا سمت چپ: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه یا میزکار، شروع محافظ صفحه، یا خاموش کردن نمایشگر."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "گوشهٔ فعال بالا سمت راست: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه، یا میزکار."
+msgstr "گوشهٔ فعال بالا سمت راست: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه یا میزکار، شروع محافظ صفحه، یا خاموش کردن نمایشگر."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "گوشهٔ فعال پایین سمت چپ: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه، یا میزکار."
+msgstr "گوشهٔ فعال پایین سمت چپ: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه یا میزکار، شروع محافظ صفحه، یا خاموش کردن نمایشگر."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "گوشهٔ فعال پایین سمت راست: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه، یا میزکار."
+msgstr "گوشهٔ فعال پایین سمت راست: نمایش همهٔ پنجره‌ها، پنجره‌های برنامه یا میزکار، شروع محافظ صفحه، یا خاموش کردن نمایشگر."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

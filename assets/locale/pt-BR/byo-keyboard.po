@@ -45,27 +45,27 @@ msgstr "Tornar Profissional"
 
 #: services/keyboard/src/service/helping.rs
 msgid "Sticker"
-msgstr ""
+msgstr "Figurinha"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Don’t Suggest Again"
-msgstr ""
+msgstr "Não Sugerir Novamente"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
-msgstr ""
+msgstr "Largura Total"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Left-Handed"
-msgstr ""
+msgstr "Para Canhotos"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Right-Handed"
-msgstr ""
+msgstr "Para Destros"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
-msgstr ""
+msgstr "Dividido"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"

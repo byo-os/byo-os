@@ -78,7 +78,7 @@ msgstr "PackageKit נסגר באופן לא צפוי."
 
 #: services/dbus/src/install.rs
 msgid "“{name}” wasn’t found in your system’s package sources."
-msgstr ""
+msgstr "החבילה ״{name}״ לא נמצאה במקורות החבילות של המערכת."
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"

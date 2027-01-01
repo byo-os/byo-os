@@ -314,7 +314,7 @@ msgstr "Tidak Ada Catatan"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "Catatan Terbaru"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

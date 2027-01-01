@@ -8,24 +8,24 @@ msgstr ""
 
 #: services/widgets/src/board.rs
 msgid "Change Size"
-msgstr ""
+msgstr "आकार बदलें"
 
 #: services/widgets/src/board.rs
 msgid "Add Widgets"
-msgstr ""
+msgstr "विजेट जोड़ें"
 
 #: services/widgets/src/board.rs
 #: services/widgets/src/lib.rs
 msgid "Edit Widgets"
-msgstr ""
+msgstr "विजेट संपादित करें"
 
 #: services/widgets/src/board.rs
 msgid "Add Widget"
-msgstr ""
+msgstr "विजेट जोड़ें"
 
 #: services/widgets/src/board.rs
 msgid "Add {name}"
-msgstr ""
+msgstr "{name} जोड़ें"
 
 #: services/widgets/src/lib.rs
 msgid "Not Available"
@@ -33,15 +33,15 @@ msgstr "उपलब्ध नहीं"
 
 #: services/widgets/src/lib.rs
 msgid "No Data"
-msgstr ""
+msgstr "कोई डेटा नहीं"
 
 #: services/widgets/src/lib.rs
 msgid "Edit “{name}”…"
-msgstr ""
+msgstr "“{name}” संपादित करें…"
 
 #: services/widgets/src/lib.rs
 msgid "Remove Widget"
-msgstr ""
+msgstr "विजेट हटाएँ"
 
 #: services/widgets/src/ui.rs
 msgid "{minutes} min"
@@ -57,7 +57,7 @@ msgstr "{hours} घं॰ {minutes} मि॰"
 
 #: services/widgets/src/ui.rs
 msgid "1 day {hours} h"
-msgstr ""
+msgstr "1 दिन {hours} घं॰"
 
 #: services/widgets/src/ui.rs
 msgid "{count} day"

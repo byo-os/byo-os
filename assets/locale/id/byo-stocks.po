@@ -599,7 +599,7 @@ msgstr "Kurs sebelumnya"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Tambah simbol di Saham"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

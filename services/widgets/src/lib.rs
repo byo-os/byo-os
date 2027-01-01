@@ -20,6 +20,7 @@ use byo::pipes::Io;
 use byo::protocol::RequestKind;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::formats::{self, Since};
 use byo_kit::objects::{is, local, owner, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -206,6 +207,8 @@ struct Widgets {
     changed: HashSet<String>,
     /// What a menu is open for: the board, and the widget
     menu: Option<(String, String)>,
+    /// The language and formats that everything was asked for with, once that is known
+    language: Option<Since>,
     now: i64,
 }
 
@@ -263,8 +266,10 @@ impl Widgets {
             events: 0,
             changed: HashSet::new(),
             menu: None,
+            language: None,
             now,
         };
+        formats::observe(&this.out);
         this.out.batch(|em| {
             em.claim_many(&[VIEW, BOARD])?;
             em.observe_many(&OBSERVED)
@@ -341,8 +346,38 @@ impl Widgets {
 
     fn commands(&mut self, commands: Vec<Command>) {
         self.tree.apply(&commands, str::to_owned, |_, _| ());
+        if formats::is_new(&commands) {
+            self.hear_language();
+        }
         for command in commands {
             self.command(command);
+        }
+    }
+
+    /// Everything is asked for again if there is another language, or another way to write times and numbers.
+    fn hear_language(&mut self) {
+        let Some(since) = &mut self.language else {
+            // What was kept is as they were the last time.
+            self.language = Some(Since::now());
+            return;
+        };
+        if !since.has_changed() {
+            return;
+        }
+        self.changed.extend(self.roots.keys().cloned());
+        self.ask_again(|_| true);
+    }
+
+    /// Something else is in all widgets of these providers. What nobody sees now is only asked for once someone does.
+    fn ask_again(&mut self, is_of: impl Fn(&str) -> bool) {
+        let all: Vec<Key> = self.known.keys().cloned().collect();
+        for key in all {
+            if self.kind_of(&key).is_some_and(|(m, _)| is_of(&m)) {
+                match self.seen.contains(&key) || matches!(key, Key::Badge(_)) {
+                    true => self.want(&key),
+                    false => self.known.entry(key).or_default().reload = Some(self.now),
+                }
+            }
         }
     }
 
@@ -419,16 +454,7 @@ impl Widgets {
                     self.send_events(&name);
                 } else if provider.version != version {
                     provider.version = version;
-                    // Something has changed, so what one sees does, too. All else is asked for once someone sees it.
-                    let all: Vec<Key> = self.known.keys().cloned().collect();
-                    for key in all {
-                        if self.kind_of(&key).is_some_and(|(m, _)| m == name) {
-                            match self.seen.contains(&key) || matches!(key, Key::Badge(_)) {
-                                true => self.want(&key),
-                                false => self.known.entry(key).or_default().reload = Some(now),
-                            }
-                        }
-                    }
+                    self.ask_again(|m| m == name);
                 }
             }
             "widget-watcher" => {

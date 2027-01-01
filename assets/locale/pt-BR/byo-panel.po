@@ -73,7 +73,7 @@ msgstr "Não Perturbe"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "Sempre Mostrar Teclado"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "Finalizar Sessão"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "Instalar {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "Todos os arquivos e ajustes desta sessão serão perdidos."
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "Ajustes rápidos"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "Atividades ao Vivo"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

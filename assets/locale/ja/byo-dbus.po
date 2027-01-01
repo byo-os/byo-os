@@ -74,7 +74,7 @@ msgstr "PackageKitが予期せず終了しました。"
 
 #: services/dbus/src/install.rs
 msgid "“{name}” wasn’t found in your system’s package sources."
-msgstr ""
+msgstr "「{name}」はシステムのパッケージ提供元に見つかりませんでした。"
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"

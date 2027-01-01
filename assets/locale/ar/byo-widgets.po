@@ -8,24 +8,24 @@ msgstr ""
 
 #: services/widgets/src/board.rs
 msgid "Change Size"
-msgstr ""
+msgstr "تغيير الحجم"
 
 #: services/widgets/src/board.rs
 msgid "Add Widgets"
-msgstr ""
+msgstr "إضافة أدوات مصغرة"
 
 #: services/widgets/src/board.rs
 #: services/widgets/src/lib.rs
 msgid "Edit Widgets"
-msgstr ""
+msgstr "تحرير الأدوات المصغرة"
 
 #: services/widgets/src/board.rs
 msgid "Add Widget"
-msgstr ""
+msgstr "إضافة أداة مصغرة"
 
 #: services/widgets/src/board.rs
 msgid "Add {name}"
-msgstr ""
+msgstr "إضافة {name}"
 
 #: services/widgets/src/lib.rs
 msgid "Not Available"
@@ -33,15 +33,15 @@ msgstr "غير متوفر"
 
 #: services/widgets/src/lib.rs
 msgid "No Data"
-msgstr ""
+msgstr "لا توجد بيانات"
 
 #: services/widgets/src/lib.rs
 msgid "Edit “{name}”…"
-msgstr ""
+msgstr "تحرير \"{name}\"…"
 
 #: services/widgets/src/lib.rs
 msgid "Remove Widget"
-msgstr ""
+msgstr "إزالة الأداة المصغرة"
 
 #: services/widgets/src/ui.rs
 msgid "{minutes} min"
@@ -57,7 +57,7 @@ msgstr "{hours} س {minutes} د"
 
 #: services/widgets/src/ui.rs
 msgid "1 day {hours} h"
-msgstr ""
+msgstr "يوم {hours} س"
 
 #: services/widgets/src/ui.rs
 msgid "{count} day"

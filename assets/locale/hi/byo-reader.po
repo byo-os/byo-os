@@ -644,7 +644,7 @@ msgstr "टेक्स्ट का रूप"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "रीडर में कोई किताब खोलें"
 
 #~ msgid "Highlights"
 #~ msgstr "हाइलाइट"

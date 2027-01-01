@@ -600,7 +600,7 @@ msgstr "Önceki kur"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Borsa uygulamasında sembol ekleyin"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

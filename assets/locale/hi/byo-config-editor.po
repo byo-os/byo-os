@@ -374,7 +374,7 @@ msgstr "रिमोट डेस्कटॉप"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "स्क्रीन सेवर और स्लीप"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -546,7 +546,7 @@ msgstr "“system” होने पर सिस्टम की थीम क
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "“off” होने पर अक्षर पूरे पिक्सेल से बनते हैं। “subpixel” होने पर, अगर GPU से कुछ नहीं बनाया जाता, तो वे LCD की लाल, हरी और नीली पट्टियों का उपयोग करते हैं। कोई संख्या, जैसे “18”, पिक्सेल में वह आकार है जिससे अक्षर स्मूद होने लगते हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -678,7 +678,7 @@ msgstr "विंडो कैसे खुलती, बंद होती औ
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "विंडो को खिसकाते या उसका आकार बदलते समय पॉइंटर के साथ क्या चलता है: ख़ुद विंडो, एक आउटलाइन, या विंडो के फ़्रेम जितनी चौड़ी आउटलाइन। ख़ाली होने पर थीम तय करती है।"
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1142,15 +1142,15 @@ msgstr "फ़्रैक्शनल स्केल कैसे ड्रॉ
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "सब कुछ किससे बनाया जाता है: ग्राफ़िक्स प्रोसेसर या सॉफ़्टवेयर से, जो “plain” होने पर बिना पारदर्शिता, “direct” होने पर बिना कंपोज़िटिंग और “simple” होने पर बिना ऐनिमेशन और शैडो के भी होता है। “auto” होने पर वही, जो शुरू होते समय मिला था।"
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "सब कुछ कितने रंगों में दिखाया जाता है। स्याहियों की सूची भी चलती है, जैसे “inks:black,white,orange”। “auto” होने पर वे सभी रंग, जो डिस्प्ले में हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "बनाया गया एक पिक्सेल हर दिशा में डिस्प्ले के कितने पिक्सेल लेता है, 1 से 4 तक। 2 होने पर सब कुछ एक चौथाई पिक्सेल से बनाया जाता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1309,10 +1309,8 @@ msgid "Suggest words that you chose before first."
 msgstr "जो शब्द आपने पहले चुने थे, उन्हें पहले सुझाएँ।"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "ऑन-स्क्रीन कीबोर्ड कब दिखता है। “auto” का मतलब है फ़ोन पर, और बाक़ी जगह टेक्स्ट फ़ील्ड छूने पर।"
+msgstr "ऑन-स्क्रीन कीबोर्ड कब दिखता है। “auto” होने पर फ़ोन पर, और बाक़ी जगह टेक्स्ट फ़ील्ड को छूने पर। “pinned” होने पर हमेशा।"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1336,115 +1334,115 @@ msgstr "कुंजी दबाते समय अक्षर को उँ�
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "टाइप करते समय कुंजियों के ऊपर शब्द दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "स्पेस बार दबाने पर शब्द सुधारें।"
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "आपके टाइप किए गए शब्द सीखें। वे इसी डिवाइस पर रहते हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "वे शब्द जो कभी नहीं सुझाए जाते, हर लाइन में एक।"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "शब्दों के लिए इमोजी सुझाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "उन सभी भाषाओं में शब्द सुझाएँ जिनके लेआउट मौजूद हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "एक अक्षर से दूसरे तक उँगली सरकाकर शब्द लिखें।"
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "टाइपोग्राफ़िक उद्धरण चिह्न और डैश का उपयोग करें।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "अक्षरों के ऊपर अंक दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Control जैसी कुंजियाँ कब होती हैं। “auto” होने पर टर्मिनल और कोड एडिटर में।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "अक्षरों के नीचे तीर कुंजियाँ दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "संख्या कीबोर्ड में सबसे ऊपर फ़ोन की तरह 1 2 3 हों या 7 8 9।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "डिक्टेशन की कुंजी दिखाएँ, अगर वह चालू है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "लेखन टूल की कुंजी दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "एक ऐसा पेज रखें जो ट्रैकपैड की तरह पॉइंटर को चलाता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "इमोजी के साथ स्टिकर दिखाएँ, अगर कोई हों।"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "वे लेआउट जिनमें 9 बड़ी कुंजियाँ हैं, जैसे “en japanese”।"
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "9 कुंजियाँ कैसे काम करती हैं: शब्दकोश शब्द ढूँढता है, या आप सही अक्षर आने तक कुंजी दबाते हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "कीबोर्ड कहाँ रहता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "फ़ोन के आड़ा होने पर वह कहाँ रहता है। “left” और “right” होने पर वह बाक़ी सब के बग़ल में रहता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "कुंजी दबाने पर वाइब्रेट करें।"
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "कुंजी दबाने पर क्लिक की ध्वनि चलाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "बड़ी स्क्रीन पर अतिरिक्त कुंजियाँ, जैसे कंप्यूटर के कीबोर्ड पर।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "डेस्कटॉप पर एक पैनल में कंप्यूटर का कीबोर्ड दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "वह पैनल कहाँ रहता है। “screen” होने पर वह पूरी स्क्रीन भर देता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "पैनल की अतिरिक्त कुंजियाँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "पैनल की कुंजियों के नीचे ट्रैकपैड दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "पैनल में F1 से F12 और Escape दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1804,31 +1802,31 @@ msgstr "जब कोई दूसरा कंप्यूटर इस स्�
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "स्क्रीन सेवर क्या दिखाता है। “random” होने पर हर बार कोई और।"
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "इतने मिनट तक कोई गतिविधि न होने पर स्क्रीन सेवर शुरू करें। 0 होने पर वह कभी अपने-आप शुरू नहीं होता।"
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "स्क्रीन सेवर “संदेश” क्या दिखाता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "स्क्रीन सेवर “तस्वीरें” के लिए इमेज वाला फ़ोल्डर। ख़ाली होने पर आपका तस्वीरों का फ़ोल्डर।"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "इतने मिनट तक कोई गतिविधि न होने पर डिस्प्ले बंद करें। 0 होने पर वह चालू रहता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "पावर से कनेक्ट होने पर, इतने मिनट तक कोई गतिविधि न हो तो कंप्यूटर को स्लीप में डालें। 0 होने पर वह कभी अपने-आप स्लीप में नहीं जाता।"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "बैटरी पर चलते समय, इतने मिनट तक कोई गतिविधि न हो तो कंप्यूटर को स्लीप में डालें। 0 होने पर वह कभी अपने-आप स्लीप में नहीं जाता।"
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2131,10 +2129,8 @@ msgid "Show keys below the trackpad."
 msgstr "ट्रैकपैड के नीचे कुंजियाँ दिखाएँ।"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "ऑनलाइन वॉलपेपर कहाँ से आते हैं: Wikimedia Commons, Art Institute of Chicago या The Met। स्रोत आपका IP पता देख सकता है।"
+msgstr "ऑनलाइन वॉलपेपर कहाँ से आते हैं: Wikimedia Commons से हमारा अपना चयन, पूरा Wikimedia Commons, Art Institute of Chicago या The Met। स्रोत आपका IP पता देख सकता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2189,28 +2185,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "वे ऐप जिनके मेन्यू एक-दूसरे के बगल में या एक बटन के पीछे हों, अगर थीम यह तय नहीं करती, जैसे byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "ऊपर बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+msgstr "ऊपर बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "ऊपर दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+msgstr "ऊपर दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "नीचे बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+msgstr "नीचे बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "नीचे दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+msgstr "नीचे दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

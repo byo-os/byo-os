@@ -600,22 +600,22 @@ msgstr "pictogrammen;iconen;symbolen;thema;namen;ontwerp"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Installeer systeem"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Systeeminstallatie"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Installeer dit systeem op een schijf"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "installeren;installatie;instellen;setup;schijf;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Pas je systeem aan"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "voorkeuren;account;gezin;familie;mensen;groepen;synchroniseren;thema;donker;licht;accent;contrast;beweging;toetsenbord;toetscombinaties;sneltoetsen;achtergrond;dock;aanwijzer;netwerk;wifi;bluetooth;geluid;batterij;schermafbeeldingen"
+msgstr "voorkeuren;account;gezin;familie;mensen;groepen;synchroniseren;thema;donker;licht;accent;contrast;beweging;toetsenbord;toetscombinaties;sneltoetsen;achtergrond;dock;aanwijzer;netwerk;wifi;bluetooth;geluid;batterij;schermafbeeldingen;schermbeveiliging;screensaver;sluimerstand;slaapstand"
 
 #. The name of an app
 #: apps/reader/app.toml

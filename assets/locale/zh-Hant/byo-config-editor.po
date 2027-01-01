@@ -370,7 +370,7 @@ msgstr "遠端桌面"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "螢幕保護程式與睡眠"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -542,7 +542,7 @@ msgstr "使用「system」時，會使用系統佈景主題的指標。"
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "「off」表示文字由完整的像素構成。「subpixel」表示使用 LCD 的紅、綠、藍子像素，前提是沒有內容由 GPU 繪製。數字（例如「18」）表示從該像素大小起，文字會變得平滑。"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -674,7 +674,7 @@ msgstr "視窗打開、關閉和最小化的方式。使用「outlines」時，�
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "移動視窗或調整其大小時跟隨指標的內容：視窗本身、外框線，或與視窗邊框同寬的外框線。如果留空，則由佈景主題決定。"
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1138,15 +1138,15 @@ msgstr "非整數縮放的繪製方式。使用「mixed」時，只有自行繪�
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "繪製所有內容的方式：圖形處理器或軟體。「plain」沒有透明效果，「direct」不進行合成，「simple」還會省略動畫和陰影。「auto」表示使用啟動時偵測到的方式。"
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "顯示所有內容時使用的顏色數量。也可以使用墨水列表，例如「inks:black,white,orange」。「auto」表示使用顯示器支援的所有顏色。"
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "繪製的一個像素在每個方向上佔顯示器的多少像素，從 1 到 4。設為 2 時，所有內容都以四分之一的像素繪製。"
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1305,10 +1305,8 @@ msgid "Suggest words that you chose before first."
 msgstr "優先建議你先前選過的字詞。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "螢幕鍵盤出現的時機。「auto」表示在手機上，以及在其他裝置上觸碰文字欄位時。"
+msgstr "螢幕鍵盤出現的時機。「auto」表示在手機上，以及在其他裝置上觸碰文字欄位時。「pinned」表示一律顯示。"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1332,115 +1330,115 @@ msgstr "按下按鍵時，在手指上方顯示字母。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "輸入時在按鍵上方顯示字詞。"
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "按下空白鍵時修正字詞。"
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "學習你輸入的字詞。這些字詞會保留在此裝置上。"
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "永不建議的字詞，每行一個。"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "為字詞建議表情符號。"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "以所有已有鍵盤配置的語言建議字詞。"
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "在字母之間滑動來輸入字詞。"
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "使用印刷體引號和破折號。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "在字母上方顯示數字。"
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "顯示 Control 等按鍵的時機。「auto」表示在終端機和程式碼編輯器中。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "在字母下方顯示方向鍵。"
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "數字鍵盤的最上排是像手機一樣的 1 2 3，還是 7 8 9。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "顯示聽寫鍵（如果聽寫已開啟）。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "顯示書寫工具鍵。"
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "提供一個像觸控板一樣移動指標的頁面。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "在表情符號旁顯示貼圖（如果有的話）。"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "使用 9 個大按鍵的配置，例如「en japanese」。"
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "九宮格鍵盤的運作方式：由辭典找出字詞，或重複按按鍵直到出現正確的字母。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "鍵盤所在的位置。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "手機橫放時鍵盤所在的位置。「left」和「right」表示位於其他內容旁邊。"
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "按下按鍵時震動。"
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "按下按鍵時播放按鍵聲。"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "在大螢幕上提供更多按鍵，如同電腦鍵盤。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "在桌面上以面板顯示電腦鍵盤。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "該面板所在的位置。「screen」表示填滿整個螢幕。"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "面板的額外按鍵。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "在面板的按鍵下方顯示觸控板。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "在面板中顯示 F1 到 F12 和 Esc 鍵。"
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1800,31 +1798,31 @@ msgstr "其他電腦要求此螢幕時執行的動作：詢問使用者，或拒
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "螢幕保護程式顯示的內容。「random」表示每次都不同。"
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "閒置這麼多分鐘後啟動螢幕保護程式。設為 0 時，不會自動啟動。"
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "螢幕保護程式「訊息」顯示的內容。"
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "螢幕保護程式「圖片」所用影像的資料夾。如果留空，則為你的圖片資料夾。"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "閒置這麼多分鐘後關閉顯示器。設為 0 時，顯示器會保持開啟。"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "接上電源時，閒置這麼多分鐘後讓電腦進入睡眠。設為 0 時，不會自動睡眠。"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "使用電池時，閒置這麼多分鐘後讓電腦進入睡眠。設為 0 時，不會自動睡眠。"
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2127,10 +2125,8 @@ msgid "Show keys below the trackpad."
 msgstr "在觸控板下方顯示按鍵。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "線上背景圖片的來源：Wikimedia Commons、芝加哥藝術博物館或大都會藝術博物館。來源可以看到你的 IP 位址。"
+msgstr "線上背景圖片的來源：我們從 Wikimedia Commons 精選的圖片、Wikimedia Commons 的所有圖片、芝加哥藝術博物館或大都會藝術博物館。來源可以看到你的 IP 位址。"
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2185,28 +2181,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "當佈景主題未指定時，選單並排顯示或收在按鈕中的 App，例如 byo-notes=bar byo-paint=button。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "左上角的角落熱點：顯示所有視窗、App 的視窗或桌面。"
+msgstr "左上角的角落熱點：顯示所有視窗、App 的視窗或桌面，啟動螢幕保護程式，或關閉顯示器。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "右上角的角落熱點：顯示所有視窗、App 的視窗或桌面。"
+msgstr "右上角的角落熱點：顯示所有視窗、App 的視窗或桌面，啟動螢幕保護程式，或關閉顯示器。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "左下角的角落熱點：顯示所有視窗、App 的視窗或桌面。"
+msgstr "左下角的角落熱點：顯示所有視窗、App 的視窗或桌面，啟動螢幕保護程式，或關閉顯示器。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "右下角的角落熱點：顯示所有視窗、App 的視窗或桌面。"
+msgstr "右下角的角落熱點：顯示所有視窗、App 的視窗或桌面，啟動螢幕保護程式，或關閉顯示器。"
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

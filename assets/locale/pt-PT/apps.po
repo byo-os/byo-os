@@ -600,22 +600,22 @@ msgstr "ícones;símbolos;pictogramas;tema;nomes;design"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Instalar sistema"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Instalador do sistema"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Instala este sistema num disco"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "instalar;instalação;instalador;configurar;disco;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Personalize o sistema"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "preferências;configurações;conta;família;pessoas;grupos;sincronizar;tema;escuro;claro;destaque;contraste;movimento;teclado;atalhos;papel de parede;dock;ponteiro;rede;bluetooth;som;bateria;capturas de ecrã"
+msgstr "preferências;definições;configurações;conta;família;pessoas;grupos;sincronizar;tema;escuro;claro;destaque;contraste;movimento;teclado;atalhos;papel de parede;dock;ponteiro;rede;bluetooth;som;bateria;capturas de ecrã;proteção de ecrã;suspender;suspensão"
 
 #. The name of an app
 #: apps/reader/app.toml

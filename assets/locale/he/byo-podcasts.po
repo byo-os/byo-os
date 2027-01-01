@@ -705,7 +705,7 @@ msgstr "שולח את טקסט החיפוש שלכם אל LibriVox"
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "אין פרקים חדשים"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

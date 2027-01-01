@@ -600,22 +600,22 @@ msgstr "simgeler;ikonlar;semboller;piktogram;tema;adlar;tasarım"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Sistemi Yükle"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Sistem Yükleyici"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Bu sistemi bir diske yükleyin"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "yükle;kur;kurulum;yükleyici;disk;canlı;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Sisteminizi özelleştirin"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "tercihler;hesap;aile;kişiler;gruplar;eşzamanlama;senkronizasyon;tema;koyu;açık;vurgu rengi;kontrast;hareket;klavye;kısayollar;duvar kağıdı;dock;imleç;ağ;bluetooth;ses;pil;ekran resmi"
+msgstr "tercihler;ayarlar;hesap;aile;kişiler;gruplar;eşzamanlama;senkronizasyon;tema;koyu;açık;vurgu rengi;kontrast;hareket;klavye;kısayollar;duvar kağıdı;dock;imleç;ağ;bluetooth;ses;pil;ekran resmi;ekran koruyucu;uyku"
 
 #. The name of an app
 #: apps/reader/app.toml

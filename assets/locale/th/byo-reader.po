@@ -642,7 +642,7 @@ msgstr "รูปลักษณ์ข้อความ"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "เปิดหนังสือในตัวอ่าน"
 
 #~ msgid "Highlights"
 #~ msgstr "ส่วนสว่าง"

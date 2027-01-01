@@ -8,7 +8,7 @@ msgstr ""
 
 #: apps/installer/src/disks.rs
 msgid "External disk"
-msgstr ""
+msgstr "Externe schijf"
 
 #: apps/installer/src/disks.rs
 #: apps/installer/src/window/draw.rs
@@ -22,81 +22,81 @@ msgstr "In gebruik"
 
 #: apps/installer/src/disks.rs
 msgid "Too small"
-msgstr ""
+msgstr "Te klein"
 
 #: apps/installer/src/engine.rs
 msgid "Preparing the disk"
-msgstr ""
+msgstr "Schijf wordt voorbereid"
 
 #: apps/installer/src/engine.rs
 msgid "Installing the system"
-msgstr ""
+msgstr "Systeem wordt geïnstalleerd"
 
 #: apps/installer/src/engine.rs
 msgid "Copying the system"
-msgstr ""
+msgstr "Systeem wordt gekopieerd"
 
 #: apps/installer/src/engine.rs
 msgid "Setting up your account"
-msgstr ""
+msgstr "Je account wordt ingesteld"
 
 #: apps/installer/src/engine.rs
 msgid "Making the disk start up"
-msgstr ""
+msgstr "Schijf wordt opstartbaar gemaakt"
 
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
-msgstr ""
+msgstr "Voer een accountnaam in"
 
 #: apps/installer/src/plan.rs
 msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
-msgstr ""
+msgstr "Gebruik alleen kleine letters, cijfers, - en _, met een letter aan het begin"
 
 #: apps/installer/src/plan.rs
 msgid "The account name is too long"
-msgstr ""
+msgstr "De accountnaam is te lang"
 
 #: apps/installer/src/plan.rs
 msgid "The system uses this account name"
-msgstr ""
+msgstr "Het systeem gebruikt deze accountnaam"
 
 #: apps/installer/src/plan.rs
 msgid "Use only letters, digits and - in the computer name"
-msgstr ""
+msgstr "Gebruik alleen letters, cijfers en - in de computernaam"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "The name can’t contain “:”, “,” or “=”"
-msgstr ""
+msgstr "De naam mag geen ‘:’, ‘,’ of ‘=’ bevatten"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "Enter a password"
-msgstr ""
+msgstr "Voer een wachtwoord in"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
-msgstr ""
+msgstr "De schijf is niet meer verbonden"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” can’t be used: {why}"
-msgstr ""
+msgstr "‘{name}’ kan niet worden gebruikt: {why}"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” has changed since you chose it. Nothing was written to it."
-msgstr ""
+msgstr "‘{name}’ is gewijzigd sinds je deze schijf koos. Er is niets op geschreven."
 
 #: apps/installer/src/plan.rs
 msgid "There is no longer enough free space on the disk"
-msgstr ""
+msgstr "Er is niet meer genoeg vrije ruimte op de schijf"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
-msgstr ""
+msgstr "Installeer {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Welcome to {system}"
-msgstr ""
+msgstr "Welkom bij {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Time Zone"
@@ -104,115 +104,115 @@ msgstr "Tijdzone"
 
 #: apps/installer/src/window/draw.rs
 msgid "Your Account"
-msgstr ""
+msgstr "Je account"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
-msgstr ""
+msgstr "Klaar om te installeren"
 
 #: apps/installer/src/window/draw.rs
 msgid "Installing {system}"
-msgstr ""
+msgstr "{system} wordt geïnstalleerd"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Is Installed"
-msgstr ""
+msgstr "{system} is geïnstalleerd"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Couldn’t Be Installed"
-msgstr ""
+msgstr "{system} kan niet worden geïnstalleerd"
 
 #: apps/installer/src/window/draw.rs
 msgid "Try {system}"
-msgstr ""
+msgstr "Probeer {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep Trying"
-msgstr ""
+msgstr "Blijf proberen"
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart Now"
-msgstr ""
+msgstr "Herstart nu"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
-msgstr ""
+msgstr "Houd de computer aan en aangesloten op netstroom. Je kunt intussen andere apps gebruiken."
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
-msgstr ""
+msgstr "Herstart de computer om het te gebruiken. Verwijder de schijf of het USB-station wanneer het scherm donker wordt."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "Je kunt het systeem ook blijven proberen. Wijzigingen die je aanbrengt, gaan verloren wanneer je herstart."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr ""
+msgstr "Je kunt {system} proberen zonder iets aan deze computer te wijzigen, of het op een schijf installeren. Alles wat je tijdens het proberen doet, gaat verloren wanneer je herstart."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
-msgstr ""
+msgstr "De taal van het systeem en de apps, en hoe datums en getallen worden geschreven"
 
 #: apps/installer/src/window/draw.rs
 msgid "Language and region"
-msgstr ""
+msgstr "Taal en regio"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose the layout that matches what is printed on your keyboard."
-msgstr ""
+msgstr "Kies de indeling die overeenkomt met wat er op je toetsenbord staat."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Layouts"
-msgstr ""
+msgstr "Zoek indelingen"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose a city in your time zone."
-msgstr ""
+msgstr "Kies een stad in je tijdzone."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Cities"
-msgstr ""
+msgstr "Zoek steden"
 
 #: apps/installer/src/window/draw.rs
 msgid "Type here to try the current layout"
-msgstr ""
+msgstr "Typ hier om de huidige indeling te proberen"
 
 #: apps/installer/src/window/draw.rs
 msgid "Erase {name}"
-msgstr ""
+msgstr "Wis {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{name}, erased"
-msgstr ""
+msgstr "{name}, wordt gewist"
 
 #: apps/installer/src/window/draw.rs
 msgid "{size} of free space on {name}"
-msgstr ""
+msgstr "{size} vrije ruimte op {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{path} has no partitions."
-msgstr ""
+msgstr "{path} heeft geen partities."
 
 #: apps/installer/src/window/draw.rs
 msgid "This deletes everything on {path}: {names}."
-msgstr ""
+msgstr "Hiermee wordt alles op {path} verwijderd: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "What is on {path} stays there: {names}."
-msgstr ""
+msgstr "Wat op {path} staat, blijft daar: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
-msgstr ""
+msgstr "Er is geen schijf die kan worden gebruikt. Er is een schijf van minstens 26 GB nodig waarvan niets in gebruik is. Sluit een andere schijf aan en kies ‘Vernieuw’."
 
 #: apps/installer/src/window/draw.rs
 msgid "Where to install {system}"
-msgstr ""
+msgstr "Waar {system} wordt geïnstalleerd"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
-msgstr ""
+msgstr "Niemand kan de bestanden lezen zonder het wachtwoord, zelfs niet als de schijf in een andere computer wordt geplaatst."
 
 #: apps/installer/src/window/draw.rs
 msgid "Security"
@@ -220,15 +220,15 @@ msgstr "Beveiliging"
 
 #: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
-msgstr ""
+msgstr "Versleutel de schijf"
 
 #: apps/installer/src/window/draw.rs
 msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
-msgstr ""
+msgstr "Je voert het in telkens wanneer de computer opstart. Als je het vergeet, kunnen je bestanden niet worden hersteld."
 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
-msgstr ""
+msgstr "Herhaal wachtwoord"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -236,7 +236,7 @@ msgstr "Volledige naam"
 
 #: apps/installer/src/window/draw.rs
 msgid "Also the name of your home folder"
-msgstr ""
+msgstr "Ook de naam van je thuismap"
 
 #: apps/installer/src/window/draw.rs
 msgid "Account name"
@@ -244,76 +244,76 @@ msgstr "Accountnaam"
 
 #: apps/installer/src/window/draw.rs
 msgid "How other devices see this computer"
-msgstr ""
+msgstr "Hoe andere apparaten deze computer zien"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "Computer name"
-msgstr ""
+msgstr "Computernaam"
 
 #: apps/installer/src/window/draw.rs
 msgid "Without asking for the password when the computer starts"
-msgstr ""
+msgstr "Zonder om het wachtwoord te vragen wanneer de computer opstart"
 
 #: apps/installer/src/window/draw.rs
 msgid "Log in automatically"
-msgstr ""
+msgstr "Log automatisch in"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nothing has been changed on the disk yet."
-msgstr ""
+msgstr "Er is nog niets op de schijf gewijzigd."
 
 #: apps/installer/src/window/draw.rs
 msgid "Starting"
-msgstr ""
+msgstr "Wordt gestart"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
-msgstr ""
+msgstr "Het installatieprogramma kan niet worden gestart: {reason}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installation ended unexpectedly."
-msgstr ""
+msgstr "De installatie is onverwacht gestopt."
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
-msgstr ""
+msgstr "De wachtwoorden komen niet overeen"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
-msgstr ""
+msgstr "De toetsenbordindeling kan niet worden gewijzigd."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
-msgstr ""
+msgstr "Het bureaublad start opnieuw met deze indeling. Bewaar eerst je werk in andere apps. Daarna gaat de installatie vanaf hier verder."
 
 #: apps/installer/src/window.rs
 msgid "Use this keyboard layout?"
-msgstr ""
+msgstr "Deze toetsenbordindeling gebruiken?"
 
 #: apps/installer/src/window.rs
 msgid "Use Layout"
-msgstr ""
+msgstr "Gebruik indeling"
 
 #: apps/installer/src/window.rs
 msgid "Erase “{name}” and install {system}?"
-msgstr ""
+msgstr "‘{name}’ wissen en {system} installeren?"
 
 #: apps/installer/src/window.rs
 msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr ""
+msgstr "Alle bestanden en systemen op deze schijf worden verwijderd. Dit kan niet ongedaan worden gemaakt."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
-msgstr ""
+msgstr "Wis en installeer"
 
 #: apps/installer/src/window.rs
 msgid "Install {system} on “{name}”?"
-msgstr ""
+msgstr "{system} op ‘{name}’ installeren?"
 
 #: apps/installer/src/window.rs
 msgid "New partitions are made in the free space. What else is on the disk stays there."
-msgstr ""
+msgstr "In de vrije ruimte worden nieuwe partities gemaakt. Wat verder op de schijf staat, blijft daar."
 
 #: apps/installer/src/window.rs
 msgid "Time zone"
@@ -329,4 +329,4 @@ msgstr "Account"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
-msgstr ""
+msgstr "Start de computer op vanaf een schijf of USB-station om het systeem te installeren."

@@ -314,7 +314,7 @@ msgstr "Немає нотаток"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "Найновіша нотатка"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "BYO/OSコレクション"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "おなじみの場所"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "カリフォルニア"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "サンプルピクチャ"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "砂漠"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "スペース"
+msgstr "宇宙"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "空と天気"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "静かな風景"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "個性派の動物たち"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -80,7 +80,7 @@ msgstr "都市"
 
 #: services/wallpapers/src/commons.rs
 msgid "Architecture"
-msgstr "アーキテクチャ"
+msgstr "建築"
 
 #: services/wallpapers/src/commons.rs
 msgid "Night"
@@ -120,15 +120,15 @@ msgstr "画像を保存できませんでした：{error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "提供元が不明です"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "画像がもうありません"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "別の画像が選択されました"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

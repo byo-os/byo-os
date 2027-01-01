@@ -8,44 +8,44 @@ msgstr ""
 
 #: services/widgets/tiny/src/moon.rs
 msgid "New Moon"
-msgstr ""
+msgstr "เดือนดับ"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Crescent"
-msgstr ""
+msgstr "จันทร์เสี้ยวข้างขึ้น"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "First Quarter"
-msgstr ""
+msgstr "จันทร์ครึ่งดวงข้างขึ้น"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waxing Gibbous"
-msgstr ""
+msgstr "จันทร์ค่อนดวงข้างขึ้น"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full Moon"
-msgstr ""
+msgstr "พระจันทร์เต็มดวง"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Gibbous"
-msgstr ""
+msgstr "จันทร์ค่อนดวงข้างแรม"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Last Quarter"
-msgstr ""
+msgstr "จันทร์ครึ่งดวงข้างแรม"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Waning Crescent"
-msgstr ""
+msgstr "จันทร์เสี้ยวข้างแรม"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "{share} illuminated"
-msgstr ""
+msgstr "ส่วนสว่าง {share}"
 
 #: services/widgets/tiny/src/moon.rs
 msgid "Full moon in {count} day"
 msgid_plural "Full moon in {count} days"
-msgstr[0] ""
+msgstr[0] "พระจันทร์เต็มดวงในอีก {count} วัน"
 
 #: services/widgets/tiny/src/photo.rs
 msgid "No Photos"
@@ -58,29 +58,29 @@ msgstr "ตัวตั้งเวลา"
 #: services/widgets/tiny/src/timer.rs
 msgid "The timer for {count} minute has ended."
 msgid_plural "The timer for {count} minutes has ended."
-msgstr[0] ""
+msgstr[0] "ตัวตั้งเวลา {count} นาทีสิ้นสุดแล้ว"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Time’s Up"
-msgstr ""
+msgstr "หมดเวลา"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Start Again"
-msgstr ""
+msgstr "เริ่มอีกครั้ง"
 
 #: services/widgets/tiny/src/timer.rs
 msgid "Button {number, number}"
-msgstr ""
+msgstr "ปุ่ม {number, number}"
 
 #: services/widgets/tiny/src/timer.rs
 msgctxt "minutes"
 msgid "min"
-msgstr ""
+msgstr "นาที"
 
 #: services/widgets/tiny/src/word.rs
 msgid "WORD OF THE DAY"
-msgstr ""
+msgstr "คำศัพท์ประจำวัน"
 
 #: services/widgets/tiny/src/word.rs
 msgid "Get a dictionary in the app Dictionary to see what it means."
-msgstr ""
+msgstr "รับพจนานุกรมในแอปพจนานุกรมเพื่อดูความหมาย"

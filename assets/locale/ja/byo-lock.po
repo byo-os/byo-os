@@ -23,19 +23,19 @@ msgstr "PIN"
 
 #: services/lock/src/draw.rs
 msgid "Use PIN"
-msgstr ""
+msgstr "PINを使用"
 
 #: services/lock/src/draw.rs
 msgid "Use Pattern"
-msgstr ""
+msgstr "パターンを使用"
 
 #: services/lock/src/draw.rs
 msgid "Use Password"
-msgstr ""
+msgstr "パスワードを使用"
 
 #: services/lock/src/draw.rs
 msgid "Use Face"
-msgstr ""
+msgstr "顔を使用"
 
 #: services/lock/src/draw.rs
 #: services/lock/src/phone.rs
@@ -81,121 +81,121 @@ msgstr "カメラが見つかりませんでした。"
 
 #: services/lock/src/face.rs
 msgid "The face models aren’t installed."
-msgstr ""
+msgstr "顔認識モデルがインストールされていません。"
 
 #: services/lock/src/face.rs
 #: services/lock/src/setup.rs
 msgid "Look at the camera."
-msgstr ""
+msgstr "カメラを見てください。"
 
 #: services/lock/src/face.rs
 msgid "Only one person should be in front of the camera."
-msgstr ""
+msgstr "カメラの前には1人だけで立ってください。"
 
 #: services/lock/src/face.rs
 msgid "Move closer to the camera."
-msgstr ""
+msgstr "カメラに近づいてください。"
 
 #: services/lock/src/face.rs
 msgid "It’s hard to see you. Try more light in front of you, and less behind you."
-msgstr ""
+msgstr "顔がよく見えません。正面をもっと明るくし、背後の光を減らしてみてください。"
 
 #: services/lock/src/face.rs
 msgid "Turn your head slowly."
-msgstr ""
+msgstr "頭をゆっくり動かしてください。"
 
 #: services/lock/src/face.rs
 msgid "Your face couldn’t be recorded. Try again with more light."
-msgstr ""
+msgstr "顔を記録できませんでした。もっと明るい場所でもう一度試してください。"
 
 #: services/lock/src/fingers.rs
 msgid "Right Index Finger"
-msgstr ""
+msgstr "右手の人差し指"
 
 #: services/lock/src/fingers.rs
 msgid "Right Thumb"
-msgstr ""
+msgstr "右手の親指"
 
 #: services/lock/src/fingers.rs
 msgid "Right Middle Finger"
-msgstr ""
+msgstr "右手の中指"
 
 #: services/lock/src/fingers.rs
 msgid "Right Ring Finger"
-msgstr ""
+msgstr "右手の薬指"
 
 #: services/lock/src/fingers.rs
 msgid "Right Little Finger"
-msgstr ""
+msgstr "右手の小指"
 
 #: services/lock/src/fingers.rs
 msgid "Left Index Finger"
-msgstr ""
+msgstr "左手の人差し指"
 
 #: services/lock/src/fingers.rs
 msgid "Left Thumb"
-msgstr ""
+msgstr "左手の親指"
 
 #: services/lock/src/fingers.rs
 msgid "Left Middle Finger"
-msgstr ""
+msgstr "左手の中指"
 
 #: services/lock/src/fingers.rs
 msgid "Left Ring Finger"
-msgstr ""
+msgstr "左手の薬指"
 
 #: services/lock/src/fingers.rs
 msgid "Left Little Finger"
-msgstr ""
+msgstr "左手の小指"
 
 #: services/lock/src/fingers.rs
 #: services/lock/src/setup.rs
 msgid "No fingerprint reader was found."
-msgstr ""
+msgstr "指紋リーダーが見つかりませんでした。"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t know any fingers."
-msgstr ""
+msgstr "指紋リーダーに指が登録されていません。"
 
 #: services/lock/src/fingers.rs
 msgid "You aren’t allowed to use the fingerprint reader."
-msgstr ""
+msgstr "指紋リーダーを使用する権限がありません。"
 
 #: services/lock/src/fingers.rs
 msgid "Another program is using the fingerprint reader."
-msgstr ""
+msgstr "別のプログラムが指紋リーダーを使用しています。"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t work."
-msgstr ""
+msgstr "指紋リーダーが動作しません。"
 
 #: services/lock/src/fingers.rs
 msgid "Try again."
-msgstr ""
+msgstr "もう一度試してください。"
 
 #: services/lock/src/fingers.rs
 msgid "Swipe your finger a bit longer."
-msgstr ""
+msgstr "指をもう少し長くスライドさせてください。"
 
 #: services/lock/src/fingers.rs
 msgid "Put your finger on the middle of the reader."
-msgstr ""
+msgstr "指をリーダーの中央に置いてください。"
 
 #: services/lock/src/fingers.rs
 msgid "Lift your finger, then try again."
-msgstr ""
+msgstr "指を離してから、もう一度試してください。"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader knows this finger already."
-msgstr ""
+msgstr "この指はすでに指紋リーダーに登録されています。"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader has no space for another finger."
-msgstr ""
+msgstr "指紋リーダーにはこれ以上指を登録できません。"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader was disconnected."
-msgstr ""
+msgstr "指紋リーダーの接続が解除されました。"
 
 #: services/lock/src/greetd.rs
 msgid "Login failed"
@@ -225,20 +225,20 @@ msgstr "パスワードが正しくありません"
 
 #: services/lock/src/main.rs
 msgid "A PIN has only digits"
-msgstr ""
+msgstr "PINに使えるのは数字だけです"
 
 #: services/lock/src/main.rs
 msgid "Incorrect pattern"
-msgstr ""
+msgstr "パターンが正しくありません"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
 msgid "Incorrect PIN"
-msgstr ""
+msgstr "PINが正しくありません"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your password."
-msgstr ""
+msgstr "試行回数が多すぎます。パスワードを入力してください。"
 
 #: services/lock/src/main.rs
 msgid "Lock Screen"
@@ -246,35 +246,35 @@ msgstr "画面をロック"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
-msgstr ""
+msgstr "試行回数が多すぎます。PINを入力してください。"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Draw your pattern."
-msgstr ""
+msgstr "試行回数が多すぎます。パターンを描いてください。"
 
 #: services/lock/src/main.rs
 msgid "Face not recognized"
-msgstr ""
+msgstr "顔を認識できません"
 
 #: services/lock/src/main.rs
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "指紋を認識できません"
 
 #: services/lock/src/main.rs
 msgid "Looking for your face…"
-msgstr ""
+msgstr "顔を探しています…"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader or your security key"
-msgstr ""
+msgstr "指紋リーダーまたはセキュリティキーにタッチしてください"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader"
-msgstr ""
+msgstr "指紋リーダーにタッチしてください"
 
 #: services/lock/src/main.rs
 msgid "Touch your security key"
-msgstr ""
+msgstr "セキュリティキーにタッチしてください"
 
 #: services/lock/src/pam.rs
 msgid "Passwords can’t be checked on this computer"
@@ -294,7 +294,7 @@ msgstr "認証に失敗しました（{result}）"
 
 #: services/lock/src/pattern.rs
 msgid "Pattern"
-msgstr ""
+msgstr "パターン"
 
 #: services/lock/src/phone.rs
 msgid "Swipe up to unlock"
@@ -302,63 +302,63 @@ msgstr "上にスワイプしてロック解除"
 
 #: services/lock/src/setup.rs
 msgid "Set PIN"
-msgstr ""
+msgstr "PINを設定"
 
 #: services/lock/src/setup.rs
 msgid "Set Pattern"
-msgstr ""
+msgstr "パターンを設定"
 
 #: services/lock/src/setup.rs
 msgid "Add Fingerprint"
-msgstr ""
+msgstr "指紋を追加"
 
 #: services/lock/src/setup.rs
 msgid "Add Security Key"
-msgstr ""
+msgstr "セキュリティキーを追加"
 
 #: services/lock/src/setup.rs
 msgid "Set Up Face Recognition"
-msgstr ""
+msgstr "顔認識を設定"
 
 #: services/lock/src/setup.rs
 msgid "It doesn’t work on this computer."
-msgstr ""
+msgstr "このコンピューターでは使用できません。"
 
 #: services/lock/src/setup.rs
 msgid "This couldn’t be saved ({reason})."
-msgstr ""
+msgstr "保存できませんでした（{reason}）。"
 
 #: services/lock/src/setup.rs
 msgid "Your account has no password. Set one first."
-msgstr ""
+msgstr "アカウントにパスワードがありません。先に設定してください。"
 
 #: services/lock/src/setup.rs
 msgid "The PINs don’t match. Try again."
-msgstr ""
+msgstr "PINが一致しません。もう一度試してください。"
 
 #: services/lock/src/setup.rs
 msgid "Connect at least 4 dots."
-msgstr ""
+msgstr "4個以上の点をつないでください。"
 
 #: services/lock/src/setup.rs
 msgid "The patterns don’t match. Try again."
-msgstr ""
+msgstr "パターンが一致しません。もう一度試してください。"
 
 #: services/lock/src/setup.rs
 msgid "Add Another Finger…"
-msgstr ""
+msgstr "別の指を追加…"
 
 #: services/lock/src/setup.rs
 msgid "Add Another Key…"
-msgstr ""
+msgstr "別のキーを追加…"
 
 #: services/lock/src/setup.rs
 msgid "Add Finger"
-msgstr ""
+msgstr "指を追加"
 
 #: services/lock/src/setup.rs
 msgid "Use Known Fingers"
-msgstr ""
+msgstr "登録済みの指を使用"
 
 #: services/lock/src/setup.rs
 msgid "Start"
@@ -366,124 +366,124 @@ msgstr "開始"
 
 #: services/lock/src/setup.rs
 msgid "Enter your password to change how the screen is unlocked."
-msgstr ""
+msgstr "画面のロック解除方法を変更するには、パスワードを入力してください。"
 
 #: services/lock/src/setup.rs
 msgid "Checking this computer…"
-msgstr ""
+msgstr "このコンピューターを確認しています…"
 
 #: services/lock/src/setup.rs
 msgid "Choose a PIN of 4 to 16 digits."
-msgstr ""
+msgstr "4〜16桁のPINを選択してください。"
 
 #: services/lock/src/setup.rs
 msgid "New PIN"
-msgstr ""
+msgstr "新しいPIN"
 
 #: services/lock/src/setup.rs
 msgid "After 5 wrong attempts, only your password unlocks the screen."
-msgstr ""
+msgstr "5回間違えると、パスワードでしか画面のロックを解除できなくなります。"
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN again."
-msgstr ""
+msgstr "PINをもう一度入力してください。"
 
 #: services/lock/src/setup.rs
 msgid "Draw a pattern that connects at least 4 dots."
-msgstr ""
+msgstr "4個以上の点をつなぐパターンを描いてください。"
 
 #: services/lock/src/setup.rs
 msgid "Draw the pattern again."
-msgstr ""
+msgstr "パターンをもう一度描いてください。"
 
 #: services/lock/src/setup.rs
 msgid "Others can easily see a pattern while you draw it. A PIN is safer."
-msgstr ""
+msgstr "パターンは描いているところを人に見られやすいものです。PINのほうが安全です。"
 
 #: services/lock/src/setup.rs
 msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
-msgstr ""
+msgstr "{finger}：完了するまで、指紋リーダーにタッチして離す動作を繰り返してください。"
 
 #: services/lock/src/setup.rs
 msgid "The reader knows these already: {names}"
-msgstr ""
+msgstr "リーダーに登録済みの指：{names}"
 
 #: services/lock/src/setup.rs
 msgid "Finger"
-msgstr ""
+msgstr "指"
 
 #: services/lock/src/setup.rs
 msgid "All fingers that the reader knows unlock the screen."
-msgstr ""
+msgstr "リーダーに登録されているすべての指で画面のロックを解除できます。"
 
 #: services/lock/src/setup.rs
 msgid "Connect your security key, and touch it once it blinks."
-msgstr ""
+msgstr "セキュリティキーを接続し、点滅したらタッチしてください。"
 
 #: services/lock/src/setup.rs
 msgid "Whoever has this key can unlock the screen with it."
-msgstr ""
+msgstr "このキーを持っている人は誰でも画面のロックを解除できます。"
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN of your security key."
-msgstr ""
+msgstr "セキュリティキーのPINを入力してください。"
 
 #: services/lock/src/setup.rs
 msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
-msgstr ""
+msgstr "カメラで顔を見て数値に変換します。数値はこのコンピューターに保管され、画像は残りません。"
 
 #: services/lock/src/setup.rs
 msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
-msgstr ""
+msgstr "PINほど安全ではありません。よく似た人や鮮明な顔写真で画面のロックが解除されることがあります。"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your fingerprint now."
-msgstr ""
+msgstr "指紋で画面のロックを解除できるようになりました。"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your security key now."
-msgstr ""
+msgstr "セキュリティキーで画面のロックを解除できるようになりました。"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your face now."
-msgstr ""
+msgstr "顔で画面のロックを解除できるようになりました。"
 
 #: services/lock/src/tokens.rs
 msgid "Security key"
-msgstr ""
+msgstr "セキュリティキー"
 
 #: services/lock/src/tokens.rs
 msgid "Connect only the security key that you want to add."
-msgstr ""
+msgstr "追加するセキュリティキーだけを接続してください。"
 
 #: services/lock/src/tokens.rs
 msgid "This security key was added already."
-msgstr ""
+msgstr "このセキュリティキーはすでに追加されています。"
 
 #: services/lock/src/tokens.rs
 msgid "This security key is blocked, as its PIN was wrong too often."
-msgstr ""
+msgstr "PINを間違えた回数が多すぎるため、このセキュリティキーはブロックされています。"
 
 #: services/lock/src/tokens.rs
 msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
-msgstr ""
+msgstr "PINを間違えた回数が多すぎます。セキュリティキーの接続を解除してから、もう一度接続してください。"
 
 #: services/lock/src/tokens.rs
 msgid "The security key doesn’t work."
-msgstr ""
+msgstr "セキュリティキーが動作しません。"
 
 #: services/lock/src/ways.rs
 msgid "Use only digits."
-msgstr ""
+msgstr "数字だけを使ってください。"
 
 #: services/lock/src/ways.rs
 msgid "Use at least 4 digits."
-msgstr ""
+msgstr "4桁以上にしてください。"
 
 #: services/lock/src/ways.rs
 msgid "Use at most 16 digits."
-msgstr ""
+msgstr "16桁以下にしてください。"
 
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
-msgstr ""
+msgstr "このPINは簡単に推測されます。"

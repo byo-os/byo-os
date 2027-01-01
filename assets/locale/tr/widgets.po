@@ -14,22 +14,22 @@ msgstr "Yedekleme"
 #. What a widget shows
 #: services/widgets/widgets/backup.toml
 msgid "When files were backed up the last time."
-msgstr ""
+msgstr "Dosyaların en son ne zaman yedeklendiği."
 
 #. What a widget shows
 #: services/widgets/widgets/battery.toml
 msgid "How full the battery is, and how long it lasts."
-msgstr ""
+msgstr "Pilin ne kadar dolu olduğu ve ne kadar dayanacağı."
 
 #. The name of a widget
 #: services/widgets/widgets/battery.toml
 msgid "Batteries"
-msgstr ""
+msgstr "Piller"
 
 #. What a widget shows
 #: services/widgets/widgets/battery.toml
 msgid "The batteries of this computer, headphones, mice and keyboards."
-msgstr ""
+msgstr "Bu bilgisayarın, kulaklıkların, farelerin ve klavyelerin pilleri."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -39,7 +39,7 @@ msgstr "Ay"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "The days of this month. The large one also shows when there are events."
-msgstr ""
+msgstr "Bu ayın günleri. Büyük olan, etkinliklerin ne zaman olduğunu da gösterir."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -49,7 +49,7 @@ msgstr "Sıradakiler"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "Today, and the next events in your calendars."
-msgstr ""
+msgstr "Bugün ve takvimlerinizdeki sıradaki etkinlikler."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -59,7 +59,7 @@ msgstr "Anımsatıcılar"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "What is due. Click a circle to complete a reminder."
-msgstr ""
+msgstr "Zamanı gelenler. Bir anımsatıcıyı tamamlamak için daireyi tıklayın."
 
 #. The name of a widget
 #: services/widgets/widgets/capture.toml
@@ -69,7 +69,7 @@ msgstr "Ekran Resmi"
 #. What a widget shows
 #: services/widgets/widgets/capture.toml
 msgid "Take a picture or a video of the screen."
-msgstr ""
+msgstr "Ekranın resmini veya videosunu çekin."
 
 #. The name of a widget
 #: services/widgets/widgets/clipboard.toml
@@ -79,7 +79,7 @@ msgstr "Pano"
 #. What a widget shows
 #: services/widgets/widgets/clipboard.toml
 msgid "What was copied last. Click something to copy it again."
-msgstr ""
+msgstr "En son kopyalananlar. Yeniden kopyalamak için birini tıklayın."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
@@ -89,77 +89,77 @@ msgstr "Saat"
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "A clock with hands, here or in another city."
-msgstr ""
+msgstr "Burada veya başka bir şehirde, ibreli bir saat."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Digital Clock"
-msgstr ""
+msgstr "Dijital Saat"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The time in large digits, with the date."
-msgstr ""
+msgstr "Büyük rakamlarla saat, tarihle birlikte."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "World Clock"
-msgstr ""
+msgstr "Dünya Saati"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The time in several cities."
-msgstr ""
+msgstr "Birkaç şehirde saat."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Year Progress"
-msgstr ""
+msgstr "Yılın İlerlemesi"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "How much of the year is over."
-msgstr ""
+msgstr "Yılın ne kadarının geçtiği."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Countdown"
-msgstr ""
+msgstr "Geri Sayım"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The days until something that you look forward to."
-msgstr ""
+msgstr "Dört gözle beklediğiniz bir şeye kalan günler."
 
 #. The name of a widget
 #: services/widgets/widgets/controls.toml
 msgid "Quick Controls"
-msgstr ""
+msgstr "Hızlı Denetimler"
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
-msgstr ""
+msgstr "Wi-Fi, Bluetooth, Rahatsız Etme ve daha fazlası."
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "The volume, and the brightness of the display."
-msgstr ""
+msgstr "Ses yüksekliği ve ekranın parlaklığı."
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "What this computer is connected to."
-msgstr ""
+msgstr "Bu bilgisayarın neye bağlı olduğu."
 
 #. The name of a widget
 #: services/widgets/widgets/files.toml
 msgid "Recent Files"
-msgstr ""
+msgstr "Son Dosyalar"
 
 #. What a widget shows
 #: services/widgets/widgets/files.toml
 msgid "The newest files in a folder."
-msgstr ""
+msgstr "Bir klasördeki en yeni dosyalar."
 
 #. The name of a widget
 #: services/widgets/widgets/mail.toml
@@ -169,7 +169,7 @@ msgstr "Gelen Kutusu"
 #. What a widget shows
 #: services/widgets/widgets/mail.toml
 msgid "How many emails are unread, or the newest ones."
-msgstr ""
+msgstr "Kaç e-postanın okunmadığı veya en yenileri."
 
 #. The name of a widget
 #: services/widgets/widgets/media.toml
@@ -179,7 +179,7 @@ msgstr "Şu An Çalan"
 #. What a widget shows
 #: services/widgets/widgets/media.toml
 msgid "What is playing, with buttons to pause and skip."
-msgstr ""
+msgstr "Çalan içerik, duraklatma ve atlama düğmeleriyle."
 
 #. The name of a widget
 #: services/widgets/widgets/messages.toml
@@ -189,27 +189,27 @@ msgstr "Mesajlar"
 #. What a widget shows
 #: services/widgets/widgets/messages.toml
 msgid "How many messages are unread, or the newest conversations."
-msgstr ""
+msgstr "Kaç iletinin okunmadığı veya en yeni sohbetler."
 
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr ""
+msgstr "Ay"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml
 msgid "What the moon looks like tonight."
-msgstr ""
+msgstr "Ayın bu gece nasıl göründüğü."
 
 #. The name of a widget
 #: services/widgets/widgets/notes.toml
 msgid "Recent Notes"
-msgstr ""
+msgstr "Son Notlar"
 
 #. What a widget shows
 #: services/widgets/widgets/notes.toml
 msgid "Pinned notes and the newest ones."
-msgstr ""
+msgstr "Sabitlenen notlar ve en yenileri."
 
 #. The name of a widget
 #: services/widgets/widgets/notes.toml
@@ -219,7 +219,7 @@ msgstr "Not"
 #. What a widget shows
 #: services/widgets/widgets/notes.toml
 msgid "One note, as on paper."
-msgstr ""
+msgstr "Kâğıt üzerindeymiş gibi tek bir not."
 
 #. The name of a widget
 #: services/widgets/widgets/people.toml
@@ -229,7 +229,7 @@ msgstr "Doğum Günleri"
 #. What a widget shows
 #: services/widgets/widgets/people.toml
 msgid "Who in your contacts has a birthday soon."
-msgstr ""
+msgstr "Kişilerinizden kimin yakında doğum günü olduğu."
 
 #. The name of a widget
 #: services/widgets/widgets/photo.toml
@@ -239,27 +239,27 @@ msgstr "Fotoğraf"
 #. What a widget shows
 #: services/widgets/widgets/photo.toml
 msgid "A photo from a folder, and another one every hour."
-msgstr ""
+msgstr "Bir klasörden bir fotoğraf, her saat başka biri."
 
 #. The name of a widget
 #: services/widgets/widgets/podcasts.toml
 msgid "Episodes"
-msgstr ""
+msgstr "Bölümler"
 
 #. What a widget shows
 #: services/widgets/widgets/podcasts.toml
 msgid "New episodes, and those you have started."
-msgstr ""
+msgstr "Yeni bölümler ve başladıklarınız."
 
 #. The name of a widget
 #: services/widgets/widgets/reader.toml
 msgid "Continue Reading"
-msgstr ""
+msgstr "Okumaya Devam Et"
 
 #. What a widget shows
 #: services/widgets/widgets/reader.toml
 msgid "The book that you read last, and how far you are."
-msgstr ""
+msgstr "En son okuduğunuz kitap ve nerede kaldığınız."
 
 #. The name of a widget
 #: services/widgets/widgets/shortcuts.toml
@@ -269,7 +269,7 @@ msgstr "Uygulamalar"
 #. What a widget shows
 #: services/widgets/widgets/shortcuts.toml
 msgid "The apps that you choose."
-msgstr ""
+msgstr "Seçtiğiniz uygulamalar."
 
 #. The name of a widget
 #: services/widgets/widgets/stocks.toml
@@ -279,7 +279,7 @@ msgstr "Borsa"
 #. What a widget shows
 #: services/widgets/widgets/stocks.toml
 msgid "The first prices of your watchlist."
-msgstr ""
+msgstr "İzleme listenizin ilk fiyatları."
 
 #. The name of a widget
 #: services/widgets/widgets/system.toml
@@ -289,27 +289,27 @@ msgstr "CPU"
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How busy the processor is."
-msgstr ""
+msgstr "İşlemcinin ne kadar meşgul olduğu."
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much memory is used."
-msgstr ""
+msgstr "Ne kadar bellek kullanıldığı."
 
 #. The name of a widget
 #: services/widgets/widgets/system.toml
 msgid "Network Speed"
-msgstr ""
+msgstr "Ağ Hızı"
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much is received and sent."
-msgstr ""
+msgstr "Ne kadar veri alınıp gönderildiği."
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much space is left on your disks."
-msgstr ""
+msgstr "Disklerinizde ne kadar yer kaldığı."
 
 #. The name of a widget
 #: services/widgets/widgets/tasks.toml
@@ -319,7 +319,7 @@ msgstr "Görevler"
 #. What a widget shows
 #: services/widgets/widgets/tasks.toml
 msgid "What takes a while, such as copying files, and how far it is."
-msgstr ""
+msgstr "Dosya kopyalama gibi zaman alan işler ve ne kadar ilerledikleri."
 
 #. The name of a widget
 #: services/widgets/widgets/timer.toml
@@ -329,7 +329,7 @@ msgstr "Zamanlayıcı"
 #. What a widget shows
 #: services/widgets/widgets/timer.toml
 msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
-msgstr ""
+msgstr "Bir zamanlayıcı başlatın. Çalışırken menü çubuğunda ve görevler arasında da görünür."
 
 #. The name of a widget
 #: services/widgets/widgets/wallpaper.toml
@@ -339,7 +339,7 @@ msgstr "Duvar kâğıdı"
 #. What a widget shows
 #: services/widgets/widgets/wallpaper.toml
 msgid "The picture on the desktop, who made it, and a button for another one."
-msgstr ""
+msgstr "Masaüstündeki resim, onu kimin yaptığı ve başka bir resim için bir düğme."
 
 #. The name of a widget
 #: services/widgets/widgets/weather.toml
@@ -349,24 +349,24 @@ msgstr "Hava Durumu"
 #. What a widget shows
 #: services/widgets/widgets/weather.toml
 msgid "The weather now, and during the next hours and days."
-msgstr ""
+msgstr "Şu anki, önümüzdeki saatlerdeki ve günlerdeki hava."
 
 #. The name of a widget
 #: services/widgets/widgets/weather.toml
 msgid "Sunrise and Sunset"
-msgstr ""
+msgstr "Gün Doğumu ve Gün Batımı"
 
 #. What a widget shows
 #: services/widgets/widgets/weather.toml
 msgid "When the sun rises and sets, and where it is now."
-msgstr ""
+msgstr "Güneşin ne zaman doğup battığı ve şimdi nerede olduğu."
 
 #. The name of a widget
 #: services/widgets/widgets/word.toml
 msgid "Word of the Day"
-msgstr ""
+msgstr "Günün Sözcüğü"
 
 #. What a widget shows
 #: services/widgets/widgets/word.toml
 msgid "A word worth knowing, every day."
-msgstr ""
+msgstr "Her gün, bilmeye değer bir sözcük."

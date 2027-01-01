@@ -374,7 +374,7 @@ msgstr "Uzak Masaüstü"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "Ekran koruyucu ve uyku"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -546,7 +546,7 @@ msgstr "“system” ile sistem temasının imleçleri kullanılır."
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "“off” ile harfler tam piksellerden oluşur. “subpixel” ile, hiçbir şey GPU ile çizilmiyorsa LCD’nin kırmızı, yeşil ve mavi şeritlerini kullanırlar. “18” gibi bir sayı, harflerin kaç pikselden itibaren yumuşatılacağını belirtir."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -678,7 +678,7 @@ msgstr "Pencerelerin nasıl açılacağı, kapanacağı ve küçültüleceği. �
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "Bir pencereyi taşırken veya boyutlandırırken imleci neyin izleyeceği: pencerenin kendisi, bir çerçeve çizgisi veya pencere çerçevesi kalınlığında bir çizgi. Boşsa tema belirler."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1142,15 +1142,15 @@ msgstr "Kesirli ölçeklerin nasıl çizileceği. “mixed” ile yalnızca kend
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "Her şeyi neyin çizeceği: grafik işlemcisi veya yazılım; “plain” ile saydamlık olmadan, “direct” ile birleştirme olmadan, “simple” ile ayrıca animasyon ve gölge olmadan. “auto” ile başlangıçta bulunan kullanılır."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "Her şeyin kaç renkle gösterileceği. “inks:black,white,orange” gibi bir mürekkep listesi de olur. “auto” ile ekranın tüm renkleri kullanılır."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "Çizilen bir pikselin her yönde ekranın kaç pikselini kaplayacağı, 1 - 4. 2 ile her şey piksellerin dörtte biriyle çizilir."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1309,10 +1309,8 @@ msgid "Suggest words that you chose before first."
 msgstr "Daha önce seçtiğiniz sözcükleri önce öner."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "Ekran klavyesinin ne zaman görüneceği. “auto” ile telefonlarda, diğer aygıtlarda ise bir metin alanına dokunduğunuzda."
+msgstr "Ekran klavyesinin ne zaman görüneceği. “auto” ile telefonlarda, diğer aygıtlarda ise bir metin alanına dokunduğunuzda. “pinned” ile her zaman."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1336,115 +1334,115 @@ msgstr "Bir tuşa basarken harfi parmağınızın üstünde göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "Yazarken tuşların üstünde sözcükleri göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "Boşluk çubuğuna basıldığında sözcükleri düzelt."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "Yazdığınız sözcükleri öğren. Bu aygıtta kalırlar."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "Hiçbir zaman önerilmeyen sözcükler, her satırda bir tane."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "Sözcükler için emoji öner."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "Düzeni olan tüm dillerde sözcük öner."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "Harften harfe kaydırarak sözcük yaz."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "Tipografik tırnak ve tire kullan."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "Harflerin üstünde rakamları göster."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Control gibi tuşların ne zaman olacağı. “auto” ile terminallerde ve kod düzenleyicilerde."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "Harflerin altında ok tuşlarını göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "Sayı klavyesinde üstte telefondaki gibi 1 2 3 mü, yoksa 7 8 9 mu olacağı."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "Açıksa dikte için bir tuş göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "Yazma Araçları için bir tuş göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "İzleme dörtgeni gibi imleci hareket ettiren bir sayfa bulundur."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "Varsa emojilerin yanında çıkartmaları göster."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "9 büyük tuşlu düzenler, örneğin “en japanese”."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "9 tuşun nasıl çalışacağı: sözlük sözcüğü bulur veya doğru harf gelene kadar bir tuşa basarsınız."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "Klavyenin nerede olacağı."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "Telefon yan çevrilmişken klavyenin nerede olacağı. “left” ve “right”, diğer her şeyin yanıdır."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "Bir tuşa basıldığında titret."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "Bir tuşa basıldığında tıklama sesi çal."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "Büyük ekranlarda bilgisayar klavyesindeki gibi ek tuşlar."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "Masaüstünde bir panelde bilgisayar klavyesi göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "Bu panelin nerede olacağı. “screen” bir ekranın tamamını kaplar."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "Panelin ek tuşları."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "Panelin tuşlarının altında izleme dörtgeni göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "Panelde F1 - F12 ve Escape tuşlarını göster."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1804,31 +1802,31 @@ msgstr "Başka bir bilgisayar bu ekranı istediğinde ne olacağı: kullanıcıy
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "Ekran koruyucunun ne göstereceği. “random” ile her seferinde başka biri."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "Bu kadar dakika işlem yapılmazsa ekran koruyucuyu başlat. 0 ile hiçbir zaman kendiliğinden başlamaz."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "“Mesaj” ekran koruyucusunun ne göstereceği."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "“Resimler” ekran koruyucusunun görüntülerinin bulunduğu klasör. Boşsa resim klasörünüz."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "Bu kadar dakika işlem yapılmazsa ekranı kapat. 0 ile açık kalır."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Prize takılıyken bu kadar dakika işlem yapılmazsa bilgisayarı uyut. 0 ile hiçbir zaman kendiliğinden uyumaz."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Pille çalışırken bu kadar dakika işlem yapılmazsa bilgisayarı uyut. 0 ile hiçbir zaman kendiliğinden uyumaz."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2131,10 +2129,8 @@ msgid "Show keys below the trackpad."
 msgstr "İzleme dörtgeninin altında tuşları göster."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "Çevrimiçi duvar kâğıtlarının kaynağı: Wikimedia Commons, Chicago Sanat Enstitüsü veya The Met. Kaynak, IP adresinizi görebilir."
+msgstr "Çevrimiçi duvar kâğıtlarının kimden geleceği: Wikimedia Commons’tan kendi seçkimiz, Wikimedia Commons’ın tamamı, Art Institute of Chicago veya The Met. Kaynak, IP adresinizi görebilir."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2189,28 +2185,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "Tema bunu açık bırakıyorsa menüleri yan yana veya bir düğmenin arkasında olan uygulamalar, örneğin byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sol üstteki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster."
+msgstr "Sol üstteki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster, ekran koruyucuyu başlat veya ekranı kapat."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sağ üstteki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster."
+msgstr "Sağ üstteki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster, ekran koruyucuyu başlat veya ekranı kapat."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sol alttaki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster."
+msgstr "Sol alttaki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster, ekran koruyucuyu başlat veya ekranı kapat."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Sağ alttaki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster."
+msgstr "Sağ alttaki etkin köşe: tüm pencereleri, uygulamanın pencerelerini veya masaüstünü göster, ekran koruyucuyu başlat veya ekranı kapat."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

@@ -8,7 +8,7 @@ msgstr ""
 
 #: apps/installer/src/disks.rs
 msgid "External disk"
-msgstr ""
+msgstr "एक्सटर्नल डिस्क"
 
 #: apps/installer/src/disks.rs
 #: apps/installer/src/window/draw.rs
@@ -22,81 +22,81 @@ msgstr "उपयोग में"
 
 #: apps/installer/src/disks.rs
 msgid "Too small"
-msgstr ""
+msgstr "बहुत छोटी"
 
 #: apps/installer/src/engine.rs
 msgid "Preparing the disk"
-msgstr ""
+msgstr "डिस्क तैयार हो रही है"
 
 #: apps/installer/src/engine.rs
 msgid "Installing the system"
-msgstr ""
+msgstr "सिस्टम इंस्टॉल हो रहा है"
 
 #: apps/installer/src/engine.rs
 msgid "Copying the system"
-msgstr ""
+msgstr "सिस्टम कॉपी हो रहा है"
 
 #: apps/installer/src/engine.rs
 msgid "Setting up your account"
-msgstr ""
+msgstr "आपका खाता सेटअप हो रहा है"
 
 #: apps/installer/src/engine.rs
 msgid "Making the disk start up"
-msgstr ""
+msgstr "डिस्क को स्टार्ट होने लायक़ बनाया जा रहा है"
 
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
-msgstr ""
+msgstr "खाते का नाम डालें"
 
 #: apps/installer/src/plan.rs
 msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
-msgstr ""
+msgstr "सिर्फ़ छोटे रोमन अक्षर, अंक, - और _ का उपयोग करें, और शुरुआत अक्षर से करें"
 
 #: apps/installer/src/plan.rs
 msgid "The account name is too long"
-msgstr ""
+msgstr "खाते का नाम बहुत लंबा है"
 
 #: apps/installer/src/plan.rs
 msgid "The system uses this account name"
-msgstr ""
+msgstr "सिस्टम खाते के इस नाम का उपयोग करता है"
 
 #: apps/installer/src/plan.rs
 msgid "Use only letters, digits and - in the computer name"
-msgstr ""
+msgstr "कंप्यूटर के नाम में सिर्फ़ रोमन अक्षर, अंक और - का उपयोग करें"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "The name can’t contain “:”, “,” or “=”"
-msgstr ""
+msgstr "नाम में “:”, “,” या “=” नहीं हो सकता"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "Enter a password"
-msgstr ""
+msgstr "पासवर्ड डालें"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
-msgstr ""
+msgstr "डिस्क अब कनेक्टेड नहीं है"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” can’t be used: {why}"
-msgstr ""
+msgstr "“{name}” का उपयोग नहीं किया जा सकता: {why}"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” has changed since you chose it. Nothing was written to it."
-msgstr ""
+msgstr "आपके चुनने के बाद से “{name}” में बदलाव हुआ है। उस पर कुछ नहीं लिखा गया।"
 
 #: apps/installer/src/plan.rs
 msgid "There is no longer enough free space on the disk"
-msgstr ""
+msgstr "डिस्क पर अब पर्याप्त ख़ाली जगह नहीं है"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
-msgstr ""
+msgstr "{system} इंस्टॉल करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Welcome to {system}"
-msgstr ""
+msgstr "{system} में आपका स्वागत है"
 
 #: apps/installer/src/window/draw.rs
 msgid "Time Zone"
@@ -104,115 +104,115 @@ msgstr "समय क्षेत्र"
 
 #: apps/installer/src/window/draw.rs
 msgid "Your Account"
-msgstr ""
+msgstr "आपका खाता"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
-msgstr ""
+msgstr "इंस्टॉल के लिए तैयार"
 
 #: apps/installer/src/window/draw.rs
 msgid "Installing {system}"
-msgstr ""
+msgstr "{system} इंस्टॉल हो रहा है"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Is Installed"
-msgstr ""
+msgstr "{system} इंस्टॉल हो गया"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Couldn’t Be Installed"
-msgstr ""
+msgstr "{system} इंस्टॉल नहीं हो सका"
 
 #: apps/installer/src/window/draw.rs
 msgid "Try {system}"
-msgstr ""
+msgstr "{system} आज़माएँ"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep Trying"
-msgstr ""
+msgstr "आज़माना जारी रखें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart Now"
-msgstr ""
+msgstr "अभी रीस्टार्ट करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
-msgstr ""
+msgstr "कंप्यूटर को चालू और पावर से कनेक्टेड रखें। इस बीच आप दूसरे ऐप का उपयोग कर सकते हैं।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
-msgstr ""
+msgstr "इसका उपयोग करने के लिए कंप्यूटर रीस्टार्ट करें। स्क्रीन काली होने पर डिस्क या USB ड्राइव निकाल लें।"
 
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "आप सिस्टम को आज़माना जारी भी रख सकते हैं। आपके किए गए बदलाव रीस्टार्ट करने पर खो जाते हैं।"
 
 #: apps/installer/src/window/draw.rs
 msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr ""
+msgstr "आप इस कंप्यूटर पर कुछ भी बदले बिना {system} आज़मा सकते हैं, या उसे किसी डिस्क पर इंस्टॉल कर सकते हैं। आज़माते समय आप जो भी करते हैं, वह रीस्टार्ट करने पर खो जाता है।"
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
-msgstr ""
+msgstr "सिस्टम और उसके ऐप की भाषा, और तारीख़ें और संख्याएँ लिखने का तरीक़ा"
 
 #: apps/installer/src/window/draw.rs
 msgid "Language and region"
-msgstr ""
+msgstr "भाषा और क्षेत्र"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose the layout that matches what is printed on your keyboard."
-msgstr ""
+msgstr "वह लेआउट चुनें जो आपके कीबोर्ड पर छपे अक्षरों से मेल खाता है।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Layouts"
-msgstr ""
+msgstr "लेआउट खोजें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose a city in your time zone."
-msgstr ""
+msgstr "अपने समय क्षेत्र का कोई शहर चुनें।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Cities"
-msgstr ""
+msgstr "शहर खोजें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Type here to try the current layout"
-msgstr ""
+msgstr "मौजूदा लेआउट आज़माने के लिए यहाँ टाइप करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Erase {name}"
-msgstr ""
+msgstr "{name} मिटाएँ"
 
 #: apps/installer/src/window/draw.rs
 msgid "{name}, erased"
-msgstr ""
+msgstr "{name}, मिटाई गई"
 
 #: apps/installer/src/window/draw.rs
 msgid "{size} of free space on {name}"
-msgstr ""
+msgstr "{name} पर {size} ख़ाली जगह"
 
 #: apps/installer/src/window/draw.rs
 msgid "{path} has no partitions."
-msgstr ""
+msgstr "{path} पर कोई पार्टीशन नहीं है।"
 
 #: apps/installer/src/window/draw.rs
 msgid "This deletes everything on {path}: {names}."
-msgstr ""
+msgstr "इससे {path} का सब कुछ डिलीट हो जाता है: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "What is on {path} stays there: {names}."
-msgstr ""
+msgstr "{path} पर जो है, वह वहीं रहता है: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
-msgstr ""
+msgstr "ऐसी कोई डिस्क नहीं है जिसका उपयोग किया जा सके। कम से कम 26 GB की डिस्क चाहिए, और उस पर कुछ भी उपयोग में नहीं होना चाहिए। दूसरी डिस्क कनेक्ट करें और “रीफ़्रेश करें” चुनें।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Where to install {system}"
-msgstr ""
+msgstr "{system} कहाँ इंस्टॉल करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
-msgstr ""
+msgstr "पासवर्ड के बिना कोई भी फ़ाइलें नहीं पढ़ सकता, चाहे डिस्क किसी दूसरे कंप्यूटर में लगा दी जाए।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Security"
@@ -220,15 +220,15 @@ msgstr "सुरक्षा"
 
 #: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
-msgstr ""
+msgstr "डिस्क एन्क्रिप्ट करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
-msgstr ""
+msgstr "कंप्यूटर के हर बार स्टार्ट होने पर आप इसे डालते हैं। इसे भूल जाने पर आपकी फ़ाइलें वापस नहीं पाई जा सकतीं।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
-msgstr ""
+msgstr "पासवर्ड दोहराएँ"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -236,7 +236,7 @@ msgstr "पूरा नाम"
 
 #: apps/installer/src/window/draw.rs
 msgid "Also the name of your home folder"
-msgstr ""
+msgstr "आपके होम फ़ोल्डर का नाम भी"
 
 #: apps/installer/src/window/draw.rs
 msgid "Account name"
@@ -244,76 +244,76 @@ msgstr "खाते का नाम"
 
 #: apps/installer/src/window/draw.rs
 msgid "How other devices see this computer"
-msgstr ""
+msgstr "दूसरे डिवाइस को यह कंप्यूटर इस नाम से दिखता है"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "Computer name"
-msgstr ""
+msgstr "कंप्यूटर का नाम"
 
 #: apps/installer/src/window/draw.rs
 msgid "Without asking for the password when the computer starts"
-msgstr ""
+msgstr "कंप्यूटर स्टार्ट होने पर पासवर्ड पूछे बिना"
 
 #: apps/installer/src/window/draw.rs
 msgid "Log in automatically"
-msgstr ""
+msgstr "अपने-आप लॉग इन करें"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nothing has been changed on the disk yet."
-msgstr ""
+msgstr "डिस्क पर अभी तक कुछ नहीं बदला गया है।"
 
 #: apps/installer/src/window/draw.rs
 msgid "Starting"
-msgstr ""
+msgstr "शुरू हो रहा है"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
-msgstr ""
+msgstr "इंस्टॉलर शुरू नहीं किया जा सकता: {reason}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installation ended unexpectedly."
-msgstr ""
+msgstr "इंस्टॉलेशन अचानक बंद हो गया।"
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
-msgstr ""
+msgstr "पासवर्ड मेल नहीं खाते"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
-msgstr ""
+msgstr "कीबोर्ड लेआउट नहीं बदला जा सका।"
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
-msgstr ""
+msgstr "डेस्कटॉप इस लेआउट के साथ फिर से शुरू होता है। पहले दूसरे ऐप में अपना काम सेव करें। इसके बाद इंस्टॉलर यहीं से जारी रहता है।"
 
 #: apps/installer/src/window.rs
 msgid "Use this keyboard layout?"
-msgstr ""
+msgstr "इस कीबोर्ड लेआउट का उपयोग करें?"
 
 #: apps/installer/src/window.rs
 msgid "Use Layout"
-msgstr ""
+msgstr "लेआउट का उपयोग करें"
 
 #: apps/installer/src/window.rs
 msgid "Erase “{name}” and install {system}?"
-msgstr ""
+msgstr "“{name}” को मिटाकर {system} इंस्टॉल करें?"
 
 #: apps/installer/src/window.rs
 msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr ""
+msgstr "इस डिस्क की सभी फ़ाइलें और सिस्टम डिलीट हो जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
-msgstr ""
+msgstr "मिटाएँ और इंस्टॉल करें"
 
 #: apps/installer/src/window.rs
 msgid "Install {system} on “{name}”?"
-msgstr ""
+msgstr "“{name}” पर {system} इंस्टॉल करें?"
 
 #: apps/installer/src/window.rs
 msgid "New partitions are made in the free space. What else is on the disk stays there."
-msgstr ""
+msgstr "ख़ाली जगह में नए पार्टीशन बनाए जाते हैं। डिस्क पर बाक़ी सब कुछ वहीं रहता है।"
 
 #: apps/installer/src/window.rs
 msgid "Time zone"
@@ -329,4 +329,4 @@ msgstr "खाता"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
-msgstr ""
+msgstr "सिस्टम इंस्टॉल करने के लिए कंप्यूटर को डिस्क या USB ड्राइव से स्टार्ट करें।"

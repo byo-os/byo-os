@@ -644,7 +644,7 @@ msgstr "Aspeto do texto"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "Abra um livro em Leituras"
 
 #~ msgid "Highlights"
 #~ msgstr "Altas luzes"

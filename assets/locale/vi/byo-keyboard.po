@@ -45,27 +45,27 @@ msgstr "Viết chuyên nghiệp"
 
 #: services/keyboard/src/service/helping.rs
 msgid "Sticker"
-msgstr ""
+msgstr "Nhãn dán"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Don’t Suggest Again"
-msgstr ""
+msgstr "Không gợi ý lại"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
-msgstr ""
+msgstr "Toàn chiều rộng"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Left-Handed"
-msgstr ""
+msgstr "Tay trái"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Right-Handed"
-msgstr ""
+msgstr "Tay phải"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
-msgstr ""
+msgstr "Tách đôi"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"

@@ -20,7 +20,7 @@ msgstr "Giọng nói"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "Mô hình"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -533,22 +533,22 @@ msgstr "Một chương trình khác đã thay đổi mục này nên không th�
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "Rất nhỏ"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "Nhỏ"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "Vừa"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "Lớn"
 
 #~ msgid "Speech Models"
 #~ msgstr "Mô hình giọng nói"

@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "Tidak Ada yang Diputar"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,7 +17,7 @@ msgstr "Tidak Ada Tugas"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
+msgstr[0] "{count} tugas"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -25,11 +25,11 @@ msgstr "Gagal"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "Belum ada yang disalin"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "Aplikasi {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -49,27 +49,27 @@ msgstr "Rekam"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "Merekam…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "Pencadangan belum disiapkan"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "Mencadangkan…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "Pencadangan Gagal"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "Cadangan Sudah Lama"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "Sudah Dicadangkan"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -77,7 +77,7 @@ msgstr "Cadangkan Sekarang"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "Pilih sumber gambar desktop di Pengaturan"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -89,7 +89,7 @@ msgstr "Sepanjang hari"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "Tidak Ada Acara Mendatang"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -101,11 +101,11 @@ msgstr "Terlambat"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "Semua Selesai"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "Minggu dimulai pada"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -121,144 +121,144 @@ msgstr "Sabtu"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "Anchorage"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "Los Angeles"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "Denver"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "Kota Meksiko"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "Chicago"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "New York"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "São Paulo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "Buenos Aires"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "Reykjavík"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "Lisbon"
+msgstr "Lisboa"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "London"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "Lagos"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "Paris"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "Berlin"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "Kyiv"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "Kairo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "Nairobi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "Istanbul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "Dubai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "Delhi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "Dhaka"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "Bangkok"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "Shanghai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "Singapura"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "Seoul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "Sydney"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "Harinya"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "Tahun Baru"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
+msgstr[0] "{count} hari lagi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "adalah hari ini"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, other {hari sejak}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, other {hari menuju}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "Waktu Setempat"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -266,11 +266,11 @@ msgstr "Tampilkan detik"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "Kota {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "Seperti 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -294,7 +294,7 @@ msgstr "Kota"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "Muka jam"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -314,7 +314,7 @@ msgstr "Mikrofon"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "Tidak ada output suara"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -326,7 +326,7 @@ msgstr "Kecerahan"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "Tidak Tersambung"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -334,11 +334,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "Folder tidak ada"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name} kosong"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -366,19 +366,19 @@ msgstr "Menggunakan baterai"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "Komputer ini tidak memiliki baterai"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "Baterai tidak ditemukan"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "Tambah akun di Email"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, other {Email belum dibaca}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -386,15 +386,15 @@ msgstr "Kotak Masuk"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "Kotak Masuk · {count, number} belum dibaca"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "Tidak Ada Email"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, other {Pesan belum dibaca}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -403,15 +403,15 @@ msgstr "Tidak Ada Pesan"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
+msgstr[0] "Dalam {count} hari"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "Tidak ada ulang tahun dalam waktu dekat"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · genap {age} tahun"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -419,7 +419,7 @@ msgstr "Ulang Tahun"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "Genap {age} tahun"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -431,11 +431,11 @@ msgstr "{size}/dtk"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "Disk tidak ditemukan"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "kosong di {name}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -443,15 +443,15 @@ msgstr "{size} kosong"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "Matahari tidak terbenam hari ini"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "Matahari tidak terbit hari ini"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "Tidak ada yang tahu kapan matahari terbenam di sini"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -459,7 +459,7 @@ msgstr "Matahari terbit"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "Matahari terbenam pukul"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -467,19 +467,19 @@ msgstr "Matahari terbenam"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "Buka Cuaca untuk menyalakan prakiraan"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "Cuaca tidak tersedia"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "Tambah tempat di Cuaca"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "Sama seperti di Bar Menu"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

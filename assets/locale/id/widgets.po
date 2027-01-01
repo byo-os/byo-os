@@ -14,22 +14,22 @@ msgstr "Pencadangan"
 #. What a widget shows
 #: services/widgets/widgets/backup.toml
 msgid "When files were backed up the last time."
-msgstr ""
+msgstr "Kapan file terakhir kali dicadangkan."
 
 #. What a widget shows
 #: services/widgets/widgets/battery.toml
 msgid "How full the battery is, and how long it lasts."
-msgstr ""
+msgstr "Seberapa penuh baterai, dan berapa lama bertahan."
 
 #. The name of a widget
 #: services/widgets/widgets/battery.toml
 msgid "Batteries"
-msgstr ""
+msgstr "Baterai"
 
 #. What a widget shows
 #: services/widgets/widgets/battery.toml
 msgid "The batteries of this computer, headphones, mice and keyboards."
-msgstr ""
+msgstr "Baterai komputer ini, headphone, mouse, dan papan ketik."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -39,7 +39,7 @@ msgstr "Bulan"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "The days of this month. The large one also shows when there are events."
-msgstr ""
+msgstr "Hari-hari bulan ini. Yang besar juga menampilkan kapan ada acara."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -49,7 +49,7 @@ msgstr "Berikutnya"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "Today, and the next events in your calendars."
-msgstr ""
+msgstr "Hari ini, dan acara berikutnya di kalender Anda."
 
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
@@ -59,7 +59,7 @@ msgstr "Pengingat"
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml
 msgid "What is due. Click a circle to complete a reminder."
-msgstr ""
+msgstr "Yang harus diselesaikan. Klik lingkaran untuk menyelesaikan pengingat."
 
 #. The name of a widget
 #: services/widgets/widgets/capture.toml
@@ -69,7 +69,7 @@ msgstr "Tangkapan Layar"
 #. What a widget shows
 #: services/widgets/widgets/capture.toml
 msgid "Take a picture or a video of the screen."
-msgstr ""
+msgstr "Ambil gambar atau video layar."
 
 #. The name of a widget
 #: services/widgets/widgets/clipboard.toml
@@ -79,7 +79,7 @@ msgstr "Papan Klip"
 #. What a widget shows
 #: services/widgets/widgets/clipboard.toml
 msgid "What was copied last. Click something to copy it again."
-msgstr ""
+msgstr "Yang terakhir disalin. Klik sesuatu untuk menyalinnya lagi."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
@@ -89,77 +89,77 @@ msgstr "Jam"
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "A clock with hands, here or in another city."
-msgstr ""
+msgstr "Jam dengan jarum, di sini atau di kota lain."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Digital Clock"
-msgstr ""
+msgstr "Jam Digital"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The time in large digits, with the date."
-msgstr ""
+msgstr "Waktu dalam angka besar, dengan tanggal."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "World Clock"
-msgstr ""
+msgstr "Jam Dunia"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The time in several cities."
-msgstr ""
+msgstr "Waktu di beberapa kota."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Year Progress"
-msgstr ""
+msgstr "Kemajuan Tahun"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "How much of the year is over."
-msgstr ""
+msgstr "Seberapa banyak tahun ini telah berlalu."
 
 #. The name of a widget
 #: services/widgets/widgets/clock.toml
 msgid "Countdown"
-msgstr ""
+msgstr "Hitung Mundur"
 
 #. What a widget shows
 #: services/widgets/widgets/clock.toml
 msgid "The days until something that you look forward to."
-msgstr ""
+msgstr "Jumlah hari hingga sesuatu yang Anda nantikan."
 
 #. The name of a widget
 #: services/widgets/widgets/controls.toml
 msgid "Quick Controls"
-msgstr ""
+msgstr "Kontrol Cepat"
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
-msgstr ""
+msgstr "Wi-Fi, Bluetooth, Jangan Ganggu, dan lainnya."
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "The volume, and the brightness of the display."
-msgstr ""
+msgstr "Volume, dan kecerahan layar."
 
 #. What a widget shows
 #: services/widgets/widgets/controls.toml
 msgid "What this computer is connected to."
-msgstr ""
+msgstr "Ke mana komputer ini tersambung."
 
 #. The name of a widget
 #: services/widgets/widgets/files.toml
 msgid "Recent Files"
-msgstr ""
+msgstr "File Terbaru"
 
 #. What a widget shows
 #: services/widgets/widgets/files.toml
 msgid "The newest files in a folder."
-msgstr ""
+msgstr "File terbaru dalam sebuah folder."
 
 #. The name of a widget
 #: services/widgets/widgets/mail.toml
@@ -169,7 +169,7 @@ msgstr "Kotak Masuk"
 #. What a widget shows
 #: services/widgets/widgets/mail.toml
 msgid "How many emails are unread, or the newest ones."
-msgstr ""
+msgstr "Jumlah email yang belum dibaca, atau yang terbaru."
 
 #. The name of a widget
 #: services/widgets/widgets/media.toml
@@ -179,7 +179,7 @@ msgstr "Sedang Diputar"
 #. What a widget shows
 #: services/widgets/widgets/media.toml
 msgid "What is playing, with buttons to pause and skip."
-msgstr ""
+msgstr "Yang sedang diputar, dengan tombol untuk menjeda dan melewati."
 
 #. The name of a widget
 #: services/widgets/widgets/messages.toml
@@ -189,27 +189,27 @@ msgstr "Pesan"
 #. What a widget shows
 #: services/widgets/widgets/messages.toml
 msgid "How many messages are unread, or the newest conversations."
-msgstr ""
+msgstr "Jumlah pesan yang belum dibaca, atau obrolan terbaru."
 
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr ""
+msgstr "Bulan"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml
 msgid "What the moon looks like tonight."
-msgstr ""
+msgstr "Seperti apa bulan malam ini."
 
 #. The name of a widget
 #: services/widgets/widgets/notes.toml
 msgid "Recent Notes"
-msgstr ""
+msgstr "Catatan Terbaru"
 
 #. What a widget shows
 #: services/widgets/widgets/notes.toml
 msgid "Pinned notes and the newest ones."
-msgstr ""
+msgstr "Catatan yang disematkan dan yang terbaru."
 
 #. The name of a widget
 #: services/widgets/widgets/notes.toml
@@ -219,7 +219,7 @@ msgstr "Catatan"
 #. What a widget shows
 #: services/widgets/widgets/notes.toml
 msgid "One note, as on paper."
-msgstr ""
+msgstr "Satu catatan, seperti di kertas."
 
 #. The name of a widget
 #: services/widgets/widgets/people.toml
@@ -229,7 +229,7 @@ msgstr "Ulang Tahun"
 #. What a widget shows
 #: services/widgets/widgets/people.toml
 msgid "Who in your contacts has a birthday soon."
-msgstr ""
+msgstr "Siapa di kontak Anda yang segera berulang tahun."
 
 #. The name of a widget
 #: services/widgets/widgets/photo.toml
@@ -239,27 +239,27 @@ msgstr "Foto"
 #. What a widget shows
 #: services/widgets/widgets/photo.toml
 msgid "A photo from a folder, and another one every hour."
-msgstr ""
+msgstr "Foto dari sebuah folder, dan berganti setiap jam."
 
 #. The name of a widget
 #: services/widgets/widgets/podcasts.toml
 msgid "Episodes"
-msgstr ""
+msgstr "Episode"
 
 #. What a widget shows
 #: services/widgets/widgets/podcasts.toml
 msgid "New episodes, and those you have started."
-msgstr ""
+msgstr "Episode baru, dan yang sudah Anda mulai."
 
 #. The name of a widget
 #: services/widgets/widgets/reader.toml
 msgid "Continue Reading"
-msgstr ""
+msgstr "Lanjutkan Membaca"
 
 #. What a widget shows
 #: services/widgets/widgets/reader.toml
 msgid "The book that you read last, and how far you are."
-msgstr ""
+msgstr "Buku yang terakhir Anda baca, dan sudah sampai mana."
 
 #. The name of a widget
 #: services/widgets/widgets/shortcuts.toml
@@ -269,7 +269,7 @@ msgstr "Aplikasi"
 #. What a widget shows
 #: services/widgets/widgets/shortcuts.toml
 msgid "The apps that you choose."
-msgstr ""
+msgstr "Aplikasi yang Anda pilih."
 
 #. The name of a widget
 #: services/widgets/widgets/stocks.toml
@@ -279,7 +279,7 @@ msgstr "Saham"
 #. What a widget shows
 #: services/widgets/widgets/stocks.toml
 msgid "The first prices of your watchlist."
-msgstr ""
+msgstr "Harga pertama di daftar pantauan Anda."
 
 #. The name of a widget
 #: services/widgets/widgets/system.toml
@@ -289,27 +289,27 @@ msgstr "CPU"
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How busy the processor is."
-msgstr ""
+msgstr "Seberapa sibuk prosesor."
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much memory is used."
-msgstr ""
+msgstr "Berapa banyak memori yang digunakan."
 
 #. The name of a widget
 #: services/widgets/widgets/system.toml
 msgid "Network Speed"
-msgstr ""
+msgstr "Kecepatan Jaringan"
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much is received and sent."
-msgstr ""
+msgstr "Berapa banyak yang diterima dan dikirim."
 
 #. What a widget shows
 #: services/widgets/widgets/system.toml
 msgid "How much space is left on your disks."
-msgstr ""
+msgstr "Berapa banyak ruang yang tersisa di disk Anda."
 
 #. The name of a widget
 #: services/widgets/widgets/tasks.toml
@@ -319,7 +319,7 @@ msgstr "Tugas"
 #. What a widget shows
 #: services/widgets/widgets/tasks.toml
 msgid "What takes a while, such as copying files, and how far it is."
-msgstr ""
+msgstr "Yang memakan waktu, seperti menyalin file, dan sudah sejauh mana."
 
 #. The name of a widget
 #: services/widgets/widgets/timer.toml
@@ -329,7 +329,7 @@ msgstr "Timer"
 #. What a widget shows
 #: services/widgets/widgets/timer.toml
 msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
-msgstr ""
+msgstr "Mulai timer. Selama berjalan, timer juga ada di bar menu dan di antara tugas."
 
 #. The name of a widget
 #: services/widgets/widgets/wallpaper.toml
@@ -339,7 +339,7 @@ msgstr "Gambar Desktop"
 #. What a widget shows
 #: services/widgets/widgets/wallpaper.toml
 msgid "The picture on the desktop, who made it, and a button for another one."
-msgstr ""
+msgstr "Gambar di desktop, siapa pembuatnya, dan tombol untuk menggantinya."
 
 #. The name of a widget
 #: services/widgets/widgets/weather.toml
@@ -349,24 +349,24 @@ msgstr "Cuaca"
 #. What a widget shows
 #: services/widgets/widgets/weather.toml
 msgid "The weather now, and during the next hours and days."
-msgstr ""
+msgstr "Cuaca sekarang, serta beberapa jam dan hari ke depan."
 
 #. The name of a widget
 #: services/widgets/widgets/weather.toml
 msgid "Sunrise and Sunset"
-msgstr ""
+msgstr "Matahari Terbit dan Terbenam"
 
 #. What a widget shows
 #: services/widgets/widgets/weather.toml
 msgid "When the sun rises and sets, and where it is now."
-msgstr ""
+msgstr "Kapan matahari terbit dan terbenam, dan di mana posisinya sekarang."
 
 #. The name of a widget
 #: services/widgets/widgets/word.toml
 msgid "Word of the Day"
-msgstr ""
+msgstr "Kata Hari Ini"
 
 #. What a widget shows
 #: services/widgets/widgets/word.toml
 msgid "A word worth knowing, every day."
-msgstr ""
+msgstr "Kata yang layak diketahui, setiap hari."

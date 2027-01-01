@@ -20,7 +20,7 @@ msgstr "صداها"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "مدل‌ها"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -545,22 +545,22 @@ msgstr "برنامهٔ دیگری از آن زمان این را تغییر دا
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "خیلی کوچک"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "کوچک"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "بزرگ"
 
 #~ msgid "Speech Models"
 #~ msgstr "مدل‌های گفتار"

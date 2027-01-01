@@ -646,7 +646,7 @@ msgstr "Вид текста"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "Откройте книгу в приложении «Читалка»"
 
 #~ msgid "Highlights"
 #~ msgstr "Светлые участки"

@@ -646,7 +646,7 @@ msgstr "מראה הטקסט"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "פתחו ספר ביישום ״קורא״"
 
 #~ msgid "Highlights"
 #~ msgstr "אזורים בהירים"

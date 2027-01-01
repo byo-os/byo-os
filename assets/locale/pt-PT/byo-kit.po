@@ -20,7 +20,7 @@ msgstr "Vozes"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -545,22 +545,22 @@ msgstr "Outro programa alterou isto entretanto, pelo que não é possível anula
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "Mini"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "Pequeno"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "Médio"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "Grande"
 
 #~ msgid "Speech Models"
 #~ msgstr "Modelos de fala"

@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "לא מתנגן דבר"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,9 +17,9 @@ msgstr "אין משימות"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "משימה אחת"
+msgstr[1] "שתי משימות"
+msgstr[2] "{count} משימות"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -27,11 +27,11 @@ msgstr "נכשל"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "עדיין לא הועתק דבר"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "יישום {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -51,27 +51,27 @@ msgstr "הקלטה"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "בהקלטה…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "הגיבויים לא הוגדרו"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "בגיבוי…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "הגיבוי נכשל"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "הגיבוי ישן"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "מגובה"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -79,7 +79,7 @@ msgstr "גיבוי עכשיו"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "בחרו בהגדרות מקור לתמונות רקע"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -91,7 +91,7 @@ msgstr "כל היום"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "אין אירועים קרובים"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -103,11 +103,11 @@ msgstr "באיחור"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "הכול בוצע"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "היום הראשון בשבוע"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -123,146 +123,146 @@ msgstr "יום שבת"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "אנקורג׳"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "לוס אנג׳לס"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "דנוור"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "מקסיקו סיטי"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "שיקגו"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "ניו יורק"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "טורונטו"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "סאו פאולו"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "בואנוס איירס"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "רייקיאוויק"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "תל אביב"
+msgstr "ליסבון"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "לונדון"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "לאגוס"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "פריז"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "ברלין"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "קייב"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "קהיר"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "ניירובי"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "איסטנבול"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "דובאי"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "דלהי"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "דאקה"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "בנגקוק"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "שנגחאי"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "סינגפור"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "סיאול"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "טוקיו"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "סידני"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "היום הגדול"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "השנה החדשה"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "נותר יום אחד"
+msgstr[1] "נותרו יומיים"
+msgstr[2] "נותרו {count} ימים"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "היום"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, one {יום מאז} two {ימים מאז} other {ימים מאז}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, one {יום עד} two {ימים עד} other {ימים עד}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "שעה מקומית"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -270,11 +270,11 @@ msgstr "הצגת שניות"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "עיר {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "כמו 2027-06-21"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -298,7 +298,7 @@ msgstr "עיר"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "לוח השעון"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -318,7 +318,7 @@ msgstr "מיקרופון"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "אין פלט שמע"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -330,7 +330,7 @@ msgstr "בהירות"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "לא מחובר"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -338,11 +338,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "התיקייה לא קיימת"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "התיקייה ״{name}״ ריקה"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -370,19 +370,19 @@ msgstr "פועל על סוללה"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "למחשב הזה אין סוללה"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "לא נמצאו סוללות"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "הוסיפו חשבון ביישום ״דואר״"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, one {הודעת דוא״ל שלא נקראה} two {הודעות דוא״ל שלא נקראו} other {הודעות דוא״ל שלא נקראו}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -390,15 +390,15 @@ msgstr "דואר נכנס"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "דואר נכנס · {count, number} לא נקראו"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "אין דואר"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, one {הודעה שלא נקראה} two {הודעות שלא נקראו} other {הודעות שלא נקראו}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -407,17 +407,17 @@ msgstr "אין הודעות"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "בעוד יום"
+msgstr[1] "בעוד יומיים"
+msgstr[2] "בעוד {count} ימים"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "אין ימי הולדת בקרוב"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · גיל {age}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -425,7 +425,7 @@ msgstr "ימי הולדת"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "גיל {age}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -437,11 +437,11 @@ msgstr "{size} לשנ׳"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "לא נמצאו דיסקים"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "פנויים ב-{name}"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -449,15 +449,15 @@ msgstr "{size} פנויים"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "השמש לא שוקעת היום"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "השמש לא זורחת היום"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "שעת השקיעה כאן לא ידועה"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -465,7 +465,7 @@ msgstr "זריחה"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "השקיעה הייתה ב-"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -473,19 +473,19 @@ msgstr "שקיעה"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "פתחו את היישום ״מזג האוויר״ כדי להפעיל תחזיות"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "מזג האוויר לא זמין"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "הוסיפו מקום ביישום ״מזג האוויר״"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "כמו בשורת התפריטים"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

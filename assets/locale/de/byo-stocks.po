@@ -600,7 +600,7 @@ msgstr "Vorheriger Kurs"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Füge Symbole in Aktien hinzu"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

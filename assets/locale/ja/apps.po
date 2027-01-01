@@ -600,22 +600,22 @@ msgstr "アイコン;記号;シンボル;ピクトグラム;テーマ;名前;デ
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "システムをインストール"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "システムインストーラー"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "このシステムをディスクにインストール"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "インストール;セットアップ;ディスク;ライブ;install;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "システムをカスタマイズ"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "環境設定;アカウント;家族;人;グループ;同期;テーマ;ダーク;ライト;アクセントカラー;コントラスト;動き;キーボード;ショートカット;壁紙;dock;ポインタ;ネットワーク;bluetooth;サウンド;バッテリー;スクリーンショット"
+msgstr "環境設定;アカウント;ファミリー;家族;ユーザー;グループ;同期;テーマ;ダーク;ライト;アクセント;コントラスト;動き;キーボード;ショートカット;壁紙;dock;ポインタ;ネットワーク;bluetooth;サウンド;バッテリー;スクリーンショット;スクリーンセーバー;スリープ"
 
 #. The name of an app
 #: apps/reader/app.toml

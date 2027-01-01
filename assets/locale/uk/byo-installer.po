@@ -8,7 +8,7 @@ msgstr ""
 
 #: apps/installer/src/disks.rs
 msgid "External disk"
-msgstr ""
+msgstr "Зовнішній диск"
 
 #: apps/installer/src/disks.rs
 #: apps/installer/src/window/draw.rs
@@ -22,81 +22,81 @@ msgstr "Використовується"
 
 #: apps/installer/src/disks.rs
 msgid "Too small"
-msgstr ""
+msgstr "Замалий"
 
 #: apps/installer/src/engine.rs
 msgid "Preparing the disk"
-msgstr ""
+msgstr "Підготовка диска"
 
 #: apps/installer/src/engine.rs
 msgid "Installing the system"
-msgstr ""
+msgstr "Установлення системи"
 
 #: apps/installer/src/engine.rs
 msgid "Copying the system"
-msgstr ""
+msgstr "Копіювання системи"
 
 #: apps/installer/src/engine.rs
 msgid "Setting up your account"
-msgstr ""
+msgstr "Створення облікового запису"
 
 #: apps/installer/src/engine.rs
 msgid "Making the disk start up"
-msgstr ""
+msgstr "Підготовка диска до запуску"
 
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
-msgstr ""
+msgstr "Введіть ім’я облікового запису"
 
 #: apps/installer/src/plan.rs
 msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
-msgstr ""
+msgstr "Використовуйте лише малі латинські літери, цифри, - та _; першою має бути літера"
 
 #: apps/installer/src/plan.rs
 msgid "The account name is too long"
-msgstr ""
+msgstr "Ім’я облікового запису задовге"
 
 #: apps/installer/src/plan.rs
 msgid "The system uses this account name"
-msgstr ""
+msgstr "Це ім’я облікового запису використовує система"
 
 #: apps/installer/src/plan.rs
 msgid "Use only letters, digits and - in the computer name"
-msgstr ""
+msgstr "Використовуйте в назві комп’ютера лише латинські літери, цифри та -"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "The name can’t contain “:”, “,” or “=”"
-msgstr ""
+msgstr "Ім’я не може містити «:», «,» та «=»"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "Enter a password"
-msgstr ""
+msgstr "Введіть пароль"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
-msgstr ""
+msgstr "Диск більше не під’єднано"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” can’t be used: {why}"
-msgstr ""
+msgstr "Не можна використати «{name}»: {why}"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” has changed since you chose it. Nothing was written to it."
-msgstr ""
+msgstr "Диск «{name}» змінився після того, як ви його вибрали. На нього нічого не записано."
 
 #: apps/installer/src/plan.rs
 msgid "There is no longer enough free space on the disk"
-msgstr ""
+msgstr "На диску більше немає достатньо вільного місця"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
-msgstr ""
+msgstr "Установити {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Welcome to {system}"
-msgstr ""
+msgstr "Вітаємо в {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Time Zone"
@@ -104,115 +104,115 @@ msgstr "Часовий пояс"
 
 #: apps/installer/src/window/draw.rs
 msgid "Your Account"
-msgstr ""
+msgstr "Ваш обліковий запис"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
-msgstr ""
+msgstr "Усе готово до встановлення"
 
 #: apps/installer/src/window/draw.rs
 msgid "Installing {system}"
-msgstr ""
+msgstr "Установлення {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Is Installed"
-msgstr ""
+msgstr "Систему {system} установлено"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Couldn’t Be Installed"
-msgstr ""
+msgstr "Не вдалося встановити {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Try {system}"
-msgstr ""
+msgstr "Спробувати {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep Trying"
-msgstr ""
+msgstr "Пробувати далі"
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart Now"
-msgstr ""
+msgstr "Перезапустити зараз"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
-msgstr ""
+msgstr "Не вимикайте комп’ютер і не від’єднуйте його від живлення. Тим часом можна користуватися іншими програмами."
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
-msgstr ""
+msgstr "Щоб почати роботу, перезапустіть комп’ютер. Коли екран згасне, вийміть диск або USB-накопичувач."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "Можна й далі пробувати систему. Після перезапуску внесені зміни буде втрачено."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr ""
+msgstr "Можна спробувати {system}, нічого не змінюючи на цьому комп’ютері, або встановити систему на диск. Усе, що ви зробите в пробному режимі, буде втрачено після перезапуску."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
-msgstr ""
+msgstr "Мова системи та програм, а також формат дат і чисел"
 
 #: apps/installer/src/window/draw.rs
 msgid "Language and region"
-msgstr ""
+msgstr "Мова й регіон"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose the layout that matches what is printed on your keyboard."
-msgstr ""
+msgstr "Виберіть розкладку, яка відповідає написам на вашій клавіатурі."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Layouts"
-msgstr ""
+msgstr "Пошук розкладок"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose a city in your time zone."
-msgstr ""
+msgstr "Виберіть місто у вашому часовому поясі."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Cities"
-msgstr ""
+msgstr "Пошук міст"
 
 #: apps/installer/src/window/draw.rs
 msgid "Type here to try the current layout"
-msgstr ""
+msgstr "Введіть тут текст, щоб перевірити поточну розкладку"
 
 #: apps/installer/src/window/draw.rs
 msgid "Erase {name}"
-msgstr ""
+msgstr "Стерти {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{name}, erased"
-msgstr ""
+msgstr "{name}, буде стерто"
 
 #: apps/installer/src/window/draw.rs
 msgid "{size} of free space on {name}"
-msgstr ""
+msgstr "{size} вільного місця на {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{path} has no partitions."
-msgstr ""
+msgstr "На {path} немає розділів."
 
 #: apps/installer/src/window/draw.rs
 msgid "This deletes everything on {path}: {names}."
-msgstr ""
+msgstr "Усе на {path} буде видалено: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "What is on {path} stays there: {names}."
-msgstr ""
+msgstr "Дані на {path} залишаться: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
-msgstr ""
+msgstr "Немає придатного диска. Потрібен диск щонайменше на 26 ГБ, на якому нічого не використовується. Під’єднайте інший диск і виберіть «Оновити»."
 
 #: apps/installer/src/window/draw.rs
 msgid "Where to install {system}"
-msgstr ""
+msgstr "Куди встановити {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
-msgstr ""
+msgstr "Без пароля ніхто не зможе прочитати файли, навіть якщо переставити диск в інший комп’ютер."
 
 #: apps/installer/src/window/draw.rs
 msgid "Security"
@@ -220,15 +220,15 @@ msgstr "Безпека"
 
 #: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
-msgstr ""
+msgstr "Зашифрувати диск"
 
 #: apps/installer/src/window/draw.rs
 msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
-msgstr ""
+msgstr "Його потрібно вводити під час кожного запуску комп’ютера. Якщо ви його забудете, відновити файли буде неможливо."
 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
-msgstr ""
+msgstr "Повторіть пароль"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -236,7 +236,7 @@ msgstr "Повне ім’я"
 
 #: apps/installer/src/window/draw.rs
 msgid "Also the name of your home folder"
-msgstr ""
+msgstr "Це також назва вашої домашньої папки"
 
 #: apps/installer/src/window/draw.rs
 msgid "Account name"
@@ -244,76 +244,76 @@ msgstr "Назва облікового запису"
 
 #: apps/installer/src/window/draw.rs
 msgid "How other devices see this computer"
-msgstr ""
+msgstr "Так цей комп’ютер бачать інші пристрої"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "Computer name"
-msgstr ""
+msgstr "Назва комп’ютера"
 
 #: apps/installer/src/window/draw.rs
 msgid "Without asking for the password when the computer starts"
-msgstr ""
+msgstr "Без запиту пароля під час запуску комп’ютера"
 
 #: apps/installer/src/window/draw.rs
 msgid "Log in automatically"
-msgstr ""
+msgstr "Входити автоматично"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nothing has been changed on the disk yet."
-msgstr ""
+msgstr "На диску поки нічого не змінено."
 
 #: apps/installer/src/window/draw.rs
 msgid "Starting"
-msgstr ""
+msgstr "Запуск"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
-msgstr ""
+msgstr "Не вдалося запустити програму встановлення: {reason}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installation ended unexpectedly."
-msgstr ""
+msgstr "Установлення неочікувано перервалося."
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
-msgstr ""
+msgstr "Паролі не збігаються"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
-msgstr ""
+msgstr "Не вдалося змінити розкладку клавіатури."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
-msgstr ""
+msgstr "Робочий стіл перезапуститься з цією розкладкою. Спершу збережіть роботу в інших програмах. Потім установлення продовжиться звідси."
 
 #: apps/installer/src/window.rs
 msgid "Use this keyboard layout?"
-msgstr ""
+msgstr "Використовувати цю розкладку клавіатури?"
 
 #: apps/installer/src/window.rs
 msgid "Use Layout"
-msgstr ""
+msgstr "Використовувати розкладку"
 
 #: apps/installer/src/window.rs
 msgid "Erase “{name}” and install {system}?"
-msgstr ""
+msgstr "Стерти «{name}» і встановити {system}?"
 
 #: apps/installer/src/window.rs
 msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr ""
+msgstr "Усі файли й системи на цьому диску буде видалено. Цю дію не можна відмінити."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
-msgstr ""
+msgstr "Стерти й установити"
 
 #: apps/installer/src/window.rs
 msgid "Install {system} on “{name}”?"
-msgstr ""
+msgstr "Установити {system} на «{name}»?"
 
 #: apps/installer/src/window.rs
 msgid "New partitions are made in the free space. What else is on the disk stays there."
-msgstr ""
+msgstr "Нові розділи буде створено у вільному місці. Усе інше на диску залишиться."
 
 #: apps/installer/src/window.rs
 msgid "Time zone"
@@ -329,4 +329,4 @@ msgstr "Обліковий запис"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
-msgstr ""
+msgstr "Щоб установити систему, запустіть комп’ютер із диска або USB-накопичувача."

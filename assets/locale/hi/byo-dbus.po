@@ -76,7 +76,7 @@ msgstr "PackageKit अचानक बंद हो गया।"
 
 #: services/dbus/src/install.rs
 msgid "“{name}” wasn’t found in your system’s package sources."
-msgstr ""
+msgstr "“{name}” आपके सिस्टम के पैकेज स्रोतों में नहीं मिला।"
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"

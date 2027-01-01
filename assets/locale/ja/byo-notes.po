@@ -314,7 +314,7 @@ msgstr "メモなし"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "最新のメモ"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

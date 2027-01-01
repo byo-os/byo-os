@@ -8,7 +8,7 @@ msgstr ""
 
 #: apps/installer/src/disks.rs
 msgid "External disk"
-msgstr ""
+msgstr "Disk eksternal"
 
 #: apps/installer/src/disks.rs
 #: apps/installer/src/window/draw.rs
@@ -22,81 +22,81 @@ msgstr "Digunakan"
 
 #: apps/installer/src/disks.rs
 msgid "Too small"
-msgstr ""
+msgstr "Terlalu kecil"
 
 #: apps/installer/src/engine.rs
 msgid "Preparing the disk"
-msgstr ""
+msgstr "Menyiapkan disk"
 
 #: apps/installer/src/engine.rs
 msgid "Installing the system"
-msgstr ""
+msgstr "Menginstal sistem"
 
 #: apps/installer/src/engine.rs
 msgid "Copying the system"
-msgstr ""
+msgstr "Menyalin sistem"
 
 #: apps/installer/src/engine.rs
 msgid "Setting up your account"
-msgstr ""
+msgstr "Menyiapkan akun Anda"
 
 #: apps/installer/src/engine.rs
 msgid "Making the disk start up"
-msgstr ""
+msgstr "Membuat disk dapat dinyalakan"
 
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
-msgstr ""
+msgstr "Masukkan nama akun"
 
 #: apps/installer/src/plan.rs
 msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
-msgstr ""
+msgstr "Gunakan hanya huruf kecil, angka, - dan _, diawali dengan huruf"
 
 #: apps/installer/src/plan.rs
 msgid "The account name is too long"
-msgstr ""
+msgstr "Nama akun terlalu panjang"
 
 #: apps/installer/src/plan.rs
 msgid "The system uses this account name"
-msgstr ""
+msgstr "Nama akun ini digunakan oleh sistem"
 
 #: apps/installer/src/plan.rs
 msgid "Use only letters, digits and - in the computer name"
-msgstr ""
+msgstr "Gunakan hanya huruf, angka, dan - dalam nama komputer"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "The name can’t contain “:”, “,” or “=”"
-msgstr ""
+msgstr "Nama tidak boleh berisi “:”, “,” atau “=”"
 
 #: apps/installer/src/plan.rs
 #: apps/installer/src/window.rs
 msgid "Enter a password"
-msgstr ""
+msgstr "Masukkan kata sandi"
 
 #: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
-msgstr ""
+msgstr "Disk tidak lagi tersambung"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” can’t be used: {why}"
-msgstr ""
+msgstr "“{name}” tidak dapat digunakan: {why}"
 
 #: apps/installer/src/plan.rs
 msgid "“{name}” has changed since you chose it. Nothing was written to it."
-msgstr ""
+msgstr "“{name}” telah berubah sejak Anda memilihnya. Tidak ada yang ditulis ke disk itu."
 
 #: apps/installer/src/plan.rs
 msgid "There is no longer enough free space on the disk"
-msgstr ""
+msgstr "Ruang kosong di disk tidak lagi cukup"
 
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
-msgstr ""
+msgstr "Instal {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Welcome to {system}"
-msgstr ""
+msgstr "Selamat Datang di {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Time Zone"
@@ -104,115 +104,115 @@ msgstr "Zona Waktu"
 
 #: apps/installer/src/window/draw.rs
 msgid "Your Account"
-msgstr ""
+msgstr "Akun Anda"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
-msgstr ""
+msgstr "Siap Menginstal"
 
 #: apps/installer/src/window/draw.rs
 msgid "Installing {system}"
-msgstr ""
+msgstr "Menginstal {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Is Installed"
-msgstr ""
+msgstr "{system} Telah Diinstal"
 
 #: apps/installer/src/window/draw.rs
 msgid "{system} Couldn’t Be Installed"
-msgstr ""
+msgstr "{system} Tidak Dapat Diinstal"
 
 #: apps/installer/src/window/draw.rs
 msgid "Try {system}"
-msgstr ""
+msgstr "Coba {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep Trying"
-msgstr ""
+msgstr "Terus Mencoba"
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart Now"
-msgstr ""
+msgstr "Mulai Ulang Sekarang"
 
 #: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
-msgstr ""
+msgstr "Biarkan komputer menyala dan tersambung ke listrik. Sementara itu, Anda dapat menggunakan aplikasi lain."
 
 #: apps/installer/src/window/draw.rs
 msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
-msgstr ""
+msgstr "Mulai ulang komputer untuk menggunakannya. Keluarkan disk atau drive USB saat layar menjadi gelap."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
-msgstr ""
+msgstr "Anda juga dapat terus mencoba sistem ini. Perubahan yang Anda buat akan hilang saat komputer dimulai ulang."
 
 #: apps/installer/src/window/draw.rs
 msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr ""
+msgstr "Anda dapat mencoba {system} tanpa mengubah apa pun di komputer ini, atau menginstalnya di disk. Semua yang Anda lakukan saat mencoba akan hilang saat komputer dimulai ulang."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
-msgstr ""
+msgstr "Bahasa sistem dan aplikasinya, serta cara menulis tanggal dan angka"
 
 #: apps/installer/src/window/draw.rs
 msgid "Language and region"
-msgstr ""
+msgstr "Bahasa dan wilayah"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose the layout that matches what is printed on your keyboard."
-msgstr ""
+msgstr "Pilih tata letak yang sesuai dengan yang tercetak di papan ketik Anda."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Layouts"
-msgstr ""
+msgstr "Cari Tata Letak"
 
 #: apps/installer/src/window/draw.rs
 msgid "Choose a city in your time zone."
-msgstr ""
+msgstr "Pilih kota di zona waktu Anda."
 
 #: apps/installer/src/window/draw.rs
 msgid "Search Cities"
-msgstr ""
+msgstr "Cari Kota"
 
 #: apps/installer/src/window/draw.rs
 msgid "Type here to try the current layout"
-msgstr ""
+msgstr "Ketik di sini untuk mencoba tata letak saat ini"
 
 #: apps/installer/src/window/draw.rs
 msgid "Erase {name}"
-msgstr ""
+msgstr "Hapus {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{name}, erased"
-msgstr ""
+msgstr "{name}, dihapus"
 
 #: apps/installer/src/window/draw.rs
 msgid "{size} of free space on {name}"
-msgstr ""
+msgstr "{size} ruang kosong di {name}"
 
 #: apps/installer/src/window/draw.rs
 msgid "{path} has no partitions."
-msgstr ""
+msgstr "{path} tidak memiliki partisi."
 
 #: apps/installer/src/window/draw.rs
 msgid "This deletes everything on {path}: {names}."
-msgstr ""
+msgstr "Ini menghapus semua yang ada di {path}: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "What is on {path} stays there: {names}."
-msgstr ""
+msgstr "Yang ada di {path} tetap di sana: {names}."
 
 #: apps/installer/src/window/draw.rs
 msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
-msgstr ""
+msgstr "Tidak ada disk yang dapat digunakan. Diperlukan disk berukuran minimal 26 GB yang isinya tidak sedang digunakan. Sambungkan disk lain, lalu pilih Segarkan."
 
 #: apps/installer/src/window/draw.rs
 msgid "Where to install {system}"
-msgstr ""
+msgstr "Tempat menginstal {system}"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
-msgstr ""
+msgstr "Tidak ada yang dapat membaca file tanpa kata sandi, meskipun disk dipindahkan ke komputer lain."
 
 #: apps/installer/src/window/draw.rs
 msgid "Security"
@@ -220,15 +220,15 @@ msgstr "Keamanan"
 
 #: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
-msgstr ""
+msgstr "Enkripsi disk"
 
 #: apps/installer/src/window/draw.rs
 msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
-msgstr ""
+msgstr "Anda memasukkannya setiap kali komputer dinyalakan. Jika Anda lupa, file Anda tidak dapat dipulihkan."
 
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
-msgstr ""
+msgstr "Ulangi kata sandi"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -236,7 +236,7 @@ msgstr "Nama lengkap"
 
 #: apps/installer/src/window/draw.rs
 msgid "Also the name of your home folder"
-msgstr ""
+msgstr "Juga menjadi nama folder rumah Anda"
 
 #: apps/installer/src/window/draw.rs
 msgid "Account name"
@@ -244,76 +244,76 @@ msgstr "Nama akun"
 
 #: apps/installer/src/window/draw.rs
 msgid "How other devices see this computer"
-msgstr ""
+msgstr "Nama komputer ini yang dilihat perangkat lain"
 
 #: apps/installer/src/window/draw.rs
 #: apps/installer/src/window.rs
 msgid "Computer name"
-msgstr ""
+msgstr "Nama komputer"
 
 #: apps/installer/src/window/draw.rs
 msgid "Without asking for the password when the computer starts"
-msgstr ""
+msgstr "Tanpa meminta kata sandi saat komputer dinyalakan"
 
 #: apps/installer/src/window/draw.rs
 msgid "Log in automatically"
-msgstr ""
+msgstr "Masuk secara otomatis"
 
 #: apps/installer/src/window/draw.rs
 msgid "Nothing has been changed on the disk yet."
-msgstr ""
+msgstr "Belum ada yang diubah di disk."
 
 #: apps/installer/src/window/draw.rs
 msgid "Starting"
-msgstr ""
+msgstr "Memulai"
 
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
-msgstr ""
+msgstr "Penginstal tidak dapat dimulai: {reason}"
 
 #: apps/installer/src/window/work.rs
 msgid "The installation ended unexpectedly."
-msgstr ""
+msgstr "Penginstalan berakhir tiba-tiba."
 
 #: apps/installer/src/window.rs
 msgid "The passwords don’t match"
-msgstr ""
+msgstr "Kata sandi tidak cocok"
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
-msgstr ""
+msgstr "Tata letak papan ketik tidak dapat diubah."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
-msgstr ""
+msgstr "Desktop dimulai ulang dengan tata letak ini. Simpan dahulu pekerjaan Anda di aplikasi lain. Penginstal lalu melanjutkan dari sini."
 
 #: apps/installer/src/window.rs
 msgid "Use this keyboard layout?"
-msgstr ""
+msgstr "Gunakan tata letak papan ketik ini?"
 
 #: apps/installer/src/window.rs
 msgid "Use Layout"
-msgstr ""
+msgstr "Gunakan Tata Letak"
 
 #: apps/installer/src/window.rs
 msgid "Erase “{name}” and install {system}?"
-msgstr ""
+msgstr "Hapus “{name}” dan instal {system}?"
 
 #: apps/installer/src/window.rs
 msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr ""
+msgstr "Semua file dan sistem di disk ini akan dihapus. Anda tidak dapat mengurungkan tindakan ini."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
-msgstr ""
+msgstr "Hapus dan Instal"
 
 #: apps/installer/src/window.rs
 msgid "Install {system} on “{name}”?"
-msgstr ""
+msgstr "Instal {system} di “{name}”?"
 
 #: apps/installer/src/window.rs
 msgid "New partitions are made in the free space. What else is on the disk stays there."
-msgstr ""
+msgstr "Partisi baru dibuat di ruang kosong. Isi disk lainnya tetap ada."
 
 #: apps/installer/src/window.rs
 msgid "Time zone"
@@ -329,4 +329,4 @@ msgstr "Akun"
 
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
-msgstr ""
+msgstr "Nyalakan komputer dari disk atau drive USB untuk menginstal sistem."

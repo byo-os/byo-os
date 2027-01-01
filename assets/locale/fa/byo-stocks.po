@@ -600,7 +600,7 @@ msgstr "نرخ قبلی"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "نمادها را در بورس بیفزایید"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

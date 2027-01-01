@@ -700,7 +700,7 @@ msgstr "Skickar din söktext till LibriVox"
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "Inga nya avsnitt"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

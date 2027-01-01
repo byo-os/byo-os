@@ -644,7 +644,7 @@ msgstr "ظاهر متن"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "کتابی را در مطالعه باز کنید"
 
 #~ msgid "Highlights"
 #~ msgstr "بخش‌های روشن"

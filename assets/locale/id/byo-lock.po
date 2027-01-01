@@ -23,19 +23,19 @@ msgstr "PIN"
 
 #: services/lock/src/draw.rs
 msgid "Use PIN"
-msgstr ""
+msgstr "Gunakan PIN"
 
 #: services/lock/src/draw.rs
 msgid "Use Pattern"
-msgstr ""
+msgstr "Gunakan Pola"
 
 #: services/lock/src/draw.rs
 msgid "Use Password"
-msgstr ""
+msgstr "Gunakan Kata Sandi"
 
 #: services/lock/src/draw.rs
 msgid "Use Face"
-msgstr ""
+msgstr "Gunakan Wajah"
 
 #: services/lock/src/draw.rs
 #: services/lock/src/phone.rs
@@ -81,121 +81,121 @@ msgstr "Kamera tidak ditemukan."
 
 #: services/lock/src/face.rs
 msgid "The face models aren’t installed."
-msgstr ""
+msgstr "Model wajah belum diinstal."
 
 #: services/lock/src/face.rs
 #: services/lock/src/setup.rs
 msgid "Look at the camera."
-msgstr ""
+msgstr "Lihat ke kamera."
 
 #: services/lock/src/face.rs
 msgid "Only one person should be in front of the camera."
-msgstr ""
+msgstr "Hanya boleh ada satu orang di depan kamera."
 
 #: services/lock/src/face.rs
 msgid "Move closer to the camera."
-msgstr ""
+msgstr "Dekatkan diri ke kamera."
 
 #: services/lock/src/face.rs
 msgid "It’s hard to see you. Try more light in front of you, and less behind you."
-msgstr ""
+msgstr "Anda sulit terlihat. Coba tambah cahaya di depan Anda, dan kurangi di belakang Anda."
 
 #: services/lock/src/face.rs
 msgid "Turn your head slowly."
-msgstr ""
+msgstr "Putar kepala Anda perlahan."
 
 #: services/lock/src/face.rs
 msgid "Your face couldn’t be recorded. Try again with more light."
-msgstr ""
+msgstr "Wajah Anda tidak dapat direkam. Coba lagi dengan lebih banyak cahaya."
 
 #: services/lock/src/fingers.rs
 msgid "Right Index Finger"
-msgstr ""
+msgstr "Telunjuk Kanan"
 
 #: services/lock/src/fingers.rs
 msgid "Right Thumb"
-msgstr ""
+msgstr "Jempol Kanan"
 
 #: services/lock/src/fingers.rs
 msgid "Right Middle Finger"
-msgstr ""
+msgstr "Jari Tengah Kanan"
 
 #: services/lock/src/fingers.rs
 msgid "Right Ring Finger"
-msgstr ""
+msgstr "Jari Manis Kanan"
 
 #: services/lock/src/fingers.rs
 msgid "Right Little Finger"
-msgstr ""
+msgstr "Kelingking Kanan"
 
 #: services/lock/src/fingers.rs
 msgid "Left Index Finger"
-msgstr ""
+msgstr "Telunjuk Kiri"
 
 #: services/lock/src/fingers.rs
 msgid "Left Thumb"
-msgstr ""
+msgstr "Jempol Kiri"
 
 #: services/lock/src/fingers.rs
 msgid "Left Middle Finger"
-msgstr ""
+msgstr "Jari Tengah Kiri"
 
 #: services/lock/src/fingers.rs
 msgid "Left Ring Finger"
-msgstr ""
+msgstr "Jari Manis Kiri"
 
 #: services/lock/src/fingers.rs
 msgid "Left Little Finger"
-msgstr ""
+msgstr "Kelingking Kiri"
 
 #: services/lock/src/fingers.rs
 #: services/lock/src/setup.rs
 msgid "No fingerprint reader was found."
-msgstr ""
+msgstr "Pembaca sidik jari tidak ditemukan."
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t know any fingers."
-msgstr ""
+msgstr "Pembaca sidik jari belum mengenal jari apa pun."
 
 #: services/lock/src/fingers.rs
 msgid "You aren’t allowed to use the fingerprint reader."
-msgstr ""
+msgstr "Anda tidak diizinkan menggunakan pembaca sidik jari."
 
 #: services/lock/src/fingers.rs
 msgid "Another program is using the fingerprint reader."
-msgstr ""
+msgstr "Program lain sedang menggunakan pembaca sidik jari."
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t work."
-msgstr ""
+msgstr "Pembaca sidik jari tidak berfungsi."
 
 #: services/lock/src/fingers.rs
 msgid "Try again."
-msgstr ""
+msgstr "Coba lagi."
 
 #: services/lock/src/fingers.rs
 msgid "Swipe your finger a bit longer."
-msgstr ""
+msgstr "Gesek jari Anda sedikit lebih jauh."
 
 #: services/lock/src/fingers.rs
 msgid "Put your finger on the middle of the reader."
-msgstr ""
+msgstr "Letakkan jari Anda di tengah pembaca."
 
 #: services/lock/src/fingers.rs
 msgid "Lift your finger, then try again."
-msgstr ""
+msgstr "Angkat jari Anda, lalu coba lagi."
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader knows this finger already."
-msgstr ""
+msgstr "Pembaca sidik jari sudah mengenal jari ini."
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader has no space for another finger."
-msgstr ""
+msgstr "Pembaca sidik jari tidak memiliki ruang untuk jari lain."
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader was disconnected."
-msgstr ""
+msgstr "Sambungan pembaca sidik jari terputus."
 
 #: services/lock/src/greetd.rs
 msgid "Login failed"
@@ -225,20 +225,20 @@ msgstr "Kata sandi salah"
 
 #: services/lock/src/main.rs
 msgid "A PIN has only digits"
-msgstr ""
+msgstr "PIN hanya berisi angka"
 
 #: services/lock/src/main.rs
 msgid "Incorrect pattern"
-msgstr ""
+msgstr "Pola salah"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
 msgid "Incorrect PIN"
-msgstr ""
+msgstr "PIN salah"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your password."
-msgstr ""
+msgstr "Terlalu banyak percobaan. Masukkan kata sandi Anda."
 
 #: services/lock/src/main.rs
 msgid "Lock Screen"
@@ -246,35 +246,35 @@ msgstr "Kunci Layar"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
-msgstr ""
+msgstr "Terlalu banyak percobaan. Masukkan PIN Anda."
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Draw your pattern."
-msgstr ""
+msgstr "Terlalu banyak percobaan. Gambar pola Anda."
 
 #: services/lock/src/main.rs
 msgid "Face not recognized"
-msgstr ""
+msgstr "Wajah tidak dikenali"
 
 #: services/lock/src/main.rs
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "Sidik jari tidak dikenali"
 
 #: services/lock/src/main.rs
 msgid "Looking for your face…"
-msgstr ""
+msgstr "Mencari wajah Anda…"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader or your security key"
-msgstr ""
+msgstr "Sentuh pembaca sidik jari atau kunci keamanan Anda"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader"
-msgstr ""
+msgstr "Sentuh pembaca sidik jari"
 
 #: services/lock/src/main.rs
 msgid "Touch your security key"
-msgstr ""
+msgstr "Sentuh kunci keamanan Anda"
 
 #: services/lock/src/pam.rs
 msgid "Passwords can’t be checked on this computer"
@@ -294,7 +294,7 @@ msgstr "Autentikasi gagal ({result})"
 
 #: services/lock/src/pattern.rs
 msgid "Pattern"
-msgstr ""
+msgstr "Pola"
 
 #: services/lock/src/phone.rs
 msgid "Swipe up to unlock"
@@ -302,63 +302,63 @@ msgstr "Gesek ke atas untuk membuka kunci"
 
 #: services/lock/src/setup.rs
 msgid "Set PIN"
-msgstr ""
+msgstr "Atur PIN"
 
 #: services/lock/src/setup.rs
 msgid "Set Pattern"
-msgstr ""
+msgstr "Atur Pola"
 
 #: services/lock/src/setup.rs
 msgid "Add Fingerprint"
-msgstr ""
+msgstr "Tambah Sidik Jari"
 
 #: services/lock/src/setup.rs
 msgid "Add Security Key"
-msgstr ""
+msgstr "Tambah Kunci Keamanan"
 
 #: services/lock/src/setup.rs
 msgid "Set Up Face Recognition"
-msgstr ""
+msgstr "Siapkan Pengenalan Wajah"
 
 #: services/lock/src/setup.rs
 msgid "It doesn’t work on this computer."
-msgstr ""
+msgstr "Fitur ini tidak berfungsi di komputer ini."
 
 #: services/lock/src/setup.rs
 msgid "This couldn’t be saved ({reason})."
-msgstr ""
+msgstr "Ini tidak dapat disimpan ({reason})."
 
 #: services/lock/src/setup.rs
 msgid "Your account has no password. Set one first."
-msgstr ""
+msgstr "Akun Anda tidak memiliki kata sandi. Atur kata sandi dahulu."
 
 #: services/lock/src/setup.rs
 msgid "The PINs don’t match. Try again."
-msgstr ""
+msgstr "PIN tidak cocok. Coba lagi."
 
 #: services/lock/src/setup.rs
 msgid "Connect at least 4 dots."
-msgstr ""
+msgstr "Hubungkan minimal 4 titik."
 
 #: services/lock/src/setup.rs
 msgid "The patterns don’t match. Try again."
-msgstr ""
+msgstr "Pola tidak cocok. Coba lagi."
 
 #: services/lock/src/setup.rs
 msgid "Add Another Finger…"
-msgstr ""
+msgstr "Tambah Jari Lain…"
 
 #: services/lock/src/setup.rs
 msgid "Add Another Key…"
-msgstr ""
+msgstr "Tambah Kunci Lain…"
 
 #: services/lock/src/setup.rs
 msgid "Add Finger"
-msgstr ""
+msgstr "Tambah Jari"
 
 #: services/lock/src/setup.rs
 msgid "Use Known Fingers"
-msgstr ""
+msgstr "Gunakan Jari yang Sudah Dikenal"
 
 #: services/lock/src/setup.rs
 msgid "Start"
@@ -366,124 +366,124 @@ msgstr "Mulai"
 
 #: services/lock/src/setup.rs
 msgid "Enter your password to change how the screen is unlocked."
-msgstr ""
+msgstr "Masukkan kata sandi Anda untuk mengubah cara membuka kunci layar."
 
 #: services/lock/src/setup.rs
 msgid "Checking this computer…"
-msgstr ""
+msgstr "Memeriksa komputer ini…"
 
 #: services/lock/src/setup.rs
 msgid "Choose a PIN of 4 to 16 digits."
-msgstr ""
+msgstr "Pilih PIN yang terdiri dari 4 hingga 16 angka."
 
 #: services/lock/src/setup.rs
 msgid "New PIN"
-msgstr ""
+msgstr "PIN Baru"
 
 #: services/lock/src/setup.rs
 msgid "After 5 wrong attempts, only your password unlocks the screen."
-msgstr ""
+msgstr "Setelah 5 kali salah, hanya kata sandi Anda yang dapat membuka kunci layar."
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN again."
-msgstr ""
+msgstr "Masukkan PIN sekali lagi."
 
 #: services/lock/src/setup.rs
 msgid "Draw a pattern that connects at least 4 dots."
-msgstr ""
+msgstr "Gambar pola yang menghubungkan minimal 4 titik."
 
 #: services/lock/src/setup.rs
 msgid "Draw the pattern again."
-msgstr ""
+msgstr "Gambar pola itu sekali lagi."
 
 #: services/lock/src/setup.rs
 msgid "Others can easily see a pattern while you draw it. A PIN is safer."
-msgstr ""
+msgstr "Orang lain dapat dengan mudah melihat pola saat Anda menggambarnya. PIN lebih aman."
 
 #: services/lock/src/setup.rs
 msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
-msgstr ""
+msgstr "{finger}: sentuh pembaca sidik jari, lalu angkat lagi, berulang kali hingga selesai."
 
 #: services/lock/src/setup.rs
 msgid "The reader knows these already: {names}"
-msgstr ""
+msgstr "Pembaca sudah mengenal ini: {names}"
 
 #: services/lock/src/setup.rs
 msgid "Finger"
-msgstr ""
+msgstr "Jari"
 
 #: services/lock/src/setup.rs
 msgid "All fingers that the reader knows unlock the screen."
-msgstr ""
+msgstr "Semua jari yang dikenal pembaca dapat membuka kunci layar."
 
 #: services/lock/src/setup.rs
 msgid "Connect your security key, and touch it once it blinks."
-msgstr ""
+msgstr "Sambungkan kunci keamanan Anda, lalu sentuh saat berkedip."
 
 #: services/lock/src/setup.rs
 msgid "Whoever has this key can unlock the screen with it."
-msgstr ""
+msgstr "Siapa pun yang memiliki kunci ini dapat membuka kunci layar dengannya."
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN of your security key."
-msgstr ""
+msgstr "Masukkan PIN kunci keamanan Anda."
 
 #: services/lock/src/setup.rs
 msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
-msgstr ""
+msgstr "Kamera melihat wajah Anda, lalu mengubahnya menjadi angka yang tetap berada di komputer ini. Tidak ada gambar yang disimpan."
 
 #: services/lock/src/setup.rs
 msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
-msgstr ""
+msgstr "Ini kurang aman dibandingkan PIN: orang yang mirip dengan Anda, atau foto Anda yang bagus, mungkin dapat membuka kunci layar."
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your fingerprint now."
-msgstr ""
+msgstr "Kini Anda dapat membuka kunci layar dengan sidik jari."
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your security key now."
-msgstr ""
+msgstr "Kini Anda dapat membuka kunci layar dengan kunci keamanan."
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your face now."
-msgstr ""
+msgstr "Kini Anda dapat membuka kunci layar dengan wajah."
 
 #: services/lock/src/tokens.rs
 msgid "Security key"
-msgstr ""
+msgstr "Kunci keamanan"
 
 #: services/lock/src/tokens.rs
 msgid "Connect only the security key that you want to add."
-msgstr ""
+msgstr "Sambungkan hanya kunci keamanan yang ingin Anda tambahkan."
 
 #: services/lock/src/tokens.rs
 msgid "This security key was added already."
-msgstr ""
+msgstr "Kunci keamanan ini sudah ditambahkan."
 
 #: services/lock/src/tokens.rs
 msgid "This security key is blocked, as its PIN was wrong too often."
-msgstr ""
+msgstr "Kunci keamanan ini diblokir karena PIN-nya terlalu sering salah."
 
 #: services/lock/src/tokens.rs
 msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
-msgstr ""
+msgstr "PIN terlalu sering salah. Lepaskan kunci keamanan, lalu sambungkan lagi."
 
 #: services/lock/src/tokens.rs
 msgid "The security key doesn’t work."
-msgstr ""
+msgstr "Kunci keamanan tidak berfungsi."
 
 #: services/lock/src/ways.rs
 msgid "Use only digits."
-msgstr ""
+msgstr "Gunakan hanya angka."
 
 #: services/lock/src/ways.rs
 msgid "Use at least 4 digits."
-msgstr ""
+msgstr "Gunakan minimal 4 angka."
 
 #: services/lock/src/ways.rs
 msgid "Use at most 16 digits."
-msgstr ""
+msgstr "Gunakan maksimal 16 angka."
 
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
-msgstr ""
+msgstr "PIN ini terlalu mudah ditebak."

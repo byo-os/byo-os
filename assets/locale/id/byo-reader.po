@@ -642,7 +642,7 @@ msgstr "Penampilan Teks"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "Buka buku di Pembaca"
 
 #~ msgid "Highlights"
 #~ msgstr "Sorotan"

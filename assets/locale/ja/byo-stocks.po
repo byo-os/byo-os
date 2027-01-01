@@ -599,7 +599,7 @@ msgstr "前回のレート"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "「株価」で銘柄を追加してください"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

@@ -695,7 +695,7 @@ msgstr "将你的搜索文本发送给 LibriVox"
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "无新单集"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

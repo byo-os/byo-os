@@ -378,7 +378,7 @@ msgstr "שולחן עבודה מרוחק"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "שומר מסך ושינה"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -550,7 +550,7 @@ msgstr "עם ״system״, נעשה שימוש במצביעים של ערכת הנ
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "עם ״off״, האותיות מורכבות מפיקסלים שלמים. עם ״subpixel״, הן משתמשות בפסים האדומים, הירוקים והכחולים של מסך LCD, אם המעבד הגרפי לא מצייר דבר. מספר, כמו ״18״, הוא הגודל בפיקסלים שהחל ממנו האותיות מוחלקות."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -682,7 +682,7 @@ msgstr "איך חלונות נפתחים, נסגרים וממוזערים. עם 
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "מה עוקב אחר המצביע בזמן הזזת חלון או שינוי גודלו: החלון עצמו, קו מתאר, או קו מתאר ברוחב של מסגרת החלון. אם ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1146,15 +1146,15 @@ msgstr "איך מצוירים קני מידה שאינם שלמים. עם ״mixe
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "מה מצייר את הכול: המעבד הגרפי או תוכנה. עם ״plain״ ללא שקיפות, עם ״direct״ ללא הרכבת שכבות, ועם ״simple״ גם ללא הנפשות וצללים. עם ״auto״, מה שנמצא בהפעלה."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "בכמה צבעים הכול מוצג. אפשר גם לכתוב רשימת צבעי דיו, כמו ״inks:black,white,orange״. עם ״auto״, כל מה שיש לצג."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "כמה פיקסלים של הצג תופס פיקסל מצויר אחד בכל כיוון, מ-1 עד 4. עם 2, הכול מצויר ברבע מהפיקסלים."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1313,10 +1313,8 @@ msgid "Suggest words that you chose before first."
 msgstr "הצעת מילים שבחרתם בעבר תחילה."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "מתי המקלדת על המסך מופיעה. ״auto״ הוא בטלפונים, ובמכשירים אחרים אם נוגעים בשדה טקסט."
+msgstr "מתי המקלדת שעל המסך מופיעה. ״auto״ פירושו בטלפונים, ובמכשירים אחרים כשנוגעים בשדה טקסט. ״pinned״ פירושו תמיד."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1340,115 +1338,115 @@ msgstr "הצגת האות מעל האצבע בזמן לחיצה על מקש."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "הצגת מילים מעל המקשים בזמן ההקלדה."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "תיקון מילים בלחיצה על מקש הרווח."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "לימוד מילים שאתם מקלידים. הן נשארות במכשיר הזה."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "מילים שלא יוצעו אף פעם, אחת בכל שורה."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "הצעת אמוג׳י למילים."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "הצעת מילים בכל השפות שיש להן פריסות."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "כתיבת מילים בהחלקה מאות לאות."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "שימוש במירכאות ובקווים מפרידים טיפוגרפיים."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "הצגת ספרות מעל האותיות."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "מתי יש מקשים כמו Control. ״auto״ פירושו במסופים ובעורכי קוד."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "הצגת מקשי חצים מתחת לאותיות."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "מה נמצא למעלה במקלדת המספרים: 1 2 3, כמו בטלפון, או 7 8 9."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "הצגת מקש להכתבה, אם היא פעילה."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "הצגת מקש לכלי הכתיבה."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "הוספת עמוד שמזיז את המצביע, כמו משטח מגע."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "הצגת מדבקות לצד אמוג׳י, אם יש כאלה."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "הפריסות שיש להן 9 מקשים גדולים, כמו ״en japanese״."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "איך 9 המקשים פועלים: המילון מוצא את המילה, או שלוחצים על מקש עד שמופיעה האות הנכונה."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "איפה המקלדת נמצאת."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "איפה היא נמצאת כשהטלפון שוכב על הצד. ״left״ ו-״right״ הם לצד כל השאר."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "רטט בלחיצה על מקש."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "השמעת נקישה בלחיצה על מקש."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "מקשים נוספים במסכים גדולים, כמו במקלדת של מחשב."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "הצגת מקלדת מחשב בחלונית בשולחן העבודה."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "איפה החלונית הזו נמצאת. ״screen״ ממלאת מסך שלם."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "המקשים הנוספים של החלונית."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "הצגת משטח מגע מתחת למקשי החלונית."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "הצגת F1 עד F12 ו-Escape בחלונית."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1808,31 +1806,31 @@ msgstr "מה קורה כשמחשב אחר מבקש את המסך הזה: מוצ�
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "מה שומר המסך מציג. ״random״ פירושו אחר בכל פעם."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "הפעלת שומר המסך אחרי מספר כזה של דקות ללא פעילות. עם 0, הוא אף פעם לא מופעל אוטומטית."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "מה ששומר המסך ״הודעה״ מציג."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "התיקייה עם התמונות לשומר המסך ״תמונות״. אם ריק, תיקיית התמונות שלכם."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "כיבוי הצג אחרי מספר כזה של דקות ללא פעילות. עם 0, הוא נשאר דלוק."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "העברת המחשב לשינה אחרי מספר כזה של דקות ללא פעילות כשהוא מחובר לחשמל. עם 0, הוא אף פעם לא עובר לשינה אוטומטית."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "העברת המחשב לשינה אחרי מספר כזה של דקות ללא פעילות כשהוא פועל על סוללה. עם 0, הוא אף פעם לא עובר לשינה אוטומטית."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2135,10 +2133,8 @@ msgid "Show keys below the trackpad."
 msgstr "הצגת מקשים מתחת למשטח המגע."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "מי המקור של תמונות הרקע מהאינטרנט: Wikimedia Commons, Art Institute of Chicago או The Met. המקור יכול לראות את כתובת ה-IP שלכם."
+msgstr "מאיפה מגיעות תמונות רקע מהאינטרנט: המבחר שלנו מתוך Wikimedia Commons, האתר כולו, המכון לאמנות של שיקגו או מוזיאון המטרופוליטן. המקור יכול לראות את כתובת ה-IP שלכם."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2193,28 +2189,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "יישומים שהתפריטים שלהם נמצאים זה לצד זה או מאחורי כפתור, אם ערכת הנושא משאירה זאת פתוח, למשל byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "הפינה הפעילה למעלה משמאל: הצגת כל החלונות, החלונות של היישום או שולחן העבודה."
+msgstr "הפינה הפעילה בצד שמאל למעלה: הצגת כל החלונות, חלונות היישום או שולחן העבודה, הפעלת שומר המסך או כיבוי הצג."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "הפינה הפעילה למעלה מימין: הצגת כל החלונות, החלונות של היישום או שולחן העבודה."
+msgstr "הפינה הפעילה בצד ימין למעלה: הצגת כל החלונות, חלונות היישום או שולחן העבודה, הפעלת שומר המסך או כיבוי הצג."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "הפינה הפעילה למטה משמאל: הצגת כל החלונות, החלונות של היישום או שולחן העבודה."
+msgstr "הפינה הפעילה בצד שמאל למטה: הצגת כל החלונות, חלונות היישום או שולחן העבודה, הפעלת שומר המסך או כיבוי הצג."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "הפינה הפעילה למטה מימין: הצגת כל החלונות, החלונות של היישום או שולחן העבודה."
+msgstr "הפינה הפעילה בצד ימין למטה: הצגת כל החלונות, חלונות היישום או שולחן העבודה, הפעלת שומר המסך או כיבוי הצג."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

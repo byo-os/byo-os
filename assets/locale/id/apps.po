@@ -600,22 +600,22 @@ msgstr "ikon;icon;simbol;piktogram;tema;nama;desain"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Instal Sistem"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Penginstal Sistem"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Instal sistem ini di disk"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "instal;pasang;pemasangan;install;setup;penyiapan;disk;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Sesuaikan sistem Anda"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "preferensi;setelan;akun;keluarga;orang;grup;selaraskan;sinkronisasi;tema;gelap;terang;aksen;kontras;gerakan;papan ketik;keyboard;pintasan;gambar desktop;wallpaper;dock;penunjuk;jaringan;bluetooth;suara;baterai;tangkapan layar"
+msgstr "preferensi;pengaturan;setelan;akun;keluarga;orang;grup;sinkron;selaraskan;tema;gelap;terang;aksen;kontras;gerakan;papan ketik;keyboard;pintasan;wallpaper;gambar desktop;dock;penunjuk;mouse;jaringan;wifi;bluetooth;suara;baterai;tangkapan layar;screenshot;screen saver;tidur"
 
 #. The name of an app
 #: apps/reader/app.toml

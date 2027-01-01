@@ -644,7 +644,7 @@ msgstr "Metin Görünüşü"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "Okuyucu uygulamasında bir kitap açın"
 
 #~ msgid "Highlights"
 #~ msgstr "Parlak Alanlar"

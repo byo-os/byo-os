@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "BYO/OS 컬렉션"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "친숙한 장소"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "캘리포니아"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "샘플 그림"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "사막"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "공백"
+msgstr "우주"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "하늘과 날씨"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "고요한 풍경"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "개성 있는 동물"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -80,7 +80,7 @@ msgstr "도시"
 
 #: services/wallpapers/src/commons.rs
 msgid "Architecture"
-msgstr "아키텍처"
+msgstr "건축"
 
 #: services/wallpapers/src/commons.rs
 msgid "Night"
@@ -120,15 +120,15 @@ msgstr "이미지를 저장할 수 없습니다: {error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "출처를 알 수 없습니다"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "이미지가 더 이상 없습니다"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "다른 이미지가 선택되었습니다"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

@@ -604,7 +604,7 @@ msgstr "السعر السابق"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "أضف رموزًا في الأسهم"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

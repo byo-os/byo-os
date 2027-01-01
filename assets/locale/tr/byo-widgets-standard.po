@@ -8,7 +8,7 @@ msgstr ""
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing Playing"
-msgstr ""
+msgstr "Çalan Bir Şey Yok"
 
 #: services/widgets/standard/src/apps.rs
 msgid "No Tasks"
@@ -17,8 +17,8 @@ msgstr "Görev Yok"
 #: services/widgets/standard/src/apps.rs
 msgid "{count} task"
 msgid_plural "{count} tasks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} görev"
+msgstr[1] "{count} görev"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Failed"
@@ -26,11 +26,11 @@ msgstr "Başarısız"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
-msgstr ""
+msgstr "Henüz kopyalanan bir şey yok"
 
 #: services/widgets/standard/src/apps.rs
 msgid "App {number, number}"
-msgstr ""
+msgstr "Uygulama {number, number}"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
@@ -46,31 +46,31 @@ msgstr "Pencere"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
-msgstr "Ses Kaydet"
+msgstr "Kaydet"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"
-msgstr ""
+msgstr "Kaydediliyor…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backups aren’t set up"
-msgstr ""
+msgstr "Yedeklemeler ayarlanmadı"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backing Up…"
-msgstr ""
+msgstr "Yedekleniyor…"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Failed"
-msgstr ""
+msgstr "Yedekleme Başarısız Oldu"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backup Is Old"
-msgstr ""
+msgstr "Yedek Eski"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Backed Up"
-msgstr ""
+msgstr "Yedeklendi"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Back Up Now"
@@ -78,7 +78,7 @@ msgstr "Şimdi Yedekle"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Choose a source for wallpapers in Settings"
-msgstr ""
+msgstr "Ayarlar’da duvar kâğıtları için bir kaynak seçin"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "New Event"
@@ -90,7 +90,7 @@ msgstr "Tüm gün"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "No Upcoming Events"
-msgstr ""
+msgstr "Yaklaşan Etkinlik Yok"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Reminders"
@@ -102,11 +102,11 @@ msgstr "Gecikmiş"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "All Done"
-msgstr ""
+msgstr "Hepsi Bitti"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Week starts on"
-msgstr ""
+msgstr "Haftanın ilk günü"
 
 #: services/widgets/standard/src/calendar.rs
 msgid "Monday"
@@ -122,145 +122,145 @@ msgstr "Cumartesi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Anchorage"
-msgstr ""
+msgstr "Anchorage"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Los Angeles"
-msgstr ""
+msgstr "Los Angeles"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Denver"
-msgstr ""
+msgstr "Denver"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Mexico City"
-msgstr ""
+msgstr "Meksiko"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Chicago"
-msgstr ""
+msgstr "Chicago"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New York"
-msgstr ""
+msgstr "New York"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Toronto"
-msgstr ""
+msgstr "Toronto"
 
 #: services/widgets/standard/src/clock.rs
 msgid "São Paulo"
-msgstr ""
+msgstr "São Paulo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Buenos Aires"
-msgstr ""
+msgstr "Buenos Aires"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Reykjavík"
-msgstr ""
+msgstr "Reykjavik"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lisbon"
-msgstr "İzmir"
+msgstr "Lizbon"
 
 #: services/widgets/standard/src/clock.rs
 msgid "London"
-msgstr ""
+msgstr "Londra"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Lagos"
-msgstr ""
+msgstr "Lagos"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Paris"
-msgstr ""
+msgstr "Paris"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Berlin"
-msgstr ""
+msgstr "Berlin"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Kyiv"
-msgstr ""
+msgstr "Kiev"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Cairo"
-msgstr ""
+msgstr "Kahire"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Nairobi"
-msgstr ""
+msgstr "Nairobi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Istanbul"
-msgstr ""
+msgstr "İstanbul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dubai"
-msgstr ""
+msgstr "Dubai"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Delhi"
-msgstr ""
+msgstr "Delhi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Dhaka"
-msgstr ""
+msgstr "Dakka"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Bangkok"
-msgstr ""
+msgstr "Bangkok"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Shanghai"
-msgstr ""
+msgstr "Şanghay"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Singapore"
-msgstr ""
+msgstr "Singapur"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Seoul"
-msgstr ""
+msgstr "Seul"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Tokyo"
-msgstr ""
+msgstr "Tokyo"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Sydney"
-msgstr ""
+msgstr "Sidney"
 
 #: services/widgets/standard/src/clock.rs
 msgid "The Day"
-msgstr ""
+msgstr "O Gün"
 
 #: services/widgets/standard/src/clock.rs
 msgid "New Year"
-msgstr ""
+msgstr "Yeni Yıl"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count} day left"
 msgid_plural "{count} days left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} gün kaldı"
+msgstr[1] "{count} gün kaldı"
 
 #: services/widgets/standard/src/clock.rs
 msgid "is today"
-msgstr ""
+msgstr "bugün"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day since} other {days since}}"
-msgstr ""
+msgstr "{count, plural, one {gün önce} other {gün önce}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "{count, plural, one {day until} other {days until}}"
-msgstr ""
+msgstr "{count, plural, one {gün sonra} other {gün sonra}}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Local Time"
-msgstr ""
+msgstr "Yerel Saat"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Show seconds"
@@ -268,11 +268,11 @@ msgstr "Saniyeleri göster"
 
 #: services/widgets/standard/src/clock.rs
 msgid "City {number, number}"
-msgstr ""
+msgstr "Şehir {number, number}"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Such as 2027-06-21"
-msgstr ""
+msgstr "2027-06-21 gibi"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Orange"
@@ -296,7 +296,7 @@ msgstr "Şehir"
 
 #: services/widgets/standard/src/clock.rs
 msgid "Clock face"
-msgstr ""
+msgstr "Saat kadranı"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Bluetooth"
@@ -316,7 +316,7 @@ msgstr "Mikrofon"
 
 #: services/widgets/standard/src/controls.rs
 msgid "No sound output"
-msgstr ""
+msgstr "Ses çıkışı yok"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Volume"
@@ -328,7 +328,7 @@ msgstr "Parlaklık"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Not Connected"
-msgstr ""
+msgstr "Bağlı Değil"
 
 #: services/widgets/standard/src/controls.rs
 msgid "Ethernet"
@@ -336,11 +336,11 @@ msgstr "Ethernet"
 
 #: services/widgets/standard/src/files.rs
 msgid "The folder doesn’t exist"
-msgstr ""
+msgstr "Klasör yok"
 
 #: services/widgets/standard/src/files.rs
 msgid "{name} is empty"
-msgstr ""
+msgstr "{name} boş"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "Fully charged"
@@ -368,19 +368,19 @@ msgstr "Pille çalışıyor"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "This computer has no battery"
-msgstr ""
+msgstr "Bu bilgisayarın pili yok"
 
 #: services/widgets/standard/src/hardware.rs
 msgid "No batteries found"
-msgstr ""
+msgstr "Pil bulunamadı"
 
 #: services/widgets/standard/src/people.rs
 msgid "Add an account in Mail"
-msgstr ""
+msgstr "Mail uygulamasında bir hesap ekleyin"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread email} other {Unread emails}}"
-msgstr ""
+msgstr "{count, plural, one {Okunmamış e-posta} other {Okunmamış e-posta}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox"
@@ -388,15 +388,15 @@ msgstr "Gelen Kutusu"
 
 #: services/widgets/standard/src/people.rs
 msgid "Inbox · {count, number} unread"
-msgstr ""
+msgstr "Gelen kutusu · {count, number} okunmamış"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Mail"
-msgstr ""
+msgstr "E-posta Yok"
 
 #: services/widgets/standard/src/people.rs
 msgid "{count, plural, one {Unread message} other {Unread messages}}"
-msgstr ""
+msgstr "{count, plural, one {Okunmamış ileti} other {Okunmamış ileti}}"
 
 #: services/widgets/standard/src/people.rs
 msgid "No Messages"
@@ -405,16 +405,16 @@ msgstr "Mesaj Yok"
 #: services/widgets/standard/src/people.rs
 msgid "In {count} day"
 msgid_plural "In {count} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} gün içinde"
+msgstr[1] "{count} gün içinde"
 
 #: services/widgets/standard/src/people.rs
 msgid "No birthdays soon"
-msgstr ""
+msgstr "Yakında doğum günü yok"
 
 #: services/widgets/standard/src/people.rs
 msgid "{day} · turns {age}"
-msgstr ""
+msgstr "{day} · {age} yaşına giriyor"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
@@ -422,7 +422,7 @@ msgstr "Doğum Günleri"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"
-msgstr ""
+msgstr "{age} yaşına giriyor"
 
 #: services/widgets/standard/src/system.rs
 msgid "{used} of {total}"
@@ -434,11 +434,11 @@ msgstr "{size}/sn"
 
 #: services/widgets/standard/src/system.rs
 msgid "No disks found"
-msgstr ""
+msgstr "Disk bulunamadı"
 
 #: services/widgets/standard/src/system.rs
 msgid "free on {name}"
-msgstr ""
+msgstr "{name} üzerinde boş"
 
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
@@ -446,15 +446,15 @@ msgstr "{size} boş"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t set today"
-msgstr ""
+msgstr "Güneş bugün batmıyor"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The sun doesn’t rise today"
-msgstr ""
+msgstr "Güneş bugün doğmuyor"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Nobody knows when the sun sets here"
-msgstr ""
+msgstr "Burada güneşin ne zaman battığını kimse bilmiyor"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunrise"
@@ -462,7 +462,7 @@ msgstr "Gün doğumu"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset was at"
-msgstr ""
+msgstr "Gün batımı saati"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Sunset"
@@ -470,19 +470,19 @@ msgstr "Gün batımı"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Open Weather to turn on forecasts"
-msgstr ""
+msgstr "Hava tahminlerini açmak için Hava Durumu uygulamasını açın"
 
 #: services/widgets/standard/src/weather.rs
 msgid "The weather isn’t available"
-msgstr ""
+msgstr "Hava durumu kullanılamıyor"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Add a place in Weather"
-msgstr ""
+msgstr "Hava Durumu uygulamasında bir yer ekleyin"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Same as in the Menu Bar"
-msgstr ""
+msgstr "Menü Çubuğundakiyle Aynı"
 
 #: services/widgets/standard/src/weather.rs
 msgid "Location"

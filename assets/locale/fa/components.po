@@ -33,22 +33,22 @@ msgstr "eSpeak NG یک موتور گفتار کوچک برای بیش از ۱۰�
 #. The license
 #: services/components/list/face-models.toml
 msgid "Apache 2.0 and MIT"
-msgstr ""
+msgstr "Apache 2.0 و MIT"
 
 #. The name of a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "Face recognition"
-msgstr ""
+msgstr "تشخیص چهره"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/face-models.toml
 msgid "unlock the screen with your face"
-msgstr ""
+msgstr "باز کردن قفل صفحه با چهره"
 
 #. More about a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "All of it runs on this computer, and no pictures are sent anywhere."
-msgstr ""
+msgstr "همهٔ آن روی این رایانه اجرا می‌شود و هیچ تصویری به جایی فرستاده نمی‌شود."
 
 #. The license
 #: services/components/list/ffmpeg.toml
@@ -103,12 +103,12 @@ msgstr "اتصال از رایانه‌های دیگر را مسدود می‌ک
 #. The name of a program or a dictionary
 #: services/components/list/fprintd.toml
 msgid "fprintd"
-msgstr ""
+msgstr "fprintd"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/fprintd.toml
 msgid "read fingerprints"
-msgstr ""
+msgstr "خواندن اثر انگشت"
 
 #. The license
 #: services/components/list/git.toml
@@ -206,17 +206,17 @@ msgstr "Ladybird موتوری است که وبگاه‌ها را نمایش می
 #. The name of a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "Language model for typing"
-msgstr ""
+msgstr "مدل زبانی برای تایپ"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/language-model.toml
 msgid "suggest words that fit what you write on the on-screen keyboard"
-msgstr ""
+msgstr "پیشنهاد واژه‌های مناسب نوشتهٔ شما در صفحه‌کلید روی صفحه"
 
 #. More about a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "این Granite 4.0 350M از IBM است. به انگلیسی، آلمانی، اسپانیایی، فرانسوی، ایتالیایی، پرتغالی، هلندی، چکی، عربی، ژاپنی، کره‌ای و چینی کار می‌کند. روی این رایانه اجرا می‌شود و هیچ‌چیز از آنچه تایپ می‌کنید به جایی فرستاده نمی‌شود."
 
 #. The name of a program or a dictionary
 #: services/components/list/lexicon.toml
@@ -520,12 +520,12 @@ msgstr "تعریف، مثال، مترادف و متضاد دارد."
 #. The name of a program or a dictionary
 #: services/components/list/libfido2.toml
 msgid "libfido2"
-msgstr ""
+msgstr "libfido2"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/libfido2.toml
 msgid "use security keys"
-msgstr ""
+msgstr "استفاده از کلیدهای امنیتی"
 
 #. The name of a program or a dictionary
 #: services/components/list/man.toml
@@ -1455,22 +1455,22 @@ msgstr "مدیریت دیسک‌ها"
 #. The license
 #: services/components/list/wenquanyi.toml
 msgid "GPL 2, with an exception for documents"
-msgstr ""
+msgstr "GPL 2، با استثنا برای سندها"
 
 #. The name of a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "WenQuanYi Bitmap Song"
-msgstr ""
+msgstr "WenQuanYi Bitmap Song"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/wenquanyi.toml
 msgid "make small Chinese text clearer on screens with few colors"
-msgstr ""
+msgstr "خواناتر کردن متن ریز چینی در صفحه‌نمایش‌هایی که رنگ‌های کمی دارند"
 
 #. More about a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
-msgstr ""
+msgstr "این حروف با دست رسم شده‌اند و فقط برای متنی به کار می‌روند که صاف نشده است."
 
 #. The name of a program or a dictionary
 #: services/components/list/whisper.toml
@@ -1490,17 +1490,17 @@ msgstr "نسخه‌های قدیمی‌تر Debian و Ubuntu این بسته ر�
 #. The name of a program or a dictionary
 #: services/components/list/words.toml
 msgid "Common words"
-msgstr ""
+msgstr "واژه‌های رایج"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/words.toml
 msgid "suggest and correct words on the on-screen keyboard"
-msgstr ""
+msgstr "پیشنهاد و تصحیح واژه‌ها در صفحه‌کلید روی صفحه"
 
 #. More about a program or a dictionary
 #: services/components/list/words.toml
 msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "این‌ها فهرست‌هایی از میزان رواج واژه‌ها در حدود ۴۰ زبان هستند. روی این رایانه می‌مانند و هیچ‌چیز از آنچه تایپ می‌کنید به جایی فرستاده نمی‌شود."
 
 #. The name of a program or a dictionary
 #: services/components/list/xwayland.toml

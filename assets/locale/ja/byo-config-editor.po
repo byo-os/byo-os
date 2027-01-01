@@ -370,7 +370,7 @@ msgstr "リモートデスクトップ"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "スクリーンセーバーとスリープ"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -542,7 +542,7 @@ msgstr "「system」では、システムのテーマのポインタを使いま
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "「off」では、文字をピクセル単位で描きます。「subpixel」では、GPUで描画していない場合に液晶の赤、緑、青の帯を使います。「18」などの数値は、文字を滑らかにし始めるサイズ（ピクセル）です。"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -674,7 +674,7 @@ msgstr "ウィンドウを開く、閉じる、しまうときの動き。「out
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "ウィンドウを移動またはサイズ変更する間、ポインタに付いてくるもの：ウィンドウそのもの、輪郭、またはウィンドウの枠と同じ太さの輪郭。空の場合はテーマに従います。"
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1138,15 +1138,15 @@ msgstr "小数の拡大率での描画方法。「mixed」では、独自に描�
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "画面全体を描画するもの：グラフィックプロセッサまたはソフトウェア。「plain」では透明効果なし、「direct」では合成なし、「simple」ではさらにアニメーションと影もなし。「auto」では起動時に検出されたものを使います。"
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "画面全体の表示に使う色の数。「inks:black,white,orange」のようなインクのリストも指定できます。「auto」ではディスプレイのすべての色を使います。"
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "描画する1ピクセルに、縦横それぞれディスプレイの何ピクセルを使うか（1〜4）。2では、全体を4分の1のピクセル数で描画します。"
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1305,10 +1305,8 @@ msgid "Suggest words that you chose before first."
 msgstr "以前に選択した語を最初に表示します。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "画面キーボードを表示するタイミング。「auto」では、スマートフォンのほか、テキスト入力欄に触れたときに表示されます。"
+msgstr "画面キーボードを表示するタイミング。「auto」では、スマートフォンで表示され、ほかのデバイスではテキスト欄をタッチすると表示されます。「pinned」では常に表示されます。"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1332,115 +1330,115 @@ msgstr "キーを押している間、指の上に文字を表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "入力中にキーの上に単語を表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "スペースバーを押したときに単語を修正します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "入力した単語を学習します。単語はこのデバイスに保管されます。"
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "候補に表示しない単語。1行に1つずつ。"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "単語に合う絵文字を候補に表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "配列を追加したすべての言語の単語を候補に表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "文字から文字へ指を滑らせて単語を入力します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "組版用の引用符とダッシュを使います。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "文字の上に数字を表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Controlなどのキーを表示するタイミング。「auto」ではターミナルとコードエディターで表示されます。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "文字の下に矢印キーを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "数字キーボードの一番上を、電話のように1 2 3にするか、7 8 9にするか。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "音声入力がオンの場合に、そのキーを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "作文ツールのキーを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "トラックパッドのようにポインタを動かすページを追加します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "ステッカーがある場合に、絵文字の隣に表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "9個の大きなキーを使う配列（例：「en japanese」）。"
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "9キーの使い方：辞書で単語を探すか、目的の文字になるまでキーを繰り返し押すか。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "キーボードの位置。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "スマートフォンを横向きにしたときの位置。「left」と「right」では、ほかのすべての内容の横に並びます。"
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "キーを押したときに振動します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "キーを押したときにクリック音を鳴らします。"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "大きな画面で、コンピューターのキーボードと同じ追加のキーを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "デスクトップで、コンピューターのキーボードをパネルに表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "パネルの位置。「screen」では画面全体に表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "パネルの追加のキー。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "パネルのキーの下にトラックパッドを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "パネルにF1〜F12とEscapeを表示します。"
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1800,31 +1798,31 @@ msgstr "ほかのコンピューターがこの画面をリクエストしたと
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "スクリーンセーバーの内容。「random」では毎回変わります。"
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "操作がないときに、スクリーンセーバーを開始するまでの分数。0では自動的に開始しません。"
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "スクリーンセーバー「メッセージ」に表示する文。"
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "スクリーンセーバー「ピクチャ」に使う画像のフォルダー。空の場合はピクチャフォルダー。"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "操作がないときに、ディスプレイをオフにするまでの分数。0ではオンのままです。"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "電源に接続中、操作がないときにコンピューターをスリープさせるまでの分数。0では自動的にスリープしません。"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "バッテリーで動作中、操作がないときにコンピューターをスリープさせるまでの分数。0では自動的にスリープしません。"
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2127,10 +2125,8 @@ msgid "Show keys below the trackpad."
 msgstr "トラックパッドの下にキーを表示します。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "オンラインの壁紙の提供元：Wikimedia Commons、シカゴ美術館、またはメトロポリタン美術館。提供元にはIPアドレスがわかります。"
+msgstr "オンラインの壁紙の提供元：Wikimedia Commonsから独自に選んだもの、Wikimedia Commonsのすべて、シカゴ美術館、またはメトロポリタン美術館。提供元にIPアドレスが知られます。"
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2185,28 +2181,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "テーマで決まっていない場合に、メニューを並べて表示するかボタンの中に入れるかのアプリごとの指定（例：byo-notes=bar byo-paint=button）。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "左上のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示。"
+msgstr "左上のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示、スクリーンセーバーを開始、またはディスプレイをオフ。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "右上のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示。"
+msgstr "右上のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示、スクリーンセーバーを開始、またはディスプレイをオフ。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "左下のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示。"
+msgstr "左下のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示、スクリーンセーバーを開始、またはディスプレイをオフ。"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "右下のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示。"
+msgstr "右下のホットコーナー：すべてのウィンドウ、アプリのウィンドウ、またはデスクトップを表示、スクリーンセーバーを開始、またはディスプレイをオフ。"
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

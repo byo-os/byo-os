@@ -314,7 +314,7 @@ msgstr "설명 없음"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "최신 메모"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

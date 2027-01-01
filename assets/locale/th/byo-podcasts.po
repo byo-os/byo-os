@@ -695,7 +695,7 @@ msgstr "ส่งข้อความค้นหาของคุณไปย
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "ไม่มีตอนใหม่"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

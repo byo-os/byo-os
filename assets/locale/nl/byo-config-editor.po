@@ -374,7 +374,7 @@ msgstr "Extern bureaublad"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "Schermbeveiliging en sluimerstand"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -546,7 +546,7 @@ msgstr "Met ‘system’ worden de aanwijzers van het thema van het systeem gebr
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, als er niets met een GPU wordt getekend. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -678,7 +678,7 @@ msgstr "Hoe vensters openen, sluiten en worden geminimaliseerd. Met ‘outlines�
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "Wat de aanwijzer volgt terwijl je een venster verplaatst of de grootte ervan wijzigt: het venster zelf, een contour, of een contour die zo breed is als het kader van het venster. Indien leeg, bepaalt het thema dit."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1142,15 +1142,15 @@ msgstr "Hoe schalen met tussenstappen worden getekend. Met ‘mixed’ worden al
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "Wat alles tekent: de grafische processor of software, met ‘plain’ zonder transparantie, met ‘direct’ zonder compositing en met ‘simple’ ook zonder animaties en schaduwen. Met ‘auto’ is het wat bij het opstarten is gevonden."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "Met hoeveel kleuren alles wordt getoond. Een lijst met inkten kan ook, zoals ‘inks:black,white,orange’. Met ‘auto’ alle kleuren die het beeldscherm heeft."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "Hoeveel pixels van het beeldscherm één getekende pixel in elke richting beslaat, van 1 tot 4. Met 2 wordt alles getekend met een kwart van de pixels."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1309,10 +1309,8 @@ msgid "Suggest words that you chose before first."
 msgstr "Stel woorden die je eerder hebt gekozen het eerst voor."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "Wanneer het schermtoetsenbord verschijnt. ‘auto’ is op telefoons, en elders als je een tekstveld aanraakt."
+msgstr "Wanneer het schermtoetsenbord verschijnt. ‘auto’ is op telefoons, en elders als je een tekstveld aanraakt. ‘pinned’ is altijd."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1336,115 +1334,115 @@ msgstr "Toon de letter boven je vinger terwijl je een toets indrukt."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "Toon woorden boven de toetsen terwijl je typt."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "Corrigeer woorden wanneer je op de spatiebalk drukt."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "Leer woorden die je typt. Ze blijven op dit apparaat."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "Woorden die nooit worden voorgesteld, één per regel."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "Stel emoji voor bij woorden."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "Stel woorden voor in alle talen waarvoor er indelingen zijn."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "Schrijf woorden door van letter naar letter te vegen."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "Gebruik typografische aanhalingstekens en streepjes."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "Toon cijfers boven de letters."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Wanneer er toetsen zoals Control zijn. ‘auto’ is in terminals en code-editors."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "Toon pijltoetsen onder de letters."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "Of het cijfertoetsenbord bovenaan 1 2 3 heeft, zoals op een telefoon, of 7 8 9."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "Toon een toets voor dictee, als dat is ingeschakeld."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "Toon een toets voor Schrijfhulp."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "Heb een pagina die de aanwijzer beweegt, zoals een trackpad."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "Toon stickers naast emoji, als die er zijn."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "De indelingen met 9 grote toetsen, zoals ‘en japanese’."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "Hoe 9 toetsen werken: het woordenboek vindt het woord, of je drukt op een toets tot het de juiste letter is."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "Waar het toetsenbord staat."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "Waar het staat terwijl een telefoon op zijn kant ligt. ‘left’ en ‘right’ zijn naast al het andere."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "Tril wanneer je op een toets drukt."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "Speel een klik af wanneer je op een toets drukt."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "Extra toetsen op grote schermen, zoals op een computertoetsenbord."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "Toon een computertoetsenbord in een paneel op een bureaublad."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "Waar dat paneel staat. ‘screen’ vult een heel scherm."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "Extra toetsen van het paneel."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "Toon een trackpad onder de toetsen van het paneel."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "Toon F1 t/m F12 en Escape in het paneel."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1804,31 +1802,31 @@ msgstr "Wat er gebeurt als een andere computer om dit scherm vraagt: mensen krij
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "Wat de schermbeveiliging toont. ‘random’ is elke keer een andere."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "Start de schermbeveiliging na dit aantal minuten inactiviteit. Met 0 start die nooit vanzelf."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "Wat de schermbeveiliging ‘Bericht’ toont."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "De map met afbeeldingen voor de schermbeveiliging ‘Afbeeldingen’. Indien leeg, je map voor afbeeldingen."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "Zet het beeldscherm uit na dit aantal minuten inactiviteit. Met 0 blijft het aan."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Zet de computer in de sluimerstand na dit aantal minuten inactiviteit terwijl hij op netstroom is aangesloten. Met 0 gebeurt dat nooit vanzelf."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Zet de computer in de sluimerstand na dit aantal minuten inactiviteit terwijl hij op de batterij werkt. Met 0 gebeurt dat nooit vanzelf."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2131,10 +2129,8 @@ msgid "Show keys below the trackpad."
 msgstr "Toon toetsen onder het trackpad."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "Van wie onlineachtergronden komen: Wikimedia Commons, het Art Institute of Chicago of The Met. De bron kan je IP-adres zien."
+msgstr "Van wie onlineachtergronden komen: onze eigen selectie uit Wikimedia Commons, alles daarvan, het Art Institute of Chicago of The Met. De bron kan je IP-adres zien."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2189,28 +2185,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "Apps waarvan de menu’s naast elkaar of achter een knop staan, als het thema dat openlaat, zoals byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "De interactieve hoek linksboven: toon alle vensters, de vensters van de app of het bureaublad."
+msgstr "De interactieve hoek linksboven: toon alle vensters, de vensters van de app of het bureaublad, start de schermbeveiliging of zet het beeldscherm uit."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "De interactieve hoek rechtsboven: toon alle vensters, de vensters van de app of het bureaublad."
+msgstr "De interactieve hoek rechtsboven: toon alle vensters, de vensters van de app of het bureaublad, start de schermbeveiliging of zet het beeldscherm uit."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "De interactieve hoek linksonder: toon alle vensters, de vensters van de app of het bureaublad."
+msgstr "De interactieve hoek linksonder: toon alle vensters, de vensters van de app of het bureaublad, start de schermbeveiliging of zet het beeldscherm uit."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "De interactieve hoek rechtsonder: toon alle vensters, de vensters van de app of het bureaublad."
+msgstr "De interactieve hoek rechtsonder: toon alle vensters, de vensters van de app of het bureaublad, start de schermbeveiliging of zet het beeldscherm uit."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

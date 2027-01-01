@@ -374,7 +374,7 @@ msgstr "Fjärrskrivbord"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "Skärmsläckare och vila"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -546,7 +546,7 @@ msgstr "Med ”system” används pekarna från systemets tema."
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, om inget ritas med en GPU. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -678,7 +678,7 @@ msgstr "Hur fönster öppnas, stängs och minimeras. Med ”outlines” flyger k
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "Vad som följer pekaren medan du flyttar ett fönster eller ändrar dess storlek: själva fönstret, en kontur eller en som är lika bred som fönstrets ram. Om tomt avgör temat."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1142,15 +1142,15 @@ msgstr "Hur skalor i bråkdelar ritas. Med ”mixed” skalas bara appar som rit
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "Vad som ritar allt: grafikprocessorn eller programvara, med ”plain” utan genomskinlighet, med ”direct” utan kompositering och med ”simple” även utan animeringar och skuggor. Med ”auto” är det vad som hittades vid starten."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "Hur många färger allt visas med. En lista med bläck fungerar också, till exempel ”inks:black,white,orange”. Med ”auto” alla som skärmen har."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "Hur många av skärmens pixlar en ritad pixel täcker i varje riktning, från 1 till 4. Med 2 ritas allt med en fjärdedel av pixlarna."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1309,10 +1309,8 @@ msgid "Suggest words that you chose before first."
 msgstr "Föreslå först ord som du har valt tidigare."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "När skärmtangentbordet visas. ”auto” är på telefoner, och annars om du rör vid ett textfält."
+msgstr "När skärmtangentbordet visas. ”auto” är på telefoner, och annars om du rör vid ett textfält. ”pinned” är alltid."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1336,115 +1334,115 @@ msgstr "Visa bokstaven ovanför fingret medan du trycker på en tangent."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "Visa ord ovanför tangenterna medan du skriver."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "Rätta ord när du trycker på mellanslagstangenten."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "Lär in ord som du skriver. De stannar på den här enheten."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "Ord som aldrig föreslås, ett på varje rad."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "Föreslå emojier för ord."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "Föreslå ord på alla språk som det finns layouter för."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "Skriv ord genom att svepa från bokstav till bokstav."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "Använd typografiska citattecken och tankstreck."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "Visa siffror ovanför bokstäverna."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "När det finns tangenter som Control. ”auto” är i terminaler och kodredigerare."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "Visa piltangenter under bokstäverna."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "Om siffertangentbordet har 1 2 3 överst, som på en telefon, eller 7 8 9."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "Visa en tangent för diktering, om det är aktiverat."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "Visa en tangent för skrivverktyg."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "Ha en sida som flyttar pekaren, som en styrplatta gör."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "Visa klistermärken bredvid emojier, om det finns några."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "Layouterna som har 9 stora tangenter, till exempel ”en japanese”."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "Hur 9 tangenter fungerar: ordboken hittar ordet, eller så trycker du på en tangent tills det är rätt bokstav."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "Var tangentbordet är."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "Var det är medan en telefon ligger på sidan. ”left” och ”right” är bredvid allt annat."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "Vibrera när du trycker på en tangent."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "Spela upp ett klick när du trycker på en tangent."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "Extra tangenter på stora skärmar, som på ett datortangentbord."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "Visa ett datortangentbord i en panel på ett skrivbord."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "Var panelen är. ”screen” fyller en hel skärm."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "Panelens extra tangenter."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "Visa en styrplatta under panelens tangenter."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "Visa F1 till F12 och Escape i panelen."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1804,31 +1802,31 @@ msgstr "Vad som händer när en annan dator begär den här skärmen: någon til
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "Vad skärmsläckaren visar. ”random” är en ny varje gång."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "Starta skärmsläckaren efter så här många minuters inaktivitet. Med 0 startar den aldrig av sig själv."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "Vad skärmsläckaren ”Meddelande” visar."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "Mappen med bilder för skärmsläckaren ”Bilder”. Om tomt används din mapp för bilder."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "Stäng av skärmen efter så här många minuters inaktivitet. Med 0 förblir den på."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Försätt datorn i vila efter så här många minuters inaktivitet medan den är ansluten till elnätet. Med 0 går den aldrig i vila av sig själv."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Försätt datorn i vila efter så här många minuters inaktivitet medan den drivs av batteriet. Med 0 går den aldrig i vila av sig själv."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2131,10 +2129,8 @@ msgid "Show keys below the trackpad."
 msgstr "Visa tangenter nedanför styrplattan."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "Varifrån bakgrundsbilder online kommer: Wikimedia Commons, Art Institute of Chicago eller The Met. Källan kan se din IP-adress."
+msgstr "Varifrån bakgrundsbilder online kommer: vårt eget urval från Wikimedia Commons, allt därifrån, Art Institute of Chicago eller The Met. Källan kan se din IP-adress."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2189,28 +2185,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "Appar vars menyer ligger bredvid varandra eller bakom en knapp, om temat lämnar det öppet, till exempel byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Det aktiva hörnet längst upp till vänster: visa alla fönster, appens fönster eller skrivbordet."
+msgstr "Det aktiva hörnet längst upp till vänster: visa alla fönster, appens fönster eller skrivbordet, starta skärmsläckaren eller stäng av skärmen."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Det aktiva hörnet längst upp till höger: visa alla fönster, appens fönster eller skrivbordet."
+msgstr "Det aktiva hörnet längst upp till höger: visa alla fönster, appens fönster eller skrivbordet, starta skärmsläckaren eller stäng av skärmen."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Det aktiva hörnet längst ned till vänster: visa alla fönster, appens fönster eller skrivbordet."
+msgstr "Det aktiva hörnet längst ned till vänster: visa alla fönster, appens fönster eller skrivbordet, starta skärmsläckaren eller stäng av skärmen."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Det aktiva hörnet längst ned till höger: visa alla fönster, appens fönster eller skrivbordet."
+msgstr "Det aktiva hörnet längst ned till höger: visa alla fönster, appens fönster eller skrivbordet, starta skärmsläckaren eller stäng av skärmen."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

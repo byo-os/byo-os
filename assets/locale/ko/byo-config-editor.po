@@ -370,7 +370,7 @@ msgstr "원격 데스크톱"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "화면 보호기 및 잠자기"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -542,7 +542,7 @@ msgstr "‘system’이면 시스템 테마의 포인터가 사용됩니다."
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "‘off’이면 글자가 온전한 픽셀 단위로 그려집니다. ‘subpixel’이면 GPU로 그리지 않는 경우 LCD의 빨간색, 초록색 및 파란색 띠를 사용합니다. ‘18’과 같은 숫자는 글자를 매끄럽게 표시하기 시작하는 크기(픽셀)입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -674,7 +674,7 @@ msgstr "창이 열리고 닫히고 최소화되는 방식입니다. ‘outlines�
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "창을 이동하거나 크기를 조절하는 동안 포인터를 따라 움직이는 대상으로, 창 자체, 윤곽선 또는 창 프레임과 같은 두께의 윤곽선입니다. 비어 있으면 테마에 따라 결정됩니다."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1138,15 +1138,15 @@ msgstr "소수점 배율을 그리는 방식입니다. ‘mixed’이면 직접 
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "모든 것을 그리는 방식으로, 그래픽 프로세서 또는 소프트웨어입니다. ‘plain’이면 투명 효과 없이, ‘direct’이면 합성 없이, ‘simple’이면 애니메이션과 그림자도 없이 그립니다. ‘auto’이면 시작할 때 감지된 방식을 사용합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "모든 것을 표시하는 데 사용하는 색상 수입니다. ‘inks:black,white,orange’와 같은 잉크 목록도 사용할 수 있습니다. ‘auto’이면 디스플레이의 모든 색상을 사용합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "그려지는 픽셀 하나가 가로와 세로로 각각 차지하는 디스플레이 픽셀 수이며 1~4입니다. 2이면 모든 것을 4분의 1의 픽셀로 그립니다."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1305,10 +1305,8 @@ msgid "Suggest words that you chose before first."
 msgstr "이전에 선택한 단어를 먼저 제안합니다."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "화면 키보드가 나타나는 시점입니다. ‘auto’이면 휴대전화에서는 항상, 다른 기기에서는 텍스트 입력란을 터치할 때입니다."
+msgstr "화면 키보드가 나타나는 시점입니다. ‘auto’이면 휴대전화에서 나타나고, 다른 기기에서는 텍스트 입력란을 터치할 때 나타납니다. ‘pinned’이면 항상 나타납니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1332,115 +1330,115 @@ msgstr "키를 누르고 있는 동안 손가락 위에 문자를 표시합니�
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "입력하는 동안 키 위에 단어를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "스페이스 바를 누르면 단어를 교정합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "입력한 단어를 학습합니다. 단어는 이 기기에만 보관됩니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "제안하지 않을 단어이며 한 줄에 하나씩 입력합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "단어에 맞는 이모티콘을 제안합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "배열이 추가된 모든 언어의 단어를 제안합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "글자에서 글자로 밀어서 단어를 입력합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "둥근 따옴표와 긴 줄표를 사용합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "글자 위에 숫자를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Control과 같은 키를 표시하는 시점입니다. ‘auto’이면 터미널과 코드 편집기에서 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "글자 아래에 화살표 키를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "숫자 키보드의 맨 윗줄을 휴대전화처럼 1 2 3으로 할지 7 8 9로 할지 지정합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "받아쓰기가 켜져 있으면 받아쓰기 키를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "글쓰기 도구 키를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "트랙패드처럼 포인터를 움직이는 페이지를 추가합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "스티커가 있으면 이모티콘 옆에 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "큰 키 9개를 사용하는 배열입니다(예: ‘en japanese’)."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "9키의 작동 방식으로, 사전에서 단어를 찾거나 원하는 글자가 나올 때까지 키를 누릅니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "키보드의 위치입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "휴대전화를 가로로 놓았을 때의 위치입니다. ‘left’와 ‘right’이면 다른 모든 내용의 옆에 표시됩니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "키를 누르면 진동합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "키를 누르면 클릭 소리를 재생합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "큰 화면에서 컴퓨터 키보드처럼 추가 키를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "데스크톱 기기에서 컴퓨터 키보드를 패널에 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "패널의 위치입니다. ‘screen’이면 화면 하나를 가득 채웁니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "패널의 추가 키입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "패널의 키 아래에 트랙패드를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "패널에 F1~F12 및 Escape를 표시합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1800,31 +1798,31 @@ msgstr "다른 컴퓨터에서 이 화면을 요청할 때의 동작으로, 사�
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "화면 보호기에 표시되는 내용입니다. ‘random’이면 매번 바뀝니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "사용하지 않을 때 화면 보호기를 시작하기까지의 시간(분)입니다. 0이면 자동으로 시작하지 않습니다."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "‘메시지’ 화면 보호기에 표시되는 내용입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "‘그림’ 화면 보호기에 사용할 이미지가 있는 폴더입니다. 비어 있으면 그림 폴더를 사용합니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "사용하지 않을 때 디스플레이를 끄기까지의 시간(분)입니다. 0이면 계속 켜져 있습니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "전원에 연결된 컴퓨터를 사용하지 않을 때 잠자기 상태로 전환하기까지의 시간(분)입니다. 0이면 자동으로 잠자기 상태가 되지 않습니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "배터리를 사용하는 컴퓨터를 사용하지 않을 때 잠자기 상태로 전환하기까지의 시간(분)입니다. 0이면 자동으로 잠자기 상태가 되지 않습니다."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2127,10 +2125,8 @@ msgid "Show keys below the trackpad."
 msgstr "트랙패드 아래에 키를 표시합니다."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "온라인 배경화면의 제공처로, Wikimedia Commons, Art Institute of Chicago 또는 The Met입니다. 제공처에서 IP 주소를 볼 수 있습니다."
+msgstr "온라인 배경화면의 출처로, Wikimedia Commons에서 직접 고른 컬렉션, Wikimedia Commons 전체, 시카고 미술관 또는 메트로폴리탄 미술관입니다. 출처에서 IP 주소를 볼 수 있습니다."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2185,28 +2181,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "테마에서 지정하지 않은 경우 메뉴를 나란히 표시하거나 버튼 안에 표시할 앱입니다(예: byo-notes=bar byo-paint=button)."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "왼쪽 위 화면 모서리의 단축 동작으로, 모든 창, 앱의 창 또는 바탕 화면을 표시합니다."
+msgstr "왼쪽 상단 모서리의 동작으로, 모든 창, 앱의 창 또는 바탕 화면 보기, 화면 보호기 시작 또는 디스플레이 끄기입니다."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "오른쪽 위 화면 모서리의 단축 동작으로, 모든 창, 앱의 창 또는 바탕 화면을 표시합니다."
+msgstr "오른쪽 상단 모서리의 동작으로, 모든 창, 앱의 창 또는 바탕 화면 보기, 화면 보호기 시작 또는 디스플레이 끄기입니다."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "왼쪽 아래 화면 모서리의 단축 동작으로, 모든 창, 앱의 창 또는 바탕 화면을 표시합니다."
+msgstr "왼쪽 하단 모서리의 동작으로, 모든 창, 앱의 창 또는 바탕 화면 보기, 화면 보호기 시작 또는 디스플레이 끄기입니다."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "오른쪽 아래 화면 모서리의 단축 동작으로, 모든 창, 앱의 창 또는 바탕 화면을 표시합니다."
+msgstr "오른쪽 하단 모서리의 동작으로, 모든 창, 앱의 창 또는 바탕 화면 보기, 화면 보호기 시작 또는 디스플레이 끄기입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

@@ -314,7 +314,7 @@ msgstr "لا توجد ملاحظات"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "أحدث ملاحظة"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

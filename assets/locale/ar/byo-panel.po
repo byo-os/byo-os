@@ -73,7 +73,7 @@ msgstr "عدم الإزعاج"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "إظهار لوحة المفاتيح دائمًا"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "تسجيل الخروج"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "تثبيت {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "ستُفقد جميع ملفات هذه الجلسة وإعداداتها."
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "الإعدادات السريعة"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "الأنشطة المباشرة"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

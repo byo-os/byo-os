@@ -73,7 +73,7 @@ msgstr "ห้ามรบกวน"
 
 #: apps/panel/src/controls.rs
 msgid "Always Show Keyboard"
-msgstr ""
+msgstr "แสดงแป้นพิมพ์เสมอ"
 
 #: apps/panel/src/controls.rs
 msgid "Low Power"
@@ -203,11 +203,11 @@ msgstr "ออกจากระบบ"
 
 #: apps/panel/src/system.rs
 msgid "Install {system}…"
-msgstr ""
+msgstr "ติดตั้ง {system}…"
 
 #: apps/panel/src/system.rs
 msgid "All files and settings of this session will be lost."
-msgstr ""
+msgstr "ไฟล์และการตั้งค่าทั้งหมดของเซสชันนี้จะหายไป"
 
 #: apps/panel/src/system.rs
 msgid "Force Quit"
@@ -273,7 +273,7 @@ msgstr "การตั้งค่าด่วน"
 
 #: apps/panel/src/tray.rs
 msgid "Live Activities"
-msgstr ""
+msgstr "กิจกรรมสด"
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

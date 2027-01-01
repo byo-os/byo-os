@@ -599,7 +599,7 @@ msgstr "이전 환율"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "주식 앱에서 종목을 추가하세요"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

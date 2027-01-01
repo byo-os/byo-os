@@ -33,22 +33,22 @@ msgstr "eSpeak NG 是支援超過 100 種語言的小型語音引擎。它可離
 #. The license
 #: services/components/list/face-models.toml
 msgid "Apache 2.0 and MIT"
-msgstr ""
+msgstr "Apache 2.0 和 MIT"
 
 #. The name of a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "Face recognition"
-msgstr ""
+msgstr "臉孔辨識"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/face-models.toml
 msgid "unlock the screen with your face"
-msgstr ""
+msgstr "使用臉孔解鎖螢幕"
 
 #. More about a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "All of it runs on this computer, and no pictures are sent anywhere."
-msgstr ""
+msgstr "所有處理都在這部電腦上進行，不會將圖片傳送到任何地方。"
 
 #. The license
 #: services/components/list/ffmpeg.toml
@@ -103,12 +103,12 @@ msgstr "除了你允許的服務和連接埠以外，它會封鎖來自其他電
 #. The name of a program or a dictionary
 #: services/components/list/fprintd.toml
 msgid "fprintd"
-msgstr ""
+msgstr "fprintd"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/fprintd.toml
 msgid "read fingerprints"
-msgstr ""
+msgstr "讀取指紋"
 
 #. The license
 #: services/components/list/git.toml
@@ -206,17 +206,17 @@ msgstr "Ladybird 是顯示網站的引擎。它仍是早期版本，請勿用於
 #. The name of a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "Language model for typing"
-msgstr ""
+msgstr "輸入用的語言模型"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/language-model.toml
 msgid "suggest words that fit what you write on the on-screen keyboard"
-msgstr ""
+msgstr "在螢幕鍵盤上建議適合所寫內容的字詞"
 
 #. More about a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "這是 IBM 的 Granite 4.0 350M。它支援英文、德文、西班牙文、法文、義大利文、葡萄牙文、荷蘭文、捷克文、阿拉伯文、日文、韓文和中文。它在這部電腦上執行，你輸入的內容不會傳送到任何地方。"
 
 #. The name of a program or a dictionary
 #: services/components/list/lexicon.toml
@@ -520,12 +520,12 @@ msgstr "它包含釋義、例句、同義詞和反義詞。"
 #. The name of a program or a dictionary
 #: services/components/list/libfido2.toml
 msgid "libfido2"
-msgstr ""
+msgstr "libfido2"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/libfido2.toml
 msgid "use security keys"
-msgstr ""
+msgstr "使用安全性金鑰"
 
 #. The name of a program or a dictionary
 #: services/components/list/man.toml
@@ -1455,22 +1455,22 @@ msgstr "管理磁碟"
 #. The license
 #: services/components/list/wenquanyi.toml
 msgid "GPL 2, with an exception for documents"
-msgstr ""
+msgstr "GPL 2，附文件例外條款"
 
 #. The name of a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "WenQuanYi Bitmap Song"
-msgstr ""
+msgstr "文泉驛點陣宋體"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/wenquanyi.toml
 msgid "make small Chinese text clearer on screens with few colors"
-msgstr ""
+msgstr "讓小型中文文字在顏色較少的螢幕上更清晰"
 
 #. More about a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
-msgstr ""
+msgstr "這些字元以手工繪製，僅用於未平滑處理的文字。"
 
 #. The name of a program or a dictionary
 #: services/components/list/whisper.toml
@@ -1490,17 +1490,17 @@ msgstr "較舊版本的 Debian 和 Ubuntu 沒有此套件。"
 #. The name of a program or a dictionary
 #: services/components/list/words.toml
 msgid "Common words"
-msgstr ""
+msgstr "常用字詞"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/words.toml
 msgid "suggest and correct words on the on-screen keyboard"
-msgstr ""
+msgstr "在螢幕鍵盤上建議和修正字詞"
 
 #. More about a program or a dictionary
 #: services/components/list/words.toml
 msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "這些列表記錄約 40 種語言中字詞的常用程度。它們保留在這部電腦上，你輸入的內容不會傳送到任何地方。"
 
 #. The name of a program or a dictionary
 #: services/components/list/xwayland.toml

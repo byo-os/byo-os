@@ -642,7 +642,7 @@ msgstr "文字外觀"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "在「閱讀器」中打開書籍"
 
 #~ msgid "Highlights"
 #~ msgstr "亮部"

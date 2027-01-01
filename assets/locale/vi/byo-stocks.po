@@ -599,7 +599,7 @@ msgstr "Tỷ giá trước"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Thêm mã trong Chứng khoán"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

@@ -378,7 +378,7 @@ msgstr "Pulpit zdalny"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "Wygaszacz ekranu i usypianie"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -550,7 +550,7 @@ msgstr "Przy „system” używane są wskaźniki z motywu systemu."
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "Przy „off” litery składają się z całych pikseli. Przy „subpixel” wykorzystują czerwone, zielone i niebieskie paski ekranu LCD, jeśli nic nie jest rysowane przez procesor graficzny. Liczba, np. „18”, to rozmiar w pikselach, od którego litery są wygładzane."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -682,7 +682,7 @@ msgstr "Jak okna się otwierają, zamykają i minimalizują. Przy „outlines”
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "Co podąża za wskaźnikiem podczas przesuwania okna lub zmiany jego rozmiaru: samo okno, kontur lub kontur o szerokości ramki okna. Jeśli puste, decyduje motyw."
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1146,15 +1146,15 @@ msgstr "Jak rysowane są skale ułamkowe. Przy „mixed” ze skali całkowitej 
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "Co wszystko rysuje: procesor graficzny lub oprogramowanie, przy „plain” bez przezroczystości, przy „direct” bez kompozycji, a przy „simple” także bez animacji i cieni. Przy „auto” to, co wykryto przy uruchamianiu."
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "Iloma kolorami wszystko jest wyświetlane. Działa też lista tuszów, np. „inks:black,white,orange”. Przy „auto” wszystkie, które ma monitor."
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "Ile pikseli monitora zajmuje jeden rysowany piksel w każdym kierunku, od 1 do 4. Przy 2 wszystko jest rysowane z użyciem jednej czwartej pikseli."
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1313,10 +1313,8 @@ msgid "Suggest words that you chose before first."
 msgstr "Najpierw podpowiadaj słowa, które już wybierano."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "Kiedy pojawia się klawiatura ekranowa. „auto” oznacza: na telefonach, a gdzie indziej po dotknięciu pola tekstowego."
+msgstr "Kiedy pojawia się klawiatura ekranowa. „auto”: na telefonach, a gdzie indziej po dotknięciu pola tekstowego. „pinned”: zawsze."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1340,115 +1338,115 @@ msgstr "Pokazuj literę nad palcem podczas naciskania klawisza."
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "Pokazuj słowa nad klawiszami podczas pisania."
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "Poprawiaj słowa po naciśnięciu spacji."
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "Ucz się wpisywanych słów. Pozostają na tym urządzeniu."
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "Słowa, które nigdy nie są podpowiadane, po jednym w wierszu."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "Podpowiadaj emoji do słów."
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "Podpowiadaj słowa we wszystkich językach, dla których są układy."
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "Pisz słowa, przesuwając palcem od litery do litery."
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "Używaj typograficznych cudzysłowów i myślników."
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "Pokazuj cyfry nad literami."
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "Kiedy widoczne są klawisze takie jak Control. „auto”: w terminalach i edytorach kodu."
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "Pokazuj klawisze strzałek pod literami."
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "Czy klawiatura numeryczna ma u góry 1 2 3, jak w telefonie, czy 7 8 9."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "Pokazuj klawisz dyktowania, jeśli jest ono włączone."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "Pokazuj klawisz narzędzi pisania."
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "Dodaj stronę, która przesuwa wskaźnik tak jak gładzik."
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "Pokazuj naklejki obok emoji, jeśli jakieś są."
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "Układy, które mają 9 dużych klawiszy, np. „en japanese”."
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "Jak działa 9 klawiszy: słownik znajduje słowo albo naciskasz klawisz, aż pojawi się właściwa litera."
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "Gdzie jest klawiatura."
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "Gdzie jest, gdy telefon leży na boku. „left” i „right” umieszczają ją obok całej reszty."
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "Wibruj przy naciśnięciu klawisza."
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "Odtwarzaj kliknięcie przy naciśnięciu klawisza."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "Dodatkowe klawisze na dużych ekranach, jak na klawiaturze komputera."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "Pokazuj klawiaturę komputera w panelu na komputerze biurkowym."
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "Gdzie jest ten panel. „screen” wypełnia cały ekran."
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "Dodatkowe klawisze panelu."
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "Pokazuj gładzik pod klawiszami panelu."
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "Pokazuj w panelu klawisze od F1 do F12 i Escape."
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1808,31 +1806,31 @@ msgstr "Co się dzieje, gdy inny komputer prosi o ten ekran: użytkownik dostaje
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "Co pokazuje wygaszacz ekranu. „random” to za każdym razem inny."
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "Włączaj wygaszacz ekranu po tylu minutach bezczynności. Przy 0 nigdy nie włącza się automatycznie."
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "Co pokazuje wygaszacz ekranu „Wiadomość”."
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "Folder z obrazami dla wygaszacza ekranu „Obrazy”. Jeśli puste, Twój folder z obrazami."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "Wyłączaj monitor po tylu minutach bezczynności. Przy 0 pozostaje włączony."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Usypiaj komputer po tylu minutach bezczynności, gdy jest podłączony do zasilania. Przy 0 nigdy nie jest usypiany automatycznie."
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "Usypiaj komputer po tylu minutach bezczynności, gdy korzysta z baterii. Przy 0 nigdy nie jest usypiany automatycznie."
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2135,10 +2133,8 @@ msgid "Show keys below the trackpad."
 msgstr "Pokazuj klawisze pod gładzikiem."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "Skąd pochodzą tapety online: Wikimedia Commons, Art Institute of Chicago lub The Met. Źródło widzi Twój adres IP."
+msgstr "Skąd pochodzą tapety online: nasz własny wybór z Wikimedia Commons, całe Wikimedia Commons, Art Institute of Chicago lub The Met. Źródło może widzieć Twój adres IP."
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2193,28 +2189,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "Aplikacje, których menu są obok siebie lub za przyciskiem, jeśli motyw o tym nie decyduje, np. byo-notes=bar byo-paint=button."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Aktywny narożnik lewy górny: pokaż wszystkie okna, okna aplikacji lub biurko."
+msgstr "Aktywny narożnik w lewym górnym rogu: pokaż wszystkie okna, okna aplikacji lub Biurko, włącz wygaszacz ekranu lub wyłącz monitor."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Aktywny narożnik prawy górny: pokaż wszystkie okna, okna aplikacji lub biurko."
+msgstr "Aktywny narożnik w prawym górnym rogu: pokaż wszystkie okna, okna aplikacji lub Biurko, włącz wygaszacz ekranu lub wyłącz monitor."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Aktywny narożnik lewy dolny: pokaż wszystkie okna, okna aplikacji lub biurko."
+msgstr "Aktywny narożnik w lewym dolnym rogu: pokaż wszystkie okna, okna aplikacji lub Biurko, włącz wygaszacz ekranu lub wyłącz monitor."
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "Aktywny narożnik prawy dolny: pokaż wszystkie okna, okna aplikacji lub biurko."
+msgstr "Aktywny narożnik w prawym dolnym rogu: pokaż wszystkie okna, okna aplikacji lub Biurko, włącz wygaszacz ekranu lub wyłącz monitor."
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

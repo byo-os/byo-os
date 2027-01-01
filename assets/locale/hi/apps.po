@@ -600,22 +600,22 @@ msgstr "आइकन;चिह्न;थीम;नाम;डिज़ाइन;i
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "सिस्टम इंस्टॉल करें"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "सिस्टम इंस्टॉलर"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "इस सिस्टम को किसी डिस्क पर इंस्टॉल करें"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "इंस्टॉल;सेटअप;डिस्क;लाइव;लिनक्स;install;setup;disk;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "अपना सिस्टम कस्टमाइज़ करें
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "प्राथमिकताएँ;खाता;परिवार;लोग;समूह;सिंक;थीम;डार्क;गहरा;हल्का;रंग;कंट्रास्ट;कीबोर्ड;शॉर्टकट;वॉलपेपर;dock;पॉइंटर;नेटवर्क;वाई-फ़ाई;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;settings;wifi;bluetooth;wallpaper"
+msgstr "प्राथमिकताएँ;सेटिंग्ज़;खाता;परिवार;लोग;समूह;सिंक;थीम;गहरा;हल्का;ऐक्सेंट;कंट्रास्ट;मोशन;कीबोर्ड;शॉर्टकट;वॉलपेपर;डॉक;पॉइंटर;नेटवर्क;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;स्क्रीन सेवर;स्लीप;settings;dark;wallpaper;dock;bluetooth;sound;battery"
 
 #. The name of an app
 #: apps/reader/app.toml

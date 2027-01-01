@@ -600,7 +600,7 @@ msgstr "Tasso precedente"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Aggiungi simboli in Borsa"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

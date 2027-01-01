@@ -599,7 +599,7 @@ msgstr "上次汇率"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "在“股票”中添加代码"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

@@ -314,7 +314,7 @@ msgstr "कोई नोट नहीं"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "सबसे नया नोट"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

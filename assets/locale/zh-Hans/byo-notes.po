@@ -314,7 +314,7 @@ msgstr "无备注"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "最新备忘录"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

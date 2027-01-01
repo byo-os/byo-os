@@ -600,22 +600,22 @@ msgstr "symboler;ikoner;piktogram;tema;namn;design"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Installera systemet"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Systeminstallerare"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Installera det här systemet på en skiva"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "installera;installation;ställa in;setup;skiva;hårddisk;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Anpassa systemet"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "inställningar;konto;familj;personer;grupper;synkronisera;tema;mörkt;ljust;accentfärg;kontrast;rörelse;tangentbord;kortkommandon;bakgrundsbild;dock;pekare;nätverk;bluetooth;ljud;batteri;skärmavbilder"
+msgstr "inställningar;konto;familj;personer;grupper;synkronisera;tema;mörkt;ljust;accentfärg;kontrast;rörelse;tangentbord;kortkommandon;bakgrundsbild;dock;pekare;nätverk;bluetooth;ljud;batteri;skärmavbilder;skärmsläckare;vila;viloläge"
 
 #. The name of an app
 #: apps/reader/app.toml

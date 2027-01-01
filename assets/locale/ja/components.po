@@ -33,22 +33,22 @@ msgstr "eSpeak NGは100以上の言語に対応する小さな音声エンジン
 #. The license
 #: services/components/list/face-models.toml
 msgid "Apache 2.0 and MIT"
-msgstr ""
+msgstr "Apache 2.0とMIT"
 
 #. The name of a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "Face recognition"
-msgstr ""
+msgstr "顔認識"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/face-models.toml
 msgid "unlock the screen with your face"
-msgstr ""
+msgstr "顔で画面のロックを解除する"
 
 #. More about a program or a dictionary
 #: services/components/list/face-models.toml
 msgid "All of it runs on this computer, and no pictures are sent anywhere."
-msgstr ""
+msgstr "すべてこのコンピューター上で実行され、画像はどこにも送信されません。"
 
 #. The license
 #: services/components/list/ffmpeg.toml
@@ -103,12 +103,12 @@ msgstr "許可したサービスとポートを除き、ほかのコンピュー
 #. The name of a program or a dictionary
 #: services/components/list/fprintd.toml
 msgid "fprintd"
-msgstr ""
+msgstr "fprintd"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/fprintd.toml
 msgid "read fingerprints"
-msgstr ""
+msgstr "指紋を読み取る"
 
 #. The license
 #: services/components/list/git.toml
@@ -206,17 +206,17 @@ msgstr "Ladybirdはウェブサイトを表示するエンジンです。まだ�
 #. The name of a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "Language model for typing"
-msgstr ""
+msgstr "入力用の言語モデル"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/language-model.toml
 msgid "suggest words that fit what you write on the on-screen keyboard"
-msgstr ""
+msgstr "画面キーボードで入力中の文に合う単語を候補に表示する"
 
 #. More about a program or a dictionary
 #: services/components/list/language-model.toml
 msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "IBMのGranite 4.0 350Mです。英語、ドイツ語、スペイン語、フランス語、イタリア語、ポルトガル語、オランダ語、チェコ語、アラビア語、日本語、韓国語、中国語に対応しています。このコンピューター上で実行され、入力した内容はどこにも送信されません。"
 
 #. The name of a program or a dictionary
 #: services/components/list/lexicon.toml
@@ -520,12 +520,12 @@ msgstr "定義、例文、類義語、対義語が収録されています。"
 #. The name of a program or a dictionary
 #: services/components/list/libfido2.toml
 msgid "libfido2"
-msgstr ""
+msgstr "libfido2"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/libfido2.toml
 msgid "use security keys"
-msgstr ""
+msgstr "セキュリティキーを使う"
 
 #. The name of a program or a dictionary
 #: services/components/list/man.toml
@@ -1455,22 +1455,22 @@ msgstr "ディスクを管理する"
 #. The license
 #: services/components/list/wenquanyi.toml
 msgid "GPL 2, with an exception for documents"
-msgstr ""
+msgstr "GPL 2（ドキュメントに関する例外あり）"
 
 #. The name of a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "WenQuanYi Bitmap Song"
-msgstr ""
+msgstr "WenQuanYi Bitmap Song"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/wenquanyi.toml
 msgid "make small Chinese text clearer on screens with few colors"
-msgstr ""
+msgstr "色数の少ない画面で小さな中国語の文字を見やすくする"
 
 #. More about a program or a dictionary
 #: services/components/list/wenquanyi.toml
 msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
-msgstr ""
+msgstr "手作業で描かれた文字です。滑らかにしないテキストにだけ使われます。"
 
 #. The name of a program or a dictionary
 #: services/components/list/whisper.toml
@@ -1490,17 +1490,17 @@ msgstr "DebianとUbuntuの古いバージョンにはこのパッケージがあ
 #. The name of a program or a dictionary
 #: services/components/list/words.toml
 msgid "Common words"
-msgstr ""
+msgstr "よく使われる単語"
 
 #. Comes after “Install ffmpeg to …”, and says what one can do then
 #: services/components/list/words.toml
 msgid "suggest and correct words on the on-screen keyboard"
-msgstr ""
+msgstr "画面キーボードで単語の候補を表示し、修正する"
 
 #. More about a program or a dictionary
 #: services/components/list/words.toml
 msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
-msgstr ""
+msgstr "約40言語の、単語の使用頻度のリストです。このコンピューターに保管され、入力した内容はどこにも送信されません。"
 
 #. The name of a program or a dictionary
 #: services/components/list/xwayland.toml

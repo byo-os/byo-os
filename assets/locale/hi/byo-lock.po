@@ -23,19 +23,19 @@ msgstr "PIN"
 
 #: services/lock/src/draw.rs
 msgid "Use PIN"
-msgstr ""
+msgstr "PIN का उपयोग करें"
 
 #: services/lock/src/draw.rs
 msgid "Use Pattern"
-msgstr ""
+msgstr "पैटर्न का उपयोग करें"
 
 #: services/lock/src/draw.rs
 msgid "Use Password"
-msgstr ""
+msgstr "पासवर्ड का उपयोग करें"
 
 #: services/lock/src/draw.rs
 msgid "Use Face"
-msgstr ""
+msgstr "चेहरे का उपयोग करें"
 
 #: services/lock/src/draw.rs
 #: services/lock/src/phone.rs
@@ -81,121 +81,121 @@ msgstr "कोई कैमरा नहीं मिला।"
 
 #: services/lock/src/face.rs
 msgid "The face models aren’t installed."
-msgstr ""
+msgstr "चेहरे के मॉडल इंस्टॉल नहीं हैं।"
 
 #: services/lock/src/face.rs
 #: services/lock/src/setup.rs
 msgid "Look at the camera."
-msgstr ""
+msgstr "कैमरे की ओर देखें।"
 
 #: services/lock/src/face.rs
 msgid "Only one person should be in front of the camera."
-msgstr ""
+msgstr "कैमरे के सामने सिर्फ़ एक व्यक्ति होना चाहिए।"
 
 #: services/lock/src/face.rs
 msgid "Move closer to the camera."
-msgstr ""
+msgstr "कैमरे के और पास आएँ।"
 
 #: services/lock/src/face.rs
 msgid "It’s hard to see you. Try more light in front of you, and less behind you."
-msgstr ""
+msgstr "आप ठीक से दिखाई नहीं दे रहे हैं। अपने सामने ज़्यादा और पीछे कम रोशनी रखकर देखें।"
 
 #: services/lock/src/face.rs
 msgid "Turn your head slowly."
-msgstr ""
+msgstr "अपना सिर धीरे-धीरे घुमाएँ।"
 
 #: services/lock/src/face.rs
 msgid "Your face couldn’t be recorded. Try again with more light."
-msgstr ""
+msgstr "आपका चेहरा रिकॉर्ड नहीं किया जा सका। ज़्यादा रोशनी में फिर से कोशिश करें।"
 
 #: services/lock/src/fingers.rs
 msgid "Right Index Finger"
-msgstr ""
+msgstr "दाईं तर्जनी"
 
 #: services/lock/src/fingers.rs
 msgid "Right Thumb"
-msgstr ""
+msgstr "दायाँ अँगूठा"
 
 #: services/lock/src/fingers.rs
 msgid "Right Middle Finger"
-msgstr ""
+msgstr "दाईं मध्यमा"
 
 #: services/lock/src/fingers.rs
 msgid "Right Ring Finger"
-msgstr ""
+msgstr "दाईं अनामिका"
 
 #: services/lock/src/fingers.rs
 msgid "Right Little Finger"
-msgstr ""
+msgstr "दाईं कनिष्ठा"
 
 #: services/lock/src/fingers.rs
 msgid "Left Index Finger"
-msgstr ""
+msgstr "बाईं तर्जनी"
 
 #: services/lock/src/fingers.rs
 msgid "Left Thumb"
-msgstr ""
+msgstr "बायाँ अँगूठा"
 
 #: services/lock/src/fingers.rs
 msgid "Left Middle Finger"
-msgstr ""
+msgstr "बाईं मध्यमा"
 
 #: services/lock/src/fingers.rs
 msgid "Left Ring Finger"
-msgstr ""
+msgstr "बाईं अनामिका"
 
 #: services/lock/src/fingers.rs
 msgid "Left Little Finger"
-msgstr ""
+msgstr "बाईं कनिष्ठा"
 
 #: services/lock/src/fingers.rs
 #: services/lock/src/setup.rs
 msgid "No fingerprint reader was found."
-msgstr ""
+msgstr "कोई फ़िंगरप्रिंट रीडर नहीं मिला।"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t know any fingers."
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर किसी उँगली को नहीं पहचानता।"
 
 #: services/lock/src/fingers.rs
 msgid "You aren’t allowed to use the fingerprint reader."
-msgstr ""
+msgstr "आपको फ़िंगरप्रिंट रीडर का उपयोग करने की अनुमति नहीं है।"
 
 #: services/lock/src/fingers.rs
 msgid "Another program is using the fingerprint reader."
-msgstr ""
+msgstr "कोई दूसरा प्रोग्राम फ़िंगरप्रिंट रीडर का उपयोग कर रहा है।"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader doesn’t work."
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर काम नहीं कर रहा है।"
 
 #: services/lock/src/fingers.rs
 msgid "Try again."
-msgstr ""
+msgstr "फिर से कोशिश करें।"
 
 #: services/lock/src/fingers.rs
 msgid "Swipe your finger a bit longer."
-msgstr ""
+msgstr "अपनी उँगली थोड़ी और देर तक फेरें।"
 
 #: services/lock/src/fingers.rs
 msgid "Put your finger on the middle of the reader."
-msgstr ""
+msgstr "अपनी उँगली रीडर के बीच में रखें।"
 
 #: services/lock/src/fingers.rs
 msgid "Lift your finger, then try again."
-msgstr ""
+msgstr "अपनी उँगली उठाएँ, फिर दोबारा कोशिश करें।"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader knows this finger already."
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर इस उँगली को पहले से पहचानता है।"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader has no space for another finger."
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर में एक और उँगली के लिए जगह नहीं है।"
 
 #: services/lock/src/fingers.rs
 msgid "The fingerprint reader was disconnected."
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर डिस्कनेक्ट हो गया।"
 
 #: services/lock/src/greetd.rs
 msgid "Login failed"
@@ -225,20 +225,20 @@ msgstr "ग़लत पासवर्ड"
 
 #: services/lock/src/main.rs
 msgid "A PIN has only digits"
-msgstr ""
+msgstr "PIN में सिर्फ़ अंक होते हैं"
 
 #: services/lock/src/main.rs
 msgid "Incorrect pattern"
-msgstr ""
+msgstr "ग़लत पैटर्न"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
 msgid "Incorrect PIN"
-msgstr ""
+msgstr "ग़लत PIN"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your password."
-msgstr ""
+msgstr "बहुत ज़्यादा कोशिशें हुईं। अपना पासवर्ड डालें।"
 
 #: services/lock/src/main.rs
 msgid "Lock Screen"
@@ -246,35 +246,35 @@ msgstr "स्क्रीन लॉक करें"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
-msgstr ""
+msgstr "बहुत ज़्यादा कोशिशें हुईं। अपना PIN डालें।"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Draw your pattern."
-msgstr ""
+msgstr "बहुत ज़्यादा कोशिशें हुईं। अपना पैटर्न बनाएँ।"
 
 #: services/lock/src/main.rs
 msgid "Face not recognized"
-msgstr ""
+msgstr "चेहरा पहचाना नहीं गया"
 
 #: services/lock/src/main.rs
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "फ़िंगरप्रिंट पहचाना नहीं गया"
 
 #: services/lock/src/main.rs
 msgid "Looking for your face…"
-msgstr ""
+msgstr "आपका चेहरा ढूँढा जा रहा है…"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader or your security key"
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर या अपनी सुरक्षा कुंजी को छुएँ"
 
 #: services/lock/src/main.rs
 msgid "Touch the fingerprint reader"
-msgstr ""
+msgstr "फ़िंगरप्रिंट रीडर को छुएँ"
 
 #: services/lock/src/main.rs
 msgid "Touch your security key"
-msgstr ""
+msgstr "अपनी सुरक्षा कुंजी को छुएँ"
 
 #: services/lock/src/pam.rs
 msgid "Passwords can’t be checked on this computer"
@@ -294,7 +294,7 @@ msgstr "प्रमाणीकरण विफल ({result})"
 
 #: services/lock/src/pattern.rs
 msgid "Pattern"
-msgstr ""
+msgstr "पैटर्न"
 
 #: services/lock/src/phone.rs
 msgid "Swipe up to unlock"
@@ -302,63 +302,63 @@ msgstr "अनलॉक करने के लिए ऊपर स्वाइ�
 
 #: services/lock/src/setup.rs
 msgid "Set PIN"
-msgstr ""
+msgstr "PIN सेट करें"
 
 #: services/lock/src/setup.rs
 msgid "Set Pattern"
-msgstr ""
+msgstr "पैटर्न सेट करें"
 
 #: services/lock/src/setup.rs
 msgid "Add Fingerprint"
-msgstr ""
+msgstr "फ़िंगरप्रिंट जोड़ें"
 
 #: services/lock/src/setup.rs
 msgid "Add Security Key"
-msgstr ""
+msgstr "सुरक्षा कुंजी जोड़ें"
 
 #: services/lock/src/setup.rs
 msgid "Set Up Face Recognition"
-msgstr ""
+msgstr "चेहरे की पहचान सेटअप करें"
 
 #: services/lock/src/setup.rs
 msgid "It doesn’t work on this computer."
-msgstr ""
+msgstr "यह इस कंप्यूटर पर काम नहीं करता।"
 
 #: services/lock/src/setup.rs
 msgid "This couldn’t be saved ({reason})."
-msgstr ""
+msgstr "इसे सेव नहीं किया जा सका ({reason})।"
 
 #: services/lock/src/setup.rs
 msgid "Your account has no password. Set one first."
-msgstr ""
+msgstr "आपके खाते का कोई पासवर्ड नहीं है। पहले पासवर्ड सेट करें।"
 
 #: services/lock/src/setup.rs
 msgid "The PINs don’t match. Try again."
-msgstr ""
+msgstr "PIN मेल नहीं खाते। फिर से कोशिश करें।"
 
 #: services/lock/src/setup.rs
 msgid "Connect at least 4 dots."
-msgstr ""
+msgstr "कम से कम 4 बिंदु जोड़ें।"
 
 #: services/lock/src/setup.rs
 msgid "The patterns don’t match. Try again."
-msgstr ""
+msgstr "पैटर्न मेल नहीं खाते। फिर से कोशिश करें।"
 
 #: services/lock/src/setup.rs
 msgid "Add Another Finger…"
-msgstr ""
+msgstr "एक और उँगली जोड़ें…"
 
 #: services/lock/src/setup.rs
 msgid "Add Another Key…"
-msgstr ""
+msgstr "एक और कुंजी जोड़ें…"
 
 #: services/lock/src/setup.rs
 msgid "Add Finger"
-msgstr ""
+msgstr "उँगली जोड़ें"
 
 #: services/lock/src/setup.rs
 msgid "Use Known Fingers"
-msgstr ""
+msgstr "पहचानी हुई उँगलियों का उपयोग करें"
 
 #: services/lock/src/setup.rs
 msgid "Start"
@@ -366,124 +366,124 @@ msgstr "शुरू करें"
 
 #: services/lock/src/setup.rs
 msgid "Enter your password to change how the screen is unlocked."
-msgstr ""
+msgstr "स्क्रीन अनलॉक करने का तरीक़ा बदलने के लिए अपना पासवर्ड डालें।"
 
 #: services/lock/src/setup.rs
 msgid "Checking this computer…"
-msgstr ""
+msgstr "इस कंप्यूटर की जाँच हो रही है…"
 
 #: services/lock/src/setup.rs
 msgid "Choose a PIN of 4 to 16 digits."
-msgstr ""
+msgstr "4 से 16 अंकों का PIN चुनें।"
 
 #: services/lock/src/setup.rs
 msgid "New PIN"
-msgstr ""
+msgstr "नया PIN"
 
 #: services/lock/src/setup.rs
 msgid "After 5 wrong attempts, only your password unlocks the screen."
-msgstr ""
+msgstr "5 ग़लत कोशिशों के बाद स्क्रीन सिर्फ़ आपके पासवर्ड से अनलॉक होती है।"
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN again."
-msgstr ""
+msgstr "PIN फिर से डालें।"
 
 #: services/lock/src/setup.rs
 msgid "Draw a pattern that connects at least 4 dots."
-msgstr ""
+msgstr "ऐसा पैटर्न बनाएँ जो कम से कम 4 बिंदुओं को जोड़े।"
 
 #: services/lock/src/setup.rs
 msgid "Draw the pattern again."
-msgstr ""
+msgstr "पैटर्न फिर से बनाएँ।"
 
 #: services/lock/src/setup.rs
 msgid "Others can easily see a pattern while you draw it. A PIN is safer."
-msgstr ""
+msgstr "पैटर्न बनाते समय दूसरे उसे आसानी से देख सकते हैं। PIN ज़्यादा सुरक्षित है।"
 
 #: services/lock/src/setup.rs
 msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
-msgstr ""
+msgstr "{finger}: फ़िंगरप्रिंट रीडर को छुएँ और उँगली उठाएँ, और पूरा होने तक ऐसा दोहराते रहें।"
 
 #: services/lock/src/setup.rs
 msgid "The reader knows these already: {names}"
-msgstr ""
+msgstr "रीडर इन्हें पहले से पहचानता है: {names}"
 
 #: services/lock/src/setup.rs
 msgid "Finger"
-msgstr ""
+msgstr "उँगली"
 
 #: services/lock/src/setup.rs
 msgid "All fingers that the reader knows unlock the screen."
-msgstr ""
+msgstr "रीडर जिन उँगलियों को पहचानता है, वे सभी स्क्रीन अनलॉक करती हैं।"
 
 #: services/lock/src/setup.rs
 msgid "Connect your security key, and touch it once it blinks."
-msgstr ""
+msgstr "अपनी सुरक्षा कुंजी कनेक्ट करें, और उसके टिमटिमाने पर उसे छुएँ।"
 
 #: services/lock/src/setup.rs
 msgid "Whoever has this key can unlock the screen with it."
-msgstr ""
+msgstr "जिसके पास यह कुंजी है, वह इससे स्क्रीन अनलॉक कर सकता है।"
 
 #: services/lock/src/setup.rs
 msgid "Enter the PIN of your security key."
-msgstr ""
+msgstr "अपनी सुरक्षा कुंजी का PIN डालें।"
 
 #: services/lock/src/setup.rs
 msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
-msgstr ""
+msgstr "कैमरा आपका चेहरा देखता है और उसे संख्याओं में बदलता है, जो इसी कंप्यूटर पर रहती हैं। कोई तस्वीर नहीं रखी जाती।"
 
 #: services/lock/src/setup.rs
 msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
-msgstr ""
+msgstr "यह PIN से कम सुरक्षित है: आपके जैसा दिखने वाला कोई व्यक्ति, या आपकी कोई अच्छी तस्वीर, स्क्रीन अनलॉक कर सकती है।"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your fingerprint now."
-msgstr ""
+msgstr "अब आप अपने फ़िंगरप्रिंट से स्क्रीन अनलॉक कर सकते हैं।"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your security key now."
-msgstr ""
+msgstr "अब आप अपनी सुरक्षा कुंजी से स्क्रीन अनलॉक कर सकते हैं।"
 
 #: services/lock/src/setup.rs
 msgid "You can unlock the screen with your face now."
-msgstr ""
+msgstr "अब आप अपने चेहरे से स्क्रीन अनलॉक कर सकते हैं।"
 
 #: services/lock/src/tokens.rs
 msgid "Security key"
-msgstr ""
+msgstr "सुरक्षा कुंजी"
 
 #: services/lock/src/tokens.rs
 msgid "Connect only the security key that you want to add."
-msgstr ""
+msgstr "सिर्फ़ वही सुरक्षा कुंजी कनेक्ट करें जिसे आप जोड़ना चाहते हैं।"
 
 #: services/lock/src/tokens.rs
 msgid "This security key was added already."
-msgstr ""
+msgstr "यह सुरक्षा कुंजी पहले ही जोड़ी जा चुकी है।"
 
 #: services/lock/src/tokens.rs
 msgid "This security key is blocked, as its PIN was wrong too often."
-msgstr ""
+msgstr "यह सुरक्षा कुंजी ब्लॉक है, क्योंकि इसका PIN बहुत बार ग़लत डाला गया।"
 
 #: services/lock/src/tokens.rs
 msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
-msgstr ""
+msgstr "PIN बहुत बार ग़लत डाला गया। सुरक्षा कुंजी डिस्कनेक्ट करें, फिर दोबारा कनेक्ट करें।"
 
 #: services/lock/src/tokens.rs
 msgid "The security key doesn’t work."
-msgstr ""
+msgstr "सुरक्षा कुंजी काम नहीं कर रही है।"
 
 #: services/lock/src/ways.rs
 msgid "Use only digits."
-msgstr ""
+msgstr "सिर्फ़ अंकों का उपयोग करें।"
 
 #: services/lock/src/ways.rs
 msgid "Use at least 4 digits."
-msgstr ""
+msgstr "कम से कम 4 अंकों का उपयोग करें।"
 
 #: services/lock/src/ways.rs
 msgid "Use at most 16 digits."
-msgstr ""
+msgstr "ज़्यादा से ज़्यादा 16 अंकों का उपयोग करें।"
 
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
-msgstr ""
+msgstr "इस PIN का अंदाज़ा लगाना बहुत आसान है।"

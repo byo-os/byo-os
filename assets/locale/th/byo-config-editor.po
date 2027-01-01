@@ -370,7 +370,7 @@ msgstr "เดสก์ท็อประยะไกล"
 
 #: apps/config-editor/src/known.rs
 msgid "Screen saver and sleep"
-msgstr ""
+msgstr "ภาพพักหน้าจอและการพักเครื่อง"
 
 #: apps/config-editor/src/known.rs
 msgid "File search"
@@ -542,7 +542,7 @@ msgstr "หากใช้ “system” จะใช้ตัวชี้จา�
 
 #: apps/config-editor/src/known.rs
 msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr ""
+msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -674,7 +674,7 @@ msgstr "ลักษณะที่หน้าต่างเปิด ปิ�
 
 #: apps/config-editor/src/known.rs
 msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
-msgstr ""
+msgstr "สิ่งที่ตามตัวชี้ขณะคุณย้ายหรือปรับขนาดหน้าต่าง ได้แก่ ตัวหน้าต่างเอง เส้นขอบ หรือเส้นขอบที่กว้างเท่ากับกรอบของหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1138,15 +1138,15 @@ msgstr "วิธีวาดอัตราส่วนที่เป็นเ
 
 #: apps/config-editor/src/known.rs
 msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
-msgstr ""
+msgstr "สิ่งที่ใช้วาดทุกอย่าง ได้แก่ หน่วยประมวลผลกราฟิกหรือซอฟต์แวร์ โดย “plain” จะไม่มีความโปร่งใส “direct” จะไม่มีการประกอบภาพ และ “simple” จะไม่มีภาพเคลื่อนไหวและเงาด้วย หากใช้ “auto” จะใช้สิ่งที่พบเมื่อเริ่มระบบ"
 
 #: apps/config-editor/src/known.rs
 msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
-msgstr ""
+msgstr "จำนวนสีที่ใช้แสดงทุกอย่าง ใช้รายการหมึกได้ด้วย เช่น “inks:black,white,orange” หากใช้ “auto” จะใช้สีทั้งหมดที่จอภาพมี"
 
 #: apps/config-editor/src/known.rs
 msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
-msgstr ""
+msgstr "จำนวนพิกเซลของจอภาพต่อหนึ่งพิกเซลที่วาดในแต่ละทิศทาง ตั้งแต่ 1 ถึง 4 หากใช้ 2 ทุกอย่างจะวาดด้วยจำนวนพิกเซลหนึ่งในสี่"
 
 #: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
@@ -1305,10 +1305,8 @@ msgid "Suggest words that you chose before first."
 msgstr "แนะนำคำที่คุณเคยเลือกก่อน"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
-msgstr "เมื่อใดที่แป้นพิมพ์บนหน้าจอจะปรากฏ “auto” คือปรากฏบนโทรศัพท์ และบนอุปกรณ์อื่นเมื่อคุณแตะช่องข้อความ"
+msgstr "เวลาที่แป้นพิมพ์บนหน้าจอจะปรากฏ “auto” คือบนโทรศัพท์ และบนเครื่องอื่นเมื่อคุณแตะช่องข้อความ ส่วน “pinned” คือตลอดเวลา"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
@@ -1332,115 +1330,115 @@ msgstr "แสดงตัวอักษรเหนือนิ้วขณะ
 
 #: apps/config-editor/src/known.rs
 msgid "Show words above the keys while you type."
-msgstr ""
+msgstr "แสดงคำเหนือปุ่มขณะคุณพิมพ์"
 
 #: apps/config-editor/src/known.rs
 msgid "Correct words when you press the space bar."
-msgstr ""
+msgstr "แก้คำเมื่อคุณกดแป้นเว้นวรรค"
 
 #: apps/config-editor/src/known.rs
 msgid "Learn words that you type. They stay on this device."
-msgstr ""
+msgstr "เรียนรู้คำที่คุณพิมพ์ คำเหล่านี้จะอยู่บนอุปกรณ์เครื่องนี้เท่านั้น"
 
 #: apps/config-editor/src/known.rs
 msgid "Words that are never suggested, one in each line."
-msgstr ""
+msgstr "คำที่จะไม่แนะนำเลย บรรทัดละหนึ่งคำ"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest emoji for words."
-msgstr ""
+msgstr "แนะนำอีโมจิแทนคำ"
 
 #: apps/config-editor/src/known.rs
 msgid "Suggest words in all languages that there are layouts for."
-msgstr ""
+msgstr "แนะนำคำในทุกภาษาที่มีรูปแบบแป้นพิมพ์"
 
 #: apps/config-editor/src/known.rs
 msgid "Write words by sliding from letter to letter."
-msgstr ""
+msgstr "พิมพ์คำโดยลากนิ้วจากตัวอักษรหนึ่งไปอีกตัวหนึ่ง"
 
 #: apps/config-editor/src/known.rs
 msgid "Use typographic quotes and dashes."
-msgstr ""
+msgstr "ใช้เครื่องหมายคำพูดและขีดแบบงานพิมพ์"
 
 #: apps/config-editor/src/known.rs
 msgid "Show digits above the letters."
-msgstr ""
+msgstr "แสดงตัวเลขเหนือตัวอักษร"
 
 #: apps/config-editor/src/known.rs
 msgid "When there are keys such as Control. “auto” is in terminals and code editors."
-msgstr ""
+msgstr "เวลาที่จะมีปุ่มอย่าง Control “auto” คือในเทอร์มินัลและตัวแก้ไขโค้ด"
 
 #: apps/config-editor/src/known.rs
 msgid "Show arrow keys below the letters."
-msgstr ""
+msgstr "แสดงปุ่มลูกศรใต้ตัวอักษร"
 
 #: apps/config-editor/src/known.rs
 msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
-msgstr ""
+msgstr "แป้นพิมพ์ตัวเลขจะมี 1 2 3 อยู่ด้านบนเหมือนบนโทรศัพท์ หรือ 7 8 9"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for dictation, if it’s turned on."
-msgstr ""
+msgstr "แสดงปุ่มป้อนตามคำบอก หากเปิดใช้การป้อนตามคำบอกอยู่"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a key for Writing Tools."
-msgstr ""
+msgstr "แสดงปุ่มเครื่องมือการเขียน"
 
 #: apps/config-editor/src/known.rs
 msgid "Have a page that moves the pointer, as a trackpad does."
-msgstr ""
+msgstr "มีหน้าที่ใช้ขยับตัวชี้ได้เหมือนแทร็คแพด"
 
 #: apps/config-editor/src/known.rs
 msgid "Show stickers next to emoji, if there are any."
-msgstr ""
+msgstr "แสดงสติกเกอร์ข้างอีโมจิ หากมีสติกเกอร์"
 
 #: apps/config-editor/src/known.rs
 msgid "The layouts that have 9 large keys, such as “en japanese”."
-msgstr ""
+msgstr "รูปแบบแป้นพิมพ์ที่มีปุ่มใหญ่ 9 ปุ่ม เช่น “en japanese”"
 
 #: apps/config-editor/src/known.rs
 msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
-msgstr ""
+msgstr "วิธีทำงานของปุ่ม 9 ปุ่ม ให้พจนานุกรมหาคำ หรือกดปุ่มซ้ำจนกว่าจะได้ตัวอักษรที่ต้องการ"
 
 #: apps/config-editor/src/known.rs
 msgid "Where the keyboard is."
-msgstr ""
+msgstr "ตำแหน่งของแป้นพิมพ์"
 
 #: apps/config-editor/src/known.rs
 msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
-msgstr ""
+msgstr "ตำแหน่งขณะโทรศัพท์อยู่ในแนวนอน “left” และ “right” จะอยู่ข้างทุกสิ่งที่เหลือ"
 
 #: apps/config-editor/src/known.rs
 msgid "Vibrate when you press a key."
-msgstr ""
+msgstr "สั่นเมื่อคุณกดปุ่ม"
 
 #: apps/config-editor/src/known.rs
 msgid "Play a click when you press a key."
-msgstr ""
+msgstr "เล่นเสียงคลิกเมื่อคุณกดปุ่ม"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys on large screens, as on a computer keyboard."
-msgstr ""
+msgstr "ปุ่มเพิ่มเติมบนหน้าจอขนาดใหญ่ เหมือนบนแป้นพิมพ์คอมพิวเตอร์"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a computer keyboard in a panel on a desktop."
-msgstr ""
+msgstr "แสดงแป้นพิมพ์คอมพิวเตอร์ในแผงบนเดสก์ท็อป"
 
 #: apps/config-editor/src/known.rs
 msgid "Where that panel is. “screen” fills all of one."
-msgstr ""
+msgstr "ตำแหน่งของแผงนั้น “screen” จะเต็มหน้าจอหนึ่งจอ"
 
 #: apps/config-editor/src/known.rs
 msgid "Additional keys of the panel."
-msgstr ""
+msgstr "ปุ่มเพิ่มเติมของแผง"
 
 #: apps/config-editor/src/known.rs
 msgid "Show a trackpad below the keys of the panel."
-msgstr ""
+msgstr "แสดงแทร็คแพดใต้ปุ่มของแผง"
 
 #: apps/config-editor/src/known.rs
 msgid "Show F1 to F12 and Escape in the panel."
-msgstr ""
+msgstr "แสดง F1 ถึง F12 และ Escape ในแผง"
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1800,31 +1798,31 @@ msgstr "สิ่งที่เกิดขึ้นเมื่อคอมพ
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver shows. “random” is another one each time."
-msgstr ""
+msgstr "สิ่งที่ภาพพักหน้าจอแสดง “random” จะเปลี่ยนไปทุกครั้ง"
 
 #: apps/config-editor/src/known.rs
 msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
-msgstr ""
+msgstr "เริ่มภาพพักหน้าจอเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ หากเป็น 0 จะไม่เริ่มเอง"
 
 #: apps/config-editor/src/known.rs
 msgid "What the screen saver “Message” shows."
-msgstr ""
+msgstr "สิ่งที่ภาพพักหน้าจอ “ข้อความ” แสดง"
 
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
-msgstr ""
+msgstr "โฟลเดอร์ที่มีรูปภาพสำหรับภาพพักหน้าจอ “รูปภาพ” หากเว้นว่างไว้ จะใช้โฟลเดอร์รูปภาพของคุณ"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
-msgstr ""
+msgstr "ปิดจอภาพเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ หากเป็น 0 จอภาพจะเปิดอยู่ตลอด"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "พักเครื่องเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ขณะเสียบปลั๊กอยู่ หากเป็น 0 จะไม่พักเครื่องเอง"
 
 #: apps/config-editor/src/known.rs
 msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
-msgstr ""
+msgstr "พักเครื่องเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ขณะใช้แบตเตอรี่ หากเป็น 0 จะไม่พักเครื่องเอง"
 
 #: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
@@ -2127,10 +2125,8 @@ msgid "Show keys below the trackpad."
 msgstr "แสดงปุ่มใต้แทร็คแพด"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
-msgstr "แหล่งที่มาของภาพพื้นหลังออนไลน์: Wikimedia Commons, the Art Institute of Chicago หรือ The Met แหล่งที่มาจะเห็นที่อยู่ IP ของคุณ"
+msgstr "แหล่งที่มาของภาพพื้นหลังออนไลน์ ได้แก่ ภาพที่เราคัดเลือกจาก Wikimedia Commons ภาพทั้งหมดจากที่นั่น สถาบันศิลปะแห่งชิคาโก หรือ The Met แหล่งที่มาจะเห็นที่อยู่ IP ของคุณ"
 
 #: apps/config-editor/src/known.rs
 msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
@@ -2185,28 +2181,20 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "แอปที่เมนูเรียงต่อกันหรืออยู่หลังปุ่ม หากธีมไม่ได้กำหนดไว้ เช่น byo-notes=bar byo-paint=button"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "มุมหน้าจอด้านซ้ายบน: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+msgstr "มุมหน้าจอซ้ายบน ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "มุมหน้าจอด้านขวาบน: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+msgstr "มุมหน้าจอขวาบน ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "มุมหน้าจอด้านซ้ายล่าง: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+msgstr "มุมหน้าจอซ้ายล่าง ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
 
 #: apps/config-editor/src/known.rs
-#, fuzzy
-#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
 msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
-msgstr "มุมหน้าจอด้านขวาล่าง: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+msgstr "มุมหน้าจอขวาล่าง ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
 
 #: apps/config-editor/src/known.rs
 msgid "The folders with Windows programs that should match the look of the desktop."

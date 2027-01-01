@@ -600,22 +600,22 @@ msgstr "아이콘;기호;심볼;픽토그램;테마;이름;디자인;icon"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "시스템 설치"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "시스템 설치 프로그램"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "이 시스템을 디스크에 설치"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "설치;설정;디스크;라이브;인스톨;install;linux;리눅스"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "시스템 사용자화"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "환경설정;설정;계정;가족;사람;그룹;동기화;테마;다크;라이트;강조 색상;대비;동작;키보드;단축키;배경화면;dock;포인터;네트워크;와이파이;블루투스;사운드;배터리;스크린샷"
+msgstr "환경설정;계정;가족;사람;그룹;동기화;테마;다크;라이트;강조 색상;대비;동작;키보드;단축키;배경화면;dock;포인터;네트워크;bluetooth;블루투스;사운드;배터리;스크린샷;화면 보호기;잠자기"
 
 #. The name of an app
 #: apps/reader/app.toml

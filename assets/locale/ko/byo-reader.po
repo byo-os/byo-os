@@ -642,7 +642,7 @@ msgstr "텍스트 모양"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "리더에서 책을 여세요"
 
 #~ msgid "Highlights"
 #~ msgstr "하이라이트"

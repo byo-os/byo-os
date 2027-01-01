@@ -600,7 +600,7 @@ msgstr "पिछली दर"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "स्टॉक में सिंबल जोड़ें"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

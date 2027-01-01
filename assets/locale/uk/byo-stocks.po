@@ -601,7 +601,7 @@ msgstr "Попередній курс"
 
 #: apps/stocks/src/widgets.rs
 msgid "Add symbols in Stocks"
-msgstr ""
+msgstr "Додайте символи в програмі «Біржа»"
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

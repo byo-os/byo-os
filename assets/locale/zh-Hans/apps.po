@@ -600,22 +600,22 @@ msgstr "图标;符号;象形图;主题;名称;设计;icon"
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "安装系统"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "系统安装器"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "将此系统安装到磁盘"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "安装;系统安装;设置;磁盘;硬盘;启动盘;install;setup;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "自定义系统"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "偏好设置;控制面板;账户;家庭;人员;群组;同步;主题;深色;浅色;强调色;对比度;动态效果;键盘;快捷键;壁纸;程序坞;指针;网络;蓝牙;声音;电池;截图;shezhi"
+msgstr "偏好设置;控制面板;账户;家庭;人员;群组;同步;主题;深色;浅色;强调色;对比度;动态效果;键盘;快捷键;壁纸;程序坞;指针;网络;蓝牙;声音;电池;截图;屏幕保护;屏保;睡眠;shezhi"
 
 #. The name of an app
 #: apps/reader/app.toml

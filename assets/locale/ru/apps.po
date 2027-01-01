@@ -600,22 +600,22 @@ msgstr "значки;иконки;символы;пиктограммы;тема
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "Установка системы"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "Программа установки системы"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "Установка этой системы на диск"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "установка;установить;инсталляция;настройка;диск;система;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "Настройка системы"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "параметры;настройки;учетная запись;аккаунт;семья;люди;группы;синхронизация;тема;темное;светлое;акцент;контраст;движение;клавиатура;сочетания клавиш;обои;dock;указатель;сеть;bluetooth;звук;аккумулятор;снимки экрана"
+msgstr "настройки;параметры;учетная запись;аккаунт;семья;люди;группы;синхронизация;тема;темная;светлая;акцент;контрастность;движение;клавиатура;сочетания клавиш;обои;dock;указатель;сеть;bluetooth;звук;аккумулятор;батарея;снимки экрана;скриншоты;заставка;сон"
 
 #. The name of an app
 #: apps/reader/app.toml

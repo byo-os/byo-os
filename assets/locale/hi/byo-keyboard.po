@@ -45,27 +45,27 @@ msgstr "पेशेवर बनाएँ"
 
 #: services/keyboard/src/service/helping.rs
 msgid "Sticker"
-msgstr ""
+msgstr "स्टिकर"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Don’t Suggest Again"
-msgstr ""
+msgstr "फिर न सुझाएँ"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
-msgstr ""
+msgstr "पूरी चौड़ाई"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Left-Handed"
-msgstr ""
+msgstr "बाएँ हाथ के लिए"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Right-Handed"
-msgstr ""
+msgstr "दाएँ हाथ के लिए"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
-msgstr ""
+msgstr "बँटा हुआ"
 
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"

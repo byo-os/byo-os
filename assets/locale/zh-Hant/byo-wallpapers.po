@@ -8,39 +8,39 @@ msgstr ""
 
 #: services/wallpapers/src/collection.rs
 msgid "BYO/OS Collection"
-msgstr ""
+msgstr "BYO/OS 精選"
 
 #: services/wallpapers/src/collection.rs
 msgid "Familiar Places"
-msgstr ""
+msgstr "熟悉的地方"
 
 #: services/wallpapers/src/collection.rs
 msgid "California"
-msgstr ""
+msgstr "加州"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sample Pictures"
-msgstr ""
+msgstr "範例圖片"
 
 #: services/wallpapers/src/collection.rs
 msgid "Deserts"
-msgstr ""
+msgstr "沙漠"
 
 #: services/wallpapers/src/collection.rs
 msgid "Space"
-msgstr "空格"
+msgstr "太空"
 
 #: services/wallpapers/src/collection.rs
 msgid "Sky and Weather"
-msgstr ""
+msgstr "天空與天氣"
 
 #: services/wallpapers/src/collection.rs
 msgid "Quiet Landscapes"
-msgstr ""
+msgstr "寧靜風景"
 
 #: services/wallpapers/src/collection.rs
 msgid "Animals with Character"
-msgstr ""
+msgstr "個性動物"
 
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
@@ -80,7 +80,7 @@ msgstr "城市"
 
 #: services/wallpapers/src/commons.rs
 msgid "Architecture"
-msgstr "架構"
+msgstr "建築"
 
 #: services/wallpapers/src/commons.rs
 msgid "Night"
@@ -120,15 +120,15 @@ msgstr "無法儲存影像：{error}"
 
 #: services/wallpapers/src/main.rs
 msgid "The source isn’t known"
-msgstr ""
+msgstr "來源未知"
 
 #: services/wallpapers/src/main.rs
 msgid "The image isn’t there anymore"
-msgstr ""
+msgstr "影像已不存在"
 
 #: services/wallpapers/src/main.rs
 msgid "Another image was chosen"
-msgstr ""
+msgstr "已選擇其他影像"
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

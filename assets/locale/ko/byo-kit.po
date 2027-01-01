@@ -20,7 +20,7 @@ msgstr "음성"
 
 #: libs/kit/src/component/list.rs
 msgid "Models"
-msgstr ""
+msgstr "모델"
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -533,22 +533,22 @@ msgstr "그동안 다른 프로그램이 변경하여 실행 취소할 수 없�
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Mini"
-msgstr ""
+msgstr "아주 작게"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Small"
-msgstr ""
+msgstr "작게"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Medium"
-msgstr ""
+msgstr "중간"
 
 #: libs/kit/src/widgets.rs
 msgctxt "size"
 msgid "Large"
-msgstr ""
+msgstr "크게"
 
 #~ msgid "Speech Models"
 #~ msgstr "음성 인식 모델"

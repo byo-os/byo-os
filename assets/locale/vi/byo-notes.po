@@ -314,7 +314,7 @@ msgstr "Không có ghi chú"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
-msgstr ""
+msgstr "Ghi chú mới nhất"
 
 #: apps/notes/src/widgets.rs
 msgid "Note"

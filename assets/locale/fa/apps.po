@@ -600,22 +600,22 @@ msgstr "نمادها;آیکون;آیکن;نشانه;پیکتوگرام;زمین�
 #. The name of an app
 #: apps/installer/app.toml
 msgid "Install System"
-msgstr ""
+msgstr "نصب سامانه"
 
 #. What kind of app it is
 #: apps/installer/app.toml
 msgid "System Installer"
-msgstr ""
+msgstr "نصب‌کنندهٔ سامانه"
 
 #. What an app is for
 #: apps/installer/app.toml
 msgid "Install this system on a disk"
-msgstr ""
+msgstr "نصب این سامانه روی دیسک"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/installer/app.toml
 msgid "install;setup;disk;live;linux"
-msgstr ""
+msgstr "نصب;راه‌اندازی;دیسک;زنده;لینوکس;سیستم عامل;install;setup;live;linux"
 
 #. The name of an app
 #: apps/keyring/app.toml
@@ -940,10 +940,8 @@ msgstr "سامانهٔ خود را سفارشی کنید"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-#, fuzzy
-#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
-msgstr "ترجیحات;تنظیم;حساب;خانواده;افراد;گروه‌ها;همگام‌سازی;زمینه;تم;تیره;روشن;رنگ تأکیدی;کنتراست;حرکت;صفحه‌کلید;کیبورد;میان‌بر;کاغذدیواری;پس‌زمینه;داک;اشاره‌گر;ماوس;شبکه;وای‌فای;بلوتوث;صدا;باتری;نماگرفت;settings"
+msgstr "ترجیحات;تنظیمات;حساب;خانواده;افراد;گروه;همگام‌سازی;زمینه;تم;تیره;روشن;رنگ تأکیدی;کنتراست;حرکت;صفحه‌کلید;کیبورد;میان‌بر;کاغذدیواری;داک;اشاره‌گر;شبکه;بلوتوث;صدا;باتری;نماگرفت;اسکرین‌شات;محافظ صفحه;خواب"
 
 #. The name of an app
 #: apps/reader/app.toml

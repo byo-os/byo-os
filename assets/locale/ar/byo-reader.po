@@ -652,7 +652,7 @@ msgstr "مظهر النص"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
-msgstr ""
+msgstr "افتح كتابًا في القارئ"
 
 #~ msgid "Highlights"
 #~ msgstr "المناطق الساطعة"

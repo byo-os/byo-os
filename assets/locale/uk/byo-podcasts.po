@@ -705,7 +705,7 @@ msgstr "Надсилає ваш пошуковий запит до LibriVox"
 
 #: apps/podcasts/src/widgets.rs
 msgid "No New Episodes"
-msgstr ""
+msgstr "Немає нових випусків"
 
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"

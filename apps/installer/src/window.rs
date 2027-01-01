@@ -12,10 +12,11 @@ use std::sync::mpsc::{self, Sender};
 use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
+use byo_kit::formats::{self, Since};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, Sent};
 use byo_kit::props::get;
-use byo_kit::{device, lists, live};
+use byo_kit::{device, language, lists, live};
 
 use crate::disks::{self, Disk};
 use crate::flavor;
@@ -106,6 +107,8 @@ pub(crate) enum Input {
 
 struct App {
     out: SharedOut,
+    /// The language and formats that everything was drawn with
+    language: Since,
     inputs: Sender<Input>,
     step: Step,
     choices: Choices,
@@ -208,6 +211,7 @@ impl App {
         }
         let mut app = Self {
             out,
+            language: Since::now(),
             inputs,
             step,
             choices,
@@ -320,6 +324,10 @@ impl App {
     fn handle(&mut self, input: Input) -> bool {
         match input {
             Input::Commands(commands) => {
+                if formats::is_new(&commands) && self.language.has_changed() {
+                    self.page(draw::window);
+                    self.show();
+                }
                 return commands.into_iter().all(|command| self.command(command));
             }
             Input::Step(name) => self.doing = name,
@@ -430,6 +438,9 @@ impl App {
             ("language", "change") => {
                 let keyboard = std::mem::take(&mut self.choices.keyboard);
                 self.choices.follow(places::language_of(value));
+                // This session speaks it from now on, too, and with it these pages.
+                let code = language::plain(value);
+                self.page(|page| page.message("set", "settings:region", &[val("language", code)]));
                 // A keyboard that someone has chosen is the one that they have.
                 if layouts::current() != "us" {
                     self.choices.keyboard = keyboard;
@@ -642,6 +653,7 @@ fn obstacle() -> Option<String> {
 pub fn run(io: Io, _: Vec<String>) -> i32 {
     let out = SharedOut::new(io.output);
     let (sender, inputs) = mpsc::channel();
+    formats::observe(&out);
     let mut app = App::new(out, sender.clone());
     if let Some(why) = obstacle() {
         app.error = why;
