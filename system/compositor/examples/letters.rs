@@ -65,7 +65,8 @@ fn main() {
     if action == "plain" {
         folders.clear();
     }
-    let tuned = Arc::new(Tuned::new(folders));
+    let installed = byo_compositor::folders_of_installed();
+    let tuned = Arc::new(Tuned::with_installed(folders, &installed));
     let mut cx = HardCx::default();
     cx.tuned = tuned.clone();
     let mut font = Font {

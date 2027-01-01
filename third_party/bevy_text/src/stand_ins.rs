@@ -12,9 +12,13 @@ use skrifa::raw::TableProvider;
 use skrifa::{FontRef, GlyphId, MetadataProvider};
 
 use crate::hard::{Fine, HardGlyph, is_of_pixels, outline};
+use crate::pcf::Pcf;
 
 /// Larger fonts aren't read.
 const MAX_FILE: u64 = 16 << 20;
+/// What fonts begin with that don't have to be there, see `assets/fonts/tuned/TUNED.md`
+const INSTALLED: &str = "installed:";
+const WITHOUT: &str = "without:";
 /// How many fonts the characters are kept of
 const KEPT: usize = 8;
 /// Fonts with one of these have letters that something can stand in for, and where they are in a line is compared with them.
@@ -30,6 +34,9 @@ const RANGES: [RangeInclusive<char>; 7] = [
     '\u{ff00}'..='\u{ffef}',
     '\u{20000}'..='\u{3ffff}',
 ];
+
+/// Signs as wide as an ideograph
+const SIGNS: [RangeInclusive<char>; 2] = ['\u{3000}'..='\u{303f}', '\u{ff00}'..='\u{ffef}'];
 
 /// Parts of the names of fonts, and the language that they are for
 const NAMES: [(&str, &[&str]); 4] = [
@@ -66,7 +73,16 @@ struct StandIn {
     /// The size that its pixels are whole at
     size: f32,
     path: PathBuf,
-    data: OnceLock<Option<Vec<u8>>>,
+    /// Characters that aren't drawn well in it, and come from the next one
+    without: String,
+    font: OnceLock<Option<Font>>,
+}
+
+#[derive(Debug)]
+enum Font {
+    /// Its letters are made of squares, as large as a pixel at one size.
+    Outlines(Vec<u8>),
+    Pictures(Pcf),
 }
 
 /// All fonts that can stand in for others
@@ -89,28 +105,82 @@ pub(crate) struct Found {
     is_bold: bool,
 }
 
+impl Font {
+    fn new(data: Vec<u8>) -> Option<Self> {
+        if Pcf::is_one(&data) {
+            return Pcf::new(data).map(Self::Pictures);
+        }
+        FontRef::new(&data).is_ok().then_some(Self::Outlines(data))
+    }
+
+    fn has(&self, c: char) -> bool {
+        match self {
+            Self::Outlines(data) => outlines_of(data, c).is_some(),
+            // Old fonts for several languages have signs such as ， in only one place, and some are bolder than all else. Ours are better.
+            Self::Pictures(font) => !SIGNS.iter().any(|r| r.contains(&c)) && font.has(c),
+        }
+    }
+
+    /// How many pixels the next letter is away, at the size that it is drawn at
+    fn advance(&self, c: char, size: f32) -> Option<f32> {
+        match self {
+            Self::Outlines(data) => {
+                let (font, id) = outlines_of(data, c)?;
+                let metrics = font.glyph_metrics(Size::new(size), LocationRef::default());
+                Some(metrics.advance_width(id)?.round())
+            }
+            Self::Pictures(font) => font.advance(c),
+        }
+    }
+
+    fn glyph(&self, c: char, size: f32) -> Option<HardGlyph> {
+        match self {
+            Self::Outlines(data) => {
+                let (font, id) = outlines_of(data, c)?;
+                Some(Fine::new(&outline(&font, size, &[], None, id)?, 1).glyph())
+            }
+            Self::Pictures(font) => font.glyph(c),
+        }
+    }
+}
+
+fn outlines_of(data: &[u8], c: char) -> Option<(FontRef<'_>, GlyphId)> {
+    let font = FontRef::new(data).ok()?;
+    let id = font.charmap().map(c).filter(|id| id.to_u32() != 0)?;
+    Some((font, id))
+}
+
 impl StandIn {
-    fn font(&self) -> Option<FontRef<'_>> {
-        let data = self.data.get_or_init(|| {
+    fn font(&self) -> Option<&Font> {
+        let read = || {
             let is_ok = std::fs::metadata(&self.path).is_ok_and(|m| m.is_file() && m.len() <= MAX_FILE);
             let data = std::fs::read(&self.path).ok().filter(|_| is_ok);
-            if data.is_none() {
+            let font = data.and_then(Font::new);
+            if font.is_none() {
                 bevy_log::warn!("{} can't be read", self.path.display());
             }
-            data
-        });
-        FontRef::new(data.as_ref()?).ok()
+            font
+        };
+        self.font.get_or_init(read).as_ref()
     }
 }
 
 impl StandIns {
-    pub(crate) fn add(&mut self, text: &str, folder: &Path) -> Result<(), String> {
+    /// `folder` is where the text is from. Fonts that someone can install are in one of the `installed` folders, or left out.
+    pub(crate) fn add(&mut self, text: &str, folder: &Path, installed: &[PathBuf]) -> Result<(), String> {
         for (i, line) in text.lines().enumerate() {
             let line = line.split('#').next().unwrap_or("").trim();
             if line.is_empty() {
                 continue;
             }
-            let new = parse(line, folder).ok_or(format!("line {}: this isn't a stand-in", i + 1))?;
+            let mut new = parse(line).ok_or(format!("line {}: this isn't a stand-in", i + 1))?;
+            new.path = match new.path.to_str().and_then(|p| p.strip_prefix(INSTALLED)) {
+                Some(path) => match installed.iter().map(|f| f.join(path)).find(|p| p.is_file()) {
+                    Some(path) => path,
+                    None => continue,
+                },
+                None => folder.join(&new.path),
+            };
             // What is said later counts more.
             self.all.insert(0, Arc::new(new));
         }
@@ -184,34 +254,31 @@ impl StandIns {
 }
 
 impl Found {
-    fn font(&self, glyph: u16) -> Option<(&StandIn, &OnceLock<i32>, FontRef<'_>, GlyphId)> {
+    /// The character, what has it, the size that this is drawn at, and how far it has to go down
+    fn font(&self, glyph: u16) -> Option<(char, &Font, f32, &OnceLock<i32>)> {
         let c = *self.chars.get(&glyph)?;
-        self.fonts.iter().find_map(|(one, up)| {
-            let font = one.font()?;
-            let id = font.charmap().map(c).filter(|id| id.to_u32() != 0)?;
-            Some((&**one, up, font, id))
+        self.fonts.iter().find_map(|(one, down)| {
+            let font = one.font().filter(|font| !one.without.contains(c) && font.has(c))?;
+            Some((c, font, one.size, down))
         })
     }
 
     /// How wide it is, if it is `usual` pixels wide in the font. It can need more room there.
     pub(crate) fn advance(&self, glyph: u16, usual: f32) -> Option<f32> {
-        let (one, _, font, id) = self.font(glyph)?;
-        let metrics = font.glyph_metrics(Size::new(one.size), LocationRef::default());
+        let (c, font, size, _) = self.font(glyph)?;
         let more = f32::from(u8::from(self.is_bold));
-        Some((metrics.advance_width(id)?.round() + more).max(usual))
+        Some((font.advance(c, size)? + more).max(usual))
     }
 
     pub(crate) fn glyph(&self, glyph: u16, usual: f32) -> Option<HardGlyph> {
-        let (one, up, font, id) = self.font(glyph)?;
-        let metrics = font.glyph_metrics(Size::new(one.size), LocationRef::default());
-        let own = metrics.advance_width(id)?.round();
-        let fine = |id| Some(Fine::new(&outline(&font, one.size, &[], None, id)?, 1));
-        let down = *up.get_or_init(|| {
-            let all = USUAL.iter().filter_map(|c| font.charmap().map(*c));
-            let middle = all.filter_map(fine).map(|f| f.middle()).next();
+        let (c, font, size, down) = self.font(glyph)?;
+        let own = font.advance(c, size)?;
+        let down = *down.get_or_init(|| {
+            let middle = |g: HardGlyph| g.top as f32 + g.height as f32 / 2.0;
+            let middle = USUAL.iter().find_map(|c| font.glyph(*c, size)).map(middle);
             (self.middle - middle.unwrap_or(self.middle)).round() as i32
         });
-        let mut new = fine(id)?.glyph();
+        let mut new = font.glyph(c, size)?;
         new.left += ((own.max(usual) - own) / 2.0).floor() as i32;
         new.top += down;
         if self.is_bold {
@@ -237,19 +304,21 @@ fn bold(glyph: &HardGlyph) -> HardGlyph {
 }
 
 /// A line such as `ja 11-13 12 pixels/ByoPixelJP-12.otf`: a language, the sizes that it is for, the one that it is drawn at, and the font
-fn parse(line: &str, folder: &Path) -> Option<StandIn> {
+fn parse(line: &str) -> Option<StandIn> {
     let mut parts = line.split_whitespace();
     let language = parts.next()?.to_owned();
     let sizes = parts.next()?;
     let (from, to) = sizes.split_once('-').unwrap_or((sizes, sizes));
     let size: u16 = parts.next()?.parse().ok()?;
-    let path = folder.join(parts.next()?);
+    let path = parts.next()?.into();
+    let without = parts.next().map_or(Some(""), |p| p.strip_prefix(WITHOUT))?;
     parts.next().is_none().then_some(StandIn {
         language,
         sizes: from.parse().ok()?..=to.parse().ok()?,
         size: f32::from(size),
         path,
-        data: OnceLock::new(),
+        without: without.to_owned(),
+        font: OnceLock::new(),
     })
 }
 
@@ -294,11 +363,30 @@ mod tests {
     fn lines() {
         let mut all = StandIns::default();
         let folder = Path::new("/fonts");
-        all.add("# nothing\nja 11-13 12 pixels/a.otf # kana\nko 15 15 b.otf\n", folder).unwrap();
+        all.add("# nothing\nja 11-13 12 pixels/a.otf # kana\nko 15 15 b.otf\n", folder, &[]).unwrap();
         assert_eq!(all.all[1].sizes, 11..=13);
         assert_eq!(all.all[1].path, Path::new("/fonts/pixels/a.otf"));
         assert_eq!(all.all[0].sizes, 15..=15);
-        let error = all.add("ja 11-13 pixels/a.otf", folder).unwrap_err();
+        let error = all.add("ja 11-13 pixels/a.otf", folder, &[]).unwrap_err();
         assert!(error.starts_with("line 1"), "{error}");
+    }
+
+    #[test]
+    fn some_are_only_there_if_they_are_installed() {
+        let folder = std::env::temp_dir().join(format!("byo-stand-ins-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("song")).unwrap();
+        let text = "zh-Hans 14 14 installed:song/a.pcf without:真";
+        let mut all = StandIns::default();
+        let installed = [folder.join("nothing"), folder.clone()];
+        all.add(text, Path::new("/fonts"), &installed).unwrap();
+        assert!(all.all.is_empty() && all.mistakes().is_empty());
+        std::fs::write(folder.join("song/a.pcf"), crate::pcf::tests::one_letter()).unwrap();
+        all.add(text, Path::new("/fonts"), &installed).unwrap();
+        assert_eq!(all.all[0].without, "真");
+        assert!(all.add("ja 12 12 a.otf 真", &folder, &[]).is_err());
+        let font = all.all[0].font().unwrap();
+        assert!(font.has('国') && !font.has('國'));
+        assert_eq!(font.advance('国', 14.0), Some(5.0));
+        std::fs::remove_dir_all(folder).unwrap();
     }
 }

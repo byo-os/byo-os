@@ -14,3 +14,12 @@ zh-Hant  11-14  12  pixels/ByoPixelTC-12.otf
 ko       11-13  12  pixels/ByoPixelKR-12.otf
 ja       11-13  12  pixels/ByoPixelJP-12.otf
 zh-Hans  11-14  12  pixels/ByoPixelSC-12.otf
+
+# Only if it is installed, see Settings > Components:
+zh-Hant  15  15  installed:wenquanyi/wenquanyi_11pt.pcf
+zh-Hans  15  15  installed:wenquanyi/wenquanyi_11pt.pcf
+zh-Hant  13-14  13  installed:wenquanyi/wenquanyi_10pt.pcf
+zh-Hans  13-14  13  installed:wenquanyi/wenquanyi_10pt.pcf
+# In this one, 真 looks like 直.
+zh-Hant  14  14  installed:wenquanyi/wenquanyi_13px.pcf  without:真
+zh-Hans  14  14  installed:wenquanyi/wenquanyi_13px.pcf  without:真

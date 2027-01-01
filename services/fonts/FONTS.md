@@ -132,7 +132,7 @@ The folder is `~/.local/share/fonts`, or `~/Library/Fonts` on a Mac, so that all
 Those that are disabled are in `~/.local/share/byo-os/fonts/disabled` until they are enabled again, so other
 programs don't find them, either.
 
-Fonts of [components](../COMPONENTS.md), such as the one for a theme, are in `~/.local/share/byo/fonts`. They count as ours here, and are removed
+Fonts of [components](../COMPONENTS.md), such as the one for a theme, are in `~/.local/share/byo/fonts`, or in `/usr/share/byo/fonts` if the system comes with them. They count as ours here, and are removed
 where all components are.
 
 Formats are TrueType and OpenType, also with several fonts in one file. Those for websites (WOFF) are refused, as

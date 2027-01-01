@@ -122,6 +122,11 @@ pub struct Letter {
 impl Tuned {
     /// What is in later folders counts more.
     pub fn new(folders: Vec<PathBuf>) -> Self {
+        Self::with_installed(folders, &[])
+    }
+
+    /// `installed` has the folders with fonts that `stand-ins.txt` can name, but that don't have to be there.
+    pub fn with_installed(folders: Vec<PathBuf>, installed: &[PathBuf]) -> Self {
         let mut rules = Vec::new();
         let mut stand_ins = StandIns::default();
         for folder in &folders {
@@ -141,7 +146,7 @@ impl Tuned {
             }
             let path = folder.join(STAND_INS);
             if let Some(text) = read(&path)
-                && let Err(error) = stand_ins.add(&text, folder)
+                && let Err(error) = stand_ins.add(&text, folder, installed)
             {
                 bevy_log::warn!("{}: {error}", path.display());
             }
@@ -401,7 +406,7 @@ pub fn mistakes(folder: &Path) -> Vec<String> {
             "md" => {}
             "txt" if name == STAND_INS => {
                 let mut all = StandIns::default();
-                match text().and_then(|text| all.add(&text, folder)) {
+                match text().and_then(|text| all.add(&text, folder, &[])) {
                     Ok(()) => all.mistakes().into_iter().for_each(&mut add),
                     Err(error) => add(error),
                 }

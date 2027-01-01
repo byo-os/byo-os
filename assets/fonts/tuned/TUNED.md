@@ -85,6 +85,12 @@ The language is that of the font, from its name, such as Noto Sans CJK **JP**, o
 one doesn't have come from the others. Each is in the middle of the room that it has in the font, which only gets wider if it doesn't fit. Bold letters are a pixel
 wider, except where that would close the last one between two strokes. Above 18 pixels, letters are made from outlines as usual.
 
+For Simplified and Traditional Chinese at 13 to 15 pixels, [WenQuanYi Bitmap Song](http://wenq.org) is better, as it is drawn at each of these sizes. Its license
+is the GPL, so it isn't a part of BYO/OS, but a [component](../../../services/COMPONENTS.md): people can install it in Settings > Components, and a distribution can have its
+files in `/usr/share/byo/fonts/wenquanyi`. Lines with `installed:` name such fonts, and only count if the file is there. What is installed is used at once. These are
+fonts of X11 (`.pcf`), which the compositor reads as they are. Signs such as ， and ？ still come from ours, which has them where each language wants them. `without:真`
+at the end of a line has characters that are wrong in a font, which then come from the next one.
+
 `pixels/make.py` makes these fonts from Fusion Pixel, Galmuri, Shinonome and GNU Unifont, and says where to get those.
 
 Everything else, such as Cyrillic, Greek, Hebrew, Arabic, Thai and Devanagari, is made from outlines like Latin letters. That is as good as the fonts

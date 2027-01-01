@@ -25,6 +25,7 @@ to get it: `byo_kit::component`.
 | OpenSSH Server | [`byo-remote-shell`](remote/REMOTE.md#linked-devices) | a package |
 | firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
 | Fonts of themes, such as Roboto for “Paper” and Go for “Cupertino Pinstripe” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
+| WenQuanYi Bitmap Song | the compositor, for small Chinese text [without smooth edges](../assets/fonts/tuned/TUNED.md#chinese-japanese-and-korean) | a download |
 | Xwayland | `byo-wayland` on Linux, for X11 apps | a package |
 | Coding agents | [`byo-agents`](../apps/agents/AGENTS-APP.md) | they have a list of their own, which people can add to |
 
@@ -73,6 +74,9 @@ the `arguments`, writes `progress <done> <all>` in bytes, and puts everything in
 checked. If it is stopped, it removes what is there. `systems = ["linux x86_64"]` in `[download]` says what there are downloads for,
 `there` is the file or folder in `~/.local/share/byo` that says that it is installed, and `files` is all that belongs to it there. Only what
 the project offers itself is downloaded, never builds of others.
+
+**Fonts** can also come with the system, such as with a distribution that has more licenses than we do: those in `/usr/share/byo/fonts` count as well, with the
+same folders as in `~/.local/share/byo/fonts`. They can't be removed here.
 
 If there is a download for this computer, it counts first, and then the first package whose package manager is there, in the order above.
 One that we can start counts more than one whose command has to be typed.

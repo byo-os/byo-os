@@ -46,6 +46,7 @@ const FILES: &[(&str, &str)] = files![
     "syncthing",
     "transmission",
     "udisks",
+    "wenquanyi",
     "whisper",
     "xwayland",
 ];
@@ -71,6 +72,10 @@ const SCRIPTS: &[(&str, &str)] = &[
     (
         "spelling",
         include_str!("../../../../services/components/scripts/spelling.sh"),
+    ),
+    (
+        "wenquanyi",
+        include_str!("../../../../services/components/scripts/wenquanyi.sh"),
     ),
     (
         "lexicon",
@@ -169,8 +174,11 @@ impl Entry {
         !self.there.is_empty() && folder.join(self.there).exists()
     }
 
-    /// One of its programs or libraries, wherever that is from
+    /// One of its programs or libraries, wherever that is from, or the font, if the system comes with it
     pub fn path(&self) -> Option<PathBuf> {
+        if self.kind == "font" && !self.there.is_empty() {
+            return font_of_system(self.there);
+        }
         let brew = self.component.packages.iter();
         let brew = brew.filter(|p| p.manager == Manager::Brew);
         let brew = brew.map(|p| p.name).next();
@@ -182,6 +190,13 @@ impl Entry {
         });
         programs.or_else(|| self.libraries.iter().find_map(|name| library(name)))
     }
+}
+
+/// A font that a system comes with is in `byo` in one of its folders, such as `/usr/share/byo`, as it would be in [`own_folder`].
+fn font_of_system(there: &str) -> Option<PathBuf> {
+    let folders = folders::shared("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
+    let mut paths = folders.into_iter().map(|f| f.join("byo").join(there));
+    paths.find(|p| p.exists())
 }
 
 /// Where a library is, in the folders that systems and Homebrew have for them

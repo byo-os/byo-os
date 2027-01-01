@@ -37,6 +37,8 @@ To see only an outline while you move or resize a window, choose “Show outline
 
 To change what happens when you scroll past the end of something, choose Bounce, Stretch, Glow or None next to “Overscroll”.
 
+For clearer small Chinese text when text isn’t smooth, such as on e-ink screens, open [Components](byo-settings:components/wenquanyi) in Settings, and install WenQuanYi Bitmap Song.
+
 If you don’t like a change, choose Undo in the Edit menu of Settings, or press ⌘Z.
 
 ## Wallpaper

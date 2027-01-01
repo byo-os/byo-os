@@ -25,6 +25,8 @@ const MAX_FILES: usize = 20_000;
 
 /// Fonts for the web aren't among them, as nothing else can use these.
 const ENDINGS: [&str; 4] = ["ttf", "otf", "ttc", "otc"];
+/// Those of components can also be made of pictures. Nobody can choose these, but the compositor uses them, and has to hear of new ones.
+const PICTURES: &str = "pcf";
 
 /// It only has what other fonts of ours don't.
 const SYMBOLS: &str = "BYO Symbols";
@@ -83,6 +85,12 @@ impl Folders {
         let mut others = ours.map(|f| (f, Owner::Byo)).to_vec();
         // Those of components, such as the one that a theme was made for
         others.push((data.join("byo/fonts"), Owner::Byo));
+        let of_system = paths("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
+        others.extend(
+            of_system
+                .into_iter()
+                .map(|d| (d.join("byo/fonts"), Owner::Byo)),
+        );
         others.push((home().join(".fonts"), Owner::User));
         let system = match is_mac {
             true => vec!["/Library/Fonts".into(), "/System/Library/Fonts".into()],
@@ -213,7 +221,9 @@ fn walk(
                 if depth < MAX_DEPTH && seen.insert(real) {
                     folders.push((path, depth + 1));
                 }
-            } else if is_font(&path) && seen.insert(real.clone()) {
+            } else if (is_font(&path) || from == Owner::Byo && has_pictures(&path))
+                && seen.insert(real.clone())
+            {
                 found.push(Found {
                     path,
                     real,
@@ -228,6 +238,10 @@ fn walk(
 fn is_font(path: &Path) -> bool {
     let ending = path.extension().and_then(OsStr::to_str);
     ending.is_some_and(|e| ENDINGS.iter().any(|known| known.eq_ignore_ascii_case(e)))
+}
+
+fn has_pictures(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e == PICTURES)
 }
 
 /// How far a font is from what one expects a family to look like
@@ -300,6 +314,9 @@ impl Scanner {
             let added = info.created().unwrap_or(changed).max(changed);
             let added = added.duration_since(UNIX_EPOCH);
             let added = added.map_or(0, |t| t.as_secs());
+            if has_pictures(&file.path) {
+                continue;
+            }
             for (index, style) in self.read(file, &info).iter() {
                 // Those of a Mac that aren't for people start with a dot.
                 if style.family.starts_with('.') || style.family == SYMBOLS {

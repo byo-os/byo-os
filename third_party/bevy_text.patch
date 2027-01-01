@@ -985,11 +985,12 @@
 +}
 --- a/src/lib.rs
 +++ b/src/lib.rs
-@@ -40,6 +40,10 @@
+@@ -40,6 +40,11 @@
  mod font_atlas_set;
  mod font_loader;
  mod glyph;
 +pub mod hard;
++mod pcf;
 +mod stand_ins;
 +pub mod subpixels;
 +pub mod tuned;
@@ -1008,6 +1009,260 @@
 +    /// BYO/OS: for text without smooth edges
 +    pub crate::hard::HardCx,
 +);
+--- a/src/pcf.rs
++++ b/src/pcf.rs
+@@ -0,0 +1,251 @@
++//! BYO/OS: fonts of X11, which are only pictures of letters in one size (Portable Compiled Format). Some of the best ones for Chinese
++//! are in these files. See <https://fontforge.org/docs/techref/pcf-format.html>.
++//!
++//! Files of others can have anything in them, so nothing here counts on what they say.
++
++use crate::hard::HardGlyph;
++
++const METRICS: u32 = 1 << 2;
++const BITMAPS: u32 = 1 << 3;
++const ENCODINGS: u32 = 1 << 5;
++/// Tables and glyphs of more than these are broken.
++const MOST_TABLES: usize = 64;
++const MOST_PIXELS: i32 = 256;
++/// What stands for a character that isn't there
++const NOTHING: u16 = 0xffff;
++
++/// Numbers in a table, whose bytes are in an order that it says itself
++#[derive(Clone, Copy, Debug)]
++struct Table {
++    start: usize,
++    format: u32,
++}
++
++impl Table {
++    /// Bytes of numbers, and bits of pictures: the first is the highest one.
++    fn is_big(self) -> bool {
++        self.format & 4 != 0
++    }
++
++    fn has_high_bits_first(self) -> bool {
++        self.format & 8 != 0
++    }
++
++    /// Each metric has five bytes instead of twelve.
++    fn is_small(self) -> bool {
++        self.format & 0x100 != 0
++    }
++
++    fn u16(self, data: &[u8], at: usize) -> Option<u16> {
++        let at = self.start.checked_add(at)?;
++        let bytes = data.get(at..at.checked_add(2)?)?.try_into().ok()?;
++        Some(if self.is_big() { u16::from_be_bytes(bytes) } else { u16::from_le_bytes(bytes) })
++    }
++
++    fn u32(self, data: &[u8], at: usize) -> Option<usize> {
++        let at = self.start.checked_add(at)?;
++        let bytes = data.get(at..at.checked_add(4)?)?.try_into().ok()?;
++        let number = if self.is_big() { u32::from_be_bytes(bytes) } else { u32::from_le_bytes(bytes) };
++        usize::try_from(number).ok()
++    }
++}
++
++/// Where a letter is, from the point on the baseline that it begins at
++#[derive(Clone, Copy, Debug, PartialEq)]
++struct Metrics {
++    left: i32,
++    right: i32,
++    advance: i32,
++    up: i32,
++    down: i32,
++}
++
++#[derive(Debug)]
++pub(crate) struct Pcf {
++    data: Vec<u8>,
++    metrics: Table,
++    bitmaps: Table,
++    encodings: Table,
++}
++
++impl Pcf {
++    pub(crate) fn is_one(data: &[u8]) -> bool {
++        data.starts_with(b"\x01fcp")
++    }
++
++    pub(crate) fn new(data: Vec<u8>) -> Option<Self> {
++        if !Self::is_one(&data) {
++            return None;
++        }
++        // The list of tables always begins with the lowest byte.
++        let list = Table { start: 4, format: 0 };
++        let count = list.u32(&data, 0)?.min(MOST_TABLES);
++        let table = |kind: u32| {
++            let at = (0..count).map(|i| 4 + 16 * i);
++            let at = at.into_iter().find(|at| list.u32(&data, *at) == Some(kind as usize))?;
++            let start = list.u32(&data, at + 12)?;
++            let format = Table { start, format: 0 }.u32(&data, 0)?;
++            Some(Table {
++                start,
++                format: u32::try_from(format).ok()?,
++            })
++        };
++        let (metrics, bitmaps, encodings) = (table(METRICS)?, table(BITMAPS)?, table(ENCODINGS)?);
++        Some(Self {
++            data,
++            metrics,
++            bitmaps,
++            encodings,
++        })
++    }
++
++    /// The number of the glyph for a character. All are from the first 65536.
++    fn find(&self, c: char) -> Option<usize> {
++        let code = u16::try_from(u32::from(c)).ok()?;
++        let (row, column) = (usize::from(code >> 8), usize::from(code & 0xff));
++        let edge = |i: usize| self.encodings.u16(&self.data, 4 + 2 * i).map(usize::from);
++        let (first, last, top, bottom) = (edge(0)?, edge(1)?, edge(2)?, edge(3)?);
++        if !(first..=last).contains(&column) || !(top..=bottom).contains(&row) {
++            return None;
++        }
++        let at = (row - top) * (last - first + 1) + column - first;
++        let glyph = self.encodings.u16(&self.data, 14 + 2 * at)?;
++        (glyph != NOTHING).then_some(usize::from(glyph))
++    }
++
++    fn metrics(&self, glyph: usize) -> Option<Metrics> {
++        let table = self.metrics;
++        let all = if table.is_small() {
++            (glyph < usize::from(table.u16(&self.data, 4)?)).then_some(())?;
++            let at = table.start.checked_add(6 + 5 * glyph)?;
++            let bytes = self.data.get(at..at.checked_add(5)?)?;
++            [0, 1, 2, 3, 4].map(|i| i32::from(bytes[i]) - 0x80)
++        } else {
++            (glyph < table.u32(&self.data, 4)?).then_some(())?;
++            let mut all = [0; 5];
++            for (i, one) in all.iter_mut().enumerate() {
++                *one = i32::from(table.u16(&self.data, 8 + 12 * glyph + 2 * i)?.cast_signed());
++            }
++            all
++        };
++        let [left, right, advance, up, down] = all;
++        let is_fine = |from: i32, to: i32| (0..=MOST_PIXELS).contains(&(to - from));
++        (is_fine(left, right) && is_fine(-up, down) && is_fine(0, advance)).then_some(Metrics {
++            left,
++            right,
++            advance,
++            up,
++            down,
++        })
++    }
++
++    pub(crate) fn has(&self, c: char) -> bool {
++        self.find(c).is_some()
++    }
++
++    /// How many pixels the next letter is away
++    pub(crate) fn advance(&self, c: char) -> Option<f32> {
++        Some(self.metrics(self.find(c)?)?.advance as f32)
++    }
++
++    pub(crate) fn glyph(&self, c: char) -> Option<HardGlyph> {
++        let glyph = self.find(c)?;
++        let metrics = self.metrics(glyph)?;
++        let (width, height) = ((metrics.right - metrics.left) as usize, (metrics.up + metrics.down) as usize);
++        let table = self.bitmaps;
++        let count = table.u32(&self.data, 4)?;
++        (glyph < count).then_some(())?;
++        let offset = table.u32(&self.data, 8 + 4 * glyph)?;
++        // Behind the offsets are four sizes of all pictures, and then those.
++        let start = count.checked_mul(4)?.checked_add(24)?.checked_add(offset)?;
++        let start = table.start.checked_add(start)?;
++        let padding = 1 << (table.format & 3);
++        let stride = width.div_ceil(8).next_multiple_of(padding);
++        let picture = self.data.get(start..start.checked_add(stride * height)?)?;
++        // Bytes are turned around in units of this many, if their order isn't that of the bits.
++        let unit = 1 << (table.format >> 4 & 3);
++        let turn = if table.is_big() == table.has_high_bits_first() { 0 } else { unit - 1 };
++        let pixel = |x: usize, y: usize| {
++            let byte = picture.get(y * stride + (x / 8 ^ turn)).copied().unwrap_or(0);
++            let bit = if table.has_high_bits_first() { 7 - x % 8 } else { x % 8 };
++            byte >> bit & 1 == 1
++        };
++        Some(HardGlyph {
++            left: metrics.left,
++            top: -metrics.up,
++            width: width as u32,
++            height: height as u32,
++            pixels: (0..width * height).map(|i| pixel(i % width, i / width)).collect(),
++        })
++    }
++}
++
++#[cfg(test)]
++pub(crate) mod tests {
++    use super::*;
++
++    /// A font with one letter, 国, of 3 × 2 pixels
++    pub(crate) fn one_letter() -> Vec<u8> {
++        let mut tables: Vec<(u32, Vec<u8>)> = Vec::new();
++        let words = |all: &[u32]| all.iter().flat_map(|w| w.to_le_bytes()).collect::<Vec<u8>>();
++        // Small metrics: one pixel to the right, 5 wide, 1 above the baseline and 1 below
++        let mut metrics = words(&[0x100]);
++        metrics.extend([1, 0, 0x81, 0x84, 0x85, 0x81, 0x81]);
++        tables.push((METRICS, metrics));
++        // Four bytes for each row, the first bit is the highest one
++        let mut bitmaps = words(&[2 | 8 | 4, 0, 0]);
++        bitmaps[4..8].copy_from_slice(&1_u32.to_be_bytes());
++        bitmaps.extend([0; 16]);
++        bitmaps.extend([0b1010_0000, 0, 0, 0, 0b0110_0000, 0, 0, 0]);
++        tables.push((BITMAPS, bitmaps));
++        let mut encodings = words(&[0]);
++        for number in [0xfd_u16, 0xfd, 0x56, 0x56, 0, 0] {
++            encodings.extend(number.to_le_bytes());
++        }
++        tables.push((ENCODINGS, encodings));
++        let mut font = b"\x01fcp".to_vec();
++        font.extend(words(&[tables.len() as u32]));
++        let mut start = 8 + 16 * tables.len() as u32;
++        for (kind, table) in &tables {
++            font.extend(words(&[*kind, 0, table.len() as u32, start]));
++            start += table.len() as u32;
++        }
++        font.extend(tables.into_iter().flat_map(|(_, table)| table));
++        font
++    }
++
++    #[test]
++    fn a_letter() {
++        let font = Pcf::new(one_letter()).unwrap();
++        assert_eq!(font.advance('国'), Some(5.0));
++        let on = |text: &str| text.bytes().map(|b| b == b'@').collect::<Vec<_>>();
++        let right = HardGlyph {
++            left: 1,
++            top: -1,
++            width: 3,
++            height: 2,
++            pixels: on("@.@.@@"),
++        };
++        assert_eq!(font.glyph('国'), Some(right));
++        assert!(!font.has('國') && !font.has('a') && !font.has('𠀀'));
++    }
++
++    #[test]
++    fn broken_ones_are_harmless() {
++        let whole = one_letter();
++        for length in 0..whole.len() {
++            if let Some(font) = Pcf::new(whole[..length].to_vec()) {
++                let _ = (font.glyph('国'), font.advance('国'));
++            }
++        }
++        for at in 0..whole.len() {
++            for byte in [0, 1, 0x7f, 0x80, 0xff] {
++                let mut data = whole.clone();
++                data[at] = byte;
++                if let Some(font) = Pcf::new(data) {
++                    let _ = (font.glyph('国'), font.advance('国'));
++                }
++            }
++        }
++    }
++}
 --- a/src/pipeline.rs
 +++ b/src/pipeline.rs
 @@ -11,17 +11,16 @@
@@ -1321,7 +1576,7 @@
              cursor: None,
 --- a/src/stand_ins.rs
 +++ b/src/stand_ins.rs
-@@ -0,0 +1,304 @@
+@@ -0,0 +1,392 @@
 +//! BYO/OS: letters of Chinese, Japanese and Korean that someone has drawn for small sizes. They have so many strokes that nothing
 +//! readable can be made from their outlines there. So for letters of whole pixels, those of fonts that are made of pixels stand in
 +//! for them, whatever the font is. `stand-ins.txt` says which, see `assets/fonts/tuned/TUNED.md`.
@@ -1336,9 +1591,13 @@
 +use skrifa::{FontRef, GlyphId, MetadataProvider};
 +
 +use crate::hard::{Fine, HardGlyph, is_of_pixels, outline};
++use crate::pcf::Pcf;
 +
 +/// Larger fonts aren't read.
 +const MAX_FILE: u64 = 16 << 20;
++/// What fonts begin with that don't have to be there, see `assets/fonts/tuned/TUNED.md`
++const INSTALLED: &str = "installed:";
++const WITHOUT: &str = "without:";
 +/// How many fonts the characters are kept of
 +const KEPT: usize = 8;
 +/// Fonts with one of these have letters that something can stand in for, and where they are in a line is compared with them.
@@ -1354,6 +1613,9 @@
 +    '\u{ff00}'..='\u{ffef}',
 +    '\u{20000}'..='\u{3ffff}',
 +];
++
++/// Signs as wide as an ideograph
++const SIGNS: [RangeInclusive<char>; 2] = ['\u{3000}'..='\u{303f}', '\u{ff00}'..='\u{ffef}'];
 +
 +/// Parts of the names of fonts, and the language that they are for
 +const NAMES: [(&str, &[&str]); 4] = [
@@ -1390,7 +1652,16 @@
 +    /// The size that its pixels are whole at
 +    size: f32,
 +    path: PathBuf,
-+    data: OnceLock<Option<Vec<u8>>>,
++    /// Characters that aren't drawn well in it, and come from the next one
++    without: String,
++    font: OnceLock<Option<Font>>,
++}
++
++#[derive(Debug)]
++enum Font {
++    /// Its letters are made of squares, as large as a pixel at one size.
++    Outlines(Vec<u8>),
++    Pictures(Pcf),
 +}
 +
 +/// All fonts that can stand in for others
@@ -1413,28 +1684,82 @@
 +    is_bold: bool,
 +}
 +
++impl Font {
++    fn new(data: Vec<u8>) -> Option<Self> {
++        if Pcf::is_one(&data) {
++            return Pcf::new(data).map(Self::Pictures);
++        }
++        FontRef::new(&data).is_ok().then_some(Self::Outlines(data))
++    }
++
++    fn has(&self, c: char) -> bool {
++        match self {
++            Self::Outlines(data) => outlines_of(data, c).is_some(),
++            // Old fonts for several languages have signs such as ， in only one place, and some are bolder than all else. Ours are better.
++            Self::Pictures(font) => !SIGNS.iter().any(|r| r.contains(&c)) && font.has(c),
++        }
++    }
++
++    /// How many pixels the next letter is away, at the size that it is drawn at
++    fn advance(&self, c: char, size: f32) -> Option<f32> {
++        match self {
++            Self::Outlines(data) => {
++                let (font, id) = outlines_of(data, c)?;
++                let metrics = font.glyph_metrics(Size::new(size), LocationRef::default());
++                Some(metrics.advance_width(id)?.round())
++            }
++            Self::Pictures(font) => font.advance(c),
++        }
++    }
++
++    fn glyph(&self, c: char, size: f32) -> Option<HardGlyph> {
++        match self {
++            Self::Outlines(data) => {
++                let (font, id) = outlines_of(data, c)?;
++                Some(Fine::new(&outline(&font, size, &[], None, id)?, 1).glyph())
++            }
++            Self::Pictures(font) => font.glyph(c),
++        }
++    }
++}
++
++fn outlines_of(data: &[u8], c: char) -> Option<(FontRef<'_>, GlyphId)> {
++    let font = FontRef::new(data).ok()?;
++    let id = font.charmap().map(c).filter(|id| id.to_u32() != 0)?;
++    Some((font, id))
++}
++
 +impl StandIn {
-+    fn font(&self) -> Option<FontRef<'_>> {
-+        let data = self.data.get_or_init(|| {
++    fn font(&self) -> Option<&Font> {
++        let read = || {
 +            let is_ok = std::fs::metadata(&self.path).is_ok_and(|m| m.is_file() && m.len() <= MAX_FILE);
 +            let data = std::fs::read(&self.path).ok().filter(|_| is_ok);
-+            if data.is_none() {
++            let font = data.and_then(Font::new);
++            if font.is_none() {
 +                bevy_log::warn!("{} can't be read", self.path.display());
 +            }
-+            data
-+        });
-+        FontRef::new(data.as_ref()?).ok()
++            font
++        };
++        self.font.get_or_init(read).as_ref()
 +    }
 +}
 +
 +impl StandIns {
-+    pub(crate) fn add(&mut self, text: &str, folder: &Path) -> Result<(), String> {
++    /// `folder` is where the text is from. Fonts that someone can install are in one of the `installed` folders, or left out.
++    pub(crate) fn add(&mut self, text: &str, folder: &Path, installed: &[PathBuf]) -> Result<(), String> {
 +        for (i, line) in text.lines().enumerate() {
 +            let line = line.split('#').next().unwrap_or("").trim();
 +            if line.is_empty() {
 +                continue;
 +            }
-+            let new = parse(line, folder).ok_or(format!("line {}: this isn't a stand-in", i + 1))?;
++            let mut new = parse(line).ok_or(format!("line {}: this isn't a stand-in", i + 1))?;
++            new.path = match new.path.to_str().and_then(|p| p.strip_prefix(INSTALLED)) {
++                Some(path) => match installed.iter().map(|f| f.join(path)).find(|p| p.is_file()) {
++                    Some(path) => path,
++                    None => continue,
++                },
++                None => folder.join(&new.path),
++            };
 +            // What is said later counts more.
 +            self.all.insert(0, Arc::new(new));
 +        }
@@ -1508,34 +1833,31 @@
 +}
 +
 +impl Found {
-+    fn font(&self, glyph: u16) -> Option<(&StandIn, &OnceLock<i32>, FontRef<'_>, GlyphId)> {
++    /// The character, what has it, the size that this is drawn at, and how far it has to go down
++    fn font(&self, glyph: u16) -> Option<(char, &Font, f32, &OnceLock<i32>)> {
 +        let c = *self.chars.get(&glyph)?;
-+        self.fonts.iter().find_map(|(one, up)| {
-+            let font = one.font()?;
-+            let id = font.charmap().map(c).filter(|id| id.to_u32() != 0)?;
-+            Some((&**one, up, font, id))
++        self.fonts.iter().find_map(|(one, down)| {
++            let font = one.font().filter(|font| !one.without.contains(c) && font.has(c))?;
++            Some((c, font, one.size, down))
 +        })
 +    }
 +
 +    /// How wide it is, if it is `usual` pixels wide in the font. It can need more room there.
 +    pub(crate) fn advance(&self, glyph: u16, usual: f32) -> Option<f32> {
-+        let (one, _, font, id) = self.font(glyph)?;
-+        let metrics = font.glyph_metrics(Size::new(one.size), LocationRef::default());
++        let (c, font, size, _) = self.font(glyph)?;
 +        let more = f32::from(u8::from(self.is_bold));
-+        Some((metrics.advance_width(id)?.round() + more).max(usual))
++        Some((font.advance(c, size)? + more).max(usual))
 +    }
 +
 +    pub(crate) fn glyph(&self, glyph: u16, usual: f32) -> Option<HardGlyph> {
-+        let (one, up, font, id) = self.font(glyph)?;
-+        let metrics = font.glyph_metrics(Size::new(one.size), LocationRef::default());
-+        let own = metrics.advance_width(id)?.round();
-+        let fine = |id| Some(Fine::new(&outline(&font, one.size, &[], None, id)?, 1));
-+        let down = *up.get_or_init(|| {
-+            let all = USUAL.iter().filter_map(|c| font.charmap().map(*c));
-+            let middle = all.filter_map(fine).map(|f| f.middle()).next();
++        let (c, font, size, down) = self.font(glyph)?;
++        let own = font.advance(c, size)?;
++        let down = *down.get_or_init(|| {
++            let middle = |g: HardGlyph| g.top as f32 + g.height as f32 / 2.0;
++            let middle = USUAL.iter().find_map(|c| font.glyph(*c, size)).map(middle);
 +            (self.middle - middle.unwrap_or(self.middle)).round() as i32
 +        });
-+        let mut new = fine(id)?.glyph();
++        let mut new = font.glyph(c, size)?;
 +        new.left += ((own.max(usual) - own) / 2.0).floor() as i32;
 +        new.top += down;
 +        if self.is_bold {
@@ -1561,19 +1883,21 @@
 +}
 +
 +/// A line such as `ja 11-13 12 pixels/ByoPixelJP-12.otf`: a language, the sizes that it is for, the one that it is drawn at, and the font
-+fn parse(line: &str, folder: &Path) -> Option<StandIn> {
++fn parse(line: &str) -> Option<StandIn> {
 +    let mut parts = line.split_whitespace();
 +    let language = parts.next()?.to_owned();
 +    let sizes = parts.next()?;
 +    let (from, to) = sizes.split_once('-').unwrap_or((sizes, sizes));
 +    let size: u16 = parts.next()?.parse().ok()?;
-+    let path = folder.join(parts.next()?);
++    let path = parts.next()?.into();
++    let without = parts.next().map_or(Some(""), |p| p.strip_prefix(WITHOUT))?;
 +    parts.next().is_none().then_some(StandIn {
 +        language,
 +        sizes: from.parse().ok()?..=to.parse().ok()?,
 +        size: f32::from(size),
 +        path,
-+        data: OnceLock::new(),
++        without: without.to_owned(),
++        font: OnceLock::new(),
 +    })
 +}
 +
@@ -1618,12 +1942,31 @@
 +    fn lines() {
 +        let mut all = StandIns::default();
 +        let folder = Path::new("/fonts");
-+        all.add("# nothing\nja 11-13 12 pixels/a.otf # kana\nko 15 15 b.otf\n", folder).unwrap();
++        all.add("# nothing\nja 11-13 12 pixels/a.otf # kana\nko 15 15 b.otf\n", folder, &[]).unwrap();
 +        assert_eq!(all.all[1].sizes, 11..=13);
 +        assert_eq!(all.all[1].path, Path::new("/fonts/pixels/a.otf"));
 +        assert_eq!(all.all[0].sizes, 15..=15);
-+        let error = all.add("ja 11-13 pixels/a.otf", folder).unwrap_err();
++        let error = all.add("ja 11-13 pixels/a.otf", folder, &[]).unwrap_err();
 +        assert!(error.starts_with("line 1"), "{error}");
++    }
++
++    #[test]
++    fn some_are_only_there_if_they_are_installed() {
++        let folder = std::env::temp_dir().join(format!("byo-stand-ins-{}", std::process::id()));
++        std::fs::create_dir_all(folder.join("song")).unwrap();
++        let text = "zh-Hans 14 14 installed:song/a.pcf without:真";
++        let mut all = StandIns::default();
++        let installed = [folder.join("nothing"), folder.clone()];
++        all.add(text, Path::new("/fonts"), &installed).unwrap();
++        assert!(all.all.is_empty() && all.mistakes().is_empty());
++        std::fs::write(folder.join("song/a.pcf"), crate::pcf::tests::one_letter()).unwrap();
++        all.add(text, Path::new("/fonts"), &installed).unwrap();
++        assert_eq!(all.all[0].without, "真");
++        assert!(all.add("ja 12 12 a.otf 真", &folder, &[]).is_err());
++        let font = all.all[0].font().unwrap();
++        assert!(font.has('国') && !font.has('國'));
++        assert_eq!(font.advance('国', 14.0), Some(5.0));
++        std::fs::remove_dir_all(folder).unwrap();
 +    }
 +}
 --- a/src/subpixels.rs
@@ -1787,7 +2130,7 @@
      }
 --- a/src/tuned.rs
 +++ b/src/tuned.rs
-@@ -0,0 +1,663 @@
+@@ -0,0 +1,668 @@
 +//! BYO/OS: letters that someone has drawn by hand, for where those of [`crate::hard`] aren't good enough, and how wide strokes
 +//! are. There is a file for each font and size, such as `Inter-400-13.yaff`, with only the letters that are different, and
 +//! `strokes.txt` for all fonts. See `assets/fonts/tuned/TUNED.md`.
@@ -1912,6 +2255,11 @@
 +impl Tuned {
 +    /// What is in later folders counts more.
 +    pub fn new(folders: Vec<PathBuf>) -> Self {
++        Self::with_installed(folders, &[])
++    }
++
++    /// `installed` has the folders with fonts that `stand-ins.txt` can name, but that don't have to be there.
++    pub fn with_installed(folders: Vec<PathBuf>, installed: &[PathBuf]) -> Self {
 +        let mut rules = Vec::new();
 +        let mut stand_ins = StandIns::default();
 +        for folder in &folders {
@@ -1931,7 +2279,7 @@
 +            }
 +            let path = folder.join(STAND_INS);
 +            if let Some(text) = read(&path)
-+                && let Err(error) = stand_ins.add(&text, folder)
++                && let Err(error) = stand_ins.add(&text, folder, installed)
 +            {
 +                bevy_log::warn!("{}: {error}", path.display());
 +            }
@@ -2191,7 +2539,7 @@
 +            "md" => {}
 +            "txt" if name == STAND_INS => {
 +                let mut all = StandIns::default();
-+                match text().and_then(|text| all.add(&text, folder)) {
++                match text().and_then(|text| all.add(&text, folder, &[])) {
 +                    Ok(()) => all.mistakes().into_iter().for_each(&mut add),
 +                    Err(error) => add(error),
 +                }
