@@ -161,9 +161,18 @@ was allowed counts for that provider from then on, also while it doesn't run, un
 ## Icons of apps
 
 With an `[[icon]]`, a provider also draws the icon of an app, with `size=icon`. It is 128 × 128, scaled to any size, and its `class` is the
-background of the tile, which has the shape that people have chosen. This is how the calendar has the day on it, and the clock its hands.
+background of the tile, which has the shape that people have chosen. This is how the clock has its hands.
 
 With the class `p-0`, an `entry` reaches the edges, and is cut off at the round corners. Pictures that fill a widget or an icon need that.
+
+If our icons have a picture for it already, an `entry` only says its `name`, and [`byo-icons`](../icons/ICONS.md#icons-that-look-like-those-of-apps) draws it
+like the icon of any other app, in the theme and on the tile that people have chosen:
+
+```
++entry e at=1798761600 name="sf:cloud.rain.fill fd:weather-showers" background="#3f5873" { … }
+```
+
+What is inside is for when there is no such picture. In Rust, that is `Timeline::icon` instead of `at`. Calendar and Weather do so.
 
 `byo-widgets` has a `live-icon` for each, and [`byo-icons`](../icons/ICONS.md) shows it wherever someone has
 `+icon name="app:byo-agenda"`: in the dock, the launcher, the switcher, lists and dialogs. Nobody else has to know. The timeline goes on if

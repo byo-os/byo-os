@@ -175,6 +175,10 @@ impl Apps {
         self.tiles.follow(look, is_patch)
     }
 
+    pub fn tiles(&self) -> Tiles {
+        self.tiles
+    }
+
     /// All of them look different now.
     pub fn load_again(&mut self) {
         let all = self.all.iter();

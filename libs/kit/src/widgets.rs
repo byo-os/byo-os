@@ -197,7 +197,7 @@ pub type Answers = Vec<Vec<Prop>>;
 /// What a widget shows now and later, without the provider having to run
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Timeline {
-    entries: Vec<(i64, String, Vec<u8>)>,
+    entries: Vec<(i64, Vec<Prop>, Vec<u8>)>,
     reload: Option<i64>,
 }
 
@@ -210,8 +210,30 @@ impl Timeline {
     pub fn at(mut self, time: i64, class: &str, f: impl FnOnce(&mut Page)) -> Self {
         let mut page = Page::new(());
         f(&mut page);
-        self.entries.push((time, class.to_owned(), page.commands));
+        let props = vec![val("at", time.to_string()), val("class", class)];
+        self.entries.push((time, props, page.commands));
         self
+    }
+
+    /// For the icon of an app: show one that there is already from then on, such as `sf:cloud.fill`. It looks like that of any
+    /// other app, in the theme and the shape that people have chosen, with `background` behind it if they are on tiles. What `f`
+    /// draws is only there if nobody has an icon by these names.
+    pub fn icon(
+        self,
+        time: i64,
+        names: &str,
+        background: &str,
+        class: &str,
+        f: impl FnOnce(&mut Page),
+    ) -> Self {
+        let mut all = self.at(time, class, f);
+        if let Some((_, props, _)) = all.entries.last_mut() {
+            props.push(val("name", names));
+            if !background.is_empty() {
+                props.push(val("background", background));
+            }
+        }
+        all
     }
 
     /// Ask again then, in seconds since 1970. If nothing is said, that is up to the daemon.
@@ -229,10 +251,9 @@ impl Timeline {
 
     pub fn entries(&self) -> String {
         let mut all = Vec::new();
-        for (i, (time, class, commands)) in self.entries.iter().enumerate() {
+        for (i, (_, props, commands)) in self.entries.iter().enumerate() {
             let mut page = Page::new(());
-            let time = [val("at", time.to_string()), val("class", &**class)];
-            page.put_with("entry", &format!("e{i}"), &time, |page| {
+            page.put_with("entry", &format!("e{i}"), props, |page| {
                 page.commands.extend(commands);
             });
             all.extend(page.commands);

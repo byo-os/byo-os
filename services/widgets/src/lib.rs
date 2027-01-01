@@ -569,12 +569,16 @@ impl Widgets {
                 }
             }
         }
-        let gone: Vec<String> = self.icons.difference(&wanted).cloned().collect();
-        for app in gone {
+        let known = self.known.keys().filter_map(|key| match key {
+            Key::Icon(app) if !wanted.contains(app) => Some(app.clone()),
+            _ => None,
+        });
+        for app in known.collect::<Vec<_>>() {
             self.known.remove(&Key::Icon(app.clone()));
-            self.icons.remove(&app);
-            self.out
-                .page(|page| page.remove(LIVE_ICON, &format!("live-{app}")));
+            if self.icons.remove(&app) {
+                self.out
+                    .page(|page| page.remove(LIVE_ICON, &format!("live-{app}")));
+            }
         }
         for app in wanted {
             let key = Key::Icon(app);
@@ -585,7 +589,7 @@ impl Widgets {
         }
     }
 
-    /// Say that there is an icon, once there is something to see.
+    /// Say that there is an icon while there is something to see. Otherwise, the app has the one that it always has.
     fn show_icon(&mut self, key: &Key) {
         let Key::Icon(app) = key else {
             return;
@@ -598,6 +602,9 @@ impl Widgets {
             let props = [val("for", &**app)];
             self.out
                 .page(|page| page.put(LIVE_ICON, &format!("live-{app}"), &props));
+        } else if !has_some && self.icons.remove(app) {
+            self.out
+                .page(|page| page.remove(LIVE_ICON, &format!("live-{app}")));
         }
     }
 
@@ -1083,7 +1090,29 @@ impl Widgets {
         );
         let mut frame = board::view(format!("{name}-f"), class, inside);
         frame.props.extend(cut(&entry.class));
-        vec![frame]
+        // It can't be that of an app, which could be this one.
+        let names = entry.name.split_whitespace();
+        let names: Vec<_> = names.filter(|n| !n.starts_with("app:")).collect();
+        if names.is_empty() {
+            return vec![frame];
+        }
+        let mut props = vec![
+            val("name", names.join(" ")),
+            val("size", size.round().to_string()),
+            flag("tile"),
+        ];
+        if !root.shape.is_empty() {
+            props.push(val("app-icon-shape", &*root.shape));
+        }
+        if !entry.background.is_empty() {
+            props.push(val("background", &*entry.background));
+        }
+        vec![ui::Element {
+            kind: "icon",
+            id: format!("{name}-p"),
+            props,
+            children: vec![frame],
+        }]
     }
 
     /// The background of an icon, whose corners are as large as it is

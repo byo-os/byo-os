@@ -37,6 +37,10 @@ pub struct Entry {
     pub class: String,
     /// What the frame opens if it is pressed
     pub open: String,
+    /// An icon that there is already, for the icon of an app. What is in `nodes` is only shown without it.
+    pub name: String,
+    /// What is behind that if apps are on tiles
+    pub background: String,
     pub nodes: Vec<Node>,
 }
 
@@ -65,6 +69,9 @@ pub struct Element {
     pub props: Vec<Prop>,
     pub children: Vec<Element>,
 }
+
+/// What an `entry` can have
+const ENTRY: [&str; 5] = ["at", "class", "open", "name", "background"];
 
 /// The types that there are, and the props that each of them can have
 const TYPES: [(&str, &[&str]); 14] = [
@@ -172,7 +179,7 @@ impl Reader {
                     // The same place has the same ID in the next entry, so that it can move there.
                     let id = local_id(&id)
                         .map_or_else(|| format!("{path}-{}", all.len()), str::to_owned);
-                    let allowed: &[&str] = known.map_or(&["at", "class", "open"], |k| k.1);
+                    let allowed: &[&str] = known.map_or(&ENTRY, |k| k.1);
                     let props = props.into_iter().filter(|p| allowed.contains(&p.key()));
                     all.push(Node {
                         kind: kind.to_string(),
@@ -223,7 +230,7 @@ pub fn check(text: &str) -> Result<(), String> {
         let known = TYPES.iter().find(|(name, _)| *name == &*kind);
         let known = match known {
             Some((_, props)) => props,
-            None if kind == "entry" => &["at", "class", "open"][..],
+            None if kind == "entry" => &ENTRY[..],
             None => return Err(format!("there is no {kind} in widgets")),
         };
         if let Some(prop) = props.iter().find(|p| !known.contains(&p.key())) {
@@ -268,6 +275,8 @@ impl Timeline {
                         at: text("at").parse().unwrap_or(0),
                         class: text("class"),
                         open: text("open"),
+                        name: text("name"),
+                        background: text("background"),
                         nodes: n.children,
                     }
                 });

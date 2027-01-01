@@ -400,12 +400,14 @@ impl Calendar {
         for i in 0..10 {
             let day = plus(today, i);
             let at = if i == 0 { ask.now } else { look::midnight(day) };
-            all = all.at(at, "p-0 bg-linear-to-b from-[#ffffff] to-[#e9ecf3]", |page| {
-                let zoned = day.to_zoned(jiff::tz::TimeZone::system());
-                let name = zoned.map(|d| look::format(&d, "%a")).unwrap_or_default();
+            let zoned = day.to_zoned(jiff::tz::TimeZone::system());
+            let name = zoned.map(|d| look::format(&d, "%b")).unwrap_or_default();
+            let name = name.to_uppercase();
+            let sheet = format!("calendar:{}+{name}", day.day());
+            all = all.icon(at, &sheet, "", "p-0 bg-linear-to-b from-[#ffffff] to-[#e9ecf3]", |page| {
                 let bar = "w-full h-[36px] shrink-0 flex-row items-center justify-center bg-linear-to-b from-[#ff6257] to-[#e0342c]";
                 page.view("bar", bar, |page| {
-                    page.text("name", &name.to_uppercase(), "text-[21px] leading-none font-bold text-white");
+                    page.text("name", &name, "text-[21px] leading-none font-bold text-white");
                 });
                 page.view("paper", "w-full h-[92px] flex-row items-center justify-center", |page| {
                     page.text("number", &day.day().to_string(), "text-[72px] leading-none font-semibold text-[#262a35]");
