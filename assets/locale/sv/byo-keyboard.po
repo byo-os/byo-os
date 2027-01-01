@@ -21,13 +21,13 @@ msgstr "Skärmtangentbord"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "Gå"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
 msgstr "Nästa"
 
@@ -82,6 +82,14 @@ msgstr "Delat"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Flytande"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Nästa"
 
 #~ msgid "Go"
 #~ msgstr "Gå"

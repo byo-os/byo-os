@@ -21,15 +21,15 @@ msgstr "屏幕键盘"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "前往"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
-msgstr "下一个"
+msgstr "下一步"
 
 #. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
@@ -82,6 +82,14 @@ msgstr "分离"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "浮动"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "前往"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "下一个"
 
 #~ msgid "Go"
 #~ msgstr "前往"

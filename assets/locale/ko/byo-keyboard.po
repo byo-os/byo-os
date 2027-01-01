@@ -21,13 +21,13 @@ msgstr "화면 키보드"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "이동"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
 msgstr "다음"
 
@@ -82,6 +82,14 @@ msgstr "분할"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "떠 있음"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "이동"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "다음"
 
 #~ msgid "Go"
 #~ msgstr "이동"

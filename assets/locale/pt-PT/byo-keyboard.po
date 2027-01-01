@@ -21,13 +21,13 @@ msgstr "Teclado no ecrã"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "Ir"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
 msgstr "Seguinte"
 
@@ -82,6 +82,14 @@ msgstr "Dividido"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Flutuante"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Ir"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Seguinte"
 
 #~ msgid "Go"
 #~ msgstr "Ir"

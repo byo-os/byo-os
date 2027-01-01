@@ -21,15 +21,15 @@ msgstr "Klawiatura ekranowa"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "Idź"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
-msgstr "Następny"
+msgstr "Dalej"
 
 #. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
@@ -82,6 +82,14 @@ msgstr "Podzielona"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Pływająca"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Idź"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Następny"
 
 #~ msgid "Go"
 #~ msgstr "Idź"

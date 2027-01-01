@@ -21,15 +21,15 @@ msgstr "Ekran Klavyesi"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "Git"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
-msgstr "Sonraki"
+msgstr "İleri"
 
 #. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
@@ -82,6 +82,14 @@ msgstr "Bölünmüş"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Kayan"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Git"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Sonraki"
 
 #~ msgid "Go"
 #~ msgstr "Git"

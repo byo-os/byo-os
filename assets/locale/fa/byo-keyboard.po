@@ -21,13 +21,13 @@ msgstr "صفحه‌کلید روی صفحه"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "برو"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
 msgstr "بعدی"
 
@@ -82,6 +82,14 @@ msgstr "دوبخشی"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "شناور"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "برو"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "بعدی"
 
 #~ msgid "Go"
 #~ msgstr "برو"

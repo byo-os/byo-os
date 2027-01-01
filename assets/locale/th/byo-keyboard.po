@@ -21,13 +21,13 @@ msgstr "แป้นพิมพ์บนหน้าจอ"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Go"
 msgstr "ไป"
 
 #. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
 #: services/keyboard/src/draw.rs
-msgctxt "key"
+msgctxt "enter key"
 msgid "Next"
 msgstr "ถัดไป"
 
@@ -82,6 +82,14 @@ msgstr "แยก"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "ลอย"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "ไป"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "ถัดไป"
 
 #~ msgid "Go"
 #~ msgstr "ไป"
