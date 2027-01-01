@@ -81,7 +81,10 @@ import AppKit
       remove()
       return
     }
-    for bar in bars where bar.bar != .top { bar.bar = .top }
+    for bar in bars {
+      if bar.bar != .top { bar.bar = .top }
+      makeRoom(in: bar)
+    }
     taken = bars
     var next: [NSToolbarItem.Identifier] = []
     var kept: [NSToolbarItem.Identifier: BarPiece] = [:]
@@ -144,6 +147,16 @@ import AppKit
     if toolbar?.displayMode != mode { toolbar?.displayMode = mode }
     arrange()
   }
+
+  /// AppKit has a menu of its own for what there is no space for. The daemon goes by the width of the row, so for that, there is
+  /// always enough.
+  private func makeRoom(in bar: Item) {
+    guard let row = bar.children.first else { return }
+    let place: CGRect = bar.place
+    row.put(CGRect(x: place.minX, y: place.minY, width: WindowBar.plenty, height: place.height))
+  }
+
+  private static let plenty: CGFloat = 10_000
 
   /// What is at the top of the content is glass since macOS 26, and has no line below it.
   private func showLine() {

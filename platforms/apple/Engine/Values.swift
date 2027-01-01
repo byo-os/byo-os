@@ -182,6 +182,9 @@ struct WindowState: Decodable {
     case isNewSize = "is_new_size"
   }
 
+  /// It belongs to a window that can be used while it is open.
+  var isPanel: Bool { parent != nil && !isModal }
+
   var wanted: CGSize { size.count == 2 ? CGSize(width: size[0], height: size[1]) : .zero }
 }
 

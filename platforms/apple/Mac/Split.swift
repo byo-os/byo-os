@@ -110,14 +110,16 @@ private struct SplitPanes: NSViewControllerRepresentable {
     // The view around it has its 0 at the bottom.
     var frame: NSRect = view.bounds
     frame.size.height = max(frame.height - reach, 0)
-    host.frame = frame
+    if host.frame != frame { host.frame = frame }
   }
 
   /// Where the page is in the window
   var place: CGRect? { isViewLoaded ? view.stageAround?.place(of: host) : nil }
 
+  /// It can have had no size at first, and then none of it was left for the toolbar.
   override func viewDidLayout() {
     super.viewDidLayout()
+    placeHost()
     onLayout()
   }
 }

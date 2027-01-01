@@ -75,17 +75,24 @@ import AppKit
 /// What the app has in it otherwise, such as a title
 @MainActor final class ViewPiece: BarPiece {
   let bar: NSToolbarItem
+  private let item: Item
   private let island: Island
 
   init(_ id: NSToolbarItem.Identifier, item: Item, isFlexible: Bool, stage: Stage) {
     bar = NSToolbarItem(itemIdentifier: id)
+    self.item = item
     island = Island(item: item, isFlexible: isFlexible, stage: stage)
     bar.view = island
-    // It is drawn by us, so there is no glass around it.
-    bar.isBordered = false
+    update()
   }
 
-  func update() {}
+  /// A pop-up button gets its glass from the toolbar, as all buttons do. What is drawn by us has none around it.
+  func update() {
+    let parts: [Item] = item.look.widget == nil ? item.children : [item]
+    let isButton: Bool = parts.count == 1 && parts[0].look.widget?.name == "select"
+    if bar.isBordered != isButton { bar.isBordered = isButton }
+  }
+
   func tell() { island.tell() }
 }
 

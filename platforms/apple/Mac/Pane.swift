@@ -2,15 +2,25 @@
 
 import AppKit
 
+/// A window of ours, and none that AppKit has made, such as for a file dialog
+protocol HostWindow: NSWindow {}
+
 /// Without a title bar, windows of AppKit get no keys otherwise.
-final class HostWindow: NSWindow {
+final class OrdinaryWindow: NSWindow, HostWindow {
   override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { sheetParent == nil }
 }
 
+/// Something next to the windows of the app, such as colors. It is above them, and only there while the app is used. The window
+/// that it is for stays the main one.
+final class PanelWindow: NSPanel, HostWindow {
+  override var canBecomeKey: Bool { true }
+  override var canBecomeMain: Bool { false }
+}
+
 @MainActor final class Pane: NSObject, NSWindowDelegate {
   let id: NodeID
-  let window: HostWindow
+  let window: NSWindow
   let stage: Stage
   private(set) var state: WindowState
   private(set) var isShown = false
@@ -30,8 +40,17 @@ final class HostWindow: NSWindow {
     self.item = item
     self.session = session
     let rect = NSRect(origin: .zero, size: Pane.usable(state.wanted))
-    window = HostWindow(
-      contentRect: rect, styleMask: Pane.style(state), backing: .buffered, defer: false)
+    let style: NSWindow.StyleMask = Pane.style(state)
+    if state.isPanel {
+      let panel = PanelWindow(
+        contentRect: rect, styleMask: style, backing: .buffered, defer: false)
+      panel.isFloatingPanel = true
+      panel.hidesOnDeactivate = true
+      window = panel
+    } else {
+      window = OrdinaryWindow(
+        contentRect: rect, styleMask: style, backing: .buffered, defer: false)
+    }
     stage = Stage(id: state.id, item: item, session: session)
     bar = WindowBar(id: state.id, stage: stage, window: window, session: session)
     super.init()
@@ -57,6 +76,8 @@ final class HostWindow: NSWindow {
     if state.decorations == "none" { style = [.borderless] }
     if state.decorations == "overlay" { style.insert(.fullSizeContentView) }
     if state.isResizable { style.insert(.resizable) }
+    // It has a smaller title bar. What is in that of the app needs one of the usual size.
+    if state.isPanel && state.decorations == nil { style.insert(.utilityWindow) }
     return style
   }
 
@@ -89,10 +110,10 @@ final class HostWindow: NSWindow {
     let isOverlay: Bool = state.decorations == "overlay"
     let title: String = bar.title ?? state.title
     if window.title != title { window.title = title }
-    // Nothing of ours scrolls below a toolbar, so it has the color of the window, as at the start of what scrolls in other apps.
-    var isClear: Bool = isOverlay
-    if #available(macOS 26, *), bar.isShown { isClear = false }
-    if window.titlebarAppearsTransparent != isClear { window.titlebarAppearsTransparent = isClear }
+    // Otherwise, it would also cover the top of a sidebar, and have a line below it.
+    if window.titlebarAppearsTransparent != isOverlay {
+      window.titlebarAppearsTransparent = isOverlay
+    }
     let isHidden: Bool = isOverlay && bar.title == nil
     let visibility: NSWindow.TitleVisibility = isHidden ? .hidden : .visible
     if window.titleVisibility != visibility { window.titleVisibility = visibility }
