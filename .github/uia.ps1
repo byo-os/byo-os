@@ -14,6 +14,28 @@ param(
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 $A = [System.Windows.Automation.AutomationElement]
+# What is at a place is asked as screen readers do, as the older interface above stops at the frame of WinUI.
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+[StructLayout(LayoutKind.Sequential)] public struct Place { public int X, Y; }
+[ComImport, Guid("d22108aa-8ac5-49a5-837b-37bbb3d7591e"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IElement {
+    void SetFocus();
+    [return: MarshalAs(UnmanagedType.SafeArray, SafeArraySubType = VarEnum.VT_I4)] int[] GetRuntimeId();
+}
+[ComImport, Guid("30cbe57d-d9d0-452a-ab13-7ac5ac4825ee"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IAutomation {
+    void CompareElements(); void CompareRuntimeIds(); void GetRootElement(); void ElementFromHandle();
+    IElement ElementFromPoint(Place at);
+}
+public static class Newer {
+    static IAutomation all = (IAutomation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("ff48dba4-60ef-4201-aa87-54103eef594e")));
+    public static string At(int x, int y) {
+        return string.Join(".", all.ElementFromPoint(new Place { X = x, Y = y }).GetRuntimeId());
+    }
+}
+'@
 $walker = if ($Raw) { [System.Windows.Automation.TreeWalker]::RawViewWalker } else { [System.Windows.Automation.TreeWalker]::ControlViewWalker }
 
 $ids = @(Get-Process -Name $Process | ForEach-Object { $_.Id })
@@ -49,10 +71,11 @@ function Describe($e) {
 
 $all = New-Object System.Collections.ArrayList
 $seen = @{}
+$around = @{}
 function Walk($e, $level) {
     $id = $e.GetRuntimeId() -join "."
     if ($seen[$id]) { Write-Output (("  " * $level) + "!! TWICE: " + (Describe $e)); return }
-    $seen[$id] = $true
+    $seen[$id] = $e
     [void]$all.Add($e)
     Write-Output (("  " * $level) + (Describe $e))
     if ($level -ge $Depth) { return }
@@ -62,6 +85,7 @@ function Walk($e, $level) {
         # Going back up has to lead here again.
         $up = $walker.GetParent($child)
         if (-not $up -or -not $up.Equals($e)) { Write-Output (("  " * $level) + "  !! the next one has another parent") }
+        $around[($child.GetRuntimeId() -join ".")] = $id
         Walk $child ($level + 1)
         $last = $child
         $child = $walker.GetNextSibling($child)
@@ -76,10 +100,11 @@ foreach ($e in $all) {
     if ($c.IsOffscreen -or $c.ControlType.ProgrammaticName -notmatch "Button|CheckBox|TreeItem|ListItem|Edit") { continue }
     $r = $c.BoundingRectangle
     if ($r.IsEmpty) { continue }
-    $hit = $A::FromPoint((New-Object System.Windows.Point(($r.X + $r.Width / 2), ($r.Y + $r.Height / 2))))
+    $id = $e.GetRuntimeId() -join "."
+    $hit = [Newer]::At($r.X + $r.Width / 2, $r.Y + $r.Height / 2)
     $at = $hit
-    while ($at -and -not $at.Equals($e)) { $at = $walker.GetParent($at) }
-    if (-not $at) { $missed++; Write-Output "!! at the middle of $(Describe $e)`n   there is $(Describe $hit) of $($hit.Current.ClassName), $($hit.Current.FrameworkId), $($hit.Current.NativeWindowHandle), $($hit.GetRuntimeId() -join '.')" }
+    while ($at -and $at -ne $id) { $at = $around[$at] }
+    if (-not $at) { $missed++; Write-Output "!! at the middle of $(Describe $e)`n   there is $hit $(if ($seen[$hit]) { Describe $seen[$hit] })" }
 }
 Write-Output "$($all.Count) elements, $missed not found where they say they are"
 Write-Output "focus: $(Describe $A::FocusedElement)"
