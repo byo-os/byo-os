@@ -40,6 +40,7 @@ mod font_atlas;
 mod font_atlas_set;
 mod font_loader;
 mod glyph;
+pub mod hard;
 mod inline_box;
 mod parley_context;
 mod pipeline;

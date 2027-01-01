@@ -26,6 +26,16 @@ pub enum Screen {
     Inks,
 }
 
+impl Screen {
+    /// Whether it has enough colors for smooth edges
+    pub fn is_smooth(&self) -> bool {
+        match *self {
+            Screen::Mono | Screen::Inks => false,
+            Screen::Gray(count) | Screen::Color(count) => count >= 8,
+        }
+    }
+}
+
 /// What these look like on paper, which is less bright than on a screen, so that what is between them is mixed right
 pub(crate) const INKS: [(u32, [f32; 3]); 6] = [
     (0xff00_0000, [0.0, 0.0, 0.0]),
@@ -113,10 +123,7 @@ impl Paper {
 
     /// Edges that are between two colors would only be rough.
     pub fn is_smooth(&self) -> bool {
-        match self.screen {
-            Screen::Mono | Screen::Inks => false,
-            Screen::Gray(count) | Screen::Color(count) => count >= 8,
-        }
+        self.screen.is_smooth()
     }
 
     #[inline(always)]

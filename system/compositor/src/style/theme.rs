@@ -38,6 +38,8 @@ pub struct Theme {
     pub is_still: bool,
     /// There are only black and white, or a few inks. Everything else would be dots.
     pub is_bare: bool,
+    /// There are too few colors for smooth edges, so letters are made of whole pixels.
+    pub is_hard: bool,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -77,6 +79,7 @@ const DEFAULT: Theme = Theme {
     has_reduced_motion: false,
     is_still: false,
     is_bare: false,
+    is_hard: false,
     is_phone: false,
     has_tool_names: false,
     density: 1.0,
@@ -181,6 +184,13 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 ];
 
 impl Theme {
+    pub fn smoothing(&self) -> bevy::text::FontSmoothing {
+        match self.is_hard {
+            true => bevy::text::FontSmoothing::None,
+            false => bevy::text::FontSmoothing::default(),
+        }
+    }
+
     fn palette(&self) -> Option<&Palette> {
         let look = self.look.as_deref()?;
         Some(match self.own_palette {
@@ -710,6 +720,7 @@ impl Theme {
             has_reduced_motion: props.reduced_motion,
             is_still: false,
             is_bare: false,
+            is_hard: false,
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
@@ -782,6 +793,7 @@ pub fn update_theme(
         // Paper is white. `byo-settings` knows that, too, so this is only for as long as there is nobody who says it.
         theme.is_light |= software.paper.is_some() && last.is_none();
         theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks));
+        theme.is_hard = software.paper.is_some_and(|p| !p.is_smooth());
     }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;

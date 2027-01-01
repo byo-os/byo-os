@@ -10,6 +10,9 @@ own licenses.
 - `bevy_ui` 0.20.1: a text with a minimum width or height was measured as if that were its size, so what scrolls
   seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
   `src/layout/ui_surface.rs`, marked with `BYO/OS`.
+- `bevy_text` also draws letters whose pixels are all or nothing if `font_smoothing` is `None`, for screens with few
+  colors. See `src/hard.rs`, which is only ours.
+- `parley` 0.11.1: with `LayoutContext::has_whole_advances`, glyphs are as wide as a whole number of pixels, for these letters.
 
 Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,
 which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy,

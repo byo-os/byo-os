@@ -1,0 +1,123 @@
+--- a/src/bidi.rs
++++ b/src/bidi.rs
+@@ -889,6 +889,8 @@
+     }
+ }
+ 
++// BYO/OS: nobody sees warnings of crates from crates.io, but those of copies.
++#[allow(deprecated)]
+ const fn mask(t: BidiClass) -> u32 {
+     1 << (t.to_icu4c_value() as u32)
+ }
+--- a/src/builder.rs
++++ b/src/builder.rs
+@@ -307,6 +307,7 @@
+     layout.data.clear();
+     layout.data.scale = scale;
+     layout.data.quantize = quantize;
++    layout.data.has_whole_advances = lcx.has_whole_advances;
+     layout.data.base_level = lcx.bidi.base_level();
+     layout.data.text_len = text.len();
+ 
+--- a/src/context.rs
++++ b/src/context.rs
+@@ -21,6 +21,8 @@
+ ///
+ /// This type is designed to be a global resource with only one per-application (or per-thread).
+ pub struct LayoutContext<B: Brush = [u8; 4]> {
++    /// BYO/OS: whether each glyph is as wide as a whole number of pixels, for text without smooth edges.
++    pub has_whole_advances: bool,
+     pub(crate) rcx: ResolveContext,
+     pub(crate) style_table: Vec<ResolvedStyle<B>>,
+     pub(crate) style_runs: Vec<StyleRun>,
+@@ -42,6 +44,7 @@
+ impl<B: Brush> LayoutContext<B> {
+     pub fn new() -> Self {
+         Self {
++            has_whole_advances: false,
+             rcx: ResolveContext::default(),
+             style_table: vec![],
+             style_runs: vec![],
+--- a/src/layout/data.rs
++++ b/src/layout/data.rs
+@@ -270,6 +270,8 @@
+     pub(crate) scale: f32,
+     /// Whether metrics should be quantized to pixel boundaries
+     pub(crate) quantize: bool,
++    /// BYO/OS: see `LayoutContext::has_whole_advances`
++    pub(crate) has_whole_advances: bool,
+     /// The `BiDi` base level
+     pub(crate) base_level: u8,
+     /// The length of the text in the layout
+@@ -319,6 +321,7 @@
+         Self {
+             scale: 1.,
+             quantize: true,
++            has_whole_advances: false,
+             base_level: 0,
+             text_len: 0,
+             width: 0.,
+@@ -348,6 +351,7 @@
+     pub(crate) fn clear(&mut self) {
+         self.scale = 1.;
+         self.quantize = true;
++        self.has_whole_advances = false;
+         self.base_level = 0;
+         self.text_len = 0;
+         self.width = 0.;
+@@ -490,6 +494,7 @@
+                 &mut self.clusters,
+                 &mut self.glyphs,
+                 scale_factor,
++                self.has_whole_advances,
+                 glyph_infos,
+                 glyph_positions,
+                 char_infos,
+@@ -501,6 +506,7 @@
+                 &mut self.clusters,
+                 &mut self.glyphs,
+                 scale_factor,
++                self.has_whole_advances,
+                 glyph_infos,
+                 glyph_positions,
+                 char_infos,
+@@ -525,7 +531,10 @@
+     pub(crate) fn finish(&mut self) {
+         for run in &self.runs {
+             let word = run.word_spacing;
+-            let letter = run.letter_spacing;
++            let letter = match self.has_whole_advances {
++                true => run.letter_spacing.round(),
++                false => run.letter_spacing,
++            };
+             if nearly_zero(word) && nearly_zero(letter) {
+                 continue;
+             }
+@@ -643,6 +652,7 @@
+ /// ## Input Parameters:
+ /// * `direction` - Direction of the text.
+ /// * `scale_factor` - Scaling factor used to convert font units to the target size.
++/// * `has_whole_advances` - Whether glyphs are as wide as a whole number of pixels.
+ /// * `glyph_infos` - `HarfRust` glyph information in visual order.
+ /// * `glyph_positions` - `HarfRust` glyph positioning data in visual order.
+ /// * `char_infos` - Character information from text analysis, indexed by cluster ID.
+@@ -653,6 +663,7 @@
+     clusters: &mut Vec<ClusterData>,
+     glyphs: &mut Vec<Glyph>,
+     scale_factor: f32,
++    has_whole_advances: bool,
+     glyph_infos: &[harfrust::GlyphInfo],
+     glyph_positions: &[harfrust::GlyphPosition],
+     char_infos: &[(CharInfo, u16)],
+@@ -785,7 +796,10 @@
+             x: (glyph_pos.x_offset as f32) * scale_factor,
+             // Convert from font space (Y-up) to layout space (Y-down)
+             y: -(glyph_pos.y_offset as f32) * scale_factor,
+-            advance: (glyph_pos.x_advance as f32) * scale_factor,
++            advance: match (glyph_pos.x_advance as f32) * scale_factor {
++                advance if has_whole_advances => advance.round(),
++                advance => advance,
++            },
+         };
+         cluster_advance += glyph.advance;
+         // Push any pending glyph. If it was a zero-offset, single glyph cluster, it would

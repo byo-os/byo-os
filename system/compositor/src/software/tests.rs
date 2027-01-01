@@ -182,6 +182,40 @@ fn what_is_inverted() {
 }
 
 #[test]
+fn letters_of_whole_pixels_are_even() {
+    use bevy::text::hard::HardCx;
+    for name in ["Inter", "JetBrainsMono", "LiberationSans-Regular"] {
+        let path = format!(
+            "{}/../../assets/fonts/{name}.ttf",
+            env!("CARGO_MANIFEST_DIR")
+        );
+        let data = std::fs::read(path).unwrap();
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        let mut hard = HardCx::default();
+        for size in 11..=24 {
+            // How many pixels wide each upright stroke is that the lower half of these has
+            let mut strokes = |c: char| {
+                let id = face.glyph_index(c).unwrap().0;
+                let glyph = hard.glyph((&data, 1, 0), size as f32, &[], id).unwrap();
+                let width = glyph.width as usize;
+                let row = (-glyph.top - size / 4) as usize;
+                let row = &glyph.pixels[row * width..][..width];
+                let all = row.split(|is_on| !is_on).map(<[bool]>::len);
+                all.filter(|length| *length > 0).collect::<Vec<_>>()
+            };
+            let usual = strokes('H')[0];
+            for (c, count) in [('H', 2), ('n', 2), ('h', 2), ('m', 3), ('I', 1), ('p', 2)] {
+                // Those have serifs, or are narrower.
+                if name == "JetBrainsMono" && matches!(c, 'I' | 'm') {
+                    continue;
+                }
+                assert_eq!(strokes(c), vec![usual; count], "{name} {size} {c}");
+            }
+        }
+    }
+}
+
+#[test]
 fn flags() {
     let parse = |flags: &str, has_gpu: bool| {
         let args: Vec<String> = flags.split_whitespace().map(str::to_owned).collect();

@@ -168,4 +168,8 @@ pub struct LayoutCx(pub LayoutContext<TextBrush>);
 
 /// Text scaler context
 #[derive(Resource, Default, Deref, DerefMut)]
-pub struct ScaleCx(pub ScaleContext);
+pub struct ScaleCx(
+    #[deref] pub ScaleContext,
+    /// BYO/OS: for text without smooth edges
+    pub(crate) crate::hard::HardCx,
+);
