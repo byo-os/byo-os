@@ -1773,6 +1773,7 @@ mod tests {
                 .unwrap();
             let (mut all, mut text) = (String::new(), String::new());
             let mut next = "0".to_owned();
+            let mut steps = vec![("30 100", "aGkN"), ("<hi>", "Aw==")];
             for seq in 0.. {
                 let ask = format!("?output {seq} orchestrator:session process=app-x from={next}");
                 guest
@@ -1803,16 +1804,15 @@ mod tests {
                 };
                 text += &String::from_utf8(BASE64.decode(data).unwrap()).unwrap();
                 next = value("next").unwrap();
-                // Each once
-                for (after, keys) in [("30 100", "aGkN"), ("<hi>", "Aw==")] {
-                    if text.trim_end().ends_with(after) {
-                        let tell =
-                            format!(".type orchestrator:session process=app-x data=\"{keys}\"");
-                        guest
-                            .write_all(format!("\x1b_B{tell}\x1b\\").as_bytes())
-                            .await
-                            .unwrap();
-                    }
+                // Each once, however the output is divided
+                let has = |step: &&(&str, &str)| text.contains(step.0);
+                while let Some(&(_, keys)) = steps.first().filter(has) {
+                    steps.remove(0);
+                    let tell = format!(".type orchestrator:session process=app-x data=\"{keys}\"");
+                    guest
+                        .write_all(format!("\x1b_B{tell}\x1b\\").as_bytes())
+                        .await
+                        .unwrap();
                 }
             }
             while !all.contains("+crash") {

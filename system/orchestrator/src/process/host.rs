@@ -20,6 +20,19 @@ use crate::sandbox::Sandbox;
 /// How long to wait for the rest of the output of a process that has ended.
 const DRAIN_TIMEOUT: Duration = Duration::from_secs(1);
 
+/// Have Ctrl+C work in consoles. A shell that starts us in the background has us ignore it, and programs would inherit that.
+#[cfg(unix)]
+fn hear_signals(command: &mut TokioCommand) {
+    // SAFETY: It can be called between fork and exec.
+    unsafe {
+        command.pre_exec(|| {
+            libc::signal(libc::SIGINT, libc::SIG_DFL);
+            libc::signal(libc::SIGQUIT, libc::SIG_DFL);
+            Ok(())
+        });
+    }
+}
+
 /// Spawn a child process and start reader/writer tasks.
 ///
 /// Returns the `Process` handle (with the write channel), if it uses the protocol, and spawns:
@@ -64,6 +77,8 @@ pub fn spawn_process(
     // So that [`signal`] also reaches what it starts, e.g. `cargo run`.
     #[cfg(unix)]
     command.process_group(0);
+    #[cfg(unix)]
+    hear_signals(&mut command);
     command
         .args(inline_args)
         .args(&config.args)
