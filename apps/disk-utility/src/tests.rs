@@ -338,3 +338,48 @@ fn without_the_service() {
     has(&out, "content=\"No bus\"");
     has(&out, "+button do-again");
 }
+
+#[test]
+fn how_small_a_partition_can_be() {
+    let mut t = Test::new();
+    // It isn't mounted, so nobody knows how much is in it.
+    let at = disks()[1]
+        .volumes
+        .iter()
+        .position(|v| v.mounts.is_empty() && v.can_shrink);
+    let id = disks()[1].volumes[at.unwrap()].id.clone();
+    let begin = |t: &mut Test| {
+        t.app.chosen = Some(Chosen {
+            disk: disks()[1].id.clone(),
+            volume: None,
+        });
+        t.app.plan = Some(Plan::new(disks()[1].clone()));
+        let parts = t.app.plan.as_ref().unwrap().preview().parts();
+        let is_it = |p: &Part| matches!(p, Part::Volume(v) if v.id == id);
+        t.app.part = parts.iter().position(is_it);
+        t.app.act("part-resize", "");
+        t.wishes();
+    };
+    begin(&mut t);
+    assert!(t.app.asking.is_none());
+    let task = t.app.next;
+    t.said(Said::Ended(task, Ok(Outcome::Done)));
+    let mut now = disks();
+    let volume = now[1].volumes.iter_mut().find(|v| v.id == id).unwrap();
+    volume.mounts.push("/media/other".into());
+    volume.used = Some(GIB);
+    t.said(Said::Disks(Ok((now, can()))));
+    let Some(Ask::Resize { least, size, .. }) = &t.app.asking else {
+        panic!("nobody was asked");
+    };
+    assert!(*least < 2 * GIB && *least < *size, "{least}");
+
+    // Without that, it can only get larger.
+    t.app.asking = None;
+    t.said(Said::Disks(Ok((disks(), can()))));
+    begin(&mut t);
+    let task = t.app.next;
+    t.said(Said::Ended(task, Err("It is damaged.".into())));
+    assert!(t.app.problem.contains("damaged"), "{}", t.app.problem);
+    assert!(t.app.measured.is_none());
+}

@@ -1789,8 +1789,10 @@ impl Themes {
             for prop in around {
                 // Its colors are only those of the scheme that it has now.
                 let is_of_both = !COLORS.contains(&prop.key());
+                // Most only say it in `appearance`, where people could have chosen it.
+                let has_accent = palette.contains_key("accent");
                 if let Prop::Value { key, value } = prop
-                    && **key != *"accent"
+                    && (**key != *"accent" || has_accent)
                     && (is_of_both || scheme == Some(name))
                     && check(key, value).is_ok()
                 {
@@ -1874,6 +1876,7 @@ mod tests {
                 val("color-scheme", "dark"),
                 val("theme", "platform"),
                 val("surface", "#123456"),
+                val("accent", "#654321"),
                 val("font", "Cantarell"),
                 val("types", "button"),
                 val("icon-theme", "Papirus"),
@@ -1887,6 +1890,8 @@ mod tests {
             let [light, dark] = shown.palettes.map(Option::unwrap);
             assert_eq!(dark["surface"], "#123456");
             assert_ne!(light["surface"], "#123456");
+            // That of the theme counts more than the one in `appearance`, so it can't stay as it was.
+            assert!(dark.get("accent").is_none_or(|a| a == "#654321"), "{name}");
             assert_eq!(
                 (&*light["font"], &*dark["font"]),
                 ("Cantarell", "Cantarell")

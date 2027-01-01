@@ -827,8 +827,9 @@ impl StdinHandler {
             self.sources
                 .choose_for(&mut self.stdout, &mut self.daemon, &list, index, &[])?;
         }
+        let (heads, paged) = (self.sidebars.heads(), self.sidebars.paged());
         self.bars
-            .set_heads(&mut self.stdout, &mut self.daemon, self.sidebars.heads())
+            .set_heads(&mut self.stdout, &mut self.daemon, heads, paged)
     }
 
     fn answer(&mut self, name: &str, seq: u64, answer: Answer) -> io::Result<()> {

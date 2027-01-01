@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "โฟลเดอร์"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "ไม่มีโน้ต"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "สไตล์"
 
@@ -318,10 +323,6 @@ msgstr "ลบถาวรได้เฉพาะโน้ตที่ลบแ
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "ลบโฟลเดอร์นี้ไม่ได้"
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "ไม่มีโน้ต"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

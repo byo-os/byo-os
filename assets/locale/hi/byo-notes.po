@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "फ़ोल्डर"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "कोई नोट नहीं"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "शैली"
 
@@ -318,10 +323,6 @@ msgstr "सिर्फ़ डिलीट किए गए नोट हमे�
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "यह फ़ोल्डर डिलीट नहीं किया जा सकता।"
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "कोई नोट नहीं"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

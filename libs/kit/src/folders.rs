@@ -13,8 +13,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 #[cfg(unix)]
 use rustix::process::getuid;
 
-use crate::programs::is_there;
 #[cfg(any(unix, windows))]
+use crate::programs::is_there;
 use crate::tr_later;
 
 /// The path of a socket has to be shorter than 104 bytes on a Mac. The names of folders and sockets in it come after this.

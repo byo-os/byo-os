@@ -172,7 +172,7 @@ jobs:
           path: shots
 
   android:
-    if: ${{ inputs.only == 'android' }}
+    if: ${{ !inputs.only || inputs.only == 'android' }}
     runs-on: ubuntu-24.04
     env:
       # Those for tests (`atd`) are smaller, but draw nothing that one could take pictures of.
@@ -224,6 +224,8 @@ jobs:
       - name: Start them
         run: |
           for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
+          # This computer is slow for a phone that has just begun, so it would tell people that it doesn't respond.
+          adb shell settings put global hide_error_dialogs 1
           adb shell svc power stayon true; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
           adb shell dumpsys power | grep -E "mWakefulness=|Display Power"
           picture() { adb exec-out screencap -p > "shots/$1.png"; }
@@ -237,8 +239,8 @@ jobs:
               adb logcat -c || true
               adb shell am start -W -n "$id/org.byo.host.MainActivity" ${page:+--esa args $page}
               for i in $(seq 60); do adb logcat -d -s byo > shots/log; grep -q drawn shots/log && break; sleep 1; done
-              # What the picture has to have can come after that.
-              sleep 4
+              # What the picture has to have can come after that, above all the first time.
+              sleep $([ -e shots/light-gallery.png ] && echo 6 || echo 30)
               picture $name
               pid=$(adb shell pidof -s "$id" || true)
               # If it has ended, everything says more.

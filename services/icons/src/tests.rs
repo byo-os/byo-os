@@ -365,3 +365,19 @@ fn libraries_have_different_names_for_the_same() {
     }
     assert_eq!(names_of("fd:go-next  sf:plus"), ["fd:go-next", "sf:plus"]);
 }
+
+#[test]
+fn lists_have_the_names_of_other_libraries() {
+    // They are fetched, so there may be none.
+    if icons::file_of("sf:arrow.left", 32).is_none() {
+        return;
+    }
+    for (set, name) in [("md", "arrow_back"), ("fluent", "Back")] {
+        let list = list::List::of(set, Vec::new()).unwrap();
+        let lines = list.lines();
+        let line = lines.lines().find(|l| l.starts_with(&format!("{name}\t")));
+        assert!(line.is_some_and(|l| !l.ends_with('\t')), "{set}: {line:?}");
+        let about = list::about(&format!("{set}:{name}"));
+        assert!(about.contains(&val("found", "arrow.left")), "{about:?}");
+    }
+}
