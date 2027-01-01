@@ -477,14 +477,15 @@ impl Lists {
 
     /// Without the buttons, at once
     pub(super) fn forget(&mut self, out: Out) -> io::Result<()> {
-        let row = self.swiped_row().map(|row| row.prefix.clone());
+        let kind = |row: &super::Item| self.lists.get(&row.list).map_or("view", super::List::row);
+        let row = self.swiped_row().map(|row| (row.prefix.clone(), kind(row)));
         self.swipes.swipe = None;
-        let Some(prefix) = row else {
+        let Some((prefix, kind)) = row else {
             return Ok(());
         };
         let still = [Prop::remove("translate-x"), Prop::remove("transition")];
         Emitter::new(out).frame(|em| {
-            em.patch("view", &format!("{prefix}-root"), &still)?;
+            em.patch(kind, &format!("{prefix}-root"), &still)?;
             em.destroy("view", &format!("{prefix}-swipes"))
         })
     }
@@ -538,7 +539,7 @@ impl Lists {
         props.extend(speed.map(|_| transition("width", grows)));
         let place = [px("translate-x", swipe.at), transition("translate-x", 1.0)];
         Emitter::new(out).frame(|em| {
-            em.patch("view", &part("root"), &place)?;
+            em.patch(list.row(), &part("root"), &place)?;
             let content = format!("{}-content", list.prefix);
             em.patch_with("view", &content, &[] as &[Prop], |em| {
                 em.upsert_with("view", &part("swipes"), &props, |em| {

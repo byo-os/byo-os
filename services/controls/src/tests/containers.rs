@@ -53,6 +53,27 @@ fn a_bubble_needs_a_platform_that_has_them() {
 }
 
 #[test]
+fn rows_of_a_list() {
+    let mut t = with("+native-widgets host:w types=\"button list-item\"");
+    t.send("?expand 0 app:l kind=list-view count=3 item-height=20 selected=1");
+    let out = t.send("?expand 1 app:i kind=list-item in=app:l index=1 class=px-2");
+    has(&out, "+native app_-i-root widget=list-item selected class=");
+    has(&out, "skin-list-selected-inside");
+    has_not(&out, "skin-list-selected ");
+    has(&t.send("!focus 0 app_-l-root"), "@native app_-i-root");
+    let out = t.send("?expand 5 app:l kind=list-view count=3 item-height=20 selected=0");
+    has(&out, "~selected");
+    // What is in a grid is never that of the platform.
+    t.send("?expand 2 app:g kind=grid-view count=3 item-height=20");
+    let out = t.send("?expand 3 app:j kind=list-item in=app:g index=1");
+    has(&out, "+view app_-j-root");
+    // Another look
+    t.send("-native-widgets host:w");
+    let out = t.send("?expand 4 app:i kind=list-item in=app:l index=1");
+    has(&out, "+view app_-i-root");
+}
+
+#[test]
 fn rows_of_a_sidebar() {
     let list = "?expand 0 app:l kind=source-list selected=1";
     let row = "?expand 1 app:i kind=source-item in=app:l index=1 label=Inbox icon=sf:tray count=3";

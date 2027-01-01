@@ -21,6 +21,7 @@ The object also says what people have chosen in the system around the app, if th
 |---|---|
 | `widget` | Which one it is. The ID stays the same if this changes, and also if the object becomes a `view` |
 | `class` | Only for layout: sizes, margins, `flex-1`, `self-…`, `order-…`, `absolute`, `left-…`, `hidden` and so on, also `md:…` and `phone:…`. No paddings, colors, text sizes or skins |
+| `left` `top` `width` `height` `translate-x` `translate-y` `transition` `enter` `exit` `draggable` | As those of a view, which rows of lists need. The engine has done all of it already |
 | `label` | What one can read on it or next to it. Those with options and a `stepper` have none, but an `aria-label` |
 | `aria-label` | What it is called for screen readers, if that is something else than `label` |
 | `tooltip` | A hint while the pointer is on it |
@@ -169,6 +170,11 @@ Our layout has boxes for what the widget draws, which are direct children of it,
 | `label` | All the space that is left: `label` and `detail` at the start, `badge` and `count` at the end. Draw none of them if something is in it already, such as a field for the name with `editing` |
 
 If texts in selected rows have another color, the look of the platform says that for what apps have in them, with the skin `side-item-selected-inside`.
+
+### Rows of other lists
+
+With `list-item` in `types`, each row of a `list-view` is a `native widget=list-item`, and all that is in it is from the app. The backend only draws what is behind that, with `selected`, and `focused` if the list has the focus. It gets pointers as if we
+had drawn it. Texts in selected rows have the colors of the skin `list-selected-inside`. Items of a `grid-view` are always ours.
 
 ## Menus
 

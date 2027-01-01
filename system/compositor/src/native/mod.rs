@@ -131,7 +131,7 @@ pub fn view_props(kind: &str, props: &[Prop], is_new: bool) -> Vec<Prop> {
                 | "focus-over"
                 | "accent"
                 | "device"
-        )
+        ) || !is_window && is_place(key)
     };
     let mut new: Vec<Prop> = props
         .iter()
@@ -150,6 +150,23 @@ pub fn view_props(kind: &str, props: &[Prop], is_new: bool) -> Vec<Prop> {
         new.push(Prop::val("class", all));
     }
     new
+}
+
+/// Where a widget is, such as a row in a list, how it gets there, and whether people can drag it
+fn is_place(key: &str) -> bool {
+    matches!(
+        key,
+        "left"
+            | "top"
+            | "width"
+            | "height"
+            | "translate-x"
+            | "translate-y"
+            | "transition"
+            | "enter"
+            | "exit"
+            | "draggable"
+    )
 }
 
 /// What is in a window of the platform is on the screen that is this window, whatever its props say.

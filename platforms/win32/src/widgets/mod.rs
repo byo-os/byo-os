@@ -4,6 +4,7 @@
 mod act;
 mod button;
 mod checkbox;
+mod list_item;
 mod progress;
 mod radio;
 mod segmented;
@@ -318,6 +319,7 @@ fn kind(name: &str) -> Option<Kind> {
     match name {
         "button" => kind!(button),
         "checkbox" => kind!(checkbox),
+        "list-item" => kind!(list_item),
         "progress-bar" => kind!(progress),
         "radio-group" => kind!(radio),
         "segmented" => kind!(segmented),
@@ -335,8 +337,13 @@ fn kind(name: &str) -> Option<Kind> {
 pub fn is_container(name: &str) -> bool {
     matches!(
         name,
-        "toolbar" | "button-group" | "source-item" | "text-frame"
+        "toolbar" | "button-group" | "source-item" | "list-item" | "text-frame"
     )
+}
+
+/// Rows of lists, which can look different while a pointer is on anything in them
+pub fn is_row(name: &str) -> bool {
+    matches!(name, "source-item" | "list-item")
 }
 
 /// For those with only one part
@@ -370,6 +377,7 @@ const NEEDED: &[(&str, &Needed)] = &[
         "source-item",
         &[(Class::TreeView, 1, 3), (Class::TreeView, 2, 2)],
     ),
+    ("list-item", &[(Class::TreeView, 1, 3)]),
     ("text-frame", &[(Class::Edit, 6, 1)]),
 ];
 

@@ -62,6 +62,8 @@ public:
     virtual Wanted wanted() const = 0;
     /// It is only drawn behind what is in it. It knows whether a pointer is on it, but all that is done there is for the engine.
     virtual bool isBehind() const { return false; }
+    /// It says nothing about itself, so screen readers hear what the daemon says about it, as if it had no widget.
+    virtual bool isOnlyLook() const { return false; }
 
     // What a pointer or finger does, in the coordinates of the widget. All positions are taken, also those outside.
     void hover(QPointF at);
@@ -180,6 +182,7 @@ std::unique_ptr<Widget> makeToolButton(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeToolBar(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeButtonGroup(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSourceItem(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeListItem(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeCheckbox(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeRadioGroup(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSegmented(NodeId id, WidgetHost *host);

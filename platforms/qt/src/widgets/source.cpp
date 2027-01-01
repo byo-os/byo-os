@@ -225,7 +225,38 @@ private:
     }
 };
 
+/// What is behind a row of any other list. All that is in it is from the app.
+class ListItem : public Widget {
+public:
+    using Widget::Widget;
+
+    bool isBehind() const override { return true; }
+    bool isOnlyLook() const override { return true; }
+    /// The list knows its size.
+    Wanted wanted() const override { return {QSize(0, 0), {}}; }
+    QAccessible::Role role() const override { return QAccessible::ListItem; }
+
+protected:
+    void released(int, QPointF, bool) override {}
+
+    void paint(QPainter &painter) override
+    {
+        QStyleOptionViewItem option;
+        init(option, QRect(QPoint(), size()), "QListView");
+        option.showDecorationSelected = true;
+        option.viewItemPosition = QStyleOptionViewItem::OnlyOne;
+        if (is("selected"))
+            option.state |= QStyle::State_Selected;
+        style()->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, &painter);
+    }
+};
+
 } // namespace
+
+std::unique_ptr<Widget> makeListItem(NodeId id, WidgetHost *host)
+{
+    return std::make_unique<ListItem>(id, host);
+}
 
 std::unique_ptr<Widget> makeSourceItem(NodeId id, WidgetHost *host)
 {

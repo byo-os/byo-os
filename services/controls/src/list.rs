@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::byo_write;
 use byo::emitter::Emitter;
+use byo_kit::native::Native;
 use byo_kit::opening;
 
 use crate::aria;
@@ -255,6 +256,8 @@ struct List {
     /// The last one is acknowledged, but the items aren't there yet.
     is_late: bool,
     letters: letters::Letters,
+    /// The platform draws what is behind its rows.
+    is_native: bool,
 }
 
 struct Item {
@@ -284,7 +287,12 @@ pub struct Lists {
     /// How high a line is there
     line: Option<f64>,
     swipes: swipe::Swipes,
+    /// Whether the platform draws what is behind items
+    has_native: bool,
 }
+
+/// What the platform calls that
+const ITEM: &str = "list-item";
 
 fn flag(props: &[Prop], name: &str) -> bool {
     props
@@ -508,6 +516,11 @@ impl List {
         (around, format!("{space}{inside}"))
     }
 
+    /// What its items are to the compositor
+    pub fn row(&self) -> &'static str {
+        if self.is_native { "native" } else { "view" }
+    }
+
     fn root_look(&self) -> Prop {
         let around = self.classes().0;
         // The letters are next to the items and their scroll bar.
@@ -599,10 +612,28 @@ impl List {
             true => "skin-grid-selected",
             false => "",
         };
+        let is_marked = !look.is_empty();
+        let (corners, look) = match self.is_native {
+            // The platform draws what is behind it.
+            true => {
+                let inside = if is_marked {
+                    "skin-list-selected-inside"
+                } else {
+                    ""
+                };
+                (corners.trim_end_matches("skin-list-item"), inside)
+            }
+            false => (corners, look),
+        };
         let class = format!(
             "absolute overflow-hidden {corners} {look} {icon} {}",
             item.class
         );
+        if self.is_native {
+            props.push(Prop::val("widget", ITEM));
+            props.extend(is_marked.then(|| Prop::flag("selected")));
+            props.extend((is_marked && self.has_focus).then(|| Prop::flag("focused")));
+        }
         props.push(Prop::val("class", class.trim().to_owned()));
         let is_selected = self.selected.contains(item.index);
         props.push(aria::role("option"));
@@ -746,6 +777,15 @@ fn place(props: &[Prop]) -> (f64, f64) {
 type Out<'a> = &'a mut dyn Write;
 
 impl Lists {
+    /// Others may draw what is behind items from now on. Returns whether there are no lists yet.
+    pub fn set_native(&mut self, native: &Native) -> bool {
+        self.has_native = native.has(ITEM);
+        for list in self.lists.values_mut() {
+            list.is_native = self.has_native && !list.is_grid();
+        }
+        self.lists.is_empty() && self.items.is_empty()
+    }
+
     pub fn is_ours(kind: &str) -> bool {
         matches!(kind, "list-view" | "grid-view" | "list-item")
     }
@@ -837,9 +877,10 @@ impl Lists {
                 None => {}
             }
             let list = self.lists.get(&of);
+            let row = list.map_or("view", List::row);
             Emitter::new(&mut *out).frame(|em| {
                 em.expanded_with(seq, |em| {
-                    em.upsert_with("view", &format!("{prefix}-root"), &shown, |em| {
+                    em.upsert_with(row, &format!("{prefix}-root"), &shown, |em| {
                         for (i, column, list) in list
                             .into_iter()
                             .flat_map(|l| l.columns.iter().enumerate().map(move |(i, c)| (i, c, l)))
@@ -889,10 +930,12 @@ impl Lists {
             answers: false,
             is_late: false,
             letters: letters::Letters::default(),
+            is_native: false,
             pressed: None,
             touched: None,
         });
         list.kind = kind;
+        list.is_native = self.has_native && !list.is_grid();
         list.update(props, space);
         list.letters.shown = list.wanted_letters();
         for part in ["root", "scroll", "content", "actions", "strip"] {
@@ -959,10 +1002,16 @@ impl Lists {
             return Ok(());
         };
         let mut changed = Vec::new();
+        let row = list.row();
         for item in self.items.values_mut().filter(|i| i.list == id) {
             let props = list.item_props(item);
             if props != item.shown {
-                changed.push((format!("{}-root", item.prefix), props.clone()));
+                // Such as `selected`, if it isn't any more
+                let is_gone = |old: &&Prop| props.iter().all(|new| new.key() != old.key());
+                let gone = item.shown.iter().filter(is_gone);
+                let gone = gone.map(|old| Prop::remove(old.key().to_owned()));
+                let all: Vec<Prop> = props.iter().cloned().chain(gone).collect();
+                changed.push((format!("{}-root", item.prefix), all));
                 item.shown = props;
             }
         }
@@ -970,7 +1019,7 @@ impl Lists {
             Emitter::new(&mut *out).frame(|em| {
                 changed
                     .iter()
-                    .try_for_each(|(part, props)| em.patch("view", part, props))
+                    .try_for_each(|(part, props)| em.patch(row, part, props))
             })?;
         }
         self.ask(out, id)
@@ -1293,11 +1342,12 @@ impl Lists {
     /// A list is on another device than before, but its items may have been asked for already.
     fn show_items(&self, out: Out, id: &str) -> io::Result<()> {
         let is_draggable = self.lists[id].props.contains_key("draggable");
+        let row = self.lists[id].row();
         Emitter::new(&mut *out).frame(|em| {
             let mut items = self.items.iter().filter(|(_, i)| i.list == id);
             items.try_for_each(|(item, i)| {
                 let events = self.item_events(item, is_draggable);
-                em.patch("view", &format!("{}-root", i.prefix), &[events])
+                em.patch(row, &format!("{}-root", i.prefix), &[events])
             })
         })?;
         self.show_cells(out, id)

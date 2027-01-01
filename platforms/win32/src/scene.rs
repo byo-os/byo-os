@@ -120,7 +120,10 @@ impl Scene {
     /// The row of a list that is there, or that what is there is in
     pub fn row_at(&self, window: NodeId, (x, y): (f32, f32)) -> Option<NodeId> {
         let mut id = self.at(window, x, y)?;
-        while self.widget(id).is_none_or(|w| w.name != "source-item") {
+        while self
+            .widget(id)
+            .is_none_or(|w| !crate::widgets::is_row(&w.name))
+        {
             id = self.get(id)?.parent?;
         }
         Some(id)

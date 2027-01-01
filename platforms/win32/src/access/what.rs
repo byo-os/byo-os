@@ -163,12 +163,20 @@ fn is_hidden(element: &Element) -> bool {
     element.aria.get("aria-hidden").is_some_and(|v| v == "true")
 }
 
+/// Its widget, unless that is only behind what the app has there
+fn own_widget(element: &Element) -> Option<&Widget> {
+    match &element.look {
+        Look::Widget(widget) if widget.name != "list-item" => Some(widget),
+        _ => None,
+    }
+}
+
 /// None if there is nothing to say about it, except for what is in it
 pub fn kind(state: &State, element: &Element) -> Option<Is> {
     if element.is_inert || is_hidden(element) {
         return None;
     }
-    if let Look::Widget(widget) = &element.look {
+    if let Some(widget) = own_widget(element) {
         return Is::of_widget(widget);
     }
     if let Some(is) = element.aria.get("role").and_then(|role| Is::of_role(role)) {
@@ -291,7 +299,7 @@ pub fn text_in(state: &State, id: NodeId) -> String {
 
 pub fn name(state: &State, id: NodeId) -> Option<String> {
     let element = state.scene.get(id)?;
-    if let Look::Widget(widget) = &element.look {
+    if let Some(widget) = own_widget(element) {
         return Some(Props(&widget.props).name().to_owned());
     }
     if let Some(label) = element.aria.get("aria-label") {

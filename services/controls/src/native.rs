@@ -70,19 +70,20 @@ const LAYOUT_STARTS: &[&str] = &[
 const SHOWN: [&str; 3] = ["flex", "inline-flex", "block"];
 
 /// Widgets with something in them that others have made
-const CONTAINERS: [&str; 8] = [
+const CONTAINERS: [&str; 9] = [
     "toolbar",
     "toolbar-title",
     "button-group",
     "bubble",
     "source-list",
     "source-item",
+    "list-item",
     "navigation-view",
     "tab-bar",
 ];
 
 /// The types that these are made for
-const TYPES: [&str; 9] = [
+const TYPES: [&str; 10] = [
     "toolbar",
     "toolbar-item",
     "toolbar-space",
@@ -91,6 +92,7 @@ const TYPES: [&str; 9] = [
     "button-group",
     "source-list",
     "source-item",
+    "list-item",
     "navigation-view",
 ];
 
@@ -394,7 +396,8 @@ impl StdinHandler {
         self.bars.set_native(&self.native);
         self.sources.set_native(&self.native);
         self.sidebars.set_native(&self.native);
-        if self.bars.is_empty() && self.sources.is_empty() && self.sidebars.is_empty() {
+        let has_none = self.lists.set_native(&self.native);
+        if has_none && self.bars.is_empty() && self.sources.is_empty() && self.sidebars.is_empty() {
             return Ok(false);
         }
         Emitter::new(&mut self.stdout).frame(|em| {

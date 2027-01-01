@@ -27,14 +27,15 @@ pub fn size(d: &Drawing) -> [i32; 2] {
     [0, d.height()]
 }
 
-fn state(d: &Drawing) -> i32 {
+/// `has_focus` says whether keys go to the list, if that matters.
+pub fn state(d: &Drawing, has_focus: bool) -> i32 {
     let is_hot = d.hover.is_some();
     let is_selected = d.props.has("selected") && !d.props.has("editing");
     if d.props.has("disabled") {
         DISABLED
     } else if d.props.has("highlighted") || is_selected && is_hot {
         HOT_SELECTED
-    } else if is_selected && d.is_active {
+    } else if is_selected && d.is_active && has_focus {
         SELECTED
     } else if is_selected {
         SELECTED_WITHOUT_FOCUS
@@ -68,7 +69,7 @@ pub fn draw(d: &mut Drawing) {
     let [width, height] = d.size;
     let is_heading = d.props.has("heading");
     let can_close = can_close(d.props);
-    let state = state(d);
+    let state = state(d, true);
     // There is nothing behind the others, although some themes draw something then.
     if state != NORMAL && (!is_heading || can_close) {
         d.part(Class::TreeView, (ROW, state), [0, 0, width, height]);

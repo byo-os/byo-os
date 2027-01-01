@@ -214,7 +214,11 @@ public:
     QVariant minimumStepSize() const override { return widget() ? widget()->step() : 0.0; }
 
 private:
-    Widget *widget() const { return m_host.tree().widget(m_id); }
+    Widget *widget() const
+    {
+        Widget *widget = m_host.tree().widget(m_id);
+        return widget && !widget->isOnlyLook() ? widget : nullptr;
+    }
 
     Host &m_host;
     NodeId m_id;
