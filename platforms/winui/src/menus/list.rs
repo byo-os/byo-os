@@ -84,8 +84,14 @@ impl Opens {
             Self::Nothing => {}
             Self::Item(item) => tell(item, "open-menu", Vec::new()),
             Self::Title { item, window } => {
-                if let Some(host) = host() {
-                    host.menu_opens(item, window);
+                if let Some(on) = host() {
+                    on.menu.set(Some(item));
+                    // XAML is in the middle of its layout, and nothing may lose the pointer then.
+                    on.later(move || {
+                        if let Some(host) = host() {
+                            host.leave_pointers(window);
+                        }
+                    });
                 }
                 tell(item, "open-menu", Vec::new());
             }

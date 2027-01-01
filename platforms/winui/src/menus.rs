@@ -230,17 +230,13 @@ impl Host {
         self.menus.next.set(None);
         self.menus.pressed_at.set(None);
         self.menus.open.set(Some(id));
-        self.menu_opens(id, owner);
+        // From now on, it has all pointers and keys. What has opened it may still be pressed.
+        self.menu.set(Some(id));
+        self.leave_pointers(owner);
         let shown = window.and_then(|window| popup.show(window).or_say("open a menu"));
         if shown.is_none() {
             self.happened(Happened::MenuClosed(id));
         }
-    }
-
-    /// From now on, a menu has all pointers and keys. What has opened it may still be pressed.
-    pub fn menu_opens(&self, menu: NodeId, window: NodeId) {
-        self.menu.set(Some(menu));
-        self.leave_pointers(window);
     }
 
     /// It begins to close, in the middle of what has caused that.

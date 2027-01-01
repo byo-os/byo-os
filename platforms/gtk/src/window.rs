@@ -34,15 +34,27 @@ impl Window {
             inbox::push(Input::Close { window: id });
             glib::Propagation::Stop
         });
-        // A question in it is like another window in front of it.
+        // A question in it is like another window in front of it. A menu that opens takes the focus and gives it back at once, which nobody
+        // has to know, as a field would forget what is selected.
+        let was_focused = Rc::new(Cell::new(false));
         let tell_focus = move |w: &adw::Window| {
-            let is_focused = w.is_active() && w.visible_dialog().is_none();
-            inbox::push(Input::Focus {
-                window: id,
-                is_focused,
+            let (w, was_focused) = (w.downgrade(), was_focused.clone());
+            // Before the next drawing
+            glib::idle_add_local_full(glib::Priority::HIGH_IDLE, move || {
+                let Some(w) = w.upgrade() else {
+                    return glib::ControlFlow::Break;
+                };
+                let is_focused = w.is_active() && w.visible_dialog().is_none();
+                if was_focused.replace(is_focused) != is_focused {
+                    inbox::push(Input::Focus {
+                        window: id,
+                        is_focused,
+                    });
+                }
+                glib::ControlFlow::Break
             });
         };
-        window.connect_is_active_notify(tell_focus);
+        window.connect_is_active_notify(tell_focus.clone());
         window.connect_visible_dialog_notify({
             let content = content.downgrade();
             move |w| {
