@@ -921,7 +921,7 @@ fn tell_screens(
     let Some(emitter) = emitter else {
         return;
     };
-    let is_paper = software.is_some_and(|s| s.paper.is_some());
+    let is_paper = software.is_some_and(|s| s.is_eink);
     let now: Vec<(String, Vec<Prop>)> = screens
         .iter()
         .enumerate()

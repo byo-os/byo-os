@@ -88,7 +88,7 @@ impl HardGlyph {
         spaces.min()
     }
 
-    /// This letter, which is `base` with something above or below, if that is `tuned` instead, and has `mark` above it
+    /// This letter, which is `base` with something above, below or to the right, if that is `tuned` instead, and has `mark` above it
     fn with_base(
         &self,
         base: &HardGlyph,
@@ -125,10 +125,25 @@ impl HardGlyph {
         });
         let marks = marks.flatten();
         let has_mark = marks.is_some();
+        // That of ď and ľ is next to the letter, and that of Ľ above its foot. If there is something above or below, others are only what
+        // is different in the letter itself.
+        let has_more = |y: &i32| *y < top || *y > bottom;
+        let can_be_beside = !own.iter().any(|(_, y)| has_more(y));
+        let is_beside = |x: i32, y: i32| can_be_beside && base.iter().filter(|at| at.1 == y).all(|at| at.0 < x);
+        // What is nearly in the middle of a letter should be, also if the letter is drawn a bit wider.
+        let aside = match (middle(&above), middle(&tuned)) {
+            (Some(own), Some(of_letter)) if (own + 2 * by - of_letter).abs() <= 3 => {
+                by - (own + 2 * by - of_letter).div_euclid(2)
+            }
+            _ => by,
+        };
+        let right = |all: &[(i32, i32)]| all.iter().map(|at| at.0).max();
+        let (right, new_right) = (right(&base)?, right(&tuned)?);
         let others = own.into_iter().filter_map(|(x, y)| match y {
             y if y < top && has_mark => None,
-            y if y < top => Some((x + by, y + new_top - top)),
+            y if y < top => Some((x + aside, y + new_top - top)),
             y if y > bottom => Some((x + by, y + new_bottom - bottom)),
+            _ if is_beside(x, y) => Some((x + new_right - right, y + new_top - top)),
             _ => None,
         });
         let all: Vec<_> = others.chain(marks.into_iter().flatten()).chain(tuned.iter().copied()).collect();
@@ -408,6 +423,72 @@ impl Fine {
         }
     }
 
+    /// Of a picture in `width` columns, which is how much of each pixel is covered. That says where edges are within a pixel.
+    fn of_alpha(alpha: &[u8], width: u32, scale: f32) -> Self {
+        let (wide, high) = (width as i32, (alpha.len() / width.max(1) as usize) as i32);
+        let at = |x: i32, y: i32| match x >= 0 && y >= 0 && x < wide && y < high {
+            true => f32::from(alpha[(y * wide + x) as usize]),
+            false => 0.0,
+        };
+        let size = [wide, high].map(|v| (v as f32 * scale).ceil() as i32);
+        let mask = (0..size[1]).flat_map(|y| {
+            (0..size[0]).map(move |x| {
+                let [x, y] = [x, y].map(|v| (v as f32 + 0.5) / scale - 0.5);
+                let (left, top) = (x.floor(), y.floor());
+                let (x, y) = (x - left, y - top);
+                let (left, top) = (left as i32, top as i32);
+                let row = |y: i32| at(left, y) * (1.0 - x) + at(left + 1, y) * x;
+                // A line of one pixel that lies between two is only half in each of them.
+                let covered = row(top) * (1.0 - y) + row(top + 1) * y;
+                (covered * 1.1).min(255.0) as u8
+            })
+        });
+        let mask: Vec<u8> = mask.collect();
+        // Without what is empty at the sides
+        let has = |x: i32| (0..size[1]).any(|y| mask[(y * size[0] + x) as usize] >= 128);
+        let left = (0..size[0]).find(|x| has(*x)).unwrap_or(0);
+        let right = (left..size[0]).rev().find(|x| has(*x)).map_or(left, |x| x + 1);
+        let rows = mask.chunks_exact(size[0].max(1) as usize);
+        Self {
+            mask: rows.flat_map(|row| row[left as usize..right as usize].to_vec()).collect(),
+            left,
+            top: 0,
+            width: right - left,
+            height: size[1],
+        }
+    }
+
+    /// How wide most strokes are, in large pixels. There is none if it is only areas.
+    fn stroke(&self, scale: i32) -> Option<f32> {
+        let most = scale * 4;
+        let mut counts = vec![0; most as usize];
+        let mut count = |is_column: bool, lines: i32, until: i32| {
+            for line in (scale / 4..lines).step_by((scale / 2) as usize) {
+                let point = |at: i32| if is_column { (line, at) } else { (at, line) };
+                let mut at = 0;
+                while at < until {
+                    let (x, y) = point(at);
+                    let Some((start, end)) = self.run(x, y, is_column) else {
+                        at += 1;
+                        continue;
+                    };
+                    at = end;
+                    let (x, y) = point((start + end) / 2);
+                    let other = self.run(x, y, !is_column).map_or(0, |(a, b)| b - a);
+                    // Only those that go straight down or to the side say how wide they are.
+                    if end - start < most && other > (end - start) * 2 {
+                        counts[(end - start) as usize] += 1;
+                    }
+                }
+            }
+        };
+        count(false, self.height, self.left + self.width);
+        count(true, self.left + self.width, self.height);
+        let near = |at: usize| counts[at.saturating_sub(1)..(at + 2).min(counts.len())].iter().sum::<i32>();
+        let best = (1..counts.len()).rev().max_by_key(|at| near(*at))?;
+        (near(best) > 0).then(|| best as f32 / scale as f32)
+    }
+
     fn has(&self, x: i32, y: i32) -> bool {
         let (x, y) = (x - self.left, y - self.top);
         let is_in = x >= 0 && y >= 0 && x < self.width && y < self.height;
@@ -467,7 +548,24 @@ impl Fine {
 /// An upright one is `real` pixels wide, but should be `upright`, and others `flat`.
 fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
     let scale = if size > 48.0 { 4 } else { 16 };
-    let fine = Fine::new(path, scale);
+    draw_fine(&Fine::new(path, scale), scale, real, (upright, flat))
+}
+
+/// A symbol in one color, such as a magnifying glass, from a picture of it with `width` columns of pixels that say how much of each
+/// is covered. It is made `scale` times as large. `left` and `top` are from the corner of the picture.
+pub fn symbol(alpha: &[u8], width: u32, scale: f32) -> HardGlyph {
+    const FINE: i32 = 16;
+    let fine = Fine::of_alpha(alpha, width, scale * FINE as f32);
+    let real = fine.stroke(FINE).unwrap_or(1.0);
+    let wide = real.round().max(1.0);
+    let glyph = draw_fine(&fine, FINE, real, (wide, wide));
+    match fine.is_mirrored() {
+        true => mirror(glyph),
+        false => glyph,
+    }
+}
+
+fn draw_fine(fine: &Fine, scale: i32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
     let (left, top) = (fine.left.div_euclid(scale) - 1, fine.top.div_euclid(scale) - 1);
     let right = (fine.left + fine.width).div_euclid(scale) + 2;
     let bottom = (fine.top + fine.height).div_euclid(scale) + 2;
@@ -534,7 +632,9 @@ fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> 
                     // Where a stroke turns from one direction to the other, it can be missing in both.
                     let mut all = start.div_euclid(scale)..=(end - 1).div_euclid(scale);
                     let is_there = all.any(|i| index(i).is_some_and(|i| glyph.pixels[i]));
-                    if is_stroke(length, other) && length > half && !is_there {
+                    // The side of an upright stroke that reaches into the next column isn't missing there.
+                    let is_turning = length < 2 * other;
+                    if is_stroke(length, other) && length > half && is_turning && !is_there {
                         for i in pixels(start, end, other).filter_map(index) {
                             glyph.pixels[i] = true;
                         }
@@ -710,11 +810,23 @@ fn mirror(glyph: HardGlyph) -> HardGlyph {
         rows.map(|row| row.contains(&true)).collect()
     };
     let has_rows = rows(&glyph);
+    // Nor must the middle stroke of a Ш get lost.
+    let strokes = |glyph: &HardGlyph| -> Vec<usize> {
+        let rows = glyph.pixels.chunks_exact(width);
+        let count = |row: &[bool]| row.chunk_by(|a, b| a == b).filter(|run| run[0]).count();
+        rows.map(count).collect()
+    };
+    let own_strokes = strokes(&glyph);
+    let has_strokes = |new: &HardGlyph| {
+        let new = strokes(new);
+        let other = new.iter().zip(&own_strokes).filter(|(a, b)| a != b).count();
+        other * 4 <= has_rows.iter().filter(|has| **has).count()
+    };
     let best = [(first, last), (first, last.saturating_sub(1)), (first + 1, last)]
         .into_iter()
         .filter(|(first, last)| first <= last)
         .flat_map(|all| [with(all, true), with(all, false)])
-        .filter(|new| rows(new) == has_rows)
+        .filter(|new| rows(new) == has_rows && has_strokes(new))
         .filter(|new| [true, false].map(|is_ink| new.parts(is_ink)) == parts)
         .filter(|new| lumps(new) <= lumpy)
         // Small signs such as * would be others with that.

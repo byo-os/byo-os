@@ -50,7 +50,7 @@ second time, its colors are kept (`stamp.rs`), up to 32 MB of them for the whole
 
 ## E-ink
 
-`Paper` makes a picture with the colors of a `Screen`: black and white, grays, colors in steps, or six inks. Colors in between are
+`Paper` makes a picture with the colors of a `Screen`: black and white, grays, colors in steps or with some bits, up to 16 inks, or 256 colors. Colors in between are
 patterns of dots. These don't depend on what is around them, so what hasn't changed keeps its dots, and the screen doesn't have to show
 it again. `show` returns what has really changed.
 
@@ -58,6 +58,24 @@ it again. `show` returns what has really changed.
 16 parts between two colors, or none or a half if there are many grays. It can only know what has one color from the list, as a slow gradient
 looks the same in the pixels. So it also works out what something translucent is on top of. Lines, letters and pale pictures get a pure
 color, and `dots` if they need some. See `tidy.rs`.
+
+## Areas
+
+`show` is told what is where, as an `Area` with the dots that suit it: even ones for what is plain, `Dither::Noise` for slow gradients and shadows, where a
+pattern would have visible edges, and a `Photo` for pictures. Those have the error of each pixel passed on to the next ones (Floyd–Steinberg, or Atkinson with
+black and white only), which is made once for the whole picture, so that it doesn't change if only a part is shown again. That is too slow and
+restless for videos, which get noise. `is_photo` finds out which pictures are photos.
+
+## 256 colors
+
+A `Palette` has 110 colors that never change: a cube of 4 × 6 × 4 steps of red, green and blue (one sees more steps of green), and 14 grays. The
+other 146 follow what is shown. All is drawn with the fixed ones first. Then `look_for` finds which colors would help the most, they get places that
+no pixel uses, and only then what is better with them is drawn again. So nothing flashes, as it did when programs exchanged the whole palette.
+
+## Packing
+
+`pack.rs` writes what a `Paper` has made as old hardware wants it: several pixels in a byte, planes of bits as in the 16 colors of EGA and VGA, Mode X with four
+planes of bytes, the two halves of CGA and the four of Hercules, or 16 bits for each pixel.
 
 ## Opposite colors
 

@@ -1,0 +1,3 @@
+# Medium would be as wide as bold from 16 pixels on, and bold has no space for flat strokes of two pixels at 14. See TUNED.md.
+GeistMono  500      14-17  =1
+GeistMono  600-900  14     =2/1

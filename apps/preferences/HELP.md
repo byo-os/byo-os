@@ -131,6 +131,9 @@ Open [Display](byo-settings:display) and drag the Scale slider. The recommended 
 
 To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
+If letters look blurry on a display with large pixels, turn off Smooth text in [Appearance](byo-settings:looks), or choose Only large text. Letters are then made of whole
+pixels.
+
 ## Change the resolution
 
 If BYO/OS runs right on the computer and not in a window or with a graphics card of its own, [Display](byo-settings:display) also has Resolution and Colors. The first resolution in the menu is the best one for your display. After choosing another one, choose Keep within 15 seconds. If you can’t see anything, wait, and the previous one comes back.

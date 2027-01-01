@@ -5,13 +5,13 @@
 //! thin for patterns: they get a color that there is, and only dots if they are hardly different from what is around them.
 
 use std::collections::HashMap;
-use std::sync::{Arc, LazyLock};
+use std::sync::Arc;
 
 use glam::{Vec3, Vec4};
 
 use crate::color::{decode, encode, from_srgb, to_srgb};
 use crate::item::{Item, Look};
-use crate::paper::{INKS, Mixed, Paper, Screen, gray};
+use crate::paper::{Ladder, Mixed, Paper, Screen, gray};
 use crate::shape::{Glyph, Glyphs, Mask};
 
 /// How much there can be of the brighter one of two colors, in 16 parts. With 3 or 5, for example, it isn't even.
@@ -29,36 +29,42 @@ const FAINT: f32 = 0.38;
 const UNSEEN: f32 = 0.012;
 /// Something that is at least that different from what it is on stays different from it.
 const SEEN: f32 = 0.03;
+/// What is at least as wide and high, by itself, is a symbol and not a letter.
+const SYMBOL: f32 = 14.0;
 /// A picture with less than that of itself becomes checks, as something that is disabled did on the first screens.
 const PALE: f32 = 0.75;
 
 /// Parts of two inks, by the color that they give
-static MIXES: LazyLock<HashMap<u32, Mixed>> = LazyLock::new(|| {
+pub(crate) fn mixes(inks: &[(u32, Vec3)]) -> HashMap<u32, Mixed> {
     let mut all = HashMap::new();
     let color = |light: Vec3| encode(light.extend(1.0));
-    for (i, (a, light)) in INKS.iter().enumerate() {
-        for (b, other) in &INKS[i + 1..] {
+    for (i, (a, light)) in inks.iter().enumerate() {
+        for (b, other) in &inks[i + 1..] {
+            // Dots of blue and yellow look like dirt, not like a color between them.
+            if is_opposite(*a, *b) {
+                continue;
+            }
             for part in EVEN_INKS {
                 let share = f32::from(part) / 16.0;
-                let mixed = Vec3::from(*light) * share + Vec3::from(*other) * (1.0 - share);
+                let mixed = *light * share + *other * (1.0 - share);
                 all.insert(color(mixed), Mixed::of(*a, part * 16, *b));
             }
         }
     }
-    for (ink, light) in INKS {
-        all.insert(color(Vec3::from(light)), Mixed::of(ink, 255, ink));
+    for (ink, light) in inks {
+        all.insert(color(*light), Mixed::of(*ink, 255, *ink));
     }
     all
-});
-
-/// What a color is exactly made of, if it is one of those
-pub(crate) fn known(rgb: u32) -> Option<Mixed> {
-    MIXES.get(&(rgb | 0xff00_0000)).copied()
 }
 
 /// How even the steps between `count` colors can be
 pub(crate) fn even(count: usize) -> &'static [u8] {
-    if count < 8 { &EVEN } else { &HALVES }
+    match count {
+        0..8 => &EVEN,
+        8..32 => &HALVES,
+        // As on all screens that had that many
+        _ => &HALVES[..1],
+    }
 }
 
 fn light(pixel: u32) -> Vec4 {
@@ -83,22 +89,46 @@ fn closest<T: Copy>(all: impl Iterator<Item = (T, Vec3)>, to: Vec3) -> Option<T>
     best.map(|(one, _)| one)
 }
 
+/// Whether two colors are on opposite sides of gray, such as blue and orange. Dots of them together look like dirt.
+fn is_opposite(a: u32, b: u32) -> bool {
+    hue(a).dot(hue(b)) < 0.0
+}
+
+/// Whether two colors have little to do with each other, such as purple and orange. Gray is a better replacement then.
+pub(crate) fn is_other_hue(a: u32, b: u32) -> bool {
+    // 60 degrees apart
+    !is_gray(a) && hue(a).dot(hue(b)) < 0.5
+}
+
+/// The direction from gray to a color
+fn hue(pixel: u32) -> Vec3 {
+    let [b, g, r, _] = pixel.to_le_bytes();
+    let all = Vec3::new(f32::from(r), f32::from(g), f32::from(b));
+    (all - Vec3::splat(all.element_sum() / 3.0)).normalize_or_zero()
+}
+
 impl Paper {
+    /// What a color is exactly made of, if it is one of those of [`mixes`]
+    pub(crate) fn known(&self, rgb: u32) -> Option<Mixed> {
+        self.mixes.get(&(rgb | 0xff00_0000)).copied()
+    }
+
     /// The closest gray number of sRGB that is an even pattern, or with `is_pure`, one without any
-    fn even_step(&self, value: u8, is_pure: bool) -> u8 {
+    fn even_step(ladder: &Ladder, value: u8, is_pure: bool) -> u8 {
         let parts = if is_pure {
-            &[0, 16][..]
+            &[0][..]
         } else {
-            even(self.values.len())
+            even(ladder.values.len())
         };
         let light = |v: u8| from_srgb(f32::from(v) / 255.0);
-        let all = self.values.windows(2).flat_map(|pair| {
+        let all = ladder.values.windows(2).flat_map(|pair| {
             let (low, high) = (light(pair[0]), light(pair[1]));
             let mixed = move |part: &u8| low + (high - low) * f32::from(*part) / 16.0;
             parts
                 .iter()
                 .map(move |p| (to_srgb(mixed(p)) * 255.0).round() as u8)
         });
+        let all = all.chain(ladder.values.last().copied());
         all.min_by_key(|v| v.abs_diff(value)).unwrap_or(value)
     }
 
@@ -112,29 +142,54 @@ impl Paper {
         let [b, g, r, _] = pixel.to_le_bytes();
         match self.screen {
             Screen::Mono | Screen::Gray(_) => {
-                let v = u32::from(self.even_step(gray(r, g, b), is_pure));
+                let v = u32::from(Self::even_step(&self.ladders[0], gray(r, g, b), is_pure));
                 light(v << 16 | v << 8 | v)
             }
-            Screen::Color(_) => {
-                let all = [b, g, r, 0xff].map(|v| self.even_step(v, is_pure));
-                light(u32::from_le_bytes(all))
+            Screen::Color(_) | Screen::Bits(..) => light(self.in_steps([r, g, b], is_pure)),
+            Screen::Indexed => {
+                let palette = self.palette();
+                if palette.is_some_and(|p| p.has(pixel)) {
+                    return color.truncate().extend(1.0);
+                }
+                if is_pure {
+                    return light(palette.map_or(pixel, |p| p.nearest(pixel)));
+                }
+                // Until it has one of its own, see `Palette`
+                let steps = self.in_steps([r, g, b], false);
+                if r == g && g == b && steps != pixel {
+                    let v = Self::even_step(&self.grays, r, false);
+                    return light(u32::from(v) * 0x01_0101);
+                }
+                light(steps)
             }
-            Screen::Inks => {
+            Screen::Inks(_) => {
+                let has_grays = self.inks.iter().filter(|i| is_gray(i.0)).count() > 1;
                 let can = |mixed: &Mixed| {
                     let is_pure = !is_pure || mixed.inks[0] == mixed.inks[2];
-                    is_pure && (!is_gray(pixel) || mixed.inks.iter().all(|ink| is_gray(*ink)))
+                    is_pure
+                        && (!is_gray(pixel)
+                            || !has_grays
+                            || mixed.inks.iter().all(|ink| is_gray(*ink)))
                 };
                 // One that is so pale that it would be taken for a gray is none of either.
                 let is_sure = |rgb: u32, mixed: &Mixed| {
                     is_gray(rgb) == mixed.inks.iter().all(|i| is_gray(*i))
                 };
-                let all = MIXES
+                let all = self
+                    .mixes
                     .iter()
-                    .filter(|(rgb, mixed)| can(mixed) && is_sure(**rgb, mixed));
+                    .filter(|(rgb, mixed)| can(mixed) && is_sure(**rgb, mixed))
+                    .filter(|(rgb, _)| !has_grays || is_gray(**rgb) || !is_other_hue(pixel, **rgb));
                 let all = all.map(|(rgb, _)| (*rgb, light(*rgb).truncate()));
                 closest(all, color.truncate()).map_or(color, light)
             }
         }
+    }
+
+    fn in_steps(&self, [r, g, b]: [u8; 3], is_pure: bool) -> u32 {
+        let [red, green, blue] = &self.ladders;
+        let step = |ladder: &Ladder, v: u8| Self::even_step(ladder, v, is_pure);
+        u32::from_le_bytes([step(blue, b), step(green, g), step(red, r), 0xff])
     }
 
     /// The color of a line, and whether it is only dots. `below` is what it is on, if that is known.
@@ -148,10 +203,12 @@ impl Paper {
             return (pure, pure != self.closest(below, true));
         }
         let around = self.solid(below);
-        let has_few = self.values.len() < 8;
+        let has_few = self.count() < 8 && self.screen != Screen::Indexed;
         // What is around it may have dots of its own. It has to be another color than all of them then.
         let is_even = around == self.closest(below, true);
-        if has_few && !is_even && is_gray(encode(pure)) {
+        let dots = self.known(encode(around));
+        let is_one_of_them = dots.is_some_and(|m| m.inks.contains(&encode(pure)));
+        if (has_few || is_one_of_them) && !is_even && is_gray(encode(pure)) {
             let end = if by < 0.0 { 0.0 } else { 1.0 };
             return (Vec3::splat(end).extend(1.0), false);
         }
@@ -162,6 +219,28 @@ impl Paper {
             Some(next) => (next, has_few && by.abs() < FAINT),
             None => (pure, false),
         }
+    }
+
+    /// The color of letters and symbols. If there are dots of it around them already, they would be gone, also if they are hardly
+    /// different anyway, such as what can't be used now. So they get the next one that there isn't.
+    fn letter(&self, color: Vec4, below: Option<Vec4>) -> Vec4 {
+        let (new, _) = self.line(color, below);
+        let Some(below) = below else {
+            return new;
+        };
+        let by = brightness(color) - brightness(below);
+        let dots = self.known(encode(self.solid(below)));
+        let Some(dots) = dots.filter(|m| m.inks[0] != m.inks[m.inks.len() - 1]) else {
+            return new;
+        };
+        let mut free = new;
+        while by != 0.0 && dots.inks.contains(&encode(free)) {
+            match self.next(free, by, true) {
+                Some(next) => free = next,
+                None => return new,
+            }
+        }
+        free
     }
 
     /// The same for a translucent line on something that has more than one color
@@ -197,17 +276,44 @@ impl Paper {
     }
 
     /// Give everything in `items` that has only one color one that looks good on this screen. `clear` is what is behind all
-    /// of them. What is translucent on top of only one color becomes opaque.
-    pub fn tidy(&self, items: &mut [Item], clear: Vec4) {
+    /// of them. What is translucent on top of only one color becomes opaque. Returns the colors that they had, and how many
+    /// pixels these have about, for [`Palette::retire`](crate::Palette::retire).
+    pub fn tidy(&self, items: &mut [Item], clear: Vec4) -> Vec<(u32, i64)> {
+        let mut all = Vec::new();
+        let mut add = |color: Vec4, area: i64| {
+            if self.screen == Screen::Indexed && color.w >= 1.0 && area > 0 {
+                all.push((encode(color), area));
+            }
+        };
+        add(clear, 1 << 20);
         // What they were before
         let mut solids: Vec<Option<Vec4>> = Vec::with_capacity(items.len());
         for i in 0..items.len() {
             let (before, rest) = items.split_at_mut(i);
             let item = &mut rest[0];
             let bounds = item.bounds();
+            if item.dots.is_some() {
+                // It was made for this, and what is between its dots stays.
+                solids.push(None);
+                continue;
+            }
+            // Light on something, and lines around it, hardly change the color of what is there.
+            let is_letters = matches!(item.look, Look::Glyphs(_));
             let below = || {
                 let first = before.iter().zip(&solids).rev().find(|(other, _)| {
-                    let can = !matches!(other.look, Look::Capture(_));
+                    let can = match other.look {
+                        Look::Capture(_) => false,
+                        Look::Relief(_)
+                        | Look::Edges(_)
+                        | Look::Splash(_)
+                        | Look::Shadow(_)
+                        | Look::Border(_)
+                        | Look::Glyphs(_) => !is_letters,
+                        _ => true,
+                    };
+                    // A line of dots is only next to what it belongs to, such as the shadow of a button that one can see through.
+                    let is_line = other.dots.is_some() && matches!(other.look, Look::Border(_));
+                    let can = can && !is_line;
                     can && other.bounds().touches(&bounds) && !other.hollow().contains(&bounds)
                 });
                 match first {
@@ -227,6 +333,7 @@ impl Paper {
                     if size.min_element() < LINE && size.max_element() > 2.0 * LINE {
                         let below = below();
                         if let Some(color) = on(l.color, below) {
+                            add(color, bounds.area() * 4);
                             let (color, is_dotted) = self.line(color, below);
                             l.color = color;
                             item.dots = is_dotted.then(|| size.min_element().round().max(1.0));
@@ -235,6 +342,7 @@ impl Paper {
                         let below = below();
                         if let Some(color) = on(l.color, below) {
                             solid = Some(color);
+                            add(color, bounds.area());
                             l.color = self.on(color, below);
                         }
                     }
@@ -252,6 +360,7 @@ impl Paper {
                             }
                             continue;
                         };
+                        add(seen, 4 * (bounds.width() + bounds.height()) as i64);
                         *color = match width < LINE {
                             true => {
                                 let (color, has_dots) = self.line(seen, below);
@@ -272,9 +381,17 @@ impl Paper {
                     let tidied = |glyph: &Glyph| {
                         let can = matches!(*glyph.mask, Mask::Alpha { .. }) && glyph.color.w > 0.0;
                         let color = on(glyph.color, below).filter(|_| can)?;
-                        Some(self.line(color, below).0)
+                        Some(self.letter(color, below))
                     };
                     let colors: Vec<_> = l.0.iter().map(tidied).collect();
+                    // Symbols that can't be used now are pale. Letters have to be easy to read, also if they are.
+                    if let [symbol] = &l.0[..]
+                        && self.count() == 2
+                        && symbol.mask.size().min_element() >= SYMBOL
+                        && symbol.color.w < PALE
+                    {
+                        item.dots = Some(1.0);
+                    }
                     let is_new = l.0.iter().zip(&colors);
                     if is_new
                         .into_iter()
@@ -287,7 +404,7 @@ impl Paper {
                         *l = Arc::new(all);
                     }
                 }
-                Look::Picture(l) if self.values.len() == 2 && l.tint.w > 0.0 && l.tint.w < PALE => {
+                Look::Picture(l) if self.count() == 2 && l.tint.w > 0.0 && l.tint.w < PALE => {
                     l.tint.w = 1.0;
                     item.dots = Some(1.0);
                 }
@@ -295,12 +412,14 @@ impl Paper {
             }
             solids.push(solid);
         }
+        all
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ink::Inks;
     use crate::item::Clip;
     use crate::paint::{Options, Surfaces, paint};
     use crate::pixmap::Pixmap;
@@ -331,7 +450,7 @@ mod tests {
         let all = Region::from(drawn.rect());
         paint(&items, &all, &mut drawn, &mut Surfaces::new(), &options);
         let mut to = Pixmap::new(SIZE);
-        paper.show(&drawn, &mut to, drawn.rect());
+        paper.show(&drawn, &mut to, drawn.rect(), &[]);
         to
     }
 
@@ -349,7 +468,11 @@ mod tests {
             Screen::Gray(4),
             Screen::Gray(16),
             Screen::Color(16),
-            Screen::Inks,
+            Screen::Inks(Inks::six()),
+            Screen::Inks(Inks::vga()),
+            Screen::Bits(5, 6, 5),
+            Screen::Bits(3, 3, 2),
+            Screen::Indexed,
         ];
         for screen in screens {
             for v in (0..=255_u32).step_by(3) {
@@ -373,7 +496,11 @@ mod tests {
             Screen::Gray(4),
             Screen::Gray(16),
             Screen::Color(4),
-            Screen::Inks,
+            Screen::Inks(Inks::six()),
+            Screen::Inks(Inks::vga()),
+            Screen::Bits(5, 6, 5),
+            Screen::Bits(3, 3, 2),
+            Screen::Indexed,
         ] {
             let paper = Paper::new(screen);
             for v in (0..=0xff_ffff_u32).step_by(0x3713) {
@@ -544,6 +671,97 @@ mod tests {
             }
             assert!(x > 0 && y > 0 && x < 31 && y < 31, "{x} {y}");
             next.extend([(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)]);
+        }
+    }
+
+    #[test]
+    fn no_ink_stands_for_its_opposite() {
+        let paper = Paper::new(Screen::Inks(Inks::parse("black,white,#ff8000").unwrap()));
+        for (color, is_colored) in [(0x3b_82f6, false), (0x10_b981, false), (0xf5_9e0b, true)] {
+            for is_pure in [false, true] {
+                let new = encode(paper.closest(light(color), is_pure));
+                assert_eq!(!is_gray(new), is_colored, "{color:06x} became {new:08x}");
+            }
+        }
+    }
+
+    #[test]
+    fn symbols_that_are_pale_are_dots() {
+        let symbol = |opacity: f32| {
+            let mask = Mask::Alpha {
+                width: 16,
+                alpha: vec![255; 256],
+            };
+            let glyph = Glyph {
+                mask: Arc::new(mask),
+                at: Vec2::new(4.0, 4.0),
+                color: light(0x91_9191).truncate().extend(opacity),
+            };
+            let place = Affine2::IDENTITY;
+            let look = Look::Glyphs(Arc::new(Glyphs(vec![glyph])));
+            let mut items = vec![Item::new((1, 0), place, Clip::all(), look)];
+            Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE);
+            let mut to = Pixmap::from_pixels(UVec2::splat(24), vec![0xffff_ffff; 24 * 24]);
+            let mut all = Region::default();
+            all.add(to.rect());
+            let options = Options::default();
+            paint(&items, &all, &mut to, &mut Surfaces::default(), &options);
+            let pixels = (0..24).flat_map(|y| to.row(y).to_vec());
+            pixels.filter(|p| *p == 0xff00_0000).count()
+        };
+        assert_eq!((symbol(1.0), symbol(0.4)), (256, 128));
+    }
+
+    #[test]
+    fn a_line_of_dots_around_it_hides_nothing() {
+        let border = Border {
+            shape: RoundBox::new(Vec2::splat(20.0), Corners::default()),
+            widths: Vec4::new(0.0, 0.0, 1.0, 1.0),
+            colors: [Vec4::W; 4],
+        };
+        let mut dots = Item::new(
+            (1, 0),
+            Affine2::from_translation(vec2(5.0, 5.0)),
+            Clip::all(),
+            Look::Border(border),
+        );
+        dots.dots = Some(1.0);
+        let button = fill(2, vec2(4.0, 4.0), Vec2::splat(20.0), 0xff_ffff, 0.5);
+        let mut items = vec![dots, button];
+        Paper::new(Screen::Mono).tidy(&mut items, Vec4::ONE);
+        let Look::Fill(button) = &items[1].look else {
+            unreachable!()
+        };
+        assert_eq!(button.color, Vec4::ONE, "it is known what is below");
+    }
+
+    #[test]
+    fn a_wrong_hue_is_worse_than_gray() {
+        let paper = Paper::new(Screen::Inks(Inks::parse("black,white,orange").unwrap()));
+        for purple in [0xc0_90c8, 0x80_4090, 0xe0_c0e0] {
+            assert!(paper.reachable(purple | 0xff00_0000).1, "{purple:06x}");
+            let new = encode(paper.closest(light(purple), false));
+            assert!(is_gray(new), "{purple:06x} became {new:08x}");
+        }
+        let new = encode(paper.closest(light(0xf0_a040), false));
+        assert!(!is_gray(new), "orange became {new:08x}");
+    }
+
+    #[test]
+    fn blue_stays_blue_if_there_is_a_blue_ink() {
+        let paper = Paper::new(Screen::Inks(Inks::vga()));
+        for (color, name) in [
+            (0x3b_82f6, "blue"),
+            (0x10_b981, "green"),
+            (0xef_4444, "red"),
+        ] {
+            let new = encode(paper.closest(light(color), false));
+            assert!(!is_gray(new), "{name} became {new:08x}");
+            let [first, _, last] = paper.known(new).unwrap().inks;
+            assert!(
+                !is_opposite(first, last),
+                "{name}: {first:08x} and {last:08x}"
+            );
         }
     }
 }

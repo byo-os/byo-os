@@ -10,6 +10,7 @@ pretends to be a GPU, as only what has changed is drawn.
 | `--software=direct`   | all is drawn right into the picture of the screen                                              |
 | `--software=simple`   | the same, without soft shadows, relief and motion, for very slow computers                     |
 | `--eink[=<colors>]`   | like `simple`, with the colors of [e-ink](#e-ink)                                              |
+| `--colors=<colors>`   | only as many colors as [old screens](#few-colors) had. Can be together with the others           |
 | `--gpu`               | uses a GPU, or a driver that pretends to be one, in any case                                   |
 
 `./run.sh` takes them, too. Without any, a GPU is used if there is one. On Linux, that is if there is a `/dev/dri/renderD*`, `/dev/nvidia0`
@@ -52,7 +53,8 @@ takes about a quarter less time than a window, most of which is for everything e
 ## E-ink
 
 `<colors>` is `mono`, `gray4`, `gray16` (the usual one), `color` (16 steps of red, green and blue, as with a filter in front of gray e-ink)
-or `color6` (black, white, red, yellow, green and blue ink). Everything in between is a pattern of dots, which stay the same as long as
+`color6` (black, white, red, yellow, green and blue ink), or `inks:` with those that a panel has, such as `inks:black,white,orange`. An ink is a
+name, `#rrggbb`, or `orange=#c8641e`, where the second one is what it really looks like, if someone has measured that. Everything in between is a pattern of dots, which stay the same as long as
 what is there does.
 
 Nothing moves or fades, contrast is high, and there is a new picture at most every 120 ms, with all that has happened until then. The
@@ -75,18 +77,62 @@ without any, and what is different from what it is on stays so. With four grays 
   narrower than on other screens because of that.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
 
-Gradients and pictures have all patterns, as one would see where they go from one to another otherwise.
+- Shadows aren't soft, as they would only be dirt. Things that are above others have one of every other pixel at the right and below, 4 pixels wide for
+  the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a single line of dots, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
+
+Gradients have all patterns, as one would see where they go from one to another otherwise. [Photos](#photos-and-videos) have none.
+
+A color that no mix of the inks can be becomes the closest one that they can, and a gray instead of one on the other side of the color wheel: with black,
+white and orange, blue is gray.
 
 The compositor shows this in a window, or full screen. It doesn't talk to panels itself: there are many kinds, and how and when they
 refresh is up to their driver. A program for one starts the compositor with `--headless --eink`, makes a `virtual-screen`, and gets each
 picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 
+## Few colors
+
+`--colors` is for screens that are as fast as others, but have fewer colors:
+
+| Colors                    | What they are                                                                     |
+|---------------------------|-----------------------------------------------------------------------------------|
+| `565`, `555`, `444`, `332`| bits of red, green and blue. `565` is what is usually called 16-bit color          |
+| `256`                     | [a palette](#256-colors) that changes with what is shown                           |
+| `64`, `8`                 | 2 bits or one for each of red, green and blue                                      |
+| `16` or `vga`, `cga`      | the colors that VGA and CGA begin with                                             |
+| `gray64`, `gray16`, `gray4`, `mono` | grays                                                                    |
+| `inks:…`                  | any up to 16 colors, as for e-ink                                                 |
+| `all`                     | no limit                                                                          |
+
+Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass.
+
+A window still gets all 24 bits for each pixel, so this shows what it would look like. On [`--kms`](KMS.md#few-colors), it happens by itself, as the screen has it. `Layout` of `byo-raster` writes them as such screens want them, packed
+or in planes.
+
+### 256 colors
+
+The first 110 colors never change: a cube with 4 steps of red, 6 of green and 4 of blue, and grays, so that there are 16 with black and white. All can
+be drawn with patterns of these. The other 146 are for what is on the screen: first for things with one color, such as
+those of the theme, unless the cube has them, and then for pictures.
+
+On old systems, all flashed in wrong colors when the palette changed. Here, colors that will be replaced are left out first: what
+had them is drawn with patterns of others, and only after that is on the screen, they change, and all is drawn once more with the new ones. That
+happens at most every 700 ms, and only if it makes things clearly better.
+
+### Photos and videos
+
+How colors are mixed depends on what something is:
+
+- Things with one color have even patterns.
+- Photos that stay as they are have what is wrong about each pixel passed on to those next to it (Floyd and Steinberg, or Atkinson in black and white). This is
+  done once for the whole photo, and kept, so it doesn't flicker when something moves in front of it. A picture is a photo if it is at least 48 pixels wide and high and has many colors.
+- Videos, and photos for as long as they move, have noise that is the same in each picture, or they would flicker. So do gradients and shadows with 256 colors.
+
 ## How it works
 
 `software/collect.rs` finds what each camera would draw after Bevy has done the layout, as a list for [`byo-raster`](../../libs/raster/RASTER.md).
 `painter.rs` compares it with the last one and draws the difference, and `present.rs` puts it into the windows, with only the changed parts
-where the system can do that. Each window is an `Output` (`output.rs`), and so are the screens of [`--kms`](KMS.md). If one of these has fewer colors, `store.rs` writes
-the pixels as it has them. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
+where the system can do that. Each window is an `Output` (`output.rs`), and so are the screens of [`--kms`](KMS.md). If one of these has fewer colors, `store.rs` knows
+which, and how they are in memory. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
 
 `RUST_LOG=byo_compositor::software=trace` says how many pixels were drawn and how long it took. The tests compare what was drawn bit by bit with
 the same from the start, for each of the flags.

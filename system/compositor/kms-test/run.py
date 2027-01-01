@@ -355,7 +355,10 @@ def crash(machine):
     machine.until("after-crash", lambda p: close(p.mean(0.5, 0.9), (0, 0, 0)))
     machine.keys("alt", "f3")
     lit = lambda p: sum(v > 100 for v in p.pixels)  # noqa: E731
-    before = lit(machine.until("shell", lambda p: lit(p) > 500))
+    machine.until("shell", lambda p: lit(p) > 500)
+    # The console is drawn bit by bit.
+    time.sleep(1)
+    before = lit(machine.picture("all-of-it"))
     for key in "echo":
         machine.keys(key)
     machine.until("typed", lambda p: lit(p) > before + 200)
@@ -531,7 +534,7 @@ TESTS = {
     "fbdev-cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrusfb psmouse", colors([("f6", 16)])),
     "fbdev-aty128": (["-device", "ati-vga,model=rage128p"], ["--kms"], "aty128fb psmouse", colors([("f6", 16)])),
     # 16 colors, with each bit in a plane of its own
-    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([], 75), "vga=0x112"),
+    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([], 90), "vga=0x112"),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
     "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),

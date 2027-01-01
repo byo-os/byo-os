@@ -1,0 +1,779 @@
+# What isn't here is drawn by itself. See TUNED.md.
+pixel-size: 11
+weight: 400
+
+# "
+u+0022:
+    @.@
+    @.@
+    @.@
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: 5
+
+# $
+u+0024:
+    ..@..
+    .@@@@
+    @.@..
+    @.@..
+    .@@@.
+    ..@.@
+    ..@.@
+    @@@@.
+    ..@..
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: -1
+
+# %
+u+0025:
+    .@....@..
+    @.@..@...
+    @.@..@...
+    .@..@....
+    ....@..@.
+    ...@..@.@
+    ...@..@.@
+    ..@....@.
+
+    left-bearing: 0
+    right-bearing: 0
+
+# &
+u+0026:
+    .@@....
+    @..@...
+    @..@...
+    .@@....
+    @.@..@.
+    @..@.@.
+    @...@..
+    .@@@.@.
+
+    left-bearing: 1
+    right-bearing: 0
+
+# (
+u+0028:
+    ..@
+    .@.
+    .@.
+    @..
+    @..
+    @..
+    @..
+    .@.
+    .@.
+    ..@
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -2
+
+# )
+u+0029:
+    @..
+    .@.
+    .@.
+    ..@
+    ..@
+    ..@
+    ..@
+    .@.
+    .@.
+    @..
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -2
+
+# *
+u+002a:
+    ..@..
+    ..@..
+    @@@@@
+    .@.@.
+    @...@
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 3
+
+# +
+u+002b:
+    ..@..
+    ..@..
+    @@@@@
+    ..@..
+    ..@..
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 1
+
+# 0
+u+0030:
+    .@@@.
+    @...@
+    @...@
+    @...@
+    @...@
+    @...@
+    @...@
+    .@@@.
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 2
+u+0032:
+    .@@@.
+    @...@
+    ....@
+    ....@
+    ...@.
+    ..@..
+    .@...
+    @@@@@
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 3
+u+0033:
+    @@@@.
+    ....@
+    ....@
+    .@@@.
+    ....@
+    ....@
+    ....@
+    @@@@.
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 5
+u+0035:
+    @@@@@
+    @....
+    @....
+    @@@@.
+    ....@
+    ....@
+    ....@
+    @@@@.
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 6
+u+0036:
+    ..@@@
+    .@...
+    @....
+    @@@@.
+    @...@
+    @...@
+    @...@
+    .@@@.
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 7
+u+0037:
+    @@@@@
+    ....@
+    ...@.
+    ...@.
+    ..@..
+    ..@..
+    .@...
+    .@...
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 8
+u+0038:
+    .@@@.
+    @...@
+    @...@
+    .@@@.
+    @...@
+    @...@
+    @...@
+    .@@@.
+
+    left-bearing: 0
+    right-bearing: 1
+
+# 9
+u+0039:
+    .@@@.
+    @...@
+    @...@
+    @...@
+    .@@@@
+    ....@
+    ...@.
+    @@@..
+
+    left-bearing: 0
+    right-bearing: 1
+
+# <
+u+003c:
+    ....@
+    ..@@.
+    @@...
+    ..@@.
+    ....@
+
+    left-bearing: 1
+    right-bearing: 0
+    shift-up: 1
+
+# >
+u+003e:
+    @....
+    .@@..
+    ...@@
+    .@@..
+    @....
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 1
+
+# @
+u+0040:
+    ..@@@@..
+    .@....@.
+    @..@@@.@
+    @.@..@.@
+    @.@..@.@
+    @.@..@.@
+    @..@@@@.
+    @.......
+    .@@@@@..
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: -1
+
+# C
+u+0043:
+    ..@@@@
+    .@....
+    @.....
+    @.....
+    @.....
+    @.....
+    .@....
+    ..@@@@
+
+    left-bearing: 1
+    right-bearing: 0
+
+# D
+u+0044:
+    @@@@..
+    @...@.
+    @....@
+    @....@
+    @....@
+    @....@
+    @...@.
+    @@@@..
+
+    left-bearing: 1
+    right-bearing: 1
+
+# M
+u+004d:
+    @......@
+    @@....@@
+    @@....@@
+    @.@..@.@
+    @.@..@.@
+    @.@..@.@
+    @..@@..@
+    @..@@..@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# N
+u+004e:
+    @@...@
+    @@...@
+    @.@..@
+    @.@..@
+    @..@.@
+    @..@.@
+    @...@@
+    @...@@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# Q
+u+0051:
+    ..@@@..
+    .@...@.
+    @.....@
+    @.....@
+    @.....@
+    @.....@
+    .@...@.
+    ..@@@..
+    ....@..
+    .....@.
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: -2
+
+# S
+u+0053:
+    .@@@
+    @...
+    @...
+    @...
+    .@@.
+    ...@
+    ...@
+    @@@.
+
+    left-bearing: 1
+    right-bearing: 1
+
+# W
+u+0057:
+    @...@...@
+    @...@...@
+    .@.@.@.@.
+    .@.@.@.@.
+    .@.@.@.@.
+    .@.@.@.@.
+    ..@...@..
+    ..@...@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# X
+u+0058:
+    @....@
+    .@..@.
+    .@..@.
+    ..@@..
+    ..@@..
+    .@..@.
+    .@..@.
+    @....@
+
+    left-bearing: 0
+    right-bearing: 0
+
+# Y
+u+0059:
+    @...@
+    @...@
+    .@.@.
+    .@.@.
+    ..@..
+    ..@..
+    ..@..
+    ..@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# Z
+u+005a:
+    @@@@@@
+    .....@
+    ....@.
+    ...@..
+    ..@...
+    .@....
+    @.....
+    @@@@@@
+
+    left-bearing: 0
+    right-bearing: 1
+
+# ^
+u+005e:
+    ..@..
+    .@.@.
+    .@.@.
+    @...@
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 4
+
+# a
+u+0061:
+    .@@@.
+    ....@
+    .@@@@
+    @...@
+    @..@@
+    .@@.@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# k
+u+006b:
+    @....
+    @....
+    @..@.
+    @.@..
+    @@...
+    @.@..
+    @..@.
+    @...@
+
+    left-bearing: 1
+    right-bearing: 0
+
+# m
+u+006d:
+    @@@@.@@@.
+    @...@...@
+    @...@...@
+    @...@...@
+    @...@...@
+    @...@...@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# s
+u+0073:
+    .@@@
+    @...
+    .@..
+    ..@.
+    ...@
+    @@@.
+
+    left-bearing: 1
+    right-bearing: 1
+
+# u
+u+0075:
+    @...@
+    @...@
+    @...@
+    @...@
+    @...@
+    .@@@@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# v
+u+0076:
+    @...@
+    @...@
+    .@.@.
+    .@.@.
+    .@.@.
+    ..@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# w
+u+0077:
+    @...@...@
+    @..@.@..@
+    .@.@.@.@.
+    .@.@.@.@.
+    ..@...@..
+    ..@...@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# x
+u+0078:
+    @...@
+    .@.@.
+    ..@..
+    ..@..
+    .@.@.
+    @...@
+
+    left-bearing: 0
+    right-bearing: 0
+
+# y
+u+0079:
+    @...@
+    @...@
+    .@.@.
+    .@.@.
+    .@.@.
+    ..@..
+    ..@..
+    .@...
+    @....
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -3
+
+# z
+u+007a:
+    @@@@@
+    ...@.
+    ..@..
+    .@...
+    @....
+    @@@@@
+
+    left-bearing: 0
+    right-bearing: 1
+
+# {
+u+007b:
+    ..@@
+    .@..
+    .@..
+    .@..
+    .@..
+    @...
+    .@..
+    .@..
+    .@..
+    ..@@
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -2
+
+# }
+u+007d:
+    @@..
+    ..@.
+    ..@.
+    ..@.
+    ..@.
+    ...@
+    ..@.
+    ..@.
+    ..@.
+    @@..
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -2
+
+# ©
+u+00a9:
+    ..@@@@@..
+    .@.....@.
+    @...@@..@
+    @..@....@
+    @..@....@
+    @...@@..@
+    .@.....@.
+    ..@@@@@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# «
+u+00ab:
+    ..@..@
+    .@..@.
+    @..@..
+    .@..@.
+    ..@..@
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: 1
+
+# ®
+u+00ae:
+    ..@@@@@..
+    .@.....@.
+    @..@@...@
+    @..@.@..@
+    @..@@...@
+    @..@.@..@
+    .@.....@.
+    ..@@@@@..
+
+    left-bearing: 0
+    right-bearing: 0
+
+# ±
+u+00b1:
+    ..@..
+    ..@..
+    @@@@@
+    ..@..
+    ..@..
+    .....
+    @@@@@
+
+    left-bearing: 0
+    right-bearing: 1
+
+# »
+u+00bb:
+    @..@..
+    .@..@.
+    ..@..@
+    .@..@.
+    @..@..
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: 1
+
+# ×
+u+00d7:
+    @...@
+    .@.@.
+    ..@..
+    .@.@.
+    @...@
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: 1
+
+# æ
+u+00e6:
+    @@@@.@@@.
+    ....@...@
+    .@@@@@@@@
+    @...@....
+    @...@....
+    .@@@.@@@@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# ð
+u+00f0:
+    .@.@@
+    .@@@.
+    ....@
+    .@@@@
+    @...@
+    @...@
+    @...@
+    .@@@.
+
+    left-bearing: 1
+    right-bearing: 1
+
+# ø
+u+00f8:
+    .@@@@
+    @..@@
+    @.@.@
+    @.@.@
+    @@..@
+    @@@@.
+
+    left-bearing: 1
+    right-bearing: 1
+
+# œ
+u+0153:
+    .@@@.@@@.
+    @...@...@
+    @...@@@@@
+    @...@....
+    @...@....
+    .@@@.@@@@
+
+    left-bearing: 1
+    right-bearing: 1
+
+# ‘
+u+2018:
+    .@
+    @.
+    @.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 5
+
+# ’
+u+2019:
+    .@
+    .@
+    @.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 5
+
+# “
+u+201c:
+    .@.@
+    @.@.
+    @.@.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 5
+
+# ”
+u+201d:
+    .@.@
+    .@.@
+    @.@.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 5
+
+# „
+u+201e:
+    .@.@
+    .@.@
+    @.@.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: -2
+
+# •
+u+2022:
+    .@.
+    @@@
+    .@.
+
+    left-bearing: 1
+    right-bearing: 1
+    shift-up: 2
+
+# ™
+u+2122:
+    @@@.@...@
+    .@..@@.@@
+    .@..@.@.@
+    .@..@...@
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: 4

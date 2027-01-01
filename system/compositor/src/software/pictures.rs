@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use bevy::asset::AssetId;
 use bevy::prelude::*;
-use byo_raster::Pixmap;
+use byo_raster::{Mask, Pixmap};
 use wgpu_types::TextureFormat;
 
 /// The pixels of something, whose colors aren't multiplied by alpha, and whether one can't see through it anywhere
@@ -19,6 +19,17 @@ pub struct Pictures {
     converted: HashMap<AssetId<Image>, Option<Pixels>>,
     /// What was made here, such as the frames of a buffer. Their images have no pixels.
     made: HashMap<AssetId<Image>, Pixels>,
+    /// What is in one color, with pixels that are all or nothing, by how wide and high it is
+    symbols: HashMap<(AssetId<Image>, UVec2), Option<Symbol>>,
+}
+
+/// A symbol such as a magnifying glass, and where it is from the corner of its picture
+#[derive(Clone, Debug)]
+pub struct Symbol {
+    pub mask: Arc<Mask>,
+    pub at: IVec2,
+    /// As light
+    pub color: Vec3,
 }
 
 impl Pictures {
@@ -42,6 +53,22 @@ impl Pictures {
         known.or_insert_with(|| convert(images.get(image)?)).clone()
     }
 
+    /// A picture in one color as whole pixels, if it is small and has only one. Smooth edges would be dots with few colors.
+    pub fn symbol(
+        &mut self,
+        image: AssetId<Image>,
+        images: &Assets<Image>,
+        size: UVec2,
+    ) -> Option<Symbol> {
+        if let Some(known) = self.symbols.get(&(image, size)) {
+            return known.clone();
+        }
+        let (pixels, is_opaque) = self.get(image, images)?;
+        let found = (!is_opaque).then(|| symbol(&pixels, size)).flatten();
+        self.symbols.insert((image, size), found.clone());
+        found
+    }
+
     pub fn made(&self, image: AssetId<Image>) -> Option<&Pixels> {
         self.made.get(&image)
     }
@@ -53,14 +80,49 @@ impl Pictures {
     /// Its image has other pixels now.
     pub fn is_other(&mut self, image: AssetId<Image>) {
         self.converted.remove(&image);
+        self.symbols.retain(|(of, _), _| *of != image);
     }
 
     /// Returns its number, if it had one.
     pub fn is_gone(&mut self, image: AssetId<Image>) -> Option<u64> {
-        self.converted.remove(&image);
+        self.is_other(image);
         self.made.remove(&image);
         self.ids.remove(&image)
     }
+}
+
+fn symbol(pixels: &Pixmap, size: UVec2) -> Option<Symbol> {
+    /// Larger ones are pictures, where strokes don't matter as much.
+    const LARGEST: u32 = 64;
+    /// How different the colors can be
+    const SAME: i32 = 24;
+    let own = pixels.size();
+    let scale = size.x as f32 / own.x.max(1) as f32;
+    let is_as_high = (own.y as f32 * scale - size.y as f32).abs() < 1.0;
+    if size.max_element() > LARGEST || own.max_element() > 4 * LARGEST || !is_as_high {
+        return None;
+    }
+    let rows = (0..own.y).flat_map(|y| pixels.row(y));
+    let parts = |pixel: u32| {
+        let [b, g, r, _] = pixel.to_le_bytes();
+        IVec3::new(r.into(), g.into(), b.into())
+    };
+    let mut seen = rows.clone().filter(|p| **p >> 24 >= 0x80);
+    let first = *seen.next()?;
+    if seen.any(|p| (parts(*p) - parts(first)).abs().max_element() > SAME) {
+        return None;
+    }
+    let alpha: Vec<u8> = rows.map(|p| (*p >> 24) as u8).collect();
+    let drawn = bevy::text::hard::symbol(&alpha, own.x, scale);
+    let alpha = drawn.pixels.iter().map(|is_on| u8::from(*is_on) * 255);
+    Some(Symbol {
+        mask: Arc::new(Mask::Alpha {
+            width: drawn.width,
+            alpha: alpha.collect(),
+        }),
+        at: IVec2::new(drawn.left, drawn.top),
+        color: byo_raster::decode(first | 0xff00_0000).truncate(),
+    })
 }
 
 fn convert(image: &Image) -> Option<Pixels> {

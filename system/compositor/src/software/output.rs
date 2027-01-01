@@ -7,8 +7,9 @@ use std::sync::Arc;
 
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
-use byo_raster::IRect;
+use byo_raster::{IRect, Screen};
 
+use super::store::screen_of;
 use crate::pointer::Pointer;
 
 /// How pixels are in memory. Numbers with more than one byte begin with the lowest one.
@@ -106,6 +107,13 @@ pub trait Output {
 pub struct Outputs(pub EntityHashMap<Box<dyn Output>>);
 
 impl Outputs {
+    /// The colors that all of them have, if these are only a few
+    pub fn screen(&self) -> Option<Screen> {
+        let mut all = self.0.values().map(|o| screen_of(o.format()));
+        let first = all.next()?;
+        first.filter(|_| all.all(|other| other == first))
+    }
+
     /// Whether all of them can take a picture now, if they know
     pub fn are_ready(&self) -> Option<bool> {
         let known = self.0.values().filter_map(|o| o.is_ready());

@@ -1,0 +1,202 @@
+# What isn't here is drawn by itself. See TUNED.md.
+pixel-size: 14
+weight: 400
+
+# 7
+u+0037:
+    @@@@@@
+    @@@@@@
+    @...@.
+    ....@.
+    ...@..
+    ..@@..
+    .@@...
+    .@@...
+    @@....
+
+    left-bearing: 1
+    right-bearing: -1
+
+# 8
+u+0038:
+    ..@@@@
+    .@@..@
+    .@@..@
+    .@@@@.
+    ..@@@.
+    .@.@@@
+    @@..@@
+    @@..@.
+    .@@@..
+
+    left-bearing: 1
+    right-bearing: 1
+
+# 9
+u+0039:
+    ..@@@.
+    .@@.@@
+    @@..@@
+    @@..@@
+    @@..@@
+    .@@@@@
+    ...@@.
+    ..@@..
+    .@@...
+    @.....
+
+    left-bearing: 1
+    right-bearing: 0
+    shift-up: -1
+
+# :
+u+003a:
+    .@@
+    .@@
+    ...
+    ...
+    ...
+    @@.
+    @@.
+
+    left-bearing: 1
+    right-bearing: 0
+
+# ;
+u+003b:
+    ..@@
+    ..@@
+    ....
+    ....
+    ....
+    .@@.
+    .@@.
+    ..@.
+    @@..
+
+    left-bearing: 0
+    right-bearing: 0
+    shift-up: -2
+
+# A
+u+0041:
+    .....@@.
+    ....@@@.
+    ....@@@.
+    ...@.@@.
+    ...@.@@.
+    ..@@@@@.
+    ..@..@@.
+    .@...@@.
+    @@..@@@@
+
+    left-bearing: 0
+    right-bearing: 1
+
+# M
+u+004d:
+    ..@@@....@@@
+    ..@@@...@@@.
+    ..@@@...@@@.
+    .@.@@...@@@.
+    .@.@@..@.@@.
+    .@..@@@..@@.
+    .@..@@@..@@.
+    .@..@@..@@..
+    @@..@...@@@.
+
+    left-bearing: 0
+    right-bearing: 0
+
+# i
+u+0069:
+    ..@@
+    ..@@
+    ....
+    .@@@
+    .@@.
+    .@@.
+    .@@.
+    .@@.
+    @@@.
+    @@@.
+
+    left-bearing: 0
+    right-bearing: 0
+
+# “
+u+201c:
+    .@..@
+    @..@.
+    @@.@@
+    @@.@@
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 5
+
+# ”
+u+201d:
+    @@.@@
+    @@.@@
+    .@..@
+    @..@.
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 5
+
+# „
+u+201e:
+    @@.@@
+    @@.@@
+    .@..@
+    @..@.
+
+    left-bearing: 0
+    right-bearing: 2
+    shift-up: -2
+
+# ‘
+u+2018:
+    .@
+    @.
+    @@
+    @@
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 5
+
+# ’
+u+2019:
+    @@
+    @@
+    .@
+    @.
+
+    left-bearing: 2
+    right-bearing: 0
+    shift-up: 5
+
+# ‚
+u+201a:
+    @@
+    @@
+    .@
+    @.
+
+    left-bearing: 0
+    right-bearing: 1
+    shift-up: -2
+
+# ™
+u+2122:
+    @@@@@.@...@
+    ..@...@@.@@
+    ..@...@.@.@
+    ..@...@...@
+
+    left-bearing: 1
+    right-bearing: 0
+    shift-up: 5

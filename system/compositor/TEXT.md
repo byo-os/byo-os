@@ -45,6 +45,13 @@ The file is read when the object is made or changed, not later. If it isn't a fo
 After fonts were installed or removed, `font-library` objects have another `version`, and the compositor looks for
 all fonts of the system again. Text that uses them changes without anyone doing something for it.
 
+### Without smooth edges
+
+With `text-smoothing=off` of [`appearance`](../../services/DESKTOP.md#appearance), letters are made of whole pixels, as they always are on
+[screens with few colors](SOFTWARE.md#e-ink). With a number, only those of text that is smaller than that many pixels of the display are: `18` is about
+what Windows and Mac OS did when they began to have smooth text. This works with and without a GPU, and only makes sense on displays that aren't sharp. Text can become a bit wider
+or narrower, as each letter is a whole number of pixels wide. Text that is scaled or turned looks rough.
+
 ## Marks
 
 What is drawn behind or over text without changing where anything is:

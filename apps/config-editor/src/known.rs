@@ -101,7 +101,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 400] = [
+static KEYS: [Known; 401] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -144,6 +144,8 @@ static KEYS: [Known; 400] = [
         "With “off”, shaking the pointer doesn’t make it larger."),
     key("appearance", "pointer-theme", "''", &["", "system"],
         "With “system”, the pointers of the system’s theme are used."),
+    key("appearance", "text-smoothing", "''", &["", "on", "off"],
+        "With “off”, letters are made of whole pixels. A number, such as “18”, is the size in pixels from which on they are smooth."),
     key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "cupertino-pinstripe", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
         "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."),
     key("appearance", "theme-accent", "''", &[],

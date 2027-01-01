@@ -1,0 +1,5 @@
+# Strokes of Medium have 1.4 pixels at 13, and are broken if they become 1. Those of Bold have 2.6 at 16, and are broken if they become 2. See TUNED.md.
+#
+# family  weights  sizes  strokes
+FiraCode  500  13     =2/1
+FiraCode  700  16-17  =3

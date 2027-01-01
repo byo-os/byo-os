@@ -1,0 +1,3 @@
+# Flat strokes of half a pixel too many look torn in these sizes, so they are made even.
+OpenSans  700  13  =2
+OpenSans  600  14  =2/1
