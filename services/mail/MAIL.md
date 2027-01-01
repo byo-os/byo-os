@@ -110,6 +110,10 @@ Nothing is sent without it, unless the server is on this computer. The certifica
 nothing is sent, not even the name. Only for a server that people know, such as one at home, they can say that this one certificate is fine: `imap-pin` and `smtp-pin`
 are its SHA-256. If the server has another one later, it is refused again.
 
+## The badge
+
+How much is unread in all inboxes is the [badge](../apps/APPS.md#badges) of `byo-mailbox`, also while it is closed.
+
 ## Settings
 
 They are in the domain `mail` of the [settings](../settings/SETTINGS.md), and `byo-mailbox` shows them with Ctrl+,:

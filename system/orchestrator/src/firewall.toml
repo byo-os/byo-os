@@ -35,6 +35,8 @@ rules = [
   # What icons are drawn from. Whoever wants one uses `+icon name="app:…"`, so that it looks as people have chosen.
   "deny  make    app-icon",
   "deny  observe app-icon",
+  # How much is new in an app, from a service that knows it. Apps say it in their `app` object, which is only about themselves.
+  "deny  make    app-badge",
   # Where widgets are, and which apps have icons that change by themselves. Whoever shows a board or a widget could see what is in it.
   # Anyone may have a `widget-provider` for the widgets in its file, see services/widgets/WIDGETS.md.
   "deny  make    widget-board,widget-view,live-icon",
@@ -84,6 +86,9 @@ rules = [
   "deny  ask     locker?set-up,forget",
   # Only once someone has chosen the app
   "deny  ask     application?share",
+  # Only `byo-background` has apps do something while nobody uses them.
+  "deny  ask     application?wake",
+  "deny  observe background-notification",
   "deny  ask     reach,remote-control,sound-link?*",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
@@ -787,7 +792,7 @@ label = "Notifications"
 note = "It can show notifications while you use other apps."
 question = "send you notifications"
 icon = "sf:bell.badge.fill fd:preferences-system-notifications"
-covers = ["make notification"]
+covers = ["make notification,background-notification"]
 
 [permission.shortcuts]
 label = "Global keyboard shortcuts"

@@ -138,6 +138,10 @@ gives it its own colors. `windows` has the
 
 `live-icons` in the domain `widgets` says whether [icons of apps](../widgets/WIDGETS.md#icons-of-apps) may change by themselves, `true` or `false`.
 
+`badges` in the domain `apps` says whether icons of apps have [badges](../apps/APPS.md#badges), and `without-badge` is a list of apps that have none.
+
+`enabled` in the domain `background` says whether apps are woken [in the background](../background/BACKGROUND.md), and `without` is a list of apps that aren't.
+
 The domain `launcher` is about the [menu with all apps](../../apps/launcher/ALL-APPS.md): `style`, `view`, `pinned` and `on-desktop`.
 
 These are about [phones](../PHONES.md) and touchscreens:

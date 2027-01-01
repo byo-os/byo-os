@@ -2,7 +2,7 @@ title = "iOS"
 builds-on = ["macos"]
 # Not as a program of a Mac
 runs-on = []
-start = [["xcrun", "simctl", "install", "booted", "{bundle}"], ["xcrun", "simctl", "launch", "booted", "{id}"]]
+start = [["xcrun", "simctl", "install", "booted", "{bundle}"], ["xcrun", "simctl", "launch", "booted", "{id}", "{args}"]]
 # The simulator. For a device, it is `--target aarch64-apple-ios`, and has to be signed.
 target = "aarch64-apple-ios-sim"
 bundle = "app-bundle"

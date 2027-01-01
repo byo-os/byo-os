@@ -1,5 +1,6 @@
-//! What is made of an app in the end: a folder, an app bundle, or something for a web server.
+//! What is made of an app in the end: a folder, an app bundle, an APK, or something for a web server.
 
+mod apk;
 mod app_bundle;
 mod folder;
 mod web;
@@ -10,7 +11,10 @@ use crate::Result;
 use crate::apps::App;
 use crate::build::Look;
 use crate::platforms::{Kind, Platform, Programs};
+use crate::words::Words;
 
+#[cfg(test)]
+pub use apk::{list, manifest, number_of, project};
 #[cfg(test)]
 pub use app_bundle::info;
 
@@ -26,31 +30,48 @@ pub struct Place {
     pub share: PathBuf,
     /// The configuration of the orchestrator
     pub config: PathBuf,
+    /// If something else makes the bundle, the folder with all that goes into it
+    pub source: Option<PathBuf>,
+}
+
+/// An app whose files are all where they belong
+pub struct Made<'a> {
+    pub root: &'a Path,
+    pub platform: &'a Platform,
+    pub place: &'a Place,
+    pub app: &'a App,
+    pub look: Look,
+    pub words: &'a Words,
+    pub is_windows: bool,
+    pub is_release: bool,
 }
 
 impl Place {
-    pub fn new(platform: &Platform, folder: &Path, app: &App) -> Self {
+    /// `work` is for what isn't a part of the result.
+    pub fn new(
+        platform: &Platform,
+        folder: &Path,
+        work: &Path,
+        app: &App,
+        target: Option<&str>,
+    ) -> Result<Self> {
         let has_many = platform.programs == Programs::Processes;
-        match platform.bundle {
+        Ok(match platform.bundle {
             Kind::Folder => folder::place(folder),
             Kind::AppBundle => app_bundle::place(folder, app, has_many),
             Kind::Web => web::place(folder),
-        }
+            Kind::Apk => apk::place(platform, folder, work, app, target)?,
+        })
     }
 }
 
 /// Write what is around the programs. Returns what starts it, in the folder of the app.
-pub fn finish(
-    platform: &Platform,
-    place: &Place,
-    app: &App,
-    look: Look,
-    is_windows: bool,
-) -> Result<String> {
-    match platform.bundle {
-        Kind::Folder => folder::finish(place, app, is_windows),
-        Kind::AppBundle => app_bundle::finish(platform, place, app),
-        Kind::Web => web::finish(place, app, look),
+pub fn finish(made: &Made) -> Result<String> {
+    match made.platform.bundle {
+        Kind::Folder => folder::finish(made.place, made.app, made.is_windows),
+        Kind::AppBundle => app_bundle::finish(made.platform, made.place, made.app),
+        Kind::Web => web::finish(made.place, made.app, made.look),
+        Kind::Apk => apk::finish(made),
     }
 }
 

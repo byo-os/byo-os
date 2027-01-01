@@ -4,7 +4,7 @@ use std::path::Path;
 
 use crate::apps::{App, FILE, folders, name_of};
 use crate::packages::Packages;
-use crate::platforms::Platform;
+use crate::platforms::{Kind, Platform};
 use crate::session::System;
 use crate::{Result, Workspace};
 
@@ -138,7 +138,8 @@ fn in_platform(all: &Workspace, system: &System, platform: &Platform) -> Vec<Str
         }
     }
     let named = platform.provides.iter().chain(platform.lacks.keys());
-    for need in named.chain(platform.reasons.keys()) {
+    let asked = platform.reasons.keys().chain(platform.permissions.keys());
+    for need in named.chain(asked) {
         if !all.common.needs.contains_key(need) {
             found.push(format!("“{need}” isn’t in platforms/platforms.toml"));
         }
@@ -151,12 +152,15 @@ fn in_platform(all: &Workspace, system: &System, platform: &Platform) -> Vec<Str
     if platform.looks.is_empty() {
         found.push("it has no looks".to_owned());
     }
+    if (platform.bundle == Kind::Apk) != platform.gradle.is_some() {
+        found.push("an APK needs “[gradle]”, and nothing else has it".to_owned());
+    }
     for one in &platform.requires {
-        let kinds = [&one.program, &one.library, &one.target];
+        let kinds = [&one.program, &one.library, &one.target, &one.folder];
         if kinds.iter().filter(|k| k.is_some()).count() != 1 {
             let name = &one.name;
             found.push(format!(
-                "“{name}” has to be one of a program, a library or a target"
+                "“{name}” has to be one of a program, a library, a target or a folder"
             ));
         }
     }

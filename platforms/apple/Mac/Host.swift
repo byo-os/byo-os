@@ -62,6 +62,9 @@ import AppKit
     session?.update()
   }
 
+  /// From Finder and so on, also before the app has a window
+  func application(_ application: NSApplication, open urls: [URL]) { session?.send(Input.open(urls)) }
+
   /// Any of them, also those of a pop-up button and in the menu bar
   @objc private func menuOpens(_ notification: Notification) { keys.pause() }
   @objc private func menuCloses(_ notification: Notification) { menuIsClosed() }

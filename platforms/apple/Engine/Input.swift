@@ -42,10 +42,12 @@ struct Input: Encodable {
   var at: [Double]?
   /// Without one of the numbers, it is up to the element.
   var size: [Double?]?
+  var paths: [String]?
+  var urls: [String]?
 
   enum CodingKeys: String, CodingKey {
     case type, window, node, x, y, button, down, phase, finger, by, key, code, text, width, height
-    case scale, event, props, caret, area, corners, accent, palette, at, size
+    case scale, event, props, caret, area, corners, accent, palette, at, size, paths, urls
     case isDark = "is_dark"
     case isFullscreen = "fullscreen"
     case isMaximized = "maximized"
@@ -180,6 +182,14 @@ struct Input: Encodable {
   }
 
   static func restyle() -> Input { Input("restyle") }
+
+  /// Files and links that the system gives to the app
+  static func open(_ all: [URL]) -> Input {
+    var input = Input("open")
+    input.paths = all.filter(\.isFileURL).map(\.path)
+    input.urls = all.filter { !$0.isFileURL }.map(\.absoluteString)
+    return input
+  }
 
   static func surroundings(_ around: Surroundings) -> Input {
     var input = Input("surroundings")

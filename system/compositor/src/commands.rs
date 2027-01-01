@@ -752,7 +752,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             let parts = (SeatMember::default(), GuestProps::default());
             world.spawn((node, parts)).id()
         }
-        "seat" | "clipboard" => world.spawn(node).id(),
+        "seat" | "clipboard" | "app" => world.spawn(node).id(),
         "screen-copy" => world.spawn((node, CopyProps::default())).id(),
         "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
         "screen-inset" => world.spawn((node, InsetProps::default())).id(),

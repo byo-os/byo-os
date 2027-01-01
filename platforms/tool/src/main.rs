@@ -16,6 +16,7 @@ mod serve;
 mod session;
 #[cfg(test)]
 mod tests;
+mod words;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -38,7 +39,7 @@ Build and start apps of BYO/OS on their own, on any platform.
 
   --look byo|native   with our own controls, or those of the platform, which is the default if it has some
   --release           faster programs that take longer to build, with everything in one folder that can be moved
-  --target <triple>   another processor or system than the usual one of the platform";
+  --target <triple>   another processor or system than the usual one of the platform, or of the phone that is connected";
 
 pub type Result<T> = std::result::Result<T, String>;
 
@@ -187,11 +188,16 @@ fn build_all(all: &Workspace, words: &[&str], options: &Options, is_run: bool) -
     }
     // All names first, before one of them takes long
     let apps = apps.iter().map(|name| all.app(name));
-    for app in apps.collect::<Result<Vec<_>>>()? {
-        let built = build::build(all, platform, app, options)?;
+    let apps = apps.collect::<Result<Vec<_>>>()?;
+    let mut options = options.clone();
+    if is_run && options.target.is_none() {
+        options.target = build::target_of_device(platform)?;
+    }
+    for app in apps {
+        let built = build::build(all, platform, app, &options)?;
         println!("{} is in {}", app.name, built.folder.display());
         if is_run {
-            build::run(platform, app, &built, options)?;
+            build::run(platform, &built, &options)?;
         }
     }
     Ok(())

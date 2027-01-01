@@ -1,6 +1,6 @@
 //! `Notes.app`, for macOS and iOS.
 //!
-//! Its `Info.plist` doesn't say which files and addresses it opens, as no host passes them on yet.
+//! On a Mac, its `Info.plist` says which files and addresses it opens. The host for iOS doesn't pass them on yet.
 
 use std::path::Path;
 
@@ -35,6 +35,7 @@ pub fn place(folder: &Path, app: &App, has_many: bool) -> Place {
         config: inner,
         programs,
         bundle,
+        source: None,
     }
 }
 
@@ -67,6 +68,29 @@ fn write(value: &Value, out: &mut String) {
     }
 }
 
+/// What Finder and others can open with the app. It is never what they choose by themselves while there is something else.
+fn add_opened(app: &App, all: &mut Table) {
+    let list = |names: &[String]| Value::Array(names.iter().cloned().map(Value::from).collect());
+    if !app.types.is_empty() {
+        let files = Table::from_iter([
+            ("CFBundleTypeName".into(), "Document".into()),
+            ("CFBundleTypeRole".into(), "Editor".into()),
+            ("LSHandlerRank".into(), "Alternate".into()),
+            ("CFBundleTypeMIMETypes".to_owned(), list(&app.types)),
+        ]);
+        all.insert("CFBundleDocumentTypes".into(), vec![files].into());
+    }
+    if !app.schemes.is_empty() {
+        let links = Table::from_iter([
+            ("CFBundleURLName".into(), app.id.clone().into()),
+            ("CFBundleTypeRole".into(), "Viewer".into()),
+            ("LSHandlerRank".into(), "Alternate".into()),
+            ("CFBundleURLSchemes".to_owned(), list(&app.schemes)),
+        ]);
+        all.insert("CFBundleURLTypes".into(), vec![links].into());
+    }
+}
+
 pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
     let mut all = Table::new();
     let own = [
@@ -87,6 +111,9 @@ pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
         if let Some(reason) = app.reasons.get(need) {
             all.insert(key.clone(), reason.clone().into());
         }
+    }
+    if platform.programs == Programs::Processes {
+        add_opened(app, &mut all);
     }
     all.extend(platform.info.clone());
     let mut text = HEAD.to_owned();

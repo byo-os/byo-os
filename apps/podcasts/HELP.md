@@ -13,6 +13,8 @@ Before Podcasts searches for a name online for the first time, it asks you.
 
 New episodes appear in *Latest*. To see all episodes of one podcast, select it in the sidebar.
 
+Podcasts also looks for new episodes while it is closed, but not when the battery is low or the network is metered. To turn that off, open [Apps](byo-settings:programs) in Settings.
+
 To bring podcasts from another app, export a list there as an OPML file. Then choose *File › Import Podcasts…*.
 
 ## Listen
@@ -48,6 +50,8 @@ To find free audiobooks, choose *File › Find Free Audiobooks…*. They are rea
 ## See new episodes in Control Center
 
 Add the [widget](help:widgets) Episodes to go on with an episode, or to start a new one.
+
+The number at the icon of Podcasts is how many episodes are new. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
 
 ## What is sent to servers
 

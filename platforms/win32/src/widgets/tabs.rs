@@ -55,7 +55,9 @@ pub fn draw(d: &mut Drawing) {
                         (HOT, true) => 6,
                         (state, _) => state,
                     };
-                    d.part(Class::Toolbar, (1, state), outer);
+                    if let Some((class, part)) = tool::flat(d, 1, state) {
+                        d.part(class, part, outer);
+                    }
                 }
                 false => {
                     let state = match (d.state(i), is_front) {

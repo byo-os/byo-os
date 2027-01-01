@@ -347,3 +347,33 @@ fn it_ends_unless_there_are_notifications() {
     assert!(!test.app.finish());
     assert!(test.folder.file("data/feeds.json").exists());
 }
+
+#[test]
+fn news_in_the_background() {
+    let mut test = Test::with_feed();
+    let feed = test.app.store.subs()[0].id.clone();
+    test.app.store.change(&feed, |s| s.notifies = true);
+    let sub = test.app.store.sub(&feed).unwrap().clone();
+    let fresh = vec![Article {
+        title: "Hello".into(),
+        ..Article::default()
+    }];
+    test.app.in_background = true;
+    // It waits for what people have chosen.
+    assert!(test.app.finish());
+    (test.take)();
+    test.app.notify(&feed, &fresh);
+    let out = (test.take)();
+    has(&out, "+background-notification ");
+    has(&out, &format!("url=byo-reader:feed/{feed}"));
+    has(&out, sub.name());
+    // Nothing is due, so it ends, although this feed has notifications.
+    test.app.has_asked = true;
+    assert!(!test.app.finish());
+
+    // Someone chooses the notification, which starts it again.
+    test.app.in_background = false;
+    let out = test.send(&format!("!open 9 main url=\"byo-reader:feed/{feed}\""));
+    has(&out, ".activate w");
+    assert!(test.app.choice == Choice::Feed(feed));
+}

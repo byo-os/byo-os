@@ -36,7 +36,7 @@ services/keyboard     on-screen keyboard, for phones
 services/wayland      Wayland and X11 apps
 system/boot           starts it as the whole screen, for a custom distribution
 distro                discs and packages for Ubuntu and others, with our desktop
-platforms             our apps on their own, on Linux, macOS, Windows, iOS and the web
+platforms             our apps on their own, on Linux, macOS, Windows, iOS, Android and the web
 examples/ime          simple input methods and an on-screen keyboard, in Python
 ```
 

@@ -3,9 +3,10 @@ use std::path::{Path, PathBuf};
 use crate::apps::App;
 use crate::build::Look;
 use crate::packages::Packages;
-use crate::platforms::Platform;
+use crate::platforms::{Gradle, Part, Platform};
 use crate::session::{self, System};
-use crate::{Workspace, bundle, check, data, serve};
+use crate::words::{self, Words};
+use crate::{Workspace, bundle, check, data, doctor, icon, linked, serve};
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -132,6 +133,18 @@ fn an_app_bundle_says_what_it_is() {
 }
 
 #[test]
+fn a_mac_knows_what_an_app_opens() {
+    let all = all();
+    let app = all.app("notes").unwrap();
+    let info = bundle::info(all.platform("macos").unwrap(), app, "start");
+    assert!(info.contains("<key>CFBundleTypeMIMETypes</key>\n<array>\n<string>text/markdown"));
+    assert!(info.contains("<key>CFBundleURLSchemes</key>\n<array>\n<string>byo-notes</string>"));
+    // Nobody would tell the app there.
+    let info = bundle::info(all.platform("ios").unwrap(), app, "byo-notes");
+    assert!(!info.contains("CFBundleDocumentTypes"));
+}
+
+#[test]
 fn a_star_is_the_same_name_in_both() {
     let found = data::matching(&root(), "apps/*/app.toml", "of/*.toml");
     let notes = found.iter().find(|(_, to)| to == "of/notes.toml");
@@ -189,4 +202,257 @@ fn links_are_only_written_down() {
     );
     assert_eq!(other, "o");
     assert!(!is_there);
+}
+
+/// A new folder for a test
+fn empty_folder(name: &str) -> PathBuf {
+    let folder = std::env::temp_dir().join(format!("byo-native-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    std::fs::create_dir_all(&folder).unwrap();
+    folder
+}
+
+fn strings(all: &[&str]) -> Vec<String> {
+    all.iter().map(|s| (*s).to_owned()).collect()
+}
+
+/// The commands of `run` that pass arguments on
+fn start(platform: &Platform, arguments: &[&str]) -> Vec<Vec<String>> {
+    let arguments = strings(arguments);
+    let mut words = Words::default();
+    words.add("id", "org.byo.Notes");
+    words.add("sdk", "/sdk");
+    words.add("args-list", words::list(&arguments).unwrap());
+    let lines = platform.start.iter();
+    let lines = lines.filter(|l| words::takes_arguments(l));
+    lines.map(|l| words.command(l, &arguments)).collect()
+}
+
+#[test]
+fn arguments_get_to_phones() {
+    let all = all();
+    let android = all.platform("android").unwrap();
+    let line = [
+        "/sdk/platform-tools/adb",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "org.byo.Notes/org.byo.host.MainActivity",
+    ];
+    assert_eq!(start(android, &[]), [strings(&line)]);
+    let found = start(android, &["/lists", "a, $b"]);
+    assert_eq!(found[0][..7], strings(&line));
+    assert_eq!(found[0][7..9], ["--esa", "args"]);
+    // A shell on the phone reads it again.
+    assert_eq!(shlex::split(&found[0][9]).unwrap(), ["/lists,a\\, $b"]);
+    let ios = all.platform("ios").unwrap();
+    let found = start(ios, &["/lists", "a b"]);
+    assert_eq!(found[0][4..], ["org.byo.Notes", "/lists", "a b"]);
+    let one = [Part::Word("x".into())];
+    assert!(!words::takes_arguments(&one));
+}
+
+#[test]
+fn a_manifest_says_what_the_app_opens() {
+    let all = all();
+    let android = all.platform("android").unwrap();
+    let text = bundle::manifest(android, all.app("notes").unwrap(), true).unwrap();
+    assert!(text.contains("android:label=\"Notes\""));
+    assert!(text.contains("android:icon=\"@mipmap/app_icon\""));
+    assert!(text.contains("<data android:mimeType=\"text/markdown\" />"));
+    assert!(text.contains("<data android:scheme=\"byo-notes\" />"));
+    assert!(text.contains("android.intent.category.BROWSABLE"));
+    assert!(text.contains("android.intent.action.SEND_MULTIPLE"));
+    // Once, although links are text, too
+    assert_eq!(text.matches("text/plain").count(), 1);
+    assert!(!text.contains("uri-list") && !text.contains("uses-permission"));
+
+    // Nothing more than it needs
+    let text = bundle::manifest(android, all.app("calculator").unwrap(), false).unwrap();
+    assert!(!text.contains("intent-filter") && !text.contains("android:icon"));
+    let text = bundle::manifest(android, all.app("camera").unwrap(), true).unwrap();
+    assert_eq!(text.matches("uses-permission").count(), 2);
+    assert!(text.contains("android.permission.RECORD_AUDIO"));
+
+    let mut app = crate::apps::read_all(&root()).unwrap().remove(0);
+    app.name = "@A & \"B\"".into();
+    let text = bundle::manifest(android, &app, true).unwrap();
+    assert!(text.contains("android:label=\"\\@A &amp; &quot;B&quot;\""));
+}
+
+#[test]
+fn a_project_for_gradle() {
+    let all = all();
+    let android = all.platform("android").unwrap();
+    let app = all.app("notes").unwrap();
+    let files = bundle::project(&all.root, android, app, "x86_64").unwrap();
+    let text = |name: &str| &files.iter().find(|(n, _)| *n == name).unwrap().1;
+    assert!(text("settings.gradle.kts").contains("platforms/android/host\")"));
+    let build = text("build.gradle.kts");
+    assert!(build.contains("alias(libs.plugins.android.application) apply false"));
+    let own = text("app/build.gradle.kts");
+    assert!(own.contains("applicationId = \"org.byo.Notes\""));
+    assert!(own.contains("abiFilters += \"x86_64\""));
+    // Passwords are only ever read by Gradle itself.
+    assert!(own.contains("storePassword = System.getenv(\"BYO_ANDROID_KEYSTORE_PASSWORD\")"));
+    let wrapper = text("gradle/wrapper/gradle-wrapper.properties");
+    let Gradle { version, sum, .. } = android.gradle.as_ref().unwrap();
+    assert!(wrapper.contains(&format!("gradle-{version}-bin.zip\n")));
+    assert!(wrapper.contains(&format!("distributionSha256Sum={sum}\n")));
+
+    let mut app = crate::apps::read_all(&root()).unwrap().remove(0);
+    app.id = "org.by-o.Notes".into();
+    assert!(bundle::project(&all.root, android, &app, "x86_64").is_err());
+}
+
+/// What `doctor` looks for is what Gradle is told to use.
+#[test]
+fn versions_for_android_are_the_same() {
+    let all = all();
+    let android = all.platform("android").unwrap();
+    let file = &android.gradle.as_ref().unwrap().versions;
+    let catalog: toml::Table = crate::parse(&all.root.join(file)).unwrap();
+    let version = |name: &str| catalog["versions"][name].as_str().unwrap();
+    let (major, minor) = (version("compile-sdk"), version("compile-sdk-minor"));
+    for folder in [
+        format!("{{sdk}}/platforms/android-{major}.{minor}"),
+        format!("{{sdk}}/build-tools/{}", version("build-tools")),
+        format!("{{sdk}}/ndk/{}", version("ndk")),
+    ] {
+        let mut all = android.requires.iter();
+        assert!(all.any(|r| r.folder.as_ref() == Some(&folder)), "{folder}");
+    }
+    let llvm = android.folder.iter().find(|f| f.name == "llvm").unwrap();
+    assert!(llvm.usual[0].contains(version("ndk")));
+    let end = format!("android{}-clang", version("min-sdk"));
+    let linkers = android.env.iter().filter(|(k, _)| k.ends_with("_LINKER"));
+    assert!(linkers.clone().count() == 2 && linkers.clone().all(|(_, v)| v.ends_with(&end)));
+}
+
+#[test]
+fn newer_versions_have_larger_numbers() {
+    let all = ["0.0.0", "0.1.0", "0.1.1-beta", "0.2.0", "1.0.0", "1.10.3"];
+    let numbers = all.map(bundle::number_of);
+    assert_eq!(numbers[1], 1000);
+    assert!(numbers[0] > 0 && numbers.is_sorted_by(|a, b| a < b));
+}
+
+#[test]
+fn folders_are_found_and_stand_for_something() {
+    let folder = empty_folder("folders");
+    let bin = folder.join("sdk/ndk/linux-x86_64/bin");
+    std::fs::create_dir_all(&bin).unwrap();
+    let mut platform = crate::platforms::read_all(&root()).unwrap().remove(0);
+    let sdk = folder.join("sdk").display().to_string();
+    platform.folder = toml::from_str::<std::collections::BTreeMap<String, _>>(&format!(
+        "folder = [{{ name = \"sdk\", usual = [\"/nothing/there\", {sdk:?}] }}, \
+         {{ name = \"llvm\", usual = [\"{{sdk}}/ndk/*/bin\"] }}, \
+         {{ name = \"other\", variables = [\"BYO_NATIVE_NOTHING\"], usual = [\"/nothing/there\"] }}]"
+    ))
+    .unwrap()
+    .remove("folder")
+    .unwrap();
+    platform.requires = ["{llvm}", "{sdk}/tools", "{other}"]
+        .iter()
+        .map(|f| {
+            let get = "get = { any = \"run {other}/get\" }";
+            toml::from_str(&format!("name = {f:?}\nfolder = {f:?}\n{get}")).unwrap()
+        })
+        .collect();
+    platform.builds_on = vec![std::env::consts::OS.to_owned()];
+    let words = Words::of(&platform, None);
+    assert_eq!(
+        words.fill("{llvm}/clang"),
+        format!("{}/clang", bin.display())
+    );
+    let missing = doctor::missing(&platform, None);
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert_eq!(
+        missing,
+        [
+            "{sdk}/tools: run $BYO_NATIVE_NOTHING/get",
+            "{other}: run $BYO_NATIVE_NOTHING/get"
+        ]
+    );
+}
+
+#[test]
+fn a_library_is_loaded_instead_of_started() {
+    let all = all();
+    let packages = Packages::read(&all.root).unwrap();
+    let app = all.app("calculator").unwrap();
+    let folder = empty_folder("linked");
+    for name in ["ios", "android"] {
+        let platform = all.platform(name).unwrap();
+        // The code for it may not be there yet.
+        if packages
+            .find(platform.host.package.as_ref().unwrap())
+            .is_err()
+        {
+            continue;
+        }
+        let parts = linked::Parts {
+            root: &all.root,
+            packages: &packages,
+            platform,
+            app,
+            daemons: &[],
+            session: "a = \"b\"",
+            look: Look::Native,
+        };
+        let folder = folder.join(name);
+        linked::write(&parts, &folder).unwrap();
+        let manifest: toml::Table = crate::parse(&folder.join("Cargo.toml")).unwrap();
+        let library = crate::read(&folder.join("src/lib.rs"));
+        if name == "ios" {
+            assert!(!manifest.contains_key("lib") && library.is_err());
+            continue;
+        }
+        assert_eq!(manifest["lib"]["crate-type"][0].as_str(), Some("cdylib"));
+        assert_eq!(
+            format!("lib{}.so", manifest["lib"]["name"].as_str().unwrap()),
+            linked::LIBRARY
+        );
+        assert!(
+            library
+                .unwrap()
+                .contains("byo_host_android::loaded(vm.cast(), SESSION, PROGRAMS, \"native\")")
+        );
+    }
+    std::fs::remove_dir_all(&folder).unwrap();
+}
+
+#[test]
+fn a_list_changes_with_what_is_in_it() {
+    let folder = empty_folder("list");
+    std::fs::create_dir(folder.join("b")).unwrap();
+    std::fs::write(folder.join("b/c.txt"), "1").unwrap();
+    std::fs::write(folder.join("a"), "2").unwrap();
+    let first = bundle::list(&folder).unwrap();
+    std::fs::write(folder.join("a"), "3").unwrap();
+    let second = bundle::list(&folder).unwrap();
+    std::fs::remove_dir_all(&folder).unwrap();
+    let (hash, files) = first.split_once('\n').unwrap();
+    assert_eq!((hash.len(), files), (64, "a\nb/c.txt\n"));
+    assert_ne!(hash, second.split_once('\n').unwrap().0);
+}
+
+/// Only where `assets/nudge/fetch.sh` has got the pictures
+#[test]
+fn icons_for_android() {
+    let all = all();
+    let folder = empty_folder("icons");
+    for name in ["notes", "gallery", "calculator"] {
+        let to = folder.join(name);
+        if icon::write_adaptive(&all.root, all.app(name).unwrap(), &to).unwrap() {
+            let icon = crate::read(&to.join("mipmap-anydpi/app_icon.xml")).unwrap();
+            assert!(icon.contains("@mipmap/app_picture"));
+            assert!(to.join("mipmap-xxxhdpi/app_picture.png").is_file());
+            let has_symbol = to.join("drawable/app_symbol.xml").is_file();
+            assert_eq!(icon.contains("monochrome"), has_symbol);
+        }
+    }
+    std::fs::remove_dir_all(&folder).unwrap();
 }

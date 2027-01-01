@@ -93,7 +93,7 @@ People choose icons for two things in the settings, which are in the [`appearanc
 | | For | Names | Ours |
 |---|---|---|---|
 | `icon-theme` | apps, files and folders | `app:`, `mime:`, and `fd:` for those | `Nudge`, `NudgeFlat` |
-| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome` |
+| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
 
 - An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
   a time, and then in the usual ones. The theme Nudge has its own order.
@@ -103,6 +103,8 @@ People choose icons for two things in the settings, which are in the [`appearanc
 - On macOS and iOS, `symbol-theme=System` has the SF Symbols of the system, which that draws for us (`sf_symbols` in `libs/kit`). Apps there use it in the look
   of the platform. None of them are in our files, as Apple only allows them on its own systems. On Windows, it has those of the font `Segoe Fluent Icons`
   (`windows_symbols`), in the same way.
+- `symbol-theme=Material` has the Material Symbols of Google, for apps on Android. `assets/symbols/material.txt` says which stand for which names, and
+  `make.py` there makes the files.
 - Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
   (`same_icons` in `libs/kit`).

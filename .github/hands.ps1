@@ -7,8 +7,14 @@ Add-Type -Namespace Native -Name Mouse -MemberDefinition @'
 [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
 [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect rect);
+[DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint what, int value, IntPtr data, uint how);
+[DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+[DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr window);
+[DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr context);
 '@
 
+# Otherwise, Windows gives us other numbers than the app gets when everything is larger.
+[void][Native.Mouse]::SetProcessDpiAwarenessContext([IntPtr]::new(-4))
 $rect = New-Object Native.Mouse+Rect
 [void][Native.Mouse]::GetWindowRect([Native.Mouse]::GetForegroundWindow(), [ref]$rect)
 "the window is at $($rect.Left) $($rect.Top), and has the size $($rect.Right - $rect.Left) $($rect.Bottom - $rect.Top)"
@@ -35,6 +41,21 @@ foreach ($step in $args) {
         'wheel' { Send-Button 0x800 ([int]$rest) }
         'keys' { [Windows.Forms.SendKeys]::SendWait($rest) }
         'wait' { Start-Sleep -Milliseconds ([int]$rest) }
+        # How many steps larger everything is than Windows recommends, where each is mostly 25 %
+        'scale' {
+            [void][Native.Mouse]::SystemParametersInfo(0x9F, [int]$rest, [IntPtr]::Zero, 1)
+            Start-Sleep -Seconds 3
+            $front = [Native.Mouse]::GetForegroundWindow()
+            [void][Native.Mouse]::GetWindowRect($front, [ref]$rect)
+            "the window has $([Native.Mouse]::GetDpiForWindow($front)) dpi, and the size $($rect.Right - $rect.Left) $($rect.Bottom - $rect.Top)"
+        }
+        # The key of Windows with another one
+        'win' {
+            $key = [byte][int]$rest
+            foreach ($event in @(@(0x5B, 0), @($key, 0), @($key, 2), @(0x5B, 2))) {
+                [Native.Mouse]::keybd_event([byte]$event[0], 0, [uint32]$event[1], [UIntPtr]::Zero)
+            }
+        }
         'picture' {
             Start-Sleep -Milliseconds 800
             $all = [Windows.Forms.Screen]::PrimaryScreen.Bounds

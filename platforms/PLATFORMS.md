@@ -1,6 +1,6 @@
 # Apps on other platforms
 
-Our apps can run on their own on Linux, macOS, Windows, iOS and the web, without our desktop, and each of them in two looks:
+Our apps can run on their own on Linux, macOS, Windows, iOS, Android and the web, without our desktop, and each of them in two looks:
 
 - **the look of BYO/OS**, with all themes, as in our desktop, or
 - **the look of the platform**, with its own buttons, menus, dialogs and windows.
@@ -35,9 +35,10 @@ everywhere, and what others are compared with.
 | WinUI | `platforms/winui` | WinUI 3, with Direct2D and DirectWrite of the Win32 backend for what we draw, see [there](winui/README.md) |
 | Apple | `platforms/apple` | SwiftUI, with AppKit and UIKit where that isn't enough |
 | Qt | `platforms/qt` | Qt 6 |
+| Compose | `platforms/android` | Jetpack Compose with Material 3, for Android |
 | Web | `platforms/web` | HTML and CSS. It has no engine in it, as browsers do layout themselves, see [there](web/README.md). |
 
-Jetpack Compose and effects such as relief and glass come later.
+Effects such as relief and glass come later.
 
 ## The two looks
 
@@ -137,7 +138,7 @@ It is the same for all platforms. A platform is described by a file, `platforms/
 
 ## One process
 
-On iOS, a program can't start others, and in a browser, that is slow. There, the orchestrator starts programs as threads: each daemon and app has its `main` in a library as `run(input, output)`, and is given pipes instead of
+On iOS and Android, a program can't start others, and in a browser, that is slow. There, the orchestrator starts programs as threads: each daemon and app has its `main` in a library as `run(input, output)`, and is given pipes instead of
 stdin and stdout. Everything that is said between them stays the same.
 
 ## Tests

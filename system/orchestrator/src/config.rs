@@ -95,6 +95,9 @@ pub struct ProcessConfig {
     /// The name of its sandbox, see `SANDBOX.md`.
     #[serde(default)]
     pub sandbox: Option<String>,
+    /// It only gets the time of the processor and disks that others leave.
+    #[serde(skip)]
+    pub is_background: bool,
     /// If someone has started it, instead of the configuration
     #[serde(skip)]
     pub app: Option<App>,

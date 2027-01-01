@@ -4,6 +4,7 @@
 //! [`Frame`] with what has changed.
 
 pub(crate) mod collect;
+mod handed;
 mod input;
 mod menus;
 mod scene;
@@ -81,6 +82,15 @@ pub struct Engine {
 
 /// The parts of Bevy that work without a display, and assets that nobody draws. Tests have them, too.
 pub(crate) fn parts(app: &mut App, assets: PathBuf, primary: Option<Window>) {
+    // There, Bevy would read them from the package of an app, and only if it had started the app itself.
+    #[cfg(target_os = "android")]
+    {
+        use bevy::asset::AssetApp;
+        use bevy::asset::io::{AssetSourceBuilder, AssetSourceId, file::FileAssetReader};
+        let folder = assets.clone();
+        let source = AssetSourceBuilder::new(move || Box::new(FileAssetReader::new(&folder)));
+        app.register_asset_source(AssetSourceId::Default, source);
+    }
     app.add_plugins((
         MinimalPlugins,
         AssetPlugin {
@@ -187,12 +197,14 @@ impl Engine {
             .init_resource::<render::cover::Cover>()
             .init_resource::<render::skip::NeedsFrame>()
             .init_resource::<collect::Known>()
+            .init_resource::<handed::Handed>()
             .add_systems(
                 Startup,
                 (
                     font::setup_font_store,
                     plugin::setup_engine,
                     io::setup_io,
+                    handed::observe,
                     tty::setup_root_tty,
                 )
                     .chain(),
@@ -222,7 +234,13 @@ impl Engine {
             .add_systems(First, io::Pings::start_update)
             .add_systems(
                 Last,
-                (collect::collect, menus::collect, io::Pings::end_update).chain(),
+                (
+                    handed::tell,
+                    collect::collect,
+                    menus::collect,
+                    io::Pings::end_update,
+                )
+                    .chain(),
             );
         plugin::add_object_systems(&mut app);
         plugin::redraw_until_ready(&mut app);
@@ -283,6 +301,21 @@ impl Engine {
                     accent,
                     palette,
                 });
+                return;
+            }
+            Input::Open { paths, urls } => {
+                let mut handed = self.app.world_mut().resource_mut::<handed::Handed>();
+                handed.open(&paths, &urls);
+                return;
+            }
+            Input::Share {
+                text,
+                url,
+                title,
+                paths,
+            } => {
+                let mut handed = self.app.world_mut().resource_mut::<handed::Handed>();
+                handed.share([("text", text), ("url", url), ("title", title)], &paths);
                 return;
             }
             Input::Menu { window, at } => {

@@ -30,3 +30,5 @@ With a touchscreen, swipe a reminder to the left to flag or delete it, or to the
 ## Find what is due
 
 Today, Scheduled and Flagged in the sidebar show reminders from all lists. Press ⇧⌘H to show or hide completed ones.
+
+The number at the icon of Reminders is how many are due, also while the app is closed. To turn that off, open [Notifications](byo-settings:notifications) in Settings.

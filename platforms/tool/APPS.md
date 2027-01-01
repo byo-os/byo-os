@@ -34,6 +34,7 @@ arguments = "--settings"
 | `own-icon`, `accent` | `X-BYO-Icon`, `X-BYO-Accent` | |
 | `types`, `schemes` | `MimeType` | Schemes without `x-scheme-handler/` |
 | `shares`, `continues` | `X-BYO-Share`, `X-BYO-Continue` | |
+| `background` | `X-BYO-Background` | Minutes, see [`BACKGROUND.md`](../../services/background/BACKGROUND.md) |
 | `hidden` | `NoDisplay` | |
 | `action` | `Actions` | With `program` if it isn't that of the app |
 | `entry = false` | | It has no entry. |
@@ -63,6 +64,9 @@ byo-native apps ios
 ```
 
 Only say what the app is useless without. If one thing in it doesn't work somewhere, that isn't a need.
+
+On Android, needs also become permissions of the app, and `types`, `schemes` and `shares` what it can be chosen for (`text/uri-list` is `text/plain` there, as links have no type of
+their own). `icon` becomes an adaptive one with `accent`, or a color of the picture, behind it, and the `-symbolic` one is for icons in one color.
 
 People are asked for the camera and the microphone by the platform. `reasons` says what the app wants them for: `reasons = { microphone = "To record sound" }`.
 

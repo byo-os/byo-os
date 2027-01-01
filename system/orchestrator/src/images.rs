@@ -217,7 +217,7 @@ fn share(parts: &[Vec<u8>]) -> Option<Data> {
     })
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "android"))]
 fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
     use std::io::Write as _;
     use std::os::fd::{AsRawFd as _, FromRawFd as _};
@@ -253,7 +253,7 @@ fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
 }
 
 /// Images are kept as they were sent there.
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+#[cfg(not(any(target_os = "linux", target_os = "android", target_os = "macos")))]
 fn memory(_: &[u8]) -> std::io::Result<std::fs::File> {
     Err(std::io::ErrorKind::Unsupported.into())
 }

@@ -14,6 +14,10 @@ use crate::pointer::Pointer;
 
 /// How pixels are in memory. Numbers with more than one byte begin with the lowest one.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[cfg_attr(
+    not(all(target_os = "linux", feature = "kms")),
+    expect(dead_code, reason = "windows only have the first one")
+)]
 pub enum Format {
     /// 32 bits: blue, green, red and a byte that nobody looks at
     #[default]
