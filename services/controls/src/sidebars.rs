@@ -125,6 +125,8 @@ pub struct Sidebars {
     gestures: Gestures,
     finger: Option<Finger>,
     is_still: bool,
+    /// Someone has just gone back from a page.
+    has_left: bool,
     /// What people have chosen for apps, once we have asked for it
     chosen: Option<String>,
     /// How many there have been
@@ -1001,6 +1003,7 @@ impl Sidebars {
         }
         let goes = is_done && side.can_go_back() && gesture.is_enough(side.total, now);
         let tells = goes && !side.go_inside();
+        self.has_left |= goes;
         side.is_ahead = tells;
         let speed = match goes {
             true => -gesture.speed(now) / side.total.max(1.0),
@@ -1157,6 +1160,7 @@ impl Sidebars {
             _ => false,
         };
         if goes_back && side.can_go_back() {
+            self.has_left = true;
             let before = side.page();
             if side.go_inside() {
                 self.show_turn(out, id, before)?;
@@ -1292,6 +1296,11 @@ impl Sidebars {
                 false => Ok(()),
             }
         })
+    }
+
+    /// Whether someone has gone back from a page since the last time
+    pub fn take_left(&mut self) -> bool {
+        std::mem::take(&mut self.has_left)
     }
 
     /// The tab that a part is, if it is one: the view, its list, and the entry

@@ -643,6 +643,17 @@ fn another_page_folds_a_field() {
     has(&out, "+text app_-bar-heading content=Porto");
 }
 
+/// With a key or a swipe, which don't go to the toolbar, and while the field still has the focus
+#[test]
+fn leaving_a_page_folds_a_field() {
+    let mut t = with_field("showing=content");
+    t.send(UNFOLD);
+    let out = t.send("!keydown 0 app_-n-root key=BrowserBack seat=c:s");
+    has(&out, "!back 0 app:n seat=c:s");
+    has(&out, ".blur app_-search-root");
+    has(&out, "+button app_-search-unfold ");
+}
+
 #[test]
 fn a_field_that_gets_the_focus_from_an_app_unfolds() {
     let mut t = with_field("showing=content");

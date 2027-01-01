@@ -589,6 +589,9 @@ impl StdinHandler {
             let answer =
                 self.sidebars
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            if self.sidebars.take_left() {
+                self.fold_fields(&owner.0, props)?;
+            }
             return self.answer(name, seq, answer);
         }
 
@@ -802,13 +805,10 @@ impl StdinHandler {
         let Some((list, target)) = self.sidebars.tab_of(name, owner, props) else {
             return Ok(false);
         };
-        // It is another page, also if someone was just searching.
-        let app = owner.0.split_once(':').map_or("", |(app, _)| app);
-        self.bars
-            .fold_all(&mut self.stdout, &mut self.daemon, app, props)?;
+        let list = list.to_owned();
+        self.fold_fields(&owner.0, props)?;
         match target {
             Target::Entry(index) => {
-                let list = list.to_owned();
                 self.sources
                     .choose_for(&mut self.stdout, &mut self.daemon, &list, index, props)?;
             }
@@ -818,6 +818,13 @@ impl StdinHandler {
             }
         }
         Ok(true)
+    }
+
+    /// It is another page now, also if someone was just searching in the one before.
+    fn fold_fields(&mut self, view: &str, props: &[Prop]) -> io::Result<()> {
+        let app = view.split_once(':').map_or("", |(app, _)| app);
+        self.bars
+            .fold_all(&mut self.stdout, &mut self.daemon, app, props)
     }
 
     /// What is only there on a phone or in narrow windows, after anything may have changed
