@@ -305,9 +305,12 @@ fn key(key: &Key, look: &Look) -> Part {
             let label = label_of(key, look);
             let count = label.chars().count();
             let is_low = key.at.h < 34.0;
+            // Signs of Chinese and Japanese are as wide as they are high.
+            let is_wide = label.contains(['（', '〜']);
             let size = match act {
                 _ if has_two => "text-[17px] leading-[20px] text-fg",
                 Act::Word(_) => "text-[16px] text-fg",
+                Act::Pad(_) if count > 3 && is_wide => "text-[11px] text-fg",
                 Act::Pad(_) if count > 3 && key.at.w < 62.0 => "text-[13px] text-fg",
                 Act::Pad(_) if count > 1 => "text-[18px] text-fg",
                 Act::Pad(_) => "text-[22px] text-fg",
