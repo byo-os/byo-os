@@ -65,6 +65,8 @@ pub struct Host {
     is_moving: Cell<bool>,
     /// Someone moves a window or has a menu open, so Windows has its own loop.
     pub is_modal: Cell<bool>,
+    /// When the timer comes
+    planned: Cell<Option<Instant>>,
     /// The `select` whose menu is open
     pub menu: Cell<Option<NodeId>>,
     /// Those that the engine has, and the bars of windows
@@ -179,6 +181,7 @@ pub fn run() -> Result<()> {
         is_stepping: Cell::new(false),
         is_moving: Cell::new(false),
         is_modal: Cell::new(false),
+        planned: Cell::new(None),
         menu: Cell::new(None),
         is_composing: Cell::new(false),
         keys: RefCell::default(),
@@ -723,12 +726,16 @@ impl Host {
         // SAFETY: only calls
         unsafe {
             match next {
+                // Beginning again with each frame would put it off for as long as anything moves.
+                Some(next) if self.planned.get().is_some_and(|p| p <= next) => {}
                 Some(next) => {
+                    self.planned.set(Some(next));
                     let wait = next.saturating_duration_since(now).as_millis();
                     let wait = u32::try_from(wait + 1).unwrap_or(60_000).clamp(10, 60_000);
                     SetTimer(Some(self.hub), TIMER, wait, None);
                 }
                 None => {
+                    self.planned.set(None);
                     let _ = KillTimer(Some(self.hub), TIMER);
                 }
             }
@@ -737,6 +744,7 @@ impl Host {
 
     /// The time for something has come.
     pub fn tick(&self) {
+        self.planned.set(None);
         let said = self.with(|state, around| state.widgets.repeat(around), None);
         self.say(said.unwrap_or_default());
         self.hint();
