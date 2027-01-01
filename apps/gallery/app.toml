@@ -1,0 +1,13 @@
+id = "org.byo.ControlGallery"
+program = "byo-control-gallery"
+name = "Control Gallery"
+generic-name = "Controls"
+comment = "See and try all controls, lists and dialogs"
+keywords = ["button", "widget", "theme", "design", "developer"]
+categories = ["Development", "Utility"]
+icon = "preferences-desktop-theme"
+# For those who make themes and platforms
+hidden = true
+
+services = []
+needs = []

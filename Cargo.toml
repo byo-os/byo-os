@@ -42,6 +42,7 @@ members = [
     "apps/chat",
     "apps/reminders",
     "apps/forecast",
+    "apps/gallery",
     "apps/stocks",
     "apps/podcasts",
     "apps/feedback",

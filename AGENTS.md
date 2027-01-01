@@ -951,6 +951,11 @@ computer is, and all `task` objects, and ends programs. `byo-device-info` shows 
 `byo-paint` draws and changes images, in a `buffer` of its own with all pixels that one sees, see [`apps/paint/PAINT.md`](apps/paint/PAINT.md).
 `byo-solitaire` and `byo-minefield` are games, with pieces from `byo-os/games` or their own drawings.
 
+### The gallery of controls
+
+`byo-control-gallery` has all controls, fields, lists and alerts on a few pages. Look at it in a theme or on a platform after changing what controls look like, and
+add what is new there. See [`apps/gallery/GALLERY.md`](apps/gallery/GALLERY.md).
+
 ### Feedback and crashes
 
 `byo-feedback` (Feedback Assistant) makes reports about problems and crashes, which people see and can change. It sends nothing itself: it opens a

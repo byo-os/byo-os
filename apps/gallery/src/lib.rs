@@ -1,0 +1,274 @@
+//! All controls on a few pages, to see what they look like in a theme or on a platform, and whether they work. It is an ordinary
+//! app, and does nothing special to any of them.
+
+mod draw;
+
+use std::collections::HashMap;
+
+use byo::pipes::Io;
+use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::dialog::Actions;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::{Page, Parts, Sent, Sheet};
+use byo_kit::props::{get, has};
+use byo_kit::{device, menus};
+
+const APP: &str = "org.byo.ControlGallery";
+
+/// A page of the sidebar
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Place {
+    Controls,
+    Buttons,
+    Fields,
+    Lists,
+    Dialogs,
+}
+
+impl Place {
+    const ALL: [Self; 5] = [
+        Self::Controls,
+        Self::Buttons,
+        Self::Fields,
+        Self::Lists,
+        Self::Dialogs,
+    ];
+
+    fn name(self) -> &'static str {
+        match self {
+            Self::Controls => "Controls",
+            Self::Buttons => "Buttons",
+            Self::Fields => "Fields",
+            Self::Lists => "Lists",
+            Self::Dialogs => "Dialogs",
+        }
+    }
+
+    fn icon(self) -> &'static str {
+        match self {
+            Self::Controls => "sf:slider.horizontal.3 fd:preferences-system",
+            Self::Buttons => "sf:hand.tap fd:input-mouse",
+            Self::Fields => "sf:character.cursor.ibeam fd:insert-text",
+            Self::Lists => "sf:list.bullet fd:view-list",
+            Self::Dialogs => "sf:bubble.left fd:dialog-information",
+        }
+    }
+
+    fn route(self) -> String {
+        format!("/{}", self.name().to_lowercase())
+    }
+
+    fn at(route: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|place| place.route() == route)
+    }
+}
+
+/// What someone has chosen, by the ID of the control. What isn't in here is as at the start.
+type Values = HashMap<String, String>;
+
+struct App {
+    out: SharedOut,
+    place: Place,
+    /// Only matters if there isn't enough space for the sidebar, too
+    is_choosing: bool,
+    values: Values,
+    /// What was done last, at the end of each page
+    last: String,
+    /// The items of the list that it has asked for
+    range: std::ops::Range<usize>,
+    sent: Sent,
+    bar: Parts,
+    page: Parts,
+    items: Parts,
+    titles: Parts,
+}
+
+impl App {
+    fn new(out: SharedOut, place: Place) -> Self {
+        let mut app = Self {
+            out,
+            place,
+            is_choosing: false,
+            values: Values::new(),
+            last: String::new(),
+            range: 0..0,
+            sent: Sent::default(),
+            bar: Parts::default(),
+            page: Parts::default(),
+            items: Parts::default(),
+            titles: Parts::default(),
+        };
+        app.page(|page| {
+            page.put("app", "main", &[val("app-id", APP)]);
+            draw::window(page);
+        });
+        app.draw();
+        app
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn draw(&mut self) {
+        let mut page = Page::new(());
+        draw::all(self, &mut page);
+        page.send(&self.out);
+    }
+
+    fn go(&mut self, place: Place) {
+        self.place = place;
+        self.is_choosing = false;
+    }
+
+    /// Returns whether it goes on.
+    fn update(&mut self, command: Command) -> bool {
+        let Command::Event {
+            kind,
+            seq,
+            id,
+            props,
+        } = command
+        else {
+            return true;
+        };
+        let is_handled = self.event(kind.as_str(), &id, &props);
+        let handled = [val("handled", is_handled.to_string())];
+        self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+        !matches!(
+            (kind.as_str(), id.as_ref()),
+            ("quit", "main") | ("close", "w")
+        )
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        match (id, kind) {
+            ("main", "quit") | ("w", "close") => return true,
+            ("main", _) | ("w", "activate") => return false,
+            ("w", "configure") => {
+                device::configured("w", props);
+                self.page(|page| page.resize("w", props));
+                return true;
+            }
+            ("places", "select") => {
+                let index = get(props, "current").and_then(|i| i.parse::<usize>().ok());
+                if let Some(place) = index.and_then(|i| Place::ALL.get(i)) {
+                    self.go(*place);
+                }
+            }
+            ("nav", "back") => self.is_choosing = true,
+            ("nav", "navigate") => match get(props, "route").and_then(Place::at) {
+                Some(place) => self.go(place),
+                None => return false,
+            },
+            ("items", "range") => {
+                let at = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
+                self.range = at("first")..at("last") + 1;
+            }
+            ("sheet", "close") => self.page(|page| page.remove("app-window", "sheet")),
+            ("ask", "press") => {
+                let answer = Answer::of(props);
+                self.last = match answer.text {
+                    "" => answer.button.to_owned(),
+                    text => format!("{}: “{text}”", answer.button),
+                };
+                self.page(|page| page.remove("alert", "ask"));
+            }
+            (_, "press" | "activate") => self.press(id),
+            (_, "change" | "select") => {
+                let names = ["value", "checked", "selected"];
+                let Some(value) = names.into_iter().find_map(|name| get(props, name)) else {
+                    return false;
+                };
+                self.last = format!("{id}: {value}");
+                self.values.insert(id.to_owned(), value.to_owned());
+            }
+            ("body", "keydown") => match menus::pressed(&draw::MENUS, props) {
+                Some(name) if !has(props, "repeat") => self.press(&format!("menu-{name}")),
+                _ => return false,
+            },
+            _ => return false,
+        }
+        self.draw();
+        true
+    }
+
+    fn press(&mut self, id: &str) {
+        self.last = id.to_owned();
+        match id {
+            "menu-close" => byo::pipes::exit(0),
+            "menu-last" => {
+                let is_on = self.values.get(id).is_none_or(|v| v == "true");
+                self.values.insert(id.to_owned(), (!is_on).to_string());
+            }
+            "open-sheet" => self.page(sheet),
+            "sheet-cancel" | "sheet-ok" | "sheet-delete" => {
+                self.page(|page| page.remove("app-window", "sheet"));
+            }
+            _ => {
+                if let Some(alert) = alert(id) {
+                    self.page(|page| alert.parent("w").put("ask", page));
+                }
+            }
+        }
+    }
+}
+
+fn alert(id: &str) -> Option<Alert> {
+    Some(match id.trim_start_matches("menu-") {
+        "open-message" => {
+            Alert::new("The file couldn’t be opened.").text("You don’t have permission to read it.")
+        }
+        "open-question" => Alert::new("Delete “Plan”?")
+            .text("You can’t undo this action.")
+            .danger("delete", "Delete")
+            .cancel(),
+        "open-save" => Alert::new("Save the changes to “Plan”?")
+            .text("They are lost otherwise.")
+            .button("save", "Save")
+            .danger("discard", "Don’t Save")
+            .cancel(),
+        "open-name" => Alert::new("Name of the new folder")
+            .field("Folder", "")
+            .button("create", "Create")
+            .cancel(),
+        _ => return None,
+    })
+}
+
+fn sheet(page: &mut Page) {
+    let actions = Actions::new()
+        .danger("sheet-delete", "Delete")
+        .cancel("sheet-cancel", "Cancel")
+        .confirm("sheet-ok", "Add")
+        .with(flag("default"));
+    Sheet::new(APP, "New Event", 420).draw(page, draw::sheet, actions);
+}
+
+/// Until its window is closed. The first argument can be the page to begin with.
+pub fn run(io: Io, args: Vec<String>) -> i32 {
+    let route = args.iter().find(|arg| arg.starts_with('/'));
+    let place = route.and_then(|route| Place::at(route));
+    let mut app = App::new(SharedOut::new(io.output), place.unwrap_or(Place::Controls));
+    byo_kit::input::read_while(io.input, |commands| {
+        commands.into_iter().all(|command| app.update(command))
+    });
+    0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn places_have_routes() {
+        for place in Place::ALL {
+            assert_eq!(Place::at(&place.route()), Some(place));
+        }
+        assert_eq!(Place::at("/"), None);
+    }
+}

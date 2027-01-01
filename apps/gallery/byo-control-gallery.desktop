@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Control Gallery
+GenericName=Controls
+Comment=See and try all controls, lists and dialogs
+Keywords=button;widget;theme;design;developer;
+Icon=preferences-desktop-theme
+Exec=byo-control-gallery
+Categories=Development;Utility;
+StartupWMClass=org.byo.ControlGallery
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+NoDisplay=true
