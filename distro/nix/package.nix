@@ -106,9 +106,8 @@ rustPlatform.buildRustPackage {
   dontUseCmakeConfigure = true;
   dontWrapQtApps = true;
 
-  # The channel that we use has another version than nixpkgs.
+  # Its cargo doesn't care about the version in rust-toolchain.toml, which byo-remote reads.
   postPatch = ''
-    rm -f rust-toolchain.toml
     cp -r ${assets}/noto assets/fonts/noto
     chmod -R u+w assets
     cp -r --no-preserve=mode ${assets}/nudge/. assets/nudge/
