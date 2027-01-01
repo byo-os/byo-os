@@ -230,11 +230,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo run -p byo-native -- build winui $APPS
       - run: x86_64-w64-mingw32-strip target/native/winui/*/bin/*.exe
+      # Most files are the same in each app, and links to the same one take no space.
+      - run: hardlink -q target/native/winui && tar -C target/native -I zstd -cf winui.tar.zst winui && ls -lh winui.tar.zst
       - uses: actions/upload-artifact@v4
         with:
           name: winui-apps
-          path: target/native/winui
+          path: winui.tar.zst
           retention-days: 1
+          compression-level: 0
 
   winui:
     needs: winui-build
@@ -246,7 +249,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: winui-apps
-          path: target/native/winui
+      - run: mkdir -p target/native && zstd -dc winui.tar.zst | tar -C target/native -x
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
       - name: Start them
