@@ -13,7 +13,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GWLP_HWNDPARENT, GetClientRect, GetCursorPos, GetWindowRect, IsIconic, IsZoomed, SW_HIDE,
     SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos, ShowWindow,
 };
-use windows_core::{EventRevoker, IUnknown, Interface, Result, interface_decl};
+use windows_core::{EventRevoker, IInspectable, IUnknown, Interface, Ref, Result, interface_decl};
 
 use crate::holder::{BAR, Holder};
 use crate::host::{Happened, host};
@@ -150,6 +150,14 @@ impl Window {
                 }
             })?,
         ];
+        // Someone may have pressed something above the content, which takes the focus away. The next step gives it back.
+        let moved = move |_: Ref<IInspectable>, _: Ref<RoutedEventArgs>| {
+            if let Some(host) = host() {
+                host.happened(Happened::FocusMoved);
+            }
+        };
+        let outer = holder.grid.ui()?;
+        events.extend([outer.GotFocus(moved)?, outer.LostFocus(moved)?]);
         events.extend(crate::input::listen(&view.root, id).part("hear about pointers")?);
         events.extend(crate::keyboard::listen(&view.root, id).part("hear about keys")?);
         let new = Self {

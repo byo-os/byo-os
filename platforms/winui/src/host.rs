@@ -51,6 +51,8 @@ pub enum Happened {
     Sized(NodeId),
     /// A window has got the focus, or lost it.
     Focused(NodeId, bool),
+    /// Something else in a window has the focus of XAML.
+    FocusMoved,
     /// Controls have their templates now, so they can be measured.
     CanMeasure,
     /// The colors of the system are others.
@@ -355,6 +357,8 @@ impl Host {
                     self.recolor(is_dark);
                 }
                 Happened::OverRow => self.show_row(),
+                // Each step looks where it is.
+                Happened::FocusMoved => {}
                 Happened::MenuClosed(id) => self.menu_has_closed(id),
                 Happened::DialogDone(number) => self.dialog_done(number),
                 Happened::Lost => {

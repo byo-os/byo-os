@@ -695,7 +695,12 @@ impl Peer {
         let found = {
             let known = host.known()?;
             let front = known.scene.at(self.window, x, y);
-            front.and_then(|id| what::item_of(&known, id))
+            let found = front.and_then(|id| what::item_of(&known, id));
+            eprintln!(
+                "a screen reader asks what is at {} {}, so {x} {y}: {front:?} {found:?}",
+                point.x, point.y
+            );
+            found
         };
         match found {
             Some(id) => host.peers_of(self.window, id)?.pop().ok_or_else(nothing),

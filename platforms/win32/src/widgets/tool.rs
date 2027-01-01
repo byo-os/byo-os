@@ -57,8 +57,22 @@ pub fn size(d: &Drawing) -> [i32; 2] {
     [width + arrow(d), (height + 2 * d.px(4.0)).max(least)]
 }
 
-/// The one that its background has, and its color
-fn back(d: &Drawing) -> (Class, (i32, i32)) {
+/// What is behind something flat in a state of a toolbar, if anything
+pub fn flat(d: &Drawing, part: i32, state: i32) -> Option<(Class, (i32, i32))> {
+    // The visual style has no dark toolbar. Explorer has the same colors for its rows.
+    if d.is_dark && d.theme.has_part(Class::TreeView, source_item::ROW, d.dpi) {
+        let state = match state {
+            // These have nothing behind them, but Windows would fill them with white.
+            NORMAL | DISABLED => return None,
+            CHECKED => source_item::SELECTED,
+            state => state,
+        };
+        return Some((Class::TreeView, (source_item::ROW, state)));
+    }
+    Some((Class::Toolbar, (part, state)))
+}
+
+fn back(d: &Drawing) -> Option<(Class, (i32, i32))> {
     let state = match d.state(0) {
         DISABLED => DISABLED,
         _ if d.props.has("pressed") => PRESSED,
@@ -66,27 +80,19 @@ fn back(d: &Drawing) -> (Class, (i32, i32)) {
         HOT if d.props.has("selected") => HOT_CHECKED,
         state => state,
     };
-    // The visual style has no dark toolbar. Explorer has the same colors for its rows, where a disabled one has none.
-    if d.is_dark && d.theme.has_part(Class::TreeView, source_item::ROW, d.dpi) {
-        let state = match state {
-            DISABLED => NORMAL,
-            CHECKED => source_item::SELECTED,
-            state => state,
-        };
-        return (Class::TreeView, (source_item::ROW, state));
-    }
     let has_menu = d.props.has("opens-menu");
     let part = match has_menu && d.theme.has_part(Class::Toolbar, DROP_DOWN, d.dpi) {
         true => DROP_DOWN,
         false => BUTTON,
     };
-    (Class::Toolbar, (part, state))
+    flat(d, part, state)
 }
 
 pub fn draw(d: &mut Drawing) {
     let [width, height] = d.size;
-    let (class, part) = back(d);
-    d.part(class, part, [0, 0, width, height]);
+    if let Some((class, part)) = back(d) {
+        d.part(class, part, [0, 0, width, height]);
+    }
     let is_important = d.props.get("tone") == Some("accent") && !d.props.has("disabled");
     let color = match is_important {
         true => d.accent(),

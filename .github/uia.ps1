@@ -79,7 +79,7 @@ foreach ($e in $all) {
     $hit = $A::FromPoint((New-Object System.Windows.Point(($r.X + $r.Width / 2), ($r.Y + $r.Height / 2))))
     $at = $hit
     while ($at -and -not $at.Equals($e)) { $at = $walker.GetParent($at) }
-    if (-not $at) { $missed++; Write-Output "!! at the middle of $(Describe $e)`n   there is $(Describe $hit)" }
+    if (-not $at) { $missed++; Write-Output "!! at the middle of $(Describe $e)`n   there is $(Describe $hit) of $($hit.Current.ClassName), $($hit.Current.FrameworkId), $($hit.Current.NativeWindowHandle), $($hit.GetRuntimeId() -join '.')" }
 }
 Write-Output "$($all.Count) elements, $missed not found where they say they are"
 Write-Output "focus: $(Describe $A::FocusedElement)"

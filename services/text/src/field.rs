@@ -740,7 +740,7 @@ impl Field {
         {
             let placeholder = prop(&self.props, "placeholder").unwrap_or_default();
             placeholder.clone_into(&mut only.content);
-            only.class = "text-fg-faint";
+            only.class = PLACEHOLDER;
         }
         for paragraph in &mut all {
             // It would have no height otherwise.
@@ -827,6 +827,10 @@ impl Field {
             ];
             let more = more.into_iter().filter(|(_, v)| !v.is_empty());
             props.extend(more.map(|(k, v)| Prop::val(k, v.as_str())));
+            // Screen readers say it as the name of the field, not as what someone has written.
+            if paragraph.class == PLACEHOLDER {
+                props.push(Prop::val("aria-hidden", "true"));
+            }
             if !is_rich {
                 em.upsert("text", &id, &props)?;
                 continue;
@@ -1025,6 +1029,12 @@ impl Field {
                     Prop::val("events", format!("{events}{click}"))
                 }),
                 purpose.map(|p| Prop::val("input-purpose", p)),
+                // A native one says all of that itself.
+                (!is_native).then(|| Prop::val("role", "textbox")),
+                prop(&self.props, "placeholder")
+                    .filter(|_| !is_native)
+                    .map(|name| Prop::val("aria-label", name)),
+                (!is_native && !enabled).then(|| Prop::val("aria-disabled", "true")),
             ]
             .into_iter()
             .flatten()
@@ -1073,6 +1083,9 @@ impl Field {
         em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false))
     }
 }
+
+/// The color of what is in a field before someone writes something. Nothing else in one has it.
+const PLACEHOLDER: &str = "text-fg-faint";
 
 /// Styles need several lines, as there are kinds of paragraphs. A password has none.
 fn is_rich(props: &[Prop]) -> bool {
