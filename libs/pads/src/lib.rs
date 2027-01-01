@@ -8,4 +8,5 @@ pub mod hands;
 pub mod layout;
 pub mod names;
 pub mod state;
+mod symbols;
 pub mod wants;

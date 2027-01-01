@@ -6,6 +6,7 @@ use byo_kit::page::{Page, Part};
 use crate::hands::Hands;
 use crate::layout::{Layout, Rect};
 use crate::names::{Brand, Input};
+use crate::symbols;
 use crate::wants::{Control, Shape, Wants};
 
 /// How much larger what one touches is than what one sees
@@ -67,7 +68,7 @@ fn label(control: &Control, look: &Look) -> String {
 
 fn size_in(text: &str, width: f64, high: f64) -> f64 {
     let count = text.chars().count().max(1) as f64;
-    ((width - 14.0) / (count * 0.62)).min(high).max(8.0)
+    ((width - 12.0) / (count * 0.62)).min(high).max(8.0)
 }
 
 /// Everything that one can touch. If it isn't in a pane, it hears of fingers itself: its views are called `area-` and the number of
@@ -162,7 +163,7 @@ fn button(id: &str, control: &Control, at: Rect, is_on: bool, look: &Look, page:
     };
     view(&format!("{id}-it"), at, &class, page, |page| {
         if let Some(icon) = &control.icon {
-            let size = (at.w.min(at.h) * 0.46).round();
+            let size = (at.w.min(at.h) * 0.52).round();
             let props = [
                 val("name", &**icon),
                 val("size", format!("{size}")),
@@ -181,12 +182,15 @@ fn text_in(id: &str, text: &str, at: Rect, color: &str, page: &mut Page) {
     if text.is_empty() {
         return;
     }
-    let high = if text.chars().count() == 1 {
-        0.44
-    } else {
-        0.38
-    };
-    let size = size_in(text, at.w, (at.h * high).min(30.0));
+    if symbols::is_symbol(text) {
+        // As high as a capital letter, or a bit more
+        let size = (at.w.min(at.h) * 0.45).min(30.0);
+        return symbols::draw(&format!("{id}-text"), text, size, color, page);
+    }
+    // On a wide button, such as L next to ZL, all have the same size.
+    let is_alone = text.chars().count() == 1 && at.w < at.h * 1.3;
+    let high = if is_alone { 0.54 } else { 0.43 };
+    let size = size_in(text, at.w, (at.h * high).min(36.0));
     let class = format!("text-[{size:.0}px] font-medium whitespace-nowrap select-none {color}");
     page.text(&format!("{id}-text"), text, &class);
 }
@@ -317,10 +321,8 @@ fn cross(id: &str, at: Rect, moved: (f64, f64), look: &Look, page: &mut Page) {
                 skin("arm", is_way(moved, way), look)
             );
             view(&format!("{id}-way{i}"), place, &class, page, |page| {
-                let size = wide * 0.6;
-                let color = text_color(look);
-                let class = format!("text-[{size:.0}px] select-none {color}");
-                page.text(&format!("{id}-arrow{i}"), way.0, &class);
+                let arrow = format!("{id}-arrow{i}");
+                symbols::draw(&arrow, way.0, wide * 0.5, text_color(look), page);
             });
         }
     };
@@ -356,12 +358,8 @@ fn four(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look, p
                 skin("button", is_way(moved, way), look)
             );
             view(&format!("{id}-way{i}"), place, &class, page, |page| {
-                let class = format!(
-                    "text-[{:.0}px] select-none {}",
-                    size * 0.5,
-                    text_color(look)
-                );
-                page.text(&format!("{id}-arrow{i}"), way.0, &class);
+                let arrow = format!("{id}-arrow{i}");
+                symbols::draw(&arrow, way.0, size * 0.44, text_color(look), page);
             });
         }
         let middle = Rect {
