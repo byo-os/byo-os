@@ -55,6 +55,7 @@ struct Host {
     /// All that there is, as a backend would have it
     nodes: Vec<Element>,
     windows: Vec<WindowState>,
+    menus: Vec<Menu>,
     fonts: Vec<FontId>,
 }
 
@@ -77,6 +78,7 @@ impl Host {
             said,
             nodes: Vec::new(),
             windows: Vec::new(),
+            menus: Vec::new(),
             fonts: Vec::new(),
         }
     }
@@ -95,6 +97,11 @@ impl Host {
             self.windows.push(new.clone());
         }
         self.windows.retain(|w| !frame.closed.contains(&w.id));
+        for new in &frame.menus {
+            self.menus.retain(|m| m.id != new.id);
+            self.menus.push(new.clone());
+        }
+        self.menus.retain(|m| !frame.menus_gone.contains(&m.id));
         for new in &frame.changed {
             self.nodes.retain(|n| n.id != new.id);
             self.nodes.push(new.clone());
@@ -492,4 +499,40 @@ fn input_methods_know_where_the_caret_is() {
     host.engine.input(Input::TakeFocus { node });
     host.settle();
     assert!(!host.engine.typing.is_on && host.engine.typing.caret.is_none());
+}
+
+#[test]
+fn menus_of_the_platform() {
+    let mut host = Host::new();
+    let window = host.window("+view v");
+    host.send(
+        "+native-menu m x=10 y=20 width=30 height=0 {
+            +native-item new label=New keys=Control+N
+            +native-item more label=More submenu { +native-item deep label=Deep checked }
+        }
+        +native-menu b bar screen=nowhere",
+    );
+    let [menu] = &host.menus[..] else {
+        panic!("the other one has no window: {:?}", host.menus);
+    };
+    assert_eq!((menu.window, menu.is_bar), (window, false));
+    assert_eq!(menu.at, [10.0, 20.0, 30.0, 0.0]);
+    let labels: Vec<_> = menu.items.iter().map(|i| &*i.props["label"]).collect();
+    assert_eq!(labels, ["New", "More"]);
+    let deep = &menu.items[1].items[0];
+    assert_eq!(deep.props["checked"], "true");
+
+    host.engine.input(Input::Widget {
+        node: deep.id,
+        event: "press".into(),
+        props: Vec::new(),
+    });
+    let said = host.said();
+    assert!(said.contains("!press 0 deep"), "{said}");
+
+    host.send("@native-item deep ~checked");
+    let deep = &host.menus[0].items[1].items[0];
+    assert!(!deep.props.contains_key("checked"));
+    host.send("-native-menu m");
+    assert!(host.menus.is_empty());
 }

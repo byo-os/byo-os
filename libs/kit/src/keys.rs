@@ -34,6 +34,42 @@ impl KeyStyle {
         if self == Self::Pc || keys.is_empty() {
             return keys.replace("Control+", "Ctrl+");
         }
+        let Some((mods, key)) = self.pressed(keys) else {
+            return keys.to_owned();
+        };
+        let symbol = match key.as_str() {
+            "ArrowLeft" => "←",
+            "ArrowRight" => "→",
+            "ArrowUp" => "↑",
+            "ArrowDown" => "↓",
+            "Enter" => "↩",
+            "Backspace" => "⌫",
+            "Delete" => "⌦",
+            "Escape" => "⎋",
+            "Tab" => "⇥",
+            "Home" => "↖",
+            "End" => "↘",
+            "PageUp" => "⇞",
+            "PageDown" => "⇟",
+            other => other,
+        };
+        let symbols = ["⌃", "⌥", "⇧", "⌘"].iter().zip(mods);
+        let symbols = symbols.filter(|(_, is_there)| *is_there).map(|(s, _)| *s);
+        symbols.chain([symbol]).collect()
+    }
+
+    /// The keys that are really pressed for these, for menus of the platform: `Shift+Meta+N` on a Mac. The names are those of
+    /// the W3C, and `Space`. Nothing if it has a modifier that we don't know.
+    pub fn plain(self, keys: &str) -> Option<String> {
+        let (mods, key) = self.pressed(keys).filter(|(_, key)| !key.is_empty())?;
+        let names = ["Control", "Alt", "Shift", "Meta"].iter().zip(mods);
+        let names = names.filter(|(_, is_there)| *is_there).map(|(n, _)| *n);
+        Some(names.chain([key.as_str()]).collect::<Vec<_>>().join("+"))
+    }
+
+    /// Whether Control, Alt, Shift and Meta are held, and the key
+    fn pressed(self, keys: &str) -> Option<([bool; 4], String)> {
+        let is_mac = self == Self::Mac;
         // The plus can be a key itself.
         let (mods, key) = match keys.strip_suffix("++") {
             Some(mods) => (mods, "+"),
@@ -47,47 +83,45 @@ impl KeyStyle {
                 "shift" => 2,
                 // What is really Control there, unlike Ctrl
                 "control" => 0,
+                "ctrl" if !is_mac => 0,
                 "ctrl" | "meta" | "super" | "cmd" => 3,
-                // Something that we don't know
-                _ => return keys.to_owned(),
+                _ => return None,
             };
             found[at] = true;
         }
         let mut key = match key.trim().to_lowercase().as_str() {
-            "left" | "arrowleft" => "←".to_owned(),
-            "right" | "arrowright" => "→".to_owned(),
-            "up" | "arrowup" => "↑".to_owned(),
-            "down" | "arrowdown" => "↓".to_owned(),
-            "enter" | "return" => "↩".to_owned(),
+            "left" | "arrowleft" => "ArrowLeft".to_owned(),
+            "right" | "arrowright" => "ArrowRight".to_owned(),
+            "up" | "arrowup" => "ArrowUp".to_owned(),
+            "down" | "arrowdown" => "ArrowDown".to_owned(),
+            "enter" | "return" => "Enter".to_owned(),
             // Closing all of an app
-            "f4" if found == [false, true, false, false] => {
+            "f4" if is_mac && found == [false, true, false, false] => {
                 found = [false, false, false, true];
                 "Q".to_owned()
             }
-            "backspace" => "⌫".to_owned(),
-            "delete" | "del" => "⌦".to_owned(),
-            "escape" | "esc" => "⎋".to_owned(),
-            "tab" => "⇥".to_owned(),
+            "backspace" => "Backspace".to_owned(),
+            "delete" | "del" => "Delete".to_owned(),
+            "escape" | "esc" => "Escape".to_owned(),
+            "tab" => "Tab".to_owned(),
             "space" => "Space".to_owned(),
-            "home" => "↖".to_owned(),
-            "end" => "↘".to_owned(),
-            "pageup" | "pgup" => "⇞".to_owned(),
-            "pagedown" | "pgdown" => "⇟".to_owned(),
+            "home" => "Home".to_owned(),
+            "end" => "End".to_owned(),
+            "pageup" | "pgup" => "PageUp".to_owned(),
+            "pagedown" | "pgdown" => "PageDown".to_owned(),
             one if one.chars().count() == 1 => one.to_uppercase(),
             _ => key.trim().to_owned(),
         };
-        if found == [false, true, false, false] {
+        if is_mac && found == [false, true, false, false] {
             // These go back and forward, and Option with an arrow goes by words.
             match key.as_str() {
-                "←" => (found, key) = ([false, false, false, true], "[".into()),
-                "→" => (found, key) = ([false, false, false, true], "]".into()),
-                "↑" => found = [false, false, false, true],
+                "ArrowLeft" => (found, key) = ([false, false, false, true], "[".into()),
+                "ArrowRight" => (found, key) = ([false, false, false, true], "]".into()),
+                "ArrowUp" => found = [false, false, false, true],
                 _ => {}
             }
         }
-        let symbols = ["⌃", "⌥", "⇧", "⌘"].iter().zip(found);
-        let symbols = symbols.filter(|(_, is_there)| *is_there).map(|(s, _)| *s);
-        symbols.chain([key.as_str()]).collect()
+        Some((found, key))
     }
 }
 
@@ -143,6 +177,12 @@ mod tests {
         assert_eq!(show("Hyper+x"), "Hyper+x");
         assert_eq!(show("Alt+Return"), "⌥↩");
         assert_eq!(KeyStyle::Pc.show("Ctrl+S"), "Ctrl+S");
+        let plain = |style: KeyStyle, keys| style.plain(keys).unwrap_or_default();
+        assert_eq!(plain(KeyStyle::Mac, "Ctrl+Shift+n"), "Shift+Meta+N");
+        assert_eq!(plain(KeyStyle::Pc, "Ctrl++"), "Control++");
+        assert_eq!(plain(KeyStyle::Pc, "Alt+Left"), "Alt+ArrowLeft");
+        assert_eq!(plain(KeyStyle::Mac, "Alt+Left"), "Meta+[");
+        assert_eq!(plain(KeyStyle::Pc, "Hyper+x"), "");
     }
 
     #[test]

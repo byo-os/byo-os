@@ -169,6 +169,75 @@ Our layout has boxes for what the widget draws, which are direct children of it,
 
 If texts in selected rows have another color, the look of the platform says that for what apps have in them, with the skin `side-item-selected-inside`.
 
+## Menus
+
+With `menu` in `types`, `byo-popups` draws no menus, but gives them to the platform, with all that is in them:
+
+```
++native-menu m3 x=120 y=40 width=80 height=28 seat=host:seat {
+  +native-item m3-app_-new label="New Note" shortcut=⌘N keys=Meta+N
+  +native-item m3-app_-line type=separator
+  +native-item m3-app_-sort label="Sort By" submenu { +native-item m3-app_-name label=Name type=radio checked }
+}
+```
+
+These aren't in the layout. A backend gets them in `Frame::menus`, each as a whole whenever something in it has changed, also while it is open, and those to close in `Frame::menus_gone`. What happens to one is an
+`Input::Widget` with the ID of the menu or item.
+
+- `at` is what the menu opens next to, in the window: below it, or above if there is no space. Without a width and height, it is a point, and the menu is at the right and below that. With `at-pointer`, nobody knows, so it is where
+  the pointer is.
+- Only one can be open. It has the keyboard while it is, with all keys that menus have on the platform. The engine doesn't get what the pointer or the keyboard does then. If a button was down when it
+  opened, the engine has to hear that it is up, with `Input::Button`, and `Input::Leave` if the pointer isn't there any more.
+
+| Event | |
+|---|---|
+| `press` for an item | Someone has chosen it. Nothing changes by itself, also not whether it is checked. It comes before `close` |
+| `open-menu` for an item with `submenu` | That is shown now. Apps may only fill it then, which comes as a change |
+| `close` for the menu | It isn't open any more, for whatever reason. With `client-x` and `client-y` if that is because someone has pressed somewhere else in the window |
+
+| Prop of an item | |
+|---|---|
+| `label` | |
+| `type` | `separator`, `checkbox` or `radio`. The latter two have a mark if they are `checked`, and so has anything else with `checked` |
+| `disabled`, `danger` | Flags. Only some platforms show the latter |
+| `icon` | As for a button, or a picture such as `$img(3)`. `accent`: it has the accent color. A platform whose menus usually have none can leave them out |
+| `shortcut` | How to show its keys |
+| `keys` | The same for programs: `Control`, `Alt`, `Shift` and `Meta`, and then the key as in `key` of the W3C, or `Space`, with `+` between them. They are only to be shown: what someone presses goes to the engine, and never chooses an item |
+| `role` | For platforms that have a place for it, or something of their own: `about`, `settings`, `quit` and `hide` in the menu of the app, and `minimize`, `zoom`, `fullscreen`, `close`, `front` (all windows of the app come to the front) and `window` (one of them, by its title) in Window, and `characters` and `dictate` in Edit |
+| `submenu` | A flag. There may be nothing in it yet |
+
+### Menu bars
+
+With `menu-bar`, there is one for each window that has menus, with the flag `bar`, and its menus as items with `submenu`. The window then doesn't draw any. A platform with one bar for all shows that of the window that is active, or the last
+one that was. If the bar is in the window, it is above the content, whose size is without it.
+
+With `app-menu`, too, the first menu is the one with the name of the app, with `standard=app`. Otherwise, what is in that is in the others. `standard` is `edit`, `window` and `help` for those that are the same in all apps.
+
+## Dialogs
+
+**No daemon makes these yet.** With `alert` or `file-dialog` in the types, questions and dialogs for choosing files are those of the platform. They have no place in the layout, either: what is in them comes with `Frame::dialogs`, and they close
+if they are in `Frame::dialogs_gone`.
+
+```
++native-dialog c1-window kind=alert parent=notes:main title="Delete “Plan”?" text="You can’t undo this action." {
+  +native-item c1-b0 label=Delete danger
+  +native-item c1-b1 label=Cancel cancel default
+}
+!press 0 c1-b0
++native-dialog v3-window kind=files mode=open parent=notes:main title=Import multiple filters="Notes:*.md *.txt;All files:*"
+!select 0 v3-window paths="/home/ana/a.md" filter=Notes
+```
+
+Each is about a window (`Dialog::window`), which can’t be used until then, or is a window of its own, if there is none. With `modeless`, both can be used. If one changes while it is there, it stays, and only shows something else.
+Those of most platforms close when someone answers. The object is usually gone right after that, too. If it changes instead, as a password was wrong, the dialog opens again.
+
+| `kind` | Props | Events |
+|---|---|---|
+| `alert` | `title`, `text`, `icon`, `field` (there is one, with this in it), `placeholder`, `purpose=password`, `required` (the default button needs something in the field), `check` (the label of a checkbox) and `checked`. The buttons are in it, in any order: where each belongs is up to the platform. `default` is the one for Enter, `cancel` the one for Escape, and `danger` destroys something | `!press` on the button, with `text` and `checked` if there are such things. `!close` on the dialog if it was closed in another way |
+| `files` | `mode` is `open`, `save` or `folder`. `title`, `accept` (the button), `name`, `folder` (an absolute path), `multiple`, `modeless`, and `filters` with `filter`, as in a [`file-dialog`](../services/files/FILES.md#dialogs) | `!select` with `paths`, one per line, and `filter`. For `save`, the dialog has asked if there is such a file, and the name has an ending of the filter. `!close` if nothing was chosen |
+
+An alert with something else in it, and a file dialog that begins at a place that isn’t a folder, such as another computer, are still drawn by us. If a platform can’t have a checkbox in an alert, it has `no-check` in `types`, and we draw those, too.
+
 ## Containers
 
 Each direct child of one of the following is an *island*, with `slot=<name>` that says where it belongs, and is placed by the backend. Several with the same `slot` are next to each other, in their order. An island with a `slot` that isn't known is left out, and logged.
@@ -186,8 +255,6 @@ Each direct child of one of the following is an *island*, with `slot=<name>` tha
 | `widget` | Props | Islands | Events |
 |---|---|---|---|
 | `dialog` | `title`, `parent` (the window that it is about), `modal` | `content`, and `confirm`, `cancel`, `danger`, `extra` with only buttons in them. The backend can place these islands, or make buttons of its own from each `native` with `widget=button` in them, and send `!press` for that object | `!cancel`: Escape, or closed in another way. It stays until the object is gone |
-| `alert` | those of an [`alert`](../services/controls/ALERTS.md), with `default` and `cancel` always there | `content`, only if the app has put something into it | `!press button=<name>`, with `text` and `checked` as there |
-| `menu` | those of a [`popup`](../services/popups/POPUPS.md) | none: its children are `menu-item` objects as there, which are only data | `!activate` and `!open-menu` for an item, `!close reason=` for the menu |
 | `tabs` | `options`, `value` | one for each option, with its value as `slot`. All exist, one is shown | `!change value=` |
 | `list-view` | `count`, `selected` (ranges such as `0-2 5`), `multiple`, `item-size` | the items that there are, with their number as `slot` | `!range from= to=`: which ones are needed. `!select selected=`, `!open item=` |
 | `scroll-view` | `direction`, `scroll-x`, `scroll-y`, `refreshing` | `content` | `!scroll scroll-x= scroll-y=`, `!refresh` |

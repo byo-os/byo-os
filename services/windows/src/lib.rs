@@ -4,7 +4,6 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod alone;
-mod appmenu;
 mod cards;
 mod controls;
 mod density;

@@ -1,12 +1,92 @@
 //! Where the items of the menu with the name of the app go if its menus are in its windows. It isn't shown there, as its
 //! items have other places on such desktops: “Quit” in File, “Settings” in Edit, “About” in Help. Apps don't have to know
-//! about that. The items stay those of whoever made them, and are only shown somewhere else.
+//! about that, and platforms with a menu of the app show it as it is. The items stay those of whoever made them, and are only shown somewhere else.
 
 use byo::tree::{ObjectState, ObjectTree};
-use byo_kit::bar;
-use byo_kit::objects::{is, text};
 
-use crate::menubar::MenuTitle;
+use crate::bar;
+use crate::objects::{is, text};
+
+/// One of the menus of an app
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct MenuTitle {
+    pub id: String,
+    pub label: String,
+    /// It is what all apps have, with the name of the app. Windows don't show it, but what is in it.
+    pub is_app: bool,
+    /// Which of those that are the same everywhere it is, such as `edit`
+    pub standard: String,
+}
+
+impl From<bar::Title<'_>> for MenuTitle {
+    fn from(title: bar::Title) -> Self {
+        Self {
+            label: title.label.to_owned(),
+            is_app: title.is_app,
+            standard: text(title.object, "standard").to_owned(),
+            id: title.id,
+        }
+    }
+}
+
+/// The menus of a window, and what is in that of the app
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Titles {
+    pub titles: Vec<MenuTitle>,
+    pub app_items: Vec<AppItem>,
+}
+
+impl Titles {
+    fn has_standard(&self) -> bool {
+        self.titles.iter().any(|t| t.is_app)
+    }
+
+    /// Those of the window `id` as they are now, if they were these before, or nothing if it should look as it did. `app` is the `app-id`, and `name` what the app is
+    /// called, if it should have the standard ones before anyone has used it.
+    pub fn next(&self, tree: &ObjectTree, id: &str, app: &str, name: &str) -> Option<Self> {
+        let new = bar::titles_of(tree, id, app).into_iter();
+        let mut new = Self {
+            titles: new.map(MenuTitle::from).collect(),
+            app_items: Vec::new(),
+        };
+        // Only the window that one uses has the standard ones. The others look as they did when they were that.
+        if !new.has_standard() && self.has_standard() {
+            return None;
+        }
+        if new.has_standard() || name.is_empty() {
+            new.app_items = items(tree, &new.titles);
+            return Some(new);
+        }
+        // Nobody has used it since windows have menus.
+        let all = bar::titles_before(tree, id, app).into_iter();
+        let mut all: Vec<_> = all.map(MenuTitle::from).collect();
+        // While no window is active, the one of the app isn't there, but whoever makes the others makes that.
+        let menus = tree.objects_of_type("menu");
+        let maker = menus.iter().find(|m| text(m, "standard") == "edit");
+        let maker = maker.and_then(|m| m.id.split_once(':'));
+        if let Some((client, _)) = maker.filter(|_| all.iter().all(|t| !t.is_app)) {
+            let app = MenuTitle {
+                id: format!("{client}:app"),
+                label: String::new(),
+                is_app: true,
+                standard: "app".to_owned(),
+            };
+            all.insert(0, app);
+        }
+        for title in all.iter_mut().filter(|t| t.is_app) {
+            title.label = name.to_owned();
+        }
+        Some(Self {
+            app_items: items_before(tree, &all),
+            titles: all,
+        })
+    }
+
+    /// As they are in a row, see [`in_row`]
+    pub fn in_row(&self) -> Vec<Shown> {
+        in_row(&self.titles, &self.app_items)
+    }
+}
 
 /// Which of the places an item belongs to
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -127,7 +207,7 @@ fn own(tree: &ObjectTree, titles: &[MenuTitle], maker: Option<&str>) -> Own {
 }
 
 /// The items of the menu of the app that the other `titles` don't have already
-pub fn items(tree: &ObjectTree, titles: &[MenuTitle]) -> Vec<AppItem> {
+fn items(tree: &ObjectTree, titles: &[MenuTitle]) -> Vec<AppItem> {
     let Some(app) = titles.iter().find(|t| t.is_app) else {
         return Vec::new();
     };
@@ -156,7 +236,7 @@ pub fn items(tree: &ObjectTree, titles: &[MenuTitle]) -> Vec<AppItem> {
 }
 
 /// What there will be once someone uses the window. `byo-menus` always has these.
-pub fn items_before(tree: &ObjectTree, titles: &[MenuTitle]) -> Vec<AppItem> {
+fn items_before(tree: &ObjectTree, titles: &[MenuTitle]) -> Vec<AppItem> {
     let Some(app) = titles.iter().find(|t| t.is_app) else {
         return Vec::new();
     };
@@ -187,7 +267,7 @@ fn is_called(title: &MenuTitle, name: &str) -> bool {
 }
 
 /// The titles of a row, with the items of the menu of the app at the end of the others
-pub fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
+fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
     let own: Vec<_> = titles.iter().filter(|t| !t.is_app).collect();
     let named = |name: &str| own.iter().position(|t| is_called(t, name));
     let shown = |t: &&MenuTitle| Shown {
@@ -260,7 +340,8 @@ pub fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
 }
 
 /// Behind a button, all menus are in one, and the items of the app are at the end of that.
-pub fn in_button(titles: &[MenuTitle], items: &[AppItem]) -> (Vec<Shown>, Vec<Vec<String>>) {
+pub fn in_button(all: &Titles) -> (Vec<Shown>, Vec<Vec<String>>) {
+    let (titles, items) = (&all.titles, &all.app_items);
     let own = titles.iter().filter(|t| !t.is_app);
     let shown = own.map(|t| Shown {
         id: t.id.clone(),
@@ -395,14 +476,14 @@ mod tests {
             id: format!("m:{name}"),
             role,
         };
-        let items = [
+        let app_items = vec![
             item("about", Role::About),
             item("new", Role::Other),
             item("settings", Role::Settings),
             item("quit", Role::Quit),
         ];
-        let titles = [title("m:app", "Notes"), title("a:file", "File")];
-        let (menus, groups) = in_button(&titles, &items);
+        let titles = vec![title("m:app", "Notes"), title("a:file", "File")];
+        let (menus, groups) = in_button(&Titles { titles, app_items });
         assert_eq!(menus.len(), 1);
         assert_eq!(groups, [["m:new", "m:settings"], ["m:about", "m:quit"]]);
     }

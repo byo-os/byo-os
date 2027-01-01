@@ -1,6 +1,6 @@
 //! Finds out what there is to draw after an update, and what of that is new.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 
 use bevy::color::ColorToComponents;
@@ -19,7 +19,7 @@ use ttf_parser::Face;
 
 use super::scene::{
     BoxLook, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId, ImageLook,
-    Look, Mark, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText, Widget,
+    Look, Mark, Menu, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText, Widget,
 };
 use crate::events::seat::Seats;
 use crate::native::{Aria, NativeProps, Slot, WindowOf};
@@ -43,6 +43,7 @@ pub struct Known {
     /// anything about it.
     pub again: HashSet<Entity>,
     pub frame: Frame,
+    pub(super) menus: BTreeMap<NodeId, Menu>,
 }
 
 impl Known {
@@ -337,7 +338,7 @@ pub fn collect(
 }
 
 /// Whether both mean the same screen. The name of the compositor can be in front of it.
-fn is_same(wanted: &str, screen: &str) -> bool {
+pub(super) fn is_same(wanted: &str, screen: &str) -> bool {
     wanted.rsplit(':').next() == Some(screen)
 }
 

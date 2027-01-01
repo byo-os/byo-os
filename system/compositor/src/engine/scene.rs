@@ -42,6 +42,9 @@ pub struct Frame {
     pub keys: Vec<KeyLeft>,
     /// Whether text can be typed now, if that has changed
     pub typing: Option<Typing>,
+    /// Those that are new or different, each with all that is in it. See “Menus” in `platforms/WIDGETS.md`
+    pub menus: Vec<Menu>,
+    pub menus_gone: Vec<NodeId>,
     /// Something moves, so the next frame has to come soon.
     pub is_moving: bool,
 }
@@ -57,7 +60,31 @@ impl Frame {
             && self.is_dark.is_none()
             && self.keys.is_empty()
             && self.typing.is_none()
+            && self.menus.is_empty()
+            && self.menus_gone.is_empty()
     }
+}
+
+/// A menu that the platform shows, or the menu bar of a window
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Menu {
+    pub id: NodeId,
+    /// The window that it is in, or that it is the bar of
+    pub window: NodeId,
+    pub is_bar: bool,
+    /// What it opens next to, as `x y width height` in the window. It is below that, or a point.
+    pub at: [f32; 4],
+    pub props: BTreeMap<String, String>,
+    pub items: Vec<MenuItem>,
+}
+
+/// What happens to it is an [`Input::Widget`](super::Input::Widget) with its ID.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct MenuItem {
+    pub id: NodeId,
+    pub props: BTreeMap<String, String>,
+    /// What is in its submenu
+    pub items: Vec<MenuItem>,
 }
 
 /// Something that takes text has the focus. That is when a keyboard on the screen is needed, and input methods.

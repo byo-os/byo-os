@@ -2,10 +2,10 @@
 //! own views. They have the same frame as all others, but nobody can use them.
 
 use byo::tree::{ObjectState, PropValue};
+use byo_kit::app_menu::MenuTitle;
 
 use super::*;
 use crate::controls::Opening;
-use crate::menubar::MenuTitle;
 use crate::window::{id_prefix, length};
 
 pub const KIND: &str = "window-sample";
@@ -46,7 +46,7 @@ impl Sample {
             "overlay" => Decorations::Overlay,
             _ => Decorations::Bar,
         };
-        frame.titles = menus.collect();
+        frame.titles.titles = menus.collect();
         frame.app_icon = icon.filter(|_| look.has_icons());
         // It is there at once, and doesn't go anywhere.
         frame.look = Look {

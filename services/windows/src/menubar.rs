@@ -1,6 +1,6 @@
 //! The menus of an app in its windows, if a theme or someone wants them there: next to each other below the
 //! title bar, or behind a button. They are ordinary `menu` objects, see "Menu bars" in `DESKTOP.md`, and `byo-popups` shows
-//! what is in them. The menu with the name of the app isn't there, see [`appmenu`](crate::appmenu).
+//! what is in them. The menu with the name of the app isn't there, see [`app_menu`].
 
 use std::collections::BTreeMap;
 use std::io::{self, Write};
@@ -8,12 +8,11 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::{Command, EventKind, Prop};
 use byo::tree::ObjectTree;
-use byo_kit::bar;
+use byo_kit::app_menu::{self, Shown, Titles};
 use byo_kit::objects::text;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 
-use crate::appmenu::{self, AppItem, Shown};
 use crate::controls::{MENUS_BUTTON as SIDE, Menus};
 use crate::manager::seat_prop;
 use crate::window::{Decorations, Mode, Window, length};
@@ -30,17 +29,6 @@ const POPUP: &str = "app-menu-";
 
 /// What has to be known about others for this
 const OBSERVED: [&str; 2] = ["menu", "menu-item"];
-
-/// One of the menus of an app
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct MenuTitle {
-    pub id: String,
-    pub label: String,
-    /// It is what all apps have, with the name of the app. Windows don't show it, but what is in it.
-    pub is_app: bool,
-    /// Which of those that are the same everywhere it is, such as `edit`
-    pub standard: String,
-}
 
 /// Which of the menus of a window is open
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -116,55 +104,6 @@ impl MenuBars {
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         self.is_old = true;
     }
-
-    /// The menus of a window as they are now, and what is in that of the app. `name` is that of its app.
-    fn titles(&self, id: &str, window: &Window, name: &str) -> (Vec<MenuTitle>, Vec<AppItem>) {
-        let (app, old) = (window.app.as_str(), &window.titles[..]);
-        let title = |t: bar::Title| MenuTitle {
-            label: t.label.to_owned(),
-            is_app: t.is_app,
-            standard: text(t.object, "standard").to_owned(),
-            id: t.id,
-        };
-        let new = bar::titles_of(&self.tree, id, app).into_iter();
-        let new: Vec<_> = new.map(title).collect();
-        // Only the window that one uses has the standard ones. The others look as they did when they were that.
-        let has_standard = |titles: &[MenuTitle]| titles.iter().any(|t| t.is_app);
-        match (has_standard(&new), has_standard(old)) {
-            (false, true) => (old.to_vec(), window.app_items.clone()),
-            // Nobody has used it since windows have menus.
-            (false, false) if !name.is_empty() => {
-                let all = bar::titles_before(&self.tree, id, app).into_iter();
-                let mut all: Vec<_> = all.map(title).collect();
-                // While no window is active, the one of the app isn't there, but whoever makes the others makes that.
-                let menus = self.tree.objects_of_type("menu");
-                let maker = menus.iter().find(|m| text(m, "standard") == "edit");
-                let maker = maker.and_then(|m| m.id.split_once(':'));
-                if let Some((client, _)) = maker.filter(|_| !has_standard(&all)) {
-                    let id = format!("{client}:app");
-                    let label = String::new();
-                    all.insert(
-                        0,
-                        MenuTitle {
-                            id,
-                            label,
-                            is_app: true,
-                            standard: "app".to_owned(),
-                        },
-                    );
-                }
-                for title in all.iter_mut().filter(|t| t.is_app) {
-                    title.label = name.to_owned();
-                }
-                let items = appmenu::items_before(&self.tree, &all);
-                (all, items)
-            }
-            _ => {
-                let items = appmenu::items(&self.tree, &new);
-                (new, items)
-            }
-        }
-    }
 }
 
 /// Whether an app can be in the list of choices
@@ -217,8 +156,8 @@ impl Window {
     /// The titles that it shows. That of the app isn't one of them, but what is in it has other places.
     fn shown_menus(&self) -> Vec<Shown> {
         match self.shown_as() {
-            Menus::Button => appmenu::in_button(&self.titles, &self.app_items).0,
-            _ => appmenu::in_row(&self.titles, &self.app_items),
+            Menus::Button => app_menu::in_button(&self.titles).0,
+            _ => self.titles.in_row(),
         }
     }
 
@@ -422,8 +361,7 @@ impl Daemon {
             self.close_app_menu()?;
             self.bars.tree = ObjectTree::new();
             for window in self.windows.values_mut() {
-                window.titles.clear();
-                window.app_items.clear();
+                window.titles = Titles::default();
             }
         }
         Emitter::new(&mut self.out).frame(|em| match follows {
@@ -444,13 +382,13 @@ impl Daemon {
         for id in self.stack.clone() {
             let name = self.app_of(&id).map_or("", |app| text(app, "name"));
             let window = &self.windows[&id];
-            let (titles, items) = self.bars.titles(&id, window, name);
-            if titles == window.titles && items == window.app_items {
+            let titles = (window.titles).next(&self.bars.tree, &id, &window.app, name);
+            let Some(titles) = titles.filter(|new| *new != window.titles) else {
                 continue;
-            }
+            };
             let before = window.shown_menus();
             let window = self.windows.get_mut(&id).expect("it was there");
-            (window.titles, window.app_items) = (titles, items);
+            window.titles = titles;
             let labels =
                 |all: &[Shown]| -> Vec<String> { all.iter().map(|t| t.label.clone()).collect() };
             let after = window.shown_menus();
@@ -631,14 +569,14 @@ impl Daemon {
             }
             let is_button = window.shown_as() == Menus::Button;
             if is_button && which == Which::Rest {
-                let (_, groups) = appmenu::in_button(&window.titles, &window.app_items);
+                let (_, groups) = app_menu::in_button(&window.titles);
                 put_extras(page, &extras(&popup, &groups));
             }
             let has_change = which == Which::Choice || which == Which::Rest && shown == 0;
             if !has_change || !window.can_change_menus() {
                 return;
             }
-            let has_others = which == Which::Rest && !window.titles.is_empty();
+            let has_others = which == Which::Rest && !window.titles.titles.is_empty();
             if has_others {
                 let props = [val("type", "separator")];
                 page.put("menu-item", &format!("{popup}-line"), &props);

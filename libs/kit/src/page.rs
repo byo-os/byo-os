@@ -489,16 +489,7 @@ impl Parts {
         if self.0 == new {
             return;
         }
-        for old in &self.0 {
-            let Some(new) = new.iter().find(|p| (p.kind, &p.id) == (old.kind, &old.id)) else {
-                page.remove(old.kind, &old.id);
-                continue;
-            };
-            // Those that are in others came after them.
-            for (kind, id) in old.made.iter().rev().filter(|m| !new.made.contains(m)) {
-                page.remove(kind, id);
-            }
-        }
+        self.remove_old(&new, page);
         page.patch_with(kind, place, |page| {
             for part in &new {
                 // All are mentioned, for the order.
@@ -512,6 +503,29 @@ impl Parts {
             }
         });
         self.0 = new;
+    }
+
+    /// Have exactly these at the top level.
+    pub fn update_top<I>(&mut self, new: Vec<Part>, page: &mut Page<I>) {
+        self.remove_old(&new, page);
+        for part in new.iter().filter(|p| !self.0.contains(p)) {
+            page.commands.extend(&part.commands);
+            page.places.add(&part.places, "");
+        }
+        self.0 = new;
+    }
+
+    fn remove_old<I>(&self, new: &[Part], page: &mut Page<I>) {
+        for old in &self.0 {
+            let Some(new) = new.iter().find(|p| (p.kind, &p.id) == (old.kind, &old.id)) else {
+                page.remove(old.kind, &old.id);
+                continue;
+            };
+            // Those that are in others came after them.
+            for (kind, id) in old.made.iter().rev().filter(|m| !new.made.contains(m)) {
+                page.remove(kind, id);
+            }
+        }
     }
 
     pub fn has(&self, id: &str) -> bool {

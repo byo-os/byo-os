@@ -600,6 +600,9 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             let props = native::view_props(&kind, props, replace);
             set_component::<ViewProps>(world, entity, &props, replace);
         }
+        "native-menu" | "native-item" => {
+            set_component::<NativeProps>(world, entity, props, replace);
+        }
         "view" => set_component::<ViewProps>(world, entity, props, replace),
         "lock" => {
             set_component::<ViewProps>(world, entity, props, replace);
@@ -762,6 +765,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             if kind == "pointer" {
                 world.entity_mut(entity).insert(GuestProps::default());
             }
+        }
+        "native-menu" | "native-item" => {
+            world.entity_mut(entity).insert(NativeProps::default());
         }
         "seat" | "clipboard" => {}
         "screen-copy" => {

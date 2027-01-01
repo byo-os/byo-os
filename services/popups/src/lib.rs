@@ -2,6 +2,7 @@
 //! someone else may have made. See `POPUPS.md`.
 
 mod draw;
+mod native;
 mod phone;
 mod place;
 
@@ -61,6 +62,8 @@ struct Level {
     has_app_items: bool,
     /// What it is next to, once we know.
     anchor: Option<Rect>,
+    /// That can't be seen, so it should be where the pointer is.
+    is_lost: bool,
     size: Option<(f64, f64)>,
     /// How high all that is in it is
     content: f64,
@@ -133,7 +136,8 @@ enum Place {
     Bar(usize),
 }
 
-const OBSERVED: [&str; 8] = [
+const OBSERVED: [&str; 9] = [
+    "native-widgets",
     "screen",
     "reserve",
     "popup",
@@ -162,6 +166,8 @@ struct Popups {
     has_alt: bool,
     /// Where a pointer was last
     last_point: Option<Point>,
+    /// What the platform shows itself
+    native: native::Menus,
 }
 
 impl Popups {
@@ -179,6 +185,7 @@ impl Popups {
             keys: KeyStyle::default(),
             has_alt: false,
             last_point: None,
+            native: Default::default(),
         }
     }
 
@@ -233,10 +240,13 @@ impl Popups {
 
     /// The items of a level. Lines that nothing is between are one, as apps hide what is there.
     fn items(&self, level: &Level) -> Vec<&Object> {
-        let menus = [Some(&level.menu), level.after.as_ref()];
-        let menus = menus.into_iter().flatten();
+        self.items_of(&level.menu, level.after.as_ref(), level.has_app_items)
+    }
+
+    fn items_of(&self, menu: &String, after: Option<&String>, has_app_items: bool) -> Vec<&Object> {
+        let menus = [Some(menu), after].into_iter().flatten();
         let menus = menus.filter_map(|id| self.tree.get(id));
-        let items = menus.flat_map(|m| match level.has_app_items {
+        let items = menus.flat_map(|m| match has_app_items {
             true => byo_kit::bar::items(&self.tree, m),
             false => byo_kit::bar::items_beside_app(&self.tree, m),
         });
@@ -729,13 +739,8 @@ impl Popups {
         }
     }
 
-    fn choose(&mut self, number: u32, level: usize, index: usize) {
-        let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
-            return;
-        };
-        let Some(at) = popup.levels.get(level) else {
-            return;
-        };
+    /// What is said about a popup when someone chooses something in it
+    fn about(&self, popup: &Popup) -> Vec<Prop> {
         let mut about: Vec<Prop> = popup.window.iter().map(|w| val("window", &**w)).collect();
         about.extend(popup.seat.iter().map(|s| val("seat", &**s)));
         // What it opens comes out of whatever has opened the menu, as that is still there afterwards.
@@ -745,6 +750,16 @@ impl Popups {
             let place = format!("{x:.1} {y:.1} {w:.1} {h:.1}");
             val("from", place)
         }));
+        about
+    }
+
+    fn choose(&mut self, number: u32, level: usize, index: usize) {
+        let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
+            return;
+        };
+        let Some(at) = popup.levels.get(level) else {
+            return;
+        };
         let is_open = popup.levels.len() > level + 1 && at.current == Some(index);
         let shuts = popup.stays && is_open;
         let Some(item) = self.items(at).get(index).map(|i| (*i).clone()) else {
@@ -753,6 +768,7 @@ impl Popups {
         if !is_usable(&item) {
             return;
         }
+        let about = self.about(popup);
         if has_more(&item) {
             match self.popup(number).filter(|_| shuts) {
                 Some(popup) => popup.levels.truncate(level + 1),
@@ -799,6 +815,9 @@ impl Popups {
             let side = |name| number(props, name).unwrap_or(0.0);
             self.screen = (side("width"), side("height"));
             self.close_all();
+            return true;
+        }
+        if self.native_event(kind, view, props) {
             return true;
         }
         let Some((popup, level, index)) = draw::parse_id(view) else {
@@ -1013,6 +1032,7 @@ impl Popups {
         };
         // A button that went into the menu of its toolbar isn't seen, so it opens where that was chosen.
         let is_hidden = |r: &Rect| r.w <= 0.0 && r.h <= 0.0;
+        let is_lost = rect.as_ref().is_some_and(is_hidden);
         let rect = match rect.filter(is_hidden).and(self.last_point) {
             Some((x, y)) => Some(Rect {
                 x,
@@ -1029,6 +1049,7 @@ impl Popups {
             && let Some(level) = popup.levels.get_mut(level)
         {
             level.anchor = rect;
+            level.is_lost = is_lost;
         }
     }
 
@@ -1063,6 +1084,9 @@ impl Popups {
         }
         if objects.is_empty() {
             return;
+        }
+        for command in &objects {
+            self.native.types.learn(command);
         }
         let screens = objects.iter().filter(|c| self.known.apply(c)).count();
         if screens > 0 {
@@ -1128,14 +1152,17 @@ impl Popups {
 
     fn draw(&mut self) {
         let shown = self.popups.iter().filter(|p| !p.is_closed);
+        let shown = shown.filter(|p| !self.is_native(p));
         let parts: Vec<_> = shown.flat_map(|p| draw::popup(self, p)).collect();
         let is_new = |id: &str| !self.drawn.has(id);
         let new: Vec<_> = (self.popups.iter())
             .filter(|p| !p.is_closed && !p.stays && is_new(&draw::popup_id(p.number)))
+            .filter(|p| !self.is_native(p))
             .map(|p| (draw::popup_id(p.number), p.seat.clone()))
             .collect();
         let mut page = Page::new(());
         self.drawn.update("all", parts, &mut page);
+        self.draw_native(&mut page);
         for (id, seat) in new {
             page.focus(&id, seat.as_deref().unwrap_or_default());
         }

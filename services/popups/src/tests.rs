@@ -926,3 +926,102 @@ fn settings_are_only_in_the_menu_of_the_app() {
     let out = t.send(&format!("{menus} +popup b:file {popup} app-items"));
     has(&out, "Settings");
 }
+
+const PLATFORM: &str = "+native-widgets c:w types='window menu menu-bar'";
+
+#[test]
+fn the_platform_can_show_menus() {
+    let mut t = start();
+    t.send(PLATFORM);
+    let out = t.send(MENU);
+    has_not(&out, "+view");
+    has_not(&out, ".focus");
+    has(
+        &out,
+        "+native-menu m1 x=100.0 y=200.0 width=0.0 height=0.0 seat=c:s {",
+    );
+    has(&out, "+native-item m1-a_-line type=separator");
+    has(&out, "+native-item m1-a_-off label=Off disabled");
+    let two = "label=Two type=checkbox checked shortcut=Ctrl+T keys=Control+T";
+    has(&out, &format!("+native-item m1-a_-two {two}"));
+    let out = out.split_whitespace().collect::<Vec<_>>().join(" ");
+    has(
+        &out,
+        "+native-item m1-a_-more label=More submenu { +native-item m1-a_-deep label=Deep { } }",
+    );
+
+    has(
+        &t.send("!open-menu 0 m1-a_-more seat=c:s"),
+        "!open-menu 0 a:more seat=c:s",
+    );
+    // Nobody can choose what isn't there any more, or can't be chosen.
+    for id in ["m1-a_-off", "m1-a_-gone", "m1-a_-more"] {
+        has_not(&t.send(&format!("!press 0 {id} seat=c:s")), "!activate");
+    }
+    let out = t.send("!press 1 m1-a_-deep seat=c:s");
+    has(&out, "!activate 0 a:deep seat=c:s");
+    has(&out, "!close 0 a:p reason=done seat=c:s");
+    has(&out, "-native-menu m1");
+    // The platform closes it, too, which nobody has to hear twice.
+    has_not(&t.send("!close 0 m1 seat=c:s"), "!close 1");
+}
+
+#[test]
+fn closing_a_menu_of_the_platform() {
+    let mut t = start();
+    t.send(PLATFORM);
+    t.send("+popup a:p at=button seat=c:s { +menu-item a:one label=One }");
+    // It is measured first.
+    has_not(&t.send(""), "native-menu");
+    let out = t.send(".measure 0 x=10 y=20 width=30 height=40");
+    has(&out, "+native-menu m1 x=10.0 y=20.0 width=30.0 height=40.0");
+    let out = t.send("!close 0 m1 seat=c:s client-x=5 client-y=6");
+    has(&out, "!close 0 a:p reason=dismissed x=5 y=6");
+    // Our look has menus of ours.
+    t.send("-popup a:p +appearance settings:look look=byo");
+    has(&t.send(MENU), "+view p2");
+}
+
+#[test]
+fn a_menu_bar_of_the_platform() {
+    let app = "+window-info w:1 window=a:w app-id=x active
+        +menu a:bar window=w {
+            +menu-item a:file label=File {
+                +menu-item a:new label=New shortcut=Ctrl+N
+                +menu-item a:set label=Settings… standard=settings
+            }
+        }
+        +menu m:app window=a:w standard=app label=Notes {
+            +menu-item m:app-about label='About Notes' standard=about
+            +menu-item m:app-start-0 label=Settings… standard=settings
+            +menu-item m:app-hide label='Hide Notes'
+            +menu-item m:app-quit label='Quit Notes'
+        }
+        +menu m:window window=a:w standard=window label=Window { +menu-item m:window-min label=Minimize }";
+    let mut t = start();
+    t.send(PLATFORM);
+    let out = t.send(app);
+    has(&out, "+native-menu b-a_-w bar for=a:w {");
+    has(&out, "+native-item b-a_-w-a_-file label=File submenu {");
+    has_not(&out, "standard=app");
+    // What is in the menu of the app is in others.
+    has(&out, "label=\"Hide Notes\" role=hide");
+    has(&out, "+native-item b-a_-w-Help label=Help submenu {");
+    let out = t.send("!press 0 b-a_-w-a_-new seat=c:s");
+    has(&out, "!activate 0 a:new window=a:w seat=c:s");
+    // Only what has changed is sent.
+    assert!(!t.send("@window-info w:1 title=Other").contains("native"));
+    // Another window is active, so the standard menus are for that. This one looks as before.
+    let other = "@window-info w:1 ~active -menu m:app -menu m:window";
+    assert!(!t.send(other).contains("native"), "it stays");
+    has(&t.send("-window-info w:1"), "-native-menu b-a_-w");
+
+    let mut t = start();
+    t.send("+native-widgets c:w types='window menu menu-bar app-menu'");
+    let out = t.send(app);
+    has(&out, "label=Notes standard=app submenu {");
+    has(&out, "label=Window standard=window submenu {");
+    has(&out, "label=Settings… role=settings");
+    // It is only in one of both.
+    has_not(&out, "a_-set");
+}

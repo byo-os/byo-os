@@ -28,7 +28,9 @@ use define::{Bars, Item};
 use keys::Keys;
 use standard::Standard;
 
-const OBSERVED: [&str; 12] = [
+const OBSERVED: [&str; 13] = [
+    // Whether windows are those of the platform
+    "native-widgets",
     // Whether the main screen is that of a phone
     "appearance",
     "key-bindings",
@@ -517,6 +519,17 @@ impl Menus {
             |keys| -> Vec<Prop> { is_mac.then(|| val("shortcut", keys)).into_iter().collect() };
         let bar = self.bars.find(app_id);
 
+        let platforms = self.tree.objects_of_type("native-widgets");
+        let has = |what: &str| {
+            let mut types = platforms
+                .iter()
+                .flat_map(|p| text(p, "types").split_whitespace());
+            types.any(|t| t == what)
+        };
+        let is_alone = has("window");
+        // Only on a Mac, apps can be hidden.
+        let can_hide = !is_alone || has("app-menu");
+
         let mut siblings: Vec<&Object> = windows.iter().filter(|w| same(w)).copied().collect();
         siblings.retain(|w| !is(w, "parent"));
         siblings.sort_by(|a, b| a.id.cmp(&b.id));
@@ -616,13 +629,11 @@ impl Menus {
                 making.item(page, "app-console", "Console", &props, Some(does));
                 Making::line(page, "app-line-2");
             }
-            making.item(
-                page,
-                "app-hide",
-                &format!("Hide {name}"),
-                &keys("Super+H"),
-                { Some(Does::Window(all.clone(), "minimize".into())) },
-            );
+            if can_hide {
+                let does = Does::Window(all.clone(), "minimize".into());
+                let label = format!("Hide {name}");
+                making.item(page, "app-hide", &label, &keys("Super+H"), Some(does));
+            }
             let quit = actions.filter(|a| has_action(a, "names", "app.quit"));
             let quit = match (quit, app) {
                 (Some(actions), _) => Does::Action(actions.id.clone(), "app.quit".into()),
@@ -687,6 +698,9 @@ impl Menus {
                 making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
                 let zoom = tell("zoom");
                 making.item(page, "window-max", "Zoom", &on(is_max), zoom);
+            }
+            // Where windows can go is up to the platform if they are its own.
+            if !is_phone && !is_alone {
                 let fill = tell("maximize").filter(|_| !is_max);
                 let shortcut = shows("Control+Alt+Enter");
                 making.item(page, "window-fill", "Fill", &shortcut, fill);
@@ -717,6 +731,8 @@ impl Menus {
                         restore,
                     );
                 });
+            }
+            if !is_phone {
                 let mut props = on(is_full);
                 props.extend(keys("Control+Super+F"));
                 let full = tell(if is_full {
@@ -725,6 +741,10 @@ impl Menus {
                     "fullscreen"
                 });
                 making.item(page, "window-full", "Full Screen", &props, full);
+            }
+            if is_alone {
+                // There are only screens that stand for windows.
+            } else if !is_phone {
                 making.spaces(page, &spaces);
                 making.screens(page, &screens);
             } else {

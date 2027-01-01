@@ -2902,14 +2902,14 @@ fn menus_in_windows() {
 
     // The standard ones are only there for the active window, but it looks the same without them.
     t.send("+menu m:app window=app:a standard=app label=Notes +menu m:edit window=app:a standard=edit label=Edit");
-    assert_eq!(t.window("a").titles.len(), 4);
+    assert_eq!(t.window("a").titles.titles.len(), 4);
     t.send("-menu m:app -menu m:edit");
-    assert_eq!(t.window("a").titles.len(), 4);
+    assert_eq!(t.window("a").titles.titles.len(), 4);
 
     // One that nobody has used since then has them as well, with the name of its own app.
     t.open("d", "width=400 height=300 app-id=x.y");
     t.send("+application p:xy app-id=x.y name=Paint +menu m:edit window=app:a standard=edit label=Edit");
-    let titles = &t.window("d").titles;
+    let titles = &t.window("d").titles.titles;
     let titles: Vec<_> = titles.iter().map(|t| (&*t.id, &*t.label)).collect();
     assert_eq!(titles, [("m:app", "Paint"), ("m:edit", "Edit")]);
     t.send("-menu m:edit -app-window app:d");
@@ -2964,7 +2964,7 @@ fn the_menu_of_the_app_is_in_the_others() {
     has(&out, "type=item from=m:app-own-0");
     // It looks the same while others are used.
     t.send("-menu m:app -menu m:edit -menu m:window -menu m:help");
-    assert_eq!(t.window("a").app_items.len(), 4);
+    assert_eq!(t.window("a").titles.app_items.len(), 4);
 
     let mut t = Test::new();
     t.send("+appearance settings:look menu-bar=window menu-bar-style=button");

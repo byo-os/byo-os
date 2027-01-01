@@ -51,6 +51,12 @@ pub struct Surroundings {
     pub palette: BTreeMap<String, String>,
 }
 
+/// Which keys people are used to here, as in `style` of `key-bindings`
+const KEYS: &str = match cfg!(target_vendor = "apple") {
+    true => "mac",
+    false => "pc",
+};
+
 /// The ID of the `native-widgets` object
 const WIDGETS: &str = "widgets";
 
@@ -88,6 +94,10 @@ fn announce(
         return;
     }
     let mut props = vec![Prop::val("types", types.0.join(" "))];
+    // With a desktop of our own, that is up to us.
+    if types.0.iter().any(|name| name == "window") {
+        props.push(Prop::val("keys", KEYS));
+    }
     if let Some(is_dark) = surroundings.is_dark {
         props.push(Prop::val(
             "color-scheme",

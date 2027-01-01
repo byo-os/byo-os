@@ -5,6 +5,7 @@
 
 mod collect;
 mod input;
+mod menus;
 mod scene;
 #[cfg(test)]
 mod tests;
@@ -26,8 +27,8 @@ use byo::protocol::MessageKind;
 pub use input::{Input, Phase};
 pub use scene::{
     BoxLook, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId, ImageLook,
-    KeyLeft, Look, Mark, NodeId, OutlineLook, Picture, Rgba, Shadow, Text, Typing, Widget,
-    WindowAsk, WindowState,
+    KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Rgba, Shadow, Text, Typing,
+    Widget, WindowAsk, WindowState,
 };
 
 pub use crate::native::{Measured, NativeProps, Widget as Asking, Widgets};
@@ -216,7 +217,10 @@ impl Engine {
                     .before(bevy::ui::UiSystems::Prepare),
             )
             .add_systems(First, io::Pings::start_update)
-            .add_systems(Last, (collect::collect, io::Pings::end_update).chain());
+            .add_systems(
+                Last,
+                (collect::collect, menus::collect, io::Pings::end_update).chain(),
+            );
         plugin::add_object_systems(&mut app);
         plugin::redraw_until_ready(&mut app);
         plugin::add_pointer_events(&mut app);

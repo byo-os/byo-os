@@ -57,6 +57,8 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     (screen.place.width.min(screen.place.height) < PHONE_WIDTH).then_some("phone")
 }
 
+/// Which keys people are used to
+const STYLE: &str = "style";
 /// Whether Tab goes to buttons and other controls, too
 const NAVIGATION: &str = "keyboard-navigation";
 
@@ -301,7 +303,8 @@ impl Settings {
                 }
                 "keys" => {
                     // Unless it is a flag, it would only be there if it is a mistake.
-                    props.retain(|p| p.key() != NAVIGATION);
+                    props.retain(|p| p.key() != NAVIGATION && p.key() != STYLE);
+                    props.extend(self.key_style().map(|style| val(STYLE, style)));
                     props.extend(self.navigates_controls().then(|| flag(NAVIGATION)));
                 }
                 "display" => {
@@ -355,11 +358,16 @@ impl Settings {
         let chosen = self.store.get("keys", NAVIGATION);
         match chosen.filter(|c| c.kind == "bool") {
             Some(chosen) => chosen.value == "true",
-            None => self
-                .store
-                .get("keys", "style")
-                .is_none_or(|s| s.value != "mac"),
+            None => self.key_style().is_none_or(|style| style != "mac"),
         }
+    }
+
+    /// In another system, keys are what people are used to there, too.
+    fn key_style(&self) -> Option<String> {
+        let around = get(&self.around, "keys").filter(|_| !self.store.is_written("keys", STYLE));
+        around
+            .map(str::to_owned)
+            .or_else(|| self.store.get("keys", STYLE).map(|s| s.value))
     }
 
     fn switch_navigation(&mut self) {
@@ -876,6 +884,15 @@ mod tests {
             "{out}"
         );
         assert!(!out.contains(APP_ACCENTS), "{out}");
+        // Keys are as people know them there, and so is what goes with that.
+        let out = send("@native-widgets c:w keys=pc");
+        assert!(
+            out.contains("style=pc") && out.contains(NAVIGATION),
+            "{out}"
+        );
+        assert!(send(".set settings:keys style=mac").contains("style=mac"));
+        send(".set settings:keys ~style");
+        send("@native-widgets c:w ~keys");
         assert!(send("@native-widgets c:w color-scheme=dark").contains("color-scheme=dark"));
         let out = send(".set settings:look color-scheme=light accent=\"#ff0000\"");
         assert!(

@@ -6,17 +6,17 @@ use std::time::{Duration, Instant};
 use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::app_menu::Titles;
 
 pub use byo_kit::motion::Point;
 
 use crate::alone::Own;
-use crate::appmenu::AppItem;
 use crate::controls::Opening;
 use crate::controls::{Corners, Look, Sheets, Toolbars, Use};
 use crate::edges::Pull;
 use crate::flights::Pace;
 use crate::growth::Growth;
-use crate::menubar::{MenuTitle, Which};
+use crate::menubar::Which;
 use crate::morph::Morph;
 use crate::origin::Origin;
 use crate::phone::OnPhone;
@@ -378,9 +378,7 @@ pub struct Window {
     /// All windows are shown, and this one can be chosen.
     pub in_overview: bool,
     /// The menus of its app, if it shows them itself, and which of them is open
-    pub titles: Vec<MenuTitle>,
-    /// What is in the menu with the name of the app, which windows show at the end of others
-    pub app_items: Vec<AppItem>,
+    pub titles: Titles,
     /// What a `document-title` in its toolbar says
     pub document: Option<Document>,
     /// Whether the app wants them next to each other, and whether someone has chosen that for it
@@ -503,8 +501,7 @@ impl Window {
             raises_on_click: false,
             hears_release: false,
             in_overview: false,
-            titles: Vec::new(),
-            app_items: Vec::new(),
+            titles: Titles::default(),
             open_title: None,
             tab: 0.0,
             tab_width: 0.0,

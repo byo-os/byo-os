@@ -4,6 +4,7 @@
 pub mod activity;
 pub mod address;
 pub mod alert;
+pub mod app_menu;
 pub mod apps;
 pub mod bar;
 pub mod checks;

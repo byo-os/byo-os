@@ -7,13 +7,13 @@ devices = "ime,keyboard,pointer,seat,screen-edge"
 typing = "keydown,keyup,textinput,composition"
 pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pinch,drag*,drop"
 # What ends up on the screen, or in a field
-shown = "view,text,layer,window,tty,buffer,text-field,text-edit,native,native-window,G"
+shown = "view,text,layer,window,tty,buffer,text-field,text-edit,native,native-window,native-menu,native-item,G"
 # What the computer has. Networks say where someone is.
 hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight,network-system,system-clock,system-language,print-system,printer,print-job,user-account,storage,host-settings"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "share,alert,dialog,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner,text-edit,native,native-window"
+controls = "share,alert,dialog,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,form-group,form-row,text-field,list-view,grid-view,list-item,source-list,source-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,floating-panel,document-title,file-dialog,font-well,font-dialog,font-view,file-view,file-browser,web-view,code-scanner,text-edit,native,native-window,native-menu,native-item"
 # What people work in, and what does something there if it is told to, such as `.paste` and `.do`
 contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps

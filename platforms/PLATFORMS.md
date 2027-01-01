@@ -72,11 +72,13 @@ the same object what the system has now, as people can change it, and that count
 +native-widgets widgets types="…" color-scheme=light accent="#3584e4" theme=platform surface="#fafafa" fg="#323232" font=Cantarell font-size=14.75
 ```
 
+`keys` is `mac` or `pc`, for `style` of `key-bindings`: whether shortcuts are with ⌘ or Ctrl.
+
 So skins in these files only use colors by their names. A new platform should begin with one of these files, and with the colors of its system.
 
 ### Containers
 
-This isn’t there yet: dialogs, toolbars, menus, tabs and lists are drawn by us in both looks. Such widgets have others in them. Then the platform decides where these are. Each child of a `native` object is an *island*: the backend says how large it is, and the engine does the
+Toolbars, sidebars and menus are those of the platform, see [`WIDGETS.md`](WIDGETS.md). Dialogs, tabs and lists aren’t yet: we draw them in both looks. Such widgets have others in them. Then the platform decides where these are. Each child of a `native` object is an *island*: the backend says how large it is, and the engine does the
 layout in it. That is what `Host` is in Expo UI, the other way around. Outside of them, all layout is ours, with the same flexbox everywhere.
 
 ## Windows
