@@ -278,12 +278,12 @@ async fn daemon_may_use_images_from_props() {
     send_byo(&mut router, pid(APP), "+button b icon=\"$img(1)\"").await;
     let request = recv_byo_raw(&mut ctl);
     let icon = request.split("icon=").nth(1).unwrap().trim().to_owned();
-    let body = format!(".expand 0 {{ +view r a={icon} b='$img(1)' }}");
+    let body = format!(".expand 0 {{ +view r a-icon={icon} b-icon='$img(1)' }}");
     send_byo(&mut router, pid(CTL), &body).await;
     let out = recv_byo_raw(&mut comp);
-    assert!(out.contains(&format!("a={icon}")), "{out}");
+    assert!(out.contains(&format!("a-icon={icon}")), "{out}");
     assert!(
-        !out.contains("$img(1)") && !out.contains(&format!("b={icon}")),
+        !out.contains("$img(1)") && !out.contains(&format!("b-icon={icon}")),
         "{out}"
     );
 }

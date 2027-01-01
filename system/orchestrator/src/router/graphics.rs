@@ -208,6 +208,9 @@ impl Router {
     /// Make `$img(N)` and `$buf(id)` references in props refer to the client's own images
     /// and buffers. Images in `global` are not the client's, but were passed to it.
     ///
+    /// Only props that are for references are looked at. What is in others can be text that someone has typed or
+    /// copied, which must never change on its way.
+    ///
     /// Images of others stay as they are, so that a panel can show those of objects that it
     /// observes.
     ///
@@ -222,13 +225,13 @@ impl Router {
         props: &mut [Prop],
         global: &HashSet<u32>,
     ) {
-        let has_any = |p: &Prop| matches!(p, Prop::Value { value, .. } if value.contains('$'));
+        let has_any = |p: &Prop| matches!(p, Prop::Value { key, value } if value.contains('$') && byo::vars::may_refer(key));
         if !props.iter().any(has_any) {
             return;
         }
         let client = self.processes.get(&from).map(|p| p.name.clone());
         let client = client.unwrap_or_default();
-        for prop in props {
+        for prop in props.iter_mut().filter(|p| has_any(p)) {
             let Prop::Value { key, value } = prop else {
                 continue;
             };

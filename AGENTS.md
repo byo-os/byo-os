@@ -114,6 +114,9 @@ on types the compositor handles directly (e.g. `class` on views).
 Daemon-owned types like controls use semantic props (e.g. `label`,
 `variant`) — the daemon decides how they look.
 
+References such as `$img(1)`, `$buf(id)`, `$view(id)` and `$font(id)` only count in `font-family`, and in props whose name is or ends in `cursor`, `icon`,
+`icons` or `image` (`byo::vars::may_refer`). Everywhere else they are text, which the orchestrator never changes.
+
 #### Slot blocks (content projection)
 
 Slot blocks use CSS pseudo-element syntax (`::name { ... }`) to

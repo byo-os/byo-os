@@ -2150,8 +2150,10 @@ fn allocate(next: &mut u32) -> u32 {
 /// The images referred to in props.
 fn images_in(props: &Props) -> HashSet<u32> {
     let mut ids = HashSet::new();
-    for value in props.values() {
-        if let PropValue::Str(value) = value {
+    for (key, value) in props {
+        if let PropValue::Str(value) = value
+            && byo::vars::may_refer(key)
+        {
             byo::vars::replace(value, |var| {
                 if var.name == "img" {
                     let entries = byo::vars::parse_img_args(var.args).unwrap_or_default();

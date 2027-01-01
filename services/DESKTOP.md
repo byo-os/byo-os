@@ -17,7 +17,8 @@ What is here applies to all of them:
 - What people do with an object comes to its owner as an event, with a `seat` if there is
   one. The owner decides what happens, and answers with `!ack` as usual. So it is the owner
   that destroys an object after `!close`, for example.
-- Images are `$img(…)` or `$buf(…)`. Observers can use them in their own views as they are.
+- Images are `$img(…)` or `$buf(…)`. Observers can use them in their own views as they are. They only work in props that are called `icon`, `icons` or `image`, or
+  end in that, such as `action-icon`. Anywhere else, they are text.
 - Observers should be able to deal with props and values that they don't know.
 - When an owner ends, its objects are gone.
 

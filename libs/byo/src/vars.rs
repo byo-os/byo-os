@@ -12,7 +12,8 @@
 //! ```
 //!
 //! Variable references can appear as complete prop values or embedded within
-//! strings.
+//! strings, but only in some props, see [`may_refer`]. Anywhere else, they are
+//! text that someone may have written.
 
 use std::borrow::Cow;
 use std::ops::Range;
@@ -26,6 +27,22 @@ pub struct VarRef<'a> {
     pub args: &'a str,
     /// Byte offset range of the entire `$name(args)` in the source string.
     pub span: Range<usize>,
+}
+
+/// Whether a prop of this name can have references in it: `background-image`, `cursor`, `font-family`, `icon`, `icons`
+/// and `image`, also with something before it, such as `action-icon`.
+///
+/// In all others, such as `content`, `label` or `value`, `$img(1)` is only text, and has to stay as it is.
+///
+/// ```
+/// use byo::vars::may_refer;
+///
+/// assert!(may_refer("background-image") && may_refer("action-icon"));
+/// assert!(!may_refer("content") && !may_refer("value"));
+/// ```
+pub fn may_refer(key: &str) -> bool {
+    let last = key.rsplit('-').next().unwrap_or_default();
+    key == "font-family" || matches!(last, "cursor" | "icon" | "icons" | "image")
 }
 
 /// Find all `$name(args)` references in a string.
