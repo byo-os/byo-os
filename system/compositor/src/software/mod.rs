@@ -114,6 +114,22 @@ impl Software {
     }
 }
 
+/// Have the allocator give memory back to the system. Otherwise, glibc has up to eight heaps for each core, and keeps what is
+/// free in each of them, which is a lot after some pictures have come and gone. Only few threads need any memory here.
+///
+/// Call this before there are other threads.
+pub fn keep_little_memory() {
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    // SAFETY: These only change numbers in the allocator.
+    unsafe {
+        /// Larger ones are apart, and are gone as soon as they are free.
+        const LARGE: libc::c_int = 128 * 1024;
+        libc::mallopt(libc::M_ARENA_MAX, 1);
+        libc::mallopt(libc::M_MMAP_THRESHOLD, LARGE);
+        libc::mallopt(libc::M_TRIM_THRESHOLD, LARGE);
+    }
+}
+
 /// Whether the system knows of a GPU. Drivers that only pretend to be one are slower than what is here.
 pub fn has_gpu() -> bool {
     if !cfg!(target_os = "linux") {

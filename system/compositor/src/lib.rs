@@ -105,6 +105,9 @@ pub fn main() {
             std::process::exit(2);
         }
     };
+    if software.is_some() {
+        software::keep_little_memory();
+    }
     let fonts = font::system_fonts();
     let mut app = App::new();
     parts::register(app.world_mut());
