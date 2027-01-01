@@ -230,6 +230,64 @@ fn a_dialog_that_waits() {
 }
 
 #[test]
+fn the_panel_of_the_platform() {
+    let mut t = start();
+    t.send("+native-widgets c:w types=\"color-dialog no-alpha\"");
+    t.send("+window-info w:a_1-info window=app:one active");
+    t.send("?expand 0 app:a kind=color-well value=\"#ff0000\" label=Ink popover");
+    t.send("?expand 1 app:b kind=color-well value=\"#00ff0080\" label=Paper alpha");
+    let out = t.send("!click 0 p1-well");
+    has(
+        &out,
+        "+native-dialog p3-board kind=color title=Ink value=\"#ff0000\" parent=app:one modeless",
+    );
+    // What it says isn't said again until someone is done.
+    let out = t.send("!input 0 p3-board value=\"#00aa00\"");
+    has(&out, "!input 0 app:a value=\"#00aa00\"");
+    lacks(&out, "native-dialog");
+    let out = t.send("!change 0 p3-board value=\"#00bb00\"");
+    has(&out, "!change 0 app:a value=\"#00bb00\"");
+    has(
+        &out,
+        "+native-dialog p3-board kind=color title=Ink value=\"#00bb00\"",
+    );
+    // It can't do that, so ours comes.
+    let out = t.send("!click 1 p2-well");
+    has(&out, "-native-dialog p3-board");
+    t.send(".measure 1 x=100 y=100 width=400 height=300");
+    let out = t.send("!keydown 0 p4-wheel key=ArrowLeft");
+    has(&out, "app:b value=");
+    has(&t.send("!click 2 p2-well"), "-app-window p4-board");
+    // One that can't stay open says what was chosen at the end.
+    t.send("!click 3 p1-well");
+    let out = t.send("!select 0 p5-board value=\"#0000ff\"");
+    has(&out, "!change 2 app:a value=\"#0000ff\"");
+    has(&out, "-native-dialog p5-board");
+    t.send("!click 4 p1-well");
+    has(&t.send("!close 0 p6-board"), "-native-dialog p6-board");
+    // People can want ours anyway.
+    t.send("+appearance s:look panels=byo");
+    has(&t.send("!click 5 p1-well"), "?measure 2 p1-well");
+}
+
+#[test]
+fn a_dialog_of_the_platform_that_waits() {
+    let mut t = start();
+    t.send("+native-widgets c:w types=color-dialog");
+    let out =
+        t.send("?expand 0 app:c kind=color-dialog value=\"#336699\" parent=w title=Ink modal");
+    has(
+        &out,
+        "+native-dialog p1-window kind=color title=Ink value=\"#336699\" parent=app:w",
+    );
+    lacks(&out, "modeless");
+    lacks(&t.send("!input 0 p1-window value=\"#ff0000\""), "app:c");
+    let out = t.send("!select 0 p1-window value=\"#ff0000\"");
+    has(&out, "!select 0 app:c value=\"#ff0000\"");
+    has(&t.send("!close 0 p1-window"), "!close 0 app:c");
+}
+
+#[test]
 fn some_pages_and_parts() {
     let mut t = start();
     let out = t.send("?expand 0 app:c kind=color-picker pages=crayons parts=\"\"");

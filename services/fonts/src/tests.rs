@@ -580,6 +580,62 @@ fn a_dialog_and_a_sheet() {
 }
 
 #[test]
+fn the_dialog_of_the_platform() {
+    let folder = Folder::new("platform");
+    let mut t = daemon(folder.folders());
+    t.send("+native-widgets c:w types=\"font-dialog no-monospaced\"");
+    let well = "kind=font-well label=Letters family=Inter size=12";
+    t.send(&format!("?expand 0 app:a {well}"));
+    let out = t.send("!click 0 f1-root seat=c:s");
+    has(
+        &out,
+        "+native-dialog f2-board kind=font title=Letters family=Inter size=12 weight=400 modeless",
+    );
+    let out = t.send("!change 0 f2-board family=\"Nunito\" size=15 weight=700 italic");
+    has(
+        &out,
+        "!change 0 app:a family=Nunito size=15 weight=700 italic",
+    );
+    has(
+        &out,
+        "+native-dialog f2-board kind=font title=Letters family=Nunito size=15",
+    );
+    // It has too much for one that only wants a family, and doesn't know which ones are monospaced.
+    t.send("?expand 1 app:b kind=font-well family=Inter parts=search");
+    let out = t.send("!click 1 f3-root");
+    has(&out, "-native-dialog f2-board");
+    has(&out, "+app-window f4-board");
+    has(&t.send("!click 2 f3-root"), "-app-window f4-board");
+    t.send("?expand 2 app:c kind=font-well category=monospace");
+    has(&t.send("!click 3 f5-root"), "+app-window f6-board");
+    t.send("!close 0 f6-board");
+
+    let out = t.send("?expand 3 app:m kind=font-dialog modal parent=w family=Inter size=20");
+    has(
+        &out,
+        "+native-dialog f7-window kind=font title=Fonts family=Inter size=20 weight=400",
+    );
+    has(&out, "parent=app:w");
+    let out = t.send("!select 0 f7-window family=Nunito size=21 weight=400");
+    has(
+        &out,
+        "!select 0 app:m family=Nunito size=21 weight=400 style=Regular",
+    );
+    has(&t.send("!close 1 f7-window"), "!close 0 app:m");
+
+    // Only families
+    t.send("@native-widgets c:w types=font-family-dialog");
+    let out = t.send("!click 4 f3-root");
+    has(
+        &out,
+        "kind=font title=Fonts family=Inter only-family modeless",
+    );
+    let out = t.send("!select 1 f8-board family=Nunito");
+    has(&out, "!change 1 app:b family=Nunito\n");
+    has(&out, "-native-dialog f8-board");
+}
+
+#[test]
 fn a_view_with_fonts() {
     let folder = Folder::new("view");
     let mut t = daemon(folder.folders());

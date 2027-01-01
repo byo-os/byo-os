@@ -109,6 +109,8 @@ or someone closes it, there is `!close`, and the app destroys the object.
 `stretch` if it isn't 100, but not what isn't in `parts`. `style` is what the font calls that. If a family doesn't have the
 style that was chosen before, it is the closest one.
 
+On other platforms, the panel and the sheet can be [those of the platform](../pickers/PICKERS.md#those-of-the-platform). If `parts` has only one of `style` and `size`, or `category` has others than `monospace`, they are ours.
+
 `.open` and `.focus` are for a `font-well`, and `.focus` for a `font-view`.
 
 In a [settings window](../../libs/kit/src/settings.rs), `Control::Font` is a row with a `font-well`.

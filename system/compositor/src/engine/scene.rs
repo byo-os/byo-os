@@ -83,13 +83,13 @@ pub struct Menu {
     pub items: Vec<MenuItem>,
 }
 
-/// A question, or a dialog for choosing files, that the platform shows
+/// A question, or a dialog for choosing files, a color or a font, that the platform shows
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Dialog {
     pub id: NodeId,
     /// The window that it is about, if there is one
     pub window: Option<NodeId>,
-    /// `alert` or `files`
+    /// `alert`, `files`, `color` or `font`
     pub kind: String,
     pub props: BTreeMap<String, String>,
     /// The buttons of an alert

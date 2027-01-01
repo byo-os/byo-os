@@ -175,10 +175,7 @@ impl Panel {
     /// Someone has closed it, not the app.
     fn dismiss(&self, cx: &mut Cx) {
         if let Some(owner) = &self.owner {
-            cx.disown(owner.number);
-            if owner.is_dialog {
-                cx.emit("close", &owner.object, &[]);
-            }
+            cx.dismiss(owner);
         }
     }
 

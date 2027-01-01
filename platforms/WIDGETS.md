@@ -223,7 +223,7 @@ With `app-menu`, too, the first menu is the one with the name of the app, with `
 
 ## Dialogs
 
-With `alert` or `file-dialog` in the types, questions and dialogs for choosing files are those of the platform. They have no place in the layout, either: what is in them comes with `Frame::dialogs`, and they close
+With `alert`, `file-dialog`, `color-dialog` or `font-dialog` in the types, questions and dialogs for choosing files, colors and fonts are those of the platform. They have no place in the layout, either: what is in them comes with `Frame::dialogs`, and they close
 if they are in `Frame::dialogs_gone`.
 
 ```
@@ -243,8 +243,16 @@ Those of most platforms close when someone answers. The object is usually gone r
 |---|---|---|
 | `alert` | `title`, `text`, `icon`, `field` (there is one, with this in it), `placeholder`, `purpose=password`, `required` (the default button needs something in the field), `check` (the label of a checkbox) and `checked`. The buttons are in it, in any order: where each belongs is up to the platform. `default` is the one for Enter, `cancel` the one for Escape, and `danger` destroys something | `!press` on the button, with `text` and `checked` if there are such things. `!close` on the dialog if it was closed in another way |
 | `files` | `mode` is `open`, `save` or `folder`. `title`, `accept` (the button), `name`, `folder` (an absolute path), `multiple`, `modeless`, and `filters` with `filter`, as in a [`file-dialog`](../services/files/FILES.md#dialogs) | `!select` with `paths`, one per line, and `filter`. For `save`, the dialog has asked if there is such a file, and the name has an ending of the filter. `!close` if nothing was chosen |
+| `color` | `title`, `value` (`#rrggbb`, or `#rrggbbaa`), `alpha` if one can choose how much one sees through it, `modeless` | `!select` with the `value` that was chosen, or `!close`. With `modeless`, it stays open while people work in the window, and says `!input` with each `value` while someone still drags something, and `!change` once they are done |
+| `font` | `title`, `family` (nothing for the font of the system, or `monospace`), `size`, `weight`, `italic`, `stretch`, `only-family`, `only-monospaced`, `modeless` | The same, with `family`, `size`, `weight`, `italic` and `stretch` |
+
+A platform whose dialogs for colors and fonts can't stay open ignores `modeless`, has it in front of the window, and says `!select` or `!close` at the end. One that stays open keeps what someone has chosen in it until `value`
+and so on are something else than before. It can also get a new `title` and `parent`, as each app has one for all of its wells. The `size` is the number that people see there, whatever unit
+the platform has for it, so that it is the same one as in the well.
 
 An alert with something else in it, and a file dialog that begins at a place that isn’t a folder, such as another computer, are still drawn by us. If a platform can’t have a checkbox in an alert, it has `no-check` in `types`, and we draw those, too.
+It is the same with `no-alpha` for colors, and `no-monospaced` for fonts. With `no-modal`, both are only panels that stay open, and we draw those that the window waits for. One for fonts that can show only families, without styles and sizes, is a `font-family-dialog` in `types`. With `panels=byo` in the
+`appearance`, those for colors and fonts are always ours.
 
 ## Containers
 

@@ -210,6 +210,27 @@ impl Chooser {
         choice::told(&self.choice, style.map(|s| s.name.as_str()), &self.limits)
     }
 
+    /// For the dialog of the platform
+    pub fn platform(&self, title: &str, parent: Option<&str>) -> Vec<Prop> {
+        let mut props = vec![val("kind", "font"), val("title", title)];
+        props.extend(choice::told(&self.choice, None, &self.limits));
+        flag_if(&mut props, "only-family", !self.limits.has("size"));
+        flag_if(&mut props, "only-monospaced", self.limits.is_mono());
+        props.extend(parent.map(|p| val("parent", p)));
+        props
+    }
+
+    /// What was chosen in that
+    pub fn chosen_there(&mut self, props: &[Prop], known: &Known) {
+        let mut choice = Choice::read(props);
+        if !self.limits.has("size") {
+            // Only the family was chosen.
+            (choice.size, choice.look) = (self.choice.size, self.choice.look);
+        }
+        self.is_new |= choice.family != self.choice.family;
+        self.show(choice, known);
+    }
+
     /// Someone goes on with something else, so the family that they have chosen last is one that they use.
     /// Returns whether others have to know about it.
     pub fn settle(&mut self, known: &mut Known) -> bool {

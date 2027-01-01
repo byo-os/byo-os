@@ -394,7 +394,7 @@ fn fields(values: &Values, page: &mut Page) {
         });
         form::row("about-font", "Font", "", page, |page| {
             let of = |key: &str, other: &str| values.get(key).map_or(other, |v| v).to_owned();
-            let (family, size) = (of("font", "serif"), of("font-size", "14"));
+            let (family, size) = (of("font", ""), of("font-size", "14"));
             let props = [
                 val("label", "Font"),
                 val("family", family),

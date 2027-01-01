@@ -4,6 +4,7 @@ use std::cmp::Reverse;
 
 use byo::Prop;
 use byo_kit::find::rank;
+use byo_kit::native::Native;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
 
@@ -178,6 +179,18 @@ impl Limits {
     /// Whether the font of the system without a name is the one with letters of the same width.
     pub fn is_mono(&self) -> bool {
         self.categories == [MONO]
+    }
+
+    /// Whether the dialog of the platform can show exactly this. It can have either everything or only families.
+    pub fn can_platform(&self, native: &Native) -> bool {
+        let widget = match (self.has("style"), self.has("size")) {
+            (true, true) => "font-dialog",
+            (false, false) => "font-family-dialog",
+            _ => return false,
+        };
+        let has_category =
+            self.categories.is_empty() || (self.is_mono() && !native.has("no-monospaced"));
+        has_category && native.has_panel(widget)
     }
 
     fn allows(&self, category: &str) -> bool {

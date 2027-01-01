@@ -13,6 +13,7 @@ use crate::color::Color;
 use crate::cx::{Answer, Cx, Frame, Item, Owner, Step, Told};
 use crate::link::Link;
 use crate::panel::{AROUND, column};
+use crate::platform;
 use crate::tone::Tone;
 
 /// In front of windows and panels, but behind menus
@@ -197,6 +198,8 @@ pub struct Modal {
     chooser: Chooser,
     title: String,
     height: Option<f64>,
+    /// The platform shows its own.
+    is_native: bool,
     frame: Frame,
 }
 
@@ -209,6 +212,7 @@ impl Modal {
             chooser,
             title: String::new(),
             height: None,
+            is_native: false,
             frame: Frame::new("app-window", format!("p{number}-window")),
         }
     }
@@ -218,6 +222,12 @@ impl Modal {
     }
 
     fn draw(&mut self, cx: &Cx) -> (Vec<Prop>, Vec<Part>) {
+        if self.is_native {
+            let (color, has_alpha) = (self.chooser.tone.color, self.chooser.has_alpha);
+            let parent = self.chooser.parent.as_deref();
+            let props = platform::props(&self.title, color, has_alpha, parent);
+            return (props, Vec::new());
+        }
         // The tabs and the buttons, with their gaps
         let usual = self.chooser.height() + 40.0 + 32.0 + 2.0 * AROUND;
         let mut props = vec![
@@ -286,6 +296,16 @@ impl Item for Modal {
         get(props, "title")
             .unwrap_or("Colors")
             .clone_into(&mut self.title);
+        let can_wait = !cx.native.has("no-modal");
+        let is_native = can_wait && platform::has(&cx.native, self.chooser.has_alpha);
+        if is_native != self.is_native {
+            self.is_native = is_native;
+            let id = self.id("window");
+            self.frame = match is_native {
+                true => platform::frame(id),
+                false => Frame::new("app-window", id),
+            };
+        }
         let (props, parts) = self.draw(cx);
         self.frame.whole(props, parts)
     }
@@ -301,6 +321,13 @@ impl Item for Modal {
             ("body", "keydown") if key == "Escape" => cx.emit("close", &self.link.object, &[]),
             ("body", "keydown") if key == "Enter" => self.select(cx),
             ("choose", "press") => self.select(cx),
+            // That of the platform. Until then, nothing is chosen.
+            ("window", "select") => {
+                if let Some(color) = get(props, "value").and_then(Color::parse) {
+                    self.chooser.set(self.chooser.tone.with(color));
+                    self.select(cx);
+                }
+            }
             ("window", "activate") => {
                 let seat = get(props, "seat").unwrap_or_default();
                 cx.page(|page| page.focus(&self.id("body"), seat));
@@ -550,7 +577,9 @@ impl Well {
             self.close(cx);
         } else if cx.owns(self.link.number) {
             cx.disown(self.link.number);
-        } else if has(&self.props, "popover") {
+        } else if has(&self.props, "popover")
+            && !platform::has(&cx.native, has(&self.props, "alpha"))
+        {
             self.open(seat, cx);
         } else {
             self.own(cx);

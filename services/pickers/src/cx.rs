@@ -9,11 +9,13 @@ use byo::screens::Screens;
 use byo::{Command, Prop};
 use byo_cameras::source::{self, Backend};
 use byo_kit::icons::Picture;
+use byo_kit::native::Native;
 use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::number;
 
 use crate::panel::Panel;
+use crate::platform::{self, PlatformPanel};
 use crate::saved::Saved;
 use crate::tone::Tone;
 use crate::windows::Windows;
@@ -164,6 +166,8 @@ pub struct Cx {
     /// The apps that have one, also if it is about to close
     pub have_panels: HashSet<String>,
     pub windows: Windows,
+    /// What the platform has itself
+    pub native: Native,
     /// Printers of other devices, by the object that `byo-together` has made: their name, with that of the device
     pub shared_printers: BTreeMap<String, String>,
     /// Where pictures of cameras come from
@@ -191,6 +195,7 @@ impl Cx {
             have_new_owners: false,
             have_panels: HashSet::new(),
             windows: Windows::default(),
+            native: Native::default(),
             shared_printers: BTreeMap::new(),
             cameras: Arc::new(source::all()),
             screens: Screens::default(),
@@ -259,13 +264,19 @@ impl Cx {
     /// Something gets the panel of its app, which comes up if it isn't there yet.
     pub fn own(&mut self, owner: Owner) {
         let client = owner.client().to_owned();
-        let number = owner.number;
+        let (number, has_alpha) = (owner.number, owner.has_alpha);
         let old = self.panels.insert(client.clone(), owner);
         if let Some(old) = old.filter(|o| o.is_dialog && o.number != number) {
             self.emit("close", &old.object, &[]);
         }
         if self.have_panels.insert(client.clone()) {
-            let begin = move |number| Box::new(Panel::new(number, client)) as Box<dyn Item>;
+            let is_native = platform::has(&self.native, has_alpha);
+            let begin = move |number| -> Box<dyn Item> {
+                match is_native {
+                    true => Box::new(PlatformPanel::new(number, client)),
+                    false => Box::new(Panel::new(number, client)),
+                }
+            };
             self.begun.push(Box::new(begin));
         }
         self.have_new_owners = true;
@@ -287,11 +298,14 @@ impl Cx {
     pub fn window_closed(&mut self, window: &str) {
         let is_about_it = |o: &&Owner| o.window.as_deref() == Some(window);
         let owners: Vec<Owner> = self.panels.values().filter(is_about_it).cloned().collect();
-        for owner in owners {
-            self.disown(owner.number);
-            if owner.is_dialog {
-                self.emit("close", &owner.object, &[]);
-            }
+        owners.iter().for_each(|owner| self.dismiss(owner));
+    }
+
+    /// The panel is closed, but not by the app.
+    pub fn dismiss(&mut self, owner: &Owner) {
+        self.disown(owner.number);
+        if owner.is_dialog {
+            self.emit("close", &owner.object, &[]);
         }
     }
 
