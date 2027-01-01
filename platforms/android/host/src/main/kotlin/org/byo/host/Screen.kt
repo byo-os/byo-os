@@ -241,6 +241,7 @@ private fun Content(pane: Pane, screen: Screen, session: Session, modifier: Modi
     }
     LaunchedEffect(insets, density) {
         snapshotFlow { covered(pane, session, insets, density) }.collect {
+            android.util.Log.i("byo", "covered: $it")
             if (!pane.isLeaving) session.send(Input.covered(pane.id, it.toFloatArray()))
         }
     }
