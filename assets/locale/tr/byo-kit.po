@@ -6,109 +6,538 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Programlar"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Sözlükler"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Sesler"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "Konuşma Modelleri"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Fontlar"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” için bir https URL’si, SHA-256 değeri ve ad gerekiyor"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "{to} için {name} yüklenir. Bunun için terminalde {command} çalıştırılır."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "{to} için {name} yükleyin. Şuradan edinebilirsiniz: {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Bu komut için Homebrew gerekiyor ama yüklü değil. brew.sh adresinden edinebilirsiniz."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Değişikliğe yetki verilmedi."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Sisteminiz burada parola soramıyor."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Bilinmeyen hata"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Sisteminiz önce parola sorabilir."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Durduruluyor…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Yükleme artık durdurulamaz."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew şu komutu çalıştırır:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "“{name}” paketini Nixpkgs’den yalnızca sizin hesabınız için yükler. Bu komutu bir terminalde de çalıştırıp sonra yeniden deneyebilirsiniz:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "“{name}” paketini ve gerektirdiği paketleri sisteminizin paket kaynaklarından yükler."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Bu komutu bir terminalde de çalıştırıp sonra yeniden deneyebilirsiniz:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Bu komutu bir terminalde çalıştırın, sonra yeniden deneyin."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} bu bilgisayar için {name} sunmuyor."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "{name} yazılımını sisteminizin paket yöneticisiyle yükleyin, sonra yeniden deneyin."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "{name} indiriliyor…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "{name} yükleniyor…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "{to} için {name} yükleyin"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Daha Az Bilgi"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Yönergeleri Gizle"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Yönergeleri Göster"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Bileşenleri Yönet…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "İndiriliyor…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Yükleniyor…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "{name} indirilemedi: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "{name} yüklenemedi: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Bu yalnızca bir kez sorulur. Ayarlar’da değiştirebilirsiniz."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Ayrıntıları Gizle"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Ayrıntıları Göster"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} kez"
+msgstr[1] "{count} kez"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "dün {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "bugün {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "yarın {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Eş anlamlılar"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Karşıt anlamlılar"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Benzer"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Daha genel"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Daha özel"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "İlgili"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Ayrıca bakın"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Bunu mu demek istediniz"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "bu bir dosya değil"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Adlarda şu karakterler bulunamaz: < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Adlar nokta veya boşlukla bitemez"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Bu ad Windows’a ayrılmıştır"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Adlarda “/” bulunamaz"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Herkese açık"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Çıkar: {what}"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "az önce"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} dakika önce"
+msgstr[1] "{count} dakika önce"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} saat önce"
+msgstr[1] "{count} saat önce"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} gün önce"
+msgstr[1] "{count} gün önce"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} ay önce"
+msgstr[1] "{count} ay önce"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} yıl önce"
+msgstr[1] "{count} yıl önce"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} tane daha"
+msgstr[1] "{count} tane daha"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start} ve {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} bayt"
+msgstr[1] "{count} bayt"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done}/{total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "birkaç saniye kaldı"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} saniye kaldı"
+msgstr[1] "{count} saniye kaldı"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} dakika kaldı"
+msgstr[1] "{count} dakika kaldı"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} saat kaldı"
+msgstr[1] "{count} saat kaldı"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "{hours} sa {minutes} dk kaldı"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} gün kaldı"
+msgstr[1] "{count} gün kaldı"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Kişiler"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Etkinlikler"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Anımsatıcılar"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Mesajlar"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Yer İmleri"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Geçmiş"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Diğer Aygıtlar"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "Uykuda"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Dizüstü"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Masaüstü bilgisayar"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Sunucu"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Adsız Aygıt"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Uzak bağlantı servisi çalışmıyor."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” artık bu aygıta bağlı değil."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” aygıtına bağlanılamadı."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” uzaktan erişime izin vermiyor."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "{app} Ayarları"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Klasör Seçin"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Kenar Çubuğu"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Yazımı Düzelt"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Yeniden Yaz"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Kısa ve Öz Yap"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Samimi Yap"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Profesyonel Yap"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Metin değişmiş"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Özgün metin bu arada değiştiği için yerine yenisi konmadı."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Metin çok uzun"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Daha kısa bir bölümünü seçin."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Yazma Araçları kullanılamıyor"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Yazma Araçları ayarlarını denetleyin."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "“{text}” için Sözlüğe Bak"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Değişikliği Tarif Edin…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Özetle"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Çevir Uygulamasında Aç"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "Çevir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Yazma Araçları"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Seslendirmeyi Durdur"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Seçimi Seslendir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Metni Seslendir"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Dikteyi Başlat"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "bu disk bölümü Çöp Sepeti’ne taşınamaz"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "bu disk bölümünün Çöp Sepeti yok"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "bu disk bölümünün Çöp Sepeti’ni kullanma izniniz yok"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "İzniniz yok."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Öge artık yok."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Disk bölümü salt okunur."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Bu adda bir öge zaten var."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Öge kullanılıyor."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Çöp Sepeti başka bir disk bölümünde."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Geri alınacak bir şey yok."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Başka bir program bunu sonradan değiştirdiği için geri alınamıyor."

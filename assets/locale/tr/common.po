@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "Dosya"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "Düzen"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "Görüntü"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "Ekle"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "Biçim"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "Git"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "Pencere"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "Yardım"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "Araçlar"
 
 msgid "OK"
-msgstr ""
+msgstr "Tamam"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Vazgeç"
 
 msgid "Done"
-msgstr ""
+msgstr "Bitti"
 
 msgid "Save"
-msgstr ""
+msgstr "Kaydet"
 
 msgid "Save As…"
-msgstr ""
+msgstr "Farklı Kaydet…"
 
 msgid "Save…"
-msgstr ""
+msgstr "Kaydet…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "Kaydetme"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "Kaydetme"
 
 msgid "Delete"
-msgstr ""
+msgstr "Sil"
 
 msgid "Delete…"
-msgstr ""
+msgstr "Sil…"
 
 msgid "Remove"
-msgstr ""
+msgstr "Çıkar"
 
 msgid "Remove…"
-msgstr ""
+msgstr "Çıkar…"
 
 msgid "Add"
-msgstr ""
+msgstr "Ekle"
 
 msgid "Add…"
-msgstr ""
+msgstr "Ekle…"
 
 msgid "Create"
-msgstr ""
+msgstr "Oluştur"
 
 msgid "Continue"
-msgstr ""
+msgstr "Devam Et"
 
 msgid "Skip"
-msgstr ""
+msgstr "Atla"
 
 msgid "Try Again"
-msgstr ""
+msgstr "Yeniden Dene"
 
 msgid "Allow"
-msgstr ""
+msgstr "İzin Ver"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "İzin Verme"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "İzin Verme"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "Bir Kez İzin Ver"
 
 msgid "More Info"
-msgstr ""
+msgstr "Daha Fazla Bilgi"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "Varsayılanları Geri Yükle"
 
 msgid "Settings"
-msgstr ""
+msgstr "Ayarlar"
 
 msgid "Settings…"
-msgstr ""
+msgstr "Ayarlar…"
 
 msgid "Search"
-msgstr ""
+msgstr "Ara"
 
 msgid "Print"
-msgstr ""
+msgstr "Yazdır"
 
 msgid "Print…"
-msgstr ""
+msgstr "Yazdır…"
 
 msgid "Share"
-msgstr ""
+msgstr "Paylaş"
 
 msgid "Share…"
-msgstr ""
+msgstr "Paylaş…"
 
 msgid "Undo"
-msgstr ""
+msgstr "Geri Al"
 
 msgid "Redo"
-msgstr ""
+msgstr "Yinele"
 
 msgid "Cut"
-msgstr ""
+msgstr "Kes"
 
 msgid "Copy"
-msgstr ""
+msgstr "Kopyala"
 
 msgid "Paste"
-msgstr ""
+msgstr "Yapıştır"
 
 msgid "Select All"
-msgstr ""
+msgstr "Tümünü Seç"
 
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 msgid "Find"
-msgstr ""
+msgstr "Bul"
 
 msgid "Find…"
-msgstr ""
+msgstr "Bul…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "Sonrakini Bul"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Öncekini Bul"
 
 msgid "Replace"
-msgstr ""
+msgstr "Değiştir"
 
 msgid "Replace…"
-msgstr ""
+msgstr "Değiştir…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "Tümünü Değiştir"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "Kapat"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Pencereyi Kapat"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "Aç"
 
 msgid "Open…"
-msgstr ""
+msgstr "Aç…"
 
 msgid "Open With"
-msgstr ""
+msgstr "Birlikte Aç"
 
 msgid "Open With…"
-msgstr ""
+msgstr "Birlikte Aç…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "Geri"
 
 msgid "Forward"
-msgstr ""
+msgstr "İleri"
 
 msgid "Next"
-msgstr ""
+msgstr "Sonraki"
 
 msgid "Previous"
-msgstr ""
+msgstr "Önceki"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "Düzenle"
 
 msgid "Edit…"
-msgstr ""
+msgstr "Düzenle…"
 
 msgid "Rename"
-msgstr ""
+msgstr "Yeniden Adlandır"
 
 msgid "Rename…"
-msgstr ""
+msgstr "Yeniden Adlandır…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "Çoğalt"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "Yeni"
 
 msgid "New Window"
-msgstr ""
+msgstr "Yeni Pencere"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Yeni Sekme"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Yeni Klasör"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Sekmeyi Kapat"
 
 msgid "Choose…"
-msgstr ""
+msgstr "Seç…"
 
 msgid "Change…"
-msgstr ""
+msgstr "Değiştir…"
 
 msgid "Apply"
-msgstr ""
+msgstr "Uygula"
 
 msgid "Reset"
-msgstr ""
+msgstr "Sıfırla"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "Temizle"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Yenile"
 
 msgid "Reload"
-msgstr ""
+msgstr "Yeniden Yükle"
 
 msgid "Update"
-msgstr ""
+msgstr "Güncelle"
 
 msgid "Install"
-msgstr ""
+msgstr "Yükle"
 
 msgid "Install…"
-msgstr ""
+msgstr "Yükle…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "Yüklemeyi Kaldır"
 
 msgid "Download"
-msgstr ""
+msgstr "İndir"
 
 msgid "Export…"
-msgstr ""
+msgstr "Dışa Aktar…"
 
 msgid "Import…"
-msgstr ""
+msgstr "İçe Aktar…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "Göster"
 
 msgid "Hide"
-msgstr ""
+msgstr "Gizle"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "Dosyalar’da Göster"
 
 msgid "Show Info"
-msgstr ""
+msgstr "Bilgileri Göster"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "Çöp Sepeti’ne Taşı"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Büyüt"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Küçült"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Gerçek Boyut"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "Sığdır"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Tam Ekrana Geç"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "Tam Ekrandan Çık"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "Araç Çubuğunu Özelleştir…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Kenar Çubuğunu Gizle"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Kenar Çubuğunu Göster"
 
 msgid "Play"
-msgstr ""
+msgstr "Oynat"
 
 msgid "Pause"
-msgstr ""
+msgstr "Duraklat"
 
 msgid "Resume"
-msgstr ""
+msgstr "Sürdür"
 
 msgid "Stop"
-msgstr ""
+msgstr "Durdur"
 
 msgid "Mute"
-msgstr ""
+msgstr "Sesi Kapat"
 
 msgid "Connect"
-msgstr ""
+msgstr "Bağlan"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Bağlan…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Bağlantıyı Kes"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Bağlanıyor…"
 
 msgid "Connected"
-msgstr ""
+msgstr "Bağlı"
 
 msgid "Not connected"
-msgstr ""
+msgstr "Bağlı değil"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Yükleniyor…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "Bekleniyor…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Aranıyor…"
 
 msgid "Paused"
-msgstr ""
+msgstr "Duraklatıldı"
 
 msgid "No Results"
-msgstr ""
+msgstr "Sonuç Yok"
 
 msgid "No results"
-msgstr ""
+msgstr "Sonuç yok"
 
 msgid "Untitled"
-msgstr ""
+msgstr "Adsız"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "Yok"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "Tümü"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "Diğer"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Bilinmiyor"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatik"
 
 msgid "Default"
-msgstr ""
+msgstr "Varsayılan"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "Özel"
 
 msgid "Custom…"
-msgstr ""
+msgstr "Özel…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "Açık"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "Kapalı"
 
 msgid "Yes"
-msgstr ""
+msgstr "Evet"
 
 msgid "No"
-msgstr ""
+msgstr "Hayır"
 
 msgid "Never"
-msgstr ""
+msgstr "Hiçbir zaman"
 
 msgid "Always"
-msgstr ""
+msgstr "Her zaman"
 
 msgid "Today"
-msgstr ""
+msgstr "Bugün"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Dün"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "Yarın"
 
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 msgid "Title"
-msgstr ""
+msgstr "Başlık"
 
 msgid "Size"
-msgstr ""
+msgstr "Boyut"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "Tür"
 
 msgid "Type"
-msgstr ""
+msgstr "Tür"
 
 msgid "Status"
-msgstr ""
+msgstr "Durum"
 
 msgid "Date"
-msgstr ""
+msgstr "Tarih"
 
 msgid "Time"
-msgstr ""
+msgstr "Saat"
 
 msgid "Description"
-msgstr ""
+msgstr "Açıklama"
 
 msgid "Details"
-msgstr ""
+msgstr "Ayrıntılar"
 
 msgid "Version"
-msgstr ""
+msgstr "Sürüm"
 
 msgid "Password"
-msgstr ""
+msgstr "Parola"
 
 msgid "Username"
-msgstr ""
+msgstr "Kullanıcı adı"
 
 msgid "Email"
-msgstr ""
+msgstr "E-posta"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "Adres"
 
 msgid "Folder"
-msgstr ""
+msgstr "Klasör"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "Dosya"
 
 msgid "Files"
-msgstr ""
+msgstr "Dosyalar"
 
 msgid "Device"
-msgstr ""
+msgstr "Aygıt"
 
 msgid "Devices"
-msgstr ""
+msgstr "Aygıtlar"
 
 msgid "Computer"
-msgstr ""
+msgstr "Bilgisayar"
 
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 msgid "Color"
-msgstr ""
+msgstr "Renk"
 
 msgid "Font"
-msgstr ""
+msgstr "Font"
 
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 msgid "Region"
-msgstr ""
+msgstr "Bölge"
 
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Görünüş"
 
 msgid "Advanced"
-msgstr ""
+msgstr "İleri Düzey"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Gizlilik"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Bildirimler"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Klavye"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "Ekran"
 
 msgid "Sound"
-msgstr ""
+msgstr "Ses"
 
 msgid "Network"
-msgstr ""
+msgstr "Ağ"
 
 msgid "Battery"
-msgstr ""
+msgstr "Pil"
 
 msgid "Storage"
-msgstr ""
+msgstr "Saklama Alanı"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "Bellek"
 
 msgid "Help"
-msgstr ""
+msgstr "Yardım"
 
 msgid "Learn More"
-msgstr ""
+msgstr "Ayrıntılı Bilgi"
 
 msgid "Get Started"
-msgstr ""
+msgstr "Başla"
 
 msgid "Sign In"
-msgstr ""
+msgstr "Giriş Yap"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "Giriş Yap…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "Çıkış Yap"
 
 msgid "Turn On"
-msgstr ""
+msgstr "Aç"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Kapat"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "Sol"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "Sağ"
 
 msgid "Center"
-msgstr ""
+msgstr "Orta"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "Üst"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Alt"
 
 msgid "Small"
-msgstr ""
+msgstr "Küçük"
 
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 msgid "Large"
-msgstr ""
+msgstr "Büyük"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "Açık"
 
 msgid "Dark"
-msgstr ""
+msgstr "Koyu"
 
 msgid "Desktop"
-msgstr ""
+msgstr "Masaüstü"
 
 msgid "Downloads"
-msgstr ""
+msgstr "İndirilenler"
 
 msgid "Documents"
-msgstr ""
+msgstr "Belgeler"
 
 msgid "Pictures"
-msgstr ""
+msgstr "Resimler"
 
 msgid "Music"
-msgstr ""
+msgstr "Müzik"
 
 msgid "Videos"
-msgstr ""
+msgstr "Videolar"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "Çöp Sepeti"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "Hızlı Bakış"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "Gönder"
 
 msgid "Send…"
-msgstr ""
+msgstr "Gönder…"
 
 msgid "Receive"
-msgstr ""
+msgstr "Al"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "Son Kullanılanlar"
 
 msgid "Favorites"
-msgstr ""
+msgstr "Favoriler"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sıralama Ölçütü"
 
 msgid "View As"
-msgstr ""
+msgstr "Görüntüleme Biçimi"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "Liste"
 
 msgid "Grid"
-msgstr ""
+msgstr "Izgara"
 
 msgid "Error"
-msgstr ""
+msgstr "Hata"
 
 msgid "Warning"
-msgstr ""
+msgstr "Uyarı"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "Kopyalandı"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Yukarı Taşı"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Aşağı Taşı"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "Sola Döndür"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "Sağa Döndür"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "Önceki Sekme"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "Sonraki Sekme"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "Sabitle"
 
 msgid "Unpin"
-msgstr ""
+msgstr "Sabitlemeyi Kaldır"
 
 msgid "Preview"
-msgstr ""
+msgstr "Önizleme"
 
 msgid "Options"
-msgstr ""
+msgstr "Seçenekler"
 
 msgid "Not Now"
-msgstr ""
+msgstr "Şimdi Değil"
