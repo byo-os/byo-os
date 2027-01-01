@@ -328,6 +328,11 @@ pub struct Group {
     pub material: Handle<GroupMaterial>,
 }
 
+/// On what stands in for a group: the node that the group is for, whose [`Effects`] it has.
+#[derive(Component)]
+#[component(storage = "SparseSet")]
+pub struct StandsFor(pub Entity);
+
 fn despawn_group(mut world: DeferredWorld, context: HookContext) {
     let Some(group) = world.get::<Group>(context.entity) else {
         return;
@@ -684,6 +689,7 @@ pub fn update_groups(
         let stand_in = commands
             .spawn((
                 MaterialNode(material.clone()),
+                StandsFor(entity),
                 ComputedNode::default(),
                 UiGlobalTransform::default(),
                 InheritedVisibility::HIDDEN,

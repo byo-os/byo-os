@@ -32,7 +32,7 @@ use crate::gpu::{MaterialNode, MeshMaterial3d, StandardMaterial};
 use crate::props::view::ViewProps;
 use crate::render::detail::Raster;
 use crate::render::edges::EdgesMaterial;
-use crate::render::group::{Backdrop, Effects, Group, GroupMaterial, Line, Width};
+use crate::render::group::{Backdrop, Effects, Group, GroupMaterial, Line, StandsFor, Width};
 use crate::render::layer::LayerRender;
 use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
@@ -119,6 +119,7 @@ pub struct Parts<'w, 's> {
         ),
     >,
     groups: Query<'w, 's, (), With<Group>>,
+    stand_ins: Query<'w, 's, &'static StandsFor>,
     parents: Query<'w, 's, &'static ChildOf>,
     layers: Query<'w, 's, &'static LayerRender>,
     planes: Query<
@@ -914,7 +915,8 @@ impl NodeItems<'_, '_, '_> {
     }
 
     /// A bubble is only a bit above what is around it, so with few colors it has a thin line at the right and below: gray if there is
-    /// one, or else black. One can see through bubbles, so nothing of it may be below them.
+    /// one, or else black. If edges can be smooth, it is only a bit darker than what is there. One can see through bubbles, so nothing
+    /// of it may be below them.
     fn bubble_shadow(
         &mut self,
         stack: u32,
@@ -923,18 +925,37 @@ impl NodeItems<'_, '_, '_> {
         shape: RoundBox,
         clip: &Clip,
     ) {
-        let Some(paper) = self.software.paper.filter(|p| !p.is_smooth()) else {
+        let Some(paper) = self.software.paper else {
             return;
         };
-        // On something dark, gray would be a light from below.
-        let gray = Some(paper.gray()).filter(|_| crate::style::theme::current().is_light);
-        let color = gray.flatten().map_or(Vec4::W, byo_raster::decode);
+        let is_light = crate::style::theme::current().is_light;
+        let color = match paper.is_smooth() {
+            true => Vec4::W * if is_light { 0.35 } else { 0.6 },
+            // On something dark, gray would be a light from below.
+            false => {
+                let gray = paper.gray().filter(|_| is_light);
+                gray.map_or(Vec4::W, byo_raster::decode)
+            }
+        };
         let wide = scale.round().max(1.0);
+        // It is the bubble, only larger at two sides, and without the bubble. So the corners have the same middle, and it touches
+        // the outline everywhere. If it was the same box farther down, there would be gaps where that is steep.
+        let [a, b, c, d] = shape.corners.0;
+        let wider = |corner: Vec2, x: f32, y: f32| match corner.min_element() > 0.0 {
+            true => corner + Vec2::new(x, y),
+            false => corner,
+        };
+        let corners = [
+            a,
+            wider(b, wide, 0.0),
+            wider(c, wide, wide),
+            wider(d, 0.0, wide),
+        ];
         let look = Look::Border(Border {
             shape: RoundBox {
-                min: shape.min + wide,
+                min: shape.min,
                 max: shape.max + wide,
-                ..shape
+                corners: Corners(corners),
             },
             widths: Vec4::new(0.0, 0.0, wide, wide),
             colors: [color; 4],
@@ -1173,7 +1194,12 @@ impl NodeItems<'_, '_, '_> {
             // One hardly sees what is farther away, and all of it would have to be drawn and blurred for each button.
             mirroring.reach = mirroring.reach.min(MOST_MIRRORED * group.unit);
         }
-        let effects = self.parts.effects.get(self.entity).ok().map(|e| e.0);
+        let node = self
+            .parts
+            .stand_ins
+            .get(self.entity)
+            .map_or(self.entity, |s| s.0);
+        let effects = self.parts.effects.get(node).ok().map(|e| e.0);
         let is_inverted = effects.is_some_and(|e| e.backdrop_invert);
         let only_inverts = effects.is_some_and(|e| !e.has_glass());
         let backdrop = backdrop.filter(|_| !(is_inverted && only_inverts));
