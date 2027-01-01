@@ -530,11 +530,10 @@ impl Host {
         let is_moving = self.is_moving.get();
         let has_frames = self.frames.borrow().is_some();
         if is_moving && !has_frames {
-            let frames = CompositionTarget::Rendering(|_, _| {
-                if let Some(host) = host() {
-                    host.step();
-                }
-            });
+            // XAML is drawing, and ends the program if something has an event for others then, such as what loses the pointer or the
+            // focus. So the step comes right after that.
+            let waker = self.waker.clone();
+            let frames = CompositionTarget::Rendering(move |_, _| waker.wake());
             *self.frames.borrow_mut() = frames.or_say("follow the frames of the display");
         } else if !is_moving && has_frames {
             self.frames.borrow_mut().take();
