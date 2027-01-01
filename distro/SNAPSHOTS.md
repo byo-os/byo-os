@@ -20,3 +20,5 @@ With encryption, `/boot` is a partition of its own, where snapshots don't reach.
 
 `snapshots` writes the entries for the menu to `grub/snapshots.cfg`. They are copies of the one that the computer was started with, for another volume, and `42_snapshots` has
 the menu read that file, so nothing else has to be made again.
+
+`distro/snapshots-test.sh` tries all of this with a real file system in a file.
