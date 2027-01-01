@@ -238,11 +238,13 @@ jobs:
               # If it has ended, everything says more.
               adb logcat -d ${pid:+--pid=$pid} > shots/$name.log
               if [ -z "$pid" ] || ! grep -q drawn shots/log; then
-                is_bad=1; echo "== $name"
+                is_bad=$((${is_bad:-0} + 1)); echo "== $name"
                 adb logcat -d -b main,crash > shots/$name-all.log || true
                 tail -n 60 shots/$name-all.log | cut -c1-500
               fi
               adb shell am force-stop "$id"
+              # If it is about all of them, more of these don't say more.
+              [ "${is_bad:-0}" -lt 3 ] || break 2
             done
           done
           rm -f shots/log
