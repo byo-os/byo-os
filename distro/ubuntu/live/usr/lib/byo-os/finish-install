@@ -39,8 +39,17 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
     amd64) efi=x86_64-efi ;;
     arm64) efi=arm64-efi ;;
   esac
+  if [ "$WHOLE_DISK" != 1 ]; then
+    # Another system on the disk may have its own there. Updates of GRUB ask this, too.
+    for package in grub-efi-amd64 grub-efi-arm64; do
+      echo "$package grub2/no_efi_extra_removable boolean true"
+    done | debconf-set-selections
+  fi
   if [ "$UEFI" = 1 ]; then
-    grub-install --target="$efi" --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot
+    only=
+    [ "$WHOLE_DISK" = 1 ] || only=--no-extra-removable
+    # shellcheck disable=SC2086
+    grub-install --target="$efi" --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot $only
   fi
   if [ "$WHOLE_DISK" = 1 ]; then
     # Also in the place where any computer looks, as entries of the firmware can get lost, and a disk can be moved.
