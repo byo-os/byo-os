@@ -12,10 +12,12 @@ interface PageOptions {
     inFragment: boolean;
     /** All that is next to the page in `share` */
     files: string[];
+    /** Other names for some of them */
+    links: Record<string, string>;
     write(text: string): void;
 }
 
-function compositor({ root, look, base, inFragment, files, write }: PageOptions) {
+function compositor({ root, look, base, inFragment, files, links, write }: PageOptions) {
     // One escape sequence for all that is said at once
     let said: string[] = [];
     const flush = () => {
@@ -30,7 +32,7 @@ function compositor({ root, look, base, inFragment, files, write }: PageOptions)
 
     const resized = new ResizeObserver(() => sizes());
     const watched = new Set<Item>();
-    const icon = iconService(files);
+    const icon = iconService(files, links);
     const place = (el: Element) => {
         const outer = root.getBoundingClientRect(), { left, top, width, height } = el.getBoundingClientRect();
         return [left - outer.left, top - outer.top, width, height].map((n) => Math.round(n * 10) / 10).join(" ");

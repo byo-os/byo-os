@@ -253,7 +253,7 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
         data::put_program(&from, &to, way)?;
     }
     let mut missing = Vec::new();
-    for one in all.common.data(app, &services) {
+    for one in all.common.data(app, &services, &platform.name) {
         let found = data::matching(root, &one.from, &one.to);
         if found.is_empty() {
             missing.push(&*one.from);
