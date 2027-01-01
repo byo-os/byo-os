@@ -22,6 +22,7 @@ use windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{PCWSTR, Result};
 
+use crate::dialogs::{self, Dialogs};
 use crate::draw::{Painter, WHITE};
 use crate::gpu::{Gpu, Shown};
 use crate::hint::Hint;
@@ -68,6 +69,7 @@ pub struct Host {
     pub menu: Cell<Option<NodeId>>,
     /// Those that the engine has, and the bars of windows
     pub menus: Menus,
+    pub dialogs: Dialogs,
     /// An input method has unfinished text.
     pub is_composing: Cell<bool>,
     /// Keys that the engine had no use for
@@ -139,6 +141,7 @@ pub fn run() -> Result<()> {
     let mut types = vec!["window".to_owned()];
     types.extend(widgets::types(&theme));
     types.extend(["menu", "menu-bar"].map(str::to_owned));
+    types.extend(dialogs::types());
     let mut engine = Engine::new(Options {
         input: Box::new(std::io::stdin()),
         output: Box::new(std::io::stdout()),
@@ -180,6 +183,7 @@ pub fn run() -> Result<()> {
         is_composing: Cell::new(false),
         keys: RefCell::default(),
         menus: Menus::default(),
+        dialogs: Dialogs::default(),
         selects: RefCell::default(),
         is_woken,
     });
@@ -272,6 +276,10 @@ impl Host {
                 std::mem::take(&mut news.menus),
                 std::mem::take(&mut news.menus_gone),
             );
+            let (dialogs, closed) = (
+                std::mem::take(&mut news.dialogs),
+                std::mem::take(&mut news.dialogs_gone),
+            );
             // Before the windows, as their frames depend on whether they have a menu bar.
             let bars = self.take_menus(menus, gone);
             let deeds = self.state.borrow_mut().take(news);
@@ -279,6 +287,7 @@ impl Host {
                 self.perform(deed);
             }
             self.show_menus(bars, is_dark);
+            self.take_dialogs(dialogs, closed);
             is_paced = self.paint(self.is_moving.get());
             self.finish();
             if self.inputs.borrow().is_empty() {
@@ -320,8 +329,14 @@ impl Host {
                     if self.menus.window_closes(id, window.bar) {
                         self.is_modal.set(false);
                     }
-                    // SAFETY: only a call
-                    let _ = unsafe { DestroyWindow(window.handle) };
+                    // SAFETY: only calls
+                    unsafe {
+                        if self.dialogs.window_closes(id, window.handle) {
+                            let _ = ShowWindow(window.handle, SW_HIDE);
+                        } else {
+                            let _ = DestroyWindow(window.handle);
+                        }
+                    }
                 }
             }
             Deed::Ask(id, WindowAsk::Fullscreen) => self.fill_screen(id, true),
@@ -519,13 +534,15 @@ impl Host {
         self.enable();
     }
 
-    /// Windows that wait for a dialog take no input.
-    fn enable(&self) {
+    /// Windows that wait for a dialog take no input. For a dialog of Windows, that does this by itself.
+    pub fn enable(&self) {
+        let owners = self.dialogs.owners();
         let all: Vec<(HWND, bool)> = {
             let state = self.state.borrow();
             let blocked = window::blocked(state.windows.values().map(|w| &w.state));
             let windows = state.windows.iter();
             windows
+                .filter(|(_, w)| !owners.contains(&w.handle))
                 .map(|(id, w)| (w.handle, !blocked.contains(id)))
                 .collect()
         };

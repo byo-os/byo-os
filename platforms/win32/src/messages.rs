@@ -15,6 +15,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{Error, PCWSTR, Result, w};
 
 use crate::access;
+use crate::dialogs;
 use crate::host::{Host, WAKE, host};
 use crate::menus;
 use crate::theme::wide;
@@ -80,6 +81,10 @@ unsafe extern "system" fn hub_message(hub: HWND, message: u32, w: WPARAM, l: LPA
             }
             menus::OPEN => {
                 host.open_menu();
+                return LRESULT(0);
+            }
+            dialogs::ENDED => {
+                host.dialog_ended(w.0);
                 return LRESULT(0);
             }
             WM_TIMER => {

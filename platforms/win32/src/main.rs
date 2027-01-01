@@ -17,6 +17,8 @@ mod signs;
 #[cfg(windows)]
 mod access;
 #[cfg(windows)]
+mod dialogs;
+#[cfg(windows)]
 mod draw;
 #[cfg(windows)]
 mod gpu;

@@ -212,7 +212,7 @@ fn metrics(dpi: u32) -> NONCLIENTMETRICSW {
 }
 
 /// The font of messages and controls
-fn message_font(dpi: u32) -> LOGFONTW {
+pub fn message_font(dpi: u32) -> LOGFONTW {
     metrics(dpi).lfMessageFont
 }
 

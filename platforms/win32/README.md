@@ -14,7 +14,14 @@
 - **Menus** (`menus.rs`): those of Windows, which has a loop of its own while one is open. Messages and the timer of the host still come through that, so everything goes on. Items are changed one by one, also in an open menu. A
   press somewhere else only closes it. Windows has no place for a menu bar without a title bar, so a window with menus has an ordinary one, also with `decorations=overlay`, and with `none` or in the full screen, there is no bar. They are
   dark with Windows 10 (1903) or later, with functions and messages that have no official names.
-- **Dialogs**: windows with a `parent` belong to that one, which Windows keeps them above. They are in its middle, and not in the taskbar. If they are `modal`, it takes no input, until right before they go.
+- **Windows with an owner** (`window.rs`): those with a `parent` belong to that one, which Windows keeps them above. They are in its middle, and not in the taskbar. If they are `modal`, it takes no input, until right before they go.
+- **Questions** (`dialogs.rs`, `dialogs/alert.rs`, `dialogs/field.rs`): a `TaskDialog` with the title of the window in its title bar, and the buttons in the order of Windows: the one for Enter first, Cancel last. Nothing marks buttons
+  that destroy something, but there is a sign for a warning then. Other icons are left out. As a `TaskDialog` can't have a field, those with one are a dialog with controls of Windows, laid out the same way. Both are always light. If only texts change, or whether it is
+  checked, they do so in place. Otherwise, the alert opens again.
+- **Dialogs for files** (`dialogs/files.rs`): `IFileDialog`, for files, folders and saving. A name without an ending of the chosen filter gets the first one. If Windows wouldn’t add it, as it knows the ending that is there, the host does, and has Windows look again whether there is such a file.
+- **Threads of dialogs**: these functions of Windows only come back with the answer, so each has a thread of its own, and the loop of the host goes on. Windows keeps the owner from being used, and the host doesn't interfere until the
+  thread is done. Only then, the engine gets the answer. A second modal dialog for the same window waits for the first one. If a window closes, it is hidden, and destroyed after its dialogs. News for a dialog are a message to its
+  window, which is heard before Windows gets it. `TaskDialogIndirect` is looked up while the program runs, as tests have no manifest, and couldn't start otherwise.
 - **Keys** (`input.rs`): the engine gets all of them. What nobody used comes back, and opens a `select`, or is for Windows (Alt+F4, Alt+Space, and Alt or F10 for the menu bar). A press gives the focus to a control as Windows does: not to buttons in toolbars, nor to
   arrows without a field. The dots of the focus only come once someone uses Tab, arrows or Alt, unless people always want them.
 - **Input methods** (`ime.rs`): IMM32, only while something takes text that isn't a password. The app shows unfinished text itself, and the list of words is below the field.

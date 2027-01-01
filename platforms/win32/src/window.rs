@@ -269,6 +269,20 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
     }
 }
 
+/// Put a window without an owner into the middle of its screen.
+pub fn center(window: HWND) {
+    let mut rect = RECT::default();
+    // SAFETY: the structure is ours.
+    let is_known = unsafe { GetWindowRect(window, &mut rect) }.is_ok();
+    if let Some(free) = free_area(window).filter(|_| is_known) {
+        let x = (free.left + free.right - (rect.right - rect.left)) / 2;
+        let y = (free.top + free.bottom - (rect.bottom - rect.top)) / 2;
+        let flags = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
+        // SAFETY: only a call
+        let _ = unsafe { SetWindowPos(window, None, x, y.max(free.top), 0, 0, flags) };
+    }
+}
+
 /// Whether it has a size of its own, and not that of the screen or none
 pub fn is_restored(window: HWND) -> bool {
     // SAFETY: only calls
