@@ -47,6 +47,7 @@ jobs:
               timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ matrix.platform }}
           path: shots
@@ -69,12 +70,15 @@ jobs:
             program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
             BYO_HOST_SHOT=$PWD/shots/$name.png "$program" & pid=$!
             for i in $(seq 60); do [ -s shots/$name.png ] && break; kill -0 $pid || break; sleep 1; done
+            # If there is none, what it does instead says why.
+            [ -s shots/$name.png ] || sample $pid 2 -file shots/$name.txt || true
             # The whole screen also has the menu bar.
             sleep 2; screencapture -x shots/$name-screen.png || true
             kill $pid || true; wait $pid || true
             [ -s shots/$name.png ]
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: macos
           path: shots
@@ -103,6 +107,7 @@ jobs:
             xcrun simctl terminate "$phone" "$id" || echo "$name has ended by itself"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ios
           path: shots
@@ -133,6 +138,7 @@ jobs:
             [ -s shots/$name.png ]
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: windows
           path: shots
