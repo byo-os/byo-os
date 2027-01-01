@@ -25,6 +25,7 @@ const FILES: &[(&str, &str)] = files![
     "input-dictionaries",
     "jujutsu",
     "ladybird",
+    "language-model",
     "lexicon",
     "man",
     "mercurial",
@@ -96,7 +97,7 @@ pub const KINDS: [(&str, &str); 5] = [
     ("program", "Programs"),
     ("dictionary", "Dictionaries"),
     ("voice", "Voices"),
-    ("model", "Speech Models"),
+    ("model", "Models"),
     ("font", "Fonts"),
 ];
 

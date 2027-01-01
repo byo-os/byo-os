@@ -47,6 +47,8 @@ With simulated paths that are off by 0, 0.2 and 0.35 keys, the right word is the
 Keyboards of phones use neural networks for this by now, which also know how people really move. That would be a better decoder with the same
 interface.
 
+A language model that knows the sentence makes that 93 instead of 80 of 100 in English, see [`INFERENCE.md`](../../services/inference/INFERENCE.md).
+
 ## What was learned
 
 `Learned` has the words that someone has typed and which one came after which, without any text. They get a bonus, and are offered even if no

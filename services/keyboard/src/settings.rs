@@ -5,12 +5,12 @@ use crate::large::Extra;
 
 /// The settings, and what they are by default
 #[rustfmt::skip]
-pub const SETTINGS: [(&str, &str); 36] = [
+pub const SETTINGS: [(&str, &str); 37] = [
     ("show", "auto"), ("layouts", "auto"), ("size", "normal"), ("capitals", "true"), ("full-stops", "true"),
     ("previews", "true"),
     // Words: whether there are some above the keys, whether wrong ones are corrected, and what is never offered
     ("suggestions", "true"), ("corrections", "true"), ("learn", "true"), ("never", ""), ("emoji-suggestions", "true"),
-    ("multilingual", "true"), ("swipe", "true"), ("smart-punctuation", "true"),
+    ("phrases", "false"), ("multilingual", "true"), ("swipe", "true"), ("smart-punctuation", "true"),
     // Keys that not everyone wants. Modifiers are there `always`, `never`, or for commands and programs with `auto`.
     ("number-row", "false"), ("modifiers", "auto"), ("arrows", "false"), ("number-pad", "phone"),
     ("dictation-key", "true"), ("writing-tools", "false"), ("trackpad", "false"),
@@ -56,6 +56,8 @@ pub struct Options {
     pub has_full_stops: bool,
     pub has_previews: bool,
     pub suggests: bool,
+    /// Several words at once
+    pub suggests_phrases: bool,
     pub corrects: bool,
     pub learns: bool,
     pub suggests_emoji: bool,
@@ -92,6 +94,7 @@ impl Default for Options {
             has_full_stops: true,
             has_previews: true,
             suggests: true,
+            suggests_phrases: false,
             corrects: true,
             learns: true,
             suggests_emoji: true,
@@ -160,6 +163,7 @@ impl Options {
             "smart-punctuation" => self.has_smart_punctuation = value != "false",
             "dictation-key" => self.can_dictate = value != "false",
             "stickers" => self.has_stickers = value != "false",
+            "phrases" => self.suggests_phrases = is_on,
             "number-row" => self.has_digits = is_on,
             "arrows" => self.has_arrows = is_on,
             "writing-tools" => self.has_tools = is_on,

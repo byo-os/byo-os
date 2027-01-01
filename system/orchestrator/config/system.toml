@@ -227,7 +227,14 @@ rules = [
   "allow ask    dictation?start,stop",
   "allow observe typing-hints",
   "allow ask    key-feedback?tap",
+  "allow ask    language-model?predict",
 ]
+
+# Small language models on this computer. It only answers, and knows nothing but what it is asked about.
+[[process]]
+name = "inference"
+command = "cargo run -p byo-inference"
+rules = ["allow make language-model", "allow handle language-model?predict"]
 
 # Reads text aloud
 [[process]]

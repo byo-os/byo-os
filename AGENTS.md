@@ -1014,6 +1014,12 @@ They are off until someone chooses a provider, and nothing is sent to others bef
 `byo-translate` (Translate) is the app for translating, which uses the same provider with `?translate`. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
+### Small language models
+
+`byo-inference` runs them in its own process, in Rust with candle, without a server or a network. A `language-model` object says which there is and what
+it is for, and the keyboard on the screen asks the one for typing what fits a sentence: `?predict 0 inference:typing before="Thank you very " typed=m words="much\nmany"`.
+Without the download, there is no such object, and all has to work without it. See [`services/inference/INFERENCE.md`](services/inference/INFERENCE.md).
+
 ### Reading aloud, and dictation
 
 `byo-speech` reads text with voices that work offline: `.speak speech:main text=…`, with `for=<object>` to hear which word it is at. `byo-dictation` writes what

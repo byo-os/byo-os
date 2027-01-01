@@ -15,7 +15,7 @@ const TWICE: f32 = 2.8;
 const NO_ACCENT: f32 = 0.35;
 const WRONG_ACCENT: f32 = 3.0;
 /// For each letter that is still to be typed
-const LONGER: f32 = 0.35;
+pub const LONGER: f32 = 0.35;
 
 /// How many ways to read the keys are looked at
 const BEAM: usize = 260;

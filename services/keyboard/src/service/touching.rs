@@ -55,7 +55,10 @@ impl Service {
         let is_sideways = self.screen.1 < 500.0;
         let above = match () {
             () if has_candidates && !is_secret => Above::Candidates,
-            () if self.has_bar() && !self.page.has_grid() => Above::Words(self.offered()),
+            () if self.has_bar() && !self.page.has_grid() => match self.fitting.wide {
+                Some(count) => Above::Words(count, true),
+                None => Above::Words(self.offered(), false),
+            },
             () => Above::Nothing,
         };
         Wants {
@@ -624,7 +627,7 @@ impl Service {
             }
             Act::Word(index) => {
                 let Some(offer) = self
-                    .offers
+                    .shown_offers()
                     .get(*index)
                     .filter(|o| o.kind != writing::Kind::Typed)
                 else {
@@ -765,6 +768,7 @@ impl Service {
         }
         self.word.clear();
         self.offers.clear();
+        self.fitting.clear();
         if let Some(field) = self.fields.last_mut() {
             field.before = None;
         }

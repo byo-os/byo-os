@@ -30,11 +30,13 @@ use crate::stickers;
 use crate::track::Track;
 use crate::words::{self, Library};
 
+mod fitting;
 mod helping;
 mod touching;
 mod typing;
 mod writing;
 
+use fitting::Fitting;
 use helping::Change;
 use touching::{Choices, Selecting};
 use writing::{Nine, Offer, Word};
@@ -59,6 +61,8 @@ const HIDES_AFTER: Duration = Duration::from_millis(90);
 const SETTLED: Duration = Duration::from_millis(90);
 /// How often someone looks whether the caret is elsewhere, as nobody says so
 const LOOKS_AGAIN: Duration = Duration::from_millis(1000);
+/// How often to ask again if the text seems to be from before the last keys
+const BEHIND: u32 = 5;
 
 /// How long the same key goes on to its next letter
 const TURNS: Duration = Duration::from_millis(900);
@@ -239,6 +243,7 @@ pub struct Service {
     word: Word,
     nine: Nine,
     offers: Vec<Offer>,
+    fitting: Fitting,
     /// The letters that can come after the word before them
     likely: Option<(String, HashMap<char, f64>)>,
     /// By the field that they are for, and which object it was
@@ -266,6 +271,8 @@ pub struct Service {
     asks_at: Option<Instant>,
     /// The last question about the text, and whether something was typed since
     asked: Option<u64>,
+    /// How often the text was behind what was typed, one answer after the other
+    behind: u32,
     /// The caret should be in sight once we know where it is.
     reveals: bool,
     seq: u64,
@@ -378,6 +385,7 @@ impl Service {
             word: Word::default(),
             nine: Nine::default(),
             offers: Vec::new(),
+            fitting: Fitting::default(),
             likely: None,
             hints: HashMap::new(),
             hints_of: HashMap::new(),
@@ -395,6 +403,7 @@ impl Service {
             lingering: Vec::new(),
             asks_at: None,
             asked: None,
+            behind: 0,
             reveals: false,
             seq: 0,
             now: Instant::now(),
@@ -434,6 +443,7 @@ impl Service {
                 "key-feedback",
                 "dictation",
                 "writing-tools",
+                "language-model",
             ])?;
             for (key, default) in SETTINGS {
                 let props = [
@@ -839,6 +849,7 @@ impl Service {
         (self.nine, self.turning, self.accent) = (Nine::default(), None, None);
         self.word.clear();
         self.offers.clear();
+        self.fitting.clear();
         self.page = Page::Letters;
         self.shift = Shift::Off;
         self.has_declined = false;
@@ -910,6 +921,15 @@ impl Service {
             return;
         }
         self.asked = None;
+        // A busy computer needs a while for keys, and what was typed would be corrected as if they weren't there. If it stays like
+        // that, someone else has deleted something.
+        let text = get(props, "before").filter(|_| !self.reveals);
+        let is_behind = text.is_some_and(|text| self.field().is_some_and(|f| f.is_behind(text)));
+        if is_behind && self.behind < BEHIND {
+            self.behind += 1;
+            return self.look_later();
+        }
+        self.behind = 0;
         let is_plain = self.choice().is_plain();
         let reveals = std::mem::take(&mut self.reveals);
         let now = self.now;
@@ -1163,6 +1183,7 @@ impl Service {
                 let old = self.has_tools.then(String::new);
                 self.has_tools = has(props, "available") || !is_new && old.is_some();
             }
+            "language-model" if is_new => self.hear_model(id, Some(props)),
             _ => {}
         }
     }
@@ -1204,6 +1225,9 @@ impl Service {
                 } if kind.as_str() == "text-context" => self.answer(seq, &props),
                 Command::Response {
                     kind, seq, props, ..
+                } if kind.as_str() == "predict" => self.hear_fitting(seq, &props),
+                Command::Response {
+                    kind, seq, props, ..
                 } if kind.as_str() == "measure" => self.hear_place(seq, &props),
                 Command::Request { kind, seq, .. } if kind.as_str() == "paste" => {
                     let answer = match &self.stuck {
@@ -1240,6 +1264,7 @@ impl Service {
                     "key-feedback" => self.feedback = None,
                     "dictation" => self.can_dictate = false,
                     "writing-tools" => self.has_tools = false,
+                    "language-model" => self.hear_model(&id, None),
                     _ => {}
                 },
                 _ => {}
@@ -1291,6 +1316,7 @@ impl Service {
             self.desk.next(),
             self.track.next(),
             self.library.next(),
+            self.fitting.held_until(),
         ]
         .into_iter()
         .flatten();
@@ -1305,6 +1331,7 @@ impl Service {
         if self.library.next().is_some_and(|at| at <= now) {
             self.library.save();
         }
+        self.fitting.wait(now);
         self.lingering.retain(|(.., until)| *until > now);
         for index in 0..self.fingers.len() {
             match self.fingers[index].doing.clone() {
@@ -1528,6 +1555,13 @@ impl Service {
     }
 
     pub fn draw(&mut self) {
+        let offers = self.shown_offers();
+        let is_wide = offers.last().is_some_and(|o| o.kind == writing::Kind::Next);
+        let wide = is_wide.then_some(offers.len());
+        if self.fitting.wide != wide {
+            self.fitting.wide = wide;
+            self.update_board();
+        }
         // Nobody knows before that what it is on.
         if self.has_frame && self.screen.0 <= 0.0 {
             return;
@@ -1590,7 +1624,7 @@ impl Service {
         }
         // While it leaves, it looks as before.
         if self.is_shown {
-            let words = self.offers.iter();
+            let words = self.shown_offers().iter();
             let words = words.map(|o| (o.text.clone(), o.kind == writing::Kind::Correction));
             let words: Vec<(String, bool)> = words.collect();
             let look = self.look(&words);
@@ -1619,6 +1653,10 @@ impl Service {
 
 #[cfg(test)]
 impl Service {
+    pub fn offered_texts(&self) -> Vec<String> {
+        self.shown_offers().iter().map(|o| o.text.clone()).collect()
+    }
+
     fn key_with(&self, name: &str) -> Option<&Key> {
         let mut keys = self.board.keys.iter();
         keys.find(|k| match &k.act {

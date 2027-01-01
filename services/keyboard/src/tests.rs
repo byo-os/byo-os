@@ -1115,3 +1115,152 @@ fn pulling_it_down() {
     has(&out, "translate-y=");
     has(&out, "-reserve space");
 }
+
+/// Someone has downloaded a language model.
+fn with_model() -> Test<impl Fn() -> String> {
+    let mut t = with_words();
+    t.send("+language-model inference:typing name=Small languages='en de'");
+    t
+}
+
+impl<F: Fn() -> String> Test<F> {
+    /// The last question about what fits is answered.
+    fn fits(&mut self, asked: &str, props: &str) -> String {
+        let (_, rest) = asked.rsplit_once("?predict ").expect("it asks");
+        let seq = rest.split(' ').next().unwrap().to_owned();
+        self.send(&format!(".predict {seq} {props}"))
+    }
+}
+
+#[test]
+fn drawn_words_become_what_fits() {
+    let mut t = with_model();
+    let draw = |t: &mut Test<_>| {
+        let points = ["h", "e", "l", "p"].map(|c| t.at(c));
+        let mut out = t.pointer("down", 1, points[0]);
+        for pair in points.windows(2) {
+            for i in 1..=8 {
+                let part = f64::from(i) / 8.0;
+                let between = |a: f64, b: f64| a + (b - a) * part;
+                let at = (between(pair[0].0, pair[1].0), between(pair[0].1, pair[1].1));
+                out += &t.pointer("move", 1, at);
+            }
+        }
+        out + &t.pointer("up", 1, points[3])
+    };
+    let out = draw(&mut t);
+    // L is on the way to O, which is next to P.
+    assert_eq!(typed(&out), "hello");
+    let same = t.fits(&out, "words='hello\nhelp' scores='-4 -9'");
+    assert_eq!(typed(&same), "");
+    assert!(t.service.offered_texts().contains(&"help".to_owned()));
+    let help = "words='hello\nhelp' scores='-30 -0.1'";
+    let out = draw(&mut t);
+    assert_eq!(typed(&t.fits(&out, help)), "<Backspace><Backspace>p");
+    assert_eq!(t.service.offered_texts()[0], "hello");
+    // Someone has already read it.
+    let out = draw(&mut t);
+    t.now += Duration::from_secs(1);
+    assert_eq!(typed(&t.fits(&out, help)), "");
+}
+
+#[test]
+fn what_fits_the_sentence_comes_first() {
+    let mut t = with_model();
+    let out = t.type_in("he");
+    has(&out, "inference:typing before=\"x \" typed=he");
+    lacks(&out, "phrase");
+    // It is the most common one.
+    assert_eq!(t.service.offered_texts()[0], "hello");
+    let words = "words='hello\nhelp\nheld' scores='-9 -2 -8'";
+    has(&t.fits(&out, words), "content=help");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    // What was said about another text doesn't count.
+    let late = t.type_in("l");
+    t.type_in("d");
+    t.fits(&late, "words='hello\nhelp' scores='-1 -20'");
+    assert_ne!(t.service.offered_texts()[0], "hello");
+}
+
+#[test]
+fn words_do_not_change_twice_for_a_letter() {
+    let mut t = with_model();
+    let out = t.type_in("h");
+    t.fits(&out, "words='hello\nhelp\nheld' scores='-9 -2 -8'");
+    let out = t.type_in("e");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    t.fits(&out, "words='hello\nhelp\nheld' scores='-9 -2 -8'");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    // Nobody waits longer than a moment for an answer.
+    t.type_in("l");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    t.wait(100);
+    assert_ne!(t.service.offered_texts()[0], "help");
+}
+
+#[test]
+fn what_comes_next() {
+    let mut t = with_model();
+    let out = t.type_in("good ");
+    let next = "next='morning\nzzyx\nhome\nworld' next-scores='-0.5 -0.9 -2 -9'";
+    t.fits(&out, next);
+    // One isn't a word of ours, and another one isn't likely.
+    assert_eq!(t.service.offered_texts(), ["morning", "home"]);
+    assert_eq!(typed(&t.tap("word-0")), "morning ");
+}
+
+#[test]
+fn several_words_at_once() {
+    let mut t = with_model();
+    let answer = "words='good\ngone' scores='-1 -5' phrase='good morning world'";
+    let out = t.type_in("go");
+    t.fits(&out, answer);
+    assert!(!t.service.offered_texts().iter().any(|w| w.contains(' ')));
+    t.set("phrases", "true");
+    let out = t.type_in("o");
+    has(&out, "phrase");
+    t.fits(&out, answer);
+    // It has the space of two words.
+    let offered = t.service.offered_texts();
+    assert_eq!(offered.last().unwrap(), "good morning world");
+    assert!(offered.len() <= 3);
+    let last = format!("word-{}", offered.len() - 1);
+    assert_eq!(typed(&t.tap(&last)), "d morning world ");
+}
+
+#[test]
+fn only_mistakes_are_corrected_to_what_fits() {
+    let mut t = with_model();
+    let out = t.type_in("hekp");
+    t.fits(&out, "words='help\nheld\nhello' scores='-3 -2 -9'");
+    assert_eq!(typed(&t.tap("space")), "<Backspace><Backspace>lp ");
+    let out = t.type_in("held");
+    t.fits(&out, "words='held\nhello' scores='-20 -0.1'");
+    assert_eq!(typed(&t.tap("space")), " ");
+}
+
+#[test]
+fn nobody_else_is_asked_about_secrets() {
+    let mut t = with_model();
+    t.send("!focus 0 screen-ime target=text:f2-root seat=c:s purpose=password");
+    lacks(&t.type_in("hel"), "?predict");
+    t.send("!blur 0 screen-ime target=text:f2-root seat=c:s");
+    t.say("x ");
+    t.send("-language-model inference:typing");
+    lacks(&t.type_in("he"), "?predict");
+    assert_eq!(t.service.offered_texts()[0], "hello");
+}
+
+#[test]
+fn a_busy_field_does_not_undo_letters() {
+    let mut t = with_words();
+    t.type_in("hell");
+    // It hasn't got the last one yet.
+    t.say("x hel");
+    assert_eq!(typed(&t.type_in("o ")), "o ");
+    // Someone else has deleted something, and so it stays like that.
+    for _ in 0..5 {
+        t.say("x hell");
+    }
+    assert!(t.service.offered_texts().iter().any(|w| w == "hell"));
+}

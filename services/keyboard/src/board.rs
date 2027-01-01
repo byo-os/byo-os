@@ -395,8 +395,8 @@ pub enum Above {
     Nothing,
     /// What an input method offers, which it draws itself
     Candidates,
-    /// So many words of ours. There is space for them also if there are none.
-    Words(usize),
+    /// So many words of ours. There is space for them also if there are none. The last one can have twice as much of it.
+    Words(usize, bool),
 }
 
 /// What the keys depend on
@@ -720,8 +720,8 @@ impl Wants {
         }
         let rows_end = top + height * count as f64 + others;
         let mut grid = None;
-        if let (Above::Words(count), false) = (self.above, has_pad) {
-            words(count, width, &mut rows);
+        if let (Above::Words(count, is_wide), false) = (self.above, has_pad) {
+            words(count, is_wide, width, &mut rows);
         }
         match self.page {
             _ if has_pad => pad(self, &mut rows),
@@ -818,8 +818,8 @@ impl Wants {
             height: high,
             width,
         };
-        if let Above::Words(count) = self.above {
-            words(count, width, &mut rows);
+        if let Above::Words(count, is_wide) = self.above {
+            words(count, is_wide, width, &mut rows);
         }
         let left = (width - wide * shape.units()) / 2.0;
         for key in shape.place(wide, high) {
@@ -904,13 +904,13 @@ impl Wants {
 }
 
 /// Suggestions next to each other, above the keys
-fn words(count: usize, width: f64, rows: &mut Rows) {
-    let wide = (width - 2.0 * SIDE) / count.max(1) as f64;
+fn words(count: usize, is_wide: bool, width: f64, rows: &mut Rows) {
+    let wide = (width - 2.0 * SIDE) / (count + usize::from(is_wide)).max(1) as f64;
     for i in 0..count {
         let at = Rect {
             x: SIDE + wide * i as f64 + 2.0,
             y: 4.0,
-            w: wide - 4.0,
+            w: if is_wide && i + 1 == count { 2.0 } else { 1.0 } * wide - 4.0,
             h: CANDIDATES - 7.0,
         };
         let mut key = Key::new(format!("word-{i}"), Act::Word(i), at);

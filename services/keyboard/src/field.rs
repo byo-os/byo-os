@@ -86,6 +86,21 @@ impl Field {
         self.purpose == Purpose::Text && self.has_text
     }
 
+    /// What it says is from before our last keys, which haven't arrived there yet.
+    pub fn is_behind(&self, before: &str) -> bool {
+        /// More than that aren't on their way at once.
+        const KEYS: usize = 4;
+        let Some(ours) = self.before.as_deref().filter(|ours| *ours != before) else {
+            return false;
+        };
+        // Both are cut off at the start, but not at the same place.
+        let is_cut = before.chars().count() >= MOST;
+        let is_same =
+            |old: &str| old == before || is_cut && (before.ends_with(old) || old.ends_with(before));
+        let mut ends = ours.char_indices().rev().take(KEYS);
+        ends.any(|(i, _)| is_same(&ours[..i]))
+    }
+
     pub fn hear(&mut self, before: &str) {
         let start = before.char_indices().rev().nth(MOST - 1);
         let last = &before[start.map_or(0, |(i, _)| i)..];
@@ -190,6 +205,19 @@ mod tests {
         other.purpose = Purpose::Email;
         assert!(!other.is_at_start());
         assert!(!Field::new("a:f", "c:s", Purpose::Text).is_at_start());
+    }
+
+    #[test]
+    fn what_is_heard_too_late() {
+        let mut one = field("reall");
+        one.typed("y");
+        assert!(one.is_behind("reall") && one.is_behind("rea"));
+        assert!(!one.is_behind("really") && !one.is_behind("really ") && !one.is_behind(""));
+        let long = "é".repeat(MOST);
+        let mut one = field(&long);
+        one.typed("y");
+        assert!(one.is_behind(&long));
+        assert!(!one.is_behind(&format!("{}y", "é".repeat(MOST - 1))));
     }
 
     #[test]

@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 157] = [
+pub static SETTINGS: [Setting; 158] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -368,6 +368,7 @@ pub static SETTINGS: [Setting; 157] = [
     (SCREEN_KEYS, "screen-suggestions-r", "Suggestions while typing", "words predictive completions on-screen keyboard"),
     (SCREEN_KEYS, "screen-corrections-r", "Auto-correction", "autocorrect typos mistakes on-screen keyboard"),
     (SCREEN_KEYS, "screen-swipe-r", "Slide to type", "swipe glide gesture on-screen keyboard"),
+    (SCREEN_KEYS, "screen-phrases-r", "Suggest phrases", "predict sentences words ai language model on-screen keyboard"),
     (SCREEN_KEYS, "screen-smart-punctuation-r", "Smart punctuation", "quotes dashes on-screen keyboard"),
     (SCREEN_KEYS, "screen-number-row-r", "Number row", "digits on-screen keyboard"),
     (SCREEN_KEYS, "screen-modifiers-r", "On-screen modifier keys", "control option command escape tab terminal code"),

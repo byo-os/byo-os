@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 179] = [
+const LABELS: [(&str, &str); 180] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -286,6 +286,7 @@ const LABELS: [(&str, &str); 179] = [
     ("keyboard-emoji-suggestions", "Emoji Suggestions"),
     ("keyboard-multilingual", "Combining Languages"),
     ("keyboard-swipe", "Slide to Type"),
+    ("keyboard-phrases", "Suggest Phrases"),
     ("keyboard-smart-punctuation", "Smart Punctuation"),
     ("keyboard-number-row", "Number Row"),
     ("keyboard-modifiers", "Modifier Keys"),

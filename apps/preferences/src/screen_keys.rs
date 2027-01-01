@@ -21,8 +21,17 @@ const PAD: &str = "pad";
 /// Languages without Latin letters that can have those, see `pads.rs` of the keyboard
 const PADS: [&str; 6] = ["ru", "uk", "bg", "bg-phonetic", "el", "he"];
 
+/// What knows which words fit a sentence
+const MODEL: &str = "language-model";
+
 /// What can only be on or off: the key, what it is called, and a hint
 type Switch = (&'static str, &'static str, &'static str);
+
+const PHRASES: [Switch; 1] = [(
+    "phrases",
+    "Suggest phrases",
+    "Shows several words at once if they are likely to come next",
+)];
 
 const WORDS: [Switch; 9] = [
     (
@@ -377,6 +386,22 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
                 button("screen-get-words", "Get…", "", page);
             });
         }
+        match list::find(MODEL).is_some_and(|model| model.is_there()) {
+            true => switches(&PHRASES, settings, page),
+            // Without it, nothing knows what comes after a word.
+            false => {
+                let note = "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device";
+                row(
+                    "screen-phrases-r",
+                    "Smarter suggestions",
+                    note,
+                    page,
+                    |page| {
+                        button("screen-get-model", "Get…", "", page);
+                    },
+                );
+            }
+        }
         row("screen-forget-r", "Learned words", "", page, |page| {
             button("screen-forget", "Clear", "", page);
         });
@@ -519,6 +544,7 @@ pub fn event(
             save(&all, settings, out);
         }
         ("press", "screen-get-words") => component::show("words", out),
+        ("press", "screen-get-model") => component::show(MODEL, out),
         ("press", "screen-forget") => {
             out.batch(|em| em.message("forget", "keyboard:screen-keys", &[]));
         }

@@ -11,7 +11,7 @@ mod swipe;
 
 pub use affixes::expand;
 pub use emoji::emoji_for;
-pub use guess::{Guess, How, Touch};
+pub use guess::{Guess, How, LONGER, Touch};
 pub use learned::Learned;
 
 use std::collections::HashMap;
@@ -225,6 +225,11 @@ impl Words {
             .into_iter()
             .map(|(c, r)| (c, self.share(&r) / sum.max(1e-12)));
         all.collect()
+    }
+
+    /// How common a word is, as a logarithm, as in the scores of guesses
+    pub fn common(&self, word: &str) -> Option<f32> {
+        self.find(word).map(|i| self.weight(i))
     }
 
     /// Whether it is exactly like that, or with a capital letter as at the start of a sentence

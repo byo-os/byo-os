@@ -2,6 +2,7 @@
 
 use byo_words::{Guess, How, Touch, fold, in_case, last_word, word_before};
 
+use super::fitting::{ASKED, About, Use};
 use super::*;
 
 /// How many words are above the keys
@@ -31,6 +32,8 @@ pub(super) enum Kind {
     Emoji,
     /// More than a word, which an app has offered
     Phrase,
+    /// What may come next, with more space than a word
+    Next,
 }
 
 /// The word that is being typed
@@ -40,6 +43,8 @@ pub(super) struct Word {
     touches: Vec<Touch>,
     /// It was drawn, or chosen, so the next one needs a space before it.
     is_whole: bool,
+    /// What it can have been, if it was drawn just now
+    drawn: Option<Drawn>,
     /// Our own space is after it, which a comma doesn't want before it.
     has_space: bool,
     /// What was typed before the last correction, what became of it, and what is after that
@@ -47,6 +52,30 @@ pub(super) struct Word {
     /// Someone wanted this as it is.
     declined: Option<String>,
 }
+
+/// Words that fit what a finger has drawn
+#[derive(Debug)]
+struct Drawn {
+    found: Vec<Guess>,
+    /// What was typed for it
+    text: String,
+    is_large: bool,
+    all_large: bool,
+    /// After that, someone has read it, and it has to stay.
+    until: Instant,
+}
+
+impl Drawn {
+    fn shown(&self, text: &str) -> String {
+        match self.all_large {
+            true => text.to_uppercase(),
+            false => in_case(text, "", self.is_large),
+        }
+    }
+}
+
+/// How long a word that was drawn can still become another one that fits better
+const SETTLES: Duration = Duration::from_millis(700);
 
 impl Word {
     /// Another place in the text, or another field
@@ -56,6 +85,7 @@ impl Word {
 
     pub fn deleted(&mut self) {
         self.touches.pop();
+        self.drawn = None;
         self.is_whole = false;
         self.has_space = false;
         self.corrected = None;
@@ -156,7 +186,16 @@ impl Service {
 
     /// Find what to offer for what is there now.
     pub(super) fn update_words(&mut self) {
-        self.offers.clear();
+        if self.is_just_drawn() {
+            // What else it can have been is there already.
+            return;
+        }
+        let (old, about) = (std::mem::take(&mut self.offers), self.last_about());
+        self.find_words();
+        self.hold_offers(old, about.as_ref());
+    }
+
+    fn find_words(&mut self) {
         if !self.is_writing() || !self.nine.is_empty() {
             return self.offer_nine();
         }
@@ -171,6 +210,11 @@ impl Service {
             self.word.touches.clear();
             let after = self.library.learned.after(&before, count);
             let after = after.into_iter().map(|w| in_case(&w, "", is_start));
+            let after: Vec<String> = after.collect();
+            let about = self.about("");
+            self.ask_fitting(about.clone(), "", &after, ASKED);
+            let after = self.next_words(&about, &before, after).into_iter();
+            let phrase = self.next_phrase(&about).filter(|_| hints.is_empty());
             let emoji = self.emoji_of(&before);
             let emoji = emoji.into_iter().filter(|_| !before.is_empty());
             self.offers.extend(hints);
@@ -178,6 +222,9 @@ impl Service {
                 text,
                 kind: Kind::Word,
             }));
+            if let Some(text) = phrase {
+                return self.add_phrase(text);
+            }
             self.offers
                 .truncate(count - usize::from(!before.is_empty()).min(count - 1));
             self.offers.extend(emoji);
@@ -195,8 +242,17 @@ impl Service {
             .library
             .guess(&self.word.touches, &word, &before, mistakes);
         self.add_learned(&word, &before, &mut found);
-        let correction = self.correction(&word, is_known || was_declined, &found);
         let shown = |guess: &Guess| in_case(&guess.text, &word, is_start && is_large(&word));
+        let about = self.about(&word);
+        let asked: Vec<String> = found.iter().map(shown).collect();
+        self.ask_fitting(about.clone(), &word, &asked, ASKED);
+        let mut right = found.clone();
+        self.sort_by_fit(&about, &mut right, Use::Corrected, &shown);
+        let correction = self.correction(&word, is_known || was_declined, &right);
+        self.add_fitting(&about, &before, &mut found);
+        self.sort_by_fit(&about, &mut found, Use::Offered, &shown);
+        let phrase = self.next_phrase(&about);
+        let phrase = phrase.filter(|_| hints.is_empty());
         let mut words: Vec<Offer> = Vec::new();
         if let Some(text) = &correction {
             words.push(Offer {
@@ -219,10 +275,33 @@ impl Service {
                 });
             }
         }
+        if let Some(text) = phrase {
+            self.offers = words;
+            return self.add_phrase(in_case(&text, &word, false));
+        }
         let emoji = self.emoji_of(&word);
         words.truncate(count - usize::from(emoji.is_some()));
         words.extend(emoji);
         self.offers = words;
+    }
+
+    /// It is next to the words, with the space of two of them.
+    fn add_phrase(&mut self, text: String) {
+        let first = text.split(' ').next().unwrap_or_default();
+        // One can see that word in there.
+        let is_other = |o: &Offer| o.text != first;
+        let has_others = self.offers.iter().any(is_other);
+        let is_corrected = self.offers.iter().any(|o| o.kind == Kind::Correction);
+        self.offers
+            .retain(|o| is_corrected || !has_others || is_other(o));
+        // What was typed and what a space makes of it always have to be there.
+        let least = if is_corrected { 2 } else { 1 };
+        let count = self.offered().saturating_sub(2).max(least);
+        self.offers.truncate(count);
+        self.offers.push(Offer {
+            text,
+            kind: Kind::Next,
+        });
     }
 
     /// Words of their own that no dictionary has
@@ -251,15 +330,18 @@ impl Service {
         if !corrects || is_right || is_odd {
             return None;
         }
-        let best = found.iter().find(|g| g.how != How::Longer)?;
         // The cheapest mistakes are letters next to each other, so a short word needs more to be wrong.
-        let least = match (best.how, fold(word).len()) {
-            (How::Same, _) => 0.0,
-            (_, 1) => return None,
-            (_, 2) => SURE * 2.0,
-            _ => SURE,
+        let least = |how| match (how, fold(word).len()) {
+            (How::Same, _) => Some(0.0),
+            (_, 1) => None,
+            (_, 2) => Some(SURE * 2.0),
+            _ => Some(SURE),
         };
-        (best.score - UNKNOWN > least && best.text != word).then(|| best.text.clone())
+        let is_sure = |g: &&Guess| least(g.how).is_some_and(|least| g.score - UNKNOWN > least);
+        let best = { found.iter() }
+            .filter(|g| g.how != How::Longer)
+            .find(is_sure)?;
+        (best.text != word).then(|| best.text.clone())
     }
 
     fn emoji_of(&self, word: &str) -> Option<Offer> {
@@ -404,12 +486,13 @@ impl Service {
             self.commit_nine(" ");
             return;
         }
-        let Some(offer) = self.offers.get(index).cloned() else {
+        let Some(offer) = self.shown_offers().get(index).cloned() else {
             return;
         };
         let (word, ..) = self.around_word().unwrap_or_default();
         if self.word.is_whole && offer.kind != Kind::Emoji {
             // It is another one for what was drawn.
+            self.word.drawn = None;
             self.replace_word(&word, &offer.text);
             return self.update_words();
         }
@@ -467,25 +550,71 @@ impl Service {
         if last || is_after {
             self.type_raw(&Sign::of(' '));
         }
-        let is_large = self.shift != Shift::Off;
-        let all_large = self.shift == Shift::Locked;
-        let shown = |text: &str| match all_large {
-            true => text.to_uppercase(),
-            false => in_case(text, "", is_large),
+        let mut drawn = Drawn {
+            text: first.text.clone(),
+            is_large: self.shift != Shift::Off,
+            all_large: self.shift == Shift::Locked,
+            until: self.now + SETTLES,
+            found,
         };
-        self.type_raw(&Sign::of_text(&shown(&first.text)));
-        self.offers = found[1..]
-            .iter()
-            .take(self.offered())
-            .map(|g| Offer {
-                text: shown(&g.text),
-                kind: Kind::Word,
-            })
-            .collect();
+        drawn.text = drawn.shown(&drawn.text);
+        self.type_raw(&Sign::of_text(&drawn.text));
         self.word.touches.clear();
         self.word.is_whole = true;
         self.word.corrected = None;
+        self.fitting.clear();
+        let about = self.about_drawn(&drawn.text);
+        let asked: Vec<String> = drawn.found.iter().map(|g| drawn.shown(&g.text)).collect();
+        self.word.drawn = Some(drawn);
+        self.offer_drawn();
+        self.ask_fitting(about, "", &asked, 0);
         true
+    }
+
+    /// It is right before the caret, and nothing was typed since.
+    pub(super) fn is_just_drawn(&self) -> bool {
+        let before = self.field().and_then(|f| f.before.as_deref());
+        let drawn = self.word.drawn.as_ref().filter(|_| self.word.is_whole);
+        drawn.is_some_and(|d| before.is_some_and(|b| b.ends_with(&d.text)))
+    }
+
+    fn about_drawn(&self, text: &str) -> About {
+        let mut about = self.about(text);
+        about.typed.push('~');
+        about
+    }
+
+    /// The others that it can have been
+    fn offer_drawn(&mut self) {
+        let Some(drawn) = &self.word.drawn else {
+            return;
+        };
+        let all = drawn.found.iter().map(|g| drawn.shown(&g.text));
+        let offer = |text| Offer {
+            text,
+            kind: Kind::Word,
+        };
+        let others = all.filter(|t| *t != drawn.text).map(offer);
+        self.offers = others.take(self.offered()).collect();
+    }
+
+    /// It is known now what fits, so it may have been another word that looks almost the same.
+    pub(super) fn sort_drawn(&mut self) {
+        let Some(mut drawn) = self.word.drawn.take() else {
+            return;
+        };
+        let about = self.about_drawn(&drawn.text);
+        let mut found = std::mem::take(&mut drawn.found);
+        self.sort_by_fit(&about, &mut found, Use::Drawn, &|g| drawn.shown(&g.text));
+        let best = found.first().map(|g| drawn.shown(&g.text));
+        drawn.found = found;
+        if let Some(best) = best.filter(|b| *b != drawn.text && self.now <= drawn.until) {
+            self.replace_word(&drawn.text, &best);
+            drawn.text = best;
+        }
+        self.word.is_whole = true;
+        self.word.drawn = Some(drawn);
+        self.offer_drawn();
     }
 
     // -- A few keys ----------------------------------------------------------------------
@@ -504,7 +633,18 @@ impl Service {
 
     fn find_nine(&mut self) {
         let (_, before, _) = self.around_word().unwrap_or_default();
-        let found = self.library.guess(&self.nine.keys, "", &before, 0);
+        let mut found = self.library.guess(&self.nine.keys, "", &before, 0);
+        let is_large = self.nine.is_large;
+        let shown = |guess: &Guess| in_case(&guess.text, "", is_large);
+        // Nothing of the word is in the text yet.
+        let mut about = self.about("");
+        let keys = self.nine.keys.iter();
+        about.typed = keys
+            .map(|t| t.letters.iter().map(|l| l.0).collect::<String>() + " ")
+            .collect();
+        let asked: Vec<String> = found.iter().map(shown).collect();
+        self.ask_fitting(about.clone(), "", &asked, 0);
+        self.sort_by_fit(&about, &mut found, Use::Offered, &shown);
         let length = self.nine.keys.len();
         // Those that are as long as what was typed come first, as one has to see that it is right.
         let (same, longer): (Vec<_>, Vec<_>) = found
@@ -517,6 +657,13 @@ impl Service {
         self.nine.found = if has_same { all } else { Vec::new() };
         self.nine.chosen = 0;
         self.show_nine();
+    }
+
+    /// It is known now what fits, unless someone has already chosen another one.
+    pub(super) fn sort_nine(&mut self) {
+        if self.nine.chosen == 0 {
+            self.find_nine();
+        }
     }
 
     /// It isn't in the text before it is finished.

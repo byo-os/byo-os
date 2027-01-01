@@ -201,6 +201,21 @@ likely a mistake (`corrections`). The first one is what was typed, for whoever w
 Without any of them, there are no words, and nothing is corrected. With `multilingual`, words of all chosen languages are offered together, and holding a letter offers what
 the others have, too. Fields with `spelling=off` and those for passwords, addresses and so on get no words.
 
+### What fits the sentence
+
+With the download “Language model for typing”, [`byo-inference`](../inference/INFERENCE.md) says how well each word fits what is before it. The words are still those from
+above, in another order, so it can't invent any. It changes three things:
+
+- what is offered: words that fit come first, and there are some after a space, before anything is typed,
+- which word a mistake is corrected to, but never whether it is one, and
+- which word was drawn with `swipe`. Another one that fits better replaces the one that is there, but only in the first 0.7 seconds.
+
+It is asked again for each letter, which takes about 20 ms, and the words from before stay for up to 90 ms until there is an answer, so that they don't change twice. Without
+one, all is as it is without the model. With `phrases`, several words at once are offered on the right if they are likely. They are at least six letters shorter
+to type like that. This is off at first, as they are right about half of the time.
+
+It gets at most the last 200 characters, and nothing from fields that get no words.
+
 Holding a word asks whether it should never be offered again. These words are in `never`.
 
 The same words say which letters are likely next. Close to an edge between two keys, a finger means the likely one. Nobody sees this.
@@ -243,7 +258,7 @@ It has keys of its own, with the same layouts, also on a desktop.
 ## What it may do
 
 It has no [profile](../../system/orchestrator/FIREWALL.md), but a few rules: to have an `ime` and a `keyboard`, to ask fields for the text at the
-caret, move that, insert and paste, and give the focus back, to move the pointer of this computer for its trackpad, and to ask for dictation, writing tools and clicks. So it
+caret, move that, insert and paste, and give the focus back, to move the pointer of this computer for its trackpad, and to ask for dictation, writing tools, clicks and what fits a sentence. So it
 can't see what others show, or read what is copied.
 
 ## How it works
@@ -257,6 +272,7 @@ can't see what others show, or read what is copied.
 | `words.rs` | The words of each language, and what was learned |
 | `track.rs` | The trackpad |
 | `mods.rs` | Shift, Ctrl and so on |
+| `service/fitting.rs` | Asking the language model what fits |
 | `field.rs` | What has the focus, and whether a sentence begins there |
 | `draw.rs` | What one sees |
 | `full.rs`, `tables.rs` | What is on the keys of a computer keyboard, and accents. The second one is made by `tables/make.py` from xkeyboard-config |

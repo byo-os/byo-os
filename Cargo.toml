@@ -35,6 +35,7 @@ members = [
     "apps/trackpad",
     "services/pickers",
     "services/share",
+    "services/inference",
     "services/shelf",
     "services/mail",
     "apps/mail",

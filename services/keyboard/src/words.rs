@@ -167,6 +167,13 @@ impl Library {
         self.known().any(|(_, words)| words.has(word)) || self.learned.knows(word)
     }
 
+    /// How common a word is, as in the scores of guesses
+    pub fn common(&self, word: &str) -> Option<f32> {
+        let all = self.known();
+        let all = all.filter_map(|(less, words)| Some(words.common(word)? - less));
+        all.max_by(f32::total_cmp)
+    }
+
     /// All languages together, without what someone doesn't want to see
     fn merge(&self, before: &str, count: usize, of: impl Fn(&Words) -> Vec<Guess>) -> Vec<Guess> {
         let mut all: Vec<Guess> = Vec::new();
@@ -193,7 +200,7 @@ impl Library {
         before: &str,
         mistakes: usize,
     ) -> Vec<Guess> {
-        self.merge(before, 8, |w| w.guess(touches, typed, mistakes, 8))
+        self.merge(before, 12, |w| w.guess(touches, typed, mistakes, 12))
     }
 
     pub fn guess_path(

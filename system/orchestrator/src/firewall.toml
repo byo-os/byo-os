@@ -128,6 +128,10 @@ rules = [
   "deny  make    agent-sessions,writing-tools",
   "deny  observe agent-sessions",
   "deny  ask     agent-sessions?*",
+  # Who pretends to be a language model gets to know what someone types. Only the keyboard asks it.
+  "deny  make    language-model",
+  "deny  handle  language-model?*",
+  "deny  ask     language-model?*",
   # These send text to whomever someone has chosen, and could cost them something.
   "deny  ask     writing-tools?*",
   # What is spoken into the microphone. People should know why it is on, so only their choice in a menu begins it.
