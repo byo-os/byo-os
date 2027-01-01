@@ -403,7 +403,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            search_field(mail, "w-40 shrink-0").draw(page);
+            search_field(mail, "w-40 shrink-0 grow").draw(page);
         });
     });
     let space = |id: &str| {

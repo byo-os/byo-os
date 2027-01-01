@@ -429,12 +429,14 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     };
     let find = format!("find-{}", reminders.finder);
     let search = Part::new("toolbar-item", "search", |id, page| {
-        let props = [
+        let mut props = vec![
             val("label", tr!("Search")),
             val("name", "search"),
             flag("field"),
             flag("always"),
         ];
+        // On a phone, one only sees a button while nobody types.
+        flag_if(&mut props, "selected", !reminders.text.is_empty());
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("placeholder", tr!("Search")),
@@ -442,7 +444,7 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", "w-36 shrink-0 grow"),
             ];
             page.put("text-field", &find, &props);
         });

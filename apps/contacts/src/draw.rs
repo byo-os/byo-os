@@ -386,7 +386,7 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            search_field(contacts, "w-36 shrink-0").draw(page);
+            search_field(contacts, "w-36 shrink-0 grow").draw(page);
         });
     });
     let new = button(

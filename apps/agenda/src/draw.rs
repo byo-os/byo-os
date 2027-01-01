@@ -298,7 +298,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
                 val("spelling", "off"),
                 val("events", "input"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", "w-36 shrink-0 grow"),
             ];
             page.put("text-field", "find", &props);
         });
