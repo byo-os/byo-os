@@ -1317,7 +1317,7 @@ wherever the focus is. See
 
 ### Apps on other platforms
 
-Our apps also run on their own on Linux, macOS, Windows, iOS and the web, with the look of the platform or ours, see [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md). There is
+Our apps also run on their own on Linux, macOS, Windows, iOS, Android and the web, with the look of the platform or ours, see [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md). There is
 one version of each. `byo-native run gtk notes` builds and starts one, see [`TOOL.md`](platforms/tool/TOOL.md). All that there is to say about an app is in its `app.toml`, also which services it needs and
 what a platform has to allow. The `.desktop` files are made from that with `byo-native entries`, so never change them by hand. See [`APPS.md`](platforms/tool/APPS.md).
 
