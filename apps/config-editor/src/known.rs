@@ -15,7 +15,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 68] = [
+pub static DOMAINS: [(&str, &str); 69] = [
     ("agents", tr_later!("Agents")),
     ("appearance", tr_later!("Colors, sizes and icons")),
     ("audio-recorder", tr_later!("Audio Recorder")),
@@ -29,6 +29,7 @@ pub static DOMAINS: [(&str, &str); 68] = [
     ("commands", tr_later!("Command palette")),
     ("contacts", tr_later!("Contacts")),
     ("containers", tr_later!("Containers")),
+    ("controllers", tr_later!("Game controllers")),
     ("desktop", tr_later!("Wallpaper and files on the desktop")),
     (
         "devices",
@@ -116,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 445] = [
+static KEYS: [Known; 458] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -399,6 +400,30 @@ static KEYS: [Known; 445] = [
         tr_later!("The size of the sampled area, in pixels. The color is its average.")),
     key("color-meter", "notation", "'hex'", &["hex", "rgb", "hsl", "hsb", "cmyk", "parts"],
         tr_later!("The format of color values.")),
+    key("controllers", "show", "'auto'", &["auto", "always", "never"],
+        tr_later!("When the on-screen controller appears. “auto” is in games that need one, if none is connected.")),
+    key("controllers", "place", "'auto'", &["auto", "docked", "split", "overlay"],
+        tr_later!("Where the on-screen controller is. “auto” is what the game wants.")),
+    key("controllers", "size", "1", &[],
+        tr_later!("How large the on-screen controller is, from 0.6 to 1.6.")),
+    key("controllers", "opacity", "1", &[],
+        tr_later!("How opaque the on-screen controller is, from 0.2 to 1.")),
+    key("controllers", "labels", "'auto'", &["auto", "generic", "redmond", "kyoto", "tokyo"],
+        tr_later!("What is written on the buttons. “auto” is what is on your controller.")),
+    key("controllers", "rest", "0.12", &[],
+        tr_later!("How far you have to move a stick before it responds, from 0 to 0.5.")),
+    key("controllers", "swap-confirm", "false", &[],
+        tr_later!("Swap the buttons that confirm and go back.")),
+    key("controllers", "navigate", "true", &[],
+        tr_later!("Use controllers outside of games.")),
+    key("controllers", "rumble", "1", &[],
+        tr_later!("How much controllers vibrate, from 0 to 1.")),
+    key("controllers", "speed", "1", &[],
+        tr_later!("How fast the right stick scrolls.")),
+    key("controllers", "others", "'auto'", &["auto", "controller", "keys", "off"],
+        tr_later!("What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse.")),
+    key("controllers", "changes", "''", &[],
+        tr_later!("What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”.")),
     key("desktop", "wallpaper", "''", &[],
         tr_later!("The path of the wallpaper image.")),
     key("desktop", "wallpaper-dark", "''", &[],
@@ -951,6 +976,8 @@ static KEYS: [Known; 445] = [
         tr_later!("The speed of the pointer.")),
     key("trackpad", "keys", "true", &[],
         tr_later!("Show keys below the trackpad.")),
+    key("trackpad", "mode", "'trackpad'", &["trackpad", "controller"],
+        tr_later!("Whether this device is a trackpad or a game controller.")),
     key("wallpapers", "source", "'off'", &["off", "collection", "commons", "artic", "met"],
         tr_later!("Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address.")),
     key("wallpapers", "topic", "''", &[],

@@ -1237,8 +1237,8 @@ msgstr "التحكم في مؤشر أجهزتك الأخرى ولوحة مفات
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "لوحة التعقب;لوحة اللمس;ماوس;فأرة;مؤشر;لوحة المفاتيح;عن بعد;ريموت;تحكم;عرض تقديمي;مستوى الصوت"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "لوحة التعقب;لوحة اللمس;ماوس;فأرة;مؤشر;لوحة المفاتيح;عن بعد;ريموت;تحكم;عرض تقديمي;مستوى الصوت;وحدة تحكم بالألعاب;يد تحكم;ذراع تحكم;gamepad;controller"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1329,6 +1329,9 @@ msgstr "تطبيق ويب"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "يشغّل مواقع الويب المثبتة كتطبيقات"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "لوحة التعقب;لوحة اللمس;ماوس;فأرة;مؤشر;لوحة المفاتيح;عن بعد;ريموت;تحكم;عرض تقديمي;مستوى الصوت"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "تفضيلات;إعدادات;ضبط;حساب;عائلة;أشخاص;مجموعات;مزامنة;سمة;داكن;ليلي;فاتح;تمييز;تباين;حركة;لوحة المفاتيح;اختصارات;خلفية;شريط الأيقونات;مؤشر;شبكة;واي فاي;بلوتوث;صوت;بطارية;لقطات الشاشة"

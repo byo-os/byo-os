@@ -157,6 +157,7 @@ fn with_glass(items: Vec<Item>, step: u32, seed: u64) -> Vec<Item> {
         let steps = if i == 1 { step as f32 } else { 0.0 };
         let at = vec2(20.0 + 50.0 * i as f32, 90.0 - 30.0 * i as f32 + 4.0 * steps);
         let glass = Group {
+            cross: 0.0,
             tilt: None,
             size,
             content: None,
@@ -323,6 +324,7 @@ fn glass_sees_what_is_behind_it() {
     let part = IRect::new(30, 40, 170, 120);
     let capture = Capture { to: vec![(5, 6.0)] };
     let glass = Group {
+        cross: 0.0,
         tilt: None,
         size: vec2(100.0, 50.0),
         content: None,
@@ -437,6 +439,7 @@ fn corners_that_are_cut_off_show_what_is_behind() {
             max: size / 2.0,
             corners: Corners::all(10.0),
         },
+        cross: 0.0,
         opacity: 1.0,
         clips_corners,
         emerge: 1.0,

@@ -20,6 +20,10 @@ msgid "“{device}” is controlling this device"
 msgstr "「{device}」正在控制這部裝置"
 
 #: services/reach/src/service.rs
+msgid "“{device}” is a game controller"
+msgstr "「{device}」正用作遊戲控制器"
+
+#: services/reach/src/service.rs
 msgid "Unknown Device"
 msgstr "未知的裝置"
 

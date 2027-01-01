@@ -93,6 +93,7 @@ fn main() {
     };
     let group = |opacity: f32, tilt| {
         Look::Group(Box::new(Group {
+            cross: 0.0,
             size: all,
             content: Some((1, Vec2::ZERO, all)),
             opaque: Opaque::default(),

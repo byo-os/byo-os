@@ -1237,8 +1237,8 @@ msgstr "Sterowanie wskaźnikiem i klawiaturą innych urządzeń"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "gładzik;touchpad;mysz;wskaźnik;klawiatura;pilot;zdalny;sterowanie;prezentacja;głośność"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "gładzik;touchpad;mysz;wskaźnik;klawiatura;pilot;zdalny;sterowanie;prezentacja;głośność;kontroler do gier;pad;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1329,6 +1329,9 @@ msgstr "Aplikacja internetowa"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Uruchamia witryny zainstalowane jako aplikacje"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "gładzik;touchpad;mysz;wskaźnik;klawiatura;pilot;zdalny;sterowanie;prezentacja;głośność"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "preferencje;konto;rodzina;osoby;grupy;synchronizacja;motyw;ciemny;jasny;akcent;kontrast;ruch;klawiatura;skróty;tapeta;dock;wskaźnik;mysz;sieć;bluetooth;dźwięk;bateria;zrzuty ekranu"

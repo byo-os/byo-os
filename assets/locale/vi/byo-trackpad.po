@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Bàn di chuột"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Tay cầm chơi game"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "Trường văn bản"
 
@@ -26,11 +35,6 @@ msgstr "Con trỏ bình thường"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "Con trỏ nhanh"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "Bàn di chuột"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

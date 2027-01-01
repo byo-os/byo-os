@@ -51,6 +51,9 @@ pub struct Controls {
     pub keyboard: String,
     /// What that was before someone wanted it always
     usual_keyboard: String,
+    /// The same for the controller on the screen
+    pub controller: String,
+    usual_controller: String,
     /// What a key has changed, until when that is shown
     hint: Option<(Hint, Instant)>,
     /// What was asked for, by object
@@ -148,6 +151,9 @@ pub fn battery_text(battery: &Object) -> String {
 /// The setting for the keyboard on the screen if that is always there, also if nothing takes text
 const PINNED: &str = "pinned";
 
+/// The setting for the controller on the screen if it is there without a game, too
+const ALWAYS: &str = "always";
+
 impl Controls {
     pub fn is_keyboard_pinned(&self) -> bool {
         self.keyboard == PINNED
@@ -169,6 +175,27 @@ impl Controls {
             false => self.usual_keyboard.clone(),
         };
         self.keyboard.clone()
+    }
+
+    pub fn is_controller_shown(&self) -> bool {
+        self.controller == ALWAYS
+    }
+
+    pub fn hear_controller(&mut self, value: &str) {
+        if value != ALWAYS {
+            self.usual_controller = value.to_owned();
+        }
+        self.controller = value.to_owned();
+    }
+
+    /// Have the controller there always, or as it was before. Returns the new value of the setting.
+    pub fn show_controller(&mut self, is_shown: bool) -> String {
+        self.controller = match is_shown {
+            true => ALWAYS.to_owned(),
+            false if self.usual_controller.is_empty() => "auto".to_owned(),
+            false => self.usual_controller.clone(),
+        };
+        self.controller.clone()
     }
 
     /// How loud or bright something is, or is about to be
@@ -434,6 +461,10 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     let is_pinned = controls.is_keyboard_pinned();
     let label = tr!("Always Show Keyboard");
     radios += &switch("ctl-keyboard", icon, label, "", is_pinned, look);
+    let icon = "sf:gamecontroller.fill fd:input-gaming";
+    let is_shown = controls.is_controller_shown();
+    let label = tr!("On-Screen Controller");
+    radios += &switch("ctl-controller", icon, label, "", is_shown, look);
     groups.push(radios);
 
     let mut levels = String::new();

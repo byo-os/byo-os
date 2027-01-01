@@ -7,4 +7,5 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
+byo-pads.workspace = true
 tracing-subscriber.workspace = true

@@ -707,6 +707,17 @@ fn a_keyboard_that_is_always_there() {
 }
 
 #[test]
+fn a_controller_that_is_always_there() {
+    let (mut panel, now) = (panel(), Instant::now());
+    feed(&mut panel, "!change 0 controller value=never", now);
+    feed(&mut panel, "!click 0 controls", now);
+    let out = feed(&mut panel, "!change 1 ctl-controller checked=true", now);
+    assert!(out.contains(".set controller value=always"), "{out}");
+    let out = feed(&mut panel, "!change 2 ctl-controller checked=false", now);
+    assert!(out.contains(".set controller value=never"), "{out}");
+}
+
+#[test]
 fn icons_without_anything_in_them() {
     let mut panel = Panel::new(Vec::new());
     let now = Instant::now();

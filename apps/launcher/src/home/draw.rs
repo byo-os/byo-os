@@ -99,6 +99,8 @@ struct How {
     is_dark: bool,
     /// They are on a panel, which has the colors of the theme.
     is_on_panel: bool,
+    /// Something is on top of it, so nobody gets to it with keys or a controller.
+    is_below: bool,
 }
 
 /// What is in an icon: that of an app, or small ones of those in a folder
@@ -159,7 +161,27 @@ fn tile(launcher: &Launcher, id: String, tile: &Tile, area: Area, how: How) -> P
             false => "left 220ms ease-out, top 220ms ease-out",
         };
         props.push(val("transition", moves));
-        page.put_with("view", id, &props, |page| {
+        // What is seen of it has the focus, not all of its place. Fingers are for the whole screen, so this is only for whoever
+        // has none there.
+        let round = if how.is_bare {
+            "rounded-2xl"
+        } else {
+            "w-full rounded-lg"
+        };
+        let class = format!("flex-col items-center gap-1.5 {round} {STILL}");
+        let mut seen = vec![val("class", class)];
+        if !how.is_below {
+            seen.extend([
+                val("events", "click, focus, keydown"),
+                val("focusable", "controls"),
+            ]);
+        }
+        let around = |page: &mut Page, inside: &mut dyn FnMut(&mut Page)| {
+            page.put_with("view", id, &props, |page| {
+                page.put_with("view", &format!("{id}-seen"), &seen, |page| inside(page));
+            });
+        };
+        around(page, &mut |page| {
             let scale = match how {
                 How {
                     is_joined: true, ..
@@ -356,6 +378,11 @@ impl Launcher {
         press.is_some_and(|p| p.on.as_ref().is_some_and(|s| s.tile == *tile))
     }
 
+    /// The search, or a folder that is open
+    fn has_something_over(&self) -> bool {
+        self.is_open || self.home.folder.is_some()
+    }
+
     /// It is with the finger, or still on its way.
     fn is_in_motion(&self, tile: &Tile) -> bool {
         let home = &self.home;
@@ -389,6 +416,7 @@ impl Launcher {
                     is_joined: joins == Some(each.key()),
                     is_still,
                     is_dark,
+                    is_below: self.has_something_over(),
                     ..How::default()
                 };
                 let area = [x, y, layout.cell.0, layout.cell.1];
@@ -408,6 +436,7 @@ impl Launcher {
             let id = format!("home-dock-{}", self.number(app));
             let how = How {
                 is_bare: true,
+                is_below: self.has_something_over(),
                 is_pressed: self.is_pressed(&each),
                 is_still,
                 ..How::default()

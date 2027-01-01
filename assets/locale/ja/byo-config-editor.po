@@ -245,6 +245,10 @@ msgid "Containers"
 msgstr "コンテナ"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "ゲームコントローラー"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "壁紙とデスクトップのファイル"
 
@@ -1026,6 +1030,54 @@ msgstr "サンプリングする範囲のサイズ（ピクセル）。その平
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "カラー値の形式。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "画面コントローラーを表示するタイミング。「auto」では、コントローラーが接続されていない場合に、必要とするゲームで表示されます。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "画面コントローラーの位置。「auto」ではゲームの指定に従います。"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "画面コントローラーのサイズ。0.6〜1.6。"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "画面コントローラーの不透明度。0.2〜1。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "ボタンに表示する文字や記号。「auto」では、使用中のコントローラーと同じ表示になります。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "スティックをどれだけ倒すと反応するか。0〜0.5。"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "決定ボタンと戻るボタンを入れ替えます。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "ゲーム以外でもコントローラーを使用します。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "コントローラーの振動の強さ。0〜1。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "右スティックでスクロールする速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "BYO/OS向けに作られていないアプリでのコントローラーの扱い。「keys」ではキーボードとマウスとして動作します。"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "ボタンの割り当ての変更。コントローラーごとに1行で指定します（例：「045e-028e app=org.example.Game south=east」）。"
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2130,6 +2182,10 @@ msgstr "ポインタの速度。"
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "トラックパッドの下にキーを表示します。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "このデバイスをトラックパッドとゲームコントローラーのどちらとして使うか。"
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

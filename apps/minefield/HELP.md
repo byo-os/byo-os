@@ -18,6 +18,8 @@ Right-click a flag to change it to a question mark, for cells that you aren’t 
 
 On a touchscreen, press a cell to uncover it, and hold a cell to flag it. On a phone, drag to see the rest of a large field.
 
+With a game controller, use the D-pad or the left stick to move, the bottom button to uncover a cell, and the left or right button to flag it. Press Start for a new game.
+
 ## Choose a level
 
 | Keys | Level |
