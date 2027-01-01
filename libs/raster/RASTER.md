@@ -54,6 +54,19 @@ second time, its colors are kept (`stamp.rs`), up to 32 MB of them for the whole
 patterns of dots. These don't depend on what is around them, so what hasn't changed keeps its dots, and the screen doesn't have to show
 it again. `show` returns what has really changed.
 
+`tidy` comes before drawing. It changes the list so that what has only one color gets one that is an even pattern: 1, 2, 4, 8, 12, 14 or 15 of
+16 parts between two colors, or none or a half if there are many grays. It can only know what has one color from the list, as a slow gradient
+looks the same in the pixels. So it also works out what something translucent is on top of. Lines, letters and pale pictures get a pure
+color, and `dots` if they need some. See `tidy.rs`.
+
+## Opposite colors
+
+`Invert`, and rings of `Edges` that are `inverted`, have the opposite color of what has been drawn below them. Drawing them again gives back exactly
+what was there. So if nothing but these has changed, they are in `flips` of a `Change`, both as they were and as they are, and `flip` draws them
+without anything below. That doesn't work where something is on top of them, for round corners, if something has moved by copying it, or without
+smooth edges, as everything becomes black or white there. Then they are drawn like all others. Of outlines and borders, only the lines themselves count as changed, and not what
+is in the middle, so a large one that moves is hardly any work.
+
 ## Threads
 
 Large parts are drawn by several threads, each with some of the rows. The result is the same for any number of them.

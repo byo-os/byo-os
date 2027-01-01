@@ -64,6 +64,8 @@ pub struct Backdrop {
     pub image: u64,
     pub at: (Vec2, Vec2),
     pub saturate: f32,
+    /// It is inverted after all others.
+    pub is_inverted: bool,
     pub refraction: f32,
     pub bevel: f32,
     pub ripple: f32,
@@ -338,6 +340,10 @@ impl Drawn<'_> {
                 behind = color.max(Vec3::ZERO).extend(behind.w);
             }
             behind = (behind.truncate() * (1.0 + 3.0 * shine).max(0.0)).extend(behind.w);
+            if backdrop.is_inverted {
+                let pixel = crate::color::encode(behind);
+                behind = crate::color::decode(crate::color::inverted(pixel, false));
+            }
             if let Some((look, _)) = self.reflection
                 && look.bubble == 0.0
             {

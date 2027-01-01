@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 147] = [
+pub static SETTINGS: [Setting; 148] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -312,6 +312,7 @@ pub static SETTINGS: [Setting; 147] = [
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stretch glow light stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "window-animation-r", "Window animations", "open close minimize effects zoom fade glass outlines title bar none"),
+    ("looks", "window-drag-r", "Moving windows", "move resize drag outline content live wireframe"),
     ("looks", "window-zoom-r", "Maximize button", "zoom green full screen fullscreen fit content fill size option window double-click title bar"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "Increase contrast", "more high accessibility"),

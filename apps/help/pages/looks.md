@@ -33,6 +33,8 @@ The theme Paper has accent colors instead, each of which changes the color of wi
 
 To change how windows open, close and are minimized, choose another option next to “Window animations” in [Appearance](byo-settings:looks).
 
+To see only an outline while you move or resize a window, choose “Show outline” or “Show frame” next to “Moving windows”. This can also help on a slow computer.
+
 To change what happens when you scroll past the end of something, choose Bounce, Stretch, Glow or None next to “Overscroll”.
 
 If you don’t like a change, choose Undo in the Edit menu of Settings, or press ⌘Z.

@@ -61,7 +61,7 @@ fn check(app: &mut App, what: &str) {
     }
 }
 
-const STEPS: [&str; 12] = [
+const STEPS: [&str; 15] = [
     "+view a class=\"absolute left-0 top-0 w-[600px] h-[500px] bg-white rounded-2xl shadow-lg p-4 flex flex-col\" {
        +view b class=\"w-40 h-20 bg-gradient-to-r from-red-500 to-blue-500 rounded-lg shrink-0\"
        +view list class=\"w-80 h-60 overflow-y-scroll flex flex-col bg-zinc-100 shrink-0\" {
@@ -81,6 +81,9 @@ const STEPS: [&str; 12] = [
     "@view a class=\"absolute left-[30px] top-[20px] w-[600px] h-[500px] bg-white rounded-2xl shadow-lg p-4 flex flex-col\"",
     "@view g hidden",
     "-view o",
+    "+view i class=\"absolute left-[200px] top-[80px] w-60 h-40 backdrop-invert\" +view r class=\"absolute left-[100px] top-[50px] w-80 h-60\" edges=\"inverted, dotted inverted\"",
+    "@view i class=\"absolute left-[230px] top-[90px] w-60 h-40 backdrop-invert\"",
+    "@view r class=\"absolute left-[130px] top-[60px] w-60 h-60\" @view i class=\"absolute left-[230px] top-[90px] w-60 h-40 rounded-lg backdrop-invert\"",
 ];
 
 #[test]
@@ -143,6 +146,38 @@ fn what_is_only_cut_off_at_two_sides_is_there_if_it_is_scaled() {
         // At least what isn't cut off in any case, without its edges
         let least = (78 * scale / 100) * (78 * scale / 100);
         assert!(white >= least, "{side} {scale}: {white} instead of {least}");
+    }
+}
+
+#[test]
+fn what_is_inverted() {
+    let direct = Software {
+        is_direct: true,
+        ..default()
+    };
+    for software in [Software::default(), direct] {
+        let mut app = drawing(software);
+        let at = |app: &mut App, x: u32| {
+            let picture = picture(app);
+            picture.pixels[(20 * picture.size().x + x) as usize]
+        };
+        let scene = "+view a class=\"absolute left-0 top-0 w-40 h-10 bg-[#008080]\" +view c class=\"absolute left-40 top-0 w-40 h-10 bg-[#c0c0c0]\"
+             +view i class=\"absolute left-20 top-0 w-40 h-10 backdrop-invert\" { +view t class=\"w-5 h-10 bg-white\" }";
+        send(&mut app, scene);
+        app.update();
+        let found = [10, 90, 120, 180, 300].map(|x| at(&mut app, x));
+        let right = [
+            0xff00_8080,
+            0xffff_ffff,
+            0xffff_7f7f,
+            0xff3f_3f3f,
+            0xffc0_c0c0,
+        ];
+        assert_eq!(found, right);
+        send(&mut app, "@view i class=\"hidden\"");
+        app.update();
+        let found = [90, 120, 180].map(|x| at(&mut app, x));
+        assert_eq!(found, [0xff00_8080, 0xff00_8080, 0xffc0_c0c0]);
     }
 }
 

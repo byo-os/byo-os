@@ -101,7 +101,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 399] = [
+static KEYS: [Known; 400] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -208,6 +208,8 @@ static KEYS: [Known; 399] = [
         "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."),
     key("appearance", "window-animation", "''", &["", "zoom", "fade", "glass", "outlines", "minimize-outlines", "title", "none"],
         "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."),
+    key("appearance", "window-drag", "''", &["", "live", "outline", "frame"],
+        "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."),
     key("appearance", "window-zoom", "''", &["", "full", "fill", "fit"],
         "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."),
     key("appearance", "titlebar-height", "''", &[],

@@ -135,6 +135,43 @@ impl RoundBox {
         g / (2.0 * scaled).length().max(1e-9)
     }
 
+    /// How many pixels a point is from the edge, going straight up, down or sideways, whichever gets there first. That is less
+    /// than 0 outside.
+    ///
+    /// Without smooth edges, a round line is as thin as it can be if each column has exactly one pixel of it where it is rather
+    /// flat, and each row where it is steep, as with the circles of Bresenham. So these have to be counted in that direction,
+    /// and not towards the middle: then, there would be two next to each other at many steps.
+    pub(crate) fn steps_in(&self, p: Vec2) -> f32 {
+        let to_edge = (p - self.min).min(self.max - p);
+        let straight = to_edge.min_element();
+        let radius = self.corners.of(p - (self.min + self.max) * 0.5);
+        let q = radius - to_edge;
+        if straight < 0.0 || radius.min_element() <= 0.0 || q.min_element() <= 0.0 {
+            return straight;
+        }
+        // The line goes through the middle of its pixels. Corners may be ellipses, which are circles if they are stretched.
+        let line = (radius - 0.5).max(Vec2::splat(1e-3));
+        // Where it is as steep as it is flat, both are equal.
+        let slope = q / (line * line);
+        let is_flat = slope.y >= slope.x;
+        let (along, across, a, b) = match is_flat {
+            true => (q.x, q.y, line.x, line.y),
+            false => (q.y, q.x, line.y, line.x),
+        };
+        let part = along / a;
+        if part > 1.0 {
+            return -1.0;
+        }
+        let depth = |part: f32| b * (1.0 - part * part).sqrt() + 0.5 - across;
+        let own = depth(part);
+        // Where both directions meet, the line can go on right above and right beside this pixel, which would be one too many.
+        let is_between = (q.x - q.y).abs() < 0.01 && depth((along - 1.0) / a) < 1.0;
+        match is_between && own >= 0.0 {
+            true => own - 1.0,
+            false => own,
+        }
+    }
+
     /// How much of a pixel is in it
     #[inline(always)]
     pub fn coverage(&self, p: Vec2) -> f32 {
@@ -660,6 +697,51 @@ impl Shade for Picture {
             false => self.shape.coverage(p),
         };
         multiplied(color * self.tint) * share
+    }
+}
+
+/// A box or a border in which each pixel has either all of its color or nothing
+pub(crate) struct Hard<'a, S>(pub &'a S);
+
+impl Shade for Hard<'_, Fill> {
+    fn at(&self, p: Vec2) -> Vec4 {
+        let is_in = self.0.shape.steps_in(p) >= 0.0;
+        match is_in != self.0.is_inverted {
+            true => multiplied(self.0.color),
+            false => Vec4::ZERO,
+        }
+    }
+
+    fn same_along(&self, y: f32) -> Range<f32> {
+        self.0.same_along(y)
+    }
+
+    fn same_down(&self) -> Range<f32> {
+        self.0.same_down()
+    }
+}
+
+impl Shade for Hard<'_, Border> {
+    fn at(&self, p: Vec2) -> Vec4 {
+        let widths = self.0.widths;
+        let depth = self.0.shape.steps_in(p);
+        let is_line = depth >= 0.0
+            && match widths.min_element() == widths.max_element() {
+                true => depth < widths.x,
+                false => self.0.shape.inset(widths).steps_in(p) < 0.0,
+            };
+        match is_line {
+            true => multiplied(self.0.color(p)),
+            false => Vec4::ZERO,
+        }
+    }
+
+    fn same_along(&self, y: f32) -> Range<f32> {
+        self.0.same_along(y)
+    }
+
+    fn same_down(&self) -> Range<f32> {
+        self.0.same_down()
     }
 }
 

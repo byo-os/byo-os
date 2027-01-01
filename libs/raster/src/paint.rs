@@ -4,14 +4,14 @@ use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::Arc;
 
-use glam::{Affine2, Mat2, Vec2, Vec4, vec2};
+use glam::{Affine2, Mat2, Vec2, Vec3, Vec4, vec2, vec3};
 
 use crate::behind::{Behind, behind, blur_parts};
-use crate::color::Light;
+use crate::color::{Light, inverted};
 use crate::item::{Clip, Item, Look};
 use crate::pixmap::Pixmap;
 use crate::region::{IRect, Region};
-use crate::shape::{Glyphs, Mask, Picture, Shade, nearest};
+use crate::shape::{Glyphs, Hard, Mask, Picture, Shade, nearest};
 use crate::stamp::{self, Row, Stamp};
 
 /// Pictures that groups and glass use, by their number
@@ -96,6 +96,32 @@ pub fn paint(
     damage
 }
 
+/// Draw these, which are [`Change::flips`](crate::Change::flips), again where they were drawn before, or for the first time.
+/// Returns where that is.
+pub fn flip(flips: &[Item], target: &mut Pixmap) -> Region {
+    let all = target.rect();
+    let mut drawn = Region::default();
+    for item in flips {
+        let at = item.place.translation;
+        for part in item.drawn().cut(&all).rects() {
+            drawn.add(*part);
+            for y in part.y0..part.y1 {
+                let row = &mut target.row_mut(y as u32)[part.x0 as usize..part.x1 as usize];
+                let Look::Edges(edges) = &item.look else {
+                    row.iter_mut().for_each(|p| *p = inverted(*p, false));
+                    continue;
+                };
+                for (pixel, x) in row.iter_mut().zip(part.x0..) {
+                    if edges.inverts(vec2(x as f32 + 0.5, y as f32 + 0.5) - at) {
+                        *pixel = inverted(*pixel, false);
+                    }
+                }
+            }
+        }
+    }
+    drawn
+}
+
 /// What is behind glass is always made from all that it uses, so all of that has to be drawn if any is.
 fn grow(behind: &[(usize, Behind)], damage: &mut Region, all: &IRect) {
     let mut is_done = false;
@@ -133,6 +159,10 @@ fn exposed(items: &[Item], behind: &[(usize, Behind)], damage: &Region) -> (Vec<
             continue;
         }
         *seen = open.cut(&bounds);
+        let hollow = item.hollow();
+        if !seen.is_empty() && !hollow.is_empty() {
+            seen.remove(&hollow);
+        }
         if seen.is_empty() {
             continue;
         }
@@ -178,7 +208,8 @@ fn draw(
         return;
     }
     let stamps = items.iter().zip(seen);
-    let stamps = stamps.map(|(item, seen)| (!seen.is_empty()).then(|| stamp::stamp(item))?);
+    let stamps = stamps
+        .map(|(item, seen)| (options.is_smooth && !seen.is_empty()).then(|| stamp::stamp(item))?);
     let stamps: Vec<Option<Arc<Stamp>>> = stamps.collect();
     let width = target.size().x as usize;
     let threads = (pixels / LEAST_FOR_THREAD).clamp(1, options.threads.max(1) as i64) as i32;
@@ -256,12 +287,57 @@ fn draw_item(
         light: Light::get(),
         stamp,
     };
+    if let Some(size) = item.dots {
+        let (start, end) = item.area();
+        // Along a line, so that they are as even around a corner as anywhere else
+        let along = |p: Vec2| {
+            let away = (p - start).min(end - p);
+            let way = if away.y < away.x { away.x } else { away.y };
+            (way / size).floor() as i32 % 2 == 0
+        };
+        let checks = |p: Vec2| {
+            let cell = ((p - start) / size).floor().as_ivec2();
+            (cell.x + cell.y) % 2 == 0
+        };
+        let only = |is_dot: bool, color: Vec4| if is_dot { color } else { Vec4::ZERO };
+        match &item.look {
+            Look::Fill(l) => to.each(|p| only(checks(p), Hard(l).at(p)), true),
+            Look::Border(l) => to.each(|p| only(along(p), Hard(l).at(p)), true),
+            Look::Picture(l) => {
+                // On the same pixels as the dots of `Paper`, or both together would be stripes
+                let place = item.place;
+                let is_dot = |p: Vec2| {
+                    let p = place.transform_point2(p).floor().as_ivec2();
+                    (p.x + p.y) % 2 != 0
+                };
+                // A gray would be a pattern, too, and only what is in both would be left.
+                let pure = |c: Vec4| {
+                    let light = c.truncate().dot(vec3(0.2126, 0.7152, 0.0722));
+                    Vec3::splat(if light < 0.5 * c.w { 0.0 } else { c.w }).extend(c.w)
+                };
+                to.each(|p| only(is_dot(p), pure(l.at(p))), true);
+            }
+            _ => {}
+        }
+        return;
+    }
     match &item.look {
-        Look::Fill(l) => to.shade(l),
-        Look::Border(l) => to.shade(l),
+        Look::Fill(l) if is_smooth => to.shade(l),
+        Look::Border(l) if is_smooth => to.shade(l),
+        Look::Fill(l) => to.shade(&Hard(l)),
+        Look::Border(l) => to.shade(&Hard(l)),
         Look::Shadow(l) => to.shade(l),
         Look::Gradient(l) => to.shade(l),
-        Look::Edges(l) => to.shade(l),
+        Look::Edges(l) => {
+            to.shade(l);
+            if l.inverted != 0 {
+                to.invert(|p| f32::from(u8::from(l.inverts(p))));
+            }
+        }
+        Look::Invert(shape) => to.invert(|p| match is_smooth {
+            true => shape.coverage(p),
+            false => f32::from(u8::from(shape.steps_in(p) >= 0.0)),
+        }),
         Look::Relief(l) => to.shade(&**l),
         Look::Splash(l) => to.shade(l),
         Look::Picture(l) => to.picture(l),
@@ -284,12 +360,13 @@ fn draw_item(
 /// How much of each pixel of a row isn't cut off: all between two places, and something else around that
 struct Cut<'a> {
     clip: &'a Clip,
+    is_smooth: bool,
     y: f32,
     whole: Range<i32>,
 }
 
 impl<'a> Cut<'a> {
-    fn new(clip: &'a Clip, part: &IRect, y: i32) -> Self {
+    fn new(clip: &'a Clip, part: &IRect, y: i32, is_smooth: bool) -> Self {
         let mut whole = part.x0..part.x1;
         let middle = y as f32 + 0.5;
         for shape in &clip.shapes {
@@ -324,6 +401,7 @@ impl<'a> Cut<'a> {
         }
         Self {
             clip,
+            is_smooth,
             y: middle,
             whole,
         }
@@ -339,7 +417,13 @@ impl<'a> Cut<'a> {
         shapes.fold(1.0, |share, shape| {
             let scale = shape.to_local.matrix2.x_axis.length().max(1e-4);
             let distance = shape.shape.distance(shape.to_local.transform_point2(p)) / scale;
-            share * (0.5 - distance).clamp(0.0, 1.0)
+            let inside = (0.5 - distance).clamp(0.0, 1.0);
+            share
+                * if self.is_smooth {
+                    inside
+                } else {
+                    inside.round()
+                }
         })
     }
 }
@@ -370,6 +454,10 @@ impl To<'_, '_> {
         }
         match &self.item.look {
             Look::Fill(l) => Some(l.color.w),
+            // A thin line around a corner would have gaps if it was a pattern there.
+            // Soft edges, also those in the picture
+            Look::Picture(l) if !l.is_opaque => Some(l.tint.w),
+            Look::Border(l) if l.colors.iter().all(|c| c.w == l.colors[0].w) => Some(l.colors[0].w),
             _ => None,
         }
     }
@@ -433,7 +521,7 @@ impl To<'_, '_> {
             light.fill(middle, between);
             return;
         }
-        let cut = Cut::new(&self.item.clip, &self.part, y);
+        let cut = Cut::new(&self.item.clip, &self.part, y, self.is_smooth);
         let whole = cut.whole.start.max(same.start)..cut.whole.end.min(same.end);
         let row = self.canvas.row(y, x0..x1);
         let mut x = x0;
@@ -466,7 +554,7 @@ impl To<'_, '_> {
         let (light, full) = (self.light, self.full());
         let IRect { x0, x1, y0, y1 } = self.part;
         for y in y0..y1 {
-            let cut = Cut::new(&self.item.clip, &self.part, y);
+            let cut = Cut::new(&self.item.clip, &self.part, y, self.is_smooth);
             let row = self.canvas.row(y, x0..x1);
             for (pixel, x) in row.iter_mut().zip(x0..) {
                 let p = back.transform_point2(vec2(x as f32 + 0.5, y as f32 + 0.5));
@@ -484,6 +572,33 @@ impl To<'_, '_> {
                 if share > 0.0 {
                     *pixel = light.over(*pixel, color * share);
                 }
+            }
+        }
+    }
+
+    /// Give pixels the opposite color of what is there, or a part of it.
+    fn invert(&mut self, share: impl Fn(Vec2) -> f32) {
+        let back = self.item.place.inverse();
+        let (min, max) = self.item.area();
+        let IRect { x0, x1, y0, y1 } = self.part;
+        for y in y0..y1 {
+            let cut = Cut::new(&self.item.clip, &self.part, y, self.is_smooth);
+            let row = self.canvas.row(y, x0..x1);
+            for (pixel, x) in row.iter_mut().zip(x0..) {
+                let p = back.transform_point2(vec2(x as f32 + 0.5, y as f32 + 0.5));
+                let is_in = p.cmpge(min).all() && p.cmple(max).all();
+                let share = if is_in { share(p) * cut.at(x) } else { 0.0 };
+                if share <= 0.0 {
+                    continue;
+                }
+                let new = inverted(*pixel, !self.is_smooth);
+                *pixel = match share >= 0.999 {
+                    true => new,
+                    false => {
+                        let (old, new) = (self.light.decode(*pixel), self.light.decode(new));
+                        self.light.encode(old.lerp(new, share))
+                    }
+                };
             }
         }
     }
@@ -514,7 +629,8 @@ impl To<'_, '_> {
         let is_exact = self.item.is_plain()
             && look.pace().abs_diff_eq(Vec2::ONE, 1e-4)
             && (first - first.floor() - 0.5).abs().max_element() < 0.01;
-        let is_as_it_is = look.tint == Vec4::ONE
+        let is_as_it_is = (self.is_smooth || look.is_opaque)
+            && look.tint == Vec4::ONE
             && look.shape.corners.is_zero()
             && self.item.clip.shapes.is_empty();
         if !is_exact || !is_as_it_is {
@@ -589,7 +705,7 @@ impl To<'_, '_> {
             let solid = light.encode(color);
             let is_solid = color.w >= 0.999;
             for y in part.y0..part.y1 {
-                let cut = Cut::new(&self.item.clip, &part, y);
+                let cut = Cut::new(&self.item.clip, &part, y, self.is_smooth);
                 let is_whole = cut.whole == (part.x0..part.x1);
                 let row = self.canvas.row(y, part.x0..part.x1);
                 let start = ((y - at.y) * size.x + part.x0 - at.x) as usize;

@@ -17,13 +17,14 @@ mod region;
 mod shape;
 mod soften;
 mod stamp;
+mod tidy;
 
 pub use change::{Change, changes};
 pub use color::{decode, encode, from_srgb, over, to_srgb};
 pub use effect::{Edges, MOST_LINES, Relief, Splash};
 pub use group::{Backdrop, DropShadow, Glass, Group, Mirroring, Opaque};
 pub use item::{Capture, Clip, ClipShape, Item, Look};
-pub use paint::{Options, Surfaces, paint};
+pub use paint::{Options, Surfaces, flip, paint};
 pub use paper::{Paper, Screen};
 pub use pixmap::Pixmap;
 pub use region::{IRect, Region};

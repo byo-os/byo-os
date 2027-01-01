@@ -308,6 +308,9 @@ impl Theme {
                 false => (Color::BLACK, Color::WHITE),
             };
             match name {
+                // One dot in eight, so that text on it is still easy to read
+                "hover" if self.is_light => return Some(Color::srgb_u8(0xf0, 0xf0, 0xf0)),
+                "hover" => return Some(Color::srgb_u8(0x63, 0x63, 0x63)),
                 "surface"
                 | "raised"
                 | "field"
@@ -317,8 +320,16 @@ impl Theme {
                 | "titlebar-inactive"
                 | "titlebar-inactive-end"
                 | "control" => return Some(paper),
-                "fg" | "fg-muted" | "on-field" | "on-tooltip" | "on-titlebar" | "line"
-                | "line-strong" | "control-line" => return Some(ink),
+                "fg"
+                | "fg-muted"
+                | "fg-faint"
+                | "on-field"
+                | "on-tooltip"
+                | "on-titlebar"
+                | "on-titlebar-inactive"
+                | "line"
+                | "line-strong"
+                | "control-line" => return Some(ink),
                 _ => {}
             }
         }
@@ -355,6 +366,9 @@ impl Theme {
                 let alpha = if self.is_light { 0.3 } else { 0.5 };
                 self.accent().with_alpha(alpha)
             }
+            // A row in a sidebar. Controls are as white as paper if there are no grays, but have an outline.
+            "row-selected" if self.is_bare => self.color("hover")?,
+            "row-selected" => self.color("control")?,
             // One sees through it, so what is on it keeps its color.
             "highlight" => match (self.is_multicolor(), self.has_contrast) {
                 (true, true) => self.color("control-hover")?,
@@ -527,13 +541,14 @@ impl Theme {
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 30] = [
+const OTHERS: [&str; 31] = [
     "accent",
     "accent-hover",
     "accent-pressed",
     "accent-light",
     "on-accent",
     "selected",
+    "row-selected",
     "highlight",
     "danger",
     "danger-hover",

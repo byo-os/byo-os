@@ -13,8 +13,8 @@ use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::window::RequestRedraw;
 use byo_raster::{
-    Capture, IRect, Item, Look, Options, Paper, Pixmap, Region, Surfaces, blur, changes, paint,
-    reduce,
+    Capture, IRect, Item, Look, Options, Paper, Pixmap, Region, Surfaces, blur, changes, flip,
+    paint, reduce,
 };
 
 use super::Software;
@@ -354,7 +354,15 @@ impl Painter {
         news: &mut News,
     ) {
         let image = camera.image.map(|image| self.pictures.id(image));
-        let items = self.finish(camera, placed, news);
+        let mut items = self.finish(camera, placed, news);
+        let mut clear = camera.clear;
+        if let Some((paper, _)) = &self.paper {
+            let color = byo_raster::decode(clear);
+            paper.tidy(&mut items, color);
+            if color.w >= 1.0 {
+                clear = byo_raster::encode(paper.solid(color));
+            }
+        }
         let canvas = self.canvases.entry(camera.entity).or_default();
         let size = camera.target.size;
         let image = image.map(|id| (id, camera.reduction));
@@ -364,7 +372,7 @@ impl Painter {
             _ => canvas.pixels.take(),
         };
         let all = IRect::new(0, 0, size.x as i32, size.y as i32);
-        let is_same = (canvas.size, canvas.clear) == (size, camera.clear);
+        let is_same = (canvas.size, canvas.clear) == (size, clear);
         let is_known = is_same && canvas.image == image;
         let mut is_new = false;
         let old = old.filter(|p| p.size() == size);
@@ -380,21 +388,22 @@ impl Painter {
         if is_new {
             damage.add(all);
         } else {
-            let change = changes(&canvas.items, &items, all);
+            let change = changes(&canvas.items, &items, all, self.options.is_smooth);
             if let Some((region, by)) = &change.shift {
                 pixels.shift(region, *by);
                 moved = region.clone();
             }
+            moved.add_all(&flip(&change.flips, &mut pixels));
             damage = change.damage;
         }
         let options = Options {
-            clear: camera.clear,
+            clear,
             ..self.options
         };
         let started = Instant::now();
         let mut drawn = paint(&items, &damage, &mut pixels, &mut self.surfaces, &options);
         trace!(
-            "{}: {} pixels of {size} moved, {} new and {} drawn in {:?}, {} items",
+            "{}: {} pixels of {size} moved or inverted, {} new and {} drawn in {:?}, {} items",
             camera.entity,
             moved.area(),
             damage.area(),
@@ -404,7 +413,7 @@ impl Painter {
         );
         drawn.add_all(&moved.cut(&all));
         canvas.covers = covers(&items);
-        (canvas.items, canvas.clear, canvas.size) = (items, camera.clear, size);
+        (canvas.items, canvas.clear, canvas.size) = (items, clear, size);
         (canvas.damage, canvas.image) = (drawn, image);
         let Some((id, reduction)) = image else {
             canvas.pixels = Some(pixels);

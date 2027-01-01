@@ -98,6 +98,8 @@ pub struct Effects {
     /// Standard deviation of the blur of what is behind.
     pub backdrop_blur: f32,
     pub backdrop_saturate: f32,
+    /// It has the opposite colors of what is behind.
+    pub backdrop_invert: bool,
     /// How far the edge bends what is behind, as a lens would.
     pub refraction: f32,
     /// How wide that edge is.
@@ -190,6 +192,7 @@ impl Default for Effects {
             opacity: 1.0,
             backdrop_blur: 0.0,
             backdrop_saturate: 1.0,
+            backdrop_invert: false,
             refraction: 0.0,
             bevel: 16.0,
             mirror: 0.0,
@@ -211,6 +214,11 @@ impl Default for Effects {
 impl Effects {
     /// Whether what is behind has to be known.
     pub fn has_backdrop(&self) -> bool {
+        self.backdrop_invert || self.has_glass()
+    }
+
+    /// The same without that it is only inverted, which doesn't need a picture of it if there is no GPU
+    pub fn has_glass(&self) -> bool {
         self.backdrop_blur > 0.0
             || self.refraction != 0.0
             || self.backdrop_saturate != 1.0
@@ -224,8 +232,8 @@ impl Effects {
         !self.is_matte && self.mirror > 0.0 && (self.relief > 0.0 || self.bubble > 0.0)
     }
 
-    fn needs_group(&self) -> bool {
-        self.has_backdrop() || self.is_one()
+    fn needs_group(&self, has_gpu: bool) -> bool {
+        self.has_glass() || self.backdrop_invert && has_gpu || self.is_one()
     }
 
     /// Whether it has to be drawn on its own even if what is behind doesn't matter.
@@ -413,6 +421,7 @@ impl GroupMaterial {
             image: id(image),
             at: place(p.backdrop),
             saturate: p.saturate,
+            is_inverted: p.invert > 0.0,
             refraction: p.refraction,
             bevel: p.bevel,
             ripple: p.ripple,
@@ -514,6 +523,7 @@ struct GroupParams {
     ripple: f32,
     /// How many pixels of the node a logical one is
     unit: f32,
+    invert: f32,
     is_light: f32,
     emerge: f32,
     clip_corners: f32,
@@ -624,6 +634,7 @@ pub fn update_groups(
     mut materials: ResMut<Assets<GroupMaterial>>,
     software: Option<Res<Software>>,
 ) {
+    let has_gpu = software.is_none();
     let (is_direct, is_plain) = software.map_or((false, false), |s| (s.is_direct, s.is_plain));
     for (entity, effects, transform, nested, (alone, mirrored), has_group) in &nodes {
         let is_apart = nested || alone || mirrored;
@@ -632,7 +643,7 @@ pub fn update_groups(
             true => alone || mirrored,
             false if is_apart || detail::is_small(transform.scale) => true,
             false if is_plain => effects.is_one(),
-            false => effects.needs_group(),
+            false => effects.needs_group(has_gpu),
         };
         if needs_group == has_group {
             continue;
@@ -1334,6 +1345,7 @@ pub fn arrange_groups(
             clip_corners: f32::from(u8::from(effects.clip_corners)),
             emerge_flat: f32::from(u8::from(effects.emerge_flat)),
             has_content: f32::from(u8::from(has_content)),
+            invert: f32::from(u8::from(effects.backdrop_invert)),
             glass: effects.glass.map_or(Vec4::ZERO, |g| {
                 Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)
             }),
@@ -1578,9 +1590,19 @@ mod tests {
     #[test]
     fn corners_are_cut_off_in_a_texture() {
         let mut effects = Effects::default();
-        assert!(!effects.needs_group());
+        assert!(!effects.needs_group(true));
         effects.clip_corners = true;
-        assert!(effects.needs_group() && !effects.has_backdrop());
+        assert!(effects.needs_group(true) && !effects.has_backdrop());
+    }
+
+    #[test]
+    fn only_a_gpu_needs_a_picture_to_invert_it() {
+        let effects = Effects {
+            backdrop_invert: true,
+            ..Effects::default()
+        };
+        assert!(effects.has_backdrop() && !effects.has_glass());
+        assert!(effects.needs_group(true) && !effects.needs_group(false));
     }
 
     #[test]
@@ -1595,7 +1617,7 @@ mod tests {
             glass: Some(pane),
             ..Effects::default()
         };
-        assert!(effects.has_backdrop() && effects.needs_group());
+        assert!(effects.has_backdrop() && effects.needs_group(true));
         assert!(effects.capture(1.0).is_coarse && !Effects::default().capture(1.0).is_coarse);
         let node = Rect::new(100.0, 100.0, 200.0, 200.0);
         let drawn = effects.drawn_rect(node, 2.0);

@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
-use glam::{Affine2, IVec2, Mat2, Vec2};
+use glam::{Affine2, IVec2, Mat2, Vec2, Vec4};
 
 use crate::effect::{Edges, Relief, Splash};
 use crate::group::Group;
-use crate::region::IRect;
+use crate::region::{IRect, Region};
 use crate::shape::{Border, Fill, Glyphs, Gradient, Picture, RoundBox, Shadow};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -18,6 +18,8 @@ pub enum Look {
     Picture(Picture),
     Glyphs(Arc<Glyphs>),
     Edges(Edges),
+    /// The opposite color of what is behind it
+    Invert(RoundBox),
     Relief(Arc<Relief>),
     Splash(Splash),
     Group(Box<Group>),
@@ -84,6 +86,8 @@ pub struct Item {
     pub look: Look,
     /// If its picture has changed since the last time, where. Nothing else says so, as a picture only has a number.
     pub news: Vec<IRect>,
+    /// Only every other pixel of it is there, in cells of this size, which begin at its corner. See [`Paper::tidy`](crate::Paper::tidy).
+    pub dots: Option<f32>,
     bounds: IRect,
 }
 
@@ -93,6 +97,7 @@ impl PartialEq for Item {
             && self.place == other.place
             && self.clip == other.clip
             && self.look == other.look
+            && self.dots == other.dots
     }
 }
 
@@ -109,6 +114,7 @@ impl Item {
             clip,
             look,
             news: Vec::new(),
+            dots: None,
             bounds: IRect::EMPTY,
         };
         let (min, max) = new.area();
@@ -163,6 +169,7 @@ impl Item {
             Look::Picture(l) => (l.to.0.max(l.shape.min), l.to.1.min(l.shape.max)),
             Look::Glyphs(l) => l.area(),
             Look::Edges(l) => of(&l.shape),
+            Look::Invert(shape) => of(shape),
             Look::Relief(l) => of(&l.shape),
             Look::Splash(l) => of(&l.shape),
             Look::Group(l) => (Vec2::ZERO, l.size),
@@ -182,8 +189,39 @@ impl Item {
             clip: Clip::all(),
             look: Look::Capture(capture),
             news: Vec::new(),
+            dots: None,
             bounds: part,
         }
+    }
+
+    /// The part in the middle in which it doesn't draw anything, if it only goes around that
+    pub(crate) fn hollow(&self) -> IRect {
+        let inner = match &self.look {
+            Look::Border(l) => l.shape.inset(l.widths),
+            Look::Edges(l) => match l.reach() {
+                Some(reach) => l.shape.inset(Vec4::splat(reach)),
+                None => return IRect::EMPTY,
+            },
+            _ => return IRect::EMPTY,
+        };
+        if !self.is_plain() {
+            return IRect::EMPTY;
+        }
+        let at = self.place.translation;
+        // Pixels at the edge may have a bit of it.
+        let parts = inner.inside();
+        let parts = parts.map(|(min, max)| IRect::inside(min + at + 1.0, max + at - 1.0));
+        parts.max_by_key(IRect::area).unwrap_or(IRect::EMPTY)
+    }
+
+    /// The pixels that it may draw, without those in the middle that it doesn't
+    pub(crate) fn drawn(&self) -> Region {
+        let mut all = Region::from(self.bounds);
+        let hollow = self.hollow();
+        if !hollow.is_empty() {
+            all.remove(&hollow);
+        }
+        all
     }
 
     /// Pixels in which one can't see anything that is behind it
@@ -199,7 +237,7 @@ impl Item {
             _ => return Vec::new(),
         };
         let inside = self.clip.inside();
-        if inside.is_empty() || !self.is_plain() {
+        if inside.is_empty() || !self.is_plain() || self.dots.is_some() {
             return Vec::new();
         }
         let at = self.place.translation;
@@ -218,17 +256,29 @@ impl Item {
         self.clip.inside().intersect(&self.bounds)
     }
 
+    /// Whether drawing it again removes it, as it does nothing but exchange colors for their opposite, without soft edges
+    pub(crate) fn is_undone_twice(&self) -> bool {
+        let only_inverts = match &self.look {
+            Look::Invert(shape) => shape.corners.is_zero(),
+            Look::Edges(l) => l.only_inverts(),
+            _ => false,
+        };
+        only_inverts && self.is_plain() && self.clip.shapes.is_empty() && self.dots.is_none()
+    }
+
     /// How far it has moved, if that is a number of whole pixels and nothing else about it is new
     pub(crate) fn moved(&self, old: &Self) -> Option<IVec2> {
-        // What is seen through glass stays where it is, and so does light on it.
-        let sees = matches!(&self.look, Look::Capture(_))
+        // What is seen through glass stays where it is, and so does light on it, and dots that are at pixels of the screen.
+        let sees = self.dots.is_some()
+            || matches!(&self.look, Look::Capture(_))
             || matches!(&self.look, Look::Group(g) if g.backdrop.is_some());
         let by = self.place.translation - old.place.translation;
         let whole = by.round();
         let is_same = !sees
             && (by - whole).abs().max_element() < 1e-3
             && self.place.matrix2 == old.place.matrix2
-            && self.look == old.look;
+            && self.look == old.look
+            && self.dots == old.dots;
         is_same.then(|| whole.as_ivec2())
     }
 }

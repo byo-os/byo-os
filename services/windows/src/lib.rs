@@ -22,6 +22,7 @@ mod manager;
 mod menubar;
 mod morph;
 mod origin;
+mod outlines;
 mod overview;
 mod panels;
 mod phone;
@@ -144,6 +145,10 @@ struct Drag {
     courses: [Course; 2],
     /// It has got to another screen.
     has_crossed: bool,
+    /// It filled nothing when that began.
+    was_floating: bool,
+    /// What is there while the window itself doesn't move yet
+    outline: Option<outlines::Outline>,
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
@@ -231,6 +236,7 @@ struct Daemon {
     quits: u64,
     zooms: zoom::Zooms,
     flights: flights::Flights,
+    outlines: outlines::Outlines,
     /// What brings the title bar of a window in the full screen
     full_edges: fullbar::FullEdges,
     /// How many screens show their number, and until when
@@ -358,6 +364,7 @@ impl Daemon {
         self.draw_panels()?;
         self.draw_samples()?;
         self.draw_scrims()?;
+        self.end_outlines()?;
         self.write_natives()?;
         self.tell()
     }
@@ -395,6 +402,7 @@ impl Daemon {
             quits: 0,
             zooms: Default::default(),
             flights: Default::default(),
+            outlines: Default::default(),
             full_edges: Default::default(),
             identified: None,
             proxies: proxy::Proxies::default(),

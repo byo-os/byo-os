@@ -103,6 +103,29 @@ impl Light {
     }
 }
 
+/// The opposite of a color, which one can always tell from it. With `is_hard`, that is black or white. Otherwise, the
+/// opposite of that is exactly the first one again, so drawing it a second time removes it.
+pub(crate) fn inverted(pixel: u32, is_hard: bool) -> u32 {
+    let [b, g, r, alpha] = pixel.to_le_bytes();
+    if alpha < 255 {
+        // As much of it as there is, which is nothing if there is nothing
+        let of = |v: u8| alpha.saturating_sub(v);
+        return u32::from_le_bytes([of(b), of(g), of(r), alpha]);
+    }
+    if is_hard {
+        let light = 2 * u32::from(r) + 5 * u32::from(g) + u32::from(b);
+        return if light < 8 * 128 {
+            u32::MAX
+        } else {
+            0xff00_0000
+        };
+    }
+    // The opposite of a gray in the middle would be nearly the same, so 40 to 7f and 80 to bf are exchanged. See also
+    // `opposite` in `group.wesl`.
+    let is_middle = [r, g, b].iter().all(|v| (0x40..0xc0).contains(v));
+    pixel ^ if is_middle { 0x00c0_c0c0 } else { 0x00ff_ffff }
+}
+
 /// A pixel as light
 pub fn decode(pixel: u32) -> Vec4 {
     Light::get().decode(pixel)
@@ -128,6 +151,21 @@ mod tests {
             let pixel = 0xff00_0000 | v << 16 | v << 8 | v;
             assert_eq!(encode(decode(pixel)), pixel);
         }
+    }
+
+    #[test]
+    fn opposites_are_easy_to_tell_apart() {
+        for v in 0..=255_u32 {
+            let pixel = 0xff00_0000 | v << 16 | v << 8 | v;
+            let other = inverted(pixel, false) & 0xff;
+            assert!(other.abs_diff(v) >= 64, "{v}: {other}");
+            assert_eq!(inverted(inverted(pixel, false), false), pixel);
+        }
+        assert_eq!(inverted(0xff00_8080, false), 0xffff_7f7f);
+        assert_eq!(inverted(0xffc0_c0c0, true), 0xff00_0000);
+        assert_eq!(inverted(0xff00_0000, true), 0xffff_ffff);
+        // There is nothing to invert where nothing is.
+        assert_eq!([inverted(0, true), inverted(0, false)], [0, 0]);
     }
 
     #[test]

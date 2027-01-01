@@ -1058,6 +1058,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         props.backdrop_saturate = arbitrary_or(rest, |v| Some(v.parse::<f32>().ok()? / 100.0));
         return;
     }
+    if let "backdrop-invert" | "backdrop-invert-0" = class {
+        props.backdrop_invert = Some(class == "backdrop-invert");
+        return;
+    }
     if let Some(rest) = class.strip_prefix("backdrop-blur") {
         let named = |v: &str| {
             Some(match v {
@@ -2685,6 +2689,10 @@ mod tests {
         let p = props_from("backdrop-blur-md backdrop-saturate-150 refraction-[30px] bevel-[24]");
         assert_eq!(p.backdrop_blur, Some(12.0));
         assert_eq!(p.backdrop_saturate, Some(1.5));
+        assert_eq!(p.backdrop_invert, None);
+        let inverted = |class| props_from(class).backdrop_invert;
+        assert_eq!(inverted("backdrop-invert"), Some(true));
+        assert_eq!(inverted("backdrop-invert backdrop-invert-0"), Some(false));
         assert_eq!(p.refraction, Some(30.0));
         assert_eq!(p.bevel, Some(24.0));
         assert_eq!(props_from("backdrop-blur").backdrop_blur, Some(8.0));

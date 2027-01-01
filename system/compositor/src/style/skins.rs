@@ -699,7 +699,7 @@ const WIDGETS: &[(&str, &str)] = &[
     // All of the pane of a `navigation-view` that this is in
     ("sidebar", ""),
     ("side-item", "rounded-lg"),
-    ("side-item-selected", "bg-control"),
+    ("side-item-selected", "bg-row-selected"),
     // The same if the platform draws the row itself: only what colors the things in it have
     ("side-item-selected-inside", ""),
     ("tab-page", ""),

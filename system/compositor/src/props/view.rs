@@ -56,6 +56,8 @@ pub struct ViewProps {
     // What is seen through it (logical px, except for the factor `saturate`)
     pub backdrop_blur: Option<f32>,
     pub backdrop_saturate: Option<f32>,
+    // Whether that gets its opposite colors
+    pub backdrop_invert: Option<bool>,
     pub refraction: Option<f32>,
     pub bevel: Option<f32>,
     // How far it is raised, in logical px

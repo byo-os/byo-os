@@ -103,7 +103,7 @@ pub type Made = (
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-pub static MADE: [Made; 6] = [
+pub static MADE: [Made; 7] = [
     (
         "scroll-bars",
         "Scroll bars",
@@ -143,6 +143,15 @@ pub static MADE: [Made; 6] = [
         ],
     ),
     (
+        "window-drag",
+        "Moving windows",
+        &[
+            ("live", "Show content"),
+            ("outline", "Show outline"),
+            ("frame", "Show frame"),
+        ],
+    ),
+    (
         "window-zoom",
         "Maximize button",
         &[
@@ -169,7 +178,7 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         if devices::on_phone()
             && matches!(
                 *name,
-                "titlebars" | "toolbar-look" | "window-animation" | "window-zoom"
+                "titlebars" | "toolbar-look" | "window-animation" | "window-drag" | "window-zoom"
             )
         {
             continue;

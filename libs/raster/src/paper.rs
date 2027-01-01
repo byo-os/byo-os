@@ -10,6 +10,7 @@ use glam::Vec3;
 use crate::color::{from_srgb, to_srgb};
 use crate::pixmap::Pixmap;
 use crate::region::IRect;
+use crate::tidy::{even, known};
 
 /// Which colors a screen has
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -26,7 +27,7 @@ pub enum Screen {
 }
 
 /// What these look like on paper, which is less bright than on a screen, so that what is between them is mixed right
-const INKS: [(u32, [f32; 3]); 6] = [
+pub(crate) const INKS: [(u32, [f32; 3]); 6] = [
     (0xff00_0000, [0.0, 0.0, 0.0]),
     (0xffff_ffff, [1.0, 1.0, 1.0]),
     (0xffff_0000, [0.75, 0.05, 0.03]),
@@ -38,11 +39,11 @@ const INKS: [(u32, [f32; 3]); 6] = [
 /// Makes pictures with the colors of a screen
 #[derive(Debug)]
 pub struct Paper {
-    screen: Screen,
+    pub(crate) screen: Screen,
     /// For each value, the step below it, and how much of the next one there is, up to 255
     steps: Vec<(u8, u8)>,
     /// The step of each, as a number of sRGB
-    values: Vec<u8>,
+    pub(crate) values: Vec<u8>,
 }
 
 /// An order of 16 × 16 pixels in which they get the brighter color, spread as evenly as can be
@@ -90,9 +91,18 @@ impl Paper {
             };
             (next as u8 - 1, (part * 255.0) as u8)
         });
+        let mut steps: Vec<(u8, u8)> = steps.collect();
+        // Those of `tidy.rs` are exactly that, without a few dots more or less.
+        for (low, pair) in values.windows(2).enumerate() {
+            let (from, to) = (light(pair[0]), light(pair[1]));
+            for part in even(values.len()).iter().filter(|p| (1..16).contains(*p)) {
+                let value = to_srgb(from + (to - from) * f32::from(*part) / 16.0);
+                steps[(value * 255.0).round() as usize] = (low as u8, part * 16);
+            }
+        }
         Self {
             screen,
-            steps: steps.collect(),
+            steps,
             values,
         }
     }
@@ -139,7 +149,7 @@ impl Paper {
                     }
                     Screen::Color(_) => {
                         // The pattern of each is somewhere else, so that grays aren't made of black and white.
-                        let parts = [(b, order), (g, order ^ 0x55), (r, order)];
+                        let parts = [(b, order), (g, (order ^ 0x55).min(254)), (r, order)];
                         let [b, g, r] = parts.map(|(v, order)| self.step(v, order));
                         u32::from_le_bytes([b, g, r, 0xff])
                     }
@@ -165,7 +175,7 @@ impl Paper {
     }
 }
 
-fn gray(r: u8, g: u8, b: u8) -> u8 {
+pub(crate) fn gray(r: u8, g: u8, b: u8) -> u8 {
     if r == g && g == b {
         return r;
     }
@@ -175,19 +185,35 @@ fn gray(r: u8, g: u8, b: u8) -> u8 {
 }
 
 /// What a color becomes
-#[derive(Default)]
-struct Mixed {
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Mixed {
     gray: u8,
     /// Up to three inks, and where the second and third begin
-    inks: [u32; 3],
+    pub inks: [u32; 3],
     ends: (u8, u8),
 }
+
+impl Mixed {
+    /// So much of 255 is the first one.
+    pub fn of(ink: u32, part: u8, other: u32) -> Self {
+        Self {
+            gray: 0,
+            inks: [ink, other, other],
+            ends: (part, part),
+        }
+    }
+}
+
+/// Less than this between the channels is a gray, which would have red or green dots otherwise.
+pub(crate) const LEAST_COLOR: u8 = 24;
 
 /// The up to three inks that together come closest to a color, looking for one after the other
 fn inks(color: [u8; 3]) -> Mixed {
     const PARTS: i32 = 16;
-    /// Less than this between the channels is a gray, which would have red or green dots otherwise.
-    const LEAST_COLOR: u8 = 24;
+    let [r, g, b] = color;
+    if let Some(mixed) = known(u32::from_le_bytes([b, g, r, 0xff])) {
+        return mixed;
+    }
     let (least, most) = (color.iter().min(), color.iter().max());
     let is_gray = most.zip(least).is_some_and(|(a, b)| a - b < LEAST_COLOR);
     let inks = if is_gray { 2 } else { INKS.len() };

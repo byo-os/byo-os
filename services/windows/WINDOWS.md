@@ -222,6 +222,7 @@ them, everything is as described above:
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-animation=zoom`, `fade`, `glass`, `outlines`, `minimize-outlines`, `title` or `none` | How windows come and go, see [As themes want it](#as-themes-want-it). It is `zoom` if nothing says anything |
+| `window-drag=live`, `outline` or `frame` | What follows the pointer while someone [moves or resizes](#moving-and-resizing) a window |
 | `window-zoom=full`, `fill` or `fit` | What the [button for the size](#the-button-for-the-size) does, and two clicks on the title. It is `full` if nothing says anything |
 | `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 32 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
@@ -371,6 +372,11 @@ that draw their own title bar: send them when it is pressed.
   proportions. Both count from the next movement of the pointer on.
 - A window that fills the screen or a part of it gets its old size below the pointer if it is dragged away.
 - A window that waits for a sheet or another dialog can still be moved and resized. Its sheets go along.
+- With `window-drag=outline` or `frame` in the `appearance` object, as many desktops of the nineties did it, only an outline follows the
+  pointer, as thin as can be or as wide as the frame of windows. The window gets there when the button is released, and the app only hears of
+  the last size. So nothing else has to be drawn on the way, which helps on slow computers, mostly with
+  [`--software=direct`](../../system/compositor/SOFTWARE.md). A window that filled the screen gets its old size below the pointer as
+  always, and follows it until the button is released. Windows follow the pointer if nothing says anything (`live`). See `outlines.rs`.
 
 ## Samples
 
@@ -695,7 +701,7 @@ self.ask("launch", "apps:byo-lexicon", &wish);
 | `title` | A title bar flies from the window to its button in the taskbar, and back, and to where a window is maximized. Windows open and close at once |
 | `none` | Nothing moves |
 
-With the last four, windows themselves never move by themselves. The outlines and title bars are views in front of all windows (`flights.rs`), which nothing
+With the last four, windows themselves never move by themselves. Outlines have the [opposite color](../../system/compositor/THEMES.md) of what is behind them. They and title bars are views in front of all windows (`flights.rs`), which nothing
 depends on: whatever happens meanwhile, a window is where it would be without them. A second flight of the same window ends the first one. With
 `reduced-motion`, `glass` is `fade`, and those with something that flies are `none`. Views can't be tilted, as only layers are in 3D, so `glass` only makes windows a bit
 less high than wide on the way.

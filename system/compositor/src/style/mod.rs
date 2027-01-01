@@ -130,6 +130,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         emerge,
         emerge_flat,
         clip_corners,
+        backdrop_invert,
         translate_x,
         translate_y,
         rotate,
@@ -623,6 +624,7 @@ fn style_node(
     let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
     style.effects.drop_shadow = drop_shadow;
     style.effects.clip_corners = r.clip_corners == Some(true);
+    style.effects.backdrop_invert = r.backdrop_invert == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
     style.effects.glass = pane(r);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);

@@ -9,10 +9,13 @@ use crate::item::{Item, Look};
 use crate::region::{IRect, Region};
 
 /// What has to be done to a picture so that it is right again
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default)]
 pub struct Change {
     /// First, fill these pixels with those that are this far away: `to` has what was at `to - by`.
     pub shift: Option<(Region, IVec2)>,
+    /// Then invert what these do, with [`flip`](crate::flip), which also removes those that were there before. Nothing below
+    /// them has to be drawn again for that.
+    pub flips: Vec<Item>,
     /// Then draw these.
     pub damage: Region,
 }
@@ -23,8 +26,8 @@ const MOST_PARTS: usize = 12;
 /// It isn't worth it to copy less than this.
 const LEAST_COPIED: i64 = 2048;
 
-/// Find out what differs in a picture with these pixels.
-pub fn changes(old: &[Item], new: &[Item], all: IRect) -> Change {
+/// Find out what differs in a picture with these pixels. `is_smooth` is as in [`Options`](crate::Options).
+pub fn changes(old: &[Item], new: &[Item], all: IRect, is_smooth: bool) -> Change {
     let places: HashMap<(u64, u32), usize> = old
         .iter()
         .enumerate()
@@ -36,8 +39,10 @@ pub fn changes(old: &[Item], new: &[Item], all: IRect) -> Change {
     let mut pairs: Vec<Option<(usize, IVec2)>> = Vec::with_capacity(new.len());
     let mut votes: HashMap<IVec2, i64> = HashMap::new();
     let mut last = 0;
+    // Those that only have to be drawn again: in the old or the new ones, and where there
+    let mut flips: Vec<(&[Item], usize)> = Vec::new();
     let mut add = |rect: IRect| damage.add(rect.intersect(&all));
-    for item in new {
+    for (i, item) in new.iter().enumerate() {
         let before = places.get(&item.key).copied();
         let moved = before.filter(|at| *at >= last).and_then(|at| {
             let by = item.moved(&old[at])?;
@@ -48,11 +53,16 @@ pub fn changes(old: &[Item], new: &[Item], all: IRect) -> Change {
             is_gone[at] = false;
             last = last.max(at);
         }
-        if !is_same {
+        // Without smooth edges, all becomes black or white, and then nobody knows what it was.
+        let can_flip = |item: &Item| is_smooth && item.is_undone_twice();
+        if !is_same && can_flip(item) && before.is_none_or(|at| can_flip(&old[at])) {
+            flips.extend(before.map(|at| (old, at)));
+            flips.push((new, i));
+        } else if !is_same {
             if let Some(at) = before {
-                add(old[at].bounds());
+                old[at].drawn().rects().iter().for_each(|r| add(*r));
             }
-            add(item.bounds());
+            item.drawn().rects().iter().for_each(|r| add(*r));
             if let Some((_, by)) = moved
                 && by != IVec2::ZERO
             {
@@ -68,9 +78,31 @@ pub fn changes(old: &[Item], new: &[Item], all: IRect) -> Change {
             false => moved,
         });
     }
-    for (item, _) in old.iter().zip(&is_gone).filter(|(_, gone)| **gone) {
-        add(item.bounds());
+    for (i, item) in old.iter().enumerate().filter(|(i, _)| is_gone[*i]) {
+        match is_smooth && item.is_undone_twice() {
+            true => flips.push((old, i)),
+            false => item.drawn().rects().iter().for_each(|r| add(*r)),
+        }
     }
+    let has_moved = !votes.is_empty();
+    for (items, i) in &flips {
+        for part in items[*i].drawn().rects() {
+            if has_moved {
+                add(*part);
+                continue;
+            }
+            // It was drawn before these, and they can't be taken away for that.
+            for above in &items[i + 1..] {
+                if !(is_smooth && above.is_undone_twice()) && above.bounds().touches(part) {
+                    add(above.bounds().intersect(part));
+                }
+            }
+        }
+    }
+    let flips = match has_moved {
+        true => Vec::new(),
+        false => flips.iter().map(|(items, i)| items[*i].clone()).collect(),
+    };
     let by = votes
         .into_iter()
         .max_by_key(|(by, area)| (*area, by.x, by.y));
@@ -86,7 +118,11 @@ pub fn changes(old: &[Item], new: &[Item], all: IRect) -> Change {
         damage.remove_all(to);
     }
     damage.simplify(MOST_PARTS);
-    Change { shift, damage }
+    Change {
+        shift,
+        flips,
+        damage,
+    }
 }
 
 /// The pixels that are what the old picture has `by` away from them, which can be found out without looking at it: going

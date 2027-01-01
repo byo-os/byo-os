@@ -31,6 +31,12 @@ for pictures of groups, but is not always faster than `plain`, which can move a 
 - a `drop-shadow` is the shadow of the box
 - only views that others show with `$view(id)` still have a picture of their own
 
+Without a GPU, outlines can also have [the opposite color](THEMES.md#edges) of what is behind them, in all of these. Themes in the manner of the
+nineties use that when windows are [moved](../../services/windows/WINDOWS.md#moving-and-resizing) and minimized. Lines and
+[areas](LAYERS.md#opposite-colors) like that are removed by drawing them again, so what is behind them isn't drawn on the way. Moving an outline
+takes about a quarter less time than a window, most of which is for everything else that happens in a frame.
+`byo-settings write appearance window-drag outline` has it with every theme.
+
 ## What is different from a GPU
 
 - Layers at the top level are flat: they can be moved, turned and scaled, but there is no perspective, and no light, bloom or glass that bends
@@ -50,6 +56,17 @@ what is there does.
 Nothing moves or fades, contrast is high, and there is a new picture at most every 120 ms, with all that has happened until then. The
 `screen` objects have `paper`, so `byo-settings` makes everything light, unless someone has chosen dark. With only black and white or a few
 inks, lines and text are black, as gray ones would be dots.
+
+Only some patterns of dots look even. So everything with only one color gets the closest color that has such a pattern, or that is there
+without any, and what is different from what it is on stays so. With four grays or less, or inks, also:
+
+- Lines are too thin for a pattern. They have one of the colors that there are. One that is hardly different from what it is on is made of
+  dots, which are counted along the line, so they are as even in round corners.
+- Edges aren't smooth, as what is between two colors would only be rough. Round lines have one pixel in each column where they are rather flat, and
+  in each row where they are steep, like the circles of Bresenham, so there are never two next to each other.
+- Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
+
+Gradients and pictures have all patterns, as one would see where they go from one to another otherwise.
 
 The compositor shows this in a window, or full screen. It doesn't talk to panels itself: there are many kinds, and how and when they
 refresh is up to their driver. A program for one starts the compositor with `--headless --eink`, makes a `virtual-screen`, and gets each

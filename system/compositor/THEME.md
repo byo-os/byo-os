@@ -35,6 +35,7 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `on-accent` | text on that. White or black, whichever can be read |
 | `highlight` | behind the item of a menu that the pointer is on. It has the accent color, or none if that is `multicolor`. One sees through it, so text on it stays `text-fg` |
 | `selected`, `selected-inactive` | behind what is selected, with and without the focus |
+| `row-selected` | behind the selected row of a sidebar: as `control`, but darker on screens with black and white only, where that is white. Themes give the skin `side-item-selected` something else instead |
 | `danger`, `danger-hover`, `danger-pressed`, `on-danger` | what can't be undone |
 | `success`, `warning` | |
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of [hard edges](THEMES.md#edges) |

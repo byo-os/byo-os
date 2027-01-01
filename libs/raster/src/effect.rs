@@ -318,6 +318,8 @@ pub struct Edges {
     pub border: Vec4,
     /// The color of the top and left of each, that of the bottom and right, and whether it is dotted. Light, not multiplied
     pub rings: Vec<(Vec4, Vec4, bool)>,
+    /// A bit for each ring that has the opposite color of what is behind it, whatever its own one is
+    pub inverted: u32,
     /// sRGB, and where they are
     pub lines: Vec<(Vec4, f32)>,
     /// Two colors, in sRGB, as checks of this size
@@ -398,10 +400,14 @@ impl Edges {
         crate::shape::multiplied(color) * share
     }
 
-    fn look(&self, start: Vec2, end: Vec2, soft: f32) -> Vec4 {
+    /// What is at a point, or of the rings that invert what is behind them, how much of it they are
+    fn look(&self, start: Vec2, end: Vec2, soft: f32, inverts: bool) -> Vec4 {
         let border = self.border.round();
         let (near, far) = (border.xy(), vec2(border.z, border.w));
-        let below = self.pattern(start - near, end - far, border, soft);
+        let below = match inverts {
+            true => Vec4::ZERO,
+            false => self.pattern(start - near, end - far, border, soft),
+        };
         let depth_of_all = self.rings.len() as f32 * self.width;
         let wide = 2.5 * self.width;
         let has_frame = border.max_element() > wide;
@@ -426,33 +432,59 @@ impl Edges {
         let mut sum = Vec4::ZERO;
         let nearest = ((depth - reach).max(0.0) / self.width) as usize;
         for (i, (bright, dark, is_dotted)) in self.rings.iter().enumerate().skip(nearest).take(2) {
-            if *is_dotted && is_gap {
+            if *is_dotted && is_gap || (self.inverted >> i & 1 == 1) != inverts {
                 continue;
             }
             let inside = (depth - i as f32 * self.width) / soft + 0.5;
             let share = inside.clamp(0.0, 1.0) - (inside - self.width / soft).clamp(0.0, 1.0);
             let multiplied = crate::shape::multiplied;
-            sum += multiplied(*dark).lerp(multiplied(*bright), lit) * share;
+            sum += match inverts {
+                true => Vec4::splat(share),
+                false => multiplied(*dark).lerp(multiplied(*bright), lit) * share,
+            };
         }
         sum + below * (1.0 - sum.w)
     }
 }
 
-impl Shade for Edges {
-    fn at(&self, p: Vec2) -> Vec4 {
+impl Edges {
+    /// Whether a point has the opposite color of what is behind it
+    pub(crate) fn inverts(&self, p: Vec2) -> bool {
+        self.seen(p, true).w >= 0.5
+    }
+
+    /// Whether there is nothing in it but rings that invert what is behind them
+    pub(crate) fn only_inverts(&self) -> bool {
+        let all = (1_u64 << self.rings.len().min(32)) - 1;
+        self.is_plain && self.reach().is_some() && u64::from(self.inverted) & all == all
+    }
+
+    /// How far it goes in from each side, if there is nothing in the middle
+    pub(crate) fn reach(&self) -> Option<f32> {
+        let is_empty = self.lines.len() < 2 && self.checks.is_none();
+        is_empty.then(|| self.border.max_element().round() + self.rings.len() as f32 * self.width)
+    }
+
+    fn seen(&self, p: Vec2, inverts: bool) -> Vec4 {
         let (at, size) = (p - self.shape.min, self.shape.size());
         if self.is_plain {
             let start = (at + SLACK).floor().max(Vec2::ZERO) + 0.5;
             let end = (size - at - SLACK).ceil().max(Vec2::ONE) - 0.5;
-            return self.look(start, end, 1.0);
+            return self.look(start, end, 1.0, inverts);
         }
         let mut sum = Vec4::ZERO;
         for i in 0..16 {
             let offset = vec2((i % 4) as f32, (i / 4) as f32) * 0.25 - 0.375;
             let point = (at + offset * self.pace).clamp(Vec2::ZERO, size);
-            sum += self.look(point, size - point, SLACK);
+            sum += self.look(point, size - point, SLACK, inverts);
         }
         sum / 16.0
+    }
+}
+
+impl Shade for Edges {
+    fn at(&self, p: Vec2) -> Vec4 {
+        self.seen(p, false)
     }
 
     fn same_along(&self, y: f32) -> Range<f32> {
@@ -532,6 +564,7 @@ mod tests {
             shape: RoundBox::new(vec2(20.0, 10.0), Corners::default()),
             border: Vec4::ZERO,
             rings: vec![(Vec4::ONE, Vec4::new(0.0, 0.0, 0.0, 1.0), false)],
+            inverted: 0,
             lines: Vec::new(),
             checks: None,
             direction: Vec2::Y,

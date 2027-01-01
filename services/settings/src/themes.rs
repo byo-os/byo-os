@@ -28,7 +28,7 @@ const PREVIEWS: &str = "previews";
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 38] = [
+const STRUCTURE: [(&str, &[&str]); 39] = [
     (APP_ACCENTS, &["multicolor", "off"]),
     // Those that come with us. People can also choose others.
     ("icon-theme", &["Nudge", "NudgeFlat"]),
@@ -80,6 +80,7 @@ const STRUCTURE: [(&str, &[&str]); 38] = [
             "none",
         ],
     ),
+    ("window-drag", &["live", "outline", "frame"]),
     ("window-zoom", &["full", "fill", "fit"]),
     ("scroll-bars", &["overlay", "always"]),
     ("overscroll", &["on", "stretch", "glow", "off"]),
@@ -130,7 +131,7 @@ const FRAMES: [(&str, f64, f64); 16] = [
 
 /// Those of [`STRUCTURE`] that people have in the settings, too. The object of each theme has them, so that the settings
 /// can ask what to do about them when someone chooses another theme.
-const CHOICES: [&str; 21] = [
+const CHOICES: [&str; 22] = [
     APP_ACCENTS,
     "icon-theme",
     "symbol-theme",
@@ -143,6 +144,7 @@ const CHOICES: [&str; 21] = [
     "titlebars",
     "toolbar-look",
     "window-animation",
+    "window-drag",
     "window-zoom",
     "sheet-look",
     "menu-bar",

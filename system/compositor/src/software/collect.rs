@@ -42,16 +42,17 @@ use crate::text::{Dots, DrawnMarks};
 /// The order of what belongs to one node, from the back to the front, as Bevy has it
 mod order {
     pub const SHADOW: u8 = 0;
-    pub const BACKGROUND: u8 = 1;
-    pub const BORDER: u8 = 2;
-    pub const GRADIENT: u8 = 3;
-    pub const BORDER_GRADIENT: u8 = 4;
-    pub const IMAGE: u8 = 5;
-    pub const MATERIAL: u8 = 6;
-    pub const MARKS: u8 = 7;
-    pub const TEXT: u8 = 8;
-    pub const LINES: u8 = 9;
-    pub const CARETS: u8 = 10;
+    pub const INVERT: u8 = 1;
+    pub const BACKGROUND: u8 = 2;
+    pub const BORDER: u8 = 3;
+    pub const GRADIENT: u8 = 4;
+    pub const BORDER_GRADIENT: u8 = 5;
+    pub const IMAGE: u8 = 6;
+    pub const MATERIAL: u8 = 7;
+    pub const MARKS: u8 = 8;
+    pub const TEXT: u8 = 9;
+    pub const LINES: u8 = 10;
+    pub const CARETS: u8 = 11;
 }
 
 type NodeParts = (
@@ -287,7 +288,7 @@ pub fn collect(
             space,
             surface,
             entity,
-            counts: [0; 11],
+            counts: [0; 12],
         };
         items.add(node);
     }
@@ -489,7 +490,7 @@ struct NodeItems<'a, 'w, 's> {
     surface: Color,
     entity: Entity,
     /// How many there are so far at each place in the order
-    counts: [u32; 11],
+    counts: [u32; 12],
 }
 
 impl NodeItems<'_, '_, '_> {
@@ -559,6 +560,9 @@ impl NodeItems<'_, '_, '_> {
 
         let effects = self.parts.effects.get(entity).ok().map(|e| e.0);
         let has_group = self.parts.groups.contains(entity);
+        if effects.is_some_and(|e| e.backdrop_invert) && !has_group && opacity >= 0.5 {
+            self.put((stack.0, order::INVERT), place, &clip, Look::Invert(shape));
+        }
         let effects =
             effects.filter(|_| self.software.is_plain || (self.software.is_direct && !has_group));
         if let Some(effects) = effects.filter(|_| !has_group) {
@@ -962,6 +966,19 @@ impl NodeItems<'_, '_, '_> {
         {
             // One hardly sees what is farther away, and all of it would have to be drawn and blurred for each button.
             mirroring.reach = mirroring.reach.min(MOST_MIRRORED * group.unit);
+        }
+        let effects = self.parts.effects.get(self.entity).ok().map(|e| e.0);
+        let is_inverted = effects.is_some_and(|e| e.backdrop_invert);
+        let only_inverts = effects.is_some_and(|e| !e.has_glass());
+        let backdrop = backdrop.filter(|_| !(is_inverted && only_inverts));
+        if is_inverted && backdrop.is_none() {
+            group.backdrop = None;
+            if group.opacity >= 0.5 {
+                // What is there can be inverted where it is, without a picture of it.
+                let place = Affine2::from_translation(corner) * group.to_node.inverse();
+                let order = (stack, order::INVERT);
+                self.put(order, place, clip, Look::Invert(group.node));
+            }
         }
         let key = (self.entity.to_bits(), 0);
         let place = self.space.place * Affine2::from_translation(corner);

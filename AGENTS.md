@@ -723,7 +723,8 @@ what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 
 `byo-compositor --software` draws everything without a GPU, with `libs/raster`, also by itself if there is none. `--software=plain` has no
 blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
-paper with few colors. A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
+paper with few colors. Reverse video is `backdrop-invert`
+for areas and `edges="inverted"` for lines. A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
 [`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md).
 
 ### Several screens

@@ -74,7 +74,9 @@ pub(crate) fn behind(items: &[Item]) -> Vec<(usize, Behind)> {
             }
         }
         new.shown.simplify(MOST_PARTS);
-        let far = capture.to.iter().map(|(_, blur)| reach(*blur)).max();
+        // `blur_parts` makes whole pixels of a smaller picture, and one more around them.
+        let read = |blur: f32| reach(blur) + 2 * blur_step(blur) as i32;
+        let far = capture.to.iter().map(|(_, blur)| read(*blur)).max();
         for part in new.shown.rects() {
             new.used
                 .add(grown(part, far.unwrap_or(0)).intersect(&bounds));

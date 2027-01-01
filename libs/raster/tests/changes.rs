@@ -39,7 +39,7 @@ fn thing(random: &mut Random, key: u64) -> Thing {
     let mut v = |most| random.below(most) as f32;
     let (at, size) = (vec2(v(180), v(150)), vec2(8.0 + v(150), 8.0 + v(90)));
     let color = Vec4::new(v(255) / 255.0, v(255) / 255.0, v(255) / 255.0, 1.0);
-    let kind = random.below(7);
+    let kind = random.below(11);
     let color = match random.chance(40) {
         true => color.truncate().extend(0.5),
         false => color,
@@ -99,6 +99,35 @@ fn item(thing: &Thing) -> Item {
                 Mix::Oklab,
             )),
         }),
+        9 => Look::Invert(shape),
+        // Only lines that invert, which can be removed by drawing them again
+        10 => Look::Edges(Edges {
+            shape,
+            border: Vec4::ZERO,
+            rings: vec![(color, color, thing.key % 2 == 0); 2],
+            inverted: 0b11,
+            lines: Vec::new(),
+            checks: None,
+            direction: Vec2::Y,
+            width: 1.0,
+            shift: 0.0,
+            is_plain: true,
+            pace: 1.0,
+        }),
+        // Dots, and lines that invert what is behind them
+        6 | 7 => Look::Edges(Edges {
+            shape,
+            border: Vec4::ZERO,
+            rings: vec![(color, color, thing.kind == 6); 2],
+            inverted: 0b10,
+            lines: Vec::new(),
+            checks: None,
+            direction: Vec2::Y,
+            width: 1.0,
+            shift: 0.0,
+            is_plain: true,
+            pace: 1.0,
+        }),
         _ => Look::Glyphs(Arc::new(Glyphs(vec![Glyph {
             mask: Arc::new(Mask::Alpha {
                 width: 5,
@@ -145,6 +174,7 @@ fn with_glass(items: Vec<Item>, step: u32, seed: u64) -> Vec<Item> {
                 image: 5,
                 at: (-at, vec2(190.0, 150.0)),
                 saturate: 1.2,
+                is_inverted: false,
                 refraction: 4.0,
                 bevel: 5.0,
                 ripple: 0.0,
@@ -181,8 +211,8 @@ fn what_changes_is_enough() {
         clear: 0xff20_2020,
         ..Options::default()
     };
-    let mut copied = 0;
-    for seed in 1..120 {
+    let (mut copied, mut flipped) = (0, 0);
+    for seed in 1..240 {
         let random = &mut Random(0x9e37_79b9_7f4a_7c15_u64.wrapping_mul(seed));
         let mut next = 0;
         let mut add = |random: &mut Random| {
@@ -222,11 +252,13 @@ fn what_changes_is_enough() {
                 things.swap(0, last);
             }
             let new = drawn(&things, step + 1);
-            let change = changes(&old, &new, picture.rect());
+            let change = changes(&old, &new, picture.rect(), true);
+            flipped += change.flips.len();
             if let Some((to, by)) = &change.shift {
                 copied += 1;
                 picture.shift(to, *by);
             }
+            flip(&change.flips, &mut picture);
             paint(
                 &new,
                 &change.damage,
@@ -244,7 +276,7 @@ fn what_changes_is_enough() {
             old = new;
         }
     }
-    assert!(copied > 50, "{copied}");
+    assert!(copied > 50 && flipped > 50, "{copied} {flipped}");
 }
 
 #[test]
@@ -307,6 +339,7 @@ fn glass_sees_what_is_behind_it() {
             image: 5,
             at: (vec2(-20.0, -15.0), vec2(140.0, 80.0)),
             saturate: 1.0,
+            is_inverted: false,
             refraction: 0.0,
             bevel: 16.0,
             ripple: 0.0,
