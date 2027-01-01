@@ -175,8 +175,8 @@ jobs:
     if: ${{ inputs.only == 'android' }}
     runs-on: ubuntu-24.04
     env:
-      # Small, and without services of Google. Our apps use nothing of those.
-      IMAGE: system-images;android-36;google_atd;x86_64
+      # Those for tests (`atd`) are smaller, but draw nothing that one could take pictures of.
+      IMAGE: system-images;android-36;google_apis;x86_64
       # Nobody debugs here, and four apps with all that take too much space.
       CARGO_PROFILE_DEV_DEBUG: 0
       # Its tools don't agree where phones are if nobody says so.
@@ -226,9 +226,8 @@ jobs:
           for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
           adb shell svc power stayon true; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
           adb shell dumpsys power | grep -E "mWakefulness=|Display Power"
-          # The emulator takes the picture itself, as that from the phone can be black.
-          picture() { adb emu screenrecord screenshot "$PWD/shots/$1.png" || true; }
-          picture home; adb exec-out screencap -p > shots/home-phone.png
+          picture() { adb exec-out screencap -p > "shots/$1.png"; }
+          picture home
           for apk in target/native/android/*/*.apk; do adb install -r "$apk"; done
           for mode in light dark; do
             adb shell cmd uimode night $([ $mode = dark ] && echo yes || echo no)
