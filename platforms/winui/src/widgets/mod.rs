@@ -3,7 +3,7 @@
 pub mod button;
 mod checks;
 mod choices;
-mod colors;
+pub mod colors;
 mod range;
 mod select;
 mod sizes;
@@ -239,7 +239,7 @@ impl Native {
 }
 
 /// Someone has done something with a widget.
-fn tell(node: NodeId, event: &str, props: Vec<(String, String)>) {
+pub fn tell(node: NodeId, event: &str, props: Vec<(String, String)>) {
     if node == 0 {
         return;
     }
@@ -277,7 +277,7 @@ pub fn missing_icon(node: NodeId, widget: &Widget, env: &Env) -> Option<Input> {
 }
 
 /// Something from the styles of WinUI
-fn resource<T: Interface>(name: &str) -> Result<T> {
+pub fn resource<T: Interface>(name: &str) -> Result<T> {
     let all = Application::Current()?
         .cast::<IApplication>()?
         .Resources()?;
