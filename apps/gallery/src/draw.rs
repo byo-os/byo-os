@@ -27,7 +27,7 @@ pub const MENUS: [(&str, Items); 2] = [
 
 const FRUITS: &str = "apple=Apple\nbanana=Banana\ncherry=Cherry";
 
-pub fn window(page: &mut Page) {
+pub fn window(page: &mut Page, place: Place) {
     let window = [
         val("title", "Control Gallery"),
         val("app-id", APP),
@@ -50,6 +50,7 @@ pub fn window(page: &mut Page) {
                     val("sidebar-title", "Control Gallery"),
                     val("class", "w-full h-full"),
                     val("name", APP),
+                    val("route", place.route()),
                     val("sidebar-width", "190"),
                     flag("collapsible"),
                 ];
@@ -220,7 +221,7 @@ fn toggle(kind: &str, id: &str, label: &str, is_checked: bool, more: &[Prop], pa
 }
 
 fn controls(values: &Values, page: &mut Page) {
-    let in_row = "flex-row items-center gap-4";
+    let in_row = "flex-row flex-wrap items-center gap-4";
     form::card("toggles", "On or off", page, |page| {
         form::row("checks", "Checkboxes", "", page, |page| {
             page.view("check-row", in_row, |page| {

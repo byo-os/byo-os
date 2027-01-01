@@ -101,7 +101,7 @@ impl App {
         };
         app.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
-            draw::window(page);
+            draw::window(page, place);
         });
         app.draw();
         app
