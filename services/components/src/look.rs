@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 
 use byo_kit::component::Package;
 use byo_kit::component::list::{self, Entry};
+use byo_kit::localized::Domain;
+use byo_kit::{tr, trn};
 
 use crate::managers::{self, Programs};
 
@@ -121,24 +123,26 @@ pub fn also_in(entry: &Entry, package: &Package) -> Vec<&'static str> {
 /// Whether something may be removed now: the package that it is in, or nothing for a download. Otherwise, it says why not.
 pub fn may_remove(there: &There, on: &dyn Programs) -> Result<Option<&'static Package>, String> {
     if there.entry.is_kept {
-        return Err("It’s part of your system.".to_owned());
+        return Err(tr!("It’s part of your system.").to_owned());
     }
     let package = match there.by {
-        By::Nobody => return Err("It isn’t installed.".to_owned()),
-        By::Other => return Err("It wasn’t installed by a known package manager.".to_owned()),
+        By::Nobody => return Err(tr!("It isn’t installed.").to_owned()),
+        By::Other => {
+            return Err(tr!("It wasn’t installed by a known package manager.").to_owned());
+        }
         By::Download { .. } => return Ok(None),
         By::Package(package) => package,
     };
     let needed_by = managers::needed_by(package, on)?;
     if !needed_by.is_empty() {
-        return Err(format!(
-            "Other software requires it: {}.",
-            names(&needed_by)
+        return Err(tr!(
+            "Other software requires it: {name}.",
+            name = names(&needed_by)
         ));
     }
     if managers::removal(package, on).is_none() {
         let command = managers::typed(package);
-        return Err(format!("Run this command in a terminal: {command}"));
+        return Err(tr!("Run this command in a terminal: {command}", command));
     }
     Ok(Some(package))
 }
@@ -150,13 +154,15 @@ pub fn names(all: &[impl AsRef<str>]) -> String {
     if shown.len() > MOST + 1 {
         let more = shown.len() - MOST;
         shown.truncate(MOST);
-        shown.push(format!("{more} more"));
+        shown.push(trn!("{count} more", "{count} more", more));
     }
-    match shown.split_last() {
-        Some((last, [])) => last.clone(),
-        Some((last, others)) => format!("{} and {last}", others.join(", ")),
-        None => String::new(),
-    }
+    byo_kit::formats::list(&shown)
+}
+
+/// The same for apps, by their names in English
+pub fn apps(all: &[&'static str]) -> String {
+    let all: Vec<&str> = all.iter().map(|name| Domain("apps").of(name)).collect();
+    names(&all)
 }
 
 /// Remove what was downloaded. Everything in `files` is in our folder, which reading the list has checked.

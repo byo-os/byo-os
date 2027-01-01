@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::objects::Object;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
+use byo_kit::{formats, tr, tr_now};
 
 use crate::gpu::{self, Gpu};
 use crate::groups::local;
@@ -117,7 +118,7 @@ struct Resource<'a> {
 }
 
 fn percent(value: Option<f64>) -> String {
-    value.map_or("–".to_owned(), |v| format!("{v:.0}%"))
+    value.map_or("–".to_owned(), |v| formats::percent(v / 100.0))
 }
 
 fn rate(value: Option<f64>) -> String {
@@ -131,7 +132,7 @@ fn figure(label: &str, value: impl Into<String>) -> Fact {
 fn in_percent<'a>(label: &str, history: &'a History) -> Chart<'a> {
     Chart {
         label: label.to_owned(),
-        top: "100%".to_owned(),
+        top: formats::percent(1.0),
         graph: Graph {
             lines: vec![history],
             top: 100.0,
@@ -158,7 +159,10 @@ fn fitting<'a>(
 }
 
 fn describe_speed(megahertz: u64) -> String {
-    format!("{:.2} GHz", megahertz as f64 / 1000.0)
+    tr!(
+        "{number} GHz",
+        number = formats::fixed(megahertz as f64 / 1000.0, 2)
+    )
 }
 
 /// Names of devices can have anything in them.
@@ -171,7 +175,8 @@ fn id_of(start: &str, name: &str) -> String {
 fn number_if(name: &str, index: usize, count: usize) -> String {
     match count {
         1 => name.to_owned(),
-        _ => format!("{name} {index}"),
+        // Translators: such as “Disk 0”
+        _ => tr!("{name} {number}", name, number = index),
     }
 }
 
@@ -299,14 +304,14 @@ impl Performance {
         let mut all = vec![self.cpu(sample), self.memory(sample)];
         let count = sample.disks.len();
         for (i, disk) in sample.disks.iter().enumerate() {
-            all.extend(self.disk(disk, &number_if("Disk", i, count)));
+            all.extend(self.disk(disk, &number_if(tr!("Disk"), i, count)));
         }
         let networks = sample.networks.iter();
         all.extend(networks.filter_map(|n| self.network(n)));
         if let Some((_, gpus)) = &self.gpus {
             let histories = gpus.iter().zip(&self.gpu_histories);
             for (i, (gpu, histories)) in histories.enumerate() {
-                let name = number_if("GPU", i, gpus.len());
+                let name = number_if(tr!("GPU"), i, gpus.len());
                 all.push(graphics(gpu, histories, format!("gpu-{i}"), name));
             }
         }
@@ -316,16 +321,16 @@ impl Performance {
 
     fn cpu<'a>(&'a self, sample: &Sample) -> Resource<'a> {
         let speed = (sample.speed > 0).then(|| describe_speed(sample.speed));
-        let mut figures = vec![figure("Utilization", percent(Some(sample.cpu)))];
-        figures.extend(speed.clone().map(|s| figure("Speed", s)));
+        let mut figures = vec![figure(tr!("Utilization"), percent(Some(sample.cpu)))];
+        figures.extend(speed.clone().map(|s| figure(tr!("Speed"), s)));
         if let Some((processes, threads)) = sample.counts {
-            figures.push(figure("Processes", processes.to_string()));
-            figures.push(figure("Threads", threads.to_string()));
+            figures.push(figure(tr!("Processes"), processes.to_string()));
+            figures.push(figure(tr!("Threads"), threads.to_string()));
         }
-        figures.push(figure("Uptime", describe_duration(sample.uptime)));
-        let mut chart = in_percent("Utilization (%)", &self.cpu);
+        figures.push(figure(tr!("Uptime"), describe_duration(sample.uptime)));
+        let mut chart = in_percent(tr!("Utilization (%)"), &self.cpu);
         if self.each_core {
-            chart.label = "Utilization per core (%)".to_owned();
+            chart.label = tr!("Utilization per core (%)").to_owned();
             chart.cores = Some(&self.cores);
         }
         let used = percent(Some(sample.cpu));
@@ -356,19 +361,19 @@ impl Performance {
             },
             cores: None,
         };
-        let mut charts = vec![show("In use", &self.memory, total)];
-        let mut figures = vec![figure("In use", describe_size(used))];
+        let mut charts = vec![show(tr!("In use"), &self.memory, total)];
+        let mut figures = vec![figure(tr!("In use"), describe_size(used))];
         figures.extend(sample.facts.iter().cloned());
         let mut facts = Vec::new();
         let (swapped, swap) = (sample.swap.0 as f64, sample.swap.1 as f64);
         if swap > 0.0 {
-            charts.push(show("Swap", &self.swap, swap));
-            facts.push(figure("Swap", describe_part(swapped, swap)));
+            charts.push(show(tr!("Swap"), &self.swap, swap));
+            facts.push(figure(tr!("Swap"), describe_part(swapped, swap)));
         }
         Resource {
             id: "memory".to_owned(),
             color: MEMORY,
-            name: "Memory".to_owned(),
+            name: tr!("Memory").to_owned(),
             model: describe_size(total),
             value: format!("{} ({share})", describe_part(used, total)),
             charts,
@@ -382,7 +387,7 @@ impl Performance {
         let [busy, read, written] = &self.tracks.get(&id)?.histories;
         // It counts the milliseconds of each second.
         let share = busy.last().map(|b| (b / 10.0).min(100.0));
-        let rates = "Read (solid), written (dashed)";
+        let rates = tr!("Read (solid), written (dashed)");
         let mut charts = vec![fitting(
             rates,
             vec![read, written],
@@ -396,18 +401,21 @@ impl Performance {
                     lines: vec![busy],
                     top: 1000.0,
                 },
-                ..in_percent("Active time (%)", busy)
+                ..in_percent(tr!("Active time (%)"), busy)
             };
             charts.insert(0, chart);
-            figures.push(figure("Active time", percent(share)));
+            figures.push(figure(tr!("Active time"), percent(share)));
         }
-        figures.push(figure("Read", rate(read.last())));
-        figures.push(figure("Written", rate(written.last())));
+        figures.push(figure(tr!("Read"), rate(read.last())));
+        figures.push(figure(tr!("Written"), rate(written.last())));
         let facts = [
-            ("Capacity", describe_size(disk.size as f64)),
-            ("Kind", disk.kind.clone()),
-            ("Read since startup", describe_size(disk.read as f64)),
-            ("Written since startup", describe_size(disk.written as f64)),
+            (tr!("Capacity"), describe_size(disk.size as f64)),
+            (tr!("Kind"), disk.kind.clone()),
+            (tr!("Read since startup"), describe_size(disk.read as f64)),
+            (
+                tr!("Written since startup"),
+                describe_size(disk.written as f64),
+            ),
         ];
         let sum = read.last().zip(written.last()).map(|(a, b)| a + b);
         let model = match disk.model.is_empty() {
@@ -435,14 +443,17 @@ impl Performance {
     fn network<'a>(&'a self, network: &Network) -> Option<Resource<'a>> {
         let id = id_of("network", &network.name);
         let [received, sent, _] = &self.tracks.get(&id)?.histories;
-        let label = "Received (solid), sent (dashed)";
+        let label = tr!("Received (solid), sent (dashed)");
         let chart = fitting(label, vec![received, sent], LEAST_RATE, describe_rate);
         let facts = [
-            ("Interface", network.name.clone()),
-            ("Addresses", network.addresses.join("\n")),
-            ("MAC address", network.hardware.clone()),
-            ("Total received", describe_size(network.received as f64)),
-            ("Total sent", describe_size(network.sent as f64)),
+            (tr!("Interface"), network.name.clone()),
+            (tr!("Addresses"), network.addresses.join("\n")),
+            (tr!("MAC address"), network.hardware.clone()),
+            (
+                tr!("Total received"),
+                describe_size(network.received as f64),
+            ),
+            (tr!("Total sent"), describe_size(network.sent as f64)),
         ];
         Some(Resource {
             id,
@@ -452,8 +463,8 @@ impl Performance {
             value: format!("↓ {}  ↑ {}", rate(received.last()), rate(sent.last())),
             charts: vec![chart],
             figures: vec![
-                figure("Received", rate(received.last())),
-                figure("Sent", rate(sent.last())),
+                figure(tr!("Received"), rate(received.last())),
+                figure(tr!("Sent"), rate(sent.last())),
             ],
             facts: filled(facts),
         })
@@ -473,19 +484,19 @@ impl Performance {
         let mut facts = Vec::new();
         let mut model = String::new();
         if let Some(battery) = &power.battery {
-            charts.push(in_percent("Charge (%)", &self.level_history));
+            charts.push(in_percent(tr!("Charge (%)"), &self.level_history));
             let level = percent(Some(battery.level));
-            figures.push(figure("Charge", &*level));
+            figures.push(figure(tr!("Charge"), &*level));
             value.insert(0, level);
             if let Some(charge) = battery.power.filter(|_| battery.is_charging) {
-                figures.push(figure("Charging power", describe_watts(charge)));
+                figures.push(figure(tr!("Charging power"), describe_watts(charge)));
             }
             model = power::describe(battery);
             facts.clone_from(&battery.facts);
         }
         let name = match power.battery {
-            Some(_) => "Battery",
-            None => "Power",
+            Some(_) => tr!("Battery"),
+            None => tr!("Power"),
         };
         (!charts.is_empty()).then(|| Resource {
             id: "power".to_owned(),
@@ -599,12 +610,15 @@ impl Performance {
             page.view(id, class, |page| {
                 let class = "text-xl font-semibold text-fg whitespace-nowrap";
                 page.text("res-name", &resource.name, class);
-                let class = "text-sm text-fg-muted truncate min-w-0 flex-1 text-right";
+                let class = "text-sm text-fg-muted truncate min-w-0 flex-1 text-end";
                 page.text("res-model", &resource.model, class);
                 if has_cores {
                     let value = if self.each_core { "each" } else { "all" };
                     let props = [
-                        val("options", "all=Overall\neach=Each core"),
+                        val(
+                            "options",
+                            format!("all={}\neach={}", tr!("Overall"), tr!("Each core")),
+                        ),
                         val("value", value),
                         val("class", "shrink-0"),
                     ];
@@ -662,15 +676,26 @@ impl Performance {
         let mut all = Vec::new();
         if let Some((watts, source)) = power.and_then(|p| p.used) {
             let mut chart = self.power_chart(source);
-            chart.label = format!("{}: {}", name_of(source), describe_watts(watts));
+            chart.label = tr!(
+                "{name}: {power}",
+                name = name_of(source),
+                power = describe_watts(watts)
+            );
             all.push(self.draw_chart("energy", "h-20", &chart, POWER, pictures));
         }
         let battery = power.and_then(|p| p.battery.as_ref());
-        let battery = battery.map(|b| format!("{:.0}%, {}", b.level, power::describe(b)));
+        let battery = battery.map(|b| {
+            // Translators: {state} is such as “On battery, 2 h 10 min remaining”
+            tr!(
+                "{percent}, {state}",
+                percent = formats::percent(b.level / 100.0),
+                state = power::describe(b)
+            )
+        });
         let awake = power.map(|p| describe_awake(&p.awake, apps));
         let lines = [
-            ("Battery", battery),
-            ("Preventing sleep", awake.filter(|a| !a.is_empty())),
+            (tr!("Battery"), battery),
+            (tr!("Preventing sleep"), awake.filter(|a| !a.is_empty())),
         ];
         for (i, (label, value)) in lines.into_iter().enumerate() {
             let Some(value) = value else {
@@ -685,7 +710,7 @@ impl Performance {
         }));
         if let Some(why) = power.and_then(|p| p.missing) {
             all.push(Part::new("text", "energy-missing", move |id, page| {
-                page.text(id, why, "text-xs text-fg-faint break-words w-full");
+                page.text(id, tr_now!(why), "text-xs text-fg-faint break-words w-full");
             }));
         }
         parts.update("energy-top", all, page);
@@ -700,8 +725,8 @@ fn filled<const N: usize>(facts: [(&str, String); N]) -> Vec<Fact> {
 
 fn name_of(source: Source) -> &'static str {
     match source {
-        Source::Computer => "System power",
-        Source::Processor => "Processor power",
+        Source::Computer => tr!("System power"),
+        Source::Processor => tr!("Processor power"),
     }
 }
 
@@ -714,12 +739,12 @@ fn graphics<'a>(
     let mut charts = Vec::new();
     let mut figures = Vec::new();
     if gpu.load.is_some() {
-        charts.push(in_percent("Utilization (%)", load));
-        figures.push(figure("Utilization", percent(gpu.load)));
+        charts.push(in_percent(tr!("Utilization (%)"), load));
+        figures.push(figure(tr!("Utilization"), percent(gpu.load)));
     }
     if let Some((used, total)) = gpu.memory {
         charts.push(Chart {
-            label: "Memory".to_owned(),
+            label: tr!("Memory").to_owned(),
             top: describe_size(total),
             graph: Graph {
                 lines: vec![memory],
@@ -727,15 +752,17 @@ fn graphics<'a>(
             },
             cores: None,
         });
-        figures.push(figure("Memory", describe_part(used, total)));
+        figures.push(figure(tr!("Memory"), describe_part(used, total)));
     } else if let Some(used) = gpu.shared {
-        let label = "Memory (shared with CPU)";
+        let label = tr!("Memory (shared with CPU)");
         charts.push(fitting(label, vec![memory], 1e8, describe_size));
-        figures.push(figure("Memory", describe_size(used)));
+        figures.push(figure(tr!("Memory"), describe_size(used)));
     }
-    let heat = gpu.heat.map(|h| format!("{h:.0} °C"));
-    figures.extend(heat.clone().map(|h| figure("Temperature", h)));
-    figures.extend(gpu.power.map(|p| figure("Power", describe_watts(p))));
+    let heat = gpu
+        .heat
+        .map(|h| tr!("{number} °C", number = formats::number(h, 0)));
+    figures.extend(heat.clone().map(|h| figure(tr!("Temperature"), h)));
+    figures.extend(gpu.power.map(|p| figure(tr!("Power"), describe_watts(p))));
     let used = gpu.load.map(|load| percent(Some(load)));
     let value: Vec<String> = used.into_iter().chain(heat).collect();
     Resource {
@@ -760,13 +787,13 @@ fn describe_awake(all: &[Awake], apps: &[&Object]) -> String {
             false => format!("{name} ({})", awake.why),
         }
     };
-    all.iter().map(show).collect::<Vec<_>>().join(", ")
+    formats::list(&all.iter().map(show).collect::<Vec<_>>())
 }
 
 fn draw_frame(page: &mut Page) {
     let class = "w-full flex-1 min-h-0 flex flex-col md:flex-row";
     page.view("res", class, |page| {
-        let class = "hidden md:flex flex-col w-60 h-full shrink-0 border-r border-line-faint";
+        let class = "hidden md:flex flex-col w-60 h-full shrink-0 border-e border-line-faint";
         page.view("side-box", class, |page| {
             let props = [
                 val("count", "0"),
@@ -883,9 +910,11 @@ fn draw_fact(id: &str, label: &str, value: &str, page: &mut Page) {
 /// What the page has to say about where the numbers come from
 pub fn energy_note(is_measured: bool) -> &'static str {
     match is_measured {
-        true => "Measured by macOS, only for your own processes.",
+        true => tr!("Measured by macOS, only for your own processes."),
         false => {
-            "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+            tr!(
+                "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+            )
         }
     }
 }

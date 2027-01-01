@@ -175,6 +175,24 @@ pub fn lines<T>(name: &str, all: &[T], f: impl Fn(&T) -> String) -> Prop {
     val(name, all.iter().map(line).collect::<Vec<_>>().join("\n"))
 }
 
+/// What a `select` and so on offers: a name for the program, and what people see. `-` is a line between them.
+pub fn options(all: &[(&str, &str)]) -> String {
+    let line = |(name, label): &(&str, &str)| match *name {
+        "-" => "-".to_owned(),
+        name => format!("{name}={}", label.replace(['\n', '\r'], " ")),
+    };
+    all.iter().map(line).collect::<Vec<_>>().join("\n")
+}
+
+/// The same from a constant, whose labels are marked with [`tr_later!`](crate::tr_later): `options_later(here!(), &SIZES)`
+pub fn options_later(domain: crate::localized::Domain, all: &[(&str, &str)]) -> String {
+    let all: Vec<_> = all
+        .iter()
+        .map(|(name, label)| (*name, domain.of(label)))
+        .collect();
+    options(&all)
+}
+
 /// Text without what can't be shown, and not longer than what makes sense. It can have several lines: names and so on
 /// should go through [`plain::line`] instead.
 pub fn clean(text: &str, limit: usize) -> String {

@@ -13,6 +13,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::{folders, formats, linked, opening};
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::door::{Error, LINK, Peer};
 use crate::names::line;
@@ -20,6 +21,7 @@ use crate::outside::is_metered;
 use crate::send::near::{is_guest, is_near};
 use crate::send::outgoing::{Around, Phase, To, Waits};
 use crate::send::{Answer, Offer, incoming, is_about, outgoing};
+use crate::words::{What, left_out, quoted};
 
 /// The object that takes requests
 pub(crate) const MAIN: &str = "files";
@@ -58,6 +60,8 @@ pub trait Extra {
     fn hear(&mut self, command: &Command, tree: &ObjectTree) -> Option<After>;
     /// Something may have changed, or a second is over.
     fn look(&mut self, tree: &ObjectTree, now: Instant);
+    /// The language is another one, so what is there is said again.
+    fn speak(&mut self);
 }
 
 /// What someone wants to happen with a transfer
@@ -89,10 +93,13 @@ pub trait Work {
 
 /// What a notification has buttons for: their names, and what is on them
 type Actions = &'static [(&'static str, &'static str)];
-const SHOW: Actions = &[("show", "Show in Files")];
-const COPY: Actions = &[("copy", "Copy")];
-const COPY_LINK: Actions = &[("copy", "Copy Link")];
-const OPEN_LINK: Actions = &[("open", "Open Link"), ("copy", "Copy Link")];
+const SHOW: Actions = &[("show", tr_later!("Show in Files"))];
+const COPY: Actions = &[("copy", tr_later!("Copy"))];
+const COPY_LINK: Actions = &[("copy", tr_later!("Copy Link"))];
+const OPEN_LINK: Actions = &[
+    ("open", tr_later!("Open Link")),
+    ("copy", tr_later!("Copy Link")),
+];
 
 /// Which transfer
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -162,7 +169,7 @@ impl State {
 struct Shown {
     state: State,
     /// What is sent, such as `“Plan.pdf”` or `3 items`
-    what: String,
+    what: What,
     /// The name of the other side
     who: String,
     /// More about the state, if there is something to say
@@ -202,6 +209,10 @@ pub struct Service<W: Work> {
     tree: ObjectTree,
     around: Around,
     known: BTreeMap<Id, Known>,
+    /// How those that are sent were last
+    sending: Vec<outgoing::View>,
+    /// The language is another one, so all is said again.
+    is_speaking: bool,
     incoming: HashMap<String, incoming::View>,
     /// By their keys: the questions that are on the screen, and whom they are about
     questions: BTreeMap<String, String>,
@@ -218,12 +229,12 @@ pub struct Service<W: Work> {
 }
 
 /// What is sent, in a few words
-fn what(offer: &Offer) -> String {
+fn what(offer: &Offer) -> What {
     match (&offer.top[..], &offer.url) {
-        ([], Some(_)) => "a link".into(),
-        ([], None) if offer.text.is_some() => "text".into(),
-        ([], None) => "files".into(),
-        ([one], _) => format!("“{}”", line(&one.name, 60)),
+        ([], Some(_)) => What::Link,
+        ([], None) if offer.text.is_some() => What::Text,
+        ([], None) => What::Files,
+        ([one], _) => What::One(line(&one.name, 60)),
         (some, _) => {
             // The list only has the first ones, and `items` also counts what is in folders.
             let is_whole = !some.iter().any(|t| t.folder);
@@ -232,7 +243,7 @@ fn what(offer: &Offer) -> String {
             } else {
                 some.len()
             };
-            formats::count(count.max(some.len()), "item")
+            What::Many(count.max(some.len()) as u64)
         }
     }
 }
@@ -290,6 +301,8 @@ impl<W: Work> Service<W> {
             tree: ObjectTree::new(),
             around: Around::default(),
             known: BTreeMap::new(),
+            sending: Vec::new(),
+            is_speaking: false,
             incoming: HashMap::new(),
             questions: BTreeMap::new(),
             answered: BTreeSet::new(),
@@ -309,6 +322,7 @@ impl<W: Work> Service<W> {
     pub fn hear(&mut self, input: Input, now: Instant) {
         match input {
             Input::Commands(commands) => {
+                let is_new = formats::is_new(&commands);
                 for command in commands {
                     let mut extras = self.extras.iter_mut();
                     match extras.find_map(|e| e.hear(&command, &self.tree)) {
@@ -316,10 +330,25 @@ impl<W: Work> Service<W> {
                         None => self.command(command),
                     }
                 }
+                if is_new {
+                    self.speak(now);
+                }
             }
             Input::Views(sending, receiving) => self.views(sending, receiving, now),
             Input::Look => self.look(now),
             Input::End => {}
+        }
+    }
+
+    fn speak(&mut self, now: Instant) {
+        if self.has_begun {
+            let receiving = self.incoming.values().cloned().collect();
+            self.is_speaking = true;
+            self.views(self.sending.clone(), receiving, now);
+            self.is_speaking = false;
+        }
+        for extra in &mut self.extras {
+            extra.speak();
         }
     }
 
@@ -390,7 +419,7 @@ impl<W: Work> Service<W> {
                     "send" => {
                         let answer = self.send(&props, false).unwrap_or_default();
                         if let Some(why) = get(&answer, "text") {
-                            self.note("failed", "Nothing was sent", why, &[]);
+                            self.note("failed", tr!("Nothing was sent"), why, &[]);
                         }
                         return;
                     }
@@ -506,7 +535,7 @@ impl<W: Work> Service<W> {
             }
         }
         if all.is_empty() {
-            return error("unknown-device", "This device isn’t linked any more.");
+            return error("unknown-device", tr!("This device isn’t linked any more."));
         }
         let some = |name: &str| {
             get(props, name)
@@ -517,16 +546,16 @@ impl<W: Work> Service<W> {
         let paths: Vec<PathBuf> = paths.filter(|p| !p.is_empty()).map(PathBuf::from).collect();
         let (text, url) = (some("text"), some("url"));
         if paths.iter().any(|p| !p.is_absolute()) {
-            return error("files", "These files aren’t on this computer.");
+            return error("files", tr!("These files aren’t on this computer."));
         }
         if paths.len() > MOST_PATHS {
             return error(
                 "files",
-                "These are too many files. Put them in a folder first.",
+                tr!("These are too many files. Put them in a folder first."),
             );
         }
         if paths.is_empty() && text.is_none() && url.is_none() {
-            return error("nothing", "There is nothing to send.");
+            return error("nothing", tr!("There is nothing to send."));
         }
         let offer = Offer {
             text: text.clone(),
@@ -535,7 +564,10 @@ impl<W: Work> Service<W> {
             ..Offer::default()
         };
         if paths.is_empty() && !offer.is_possible() {
-            return error("too-long", "The text is too long. Save it as a file first.");
+            return error(
+                "too-long",
+                tr!("The text is too long. Save it as a file first."),
+            );
         }
         let note = line(&some("note").unwrap_or_default(), 500);
         let about = some("for").filter(|_| is_for);
@@ -543,7 +575,7 @@ impl<W: Work> Service<W> {
             .as_ref()
             .is_some_and(|a| !is_about(a) || paths.is_empty());
         if is_wrong || (is_for && about.is_none()) {
-            return error("for", "It isn’t clear what these files are for.");
+            return error("for", tr!("It isn’t clear what these files are for."));
         }
         let mut names = Vec::new();
         for to in all {
@@ -588,6 +620,7 @@ impl<W: Work> Service<W> {
                 self.digits.remove(&id);
             }
         }
+        self.sending.clone_from(&sending);
         for view in sending {
             let shown = self.outgoing(&view);
             self.show_digits(&view, &shown);
@@ -621,8 +654,11 @@ impl<W: Work> Service<W> {
             To::Device(id) => ("linked-device", id),
             To::Person(id) => ("linked-person", id),
         };
-        let who = self.name_of(kind, id);
-        let who = who.unwrap_or_else(|| "the other device".into());
+        let name = self.name_of(kind, id).unwrap_or_default();
+        let who = match &*name {
+            "" => tr!("Unknown device").to_owned(),
+            name => name.to_owned(),
+        };
         let state = match view.phase {
             Phase::Done => State::Done,
             Phase::Refused => State::Refused,
@@ -635,24 +671,25 @@ impl<W: Work> Service<W> {
         };
         let text = match (state, view.waits) {
             (State::Refused, _) => match Error::of(&view.problem) {
-                e @ (Error::Denied | Error::Unanswered) => e.text(&who),
-                _ => format!("{who} declined."),
+                e @ (Error::Denied | Error::Unanswered) => e.text(&name),
+                _ => tr!("{name} declined.", name = &*who),
             },
             (State::Failed, _) => view.problem.clone(),
-            (State::Done, _) if view.left_out > 0 => {
-                let count = formats::count(view.left_out as usize, "item");
-                format!("{count} couldn’t be read and weren’t sent.")
-            }
+            (State::Done, _) if view.left_out > 0 => left_out(view.left_out),
             (State::Waiting, Some(waits)) => match waits {
-                Waits::Device => format!("Waiting for “{who}”, which is offline"),
-                Waits::Answer => format!("Waiting for {who} to accept"),
-                Waits::There => format!("Paused on “{who}”"),
-                Waits::Room => format!("There isn’t enough space on “{who}”"),
-                Waits::Metered => "Paused on mobile data. Resume to use it anyway.".into(),
+                Waits::Device => {
+                    tr!("Waiting for “{device}”, which is offline", device = &*who)
+                }
+                Waits::Answer => tr!("Waiting for {name} to accept", name = &*who),
+                Waits::There => tr!("Paused on “{device}”", device = &*who),
+                Waits::Room => {
+                    tr!("There isn’t enough space on “{device}”", device = &*who)
+                }
+                Waits::Metered => tr!("Paused on mobile data. Resume to use it anyway.").into(),
             },
             (State::Active, _) => match Error::of(&view.problem) {
                 Error::Failed(_) => String::new(),
-                e => e.text(&who),
+                e => e.text(&name),
             },
             _ => String::new(),
         };
@@ -685,16 +722,16 @@ impl<W: Work> Service<W> {
             Answer::Accepted if view.is_connected => (State::Active, String::new()),
             Answer::Accepted => (
                 State::Waiting,
-                format!("Waiting for “{}”", line(&peer.name, 60)),
+                tr!("Waiting for “{device}”", device = line(&peer.name, 60)),
             ),
             Answer::Paused => (State::Paused, String::new()),
             Answer::Refused => (State::Refused, String::new()),
             Answer::Finished => (State::Done, String::new()),
             Answer::Full => (
                 State::Waiting,
-                "There isn’t enough space on this computer".into(),
+                tr!("There isn’t enough space on this computer").into(),
             ),
-            Answer::Failed => (State::Failed, "The files couldn’t be saved.".into()),
+            Answer::Failed => (State::Failed, tr!("The files couldn’t be saved.").into()),
         };
         Shown {
             state,
@@ -721,7 +758,7 @@ impl<W: Work> Service<W> {
 
     fn show(&mut self, id: Id, shown: Shown, now: Instant) {
         let before = self.known.get(&id).map(|k| k.shown.clone());
-        if before.as_ref() == Some(&shown) {
+        if before.as_ref() == Some(&shown) && !self.is_speaking {
             return;
         }
         let mut props = vec![
@@ -733,7 +770,7 @@ impl<W: Work> Service<W> {
                     "in"
                 },
             ),
-            val("name", &*shown.what),
+            val("name", shown.what.name()),
             val("peer", &*shown.who),
             val("device", &*shown.device),
             val("person", &*shown.person),
@@ -819,15 +856,15 @@ impl<W: Work> Service<W> {
         };
         let what = &shown.what;
         let title = match (is_out, shown.state) {
-            (true, State::Done) => format!("Sent {what}"),
-            (true, _) if has_failed => format!("Couldn’t send {what}"),
-            (true, _) => format!("Sending {what}"),
-            (false, _) if has_failed => format!("Couldn’t receive {what}"),
-            (false, _) => format!("Receiving {what}"),
+            (true, State::Done) => what.sent(),
+            (true, _) if has_failed => what.not_sent(),
+            (true, _) => what.sending(),
+            (false, _) if has_failed => what.not_received(),
+            (false, _) => what.receiving(),
         };
         let status = match (&*shown.text, is_out) {
-            ("", true) => format!("To {}", shown.who),
-            ("", false) => format!("From {}", shown.who),
+            ("", true) => tr!("To {name}", name = &*shown.who),
+            ("", false) => tr!("From {name}", name = &*shown.who),
             (text, _) => text.to_owned(),
         };
         let icon = match is_out {
@@ -863,11 +900,16 @@ impl<W: Work> Service<W> {
         if view.digits.is_empty() || view.waits != Some(Waits::Answer) || is_known {
             return;
         }
-        let alert = Alert::new(&format!("Compare numbers with “{}”", shown.who))
-            .text("If the other device shows another number, don’t accept it there.")
-            .number(&view.digits)
-            .button("close", "OK")
-            .button("cancel", "Cancel Sending");
+        let alert = Alert::new(&tr!(
+            "Compare numbers with “{device}”",
+            device = &*shown.who
+        ))
+        .text(tr!(
+            "If the other device shows another number, don’t accept it there."
+        ))
+        .number(&view.digits)
+        .button("close", "OK")
+        .button("cancel", tr!("Cancel Sending"));
         self.out
             .page(|page| alert.put(&format!("near-{}", view.id), page));
         let digits = Digits {
@@ -976,30 +1018,28 @@ impl<W: Work> Service<W> {
                     .and_then(|p| p.parent())
                     .and_then(|p| p.file_name());
                 let place = place.map_or_else(|| "Downloads".into(), |p| p.to_string_lossy());
-                let what = what(offer);
-                let body = format!("{what} is in “{}”.", line(&place, 60));
-                let body = if offer.top.len() > 1 {
-                    body.replace(" is in ", " are in ")
-                } else {
-                    body
-                };
-                (format!("Files from {who}"), body, SHOW)
+                let body = what(offer).is_in(&line(&place, 60));
+                (tr!("Files from {name}", name = who), body, SHOW)
             }
             (_, Some(url)) => {
                 let actions = if is_safe(url) { OPEN_LINK } else { COPY_LINK };
-                (format!("Link from {who}"), line(url, 200), actions)
+                (tr!("Link from {name}", name = who), line(url, 200), actions)
             }
             (text, None) => {
                 let text = text.as_deref().unwrap_or_default();
-                (format!("Text from {who}"), line(text, 300), COPY)
+                (tr!("Text from {name}", name = who), line(text, 300), COPY)
             }
         };
         if !offer.note.is_empty() {
             body = format!("{}\n{body}", line(&offer.note, 300));
         }
         if view.left_out > 0 {
-            let count = formats::count(view.left_out, "item");
-            body = format!("{body} {count} couldn’t be sent.");
+            let more = trn!(
+                "{count} item couldn’t be sent.",
+                "{count} items couldn’t be sent.",
+                view.left_out
+            );
+            body = format!("{body} {more}");
         }
         self.note(key, &summary, &body, actions);
     }
@@ -1008,7 +1048,7 @@ impl<W: Work> Service<W> {
     fn note(&mut self, name: &str, summary: &str, body: &str, actions: Actions) {
         let id = format!("note-{name}");
         let mut props = vec![
-            val("app", "File Transfer"),
+            val("app", tr!("File Transfer")),
             val("icon", "sf:arrow.down.circle fd:document-save"),
             val("summary", summary),
             val("body", body),
@@ -1023,7 +1063,7 @@ impl<W: Work> Service<W> {
                     em.upsert(
                         "action",
                         &format!("{action}-{name}"),
-                        &[val("label", *label)],
+                        &[val("label", tr_now!(*label))],
                     )?;
                 }
                 Ok(())
@@ -1130,8 +1170,8 @@ impl<W: Work> Service<W> {
 fn sender(peer: &Peer) -> String {
     let name = line(&peer.name, 60);
     match is_guest(peer) {
-        true if name.is_empty() => "Guest".into(),
-        true => format!("Guest ({name})"),
+        true if name.is_empty() => tr!("Guest").into(),
+        true => tr!("Guest ({name})", name),
         false if peer.own || peer.person_name.is_empty() => name,
         false => line(&peer.person_name, 60),
     }
@@ -1144,46 +1184,42 @@ fn question(view: &incoming::View) -> Alert {
         name if !name.is_empty() && !is_guest(peer) => line(name, 60),
         _ => sender(peer),
     };
-    let title = format!("Accept {} from {who}?", what(offer));
+    let title = what(offer).accept(&who);
     let mut lines = Vec::new();
     if !offer.note.is_empty() {
-        lines.push(format!("“{}”", line(&offer.note, 300)));
+        lines.push(quoted(&line(&offer.note, 300)));
     }
     if offer.items > 0 {
         if offer.top.len() > 1 {
-            let names = offer.top.iter().take(5).map(|t| line(&t.name, 40));
-            let mut names = names.collect::<Vec<_>>().join(", ");
-            if offer.top.len() > 5 {
-                names.push('…');
-            }
-            lines.push(names);
+            let names: Vec<String> = offer.top.iter().map(|t| line(&t.name, 40)).collect();
+            lines.push(formats::names(&names, 5));
         }
         let size = formats::bytes(offer.bytes);
         lines.push(match offer.items {
             1 => size,
-            items => format!("{}, {size}", formats::count(items as usize, "item")),
+            items => trn!("{count} item, {size}", "{count} items, {size}", items, size),
         });
     } else if let Some(text) = offer.url.as_ref().or(offer.text.as_ref()) {
         lines.push(line(text, 200));
     }
     if !view.digits.is_empty() {
         lines.push(
-            "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+            tr!("It isn’t one of your contacts. Only accept this if the other device shows the same number.")
                 .to_owned(),
         );
     }
     if !peer.name.is_empty() && !peer.person_name.is_empty() {
-        lines.push(format!("Sent from “{}”.", line(&peer.name, 60)));
+        lines.push(tr!("Sent from “{device}”.", device = line(&peer.name, 60)));
     }
     let alert = Alert::new(&title)
         .text(&lines.join("\n"))
         .number(&view.digits)
-        .button("accept", "Accept")
-        .button("cancel", "Decline")
+        .button("accept", tr!("Accept"))
+        .button("cancel", tr!("Decline"))
         .with("only-people", "true");
     match peer.person.is_empty() || is_guest(peer) {
         true => alert,
-        false => alert.check(&format!("Always accept from {who}")),
+        false => alert.check(&tr!("Always accept from {name}", name = who)),
     }
 }
 

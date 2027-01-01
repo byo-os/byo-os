@@ -8,12 +8,13 @@ use byo_kit::form as rows;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::backend::{Backend, Result};
 use crate::compose::Up;
 use crate::draw::text;
-use crate::form::{Form, WRONG_NAME, list};
-use crate::model::{Heap, Unused, count, shown, unused};
+use crate::form::{Form, WRONG_NAME};
+use crate::model::{Heap, Unused, shown, unused};
 use crate::{APP, App, Page as Which, Sheet};
 
 /// More names than that don't help anyone.
@@ -79,18 +80,28 @@ pub enum Clean {
     Done(String),
 }
 
-const HEAPS: [(Heap, &str, &str, &str); 5] = [
+const HEAPS: [(Heap, &str, &str); 5] = [
     (
         Heap::Containers,
         "containers",
-        "Stopped containers",
-        "container",
+        tr_later!("Stopped containers"),
     ),
-    (Heap::Images, "images", "Unused images", "image"),
-    (Heap::Volumes, "volumes", "Unused volumes", "volume"),
-    (Heap::Networks, "networks", "Unused networks", "network"),
-    (Heap::Cache, "cache", "Build cache", "build cache"),
+    (Heap::Images, "images", tr_later!("Unused images")),
+    (Heap::Volumes, "volumes", tr_later!("Unused volumes")),
+    (Heap::Networks, "networks", tr_later!("Unused networks")),
+    (Heap::Cache, "cache", tr_later!("Build cache")),
 ];
+
+/// What was deleted, for a list
+fn amount(heap: Heap, number: usize) -> String {
+    match heap {
+        Heap::Containers => trn!("{count} container", "{count} containers", number),
+        Heap::Images => trn!("{count} image", "{count} images", number),
+        Heap::Volumes => trn!("{count} volume", "{count} volumes", number),
+        Heap::Networks => trn!("{count} network", "{count} networks", number),
+        Heap::Cache => tr!("the build cache").to_owned(),
+    }
+}
 
 impl Clean {
     pub fn found(&mut self, found: std::result::Result<Found, String>) {
@@ -146,7 +157,7 @@ pub fn delete(backend: &dyn Backend, wanted: &Found) -> String {
     };
     let images = backend.images().unwrap_or_default();
     let (mut done, mut freed, mut problems) = (Vec::new(), 0, Vec::new());
-    for (heap, _, _, word) in HEAPS {
+    for (heap, ..) in HEAPS {
         let mut number = 0;
         for one in wanted.get(&heap).into_iter().flatten() {
             let mut still = now.get(&heap).into_iter().flatten();
@@ -176,17 +187,27 @@ pub fn delete(backend: &dyn Backend, wanted: &Found) -> String {
                 Err(e) => problems.push(format!("“{}”: {e}", one.name)),
             }
         }
-        done.push((number, word));
+        if number > 0 {
+            done.push(amount(heap, number));
+        }
     }
-    let mut words = match list(&done) {
-        done if done.is_empty() => "Nothing was deleted.".to_owned(),
-        done if freed == 0 => format!("Deleted {done}."),
-        done => format!("Deleted {done}, {} in total.", formats::bytes(freed)),
+    let mut words = match formats::list(&done) {
+        done if done.is_empty() => tr!("Nothing was deleted.").to_owned(),
+        // Translators: {items} is a list such as “2 containers and 1 volume”
+        items if freed == 0 => tr!("Deleted {items}.", items),
+        items => tr!(
+            "Deleted {items}, {size} in total.",
+            items,
+            size = formats::bytes(freed)
+        ),
     };
     if let Some(first) = problems.first() {
-        words += &format!(
-            "\n{} couldn’t be deleted. {first}",
-            count(problems.len(), "item")
+        words.push('\n');
+        words += &trn!(
+            "{count} item couldn’t be deleted. {error}",
+            "{count} items couldn’t be deleted. {error}",
+            problems.len(),
+            error = first
         );
     }
     words
@@ -196,8 +217,8 @@ pub fn delete(backend: &dyn Backend, wanted: &Found) -> String {
 
 pub fn open(app: &App, sheet: &Sheet, page: &mut Page) {
     match sheet {
-        Sheet::Run(_) => window("Run Image", page),
-        Sheet::Clean(_) => window("Clean Up", page),
+        Sheet::Run(_) => window(tr!("Run Image"), page),
+        Sheet::Clean(_) => window(tr!("Clean Up"), page),
         Sheet::Pull => pull("").put("ask", page),
         Sheet::NewVolume => volume("").put("ask", page),
         Sheet::NewNetwork => network("").put("ask", page),
@@ -210,79 +231,75 @@ pub fn open(app: &App, sheet: &Sheet, page: &mut Page) {
 /// The same with what is wrong with the text in it
 pub fn complain(sheet: &Sheet, page: &mut Page) {
     match sheet {
-        Sheet::Pull => pull("This isn’t a valid image name.").put("ask", page),
-        Sheet::NewVolume => volume(WRONG_NAME).put("ask", page),
-        Sheet::NewNetwork => network(WRONG_NAME).put("ask", page),
+        Sheet::Pull => pull(tr!("This isn’t a valid image name.")).put("ask", page),
+        Sheet::NewVolume => volume(tr_now!(WRONG_NAME)).put("ask", page),
+        Sheet::NewNetwork => network(tr_now!(WRONG_NAME)).put("ask", page),
         _ => {}
     }
 }
 
 fn pull(problem: &str) -> Alert {
-    Alert::new("Pull an image")
+    Alert::new(tr!("Pull an image"))
         .text(problem)
         .field("", "nginx:latest")
-        .button("yes", "Pull")
+        .button("yes", tr!("Pull"))
         .cancel()
         .parent("w")
 }
 
 fn volume(problem: &str) -> Alert {
-    Alert::new("New volume")
+    Alert::new(tr!("New volume"))
         .text(problem)
-        .field("", "Name")
-        .button("yes", "Create")
+        .field("", tr!("Name"))
+        .button("yes", tr!("Create"))
         .cancel()
         .parent("w")
 }
 
 fn network(problem: &str) -> Alert {
-    Alert::new("New network")
+    Alert::new(tr!("New network"))
         .text(problem)
-        .field("", "Name")
-        .button("yes", "Create")
+        .field("", tr!("Name"))
+        .button("yes", tr!("Create"))
         .cancel()
         .parent("w")
 }
 
 fn quoted<'a>(names: impl Iterator<Item = &'a str>) -> String {
     let names: Vec<_> = names.map(|n| format!("“{}”", cut(&shown(n), 80))).collect();
-    match &names[..] {
-        [] => String::new(),
-        [one] => one.clone(),
-        [start @ .., last] => format!("{} and {last}", start.join(", ")),
-    }
+    formats::list(&names)
 }
 
-const FOREVER: &str = "You can’t undo this action.";
+const FOREVER: &str = tr_later!("You can’t undo this action.");
 
 fn ask_delete(app: &App, which: Which, id: &str) -> Alert {
     let mut name = id.to_owned();
-    let mut text = String::new();
+    let mut text = Vec::new();
     let mut check = None;
     match which {
         Which::Containers => {
             if let Some(container) = app.container(id) {
                 name.clone_from(&container.name);
                 if container.state.is_up() {
-                    text += "The container is running and will be stopped. ";
+                    text.push(tr!("The container is running and will be stopped.").to_owned());
                 }
-                text += "Changes made inside the container will be lost. ";
+                text.push(tr!("Changes made inside the container will be lost.").to_owned());
                 let (anonymous, named) = container.volumes();
                 if !named.is_empty() {
-                    let word = if named.len() == 1 {
-                        "volume"
-                    } else {
-                        "volumes"
-                    };
-                    let names = quoted(named.iter().copied());
-                    text += &format!("The {word} {names} will be kept. ");
+                    text.push(trn!(
+                        "The volume {names} will be kept.",
+                        "The volumes {names} will be kept.",
+                        named.len(),
+                        names = quoted(named.iter().copied())
+                    ));
                 }
                 check = match anonymous.len() {
                     0 => None,
                     _ if !app.can.anonymous => None,
-                    1 => Some("Also delete its unnamed volume and the data in it".to_owned()),
-                    many => Some(format!(
-                        "Also delete its {many} unnamed volumes and the data in them"
+                    number => Some(trn!(
+                        "Also delete its unnamed volume and the data in it",
+                        "Also delete its {count} unnamed volumes and the data in them",
+                        number
                     )),
                 };
             }
@@ -292,11 +309,17 @@ fn ask_delete(app: &App, which: Which, id: &str) -> Alert {
                 name = image.name();
                 if image.names.len() > 1 {
                     let others = quoted(image.names.iter().skip(1).map(String::as_str));
-                    text += &format!("The image will also be deleted as {others}. ");
+                    // Translators: {names} are other names of the same image
+                    text.push(tr!(
+                        "The image will also be deleted as {names}.",
+                        names = others
+                    ));
                 }
             }
         }
-        Which::Volumes => text += "All data in the volume will be deleted. ",
+        Which::Volumes => {
+            text.push(tr!("All data in the volume will be deleted.").to_owned());
+        }
         Which::Networks => {
             if let Some(network) = app.networks.iter().find(|n| n.id == id) {
                 name.clone_from(&network.name);
@@ -304,9 +327,10 @@ fn ask_delete(app: &App, which: Which, id: &str) -> Alert {
         }
         Which::Engine => {}
     }
-    let alert = Alert::new(&format!("Delete “{}”?", cut(&shown(&name), 100)))
-        .text(&(text + FOREVER))
-        .danger("yes", "Delete")
+    text.push(tr_now!(FOREVER).to_owned());
+    let alert = Alert::new(&tr!("Delete “{name}”?", name = cut(&shown(&name), 100)))
+        .text(&text.join(" "))
+        .danger("yes", tr!("Delete"))
         .cancel()
         .parent("w");
     match check {
@@ -320,22 +344,26 @@ fn ask_down(app: &App, project: &str) -> Alert {
     let networks = app.networks.iter().filter(|n| n.project == project);
     let networks: Vec<_> = networks.map(|n| &*n.name).collect();
     let containers = quoted(containers.iter().map(|c| &*c.name));
-    let mut text = format!("This stops and deletes the containers {containers}");
-    if !networks.is_empty() {
-        let word = if networks.len() == 1 {
-            "network"
-        } else {
-            "networks"
-        };
-        text += &format!(", and the {word} {}", quoted(networks.into_iter()));
-    }
-    text += ". Changes made inside the containers will be lost. Volumes will be kept. ";
-    Alert::new(&format!(
-        "Delete the containers of “{}”?",
-        cut(&shown(project), 100)
+    let what = match networks.len() {
+        0 => tr!(
+            "This stops and deletes the containers {containers}.",
+            containers
+        ),
+        number => trn!(
+            "This stops and deletes the containers {containers}, and the network {networks}.",
+            "This stops and deletes the containers {containers}, and the networks {networks}.",
+            number,
+            containers,
+            networks = quoted(networks.into_iter())
+        ),
+    };
+    let lost = tr!("Changes made inside the containers will be lost. Volumes will be kept.");
+    Alert::new(&tr!(
+        "Delete the containers of “{project}”?",
+        project = cut(&shown(project), 100)
     ))
-    .text(&(text + FOREVER))
-    .danger("yes", "Delete")
+    .text(&[&*what, lost, tr_now!(FOREVER)].join(" "))
+    .danger("yes", tr!("Delete"))
     .cancel()
     .parent("w")
 }
@@ -344,12 +372,15 @@ fn ask_down(app: &App, project: &str) -> Alert {
 fn ask_up(up: &Up) -> Alert {
     let files: Vec<_> = up.files.iter().map(|f| cut(&shown(f), 300)).collect();
     let text = format!(
-        "Compose creates and starts everything in these files, which can give containers access to your computer:\n{}",
+        "{}\n{}",
+        tr!(
+            "Compose creates and starts everything in these files, which can give containers access to your computer:"
+        ),
         files.join("\n")
     );
-    Alert::new(&format!("Start “{}”?", cut(&shown(&up.name()), 100)))
+    Alert::new(&tr!("Start “{name}”?", name = cut(&shown(&up.name()), 100)))
         .text(&text)
-        .button("yes", "Start")
+        .button("yes", tr!("Start"))
         .cancel()
         .parent("w")
 }
@@ -389,21 +420,21 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
         let outside = "w-full flex-1 min-h-0";
         page.scroll_fit("run-form", outside, "flex-col", |page| {
             rows::card("run-what", "", page, |page| {
-                rows::row("run-image", "Image", "", page, |page| {
+                rows::row("run-image", tr!("Image"), "", page, |page| {
                     one("image", &form.image, "nginx:latest", page);
                 });
-                rows::row("run-name", "Name", "", page, |page| {
-                    one("name", &form.name, "Chosen by the engine", page);
+                rows::row("run-name", tr!("Name"), "", page, |page| {
+                    one("name", &form.name, tr!("Chosen by the engine"), page);
                 });
-                rows::row("run-command", "Command", "", page, |page| {
-                    one("command", &form.command, "The one of the image", page);
+                rows::row("run-command", tr!("Command"), "", page, |page| {
+                    one("command", &form.command, tr!("The one of the image"), page);
                 });
             });
             rows::card("run-more", "", page, |page| {
-                rows::row("run-ports", "Ports", "", page, |page| {
+                rows::row("run-ports", tr!("Ports"), "", page, |page| {
                     one("ports", &form.ports, "8080:80", page);
                 });
-                let label = "Allow connections from other devices";
+                let label = tr!("Allow connections from other devices");
                 rows::plain_row("run-public-line", page, |page| {
                     let props = [
                         val("label", label),
@@ -411,21 +442,44 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                     ];
                     page.put("checkbox", "run-public", &props);
                 });
-                rows::row("run-volumes", "Volumes", "One per line", page, |page| {
-                    several("volumes", &form.volumes, "data:/data", page);
-                });
-                let label = "Environment";
-                rows::row("run-variables", label, "One per line", page, |page| {
+                rows::row(
+                    "run-volumes",
+                    tr!("Volumes"),
+                    tr!("One per line"),
+                    page,
+                    |page| {
+                        several("volumes", &form.volumes, "data:/data", page);
+                    },
+                );
+                let label = tr!("Environment");
+                rows::row("run-variables", label, tr!("One per line"), page, |page| {
                     several("variables", &form.variables, "NAME=value", page);
                 });
                 if !can_restart {
                     return;
                 }
-                rows::row("run-restart", "Restart automatically", "", page, |page| {
-                    let options =
-                        "no=Never\non-failure=On failure\nunless-stopped=Unless stopped\nalways=Always";
-                    rows::select_as_wide("run-restart", options, &form.restart, "w-72", page);
-                });
+                rows::row(
+                    "run-restart",
+                    tr!("Restart automatically"),
+                    "",
+                    page,
+                    |page| {
+                        let options = [
+                            ("no", tr!("Never")),
+                            ("on-failure", tr!("On failure")),
+                            ("unless-stopped", tr!("Unless stopped")),
+                            ("always", tr!("Always")),
+                        ];
+                        let options = options.map(|(name, label)| format!("{name}={label}"));
+                        rows::select_as_wide(
+                            "run-restart",
+                            &options.join("\n"),
+                            &form.restart,
+                            "w-72",
+                            page,
+                        );
+                    },
+                );
             });
         });
     })];
@@ -439,25 +493,25 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
     }
     let can = !run.is_busy && !form.image.trim().is_empty();
     let actions = Actions::new()
-        .cancel("sheet-cancel", "Cancel")
-        .confirm("sheet-run", "Run")
+        .cancel("sheet-cancel", tr!("Cancel"))
+        .confirm("sheet-run", tr!("Run"))
         .disabled_if(!can);
-    let dialog = Dialog::new("sheet-dialog", "Run Image", actions).fills();
+    let dialog = Dialog::new("sheet-dialog", tr!("Run Image"), actions).fills();
     vec![dialog.part(all)]
 }
 
 pub fn clean(clean: &Clean) -> Vec<Part> {
     let mut all = Vec::new();
     let note = |note: &str| text("sheet-note", note, NOTE);
-    let done = || Actions::new().confirm("sheet-cancel", "Done");
+    let done = || Actions::new().confirm("sheet-cancel", tr!("Done"));
     let actions = match clean {
         Clean::Looks(_) => {
-            all.push(note("Looking for unused items…"));
-            Actions::new().cancel("sheet-cancel", "Cancel")
+            all.push(note(tr!("Looking for unused items…")));
+            Actions::new().cancel("sheet-cancel", tr!("Cancel"))
         }
         Clean::Works => {
-            all.push(note("Deleting…"));
-            Actions::new().cancel("sheet-cancel", "Close")
+            all.push(note(tr!("Deleting…")));
+            Actions::new().cancel("sheet-cancel", tr!("Close"))
         }
         Clean::Done(words) => {
             let lines = words.lines().enumerate();
@@ -468,28 +522,28 @@ pub fn clean(clean: &Clean) -> Vec<Part> {
             done()
         }
         Clean::Found(found, _) if found.is_empty() => {
-            all.push(note("There are no unused items."));
+            all.push(note(tr!("There are no unused items.")));
             done()
         }
         Clean::Found(found, wanted) => {
-            all.push(note(FOREVER));
+            all.push(note(tr_now!(FOREVER)));
             all.push(Part::new("form-group", "heaps-card", |id, page| {
                 rows::card(id, "", page, |page| {
-                    for (heap, name, label, _) in HEAPS {
+                    for (heap, name, label) in HEAPS {
                         if let Some(all) = found.get(&heap) {
-                            heap_row(name, label, all, wanted.contains(&heap), page);
+                            heap_row(name, tr_now!(label), all, wanted.contains(&heap), page);
                         }
                     }
                 });
             }));
             let is_any = !clean.wanted().is_empty();
             Actions::new()
-                .danger("sheet-clean", "Delete")
+                .danger("sheet-clean", tr!("Delete"))
                 .disabled_if(!is_any)
-                .cancel("sheet-cancel", "Cancel")
+                .cancel("sheet-cancel", tr!("Cancel"))
         }
     };
-    vec![Dialog::new("sheet-dialog", "Clean Up", actions).part(all)]
+    vec![Dialog::new("sheet-dialog", tr!("Clean Up"), actions).part(all)]
 }
 
 fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut Page) {
@@ -514,12 +568,12 @@ fn heap_row(name: &str, label: &str, all: &[Unused], is_wanted: bool, page: &mut
                     .size
                     .map_or(String::new(), |s| format!(", {}", formats::bytes(s)));
                 let line = cut(&shown(&one.name), 200) + &end;
-                let class = "pl-6 text-xs text-fg-muted break-words w-full";
+                let class = "ps-6 text-xs text-fg-muted break-words w-full";
                 page.text(&format!("{id}-{i}"), &line, class);
             }
             if all.len() > MOST {
-                let more = format!("and {} more", all.len() - MOST);
-                page.text(&format!("{id}-more"), &more, "pl-6 text-xs text-fg-muted");
+                let more = trn!("and {count} more", "and {count} more", all.len() - MOST);
+                page.text(&format!("{id}-more"), &more, "ps-6 text-xs text-fg-muted");
             }
         });
     });

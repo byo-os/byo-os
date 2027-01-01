@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::{tr, trn};
 
 use crate::folder::Folders;
 use crate::page::Page;
@@ -93,9 +94,9 @@ impl Dialog {
             ..Default::default()
         };
         let (title, accept) = match mode {
-            Mode::Open => ("Open", "Open"),
-            Mode::Save => ("Save", "Save"),
-            Mode::Folder => ("Choose a Folder", "Choose"),
+            Mode::Open => (tr!("Open"), tr!("Open")),
+            Mode::Save => (tr!("Save"), tr!("Save")),
+            Mode::Folder => (tr!("Choose a Folder"), tr!("Choose")),
         };
         let parent = get(props, "parent").map(|p| match p.contains(':') {
             true => p.to_owned(),
@@ -235,7 +236,7 @@ impl Dialog {
             let class = "w-full flex-row items-center gap-2 @max-md:flex-wrap @max-md:justify-end";
             page.view(&id("row"), class, |page| {
                 if self.mode == Mode::Save {
-                    page.text(&id("label"), "Name", "text-sm text-fg-muted");
+                    page.text(&id("label"), tr!("Name"), "text-sm text-fg-muted");
                     page.view(&id("name-box"), "flex-1 @max-md:min-w-[70%]", |page| {
                         let field = [
                             val("value", &*self.name),
@@ -250,7 +251,7 @@ impl Dialog {
                     let text = match (count, self.view.single()) {
                         (0, _) => String::new(),
                         (_, Some(one)) => byo_kit::page::shorten(&one.name, 40),
-                        (n, _) => format!("{n} selected"),
+                        (n, _) => trn!("{count} selected", "{count} selected", n),
                     };
                     let class = match count {
                         0 => "flex-1 min-w-0 overflow-clip @max-md:hidden",
@@ -272,9 +273,9 @@ impl Dialog {
                     page.put("select", &self.id("foot-filter"), &props);
                 }
                 if self.mode != Mode::Open && place::is_local(self.view.here()) {
-                    self.button(page, "folder", "New Folder", "ghost", true);
+                    self.button(page, "folder", tr!("New Folder"), "ghost", true);
                 }
-                self.button(page, "cancel", "Cancel", "default", true);
+                self.button(page, "cancel", tr!("Cancel"), "default", true);
                 self.button(page, "accept", &self.accept, "primary", self.is_ready());
             });
         });
@@ -294,26 +295,26 @@ impl Dialog {
             let space = "flex-1 min-w-0 overflow-clip";
             match question {
                 Question::Replace(name) => {
-                    let text = format!("“{name}” already exists. Replace it?");
+                    let text = tr!("“{name}” already exists. Replace it?", name);
                     page.view(&id("ask-space"), space, |page| {
                         page.text(&id("ask-text"), &text, class);
                     });
-                    self.button(page, "yes", "Replace", "danger", true);
-                    self.button(page, "no", "Cancel", "default", true);
+                    self.button(page, "yes", tr!("Replace"), "danger", true);
+                    self.button(page, "no", tr!("Cancel"), "default", true);
                 }
                 Question::NewFolder => {
                     page.view(&id("ask-box"), "flex-1", |page| {
                         let field = [
                             val("value", &*self.folder_name),
                             val("spelling", "off"),
-                            val("placeholder", "Folder name"),
+                            val("placeholder", tr!("Folder name")),
                             val("events", "input"),
                             flag("autofocus"),
                         ];
                         page.put("text-field", &id("folder-name"), &field);
                     });
-                    self.button(page, "no", "Cancel", "default", true);
-                    self.button(page, "yes", "Create", "primary", true);
+                    self.button(page, "no", tr!("Cancel"), "default", true);
+                    self.button(page, "yes", tr!("Create"), "primary", true);
                 }
                 Question::Error(text) => {
                     page.view(&id("ask-space"), space, |page| {
@@ -576,7 +577,7 @@ impl Dialog {
 /// Returns what to tell people if it doesn't work.
 pub fn new_folder(inside: &Path, name: &str) -> Result<PathBuf, String> {
     if name.contains('/') || matches!(name, "" | "." | "..") {
-        return Err("This name can’t be used for a folder".into());
+        return Err(tr!("This name can’t be used for a folder").into());
     }
     if let Some(problem) = byo_kit::files::reserved(name) {
         return Err(problem.into());
@@ -585,11 +586,11 @@ pub fn new_folder(inside: &Path, name: &str) -> Result<PathBuf, String> {
     match std::fs::create_dir(&path) {
         Ok(()) => Ok(path),
         Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
-            Err(format!("“{name}” already exists"))
+            Err(tr!("“{name}” already exists", name))
         }
         Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-            Err("You don’t have permission to create folders here".into())
+            Err(tr!("You don’t have permission to create folders here").into())
         }
-        Err(e) => Err(format!("Can’t create the folder: {e}")),
+        Err(e) => Err(tr!("Can’t create the folder: {error}", error = e)),
     }
 }

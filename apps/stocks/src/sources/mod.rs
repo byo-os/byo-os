@@ -5,6 +5,7 @@
 mod alpha_vantage;
 mod coingecko;
 mod ecb;
+pub use ecb::pair_name;
 
 use std::collections::{BTreeMap, HashMap};
 
@@ -152,8 +153,8 @@ pub trait Source: Sync {
     fn label(&self) -> &'static str;
     /// The only computer that is asked, which people have to agree to
     fn host(&self) -> &'static str;
-    /// What it hears about, for the question before the first time
-    fn hears(&self) -> &'static str;
+    /// What is sent to whom, for the question before the first time
+    fn hears(&self) -> String;
     /// Who has to be named next to the prices, and their page
     fn credit(&self) -> [&'static str; 2];
     fn pace(&self) -> Pace;

@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use byo_kit::formats;
+use byo_kit::{tr, tr_now, trn};
 
 use crate::guard::{self, CHANGED, What};
 use crate::image;
@@ -284,7 +285,7 @@ type Answer = Result<Outcome, String>;
 
 fn list(system: &dyn System) -> Result<(Vec<Disk>, Abilities), String> {
     system.list().map_err(|trouble| match trouble {
-        Trouble::Missing => "The service that manages disks isn’t installed.".to_owned(),
+        Trouble::Missing => tr!("The service that manages disks isn’t installed.").to_owned(),
         Trouble::Failed(why) => why,
     })
 }
@@ -309,7 +310,7 @@ fn release<'a>(
     let mut were_mounted = Vec::new();
     let mut release = || {
         for volume in volumes.iter().filter(|v| v.is_mounted()) {
-            tell.step(&format!("Unmounting “{}”", volume.title()));
+            tell.step(&tr!("Unmounting “{name}”", name = volume.title()));
             system.unmount(volume)?;
             were_mounted.push(volume.id.clone());
         }
@@ -354,9 +355,9 @@ fn check_released(disk: &Disk, volume: Option<&Volume>) -> Result0 {
         .into_iter()
         .find(|v| v.is_mounted() || v.lock == Lock::Unlocked);
     match used {
-        Some(used) => Err(format!(
-            "“{}” is still in use. Quit apps that use it, then try again.",
-            used.title()
+        Some(used) => Err(tr!(
+            "“{name}” is still in use. Quit apps that use it, then try again.",
+            name = used.title()
         )),
         None => Ok(()),
     }
@@ -388,7 +389,7 @@ fn mount_again(system: &dyn System, disk: &Disk, only: Option<&[String]>) {
 pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
     let (disk, volume, can) = find(system, op)?;
     let done = |()| Outcome::Done;
-    let one = || volume.as_ref().ok_or_else(|| CHANGED.to_owned());
+    let one = || volume.as_ref().ok_or_else(|| tr_now!(CHANGED).to_owned());
     let all = guard::inside(&disk, volume.as_ref());
     match &op.act {
         Act::Mount => system.mount(one()?).map(done),
@@ -413,15 +414,15 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
                 true => Vec::new(),
                 false => unmount_only(system, &disk, one()?, tell)?,
             };
-            let found =
-                find(system, op).and_then(|(_, volume, _)| volume.ok_or(CHANGED.to_owned()));
+            let found = find(system, op)
+                .and_then(|(_, volume, _)| volume.ok_or(tr_now!(CHANGED).to_owned()));
             let result = found.and_then(|volume| match is_check {
                 true => {
-                    tell.step("Checking the file system");
+                    tell.step(tr!("Checking the file system"));
                     system.check(&volume)
                 }
                 false => {
-                    tell.step("Repairing the file system");
+                    tell.step(tr!("Repairing the file system"));
                     system.repair(&volume)
                 }
             });
@@ -437,11 +438,11 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             name,
         } => {
             let (disk, volume, _) = take(system, op, &disk, all, tell)?;
-            tell.step("Erasing");
+            tell.step(tr!("Erasing"));
             match (&volume, scheme) {
                 (Some(volume), _) => system.erase_volume(&disk, volume, format, name)?,
                 (None, Some(scheme)) => system.erase_disk(&disk, *scheme, format, name)?,
-                (None, None) => return Err(CHANGED.to_owned()),
+                (None, None) => return Err(tr_now!(CHANGED).to_owned()),
             }
             mount_again(system, &disk, None);
             Ok(Outcome::Done)
@@ -452,7 +453,7 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             let (disk, volume, mounted) = take(system, op, &disk, all, tell)?;
             let size = volume.as_ref().map_or(disk.size, |v| v.size);
             let result = system.read(&disk, volume.as_ref()).and_then(|mut from| {
-                tell.step("Reading");
+                tell.step(tr!("Reading"));
                 image::save(&mut *from, path, size, tell)
             });
             mount_again(system, &disk, Some(&mounted));
@@ -463,20 +464,20 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             let (mut file, size) = image::open(path)?;
             let space = volume.as_ref().map_or(disk.size, |v| v.size);
             if size > space {
-                return Err(format!(
-                    "The image is {}, which is larger than “{}” ({}).",
-                    formats::bytes(size),
-                    op.title(),
-                    formats::bytes(space)
+                return Err(tr!(
+                    "The image is {size}, which is larger than “{name}” ({space}).",
+                    size = formats::bytes(size),
+                    name = op.title(),
+                    space = formats::bytes(space)
                 ));
             }
             let (disk, volume, _) = take(system, op, &disk, all, tell)?;
-            tell.step("Writing");
+            tell.step(tr!("Writing"));
             let mut to = system.write(&disk, volume.as_ref())?;
             if !image::copy(&mut file, &mut *to, size, tell)? {
                 return Ok(Outcome::Stopped);
             }
-            tell.step("Finishing");
+            tell.step(tr!("Finishing"));
             to.finish().map(done)
         }
     }
@@ -517,7 +518,12 @@ fn partition(
                 break;
             }
             Err(why) => {
-                let done = format!("Only {i} of {} changes were made.", changes.len());
+                let done = trn!(
+                    "Only {done} of {count} change was made.",
+                    "Only {done} of {count} changes were made.",
+                    changes.len(),
+                    done = i
+                );
                 result = Err(format!("{done} {why}"));
                 break;
             }
@@ -545,10 +551,10 @@ fn step(
     let disk = look()?;
     match change {
         Change::Delete { id, .. } => {
-            let volume = disk.volume(id).ok_or(CHANGED)?;
+            let volume = disk.volume(id).ok_or(tr_now!(CHANGED))?;
             release(system, &disk, guard::inside(&disk, Some(volume)), tell)?;
             let disk = look()?;
-            let volume = disk.volume(id).ok_or(CHANGED)?;
+            let volume = disk.volume(id).ok_or(tr_now!(CHANGED))?;
             check_released(&disk, Some(volume))?;
             system.delete(&disk, volume)?;
         }
@@ -559,7 +565,7 @@ fn step(
             name,
         } => system.add(&disk, *offset, *size, format, name)?,
         Change::Resize { id, to, .. } => {
-            let volume = disk.volume(id).ok_or(CHANGED)?;
+            let volume = disk.volume(id).ok_or(tr_now!(CHANGED))?;
             if !can.is_live {
                 // Once it isn't mounted any more, nobody knows how much is in it, so this was checked before.
                 mounted.extend(release(system, &disk, [volume], tell)?);
@@ -572,12 +578,12 @@ fn step(
     }
     let (disks, _) = list(system)?;
     let disk = disks.into_iter().find(|d| d.is_same_drive(seen));
-    disk.ok_or_else(|| "The disk was disconnected.".to_owned())
+    disk.ok_or_else(|| tr!("The disk was disconnected.").to_owned())
 }
 
 /// Make a disk of an image, and mount what is in it.
 fn attach(system: &dyn System, path: &Path, tell: &Tell) -> Answer {
-    tell.step("Opening");
+    tell.step(tr!("Opening"));
     let device = system.attach(path)?;
     // The system may need a moment to find out what is in it.
     for _ in 0..20 {

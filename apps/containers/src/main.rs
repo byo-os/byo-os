@@ -39,6 +39,7 @@ use byo_kit::page::{Parts, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{context, folders, routes};
+use byo_kit::{tr, tr_now};
 
 use crate::backend::{Backend, Can, Change, Error, Progress, Stop};
 use crate::compose::Up;
@@ -328,8 +329,24 @@ fn together<T: Sync>(all: &[T], act: impl Fn(&T) -> Option<String> + Sync) -> Op
     })
 }
 
-fn couldnt(verb: &str, name: &str, why: &Error) -> String {
-    format!("Couldn’t {verb} “{}”: {why}", shown(name))
+fn couldnt(change: Change, name: &str, error: &Error) -> String {
+    let name = shown(name);
+    match change {
+        Change::Start => tr!("Couldn’t start “{name}”: {error}", name, error),
+        Change::Stop | Change::Kill => tr!("Couldn’t stop “{name}”: {error}", name, error),
+        Change::Restart => tr!("Couldn’t restart “{name}”: {error}", name, error),
+        Change::Pause => tr!("Couldn’t pause “{name}”: {error}", name, error),
+        Change::Resume => tr!("Couldn’t resume “{name}”: {error}", name, error),
+        Change::Delete { .. } => couldnt_delete(&name, error),
+    }
+}
+
+fn couldnt_delete(name: &str, error: &Error) -> String {
+    tr!(
+        "Couldn’t delete “{name}”: {error}",
+        name = shown(name),
+        error
+    )
 }
 
 /// Whether two names mean the same image. Some engines write where it is from.
@@ -350,7 +367,14 @@ impl App {
             em.observe_many(&["opener", "clipboard"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Containers", &settings::CARDS);
+        byo_kit::formats::observe(&out);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Containers"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let mut installer = Installer::new(&engines::COMPONENT, APP);
         installer.can_copy = true;
@@ -920,7 +944,7 @@ impl App {
             Said::Started(Ok(())) => self.look(),
             Said::Started(Err(why)) => {
                 let name = self.starting.take().unwrap_or_default();
-                self.problem = format!("Couldn’t start {name}: {why}");
+                self.problem = tr!("Couldn’t start {name}: {error}", name, error = why);
             }
             Said::Exposed(image, ports) => {
                 if let Some(Sheet::Run(run)) = &mut self.sheet {
@@ -969,14 +993,14 @@ impl App {
     /// Something didn't work. If there is no window, the desktop shows it.
     fn fail(&mut self, problem: String) {
         if !self.is_open {
-            self.notify("Containers", &problem);
+            self.notify(tr!("Containers"), &problem);
         }
         self.problem = problem;
     }
 
     fn notify(&self, title: &str, body: &str) {
         let note = [
-            val("app", "Containers"),
+            val("app", tr!("Containers")),
             val("app-id", APP),
             val("summary", title),
             val("body", cut(&shown(body), 400)),
@@ -1017,19 +1041,11 @@ impl App {
     }
 
     fn change(&mut self, targets: Vec<Container>, change: Change) {
-        let verb = match change {
-            Change::Start => "start",
-            Change::Stop | Change::Kill => "stop",
-            Change::Restart => "restart",
-            Change::Pause => "pause",
-            Change::Resume => "resume",
-            Change::Delete { .. } => "delete",
-        };
         let ids = targets.iter().map(|c| c.id.clone()).collect();
         self.work(ids, move |backend| {
             let act = |c: &Container| {
                 let done = backend.change(&c.id, change);
-                done.err().map(|e| couldnt(verb, &c.name, &e))
+                done.err().map(|e| couldnt(change, &c.name, &e))
             };
             match change {
                 // Those that others need come first.
@@ -1050,7 +1066,7 @@ impl App {
     fn delete(&mut self, page: Page, id: &str, with_volumes: bool) {
         let failed = |name: &str| {
             let name = name.to_owned();
-            move |e: Error| couldnt("delete", &name, &e)
+            move |e: Error| couldnt_delete(&name, &e)
         };
         match page {
             Page::Containers => {
@@ -1107,12 +1123,12 @@ impl App {
                     Ok(())
                 };
                 let done = stopped.and_then(|()| backend.change(&c.id, delete));
-                done.err().map(|e| couldnt("delete", &c.name, &e))
+                done.err().map(|e| couldnt_delete(&c.name, &e))
             })
             .or_else(|| {
                 networks.iter().find_map(|n| {
                     let done = backend.delete_network(&n.id);
-                    done.err().map(|e| couldnt("delete", &n.name, &e))
+                    done.err().map(|e| couldnt_delete(&n.name, &e))
                 })
             })
         });
@@ -1135,12 +1151,12 @@ impl App {
         };
         let name = shown(image);
         let task = Task::new(
-            format!("Pulling “{name}”"),
+            tr!("Pulling “{name}”", name),
             match then {
-                Some(_) => format!("“{name}” is running."),
-                None => format!("“{name}” was pulled."),
+                Some(_) => tr!("“{name}” is running.", name),
+                None => tr!("“{name}” was pulled.", name),
             },
-            format!("Couldn’t pull “{name}”"),
+            tr!("Couldn’t pull “{name}”", name),
         );
         let stop = task.stop.clone();
         let n = self.add_task(task);
@@ -1156,7 +1172,7 @@ impl App {
             };
             let mut done = backend.pull(&image, &mut at, &stop);
             if let Some(new) = then.filter(|_| done.is_ok() && !stop.is_over()) {
-                tell(Step::Does("Starting the container…".to_owned()));
+                tell(Step::Does(tr!("Starting the container…").to_owned()));
                 done = backend.run(&new);
             }
             tell(Step::Ended(done.map_err(|e| e.to_string())));
@@ -1169,16 +1185,16 @@ impl App {
         };
         let name = shown(&up.name());
         let task = Task::new(
-            format!("Starting “{name}”"),
-            format!("“{name}” is running."),
-            format!("Couldn’t start “{name}”"),
+            tr!("Starting “{name}”", name),
+            tr!("“{name}” is running.", name),
+            tr!("Couldn’t start “{name}”", name),
         );
         let n = self.add_task(task);
         let sender = self.sender.clone();
         std::thread::spawn(move || {
             let tell = move |step| drop(sender.send(Input::Said(Said::Task(n, step))));
             let Some(tool) = compose::find() else {
-                return tell(Step::Ended(Err(compose::MISSING.to_owned())));
+                return tell(Step::Ended(Err(tr_now!(compose::MISSING).to_owned())));
             };
             let Some(host) = backend.docker_host() else {
                 return tell(Step::Ended(Err(Error::Gone.to_string())));
@@ -1225,7 +1241,7 @@ impl App {
         self.page(|page| page.remove("task", &format!("task-{n}")));
         self.tell_worker(Ask::Again);
         match result {
-            Ok(()) if !self.is_open => self.notify("Containers", &task.done),
+            Ok(()) if !self.is_open => self.notify(tr!("Containers"), &task.done),
             Err(why) if !task.is_stopped => self.fail(format!("{}: {why}", task.failed)),
             _ => {}
         }
@@ -1360,11 +1376,13 @@ impl App {
             Some(Sheet::Pull) => self.pull(&form::with_tag(&text), None),
             Some(Sheet::NewVolume) => self.work(Vec::new(), move |backend| {
                 let done = backend.create_volume(&text);
-                done.err().map(|e| couldnt("create", &text, &e))
+                done.err()
+                    .map(|e| tr!("Couldn’t create “{name}”: {error}", name = text, error = e))
             }),
             Some(Sheet::NewNetwork) => self.work(Vec::new(), move |backend| {
                 let done = backend.create_network(&text);
-                done.err().map(|e| couldnt("create", &text, &e))
+                done.err()
+                    .map(|e| tr!("Couldn’t create “{name}”: {error}", name = text, error = e))
             }),
             Some(Sheet::Delete(page, id)) => self.delete(page, &id, answer.is_checked),
             Some(Sheet::Down(project)) => self.compose_down(&project),
@@ -1483,8 +1501,15 @@ impl App {
     fn ask_for_file(&mut self) {
         let props = [
             val("mode", "open"),
-            val("title", "Open Compose File"),
-            val("filters", "Compose files:*.yaml *.yml;All files:*"),
+            val("title", tr!("Open Compose File")),
+            val(
+                "filters",
+                format!(
+                    "{}:*.yaml *.yml;{}:*",
+                    tr!("Compose files"),
+                    tr!("All files")
+                ),
+            ),
             val("parent", "w"),
         ];
         self.page(|page| page.put("file-dialog", "open-file", &props));
@@ -1574,7 +1599,8 @@ impl App {
                     (_, Some(up)) => self.show_sheet(Sheet::Up(up)),
                     (_, None) => {
                         let project = shown(&project);
-                        self.problem = format!("The Compose files of “{project}” weren’t found.");
+                        self.problem =
+                            tr!("The Compose files of “{project}” weren’t found.", project);
                     }
                 }
             }
@@ -1785,7 +1811,7 @@ impl App {
         };
         match self.can_do("compose-open") {
             true => self.show_sheet(Sheet::Up(Up::file(path))),
-            false => self.complain("This engine can’t open Compose files.".to_owned()),
+            false => self.complain(tr!("This engine can’t open Compose files.").to_owned()),
         }
     }
 
@@ -1962,7 +1988,7 @@ impl App {
             Some(Asked::Paste(n)) => self.pasted(n, props),
             Some(Asked::Open) => {
                 if let Some(error) = get(props, "error") {
-                    self.complain(format!("Couldn’t open the browser: {error}"));
+                    self.complain(tr!("Couldn’t open the browser: {error}", error));
                 }
             }
             None => {}
@@ -2008,7 +2034,12 @@ fn main() {
     while !app.has_ended {
         let wait = app.wait(Instant::now());
         match inputs.recv_timeout(wait) {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.draw();
+                }
+                commands.into_iter().for_each(|c| app.command(c));
+            }
             Ok(Input::Engines(engines, starters)) => app.found_engines(engines, starters),
             Ok(Input::Polled(polled)) => app.polled(polled),
             Ok(Input::Said(said)) => app.said(said),

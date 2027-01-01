@@ -11,7 +11,20 @@ pub struct Zone {
     /// Such as `America/Sao_Paulo`
     pub name: String,
     pub city: String,
-    pub country: String,
+    /// Such as `BR`, or nothing
+    code: String,
+    /// In English, as in the file
+    country: String,
+}
+
+impl Zone {
+    /// The name of the country in the language of whoever reads it
+    pub fn shown_country(&self) -> String {
+        match &*self.code {
+            "" => String::new(),
+            code => byo_kit::language::country(code),
+        }
+    }
 }
 
 /// Codes and names of countries, by their names
@@ -59,6 +72,7 @@ fn read_zones(text: &str, countries: &[(String, String)]) -> Vec<Zone> {
         Some(Zone {
             name: name.to_owned(),
             city: city_of(name),
+            code: code.to_owned(),
             country: country.map_or(code, |(_, name)| name.as_str()).to_owned(),
         })
     };
@@ -67,6 +81,7 @@ fn read_zones(text: &str, countries: &[(String, String)]) -> Vec<Zone> {
     all.push(Zone {
         name: "UTC".into(),
         city: "UTC".into(),
+        code: String::new(),
         country: String::new(),
     });
     all
@@ -79,7 +94,7 @@ pub fn get(i: usize) -> Option<&'static Zone> {
 /// What to call a zone, such as `Lisbon, Portugal`
 pub fn describe(zone: &str) -> String {
     match all().iter().find(|z| z.name == zone) {
-        Some(z) if !z.country.is_empty() => format!("{}, {}", z.city, z.country),
+        Some(z) if !z.code.is_empty() => format!("{}, {}", z.city, z.shown_country()),
         _ => city_of(zone),
     }
 }
@@ -92,7 +107,8 @@ pub fn search(query: &str, most: usize) -> Vec<(usize, &'static Zone)> {
 fn find<'a>(all: &'a [Zone], query: &str, most: usize) -> Vec<(usize, &'a Zone)> {
     let query = simplify(query.trim());
     let fits = |zone: &Zone| {
-        let text = simplify(&format!("{} {} {}", zone.city, zone.country, zone.name));
+        let (shown, english) = (zone.shown_country(), &zone.country);
+        let text = simplify(&format!("{} {shown} {english} {}", zone.city, zone.name));
         query.split_whitespace().all(|word| text.contains(word))
     };
     let mut found: Vec<_> = all.iter().enumerate().filter(|(_, z)| fits(z)).collect();

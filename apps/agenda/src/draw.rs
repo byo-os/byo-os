@@ -5,6 +5,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 use jiff::civil::Date;
 
 use super::layout::{self, Event, HOUR, LINE, Shown, after, days_between, minutes, plus};
@@ -30,62 +31,62 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE_ITEM: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Event", "Ctrl+N"),
-            ("calendar", "New Calendar", "Ctrl+Shift+N"),
+            ("new", tr_later!("New Event"), "Ctrl+N"),
+            ("calendar", tr_later!("New Calendar"), "Ctrl+Shift+N"),
             LINE_ITEM,
-            ("import", "Import…", "Ctrl+O"),
-            ("share", "Share…", ""),
+            ("import", tr_later!("Import…"), "Ctrl+O"),
+            ("share", tr_later!("Share…"), ""),
             LINE_ITEM,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE_ITEM,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE_ITEM,
-            ("delete", "Delete Event", ""),
+            ("delete", tr_later!("Delete Event"), ""),
             LINE_ITEM,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("day", "Day", "Ctrl+1"),
-            ("week", "Week", "Ctrl+2"),
-            ("month", "Month", "Ctrl+3"),
+            ("day", tr_later!("Day"), "Ctrl+1"),
+            ("week", tr_later!("Week"), "Ctrl+2"),
+            ("month", tr_later!("Month"), "Ctrl+3"),
             LINE_ITEM,
-            ("today", "Today", "Ctrl+T"),
-            ("previous", "Previous", "Ctrl+Left"),
-            ("next", "Next", "Ctrl+Right"),
+            ("today", tr_later!("Today"), "Ctrl+T"),
+            ("previous", tr_later!("Previous"), "Ctrl+Left"),
+            ("next", tr_later!("Next"), "Ctrl+Right"),
             LINE_ITEM,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Shift+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Shift+F"),
         ],
     ),
 ];
 
 /// For calendars, in their menu
 const COLORS: [(&str, &str); 8] = [
-    ("3478f6", "Blue"),
-    ("12a5b8", "Turquoise"),
-    ("34a853", "Green"),
-    ("c08a1e", "Gold"),
-    ("f2994a", "Orange"),
-    ("e5484d", "Red"),
-    ("e0569b", "Pink"),
-    ("a259d9", "Purple"),
+    ("3478f6", tr_later!("Blue")),
+    ("12a5b8", tr_later!("Turquoise")),
+    ("34a853", tr_later!("Green")),
+    ("c08a1e", tr_later!("Gold")),
+    ("f2994a", tr_later!("Orange")),
+    ("e5484d", tr_later!("Red")),
+    ("e0569b", tr_later!("Pink")),
+    ("a259d9", tr_later!("Purple")),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Calendar"),
+        val("title", tr!("Calendar")),
         val("app-id", APP),
         val("width", "1060"),
         val("height", "680"),
@@ -175,36 +176,40 @@ fn short_heading(agenda: &Agenda) -> String {
     let this = agenda.now.year();
     let day = match agenda.mode {
         Mode::Day => {
-            let format = byo_kit::formats::shown("%a, %-d %b");
-            return agenda.day.strftime(&format).to_string();
+            return byo_kit::formats::time(agenda.day, "%a, %-d %b");
         }
         Mode::Month => agenda.day,
         Mode::Week if from.month() != last.month() => {
-            return format!("{} – {}", from.strftime("%b"), last.strftime("%b"));
+            return format!(
+                "{} – {}",
+                byo_kit::formats::time(from, "%b"),
+                byo_kit::formats::time(last, "%b")
+            );
         }
         Mode::Week => from,
     };
     let format = if day.year() == this { "%B" } else { "%b %Y" };
-    day.strftime(format).to_string()
+    byo_kit::formats::time(day, format)
 }
 
 fn heading(agenda: &Agenda) -> String {
     let (from, to) = agenda.range();
     let last = plus(to, -1);
     match agenda.mode {
-        Mode::Day => agenda
-            .day
-            .strftime(&byo_kit::formats::shown("%A, %-d %B %Y"))
-            .to_string(),
-        Mode::Month => agenda.day.strftime("%B %Y").to_string(),
-        Mode::Week if from.month() == last.month() => from.strftime("%B %Y").to_string(),
+        Mode::Day => byo_kit::formats::time(agenda.day, "%A, %-d %B %Y"),
+        Mode::Month => byo_kit::formats::time(agenda.day, "%B %Y"),
+        Mode::Week if from.month() == last.month() => byo_kit::formats::time(from, "%B %Y"),
         Mode::Week => {
             let format = if from.year() == last.year() {
                 "%b"
             } else {
                 "%b %Y"
             };
-            format!("{} – {}", from.strftime(format), last.strftime("%b %Y"))
+            format!(
+                "{} – {}",
+                byo_kit::formats::time(from, format),
+                byo_kit::formats::time(last, "%b %Y")
+            )
         }
     }
 }
@@ -217,13 +222,13 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
     };
     let title = Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "120"),
             flag("flexible"),
             flag("always"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let look = "text-lg font-semibold text-fg truncate flex-1 min-w-0 pl-1";
+            let look = "text-lg font-semibold text-fg truncate flex-1 min-w-0 ps-1";
             page.text("heading", &title, look);
         });
     });
@@ -236,12 +241,16 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         })
     };
     let steps = Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Navigation"), flag("separators")];
+        let props = [val("label", tr!("Navigation")), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             for (name, icon, label) in [
-                ("previous", "sf:chevron.left fd:go-previous", "Previous"),
-                ("today", "", "Today"),
-                ("next", "sf:chevron.right fd:go-next", "Next"),
+                (
+                    "previous",
+                    "sf:chevron.left fd:go-previous",
+                    tr!("Previous"),
+                ),
+                ("today", "", tr!("Today")),
+                ("next", "sf:chevron.right fd:go-next", tr!("Next")),
             ] {
                 // It is a button of its own then, which goes into the menu if there is no space.
                 if is_narrow && name == "today" {
@@ -259,8 +268,12 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         Mode::Month => "month",
     };
     let modes = Part::new("button-group", "modes", |id, page| {
-        page.put_with("button-group", id, &[val("label", "View")], |page| {
-            for (name, label) in [("day", "Day"), ("week", "Week"), ("month", "Month")] {
+        page.put_with("button-group", id, &[val("label", tr!("View"))], |page| {
+            for (name, label) in [
+                ("day", tr!("Day")),
+                ("week", tr!("Week")),
+                ("month", tr!("Month")),
+            ] {
                 let mut props = vec![val("label", label)];
                 props.extend((name == mode).then(|| flag("selected")));
                 page.put("button", &format!("do-{name}"), &props);
@@ -268,10 +281,14 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         });
     });
     let find = Part::new("toolbar-item", "search", |id, page| {
-        let props = [val("label", "Search"), flag("field"), val("priority", "-1")];
+        let props = [
+            val("label", tr!("Search")),
+            flag("field"),
+            val("priority", "-1"),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -290,28 +307,28 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         steps,
         modes,
         find,
-        button("new", "sf:plus fd:list-add", "New Event", first),
+        button("new", "sf:plus fd:list-add", tr!("New Event"), first),
         share::button("do-share", agenda.chosen.is_some()),
         // For those who want them
-        button("calendar-new", calendar, "New Calendar", hidden()),
-        button("import", import, "Import…", hidden()),
+        button("calendar-new", calendar, tr!("New Calendar"), hidden()),
+        button("import", import, tr!("Import…"), hidden()),
         button(
             "undo",
             "sf:arrow.uturn.backward fd:edit-undo",
-            "Undo",
+            tr!("Undo"),
             hidden(),
         ),
         button(
             "redo",
             "sf:arrow.uturn.forward fd:edit-redo",
-            "Redo",
+            tr!("Redo"),
             hidden(),
         ),
     ];
     if is_narrow {
         let list = "sf:list.bullet fd:view-list";
-        all.insert(2, button("today", "", "Today", None));
-        all.insert(3, button("calendars", list, "Calendars", None));
+        all.insert(2, button("today", "", tr!("Today"), None));
+        all.insert(3, button("calendars", list, tr!("Calendars"), None));
     }
     all
 }
@@ -326,7 +343,7 @@ fn mini(agenda: &Agenda) -> Part {
         page.view(id, "w-full px-sidebar pb-2 shrink-0 flex flex-col", |page| {
             // Next to the buttons of the window
             page.view("mini-top", "w-full h-safe-top-or-3 shrink-0", |_| ());
-            let title = agenda.day.strftime("%B %Y").to_string();
+            let title = byo_kit::formats::time(agenda.day, "%B %Y");
             page.text("mini-title", &title, "text-xs font-semibold text-fg-muted px-side-item pt-1 pb-1.5");
             let props = [
                 val("class", "w-full flex flex-col"),
@@ -375,8 +392,8 @@ fn side_parts(agenda: &Agenda) -> Vec<Part> {
 /// The month isn't needed there if the side is a page of its own, but a way back is.
 fn side_top(agenda: &Agenda) -> Part {
     let title = match agenda.chosen {
-        Some(_) => "Event",
-        None => "Calendars",
+        Some(_) => tr!("Event"),
+        None => tr!("Calendars"),
     };
     Part::new("view", "side-top", |id, page| {
         let class = "w-full h-safe-top-or-toolbar px-safe-top-or-3 shrink-0 flex-row items-center justify-between";
@@ -384,9 +401,9 @@ fn side_top(agenda: &Agenda) -> Part {
             page.text(
                 "side-title",
                 title,
-                "text-lg font-semibold text-fg truncate min-w-0 pl-1",
+                "text-lg font-semibold text-fg truncate min-w-0 ps-1",
             );
-            page.put("button", "do-back", &[val("label", "Done")]);
+            page.put("button", "do-back", &[val("label", tr!("Done"))]);
         });
     })
 }
@@ -397,16 +414,16 @@ fn calendars(agenda: &Agenda) -> Part {
         page.put_with("source-list", id, &props, |page| {
             let props = [
                 val("index", "0"),
-                val("label", "Calendars"),
+                val("label", tr!("Calendars")),
                 flag("heading"),
             ];
             page.put_with("source-item", "cal-head", &props, |page| {
                 page.slot("end", |page| {
                     let props = [
-                        val("label", "New"),
+                        val("label", tr!("New")),
                         val("variant", "ghost"),
                         val("size", "sm"),
-                        val("class", "ml-auto shrink-0"),
+                        val("class", "ms-auto shrink-0"),
                     ];
                     page.put("button", "do-calendar", &props);
                 });
@@ -462,10 +479,10 @@ fn calendar_row(i: usize, calendar: &Calendar, is_renamed: bool, page: &mut Page
 
 pub fn calendar_menu(calendar: &Calendar, event: &[Prop], page: &mut Page) {
     byo_kit::context::open_with("cal-menu", event, page, |page| {
-        page.put("menu-item", "cal-rename", &[val("label", "Rename")]);
+        page.put("menu-item", "cal-rename", &[val("label", tr!("Rename"))]);
         page.put("menu-item", "cal-line", &[val("type", "separator")]);
         for (color, label) in COLORS {
-            let mut props = vec![val("label", label), val("type", "radio")];
+            let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
             let is_it = calendar
                 .color
                 .trim_start_matches('#')
@@ -524,15 +541,15 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             if !agenda.is_narrow() {
                 page.view(
                     "event-head",
-                    "w-full flex flex-row items-center justify-between pl-1.5",
+                    "w-full flex flex-row items-center justify-between ps-1.5",
                     |page| {
                         page.text(
                             "event-title",
-                            "Event",
+                            tr!("Event"),
                             "text-xs font-semibold text-fg-muted",
                         );
                         let props = [
-                            val("label", "Done"),
+                            val("label", tr!("Done")),
                             val("variant", "ghost"),
                             val("size", "sm"),
                         ];
@@ -542,16 +559,24 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             }
             if !event.at.is_empty() {
                 let props = [
-                    val("options", "one=Only this\nfollowing=Future\nall=All"),
+                    val(
+                        "options",
+                        format!(
+                            "one={}\nfollowing={}\nall={}",
+                            tr!("Only this"),
+                            tr!("Future"),
+                            tr!("All")
+                        ),
+                    ),
                     val("value", agenda.scope),
                     val("events", "change"),
                     val("class", "w-full"),
                 ];
                 page.put("segmented", "in-scope", &props);
             }
-            field(page, "title", &event.title, "Title", &wide);
-            field(page, "place", &event.place, "Location", &wide);
-            row(page, "whole", "All day", &|page| {
+            field(page, "title", &event.title, tr!("Title"), &wide);
+            field(page, "place", &event.place, tr!("Location"), &wide);
+            row(page, "whole", tr!("All day"), &|page| {
                 let mut props = vec![
                     val("checked", event.is_all_day.to_string()),
                     val("events", "change"),
@@ -560,7 +585,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page.put("switch", "in-whole", &props);
             });
             let time = |time: jiff::civil::DateTime| time.strftime("%H:%M").to_string();
-            row(page, "from", "Starts", &|page| {
+            row(page, "from", tr!("Starts"), &|page| {
                 field(
                     page,
                     "from-day",
@@ -572,7 +597,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     field(page, "from-time", &time(event.start), "", &short);
                 }
             });
-            row(page, "to", "Ends", &|page| {
+            row(page, "to", tr!("Ends"), &|page| {
                 let last = if event.is_all_day {
                     event.last()
                 } else {
@@ -584,10 +609,11 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 }
             });
             let (every, end) = words::split_rule(&details.repeat, event.start.date());
-            row(page, "repeat", "Repeat", &|page| {
-                let mut options: Vec<_> = words::RULES.iter().map(|r| (r.0, r.1)).collect();
+            row(page, "repeat", tr!("Repeat"), &|page| {
+                let mut options: Vec<_> =
+                    words::RULES.iter().map(|r| (r.0, tr_now!(r.1))).collect();
                 if !options.iter().any(|o| o.0 == every) {
-                    options.push((&every, "Custom"));
+                    options.push((&every, tr!("Custom")));
                 }
                 // An equals sign would end the value.
                 let lines = options
@@ -603,11 +629,17 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 );
             });
             if !every.is_empty() {
-                row(page, "until", "Until", &|page| {
-                    field(page, "until", &end, "Date or “5 times”", &flexible);
+                row(page, "until", tr!("Until"), &|page| {
+                    field(
+                        page,
+                        "until",
+                        &end,
+                        &tr!("Date or “{example}”", example = byo_kit::dates::times(5)),
+                        &flexible,
+                    );
                 });
             }
-            row(page, "calendar", "Calendar", &|page| {
+            row(page, "calendar", tr!("Calendar"), &|page| {
                 let own = agenda
                     .calendars
                     .iter()
@@ -620,33 +652,33 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     &event.calendar,
                 );
             });
-            row(page, "remind", "Alert", &|page| {
+            row(page, "remind", tr!("Alert"), &|page| {
                 let mut options: Vec<(String, String)> = match event.is_all_day {
                     // At 9 on the day itself, the day before, and a week before
                     true => vec![
-                        ("-540", "On day of event"),
-                        ("900", "1 day before"),
-                        ("9540", "1 week before"),
+                        ("-540", tr!("On day of event")),
+                        ("900", tr!("1 day before")),
+                        ("9540", tr!("1 week before")),
                     ],
                     false => vec![
-                        ("0", "At time of event"),
-                        ("5", "5 minutes before"),
-                        ("10", "10 minutes before"),
-                        ("30", "30 minutes before"),
-                        ("60", "1 hour before"),
-                        ("1440", "1 day before"),
+                        ("0", tr!("At time of event")),
+                        ("5", tr!("5 minutes before")),
+                        ("10", tr!("10 minutes before")),
+                        ("30", tr!("30 minutes before")),
+                        ("60", tr!("1 hour before")),
+                        ("1440", tr!("1 day before")),
                     ],
                 }
                 .into_iter()
                 .map(|(a, b)| (a.to_owned(), b.to_owned()))
                 .collect();
-                options.insert(0, ("none".into(), "None".into()));
+                options.insert(0, ("none".into(), tr!("None").into()));
                 let now = match details.remind.as_str() {
                     "" => "none",
                     now => now,
                 };
                 if !options.iter().any(|o| o.0 == now) {
-                    options.push((now.to_owned(), "Custom".into()));
+                    options.push((now.to_owned(), tr!("Custom").into()));
                 }
                 let lines = options.iter().map(|(a, b)| format!("{a}={b}"));
                 select(page, "remind", &lines.collect::<Vec<_>>().join("\n"), now);
@@ -655,7 +687,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page,
                 "url",
                 &details.url,
-                "Link",
+                tr!("Link"),
                 &[val("class", "w-full shrink-0"), val("spelling", "off")],
             );
             let notes = [
@@ -664,9 +696,9 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 flag("grow"),
                 val("rows", "3"),
             ];
-            field(page, "notes", &details.notes, "Notes", &notes);
+            field(page, "notes", &details.notes, tr!("Notes"), &notes);
             if !is_locked {
-                let props = [val("label", "Delete"), val("class", "w-full shrink-0")];
+                let props = [val("label", tr!("Delete")), val("class", "w-full shrink-0")];
                 page.put("button", "do-delete", &props);
             }
         });
@@ -699,7 +731,7 @@ fn dragged(agenda: &Agenda) -> Vec<Event> {
             id: "new".into(),
             at: String::new(),
             calendar: String::new(),
-            title: "New Event".into(),
+            title: tr!("New Event").into(),
             place: String::new(),
             start: *from.min(to),
             end: *from.max(to),
@@ -763,14 +795,11 @@ fn draw_event(
         "text-fg-muted"
     };
     let title = if event.title.is_empty() {
-        "Event"
+        tr!("Event")
     } else {
         &event.title
     };
-    let time = event
-        .start
-        .strftime(&byo_kit::formats::shown("%H:%M"))
-        .to_string();
+    let time = byo_kit::formats::time(event.start, "%H:%M");
     page.put_with("view", id, &props, |page| {
         if is_line {
             if is_plain {
@@ -822,10 +851,7 @@ fn draw_event(
                     return;
                 }
                 let about = match event.place.as_str() {
-                    "" => format!(
-                        "{time} – {}",
-                        event.end.strftime(&byo_kit::formats::shown("%H:%M"))
-                    ),
+                    "" => format!("{time} – {}", byo_kit::formats::time(event.end, "%H:%M")),
                     place => format!("{time}  ·  {place}"),
                 };
                 page.text(
@@ -848,7 +874,7 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
             |page| {
                 let (number, _) = look(day);
                 let name = if days == 1 { "%A" } else { "%a" };
-                let name = day.strftime(name).to_string();
+                let name = byo_kit::formats::time(day, name);
                 let class = "text-xs text-fg-muted";
                 if days <= 3 || number.is_empty() {
                     page.text(&format!("name-{i}-t"), &name, class);
@@ -857,9 +883,10 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
                     page.view(&format!("name-{i}-long"), "hidden @3xl:flex", |page| {
                         page.text(&format!("name-{i}-t"), &name, class);
                     });
-                    let letter: String = name.chars().take(1).collect();
+                    let letter = byo_kit::formats::day_letters()
+                        [day.weekday().to_monday_zero_offset() as usize];
                     page.view(&format!("name-{i}-short"), "flex @3xl:hidden", |page| {
-                        page.text(&format!("name-{i}-l"), &letter, class);
+                        page.text(&format!("name-{i}-l"), letter, class);
                     });
                 }
                 if !number.is_empty() {
@@ -916,8 +943,7 @@ fn small_month_frame(agenda: &Agenda) -> Part {
             page.put("view", "days", &props);
             let class = "w-full flex-1 min-h-0 border-t border-line-faint";
             page.scroll("on-day", class, "flex-col p-2 pb-safe-or-2", |page| {
-                let day = byo_kit::formats::shown("%A, %-d %B");
-                let day = agenda.day.strftime(&day).to_string();
+                let day = byo_kit::formats::time(agenda.day, "%A, %-d %B");
                 page.text(
                     "on-day-title",
                     &day,
@@ -927,20 +953,16 @@ fn small_month_frame(agenda: &Agenda) -> Part {
                 if events.is_empty() {
                     page.text(
                         "on-day-none",
-                        "No Events",
+                        tr!("No Events"),
                         "text-sm text-fg-faint px-3 py-2",
                     );
                 }
                 for (i, event) in events.iter().enumerate() {
                     let when = match event.is_bar() {
-                        true => "All day".to_owned(),
+                        true => tr!("All day").to_owned(),
                         false => {
-                            let format = byo_kit::formats::shown("%H:%M");
-                            format!(
-                                "{} – {}",
-                                event.start.strftime(&format),
-                                event.end.strftime(&format)
-                            )
+                            let time = |at| byo_kit::formats::time(at, "%H:%M");
+                            format!("{} – {}", time(event.start), time(event.end))
                         }
                     };
                     event_row(agenda, &format!("at-day-{i}"), event, &when, page);
@@ -1042,7 +1064,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                         _ => "",
                     };
                     let line = if i < 6 {
-                        "border-r border-line-faint"
+                        "border-e border-line-faint"
                     } else {
                         ""
                     };
@@ -1069,7 +1091,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                                 _ => "text-fg",
                             };
                             let text = match day.day() {
-                                1 => day.strftime(&byo_kit::formats::shown("%-d %b")).to_string(),
+                                1 => byo_kit::formats::time(day, "%-d %b"),
                                 n => n.to_string(),
                             };
                             page.text(&format!("{id}-{i}-n"), &text, &format!("text-sm {look}"));
@@ -1083,7 +1105,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                             val("height", format!("{LINE}")),
                         ];
                         page.put_with("view", &format!("{id}-{i}-m"), &props, |page| {
-                            let text = format!("{} more", more[i as usize]);
+                            let text = trn!("{count} more", "{count} more", more[i as usize]);
                             page.text(&format!("{id}-{i}-mt"), &text, "text-xs text-fg-muted");
                         });
                     }
@@ -1128,11 +1150,11 @@ fn week_frame(agenda: &Agenda) -> Part {
             let class = format!("w-full shrink-0 flex flex-row border-b border-line-faint {end}");
             page.view("above-row", &class, |page| {
                 let props = [
-                    val("class", "shrink-0 flex items-center justify-end pr-2"),
+                    val("class", "shrink-0 flex items-center justify-end pe-2"),
                     val("width", format!("{GUTTER}")),
                 ];
                 page.put_with("view", "above-name", &props, |page| {
-                    page.text("above-text", "All day", "text-[10px] text-fg-faint");
+                    page.text("above-text", tr!("All day"), "text-[10px] text-fg-faint");
                 });
                 let props = [
                     val("class", "relative flex-1 min-w-0"),
@@ -1155,7 +1177,7 @@ fn week_frame(agenda: &Agenda) -> Part {
                             val("top", format!("{}", f64::from(hour) * HOUR - 8.0)),
                         ];
                         page.put_with("view", &format!("hour-{hour}"), &props, |page| {
-                            page.view(&format!("hour-{hour}-b"), "w-[52px] shrink-0 flex justify-end pr-2", |page| {
+                            page.view(&format!("hour-{hour}-b"), "w-[52px] shrink-0 flex justify-end pe-2", |page| {
                                 page.text(&format!("hour-{hour}-t"), &format!("{hour}:00"), "text-[10px] text-fg-faint");
                             });
                             page.view(&format!("hour-{hour}-l"), "flex-1 h-px bg-line-faint", |_| ());
@@ -1204,7 +1226,7 @@ fn week(agenda: &Agenda) -> Vec<Part> {
                 let props = [
                     val(
                         "class",
-                        format!("absolute top-0 h-full border-l border-line-faint {back}"),
+                        format!("absolute top-0 h-full border-s border-line-faint {back}"),
                     ),
                     val("left", format!("{:.1}", f64::from(i) * column)),
                     val("width", format!("{column:.1}")),
@@ -1281,13 +1303,12 @@ fn results(agenda: &Agenda) -> Part {
         let class = "flex-col p-2 pb-safe-or-2";
         page.scroll("results", "absolute inset-0", class, |page| {
             if agenda.results.is_empty() {
-                page.text("no-results", "No Results", "text-sm text-fg-muted p-3");
+                page.text("no-results", tr!("No Results"), "text-sm text-fg-muted p-3");
             }
             for (i, event) in agenda.results.iter().enumerate() {
                 let mut when = words::show_date(event.start.date());
                 if !event.is_all_day {
-                    let format = byo_kit::formats::shown("  %H:%M");
-                    when += &event.start.strftime(&format).to_string();
+                    when += &format!("  {}", byo_kit::formats::time(event.start, "%H:%M"));
                 }
                 event_row(agenda, &format!("result-{i}"), event, &when, page);
             }

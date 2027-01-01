@@ -446,7 +446,7 @@ impl Launcher {
             }
             known.extend(apps.iter().map(|a| a.id.clone()));
             all.push(Entry {
-                label: (*name).to_owned(),
+                label: byo_kit::tr_now!(name).to_owned(),
                 icon: (*icon).to_owned(),
                 does: None,
                 inside: apps.into_iter().map(entry).collect(),

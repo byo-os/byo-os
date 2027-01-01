@@ -8,6 +8,7 @@ use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if, shorten};
 use byo_kit::props::{get, number};
+use byo_kit::{tr, tr_now};
 
 use super::{App, Win};
 use crate::paper::{Mark, Spot};
@@ -338,13 +339,13 @@ impl App {
             .unwrap_or_default();
         let has_some = !selected.trim().is_empty();
         let mut rows = vec![
-            Row::can("copy", "Copy", has_some),
-            Row::new("paragraph", "Select Paragraph"),
+            Row::can("copy", tr!("Copy"), has_some),
+            Row::new("paragraph", tr!("Select Paragraph")),
         ];
         if self.tools.dictionary().is_some() && has_some {
-            let label = format!(
-                "Look Up “{}”",
-                shorten(
+            let label = tr!(
+                "Look Up “{text}”",
+                text = shorten(
                     &selected.split_whitespace().collect::<Vec<_>>().join(" "),
                     24
                 )
@@ -354,21 +355,22 @@ impl App {
         if let Win::Book(_) = win {
             rows.push(Row::Line);
             let colors = crate::library::COLORS.iter();
-            let colors = colors
-                .map(|(name, label, _)| Row::can(&format!("highlight-{name}"), label, has_some));
-            rows.push(Row::Menu("Highlight", colors.collect()));
-            rows.push(Row::can("note", "Add Note…", has_some));
+            let colors = colors.map(|(name, label, _)| {
+                Row::can(&format!("highlight-{name}"), tr_now!(label), has_some)
+            });
+            rows.push(Row::Menu(tr!("Highlight"), colors.collect()));
+            rows.push(Row::can("note", tr!("Add Note…"), has_some));
         }
         if self.tools.reader().is_some() {
             rows.push(Row::Line);
             rows.push(match self.tools.is_speaking() {
-                true => Row::new("stop", "Stop Speaking"),
+                true => Row::new("stop", tr!("Stop Speaking")),
                 false => Row::new(
                     "speak",
                     if has_some {
-                        "Speak from Here"
+                        tr!("Speak from Here")
                     } else {
-                        "Speak Text"
+                        tr!("Speak Text")
                     },
                 ),
             });
@@ -381,26 +383,31 @@ impl App {
         let can = |is_larger| settings::resized(&self.settings, is_larger).is_some();
         let theme = self.settings.get("theme");
         let mut rows = vec![
-            Row::can("larger", "Larger Text", can(true)),
-            Row::can("smaller", "Smaller Text", can(false)),
+            Row::can("larger", tr!("Larger Text"), can(true)),
+            Row::can("smaller", tr!("Smaller Text"), can(false)),
             Row::Line,
         ];
         let themes = settings::THEMES.iter();
         rows.extend(themes.map(|(name, label)| {
-            Row::check(&format!("theme-{name}"), label, "radio", theme == *name)
+            Row::check(
+                &format!("theme-{name}"),
+                tr_now!(label),
+                "radio",
+                theme == *name,
+            )
         }));
         if is_book {
             let is_paged = self.is_paged();
             rows.push(Row::Line);
-            rows.push(Row::check("layout-pages", "Pages", "radio", is_paged));
+            rows.push(Row::check("layout-pages", tr!("Pages"), "radio", is_paged));
             rows.push(Row::check(
                 "layout-scroll",
-                "Continuous Scroll",
+                tr!("Continuous Scroll"),
                 "radio",
                 !is_paged,
             ));
         }
-        rows.extend([Row::Line, Row::new("settings", "Settings…")]);
+        rows.extend([Row::Line, Row::new("settings", tr!("Settings…"))]);
         rows
     }
 
@@ -617,7 +624,7 @@ impl App {
 pub fn look_button() -> Vec<Prop> {
     vec![
         val("name", "look"),
-        val("label", "Text Appearance"),
+        val("label", tr!("Text Appearance")),
         val("icon", "sf:textformat.size fd:preferences-desktop-font"),
         flag("always"),
     ]

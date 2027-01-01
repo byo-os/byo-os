@@ -4,6 +4,7 @@
 
 use byo::Prop;
 use byo_kit::out::val;
+use byo_kit::tr_later;
 
 use crate::LINK;
 use crate::model::{Device, State};
@@ -48,52 +49,52 @@ pub struct Action {
 pub static ACTIONS: [Action; 7] = [
     Action {
         name: "files",
-        label: "Open Files",
-        word: "Files",
+        label: tr_later!("Open Files"),
+        word: tr_later!("Files"),
         icon: "sf:folder fd:folder",
         services: &["shell"],
         how: How::Folder,
         is_for_people: false,
         can_wait: false,
-        failed: "Can’t open the files",
+        failed: tr_later!("Can’t open the files"),
     },
     Action {
         name: "terminal",
-        label: "Open Terminal",
-        word: "Terminal",
+        label: tr_later!("Open Terminal"),
+        word: tr_later!("Terminal"),
         icon: "sf:terminal fd:utilities-terminal",
         services: &["shell"],
         how: How::Pages("apps:byo-terminal"),
         is_for_people: false,
         can_wait: false,
-        failed: "Can’t open the terminal",
+        failed: tr_later!("Can’t open the terminal"),
     },
     Action {
         name: "apps",
-        label: "Open Apps",
-        word: "Apps",
+        label: tr_later!("Open Apps"),
+        word: tr_later!("Apps"),
         icon: "sf:square.grid.2x2 fd:view-app-grid fd:view-grid",
         services: &["shell"],
         how: How::Pages("apps:byo-remote-apps"),
         is_for_people: false,
         can_wait: false,
-        failed: "Can’t open the apps",
+        failed: tr_later!("Can’t open the apps"),
     },
     Action {
         name: "desktop",
-        label: "Show Screen",
-        word: "Screen",
+        label: tr_later!("Show Screen"),
+        word: tr_later!("Screen"),
         icon: "sf:display fd:video-display",
         services: &["screen"],
         how: How::Pages("apps:byo-remote-desktop"),
         is_for_people: true,
         can_wait: false,
-        failed: "Can’t show the screen",
+        failed: tr_later!("Can’t show the screen"),
     },
     Action {
         name: "send",
-        label: "Send…",
-        word: "Send",
+        label: tr_later!("Send…"),
+        word: tr_later!("Send"),
         icon: "sf:paperplane fd:document-send",
         services: &["transfer", "send"],
         how: How::Files {
@@ -102,12 +103,12 @@ pub static ACTIONS: [Action; 7] = [
         },
         is_for_people: true,
         can_wait: true,
-        failed: "Can’t send the files",
+        failed: tr_later!("Can’t send the files"),
     },
     Action {
         name: "input",
-        label: "Use as Trackpad and Keyboard",
-        word: "Trackpad",
+        label: tr_later!("Use as Trackpad and Keyboard"),
+        word: tr_later!("Trackpad"),
         icon: "sf:rectangle.and.hand.point.up.left fd:input-touchpad",
         services: &["input"],
         how: How::Ask {
@@ -116,11 +117,11 @@ pub static ACTIONS: [Action; 7] = [
         },
         is_for_people: false,
         can_wait: false,
-        failed: "Can’t control this device",
+        failed: tr_later!("Can’t control this device"),
     },
     Action {
         name: "ring",
-        label: "Ring",
+        label: tr_later!("Ring"),
         word: "",
         icon: "",
         services: &["ring"],
@@ -130,7 +131,7 @@ pub static ACTIONS: [Action; 7] = [
         },
         is_for_people: false,
         can_wait: false,
-        failed: "Can’t ring this device",
+        failed: tr_later!("Can’t ring this device"),
     },
 ];
 

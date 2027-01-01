@@ -4,9 +4,10 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{share, split};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use super::{APP, Entry, List, State, Translate};
-use crate::words::PHRASES;
+use crate::words::{self, PHRASES};
 
 /// Narrower windows have either the list or the rest. `navigation-view` does that by itself, at the same width.
 pub const NARROW: f64 = 672.0;
@@ -19,46 +20,46 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New", "Ctrl+N"),
-            ("open", "Open…", "Ctrl+O"),
+            ("new", tr_later!("New"), "Ctrl+N"),
+            ("open", tr_later!("Open…"), "Ctrl+O"),
             LINE,
             ("share", share::LABEL, ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("history", "History", "Ctrl+1"),
-            ("favorites", "Favorites", "Ctrl+2"),
-            ("phrases", "Phrases", "Ctrl+3"),
+            ("history", tr_later!("History"), "Ctrl+1"),
+            ("favorites", tr_later!("Favorites"), "Ctrl+2"),
+            ("phrases", tr_later!("Phrases"), "Ctrl+3"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Translation",
+        trc_later!("menu", "Translation"),
         &[
-            ("translate", "Translate", "Ctrl+Enter"),
-            ("swap", "Swap Languages", "Ctrl+Shift+S"),
+            ("translate", tr_later!("Translate"), "Ctrl+Enter"),
+            ("swap", tr_later!("Swap Languages"), "Ctrl+Shift+S"),
             LINE,
-            ("copy-result", "Copy Translation", "Ctrl+Shift+C"),
-            ("favorite", "Favorite", "Ctrl+D"),
-            ("forget", "Delete from History", ""),
+            ("copy-result", tr_later!("Copy Translation"), "Ctrl+Shift+C"),
+            ("favorite", tr_later!("Favorite"), "Ctrl+D"),
+            ("forget", tr_later!("Delete from History"), ""),
             LINE,
-            ("clear", "Clear History…", ""),
+            ("clear", tr_later!("Clear History…"), ""),
             LINE,
-            ("provider", "Writing Tools Settings…", ""),
+            ("provider", tr_later!("Writing Tools Settings…"), ""),
         ],
     ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Translate"),
+        val("title", tr!("Translate")),
         val("app-id", APP),
         val("width", "900"),
         val("height", "520"),
@@ -84,7 +85,7 @@ pub fn window(page: &mut Page) {
                 page.put_with("navigation-view", "nav", &navigation(false), |page| {
                     page.slot("sidebar", |page| {
                         let class =
-                            "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+                            "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
                         page.view("side", class, |page| {
                             page.view("side-top", split::ABOVE_LIST, |_| ());
                             let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
@@ -104,8 +105,8 @@ fn navigation(has_side: bool) -> [Prop; 9] {
         // What someone has translated is nothing for addresses, which are kept.
         flag("private"),
         val("toolbar", "bar-top"),
-        val("title", "Translate"),
-        val("sidebar-title", "Translations"),
+        val("title", tr!("Translate")),
+        val("sidebar-title", tr!("Translations")),
         val("class", "w-full h-full"),
         val("showing", if has_side { "sidebar" } else { "content" }),
         val("name", APP),
@@ -145,7 +146,7 @@ fn toolbar(app: &Translate) -> Vec<Part> {
         all.push(split::toggle("nav"));
         all.push(Part::new("toolbar-item", "title", |id, page| {
             let props = [
-                val("label", "Title"),
+                val("label", tr!("Title")),
                 val("min-width", "60"),
                 val("class", "flex-row items-center px-1"),
                 flag("flexible"),
@@ -153,7 +154,7 @@ fn toolbar(app: &Translate) -> Vec<Part> {
             ];
             page.put_with("toolbar-item", id, &props, |page| {
                 let class = "text-sm font-semibold text-fg truncate w-full";
-                page.text("title-name", "Translate", class);
+                page.text("title-name", tr!("Translate"), class);
             });
         }));
     } else {
@@ -164,7 +165,7 @@ fn toolbar(app: &Translate) -> Vec<Part> {
     all.push(Part::new("button", "do-open", |id, page| {
         let props = [
             val("name", "open"),
-            val("label", "Open"),
+            val("label", tr!("Open")),
             val("icon", "sf:doc.text fd:document-open"),
         ];
         page.put("button", id, &props);
@@ -203,10 +204,15 @@ fn list(app: &mut Translate, page: &mut Page) {
         let props = [
             val(
                 "options",
-                "history=History\nfavorites=Favorites\nphrases=Phrases",
+                format!(
+                    "history={}\nfavorites={}\nphrases={}",
+                    tr!("History"),
+                    tr!("Favorites"),
+                    tr!("Phrases")
+                ),
             ),
             val("value", which),
-            val("aria-label", "Show"),
+            val("aria-label", tr!("Show")),
             val("class", "w-full"),
         ];
         page.put("segmented", id, &props);
@@ -218,8 +224,8 @@ fn list(app: &mut Translate, page: &mut Page) {
     if app.list == List::Phrases {
         for (i, row) in phrases().enumerate() {
             let (label, is_heading) = match row {
-                Row::Heading(title) => (title, true),
-                Row::Phrase(phrase) => (phrase, false),
+                Row::Heading(title) => (tr_now!(title), true),
+                Row::Phrase(phrase) => (words::phrase(phrase).0, false),
             };
             if !is_heading && label == app.text {
                 selected = Some(i);
@@ -262,16 +268,17 @@ fn list(app: &mut Translate, page: &mut Page) {
 
 fn languages(app: &Translate) -> Part {
     let detected = match (&app.from, app.source()) {
-        (None, Some(name)) => format!("{name} (Detected)"),
-        _ => "Detect Language".to_owned(),
+        (None, Some(name)) => tr!("{language} (Detected)", language = words::shown(name)),
+        _ => tr!("Detect Language").to_owned(),
     };
     let names = app.languages();
     let mut from = vec![format!("{DETECT}={detected}")];
+    let option = |name: &str| format!("{name}={}", words::shown(name));
     let known = byo_kit::language::LANGUAGES.iter();
-    from.extend(known.map(|(_, name)| format!("{name}={name}")));
-    let mut to: Vec<_> = names.iter().map(|n| format!("{n}={n}")).collect();
+    from.extend(known.map(|(_, name)| option(name)));
+    let mut to: Vec<_> = names.iter().map(|n| option(n)).collect();
     if !names.contains(&app.to) {
-        to.insert(0, format!("{0}={0}", app.to));
+        to.insert(0, option(&app.to));
     }
     let (from, to) = (from.join("\n"), to.join("\n"));
     Part::new("view", "languages", |id, page| {
@@ -282,18 +289,24 @@ fn languages(app: &Translate) -> Part {
                 let props = [
                     val("options", from.as_str()),
                     val("value", app.from.as_deref().unwrap_or(DETECT)),
-                    val("aria-label", "Translate from"),
+                    val("aria-label", tr!("Translate from")),
                     val("class", "w-full"),
                 ];
                 page.put("select", "from", &props);
             });
             let icon = "sf:arrow.left.arrow.right fd:object-flip-horizontal";
-            button("do-swap", icon, "Swap Languages", app.can("swap"), page);
+            button(
+                "do-swap",
+                icon,
+                tr!("Swap Languages"),
+                app.can("swap"),
+                page,
+            );
             page.view("to-box", "flex-1 min-w-0 flex-row", |page| {
                 let props = [
                     val("options", to.as_str()),
                     val("value", app.to.as_str()),
-                    val("aria-label", "Translate to"),
+                    val("aria-label", tr!("Translate to")),
                     val("class", "w-full"),
                 ];
                 page.put("select", "to", &props);
@@ -310,8 +323,8 @@ fn panes() -> Part {
             let pane = "w-full flex-1 min-w-0 min-h-0 flex-col";
             page.view("source-pane", pane, |page| {
                 let props = [
-                    val("placeholder", "Enter text"),
-                    val("aria-label", "Text"),
+                    val("placeholder", tr!("Enter text")),
+                    val("aria-label", tr!("Text")),
                     val("events", "input"),
                     val("variant", "plain"),
                     val("class", "w-full flex-1 min-h-0"),
@@ -325,8 +338,8 @@ fn panes() -> Part {
             page.view("between", line, |_| ());
             page.view("result-pane", pane, |page| {
                 let props = [
-                    val("placeholder", "Translation"),
-                    val("aria-label", "Translation"),
+                    val("placeholder", tr!("Translation")),
+                    val("aria-label", tr!("Translation")),
                     val("variant", "plain"),
                     val("spelling", "off"),
                     val("class", "w-full flex-1 min-h-0"),
@@ -345,15 +358,15 @@ const FOOT: &str = "w-full flex-row items-center gap-2 px-3 py-2";
 
 fn speaker(app: &Translate, id: &str, name: &str, page: &mut Page) {
     let (icon, label) = match app.tools.is_speaking() {
-        true => ("sf:stop.fill fd:media-playback-stop", "Stop Speaking"),
-        false => ("sf:speaker.wave.2 fd:audio-volume-high", "Speak"),
+        true => ("sf:stop.fill fd:media-playback-stop", tr!("Stop Speaking")),
+        false => ("sf:speaker.wave.2 fd:audio-volume-high", tr!("Speak")),
     };
     button(id, icon, label, app.can(name), page);
 }
 
 fn copier(id: &str, can: bool, page: &mut Page) {
     let icon = "sf:doc.on.doc fd:edit-copy";
-    button(id, icon, "Copy", can, page);
+    button(id, icon, tr!("Copy"), can, page);
 }
 
 fn texts(app: &mut Translate, page: &mut Page) {
@@ -368,7 +381,7 @@ fn texts(app: &mut Translate, page: &mut Page) {
             copier("do-copy-source", app.can("copy-source"), page);
             page.view("source-space", "flex-1", |_| ());
             if !app.is_live() || app.can_translate() && app.due.is_none() {
-                let mut props = vec![val("label", "Translate"), val("variant", "primary")];
+                let mut props = vec![val("label", tr!("Translate")), val("variant", "primary")];
                 flag_if(&mut props, "disabled", !app.can("translate"));
                 page.put("button", "do-translate", &props);
             }
@@ -383,15 +396,15 @@ fn texts(app: &mut Translate, page: &mut Page) {
             speaker(app, "do-speak-result", "speak-result", page);
             copier("do-copy-result", app.can("copy-result"), page);
             let (icon, label) = match is_favorite {
-                true => ("sf:star.fill fd:starred", "Remove from Favorites"),
-                false => ("sf:star fd:non-starred", "Add to Favorites"),
+                true => ("sf:star.fill fd:starred", tr!("Remove from Favorites")),
+                false => ("sf:star fd:non-starred", tr!("Add to Favorites")),
             };
             button("do-favorite", icon, label, app.can("favorite"), page);
             let status = match app.state {
-                State::Working(_) if app.who.is_empty() => "Translating…",
+                State::Working(_) if app.who.is_empty() => tr!("Translating…"),
                 _ => &app.who,
             };
-            let class = "flex-1 min-w-0 text-xs text-fg-muted text-right truncate";
+            let class = "flex-1 min-w-0 text-xs text-fg-muted text-end truncate";
             page.text("status", status, class);
         });
     });
@@ -410,9 +423,9 @@ fn foot(app: &Translate) -> Part {
     let who = app.who_gets_it();
     let text = match (trouble, is_there, who) {
         (Some(why), ..) => why.to_owned(),
-        (_, false, _) => "To translate, choose a provider for Writing Tools.".to_owned(),
-        (_, _, Some(who)) => format!("Text you translate is sent to {who}."),
-        _ if app.leaves => "This model isn’t on this computer.".to_owned(),
+        (_, false, _) => tr!("To translate, choose a provider for Writing Tools.").to_owned(),
+        (_, _, Some(who)) => tr!("Text you translate is sent to {who}.", who),
+        _ if app.leaves => tr!("This model isn’t on this computer.").to_owned(),
         _ => String::new(),
     };
     Part::new("view", "foot", |id, page| {
@@ -437,7 +450,7 @@ fn foot(app: &Translate) -> Part {
                 &format!("flex-1 min-w-0 text-xs {color}"),
             );
             if !is_there {
-                let props = [val("label", "Open Settings…"), val("size", "sm")];
+                let props = [val("label", tr!("Open Settings…")), val("size", "sm")];
                 page.put("button", "do-provider", &props);
             }
         });

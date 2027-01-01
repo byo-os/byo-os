@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr ""
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr ""
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr ""
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr ""
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr ""

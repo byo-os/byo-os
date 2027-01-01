@@ -1,0 +1,933 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa Afar
+l ab Abchazisch
+l ace Atjehs
+l ach Akoli
+l ada Adangme
+l ady Adygees
+l ae Avestisch
+l aeb Tunesisch Arabisch
+l af Afrikaans
+l afh Afrihili
+l agq Aghem
+l ain Aino
+l ak Akan
+l akk Akkadisch
+l akz Alabama
+l ale Aleoetisch
+l aln Gegisch
+l alt Zuid-Altaïsch
+l am Amhaars
+l an Aragonees
+l ang Oudengels
+l ann Obolo
+l anp Angika
+l apc Levantijns-Arabisch
+l ar Arabisch
+l arc Aramees
+l arn Mapudungun
+l aro Araona
+l arp Arapaho
+l arq Algerijns Arabisch
+l ars Nadjdi-Arabisch
+l arw Arawak
+l ary Marokkaans Arabisch
+l arz Egyptisch Arabisch
+l as Assamees
+l asa Asu
+l ase Amerikaanse Gebarentaal
+l ast Asturisch
+l atj Atikamekw
+l av Avarisch
+l avk Kotava
+l awa Awadhi
+l ay Aymara
+l az Azerbeidzjaans
+l ba Basjkiers
+l bal Beloetsji
+l ban Balinees
+l bar Beiers
+l bas Basa
+l bax Bamoun
+l bbc Batak Toba
+l bbj Ghomala’
+l be Belarussisch
+l bej Beja
+l bem Bemba
+l bew Bataviaans
+l bez Bena
+l bfd Bafut
+l bfq Badaga
+l bg Bulgaars
+l bgc Haryanvi
+l bgn Westers Beloetsji
+l bho Bhojpuri
+l bi Bislama
+l bik Bikol
+l bin Bini
+l bjn Banjar
+l bkm Kom
+l bla Siksika
+l blo Anii
+l blt Tai Dam
+l bm Bambara
+l bn Bengaals
+l bo Tibetaans
+l bpy Bishnupriya
+l bqi Bakhtiari
+l br Bretons
+l bra Braj
+l brh Brahui
+l brx Bodo
+l bs Bosnisch
+l bss Akoose
+l bua Boerjatisch
+l bug Buginees
+l bum Bulu
+l byn Blin
+l byv Medumba
+l ca Catalaans
+l cad Caddo
+l car Caribisch
+l cay Cayuga
+l cch Atsam
+l ccp Chakma
+l ce Tsjetsjeens
+l ceb Cebuano
+l cgg Chiga
+l ch Chamorro
+l chb Chibcha
+l chg Chagatai
+l chk Chuukees
+l chm Mari
+l chn Chinook Jargon
+l cho Choctaw
+l chp Chipewyan
+l chr Cherokee
+l chy Cheyenne
+l cic Chickasaw
+l ckb Soranî
+l clc Chilcotin
+l co Corsicaans
+l cop Koptisch
+l cps Capiznon
+l cr Cree
+l crg Michif
+l crh Krim-Tataars
+l crj Zuidoost-Cree
+l crk Plains Cree
+l crl Noordoost-Cree
+l crm Moose Cree
+l crr Carolina Algonkisch
+l crs Seychellencreools
+l cs Tsjechisch
+l csb Kasjoebisch
+l csw Swampy Cree
+l cu Kerkslavisch
+l cv Tsjoevasjisch
+l cy Welsh
+l da Deens
+l dak Dakota
+l dar Dargwa
+l dav Taita
+l de Duits
+l del Delaware
+l den Slavey
+l dgr Dogrib
+l din Dinka
+l dje Zarma
+l doi Dogri
+l dsb Nedersorbisch
+l dtp Dusun
+l dua Duala
+l dum Middelnederlands
+l dv Divehi
+l dyo Jola-Fonyi
+l dyu Dyula
+l dz Dzongkha
+l dzg Dazaga
+l ebu Embu
+l ee Ewe
+l efi Efik
+l egl Emiliano
+l egy Oudegyptisch
+l eka Ekajuk
+l el Grieks
+l elx Elamitisch
+l en Engels
+l enm Middelengels
+l eo Esperanto
+l es Spaans
+l esu Yupik
+l et Estisch
+l eu Baskisch
+l ewo Ewondo
+l ext Extremeens
+l fa Perzisch
+l fan Fang
+l fat Fanti
+l ff Fulah
+l fi Fins
+l fil Filipijns
+l fit Tornedal-Fins
+l fj Fijisch
+l fo Faeröers
+l fon Fon
+l fr Frans
+l frc Cajun-Frans
+l frm Middelfrans
+l fro Oudfrans
+l frp Arpitaans
+l frr Noord-Fries
+l frs Oost-Fries
+l fur Friulisch
+l fy Fries
+l ga Iers
+l gaa Ga
+l gag Gagaoezisch
+l gan Ganyu
+l gay Gayo
+l gba Gbaya
+l gbz Zoroastrisch Dari
+l gd Schots-Gaelisch
+l gez Ge’ez
+l gil Gilbertees
+l gl Galicisch
+l glk Gilaki
+l gmh Middelhoogduits
+l gn Guaraní
+l goh Oudhoogduits
+l gon Gondi
+l gor Gorontalo
+l got Gothisch
+l grb Grebo
+l grc Oudgrieks
+l gsw Zwitserduits
+l gu Gujarati
+l guc Wayuu
+l gur Gurune
+l guz Gusii
+l gv Manx
+l gwi Gwichʼin
+l ha Hausa
+l hai Haida
+l hak Hakka
+l haw Hawaïaans
+l hax Zuid-Haida
+l he Hebreeuws
+l hi Hindi
+l hif Fijisch Hindi
+l hil Hiligaynon
+l hit Hettitisch
+l hmn Hmong
+l hnj Hmong Njua
+l ho Hiri Motu
+l hr Kroatisch
+l hsb Oppersorbisch
+l hsn Xiangyu
+l ht Haïtiaans Creools
+l hu Hongaars
+l hup Hupa
+l hur Halkomelem
+l hy Armeens
+l hz Herero
+l ia Interlingua
+l iba Iban
+l ibb Ibibio
+l id Indonesisch
+l ie Interlingue
+l ig Igbo
+l ii Yi
+l ik Inupiaq
+l ikt Westelijk Canadees Inuktitut
+l ilo Iloko
+l inh Ingoesjetisch
+l io Ido
+l is IJslands
+l it Italiaans
+l iu Inuktitut
+l izh Ingrisch
+l ja Japans
+l jam Jamaicaans Creools
+l jbo Lojban
+l jgo Ngomba
+l jmc Machame
+l jpr Judeo-Perzisch
+l jrb Judeo-Arabisch
+l jut Jutlands
+l jv Javaans
+l ka Georgisch
+l kaa Karakalpaks
+l kab Kabylisch
+l kac Kachin
+l kaj Jju
+l kam Kamba
+l kaw Kawi
+l kbd Kabardisch
+l kbl Kanembu
+l kcg Tyap
+l kde Makonde
+l kea Kaapverdisch Creools
+l kek Qʼeqchiʼ
+l ken Kenyang
+l kfo Koro
+l kg Kongo
+l kgp Kaingang
+l kha Khasi
+l kho Khotanees
+l khq Koyra Chiini
+l khw Khowar
+l ki Gikuyu
+l kiu Kirmanckî
+l kj Kuanyama
+l kk Kazachs
+l kkj Kako
+l kl Groenlands
+l kln Kalenjin
+l km Khmer
+l kmb Kimbundu
+l kn Kannada
+l ko Koreaans
+l koi Komi-Permjaaks
+l kok Konkani
+l kos Kosraeaans
+l kpe Kpelle
+l kr Kanuri
+l krc Karatsjaj-Balkarisch
+l kri Krio
+l krj Kinaray-a
+l krl Karelisch
+l kru Kurukh
+l ks Kasjmiri
+l ksb Shambala
+l ksf Bafia
+l ksh Kölsch
+l ku Koerdisch
+l kum Koemuks
+l kut Kutenai
+l kv Komi
+l kw Cornish
+l kwk Kwakʼwala
+l kxv Kuvi
+l ky Kirgizisch
+l la Latijn
+l lad Ladino
+l lag Langi
+l lah Lahnda
+l lam Lamba
+l lb Luxemburgs
+l lez Lezgisch
+l lfn Lingua Franca Nova
+l lg Luganda
+l li Limburgs
+l lij Ligurisch
+l lil Lillooet
+l liv Lijfs
+l lkt Lakota
+l lmo Lombardisch
+l ln Lingala
+l lo Laotiaans
+l lol Mongo
+l lou Louisiana-Creools
+l loz Lozi
+l lrc Noordelijk Luri
+l lsm Saamia
+l lt Litouws
+l ltg Letgaals
+l lu Luba-Katanga
+l lua Luba-Lulua
+l lui Luiseno
+l lun Lunda
+l luo Luo
+l lus Mizo
+l luy Luyia
+l lv Lets
+l lzh Klassiek Chinees
+l lzz Lazisch
+l mad Madoerees
+l maf Mafa
+l mag Magahi
+l mai Maithili
+l mak Makassaars
+l man Mandingo
+l mas Maa
+l mde Maba
+l mdf Moksja
+l mdr Mandar
+l men Mende
+l mer Meru
+l mfe Morisyen
+l mg Malagassisch
+l mga Middeliers
+l mgh Makhuwa-Meetto
+l mgo Meta’
+l mh Marshallees
+l mi Maori
+l mic Mi’kmaq
+l min Minangkabau
+l mk Macedonisch
+l ml Malayalam
+l mn Mongools
+l mnc Mantsjoe
+l mni Meitei
+l moe Innu-aimun
+l moh Mohawk
+l mos Mossi
+l mr Marathi
+l mrj West-Mari
+l ms Maleis
+l mt Maltees
+l mua Mundang
+l mus Creek
+l mwl Mirandees
+l mwr Marwari
+l mwv Mentawai
+l my Birmaans
+l mye Myene
+l myv Erzja
+l mzn Mazanderani
+l na Nauruaans
+l nan Minnanyu
+l nap Napolitaans
+l naq Nama
+l nb Noors - Bokmål
+l nd Noord-Ndebele
+l nds Nedersaksisch
+l ne Nepalees
+l new Newari
+l ng Ndonga
+l nia Nias
+l niu Niueaans
+l njo Ao Naga
+l nl Nederlands
+l nmg Ngumba
+l nn Noors - Nynorsk
+l nnh Ngiemboon
+l no Noors
+l nog Nogai
+l non Oudnoors
+l nov Novial
+l nqo N’Ko
+l nr Zuid-Ndbele
+l nso Noord-Sotho
+l nus Nuer
+l nv Navajo
+l nwc Klassiek Nepalbhasa
+l ny Nyanja
+l nym Nyamwezi
+l nyn Nyankole
+l nyo Nyoro
+l nzi Nzima
+l oc Occitaans
+l oj Ojibwa
+l ojb Noordwest-Ojibwe
+l ojc Centraal Ojibwa
+l ojs Oji-Cree
+l ojw West-Ojibwe
+l oka Okanagan
+l om Afaan Oromo
+l or Odia
+l os Ossetisch
+l osa Osage
+l ota Ottomaans-Turks
+l pa Punjabi
+l pag Pangasinan
+l pal Pahlavi
+l pam Pampanga
+l pap Papiaments
+l pau Palaus
+l pcd Picardisch
+l pcm Nigeriaans Pidgin
+l pdc Pennsylvania-Duits
+l pdt Plautdietsch
+l peo Oudperzisch
+l pfl Paltsisch
+l phn Foenicisch
+l pi Pali
+l pis Pijin
+l pl Pools
+l pms Piëmontees
+l pnt Pontisch
+l pon Pohnpeiaans
+l pqm Maliseet-Passamaquoddy
+l prg Oudpruisisch
+l pro Oudprovençaals
+l ps Pasjtoe
+l pt Portugees
+l qu Quechua
+l quc K’iche’
+l qug Kichwa
+l raj Rajasthani
+l rap Rapanui
+l rar Rarotongan
+l rgn Romagnol
+l rhg Rohingya
+l rif Riffijns
+l rm Reto-Romaans
+l rn Kirundi
+l ro Roemeens
+l rof Rombo
+l rom Romani
+l rtm Rotumaans
+l ru Russisch
+l rue Roetheens
+l rug Roviana
+l rup Aroemeens
+l rw Kinyarwanda
+l rwk Rwa
+l sa Sanskriet
+l sad Sandawe
+l sah Jakoets
+l sam Samaritaans-Aramees
+l saq Samburu
+l sas Sasak
+l sat Santali
+l saz Saurashtra
+l sba Ngambay
+l sbp Sangu
+l sc Sardijns
+l scn Siciliaans
+l sco Schots
+l sd Sindhi
+l sdc Sassarees
+l sdh Pahlavani
+l se Noord-Samisch
+l see Seneca
+l seh Sena
+l sei Seri
+l sel Selkoeps
+l ses Koyraboro Senni
+l sg Sango
+l sga Oudiers
+l sgs Samogitisch
+l sh Servo-Kroatisch
+l shi Tashelhiyt
+l shn Shan
+l shu Tsjadisch Arabisch
+l si Singalees
+l sid Sidamo
+l sk Slowaaks
+l sl Sloveens
+l slh Zuid-Lushootseed
+l sli Silezisch Duits
+l sly Selayar
+l sm Samoaans
+l sma Zuid-Samisch
+l smj Lule-Samisch
+l smn Inari-Samisch
+l sms Skolt-Samisch
+l sn Shona
+l snk Soninke
+l so Somalisch
+l sog Sogdisch
+l sq Albanees
+l sr Servisch
+l srn Sranantongo
+l srr Serer
+l ss Swazi
+l ssy Saho
+l st Zuid-Sotho
+l stq Saterfries
+l str Straits Salish
+l su Soendanees
+l suk Sukuma
+l sus Soesoe
+l sux Soemerisch
+l sv Zweeds
+l sw Swahili
+l swb Shimaore
+l syc Klassiek Syrisch
+l syr Syrisch
+l szl Silezisch
+l ta Tamil
+l tce Zuid-Tutchone
+l tcy Tulu
+l te Telugu
+l tem Timne
+l teo Teso
+l ter Tereno
+l tet Tetun
+l tg Tadzjieks
+l tgx Tagish
+l th Thai
+l tht Tahltan
+l ti Tigrinya
+l tig Tigre
+l tiv Tiv
+l tk Turkmeens
+l tkl Tokelaus
+l tkr Tsakhur
+l tl Tagalog
+l tlh Klingon
+l tli Tlingit
+l tly Talysh
+l tmh Tamashek
+l tn Tswana
+l to Tongaans
+l tog Nyasa Tonga
+l tok Toki Pona
+l tpi Tok Pisin
+l tr Turks
+l tru Turoyo
+l trv Taroko
+l trw Torwali
+l ts Tsonga
+l tsd Tsakonisch
+l tsi Tsimshian
+l tt Tataars
+l ttm Noord-Tutchone
+l ttt Moslim Tat
+l tum Toemboeka
+l tvl Tuvaluaans
+l tw Twi
+l twq Tasawaq
+l ty Tahitiaans
+l tyv Toevaans
+l tzm Tamazight (Centraal-Marokko)
+l udm Oedmoerts
+l ug Oeigoers
+l uga Oegaritisch
+l uk Oekraïens
+l umb Umbundu
+l ur Urdu
+l uz Oezbeeks
+l vai Vai
+l ve Venda
+l vec Venetiaans
+l vep Wepsisch
+l vi Vietnamees
+l vls West-Vlaams
+l vmf Opperfrankisch
+l vmw Makhuwa
+l vo Volapük
+l vot Votisch
+l vro Võro
+l vun Vunjo
+l wa Waals
+l wae Walser
+l wal Wolaytta
+l war Waray
+l was Washo
+l wbp Warlpiri
+l wo Wolof
+l wuu Wuyu
+l xal Kalmuks
+l xh Xhosa
+l xmf Mingreels
+l xnr Kangri
+l xog Soga
+l yao Yao
+l yap Yapees
+l yav Yangben
+l ybb Yemba
+l yi Jiddisch
+l yo Yoruba
+l yrl Nheengatu
+l yue Kantonees
+l za Zhuang
+l zap Zapotec
+l zbl Blissymbolen
+l zea Zeeuws
+l zen Zenaga
+l zgh Standaard Marokkaanse Tamazight
+l zh Chinees
+l zu Zoeloe
+l zun Zuni
+l zza Zaza
+c AC Ascension
+c AD Andorra
+c AE Verenigde Arabische Emiraten
+c AF Afghanistan
+c AG Antigua en Barbuda
+c AI Anguilla
+c AL Albanië
+c AM Armenië
+c AO Angola
+c AQ Antarctica
+c AR Argentinië
+c AS Amerikaans-Samoa
+c AT Oostenrijk
+c AU Australië
+c AW Aruba
+c AX Åland
+c AZ Azerbeidzjan
+c BA Bosnië en Herzegovina
+c BB Barbados
+c BD Bangladesh
+c BE België
+c BF Burkina Faso
+c BG Bulgarije
+c BH Bahrein
+c BI Burundi
+c BJ Benin
+c BL Saint-Barthélemy
+c BM Bermuda
+c BN Brunei
+c BO Bolivia
+c BQ Caribisch Nederland
+c BR Brazilië
+c BS Bahama’s
+c BT Bhutan
+c BV Bouveteiland
+c BW Botswana
+c BY Belarus
+c BZ Belize
+c CA Canada
+c CC Cocoseilanden
+c CD Congo-Kinshasa
+c CF Centraal-Afrikaanse Republiek
+c CG Congo-Brazzaville
+c CH Zwitserland
+c CI Ivoorkust
+c CK Cookeilanden
+c CL Chili
+c CM Kameroen
+c CN China
+c CO Colombia
+c CP Clipperton
+c CQ Sark
+c CR Costa Rica
+c CU Cuba
+c CV Kaapverdië
+c CW Curaçao
+c CX Christmaseiland
+c CY Cyprus
+c CZ Tsjechië
+c DE Duitsland
+c DG Diego Garcia
+c DJ Djibouti
+c DK Denemarken
+c DM Dominica
+c DO Dominicaanse Republiek
+c DZ Algerije
+c EA Ceuta en Melilla
+c EC Ecuador
+c EE Estland
+c EG Egypte
+c EH Westelijke Sahara
+c ER Eritrea
+c ES Spanje
+c ET Ethiopië
+c FI Finland
+c FJ Fiji
+c FK Falklandeilanden
+c FM Micronesia
+c FO Faeröer
+c FR Frankrijk
+c GA Gabon
+c GB Verenigd Koninkrijk
+c GD Grenada
+c GE Georgië
+c GF Frans-Guyana
+c GG Guernsey
+c GH Ghana
+c GI Gibraltar
+c GL Groenland
+c GM Gambia
+c GN Guinee
+c GP Guadeloupe
+c GQ Equatoriaal-Guinea
+c GR Griekenland
+c GS Zuid-Georgia en Zuidelijke Sandwicheilanden
+c GT Guatemala
+c GU Guam
+c GW Guinee-Bissau
+c GY Guyana
+c HK Hongkong
+c HM Heard en McDonaldeilanden
+c HN Honduras
+c HR Kroatië
+c HT Haïti
+c HU Hongarije
+c IC Canarische Eilanden
+c ID Indonesië
+c IE Ierland
+c IL Israël
+c IM Isle of Man
+c IN India
+c IO Brits Indische Oceaanterritorium
+c IQ Irak
+c IR Iran
+c IS IJsland
+c IT Italië
+c JE Jersey
+c JM Jamaica
+c JO Jordanië
+c JP Japan
+c KE Kenia
+c KG Kirgizië
+c KH Cambodja
+c KI Kiribati
+c KM Comoren
+c KN Saint Kitts en Nevis
+c KP Noord-Korea
+c KR Zuid-Korea
+c KW Koeweit
+c KY Kaaimaneilanden
+c KZ Kazachstan
+c LA Laos
+c LB Libanon
+c LC Saint Lucia
+c LI Liechtenstein
+c LK Sri Lanka
+c LR Liberia
+c LS Lesotho
+c LT Litouwen
+c LU Luxemburg
+c LV Letland
+c LY Libië
+c MA Marokko
+c MC Monaco
+c MD Moldavië
+c ME Montenegro
+c MF Saint-Martin
+c MG Madagaskar
+c MH Marshalleilanden
+c MK Noord-Macedonië
+c ML Mali
+c MM Myanmar (Birma)
+c MN Mongolië
+c MO Macau
+c MP Noordelijke Marianen
+c MQ Martinique
+c MR Mauritanië
+c MS Montserrat
+c MT Malta
+c MU Mauritius
+c MV Maldiven
+c MW Malawi
+c MX Mexico
+c MY Maleisië
+c MZ Mozambique
+c NA Namibië
+c NC Nieuw-Caledonië
+c NE Niger
+c NF Norfolk
+c NG Nigeria
+c NI Nicaragua
+c NL Nederland
+c NO Noorwegen
+c NP Nepal
+c NR Nauru
+c NU Niue
+c NZ Nieuw-Zeeland
+c OM Oman
+c PA Panama
+c PE Peru
+c PF Frans-Polynesië
+c PG Papoea-Nieuw-Guinea
+c PH Filipijnen
+c PK Pakistan
+c PL Polen
+c PM Saint-Pierre en Miquelon
+c PN Pitcairneilanden
+c PR Puerto Rico
+c PS Palestina
+c PT Portugal
+c PW Palau
+c PY Paraguay
+c QA Qatar
+c RE Réunion
+c RO Roemenië
+c RS Servië
+c RU Rusland
+c RW Rwanda
+c SA Saoedi-Arabië
+c SB Salomonseilanden
+c SC Seychellen
+c SD Soedan
+c SE Zweden
+c SG Singapore
+c SH Sint-Helena
+c SI Slovenië
+c SJ Spitsbergen en Jan Mayen
+c SK Slowakije
+c SL Sierra Leone
+c SM San Marino
+c SN Senegal
+c SO Somalië
+c SR Suriname
+c SS Zuid-Soedan
+c ST Sao Tomé en Principe
+c SV El Salvador
+c SX Sint-Maarten
+c SY Syrië
+c SZ Eswatini
+c TA Tristan da Cunha
+c TC Turks- en Caicoseilanden
+c TD Tsjaad
+c TF Franse Gebieden in de zuidelijke Indische Oceaan
+c TG Togo
+c TH Thailand
+c TJ Tadzjikistan
+c TK Tokelau
+c TL Oost-Timor
+c TM Turkmenistan
+c TN Tunesië
+c TO Tonga
+c TR Turkije
+c TT Trinidad en Tobago
+c TV Tuvalu
+c TW Taiwan
+c TZ Tanzania
+c UA Oekraïne
+c UG Oeganda
+c UM Kleine afgelegen eilanden van de Verenigde Staten
+c US Verenigde Staten
+c UY Uruguay
+c UZ Oezbekistan
+c VA Vaticaanstad
+c VC Saint Vincent en de Grenadines
+c VE Venezuela
+c VG Britse Maagdeneilanden
+c VI Amerikaanse Maagdeneilanden
+c VN Vietnam
+c VU Vanuatu
+c WF Wallis en Futuna
+c WS Samoa
+c XK Kosovo
+c YE Jemen
+c YT Mayotte
+c ZA Zuid-Afrika
+c ZM Zambia
+c ZW Zimbabwe
+m AED Verenigde Arabische Emiraten-dirham
+m ARS Argentijnse peso
+m AUD Australische dollar
+m BRL Braziliaanse real
+m CAD Canadese dollar
+m CHF Zwitserse frank
+m CLP Chileense peso
+m CNY Chinese yuan
+m COP Colombiaanse peso
+m CZK Tsjechische kroon
+m DKK Deense kroon
+m EGP Egyptisch pond
+m EUR Euro
+m GBP Britse pond
+m HKD Hongkongse dollar
+m HUF Hongaarse forint
+m IDR Indonesische roepia
+m ILS Israëlische nieuwe shekel
+m INR Indiase roepie
+m IRR Iraanse rial
+m JPY Japanse yen
+m KRW Zuid-Koreaanse won
+m MNT Mongoolse tugrik
+m MXN Mexicaanse peso
+m MYR Maleisische ringgit
+m NOK Noorse kroon
+m NZD Nieuw-Zeelandse dollar
+m PHP Filipijnse peso
+m PLN Poolse zloty
+m RUB Russische roebel
+m SAR Saoedi-Arabische riyal
+m SEK Zweedse kroon
+m SGD Singaporese dollar
+m THB Thaise baht
+m TRY Turkse lira
+m TWD Nieuwe Taiwanese dollar
+m UAH Oekraïense hryvnia
+m USD Amerikaanse dollar
+m VND Vietnamese dong
+m ZAR Zuid-Afrikaanse rand

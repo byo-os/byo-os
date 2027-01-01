@@ -11,6 +11,7 @@ use byo_kit::find::rank;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use crate::face::{self, Style};
 use crate::library::{Family, Font, Library, Owner, open};
@@ -194,11 +195,11 @@ impl Which {
             let index = number(props, "index").unwrap_or(0.0) as u32;
             return match path.is_absolute() {
                 true => Ok(Self::File(path, index)),
-                false => Err("The path has to be absolute".into()),
+                false => Err(tr!("The path has to be absolute").into()),
             };
         }
-        let name = get(props, "family").ok_or("No font was specified")?;
-        let family = library.find(name).ok_or("This font isn’t installed")?;
+        let name = get(props, "family").ok_or(tr!("No font was specified"))?;
+        let family = library.find(name).ok_or(tr!("This font isn’t installed"))?;
         Ok(Self::Family(family.fonts.clone()))
     }
 
@@ -228,7 +229,7 @@ impl Which {
 /// All about one family, or the fonts in one file
 pub fn font(which: &Which, library: &Library) -> Result<Answer, String> {
     let fonts = which.fonts()?;
-    let first = fonts.first().ok_or("This font isn’t installed")?;
+    let first = fonts.first().ok_or(tr!("This font isn’t installed"))?;
     let about = face::about(&mut open(&first.path)?, first.index)?;
     let style = &first.style;
     let known = library.find(&style.family);
@@ -297,7 +298,7 @@ pub fn font(which: &Which, library: &Library) -> Result<Answer, String> {
 pub fn glyphs(which: &Which) -> Result<Answer, String> {
     let (path, index) = match which {
         Which::Family(fonts) => {
-            let first = fonts.first().ok_or("This font isn’t installed")?;
+            let first = fonts.first().ok_or(tr!("This font isn’t installed"))?;
             (&first.path, first.index)
         }
         Which::File(path, index) => (path, *index),

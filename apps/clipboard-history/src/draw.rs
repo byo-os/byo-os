@@ -9,6 +9,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, trc_later};
 
 use super::{APP, App};
 
@@ -24,38 +25,49 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
             ("share", share::LABEL, ""),
             LINE,
-            ("pause", "Pause", "Ctrl+Shift+P"),
+            ("pause", tr_later!("Pause"), "Ctrl+Shift+P"),
             LINE,
-            ("clear", "Delete Unpinned Items", "Ctrl+Shift+Backspace"),
-            ("clear-all", "Clear History…", ""),
+            (
+                "clear",
+                tr_later!("Delete Unpinned Items"),
+                "Ctrl+Shift+Backspace",
+            ),
+            ("clear-all", tr_later!("Clear History…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("copy-plain", "Copy as Plain Text", "Ctrl+Shift+C"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            (
+                "copy-plain",
+                tr_later!("Copy as Plain Text"),
+                "Ctrl+Shift+C",
+            ),
             LINE,
-            ("pin", "Pin", "Ctrl+P"),
-            ("remove", "Delete", "Ctrl+Backspace"),
+            ("pin", tr_later!("Pin"), "Ctrl+P"),
+            ("remove", tr_later!("Delete"), "Ctrl+Backspace"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
-    ("View", &[("toolbar", "Customize Toolbar…", "")]),
+    (
+        trc_later!("menu", "View"),
+        &[("toolbar", tr_later!("Customize Toolbar…"), "")],
+    ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Clipboard"),
+        val("title", tr!("Clipboard")),
         val("app-id", APP),
         val("width", "840"),
         val("height", "540"),
@@ -68,7 +80,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Clipboard");
+                split::phone_bar(page, "w", tr!("Clipboard"));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
@@ -139,7 +151,7 @@ fn bar(app: &App) -> Vec<Part> {
         all.push(icon(
             "back",
             "sf:chevron.left fd:go-previous",
-            "Back",
+            tr!("Back"),
             false,
         ));
     }
@@ -149,22 +161,32 @@ fn bar(app: &App) -> Vec<Part> {
     let row = app.row();
     let is_none = row.is_none();
     let pin = match row.is_some_and(|r| r.is_pinned) {
-        true => icon("pin", "sf:pin.slash fd:window-unpin", "Unpin", is_none),
-        false => icon("pin", "sf:pin fd:window-pin", "Pin", is_none),
+        true => icon("pin", "sf:pin.slash fd:window-unpin", tr!("Unpin"), is_none),
+        false => icon("pin", "sf:pin fd:window-pin", tr!("Pin"), is_none),
     };
     all.push(pin);
-    all.push(icon("remove", "sf:trash fd:edit-delete", "Delete", is_none));
-    all.push(icon("copy", "sf:doc.on.doc fd:edit-copy", "Copy", is_none));
+    all.push(icon(
+        "remove",
+        "sf:trash fd:edit-delete",
+        tr!("Delete"),
+        is_none,
+    ));
+    all.push(icon(
+        "copy",
+        "sf:doc.on.doc fd:edit-copy",
+        tr!("Copy"),
+        is_none,
+    ));
     all.push(share::button("do-share", !is_none));
     let (sign, label) = match app.settings.is_paused {
-        true => ("sf:play.fill fd:media-playback-start", "Resume"),
-        false => ("sf:pause.fill fd:media-playback-pause", "Pause"),
+        true => ("sf:play.fill fd:media-playback-start", tr!("Resume")),
+        false => ("sf:pause.fill fd:media-playback-pause", tr!("Pause")),
     };
     all.push(icon("pause", sign, label, false));
     all.push(icon(
         "settings",
         "sf:gearshape fd:preferences-system",
-        "Settings",
+        tr!("Settings"),
         false,
     ));
     all
@@ -173,7 +195,7 @@ fn bar(app: &App) -> Vec<Part> {
 fn side(app: &App) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
@@ -184,7 +206,10 @@ fn side(app: &App) -> Vec<Part> {
     });
     let kinds = Kind::ALL.map(|k| format!("\n{}={}", k.name(), k.label()));
     let props = [
-        val("options", format!("all=All items\n-{}", kinds.concat())),
+        val(
+            "options",
+            format!("all={}\n-{}", tr!("All items"), kinds.concat()),
+        ),
         val("value", app.kind.map_or("all", Kind::name)),
         val("class", "w-full"),
     ];
@@ -192,8 +217,10 @@ fn side(app: &App) -> Vec<Part> {
     let mut all = vec![split::search_row(find), kind];
     let note = match (&app.settings, &app.service) {
         (_, None) => "",
-        (s, _) if !s.has_history => "Clipboard history is off. You can turn it on in Settings.",
-        (s, _) if s.is_paused => "Paused. New items aren’t added.",
+        (s, _) if !s.has_history => {
+            tr!("Clipboard history is off. You can turn it on in Settings.")
+        }
+        (s, _) if s.is_paused => tr!("Paused. New items aren’t added."),
         _ => "",
     };
     if !note.is_empty() {
@@ -244,28 +271,32 @@ fn stage(app: &App) -> Vec<Part> {
 fn empty(app: &App) -> Part {
     let icon = "sf:doc.on.clipboard fd:edit-paste";
     let empty = if app.service.is_none() {
-        Empty::new("Clipboard history isn’t available")
+        Empty::new(tr!("Clipboard history isn’t available"))
             .icon(icon)
-            .note("byo-clipboard isn’t running.")
+            .note(tr!("byo-clipboard isn’t running."))
     } else if !app.is_known {
         Empty::default()
     } else if !app.rows.is_empty() {
-        Empty::new("No Selection")
+        Empty::new(tr!("No Selection"))
     } else if !app.text.trim().is_empty() || app.kind.is_some() {
-        Empty::new("No results")
+        Empty::new(tr!("No results"))
     } else {
         let keys = keys::shown(&app.settings.shortcut, app.style);
-        let note =
-            format!("Items that you copy appear here. Press {keys} in any app to paste them.");
-        Empty::new("No Items").icon(icon).note(note)
+        let note = tr!(
+            "Items that you copy appear here. Press {keys} in any app to paste them.",
+            keys
+        );
+        Empty::new(tr!("No Items")).icon(icon).note(note)
     };
     empty.part("empty")
 }
 
 pub fn question(page: &mut Page) {
-    Alert::new("Clear the clipboard history?")
-        .text("All items will be deleted, including pinned ones. You can’t undo this action.")
-        .danger("clear", "Clear History")
+    Alert::new(tr!("Clear the clipboard history?"))
+        .text(tr!(
+            "All items will be deleted, including pinned ones. You can’t undo this action."
+        ))
+        .danger("clear", tr!("Clear History"))
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -282,8 +313,8 @@ fn menus(app: &App) -> Vec<Part> {
         _ => true,
     };
     let label = |name: &str, usual: &'static str| match name {
-        "pin" if row.is_some_and(|r| r.is_pinned) => "Unpin",
-        "pause" if app.settings.is_paused => "Resume",
+        "pin" if row.is_some_and(|r| r.is_pinned) => tr!("Unpin"),
+        "pause" if app.settings.is_paused => tr!("Resume"),
         _ => usual,
     };
     byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {

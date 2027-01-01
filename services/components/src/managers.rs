@@ -7,6 +7,7 @@ use std::time::Duration;
 
 use byo_kit::component::{Manager, Package, program, system_program};
 use byo_kit::programs;
+use byo_kit::tr;
 
 /// They only look something up, but some read long lists for that.
 const PATIENCE: Duration = Duration::from_secs(60);
@@ -200,7 +201,10 @@ pub fn size_of(path: &Path) -> u64 {
 pub fn needed_by(package: &Package, on: &dyn Programs) -> Result<Vec<String>, String> {
     let manager = package.manager.program();
     let unknown = || {
-        format!("Couldn’t check whether other software requires it: {manager} isn’t responding.")
+        tr!(
+            "Couldn’t check whether other software requires it: {manager} isn’t responding.",
+            manager
+        )
     };
     ask_needed_by(package, on).ok_or_else(unknown)
 }

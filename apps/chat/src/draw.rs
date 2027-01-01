@@ -14,6 +14,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::props::number;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::{form, formats, titles};
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 
 use crate::model::{self, Clock, Conversation, File, Line, Message};
 use crate::{APP, App, Row, Sheet};
@@ -30,38 +31,45 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Conversation…", "Ctrl+N"),
+            ("new", tr_later!("New Conversation…"), "Ctrl+N"),
             LINE,
-            ("attach", "Attach Files…", "Ctrl+Shift+A"),
+            ("attach", tr_later!("Attach Files…"), "Ctrl+Shift+A"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("edit-last", "Edit Last Message", ""),
+            ("edit-last", tr_later!("Edit Last Message"), ""),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "Conversation",
+        trc_later!("menu", "Conversation"),
         &[
-            ("pin", "Pin", ""),
-            ("mute", "Mute", ""),
-            ("details", "Show Details", "Ctrl+I"),
+            ("pin", tr_later!("Pin"), ""),
+            ("mute", tr_later!("Mute"), ""),
+            ("details", tr_later!("Show Details"), "Ctrl+I"),
             LINE,
-            ("next", "Next Conversation", "Ctrl+Alt+Down"),
-            ("previous", "Previous Conversation", "Ctrl+Alt+Up"),
-            ("end", "Scroll to End", "Ctrl+Down"),
+            ("next", tr_later!("Next Conversation"), "Ctrl+Alt+Down"),
+            (
+                "previous",
+                tr_later!("Previous Conversation"),
+                "Ctrl+Alt+Up",
+            ),
+            ("end", tr_later!("Scroll to End"), "Ctrl+Down"),
         ],
     ),
-    ("View", &[("toolbar", "Customize Toolbar…", "")]),
+    (
+        trc_later!("menu", "View"),
+        &[("toolbar", tr_later!("Customize Toolbar…"), "")],
+    ),
 ];
 
 /// What people react with most
@@ -173,7 +181,7 @@ impl View {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Chat"),
+        val("title", tr!("Chat")),
         val("app-id", APP),
         val("width", "960"),
         val("height", "680"),
@@ -186,8 +194,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let new = ["do-new-bar", NEW, "New Conversation"];
-                split::phone_bar_and(page, "w", "Chat", new);
+                let new = ["do-new-bar", NEW, tr!("New Conversation")];
+                split::phone_bar_and(page, "w", tr!("Chat"), new);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let around = [
                     val("class", "w-full flex-1 min-h-0 flex-col"),
@@ -338,12 +346,12 @@ fn bar(app: &App) -> Vec<Part> {
     let one = app.conversation();
     let mut all = Vec::new();
     if app.is_narrow() && one.is_some() {
-        all.push(icon("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(icon("back", "sf:chevron.left fd:go-previous", tr!("Back")));
     }
     all.push(match one {
         Some(one) => {
             let note = match (one.is_group, one.names.len()) {
-                (true, count) => formats::count(count + 1, "member"),
+                (true, count) => trn!("{count} member", "{count} members", count + 1),
                 _ => String::new(),
             };
             titles::item("w", None, &one.title, &note)
@@ -354,17 +362,17 @@ fn bar(app: &App) -> Vec<Part> {
         all.push(icon(
             "details",
             "sf:info.circle fd:dialog-information",
-            "Details",
+            tr!("Details"),
         ));
     }
-    all.push(icon("new", NEW, "New Conversation"));
+    all.push(icon("new", NEW, tr!("New Conversation")));
     all
 }
 
 fn side(app: &App) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
@@ -377,7 +385,7 @@ fn side(app: &App) -> Vec<Part> {
     // The toolbar isn't there then.
     if app.is_narrow() {
         let props = [
-            val("label", "New Conversation…"),
+            val("label", tr!("New Conversation…")),
             val("class", "phone:hidden"),
         ];
         all.push(Part::new("button", "do-new-too", |id, page| {
@@ -387,9 +395,9 @@ fn side(app: &App) -> Vec<Part> {
     if app.rows().is_empty() && app.has_service {
         let say = match app.query.trim() {
             // It is next to this, with what to do about it, if there is space for both.
-            "" if app.is_narrow() => "No Conversations".to_owned(),
+            "" if app.is_narrow() => tr!("No Conversations").to_owned(),
             "" => String::new(),
-            query => format!("No results for “{}”", shorten(query, 30)),
+            query => tr!("No results for “{text}”", text = shorten(query, 30)),
         };
         if !say.is_empty() {
             let class = "w-full text-sm text-fg-muted text-center pt-6";
@@ -483,7 +491,7 @@ fn talk_row(id: &str, one: &Conversation, app: &App, page: &mut Page) {
     let draft = draft.filter(|d| !d.is_empty() && app.current.as_ref() != Some(&one.id));
     let note = match (one.writing.is_empty(), draft) {
         (false, _) => model::writing(&one.writing),
-        (_, Some(draft)) => format!("Draft: {}", shorten(draft, 80)),
+        (_, Some(draft)) => tr!("Draft: {text}", text = shorten(draft, 80)),
         _ => one.preview(),
     };
     let time = app.clock.short(one.time);
@@ -538,7 +546,7 @@ fn talk_row(id: &str, one: &Conversation, app: &App, page: &mut Page) {
 fn found_row(id: &str, found: &Message, clock: &Clock, page: &mut Page) {
     let time = clock.short(found.time);
     two_lines(id, (&found.title, &time), (false, false), page, |page| {
-        let by = if found.own { "You" } else { &found.name };
+        let by = if found.own { tr!("You") } else { &found.name };
         let note = format!("{by}: {}", found.text.replace('\n', " "));
         page.text(
             &format!("{id}-note"),
@@ -559,10 +567,10 @@ fn talk(app: &mut App, page: &mut Page) {
     let mut parts = Vec::new();
     if app.open.is_loaded && app.open.messages.is_empty() {
         let note = match one.is_group {
-            true => "Messages go to everyone in this group.".to_owned(),
-            false => format!("Say hello to {}.", one.title),
+            true => tr!("Messages go to everyone in this group.").to_owned(),
+            false => tr!("Say hello to {person}.", person = one.title),
         };
-        parts.push(middle(&Empty::new("No Messages").note(note)));
+        parts.push(middle(&Empty::new(tr!("No Messages")).note(note)));
     }
     let last_own = app.open.messages.iter().rposition(|m| m.own);
     let last_own = last_own.map(|i| &*app.open.messages[i].id);
@@ -630,22 +638,22 @@ fn middle(empty: &Empty) -> Part {
 fn nothing(app: &App) -> Part {
     let icon = "sf:bubble.left.and.bubble.right fd:user-available";
     if !app.has_service {
-        let note = "Messages can’t be shown, as the service for them isn’t running.";
-        return middle(&Empty::new("Not Available").icon(icon).note(note));
+        let note = tr!("Messages can’t be shown, as the service for them isn’t running.");
+        return middle(&Empty::new(tr!("Not Available")).icon(icon).note(note));
     }
     let has_some = app.all.iter().any(|c| !c.is_empty);
     let has_people = app.all.iter().any(|c| !c.is_closed);
     middle(&match (has_some, has_people) {
-        (true, _) => Empty::new("No Conversation Selected").icon(icon),
-        (_, true) => Empty::new("No Conversations")
+        (true, _) => Empty::new(tr!("No Conversation Selected")).icon(icon),
+        (_, true) => Empty::new(tr!("No Conversations"))
             .icon(icon)
-            .note("Write to your people and groups.")
-            .button("do-new-here", "New Conversation…", "primary")
-            .button("do-add-person", "Add Person…", ""),
-        _ => Empty::new("No Conversations")
+            .note(tr!("Write to your people and groups."))
+            .button("do-new-here", tr!("New Conversation…"), "primary")
+            .button("do-add-person", tr!("Add Person…"), ""),
+        _ => Empty::new(tr!("No Conversations"))
             .icon(icon)
-            .note("Add a person to write to them.")
-            .button("do-add-person", "Add Person…", "primary"),
+            .note(tr!("Add a person to write to them."))
+            .button("do-add-person", tr!("Add Person…"), "primary"),
     })
 }
 
@@ -653,7 +661,12 @@ fn unread() -> Part {
     Part::new("view", "unread", |id, page| {
         page.view(id, "w-full flex-row items-center gap-3 pt-4 pb-1", |page| {
             page.view("unread-left", "flex-1 h-px bg-accent/40", |_| ());
-            page.text("unread-text", "New", "text-xs font-semibold text-accent");
+            page.text(
+                "unread-text",
+                // Translators: On a line above new messages
+                trc!("messages", "New"),
+                "text-xs font-semibold text-accent",
+            );
             page.view("unread-right", "flex-1 h-px bg-accent/40", |_| ());
         });
     })
@@ -694,7 +707,7 @@ fn draw_message(id: &str, message: &Message, look: &Look, page: &mut Page) {
             }
             if message.gone {
                 let class = "text-sm italic text-fg-muted px-3 py-1.5 rounded-2xl border border-line-faint";
-                page.text(&format!("gone-{key}"), "Message deleted", class);
+                page.text(&format!("gone-{key}"), tr!("Message deleted"), class);
             } else {
                 content(key, message, look, page);
             }
@@ -706,15 +719,18 @@ fn draw_message(id: &str, message: &Message, look: &Look, page: &mut Page) {
 fn content(key: &str, message: &Message, look: &Look, page: &mut Page) {
     if let Some(reply) = &message.reply {
         let name = match (reply.own, reply.name.as_deref()) {
-            (true, _) => "You",
+            (true, _) => tr!("You"),
             (_, Some(name)) => name,
             _ => "",
         };
-        let said = reply.text.as_deref().unwrap_or("Message not available");
+        let said = reply
+            .text
+            .as_deref()
+            .unwrap_or(tr!("Message not available"));
         let props = [
             val(
                 "class",
-                "max-w-full min-w-0 flex-col pl-2 border-l-2 border-line-strong",
+                "max-w-full min-w-0 flex-col ps-2 border-s-2 border-line-strong",
             ),
             val("events", "click"),
             val("cursor", "pointer"),
@@ -806,7 +822,7 @@ fn below(key: &str, message: &Message, look: &Look, page: &mut Page) {
     }
     let mut say = Vec::new();
     say.extend(look.is_last.then(|| look.time.clone()));
-    say.extend((message.edited && !message.gone).then(|| "Edited".to_owned()));
+    say.extend((message.edited && !message.gone).then(|| tr!("Edited").to_owned()));
     if look.is_last_own || has_failed {
         say.push(model::status(message, look.is_group));
     }
@@ -825,7 +841,7 @@ fn below(key: &str, message: &Message, look: &Look, page: &mut Page) {
         &format!("text-xs px-1 {color}"),
     );
     if has_failed && !message.reason.is_empty() {
-        let class = "text-right text-xs px-1 text-fg-muted break-words";
+        let class = "text-end text-xs px-1 text-fg-muted break-words";
         page.text(&format!("why-{key}"), &message.reason, class);
     }
 }
@@ -878,7 +894,7 @@ fn draw_file(key: &str, file: &File, page: &mut Page) {
             },
         );
         if can_save(file) {
-            small_button(&format!("save-{key}"), "Save", "", page);
+            small_button(&format!("save-{key}"), tr!("Save"), "", page);
         }
     });
 }
@@ -890,18 +906,14 @@ pub fn can_save(file: &File) -> bool {
 fn about_file(file: &File) -> String {
     let size = u64::try_from(file.size).unwrap_or(0);
     let state = match (&*file.state, file.path.is_some()) {
-        ("sending", _) => "Sending…",
+        ("sending", _) => tr!("Sending…"),
         (_, true) | ("asks", _) => "",
         ("active" | "waiting" | "paused", _) => {
             let share = file.share().unwrap_or(0.0) * size as f64;
-            return format!(
-                "{} of {}",
-                formats::bytes(share as u64),
-                formats::bytes(size)
-            );
+            return formats::part(share as u64, size);
         }
-        ("failed" | "refused" | "cancelled", _) => "Not saved",
-        _ => "Not on this device",
+        ("failed" | "refused" | "cancelled", _) => tr!("Not saved"),
+        _ => tr!("Not on this device"),
     };
     match state {
         "" => formats::bytes(size),
@@ -918,7 +930,7 @@ fn foot(app: &App) -> Vec<Part> {
         return all;
     };
     if app.view.is_away && one.unread > 0 {
-        let label = formats::count(one.unread as usize, "new message");
+        let label = trn!("{count} new message", "{count} new messages", one.unread);
         let props = [
             val("label", label),
             val("icon", "sf:arrow.down fd:go-down"),
@@ -932,8 +944,8 @@ fn foot(app: &App) -> Vec<Part> {
     }
     if one.is_closed {
         let say = match one.is_group {
-            true => "You aren’t in this group anymore.".to_owned(),
-            false => format!("You can’t write to {} anymore.", one.title),
+            true => tr!("You aren’t in this group anymore.").to_owned(),
+            false => tr!("You can’t write to {person} anymore.", person = one.title),
         };
         all.push(text(
             "closed",
@@ -950,14 +962,17 @@ fn composer(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     let about = match (&draft.editing, &draft.reply) {
-        (Some(_), _) => Some(("Edit message".to_owned(), String::new())),
-        (_, Some(reply)) => Some((format!("Reply to {}", reply.name), reply.text.clone())),
+        (Some(_), _) => Some((tr!("Edit message").to_owned(), String::new())),
+        (_, Some(reply)) => Some((
+            tr!("Reply to {person}", person = reply.name),
+            reply.text.clone(),
+        )),
         _ => None,
     };
     if let Some((title, note)) = about {
         all.push(Part::new("view", "about", |id, page| {
             page.view(id, "w-full flex-row items-center gap-2 px-1", |page| {
-                let class = "flex-1 min-w-0 flex-col pl-2 border-l-2 border-accent";
+                let class = "flex-1 min-w-0 flex-col ps-2 border-s-2 border-accent";
                 page.view("about-text", class, |page| {
                     page.text(
                         "about-title",
@@ -969,7 +984,7 @@ fn composer(app: &App) -> Vec<Part> {
                     }
                 });
                 let props = [
-                    val("label", "Cancel"),
+                    val("label", tr!("Cancel")),
                     val("sign", "close"),
                     val("size", "sm"),
                 ];
@@ -998,9 +1013,10 @@ fn composer(app: &App) -> Vec<Part> {
         flag("submit"),
         val("rows", "1"),
         val("variant", "plain"),
+        // Translators: In the empty field for a message to this person or group
         val(
             "placeholder",
-            format!("Message {}", shorten(&one.title, 40)),
+            tr!("Message {name}", name = shorten(&one.title, 40)),
         ),
         val("default-value", &*draft.first),
         val("events", "input"),
@@ -1015,7 +1031,7 @@ fn composer(app: &App) -> Vec<Part> {
         page.view(line, "w-full flex-row items-end gap-2", |page| {
             if !is_editing {
                 let props = [
-                    val("label", "Attach Files"),
+                    val("label", tr!("Attach Files")),
                     val("icon", "sf:paperclip fd:mail-attachment"),
                     val("variant", "bubble"),
                     val("size", "sm"),
@@ -1026,7 +1042,7 @@ fn composer(app: &App) -> Vec<Part> {
             }
             page.put("text-field", &id, &field);
             let mut send = vec![
-                val("label", if is_editing { "Save" } else { "Send" }),
+                val("label", if is_editing { tr!("Save") } else { tr!("Send") }),
                 val("size", "sm"),
                 val("variant", "primary"),
             ];
@@ -1062,7 +1078,7 @@ fn menus(app: &App) -> Vec<Part> {
 /// The panel to choose a reaction, next to a message
 pub fn reactions(message: &str, page: &mut Page) {
     let panel = Floating {
-        title: "Reactions",
+        title: tr!("Reactions"),
         width: 340.0,
         height: Some(340.0),
         is_transient: true,
@@ -1080,7 +1096,7 @@ pub fn reactions(message: &str, page: &mut Page) {
                 }
             });
             let find = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("events", "input"),
                 val("class", "w-full"),
@@ -1112,10 +1128,10 @@ fn sheet(app: &mut App, page: &mut Page) {
     // Without a height, it is as high as what is in it.
     let (title, width, height, focus) = match sheet {
         Sheet::New { .. } if app.shared.is_empty() => {
-            ("New Conversation", 400, Some(460), "new-find")
+            (tr!("New Conversation"), 400, Some(460), "new-find")
         }
-        Sheet::New { .. } => ("Send To", 400, Some(460), "new-find"),
-        Sheet::Details(_) => ("Details", 440, None, "sheet-body"),
+        Sheet::New { .. } => (tr!("Send To"), 400, Some(460), "new-find"),
+        Sheet::Details(_) => (tr!("Details"), 440, None, "sheet-body"),
     };
     let is_first = !app.view.has_sheet;
     if is_first {
@@ -1150,7 +1166,7 @@ fn new_sheet(app: &App, title: &str, chosen: Option<&str>) -> Part {
     let people = app.people();
     let mut all = vec![Part::new("text-field", "new-find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
@@ -1161,8 +1177,8 @@ fn new_sheet(app: &App, title: &str, chosen: Option<&str>) -> Part {
     if people.is_empty() {
         let has_any = app.all.iter().any(|c| !c.is_closed);
         let empty = match has_any {
-            true => Empty::line("No results"),
-            false => Empty::new("No People").note("Add a person to write to them."),
+            true => Empty::line(tr!("No results")),
+            false => Empty::new(tr!("No People")).note(tr!("Add a person to write to them.")),
         };
         all.push(empty.part("people-none"));
     } else {
@@ -1196,13 +1212,13 @@ fn new_sheet(app: &App, title: &str, chosen: Option<&str>) -> Part {
         }));
     }
     let start = if app.shared.is_empty() {
-        "Start"
+        tr!("Start")
     } else {
-        "Continue"
+        tr!("Continue")
     };
     let actions = Actions::new()
-        .also("sheet-add", "Add Person…")
-        .cancel("sheet-no", "Cancel")
+        .also("sheet-add", tr!("Add Person…"))
+        .cancel("sheet-no", tr!("Cancel"))
         .confirm("sheet-yes", start)
         .disabled_if(chosen.is_none());
     Dialog::new("sheet-dialog", title, actions)
@@ -1233,8 +1249,8 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
                 form::card("about-card", "", page, |page| {
                     form::row(
                         "pin",
-                        "Pin",
-                        "Keeps it at the top of the list",
+                        tr!("Pin"),
+                        tr!("Keeps it at the top of the list"),
                         page,
                         |page| {
                             form::switch("switch-pin", one.is_pinned, page);
@@ -1242,8 +1258,8 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
                     );
                     form::row(
                         "mute",
-                        "Mute",
-                        "Turns off notifications for it",
+                        tr!("Mute"),
+                        tr!("Turns off notifications for it"),
                         page,
                         |page| {
                             form::switch("switch-mute", one.is_muted, page);
@@ -1251,7 +1267,7 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
                     );
                 });
                 if one.is_group {
-                    form::card("members", "Members", page, |page| {
+                    form::card("members", tr!("Members"), page, |page| {
                         for (i, name) in one.names.iter().enumerate().take(200) {
                             let id = format!("member-{i}");
                             form::plain_row(&id, page, |page| {
@@ -1267,33 +1283,33 @@ fn details(app: &App, files: Option<&[Message]>) -> Vec<Part> {
         );
     });
     let open = if one.is_group {
-        "Show Group in Settings"
+        tr!("Show Group in Settings")
     } else {
-        "Show in Settings"
+        tr!("Show in Settings")
     };
     let actions = Actions::new()
         .also("sheet-devices", open)
-        .confirm("sheet-no", "Done");
-    let dialog = Dialog::new("sheet-dialog", "Details", actions).fills();
+        .confirm("sheet-no", tr!("Done"));
+    let dialog = Dialog::new("sheet-dialog", tr!("Details"), actions).fills();
     vec![dialog.title_in_bar().part(vec![head, body])]
 }
 
 fn shared_files(found: Option<&[Message]>, page: &mut Page) {
     page.text(
         "files-title",
-        "Pictures and Files",
+        tr!("Pictures and Files"),
         "text-sm font-semibold text-fg shrink-0",
     );
     let class = "w-full shrink-0 flex-row flex-wrap gap-2";
     let Some(found) = found else {
-        return page.text("files-none", "Loading…", "text-sm text-fg-muted");
+        return page.text("files-none", tr!("Loading…"), "text-sm text-fg-muted");
     };
     let files = found
         .iter()
         .flat_map(|m| (0..).zip(&m.files).map(move |(n, f)| (n, &*m.id, f)));
     let files: Vec<(usize, &str, &File)> = files.take(100).collect();
     if files.is_empty() {
-        return page.text("files-none", "None yet", "text-sm text-fg-muted");
+        return page.text("files-none", tr!("None yet"), "text-sm text-fg-muted");
     }
     page.view("files", class, |page| {
         for (n, message, file) in files {

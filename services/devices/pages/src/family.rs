@@ -2,37 +2,39 @@
 //! they mean is in `services/devices/CONNECTED.md`, under “Shared groups” and “Children”.
 
 use crate::model::{Group, Member, Model, Person};
+use byo_kit::{tr, tr_later, tr_now};
 
 #[derive(Debug, PartialEq)]
 pub struct Role {
     pub name: &'static str,
     pub label: &'static str,
-    /// As in “invites you as an adult”
-    pub article: &'static str,
+
     /// For whoever invites someone
     pub note: &'static str,
 }
 
 const ORGANIZER: Role = Role {
     name: "organizer",
-    label: "Organizer",
-    article: "an organizer",
-    note: "Can also invite and remove people, and change roles.",
+    label: tr_later!("Organizer"),
+
+    note: tr_later!("Can also invite and remove people, and change roles."),
 };
 
 static FAMILY: [Role; 3] = [
     ORGANIZER,
     Role {
         name: "adult",
-        label: "Adult",
-        article: "an adult",
-        note: "Has their own account, and helps to decide for the children.",
+        label: tr_later!("Adult"),
+
+        note: tr_later!("Has their own account, and helps to decide for the children."),
     },
     Role {
         name: "child",
-        label: "Child",
-        article: "a child",
-        note: "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules.",
+        label: tr_later!("Child"),
+
+        note: tr_later!(
+            "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+        ),
     },
 ];
 
@@ -40,22 +42,22 @@ static TEAM: [Role; 3] = [
     ORGANIZER,
     Role {
         name: "administrator",
-        label: "Administrator",
-        article: "an administrator",
-        note: "Can also manage devices that allow it.",
+        label: tr_later!("Administrator"),
+
+        note: tr_later!("Can also manage devices that allow it."),
     },
     Role {
         name: "member",
-        label: "Member",
-        article: "a member",
-        note: "Uses what the team shares.",
+        label: tr_later!("Member"),
+
+        note: tr_later!("Uses what the team shares."),
     },
 ];
 
 pub const KINDS: [(&str, &str); 3] = [
-    ("family", "Family"),
-    ("household", "Group"),
-    ("team", "Team"),
+    ("family", tr_later!("Family")),
+    ("household", tr_later!("Group")),
+    ("team", tr_later!("Team")),
 ];
 
 pub fn roles(kind: &str) -> &'static [Role] {
@@ -70,81 +72,141 @@ pub fn role(name: &str) -> Option<&'static Role> {
     FAMILY.iter().chain(&TEAM).find(|r| r.name == name)
 }
 
-/// As in “Leave Family…”
+/// What a shared group is called, above it or next to its name
 pub fn title(kind: &str) -> &'static str {
-    KINDS.iter().find(|k| k.0 == kind).map_or("Group", |k| k.1)
+    let kind = KINDS.iter().find(|k| k.0 == kind);
+    kind.map_or(tr!("Group"), |k| tr_now!(k.1))
 }
 
-/// As in “Invites you to the family”
-pub fn word(kind: &str) -> &'static str {
-    match kind {
-        "family" => "family",
-        "household" => "group",
-        "team" => "team",
-        _ => "group",
+/// What a role is called. One that this version doesn't know is that of a member.
+pub fn label_of(name: &str) -> &'static str {
+    role(name).map_or(tr!("Member"), |r| tr_now!(r.label))
+}
+
+/// That someone wants to have this account in a group, as what `role` says
+pub fn invites(name: &str, group: &Group) -> String {
+    let (kind, role) = (&*group.kind, &*group.role);
+    let group = &*group.name;
+    match role {
+        "organizer" => tr!(
+            "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}",
+            kind,
+            name,
+            group
+        ),
+        "adult" => tr!(
+            "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}",
+            kind,
+            name,
+            group
+        ),
+        "child" => tr!(
+            "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}",
+            kind,
+            name,
+            group
+        ),
+        "administrator" => tr!(
+            "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}",
+            kind,
+            name,
+            group
+        ),
+        _ => tr!(
+            "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}",
+            kind,
+            name,
+            group
+        ),
     }
 }
 
-/// What adults can allow a child: its name, what it is, and what it is in a question of this child
+/// That this account should have another role
+pub fn asks_to_be(role: &str) -> &'static str {
+    match role {
+        "organizer" => tr!("An organizer wants you to be an organizer"),
+        "adult" => tr!("An organizer wants you to be an adult"),
+        "child" => tr!("An organizer wants you to be a child"),
+        "administrator" => tr!("An organizer wants you to be an administrator"),
+        _ => tr!("An organizer wants you to be a member"),
+    }
+}
+
+/// What adults can allow a child: its name, and what it is
 pub struct Limit {
     pub name: &'static str,
     pub label: &'static str,
-    question: &'static str,
 }
 
 pub static LIMITS: [Limit; 6] = [
     Limit {
         name: "people",
-        label: "Get to know people outside the family",
-        question: "wants to add",
+        label: tr_later!("Get to know people outside the family"),
     },
     Limit {
         name: "groups",
-        label: "Join other groups",
-        question: "wants to join",
+        label: tr_later!("Join other groups"),
     },
     Limit {
         name: "leave",
-        label: "Leave the family",
-        question: "wants to leave",
+        label: tr_later!("Leave the family"),
     },
     Limit {
         name: "send",
-        label: "Get files from people outside the family",
-        question: "wants to get files from",
+        label: tr_later!("Get files from people outside the family"),
     },
     Limit {
         name: "screen",
-        label: "Show their screen to people outside the family",
-        question: "wants to show their screen to",
+        label: tr_later!("Show their screen to people outside the family"),
     },
     Limit {
         name: "control",
-        label: "Let people outside the family control their devices",
-        question: "wants to let their devices be controlled by",
+        label: tr_later!("Let people outside the family control their devices"),
     },
 ];
 
 pub const ANSWERS: [(&str, &str); 3] = [
-    ("ask", "Ask an adult"),
-    ("always", "Allow"),
-    ("never", "Don’t Allow"),
+    ("ask", tr_later!("Ask an adult")),
+    ("always", tr_later!("Allow")),
+    ("never", tr_later!("Don’t Allow")),
 ];
 
 /// Such as “Ben wants to add Mia Chen”
 pub fn question(child: &str, what: &str, about: &str) -> String {
-    let limit = LIMITS.iter().find(|l| l.name == what);
-    // Nobody should allow something that this app can't explain, see [`is_known`].
-    let what = limit.map_or("wants something that this version doesn’t know:", |l| {
-        l.question
-    });
-    format!("“{child}” {what} “{about}”")
+    match what {
+        "people" => tr!("“{child}” wants to add “{name}”", child, name = about),
+        "groups" => tr!("“{child}” wants to join “{name}”", child, name = about),
+        "leave" => tr!("“{child}” wants to leave “{name}”", child, name = about),
+        "send" => tr!(
+            "“{child}” wants to get files from “{name}”",
+            child,
+            name = about
+        ),
+        "screen" => tr!(
+            "“{child}” wants to show their screen to “{name}”",
+            child,
+            name = about
+        ),
+        "control" => tr!(
+            "“{child}” wants to let their devices be controlled by “{name}”",
+            child,
+            name = about
+        ),
+        // Nobody should allow something that this app can't explain, see [`is_known`].
+        _ => tr!(
+            "“{child}” wants something that this version doesn’t know: “{name}”",
+            child,
+            name = about
+        ),
+    }
 }
 
 /// What this is, for a list of decisions
 pub fn label(what: &str) -> &'static str {
     let limit = LIMITS.iter().find(|l| l.name == what);
-    limit.map_or("Something that this version doesn’t know", |l| l.label)
+    limit.map_or(tr!("Something that this version doesn’t know"), |l| {
+        tr_now!(l.label)
+    })
 }
 
 pub fn is_known(what: &str) -> bool {
@@ -325,5 +387,19 @@ mod tests {
     fn questions() {
         assert_eq!(question("Ben", "people", "Mia"), "“Ben” wants to add “Mia”");
         assert!(!is_known("fly"));
+        for limit in &LIMITS {
+            let text = question("Ben", limit.name, "Mia");
+            assert!(!text.contains("doesn’t know"), "{text}");
+        }
+        let group = Group {
+            name: "Lee".into(),
+            kind: "family".into(),
+            role: "child".into(),
+            ..Group::default()
+        };
+        assert_eq!(
+            invites("Ana", &group),
+            "Ana invites you to the family “Lee” as a child"
+        );
     }
 }

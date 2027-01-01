@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later, trn};
 
 pub struct Paper {
     /// As CUPS calls it
@@ -17,15 +18,15 @@ const fn paper(name: &'static str, label: &'static str, size: (f64, f64)) -> Pap
 
 pub static PAPERS: [Paper; 10] = [
     paper("A4", "A4", (595.28, 841.89)),
-    paper("Letter", "US Letter", (612.0, 792.0)),
-    paper("Legal", "US Legal", (612.0, 1008.0)),
+    paper("Letter", tr_later!("US Letter"), (612.0, 792.0)),
+    paper("Legal", tr_later!("US Legal"), (612.0, 1008.0)),
     paper("A3", "A3", (841.89, 1190.55)),
     paper("A5", "A5", (419.53, 595.28)),
     paper("A6", "A6", (297.64, 419.53)),
     paper("B5", "B5", (498.9, 708.66)),
-    paper("Tabloid", "Tabloid", (792.0, 1224.0)),
-    paper("Executive", "Executive", (522.0, 756.0)),
-    paper("Env10", "Envelope No. 10", (297.0, 684.0)),
+    paper("Tabloid", tr_later!("Tabloid"), (792.0, 1224.0)),
+    paper("Executive", tr_later!("Executive"), (522.0, 756.0)),
+    paper("Env10", tr_later!("Envelope No. 10"), (297.0, 684.0)),
 ];
 
 /// Most printers can't print closer to the edges than that.
@@ -181,7 +182,7 @@ pub fn pages(range: &str, count: usize) -> Result<Vec<usize>, String> {
     }
     let mut all = Vec::new();
     for part in range.split([',', ';', ' ']).filter(|p| !p.is_empty()) {
-        let wrong = || format!("“{part}” isn’t a page or a range of pages");
+        let wrong = || tr!("“{part}” isn’t a page or a range of pages", part);
         let page = |text: &str, or: usize| match text {
             "" => Ok(or),
             text => text.parse::<usize>().map_err(|_| wrong()),
@@ -199,18 +200,19 @@ pub fn pages(range: &str, count: usize) -> Result<Vec<usize>, String> {
             return Err(wrong());
         }
         if last > count {
-            return Err(match count {
-                1 => "There is only 1 page".to_owned(),
-                _ => format!("There are only {count} pages"),
-            });
+            return Err(trn!(
+                "There is only {count} page",
+                "There are only {count} pages",
+                count
+            ));
         }
         all.extend(first..=last);
         if all.len() > 100_000 {
-            return Err("The range has too many pages".into());
+            return Err(tr!("The range has too many pages").into());
         }
     }
     match all.is_empty() {
-        true => Err("The range has no pages".into()),
+        true => Err(tr!("The range has no pages").into()),
         false => Ok(all),
     }
 }

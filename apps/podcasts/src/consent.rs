@@ -4,6 +4,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
+use byo_kit::tr;
 
 use crate::APP;
 use crate::online::{DIRECTORY, LIBRIVOX};
@@ -43,41 +44,47 @@ pub struct Consent {
 impl Consent {
     fn title(&self) -> &'static str {
         match self.who {
-            Who::Directory => "Search for podcasts online?",
-            Who::Librivox => "Search for free audiobooks online?",
+            Who::Directory => tr!("Search for podcasts online?"),
+            Who::Librivox => tr!("Search for free audiobooks online?"),
         }
     }
 
     fn text(&self) -> String {
         let text = cut(&self.text, 60);
-        let what = format!("Your search text “{text}” and your IP address are sent to");
-        let who = match self.who {
-            Who::Directory => {
-                "api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts."
-            }
-            Who::Librivox => {
-                "librivox.org, where volunteers read books that are in the public domain in the USA."
-            }
-        };
-        format!("{what} {who} Nothing is sent until you agree.")
+        match self.who {
+            Who::Directory => tr!(
+                "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a \
+                 free directory of podcasts. Nothing is sent until you agree.",
+                text
+            ),
+            Who::Librivox => tr!(
+                "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in \
+                 the public domain in the USA. Nothing is sent until you agree.",
+                text
+            ),
+        }
     }
 
     fn more(&self) -> &'static str {
         match self.who {
             Who::Directory => {
-                "If you agree, this server also receives your later searches. Requests include the name of this app. \
+                tr!(
+                    "If you agree, this server also receives your later searches. Requests include the name of this app. \
                  Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+                )
             }
             Who::Librivox => {
-                "If you agree, this server also receives your later searches. Requests include the name of this app. \
+                tr!(
+                    "If you agree, this server also receives your later searches. Requests include the name of this app. \
                  Nothing is sent while you type. When you download a book, its files come from servers of the \
                  Internet Archive (archive.org), which receive your IP address, too."
+                )
             }
         }
     }
 
     fn yes(&self) -> &'static str {
-        "Search"
+        tr!("Search")
     }
 
     /// Show it, or show it again.

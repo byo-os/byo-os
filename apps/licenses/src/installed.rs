@@ -5,6 +5,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 use byo_kit::find::compare_names;
+use byo_kit::tr;
 
 use crate::catalog::{Origin, Package, Source, Text};
 use crate::{alpine, brew, debian, holders, pacman, spdx, texts};
@@ -147,7 +148,7 @@ fn read_debian(root: &Path, parts: &mut Parts) {
                 package.homepage = copyright.homepage;
             }
             package.texts.push(Text {
-                label: "Copyright".to_owned(),
+                label: tr!("Copyright").to_owned(),
                 from: Origin::File(file),
                 hash: texts::hash(&text),
             });

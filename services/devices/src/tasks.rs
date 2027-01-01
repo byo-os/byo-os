@@ -6,6 +6,7 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::{component, formats, programs};
+use byo_kit::{tr, trn};
 
 /// Where apps are from
 const SOURCE: &str = "flathub";
@@ -62,8 +63,8 @@ impl Task {
     /// What people see here while it is done, if it takes long
     pub fn title(&self) -> Option<String> {
         match self {
-            Self::Updates => Some("Installing updates".into()),
-            Self::Install(app) => Some(format!("Installing “{app}”")),
+            Self::Updates => Some(tr!("Installing updates").into()),
+            Self::Install(app) => Some(tr!("Installing “{app}”", app)),
             _ => None,
         }
     }
@@ -121,17 +122,17 @@ pub fn run(task: &Task) -> Result<String, String> {
     match task {
         Task::Status => Ok(status()),
         Task::Logs => {
-            let (program, args) = reader().ok_or("There is no log.")?;
+            let (program, args) = reader().ok_or(tr!("There is no log."))?;
             Ok(end_of(&say(&program, args, SHORT, &[])?))
         }
         Task::Updates => {
-            let program = updater().ok_or("There is no program for updates.")?;
+            let program = updater().ok_or(tr!("There is no program for updates."))?;
             // 5: there was nothing to do.
             let args = ["--noninteractive", "--plain", "update"];
             Ok(end_of(&say(&program, &args, LONG, &[5])?))
         }
         Task::Install(app) => {
-            let program = installer().ok_or("There is no program for apps.")?;
+            let program = installer().ok_or(tr!("There is no program for apps."))?;
             let args = [
                 "install",
                 "--user",
@@ -143,7 +144,7 @@ pub fn run(task: &Task) -> Result<String, String> {
             Ok(end_of(&say(&program, &args, LONG, &[])?))
         }
         Task::Restart => restart().map(|()| String::new()),
-        Task::Lock => Err("The screen can’t be locked.".into()),
+        Task::Lock => Err(tr!("The screen can’t be locked.").into()),
     }
 }
 
@@ -151,8 +152,13 @@ pub fn run(task: &Task) -> Result<String, String> {
 fn say(program: &Path, args: &[&str], patience: Duration, fine: &[i32]) -> Result<String, String> {
     let mut command = Command::new(program);
     command.args(args).env("LC_ALL", "C.UTF-8");
-    let done = programs::run_up_to(&mut command, patience, LARGEST)
-        .map_err(|e| format!("{} doesn’t work: {e}", program.display()))?;
+    let done = programs::run_up_to(&mut command, patience, LARGEST).map_err(|e| {
+        tr!(
+            "{program} doesn’t work: {error}",
+            program = program.display(),
+            error = e
+        )
+    })?;
     let is_fine = done.is_right() || done.code.is_some_and(|c| fine.contains(&c));
     match is_fine {
         true => Ok(done.text()),
@@ -182,15 +188,19 @@ fn end_of(text: &str) -> String {
 fn status() -> String {
     let mut lines = vec![
         crate::system::info().system,
-        format!("On for {}", how_long(crate::clock::since_start())),
+        // Translators: How long a computer has been on, such as “On for 2 days and 3 hours”
+        tr!(
+            "On for {duration}",
+            duration = how_long(crate::clock::since_start())
+        ),
     ];
     let home = std::env::var_os("HOME").map_or_else(|| PathBuf::from("/"), PathBuf::from);
     if let Ok(disk) = rustix::fs::statvfs(&home) {
         let bytes = |blocks: u64| formats::bytes(blocks.saturating_mul(disk.f_frsize));
-        lines.push(format!(
-            "{} of {} available",
-            bytes(disk.f_bavail),
-            bytes(disk.f_blocks)
+        lines.push(tr!(
+            "{free} of {total} available",
+            free = bytes(disk.f_bavail),
+            total = bytes(disk.f_blocks)
         ));
     }
     lines.join("\n")
@@ -199,20 +209,24 @@ fn status() -> String {
 /// The two largest parts are enough.
 fn how_long(time: Duration) -> String {
     let minutes = time.as_secs() / 60;
+    let (days, hours) = (minutes / 1440, minutes / 60 % 24);
     let parts = [
-        (minutes / 1440, "day"),
-        (minutes / 60 % 24, "hour"),
-        (minutes % 60, "minute"),
+        (days, trn!("{count} day", "{count} days", days)),
+        (hours, trn!("{count} hour", "{count} hours", hours)),
+        (
+            minutes % 60,
+            trn!("{count} minute", "{count} minutes", minutes % 60),
+        ),
     ];
     let parts = parts.into_iter().skip_while(|(count, _)| *count == 0);
     let shown: Vec<String> = parts
         .take(2)
         .filter(|(count, _)| *count > 0)
-        .map(|(count, unit)| formats::count(usize::try_from(count).unwrap_or(usize::MAX), unit))
+        .map(|(_, text)| text)
         .collect();
     match shown.is_empty() {
-        true => "less than a minute".into(),
-        false => shown.join(" and "),
+        true => tr!("less than a minute").into(),
+        false => formats::list(&shown),
     }
 }
 
@@ -248,8 +262,8 @@ fn restart() -> Result<(), String> {
     let asked = runtime.block_on(async { tokio::time::timeout(SHORT, ask).await });
     match asked {
         Ok(Ok(())) => Ok(()),
-        Ok(Err(e)) => Err(format!("The system doesn’t allow it: {e}")),
-        Err(_) => Err("The system doesn’t answer.".into()),
+        Ok(Err(e)) => Err(tr!("The system doesn’t allow it: {error}", error = e)),
+        Err(_) => Err(tr!("The system doesn’t answer.").into()),
     }
 }
 
@@ -261,7 +275,7 @@ fn can_restart() -> bool {
 
 #[cfg(not(target_os = "linux"))]
 fn restart() -> Result<(), String> {
-    Err("This computer can’t be restarted from elsewhere.".into())
+    Err(tr!("This computer can’t be restarted from elsewhere.").into())
 }
 
 #[cfg(test)]
@@ -310,7 +324,7 @@ mod tests {
     #[test]
     fn how_long_it_is_on() {
         let shown = |seconds| how_long(Duration::from_secs(seconds));
-        assert_eq!(shown(5), "less than a minute");
+        assert_eq!(shown(5), tr!("less than a minute"));
         assert_eq!(shown(60), "1 minute");
         assert_eq!(shown(3 * 86_400 + 2 * 3600 + 60), "3 days and 2 hours");
         assert_eq!(shown(86_400 + 60), "1 day");

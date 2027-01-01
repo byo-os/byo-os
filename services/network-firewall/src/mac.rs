@@ -4,6 +4,7 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 use byo_network_firewall::{Incoming, Kind, Rule, Zone, file_name};
 
 const PROGRAM: &str = "/usr/libexec/ApplicationFirewall/socketfilterfw";
@@ -73,7 +74,7 @@ pub fn open_settings() -> Result<(), String> {
     let status = Command::new("/usr/bin/open").arg(SETTINGS).status();
     match status {
         Ok(status) if status.success() => Ok(()),
-        _ => Err("System Settings couldn’t be opened.".to_owned()),
+        _ => Err(tr!("System Settings couldn’t be opened.").to_owned()),
     }
 }
 

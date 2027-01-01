@@ -24,6 +24,7 @@ use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::props::{get, has, number};
 use byo_kit::types;
+use byo_kit::{tr, trn};
 use zoom::Zoom;
 
 /// The usual space at the left and right of text, in pixels
@@ -268,9 +269,11 @@ fn make(job: &Job) -> Option<Made> {
         Ok(info) => info,
         Err(e) => {
             let why = match e.kind() {
-                io::ErrorKind::NotFound => "This file no longer exists",
-                io::ErrorKind::PermissionDenied => "You don’t have permission to open this file",
-                _ => "This file can’t be opened",
+                io::ErrorKind::NotFound => tr!("This file no longer exists"),
+                io::ErrorKind::PermissionDenied => {
+                    tr!("You don’t have permission to open this file")
+                }
+                _ => tr!("This file can’t be opened"),
             };
             return Some(Made::Facts(why.to_owned()));
         }
@@ -278,15 +281,16 @@ fn make(job: &Job) -> Option<Made> {
     let facts = match info.is_dir() {
         true => {
             let count = std::fs::read_dir(&job.path).map_or(0, Iterator::count);
-            match count {
-                1 => "1 item".to_owned(),
-                _ => format!("{count} items"),
-            }
+            trn!("{count} item", "{count} items", count)
         }
         false if make::is_in_cloud(&job.path) => {
-            format!("{kind}\nStored in the cloud. Open to download.")
+            let note = tr!("Stored in the cloud. Open to download.");
+            format!("{kind}\n{note}")
         }
-        false => format!("{kind}\n{} bytes", info.len()),
+        false => {
+            let size = trn!("{count} byte", "{count} bytes", info.len());
+            format!("{kind}\n{size}")
+        }
     };
     Some(Made::Facts(facts))
 }
@@ -770,6 +774,7 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
     previews
         .out
         .batch(|em| em.claim_many(&["thumbnail", "file-preview"]));
+    byo_kit::formats::observe(&previews.out);
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
         byo_kit::input::read_from(io.input, |commands| {

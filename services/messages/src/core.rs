@@ -13,6 +13,7 @@ use crate::wire::{
     Answer, Event, File, LONGEST_TEXT, MOST_FILES, MOST_REFERENCES, Packet, Page, Place, Read,
     Since, What, Why,
 };
+use byo_kit::{tr, trn};
 
 const MINUTE: i64 = 60_000;
 const DAY: i64 = 24 * 60 * MINUTE;
@@ -95,7 +96,7 @@ pub struct Core {
 
 fn problem(e: rusqlite::Error) -> String {
     tracing::error!("the messages can't be changed: {e}");
-    "The message couldn’t be saved on this device.".to_owned()
+    tr!("The message couldn’t be saved on this device.").to_owned()
 }
 
 /// What an event is without what only own devices need to know
@@ -137,7 +138,7 @@ impl Core {
     /// Who gets what is written in a conversation now, or why nobody does
     fn receivers(&self, talk: &str) -> Result<BTreeSet<String>, String> {
         if !self.roster.is_ready || self.roster.this().is_none() {
-            return Err("This device isn’t connected to an account yet.".into());
+            return Err(tr!("This device isn’t connected to an account yet.").into());
         }
         let all = self.roster.audience(talk);
         if !all.is_empty() {
@@ -145,14 +146,17 @@ impl Core {
         }
         Err(match Place::of(talk) {
             Some(Place::Group(id)) if self.roster.groups.contains_key(&id) => {
-                "Nobody else is in this group yet.".into()
+                tr!("Nobody else is in this group yet.").into()
             }
-            Some(Place::Group(_)) => "You aren’t in this group anymore.".into(),
+            Some(Place::Group(_)) => tr!("You aren’t in this group anymore.").into(),
             Some(Place::With(id)) if self.roster.is_blocked(&id) => {
-                format!("You have blocked {}.", self.name(&id))
+                tr!("You have blocked {person}.", person = self.name(&id))
             }
-            Some(Place::With(id)) => format!("{} isn’t one of your contacts.", self.name(&id)),
-            None => "This conversation doesn’t exist.".into(),
+            Some(Place::With(id)) => tr!(
+                "{person} isn’t one of your contacts.",
+                person = self.name(&id)
+            ),
+            None => tr!("This conversation doesn’t exist.").into(),
         })
     }
 
@@ -171,10 +175,14 @@ impl Core {
         let to = self.receivers(talk)?;
         let text = checked(text)?;
         if text.trim().is_empty() && files.is_empty() {
-            return Err("The message is empty.".into());
+            return Err(tr!("The message is empty.").into());
         }
         if files.len() > MOST_FILES {
-            return Err(format!("A message can have up to {MOST_FILES} files."));
+            return Err(trn!(
+                "A message can have up to {count} file.",
+                "A message can have up to {count} files.",
+                MOST_FILES
+            ));
         }
         let reply = reply.filter(|r| r.parse::<Id>().is_ok()).map(str::to_owned);
         let id = self.make(talk, What::Text { text, files, reply }, &to, now)?;
@@ -186,7 +194,7 @@ impl Core {
     fn own(&self, id: &str) -> Result<(Message, BTreeSet<String>), String> {
         let message = self.known(id)?;
         if !message.0.author.is_empty() {
-            return Err("Only messages of your own can be changed.".into());
+            return Err(tr!("Only messages of your own can be changed.").into());
         }
         Ok(message)
     }
@@ -195,7 +203,7 @@ impl Core {
         let message = self.store.message(id).map_err(problem)?;
         let event = self.store.event(id).map_err(problem)?;
         let found = message.filter(|m| !m.is_gone).zip(event);
-        let (message, event) = found.ok_or("This message doesn’t exist anymore.")?;
+        let (message, event) = found.ok_or(tr!("This message doesn’t exist anymore."))?;
         // It is only for those who know the message, and are still there.
         let mut to = self.roster.audience(&message.talk);
         to.retain(|p| event.to.contains(p));
@@ -206,7 +214,7 @@ impl Core {
         let (message, to) = self.own(id)?;
         let text = checked(text)?;
         if text.trim().is_empty() && message.files.is_empty() {
-            return Err("The message is empty.".into());
+            return Err(tr!("The message is empty.").into());
         }
         if text == message.text {
             return Ok(());
@@ -226,7 +234,7 @@ impl Core {
     pub fn react(&mut self, id: &str, with: &str, gone: bool, now: i64) -> Result<(), String> {
         let (message, to) = self.known(id)?;
         if !is_reaction(with) {
-            return Err("This can’t be a reaction.".into());
+            return Err(tr!("This can’t be a reaction.").into());
         }
         let all = self.store.reactions(id).map_err(problem)?;
         let is_there = all.iter().any(|(p, s)| p.is_empty() && s == with);
@@ -252,8 +260,8 @@ impl Core {
         let this = self
             .roster
             .this()
-            .ok_or("This device isn’t connected to an account yet.")?;
-        let place = Place::of(talk).ok_or("This conversation doesn’t exist.")?;
+            .ok_or(tr!("This device isn’t connected to an account yet."))?;
+        let place = Place::of(talk).ok_or(tr!("This conversation doesn’t exist."))?;
         let this = this.to_owned();
         let roster = &self.roster;
         let id = self.store.change(|store| {
@@ -282,7 +290,7 @@ impl Core {
 
     pub fn retry(&mut self, id: &str, now: i64) -> Result<(), String> {
         let message = self.store.message(id).map_err(problem)?;
-        let message = message.ok_or("This message doesn’t exist anymore.")?;
+        let message = message.ok_or(tr!("This message doesn’t exist anymore."))?;
         self.receivers(&message.talk)?;
         self.store.retry(id, now).map_err(problem)?;
         self.sort_copies(now).map_err(problem)?;
@@ -333,7 +341,7 @@ impl Core {
         };
         title
             .or_else(known)
-            .unwrap_or_else(|| "Former Conversation".to_owned())
+            .unwrap_or_else(|| tr!("Former Conversation").to_owned())
     }
 
     /// Devices, people or groups are different.
@@ -383,8 +391,8 @@ impl Core {
     fn sort_copies(&mut self, now: i64) -> Stored<()> {
         let roster = &self.roster;
         let blocked = |person: &str| match roster.is_blocked(person) {
-            true => "They are blocked.",
-            false => "They aren’t one of your contacts anymore.",
+            true => tr!("They are blocked."),
+            false => tr!("They aren’t one of your contacts anymore."),
         };
         self.store.change(|store| {
             let mut left: BTreeMap<(String, String), usize> = BTreeMap::new();
@@ -483,7 +491,10 @@ impl Core {
                         store.sent(&event.id, device, Stage::Delivered, 0, "")?;
                     }
                     Some((_, Why::Never)) => {
-                        let reason = format!("“{name}” didn’t accept it.");
+                        let reason = match &name {
+                            Some(device) => tr!("“{device}” didn’t accept it.", device),
+                            None => tr!("The other device didn’t accept it.").to_owned(),
+                        };
                         store.sent(&event.id, device, Stage::Failed, 0, &reason)?;
                     }
                     Some((_, Why::Later)) => {
@@ -521,7 +532,7 @@ impl Core {
 
     /// What is only done from time to time
     pub fn tidy(&mut self, now: i64) {
-        let reason = "It couldn’t be delivered within 30 days.";
+        let reason = tr!("It couldn’t be delivered within 30 days.");
         let done = self.store.change(|store| {
             let count = store.give_up(now - GIVEN_UP, reason)?;
             for (event, _, since) in store.held()? {
@@ -888,7 +899,7 @@ impl Core {
 fn checked(text: &str) -> Result<String, String> {
     let text = clean(text);
     if text.len() > LONGEST_TEXT {
-        return Err("The message is too long. Send it as a file instead.".into());
+        return Err(tr!("The message is too long. Send it as a file instead.").into());
     }
     Ok(text)
 }

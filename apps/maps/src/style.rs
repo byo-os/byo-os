@@ -4,6 +4,7 @@
 //! `layer` and `classes` are those of OpenMapTiles, see <https://openmaptiles.org/schema/>. A class can also be a
 //! subclass. If several rows fit, the last one counts. Levels are those of our tiles, which have 256 px.
 
+use byo_kit::tr_later;
 /// Something for some levels. In between, it is in between, and before the first and after the last it stays.
 pub type Steps = &'static [(f32, f32)];
 
@@ -638,14 +639,14 @@ pub static NAMES: &[Name] = &[
         "aerodrome_label",
         &["international"],
         "sf:airplane",
-        "Airport",
+        tr_later!("Airport"),
         10,
     ),
     point(
         "aerodrome_label",
         &["public", "regional", "military", "private", "other"],
         "sf:airplane",
-        "Airfield",
+        tr_later!("Airfield"),
         13,
     ),
     name(
@@ -699,36 +700,78 @@ pub static NAMES: &[Name] = &[
         "poi",
         &["station", "halt", "subway"],
         "sf:tram.fill",
-        "Station",
+        tr_later!("Station"),
         13,
     ),
-    point("poi", &["bus_station"], "sf:bus.fill", "Bus station", 14),
-    point("poi", &["ferry_terminal"], "sf:ferry.fill", "Ferry", 14),
-    point("poi", &["hospital"], "sf:cross.fill", "Hospital", 13),
-    point("poi", &["museum"], "sf:building.columns.fill", "Museum", 14),
-    point("poi", &["castle"], "sf:crown.fill", "Castle", 14),
+    point(
+        "poi",
+        &["bus_station"],
+        "sf:bus.fill",
+        tr_later!("Bus station"),
+        14,
+    ),
+    point(
+        "poi",
+        &["ferry_terminal"],
+        "sf:ferry.fill",
+        tr_later!("Ferry"),
+        14,
+    ),
+    point(
+        "poi",
+        &["hospital"],
+        "sf:cross.fill",
+        tr_later!("Hospital"),
+        13,
+    ),
+    point(
+        "poi",
+        &["museum"],
+        "sf:building.columns.fill",
+        tr_later!("Museum"),
+        14,
+    ),
+    point("poi", &["castle"], "sf:crown.fill", tr_later!("Castle"), 14),
     point(
         "poi",
         &["monument", "memorial"],
         "sf:building.columns.fill",
-        "Monument",
+        tr_later!("Monument"),
         15,
     ),
     point(
         "poi",
         &["attraction", "theme_park", "zoo", "aquarium"],
         "sf:camera.fill",
-        "Attraction",
+        tr_later!("Attraction"),
         14,
     ),
-    point("poi", &["viewpoint"], "sf:binoculars.fill", "Viewpoint", 15),
-    point("poi", &["stadium"], "sf:sportscourt.fill", "Stadium", 14),
-    point("poi", &["theatre"], "sf:theatermasks.fill", "Theater", 15),
+    point(
+        "poi",
+        &["viewpoint"],
+        "sf:binoculars.fill",
+        tr_later!("Viewpoint"),
+        15,
+    ),
+    point(
+        "poi",
+        &["stadium"],
+        "sf:sportscourt.fill",
+        tr_later!("Stadium"),
+        14,
+    ),
+    point(
+        "poi",
+        &["theatre"],
+        "sf:theatermasks.fill",
+        tr_later!("Theater"),
+        15,
+    ),
     point(
         "mountain_peak",
         &["peak", "volcano"],
         "sf:mountain.2.fill",
-        "Mountain",
+        tr_later!("Mountain"),
         12,
     )
     .rank(&[(12.0, 1.0), (13.0, 2.0), (14.0, 5.0), (15.0, 99.0)]),
@@ -786,55 +829,71 @@ pub static NAMES: &[Name] = &[
         Ink::StreetText,
     )
     .along(),
-    other(&["bus_stop"], "sf:bus.fill", "Bus stop"),
-    other(&["tram_stop"], "sf:tram.fill", "Tram stop"),
-    other(&["library"], "sf:books.vertical.fill", "Library"),
+    other(&["bus_stop"], "sf:bus.fill", tr_later!("Bus stop")),
+    other(&["tram_stop"], "sf:tram.fill", tr_later!("Tram stop")),
+    other(&["library"], "sf:books.vertical.fill", tr_later!("Library")),
     other(
         &["town_hall", "courthouse"],
         "sf:building.columns.fill",
-        "Government building",
+        tr_later!("Government building"),
     ),
     other(
         &["place_of_worship"],
         "sf:building.2.fill",
-        "Place of worship",
+        tr_later!("Place of worship"),
     ),
-    other(&["college", "school"], "sf:graduationcap.fill", "School"),
-    other(&["police"], "sf:shield.fill", "Police"),
-    other(&["fire_station"], "sf:flame.fill", "Fire station"),
-    other(&["pharmacy"], "sf:pills.fill", "Pharmacy"),
+    other(
+        &["college", "school"],
+        "sf:graduationcap.fill",
+        tr_later!("School"),
+    ),
+    other(&["police"], "sf:shield.fill", tr_later!("Police")),
+    other(
+        &["fire_station"],
+        "sf:flame.fill",
+        tr_later!("Fire station"),
+    ),
+    other(&["pharmacy"], "sf:pills.fill", tr_later!("Pharmacy")),
     other(
         &["clinic", "doctors", "dentist"],
         "sf:stethoscope",
-        "Doctor",
+        tr_later!("Doctor"),
     ),
-    other(&["cinema"], "sf:film.fill", "Movie theater"),
+    other(&["cinema"], "sf:film.fill", tr_later!("Movie theater")),
     other(
         &["gallery", "arts_centre"],
         "sf:photo.artframe",
-        "Art gallery",
+        tr_later!("Art gallery"),
     ),
-    other(&["lodging"], "sf:bed.double.fill", "Hotel"),
-    other(&["restaurant", "fast_food"], "sf:fork.knife", "Restaurant"),
-    other(&["cafe"], "sf:cup.and.saucer.fill", "Café"),
-    other(&["bar", "beer"], "sf:wineglass.fill", "Bar"),
-    other(&["grocery"], "sf:cart.fill", "Groceries"),
+    other(&["lodging"], "sf:bed.double.fill", tr_later!("Hotel")),
+    other(
+        &["restaurant", "fast_food"],
+        "sf:fork.knife",
+        tr_later!("Restaurant"),
+    ),
+    other(&["cafe"], "sf:cup.and.saucer.fill", tr_later!("Café")),
+    other(&["bar", "beer"], "sf:wineglass.fill", tr_later!("Bar")),
+    other(&["grocery"], "sf:cart.fill", tr_later!("Groceries")),
     other(
         &["shop", "clothing_store", "bakery", "alcohol_shop"],
         "sf:bag.fill",
-        "Shop",
+        tr_later!("Shop"),
     ),
-    other(&["post_office"], "sf:envelope.fill", "Post office"),
-    other(&["bank"], "sf:banknote.fill", "Bank"),
-    other(&["fuel"], "sf:fuelpump.fill", "Gas station"),
-    other(&["parking"], "sf:parkingsign", "Parking"),
-    other(&["sports_centre"], "sf:dumbbell.fill", "Sports"),
+    other(
+        &["post_office"],
+        "sf:envelope.fill",
+        tr_later!("Post office"),
+    ),
+    other(&["bank"], "sf:banknote.fill", tr_later!("Bank")),
+    other(&["fuel"], "sf:fuelpump.fill", tr_later!("Gas station")),
+    other(&["parking"], "sf:parkingsign", tr_later!("Parking")),
+    other(&["sports_centre"], "sf:dumbbell.fill", tr_later!("Sports")),
     other(
         &["swimming_pool", "swimming_area"],
         "sf:figure.pool.swim",
-        "Swimming",
+        tr_later!("Swimming"),
     ),
-    other(&["playground"], "sf:figure.play", "Playground"),
+    other(&["playground"], "sf:figure.play", tr_later!("Playground")),
     name(
         STREETS,
         &["service", "path", "track"],
@@ -846,7 +905,7 @@ pub static NAMES: &[Name] = &[
 ];
 
 /// The first one of these that is only there with *All*
-const OTHERS: &str = "Bus stop";
+const OTHERS: &str = tr_later!("Bus stop");
 
 /// All rows for something, as roads can have a name and a number
 pub fn names_of<'a>(layer: &'a str, classes: [&'a str; 2]) -> impl Iterator<Item = usize> + 'a {

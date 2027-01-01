@@ -11,6 +11,7 @@ use byo_kit::component::items::Item;
 use byo_kit::component::list::{Entry, find, own_folder};
 use byo_kit::component::program;
 use byo_kit::programs;
+use byo_kit::tr;
 use byo_speech::language::{self, main_part};
 use byo_speech::wav::{self, Sound};
 
@@ -58,7 +59,7 @@ impl Voice {
 
     /// The name with the language, if that isn't a part of it
     pub fn label(&self) -> String {
-        let language = language::name(&self.language);
+        let language = language::shown(&self.language);
         match self.engine {
             Engine::Say if self.own.is_empty() => self.name.clone(),
             Engine::Espeak => format!("eSpeak {}", self.name),
@@ -179,7 +180,7 @@ fn of_say(said: &str) -> Vec<Voice> {
     let mut all: Vec<Voice> = said.lines().filter_map(voice).collect();
     if !all.is_empty() {
         // The one that is chosen in System Settings, which may be a good one that isn't in this list
-        let own = Voice::new(Engine::Say, "", "System voice", &language::system());
+        let own = Voice::new(Engine::Say, "", tr!("System voice"), &language::system());
         all.insert(0, own);
     }
     all
@@ -377,7 +378,7 @@ pub fn make(voice: &Voice, text: &str, rate: f64) -> Result<Sound, String> {
         Engine::Piper => piper(),
         Engine::Espeak => program("espeak-ng"),
     };
-    let engine = engine.ok_or("The speech engine isn’t installed anymore.")?;
+    let engine = engine.ok_or(tr!("The speech engine isn’t installed anymore."))?;
     let is_say = voice.engine == Engine::Say;
     let file = match is_say {
         true => new_file(&own_temporary().map_err(|e| e.to_string())?),
@@ -397,7 +398,7 @@ pub fn make(voice: &Voice, text: &str, rate: f64) -> Result<Sound, String> {
         Engine::Piper => Some(Sound::of_raw(&data, piper_rate(voice).unwrap_or(22050))),
         Engine::Say | Engine::Espeak => wav::read(&data),
     };
-    sound.ok_or_else(|| "The speech engine returned no audio.".to_owned())
+    sound.ok_or_else(|| tr!("The speech engine returned no audio.").to_owned())
 }
 
 fn run(command: &mut Command, text: &str) -> Result<Vec<u8>, String> {
@@ -416,7 +417,7 @@ fn run(command: &mut Command, text: &str) -> Result<Vec<u8>, String> {
     tracing::error!("can't make speech: {}", errors.trim());
     let last = errors.lines().rfind(|l| !l.trim().is_empty());
     Err(last
-        .unwrap_or("The speech engine quit unexpectedly.")
+        .unwrap_or(tr!("The speech engine quit unexpectedly."))
         .to_owned())
 }
 
@@ -455,7 +456,7 @@ Samantha            en_US    # Hello! My name is Samantha.
         assert_eq!(ids[0].0, "say:");
         assert_eq!(ids[1..3], [("say:Albert", "en-US"), ("say:Anna", "de-DE")]);
         assert_eq!(ids[3], ("say:Eddy (German (Germany))", "de-DE"));
-        assert_eq!(voices[2].label(), "Anna – German (DE)");
+        assert_eq!(voices[2].label(), "Anna – German (Germany)");
         assert_eq!(voices[3].label(), "Eddy (German (Germany))");
         assert!(of_say("").is_empty());
         let voices = of_espeak(ESPEAK);

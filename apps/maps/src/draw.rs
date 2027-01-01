@@ -5,6 +5,7 @@ use byo_kit::form::remove;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{share, split};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, Maps, STOPS, Shelf, panel};
 use crate::canvas::Canvas;
@@ -23,64 +24,64 @@ const LINE: Item = ("-", "", "");
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("favorite", "Add to Favorites", "Ctrl+D"),
-            ("forget-recent", "Clear Recent Places", ""),
+            ("favorite", tr_later!("Add to Favorites"), "Ctrl+D"),
+            ("forget-recent", tr_later!("Clear Recent Places"), ""),
             LINE,
-            ("share", "Share…", ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy-link", "Copy Link", "Ctrl+Shift+C"),
-            ("copy", "Copy Coordinates", "Ctrl+C"),
+            ("copy-link", tr_later!("Copy Link"), "Ctrl+Shift+C"),
+            ("copy", tr_later!("Copy Coordinates"), "Ctrl+C"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("side", "Hide Sidebar", "Ctrl+B"),
+            ("side", tr_later!("Hide Sidebar"), "Ctrl+B"),
             LINE,
-            ("in", "Zoom In", "Ctrl++"),
-            ("out", "Zoom Out", "Ctrl+-"),
-            ("world", "Show Entire World", "Ctrl+0"),
+            ("in", tr_later!("Zoom In"), "Ctrl++"),
+            ("out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("world", tr_later!("Show Entire World"), "Ctrl+0"),
             LINE,
-            ("tilt-more", "Tilt More", ""),
-            ("tilt-less", "Tilt Less", ""),
-            ("turn-left", "Rotate Left", ""),
-            ("turn-right", "Rotate Right", ""),
-            ("north", "Reset Rotation and Tilt", ""),
+            ("tilt-more", tr_later!("Tilt More"), ""),
+            ("tilt-less", tr_later!("Tilt Less"), ""),
+            ("turn-left", tr_later!("Rotate Left"), ""),
+            ("turn-right", tr_later!("Rotate Right"), ""),
+            ("north", tr_later!("Reset Rotation and Tilt"), ""),
             LINE,
-            ("style", "Map Style", ""),
-            ("points", "Points of Interest", ""),
-            ("dark", "Dark Map", ""),
-            ("buildings", "Buildings", ""),
+            ("style", tr_later!("Map Style"), ""),
+            ("points", tr_later!("Points of Interest"), ""),
+            ("dark", tr_later!("Dark Map"), ""),
+            ("buildings", tr_later!("Buildings"), ""),
             ("buildings-3d", "3D Buildings", ""),
-            ("labels", "Labels", ""),
+            ("labels", tr_later!("Labels"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Go",
+        trc_later!("menu", "Go"),
         &[
-            ("directions", "Get Directions", "Ctrl+R"),
-            ("swap", "Reverse Route", ""),
-            ("add-stop", "Add Stop", ""),
+            ("directions", tr_later!("Get Directions"), "Ctrl+R"),
+            ("swap", tr_later!("Reverse Route"), ""),
+            ("add-stop", tr_later!("Add Stop"), ""),
             LINE,
-            ("follow", "Start Navigation", "Ctrl+Shift+R"),
-            ("next", "Next Step", "Ctrl+]"),
-            ("previous", "Previous Step", "Ctrl+["),
+            ("follow", tr_later!("Start Navigation"), "Ctrl+Shift+R"),
+            ("next", tr_later!("Next Step"), "Ctrl+]"),
+            ("previous", tr_later!("Previous Step"), "Ctrl+["),
             LINE,
-            ("here", "Current Location", "Ctrl+L"),
+            ("here", tr_later!("Current Location"), "Ctrl+L"),
         ],
     ),
 ];
@@ -89,12 +90,20 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     match name {
         "style" => &[
-            ("standard", "Standard"),
-            ("quiet", "Quiet"),
-            ("classic", "Classic"),
+            ("standard", tr_later!("Standard")),
+            ("quiet", tr_later!("Quiet")),
+            ("classic", tr_later!("Classic")),
         ],
-        "points" => &[("none", "None"), ("few", "Few"), ("all", "All")],
-        "dark" => &[("auto", "Auto"), ("always", "Always"), ("never", "Never")],
+        "points" => &[
+            ("none", tr_later!("None")),
+            ("few", tr_later!("Few")),
+            ("all", tr_later!("All")),
+        ],
+        "dark" => &[
+            ("auto", tr_later!("Auto")),
+            ("always", tr_later!("Always")),
+            ("never", tr_later!("Never")),
+        ],
         _ => &[],
     }
 }
@@ -107,7 +116,7 @@ const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-fu
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Maps"),
+        val("title", tr!("Maps")),
         val("app-id", APP),
         val("zoom", "fill"),
         val("width", "1000"),
@@ -315,21 +324,26 @@ fn bar(maps: &Maps) -> Vec<Part> {
         false => "sf:star fd:non-starred",
     };
     let mut all = vec![
-        icon_button("side", "sf:sidebar.left fd:sidebar-show", "Sidebar", false),
+        icon_button(
+            "side",
+            "sf:sidebar.left fd:sidebar-show",
+            tr!("Sidebar"),
+            false,
+        ),
         space,
         icon_button(
             "here",
             "sf:location fd:find-location",
-            "Current Location",
+            tr!("Current Location"),
             maps.is_locating,
         ),
-        icon_button("out", "sf:minus fd:zoom-out", "Zoom Out", false),
-        icon_button("in", "sf:plus fd:zoom-in", "Zoom In", false),
-        icon_button("favorite", star, "Favorite", maps.chosen.is_none()),
+        icon_button("out", "sf:minus fd:zoom-out", tr!("Zoom Out"), false),
+        icon_button("in", "sf:plus fd:zoom-in", tr!("Zoom In"), false),
+        icon_button("favorite", star, tr!("Favorite"), maps.chosen.is_none()),
         icon_button(
             "directions",
             "sf:arrow.triangle.turn.up.right.diamond fd:route",
-            "Directions",
+            tr!("Directions"),
             false,
         ),
         share::button("do-share", maps.chosen.is_some()),
@@ -376,7 +390,7 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         (true, _) if maps.is_low() => all.extend(directions(maps).into_iter().take(1)),
         (true, _) => all.extend(directions(maps)),
         (false, chosen) => {
-            let hint = "Search for a place or address";
+            let hint = tr!("Search for a place or address");
             let field = field("find", hint, maps.typed.as_deref());
             all.push(match maps.is_narrow() {
                 true => field,
@@ -403,8 +417,8 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         && !maps.is_low()
     {
         let hint = match maps.shelf {
-            Shelf::Favorites => "Your favorite places appear here",
-            Shelf::Recent => "Places you searched for appear here",
+            Shelf::Favorites => tr!("Your favorite places appear here"),
+            Shelf::Recent => tr!("Places you searched for appear here"),
         };
         all.push(text("hint", hint, "text-xs text-fg-muted w-full px-1"));
     }
@@ -413,7 +427,10 @@ pub fn top(maps: &Maps) -> Vec<Part> {
 
 fn shelf(maps: &Maps) -> Part {
     let props = [
-        val("options", "favorites=Favorites\nrecent=Recent"),
+        val(
+            "options",
+            format!("favorites={}\nrecent={}", tr!("Favorites"), tr!("Recent")),
+        ),
         val("value", maps.shelf.name()),
         val("class", "w-full"),
     ];
@@ -455,14 +472,14 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
             }
             page.text("at", &spot.place.label(), "text-xs text-fg-faint w-full");
             page.view("side-buttons", "w-full flex-row flex-wrap gap-2", |page| {
-                button("to", "Directions", "primary", page);
+                button("to", tr!("Directions"), "primary", page);
                 let label = match favorite {
-                    Some(_) => "Remove from Favorites",
-                    None => "Add to Favorites",
+                    Some(_) => tr!("Remove from Favorites"),
+                    None => tr!("Add to Favorites"),
                 };
                 button("favorite", label, "default", page);
-                button("copy", "Copy Coordinates", "default", page);
-                button("share", "Share…", "default", page);
+                button("copy", tr!("Copy Coordinates"), "default", page);
+                button("share", tr!("Share…"), "default", page);
             });
         });
     })
@@ -484,7 +501,7 @@ fn tool(id: &str, icon: &str, label: &str, page: &mut Page) {
 fn close(page: &mut Page) {
     let props = [
         val("sign", "close"),
-        val("label", "Close"),
+        val("label", tr!("Close")),
         val("variant", "bubble"),
         val("size", "sm"),
         val("class", "shrink-0"),
@@ -496,9 +513,10 @@ fn close(page: &mut Page) {
 fn stop(maps: &Maps, i: usize, page: &mut Page) {
     let (count, id) = (maps.ends.len(), maps.end_ids[i]);
     let hint = match i {
-        0 => "From",
-        i if i + 1 == count => "To",
-        _ => "Stop",
+        // Translators: Where a route starts, above a field for the place
+        0 => tr!("From"),
+        i if i + 1 == count => tr!("To"),
+        _ => trc!("route", "Stop"),
     };
     let name = maps.ends[i].as_ref().map_or("", |s| &*s.name);
     let mut row = vec![val("aria-label", hint)];
@@ -515,7 +533,7 @@ fn stop(maps: &Maps, i: usize, page: &mut Page) {
             ];
             page.put("text-field", &format!("stop-{id}"), &props);
             if count > 2 {
-                remove(&format!("drop-{id}"), "Stop", false, page);
+                remove(&format!("drop-{id}"), trc!("route", "Stop"), false, page);
             }
         });
     });
@@ -535,7 +553,7 @@ fn places(maps: &Maps) -> Part {
                 (0..maps.ends.len()).for_each(|i| stop(maps, i, page));
             });
             let icon = "sf:arrow.up.arrow.down fd:object-flip-vertical";
-            tool("side-swap", icon, "Reverse Route", page);
+            tool("side-swap", icon, tr!("Reverse Route"), page);
         });
     })
 }
@@ -552,7 +570,7 @@ fn way(route: &Route, is_imperial: bool) -> String {
 }
 
 fn directions(maps: &Maps) -> Vec<Part> {
-    let modes = Mode::ALL.map(|(_, name, label)| format!("{name}={label}"));
+    let modes = Mode::ALL.map(|(_, name, label)| format!("{name}={}", tr_now!(label)));
     let modes = [
         val("options", modes.join("\n")),
         val("value", maps.mode.name()),
@@ -561,7 +579,7 @@ fn directions(maps: &Maps) -> Vec<Part> {
     let head = Part::new("view", "route-head", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             let class = "flex-1 min-w-0 text-base font-semibold text-fg truncate";
-            page.text("route-title", "Directions", class);
+            page.text("route-title", tr!("Directions"), class);
             close(page);
         });
     });
@@ -588,15 +606,15 @@ fn directions(maps: &Maps) -> Vec<Part> {
         all.push(text("route-sum", &format!("{time} · {length}"), class));
         let class = "text-xs text-fg-muted";
         if !route.via.is_empty() {
-            let via = format!("Via {}", cut(&route.via, 120));
+            let via = tr!("Via {roads}", roads = cut(&route.via, 120));
             all.push(text("route-via", &via, "text-xs text-fg-muted w-full"));
         }
         all.push(Part::new("view", "route-by", |id, page| {
             page.view(id, "w-full flex-row flex-wrap gap-x-2", |page| {
-                page.text("route-osrm", "Directions by OSRM", class);
+                page.text("route-osrm", tr!("Directions by OSRM"), class);
                 let class = format!("{class} underline");
                 page.press("link-fix", "flex-row", |page| {
-                    page.text("link-fix-text", "Report a map problem", &class);
+                    page.text("link-fix-text", tr!("Report a map problem"), &class);
                 });
             });
         }));
@@ -606,9 +624,9 @@ fn directions(maps: &Maps) -> Vec<Part> {
     let can_follow = maps.route().is_some_and(|r| !r.steps.is_empty());
     let can_add = maps.ends.len() < STOPS;
     let buttons = [
-        (can_follow, "follow", "Start", "primary"),
-        (can_ask, "route", "Get Directions", "primary"),
-        (can_add, "add-stop", "Add Stop", "default"),
+        (can_follow, "follow", trc!("navigation", "Start"), "primary"),
+        (can_ask, "route", tr!("Get Directions"), "primary"),
+        (can_add, "add-stop", tr!("Add Stop"), "default"),
     ];
     all.push(Part::new("view", "route-buttons", |id, page| {
         page.view(id, "w-full flex-row flex-wrap gap-2", |page| {
@@ -644,27 +662,35 @@ fn follow(maps: &Maps) -> Vec<Part> {
     let before = i.checked_sub(1).and_then(|i| steps.get(i));
     let position = maps.position.filter(|p| p.next == i && !maps.is_astray(p));
     let when = match (position, before) {
-        (Some(at), _) if at.rest < 15.0 => "Now".to_owned(),
-        (Some(at), _) => format!("In {}", far(at.rest)),
-        (None, Some(before)) if before.length >= 1.0 => format!("After {}", far(before.length)),
+        (Some(at), _) if at.rest < 15.0 => tr!("Now").to_owned(),
+        (Some(at), _) => tr!("In {distance}", distance = far(at.rest)),
+        (None, Some(before)) if before.length >= 1.0 => {
+            tr!("After {distance}", distance = far(before.length))
+        }
         _ => String::new(),
     };
-    let then = steps.get(i + 1).map(|s| format!("Next: {}", s.text));
+    let then = steps
+        .get(i + 1)
+        .map(|s| tr!("Next: {instruction}", instruction = s.text));
     let what = cut(&step.text, most_letters(maps));
-    let count = format!("Step {} of {}", i + 1, steps.len());
+    let count = tr!(
+        "Step {number} of {count, number}",
+        number = i + 1,
+        count = steps.len()
+    );
     let pages = [
-        ("previous", "Back", "default", i == 0),
-        ("next", "Next", "primary", i + 1 == steps.len()),
+        ("previous", tr!("Back"), "default", i == 0),
+        ("next", tr!("Next"), "primary", i + 1 == steps.len()),
     ];
     let others = [
         (
             maps.here.is_some(),
             "again",
-            "Reroute from Here",
+            tr!("Reroute from Here"),
             "default",
             maps.asked.is_some(),
         ),
-        (true, "follow", "End Navigation", "ghost", false),
+        (true, "follow", tr!("End Navigation"), "ghost", false),
     ];
     let button = |name: &str, label: &str, look: [Prop; 2], is_disabled: bool, page: &mut Page| {
         let mut props = vec![val("label", label)];
@@ -936,7 +962,7 @@ pub fn compass(maps: &Maps) -> Vec<Part> {
         val("height", COMPASS.to_string()),
         val("events", "pointerdown,pointermove,pointerup,pointercancel"),
         val("cursor", "pointer"),
-        val("aria-label", "Compass"),
+        val("aria-label", tr!("Compass")),
     ];
     // Not the negative number, as that would make -0 of 0.
     let turn = val("rotate", format!("{:.1}", 0.0 - camera.bearing));
@@ -992,12 +1018,12 @@ pub fn popup(event: &[Prop], can_add: bool, page: &mut Page) {
     at.extend(get("seat").map(|s| val("seat", s)));
     page.put_with("popup", "popup", &at, |page| {
         let items = [
-            ("what", "What’s Here?"),
-            ("from-point", "Directions from Here"),
-            ("via-point", "Add Stop Here"),
-            ("to-point", "Directions to Here"),
-            ("copy-point", "Copy Coordinates"),
-            ("share-point", share::LABEL),
+            ("what", tr!("What’s Here?")),
+            ("from-point", tr!("Directions from Here")),
+            ("via-point", tr!("Add Stop Here")),
+            ("to-point", tr!("Directions to Here")),
+            ("copy-point", tr!("Copy Coordinates")),
+            ("share-point", tr!("Share…")),
         ];
         let shown = |(name, _): &(&str, &str)| *name != "via-point" || can_add;
         for (name, label) in items.into_iter().filter(shown) {
@@ -1024,9 +1050,9 @@ fn menus(maps: &Maps) -> Vec<Part> {
     byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match name {
-            "favorite" if maps.is_favorite() => "Remove from Favorites",
-            "follow" if maps.is_following => "End Navigation",
-            "side" if maps.is_side_hidden || maps.is_low() => "Show Sidebar",
+            "favorite" if maps.is_favorite() => tr!("Remove from Favorites"),
+            "follow" if maps.is_following => tr!("End Navigation"),
+            "side" if maps.is_side_hidden || maps.is_low() => tr!("Show Sidebar"),
             _ => item.label,
         };
         if matches!(name, "buildings" | "buildings-3d" | "labels") {
@@ -1035,7 +1061,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
         item.disable(!is_possible(name));
         let key = if name == "dark" { "dark-map" } else { name };
         let choices = choices(name).iter().map(|(value, label)| {
-            let mut props = vec![val("label", *label), val("type", "radio")];
+            let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
             flag_if(&mut props, "checked", maps.settings.get(key) == *value);
             (format!("menu-{name}-{value}"), props)
         });

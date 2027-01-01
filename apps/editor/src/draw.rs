@@ -3,12 +3,13 @@
 use byo::Prop;
 use byo_kit::activity;
 use byo_kit::alert::Alert;
-use byo_kit::formats::count;
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
+use byo_kit::{tr, tr_later, tr_now, trn};
 
-use crate::doc::{self, Kind, LISTED};
+use crate::doc::{self, Document, Kind, LISTED};
 use crate::settings::MONO;
 use crate::styles::{BLOCKS, Block, STYLES};
 use crate::windows::Window;
@@ -131,10 +132,11 @@ pub fn window(
 
 fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
     let document = &tab.document;
-    let note = match () {
-        () if document.is_large() => " — Read-Only",
-        () if document.is_changed() => " — Edited",
-        () => "",
+    let name = &document.name;
+    let title = match () {
+        () if document.is_large() => tr!("{name} — Read-Only", name),
+        () if document.is_changed() => tr!("{name} — Edited", name),
+        () => name.clone(),
     };
     // Its icon is only there while the file is.
     let path = document.path.as_ref().filter(|_| !document.is_gone);
@@ -144,10 +146,7 @@ fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
         .doing
         .show(&format!("w{}", tab.window), doing, page);
     let path = path.map_or(String::new(), |p| p.to_string_lossy().into_owned());
-    let title = vec![
-        val("title", format!("{}{note}", document.name)),
-        val("path", path),
-    ];
+    let title = vec![val("title", title), val("path", path)];
     if title != window.shown.title {
         page.patch("app-window", &format!("w{}", tab.window), &title);
         window.shown.title = title;
@@ -187,15 +186,15 @@ fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part>
                             continue;
                         }
                         if *name == "recent" {
-                            recents(n, label, recent, page);
+                            recents(n, tr_now!(label), recent, page);
                             continue;
                         }
                         let is_block = *name == "code-block" || BLOCKS.iter().any(|b| b.0 == *name);
                         let is_block = is_block && *name != "code";
                         let is_style = STYLES.contains(name) || is_block || *name == "link";
                         let label = match *name {
-                            "convert" if is_rich => "Make Plain Text",
-                            _ => *label,
+                            "convert" if is_rich => tr!("Make Plain Text"),
+                            _ => tr_now!(label),
                         };
                         let mut props = vec![val("label", label)];
                         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
@@ -239,7 +238,7 @@ fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
         if !recent.is_empty() {
             let line = [val("type", "separator")];
             page.put("menu-item", &format!("line{n}-recent"), &line);
-            let forget = [val("label", "Clear Menu")];
+            let forget = [val("label", tr!("Clear Menu"))];
             page.put("menu-item", &format!("do{n}-forget-m"), &forget);
         }
     });
@@ -247,34 +246,38 @@ fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
 
 fn label_of(block: Block) -> &'static str {
     let found = BLOCKS.iter().find(|(.., b)| *b == block);
-    found.map_or("Body", |(_, label, _)| *label)
+    tr_now!(found.map_or(tr_later!("Body"), |(_, label, _)| *label))
 }
 
 /// What the icons of the toolbar are, and what they do
 const LETTERS: [(&str, &str, &str); 4] = [
-    ("bold", "sf:bold fd:format-text-bold", "Bold"),
-    ("italic", "sf:italic fd:format-text-italic", "Italic"),
+    ("bold", "sf:bold fd:format-text-bold", tr_later!("Bold")),
+    (
+        "italic",
+        "sf:italic fd:format-text-italic",
+        tr_later!("Italic"),
+    ),
     (
         "underline",
         "sf:underline fd:format-text-underline",
-        "Underline",
+        tr_later!("Underline"),
     ),
     (
         "strike",
         "sf:strikethrough fd:format-text-strikethrough",
-        "Strikethrough",
+        tr_later!("Strikethrough"),
     ),
 ];
 const LISTS: [(&str, &str, &str); 2] = [
     (
         "bullet",
         "sf:list.bullet fd:format-list-unordered",
-        "Bulleted List",
+        tr_later!("Bulleted List"),
     ),
     (
         "number",
         "sf:list.number fd:format-list-ordered",
-        "Numbered List",
+        tr_later!("Numbered List"),
     ),
 ];
 
@@ -304,30 +307,34 @@ fn toolbar(n: u64, tab: &Tab) -> Part {
             ];
             page.put("button", &format!("para{n}"), &style);
             for (group, label, buttons) in [
-                ("letters", "Text Style", &LETTERS[..]),
-                ("lists", "Lists", &LISTS[..]),
+                ("letters", tr!("Text Style"), &LETTERS[..]),
+                ("lists", tr!("Lists"), &LISTS[..]),
             ] {
                 let props = [val("name", group), val("label", label), val("size", "sm")];
                 page.put_with("button-group", &format!("{group}{n}"), &props, |page| {
                     for (name, icon, label) in buttons {
                         let mut more = Vec::new();
                         flag_if(&mut more, "selected", is_on(name));
-                        button(page, name, icon, label, &more);
+                        button(page, name, icon, tr_now!(label), &more);
                     }
                 });
             }
             let link = "sf:link fd:insert-link";
-            button(page, "link", link, "Add Link", &[val("name", "link")]);
+            button(page, "link", link, tr!("Add Link"), &[val("name", "link")]);
             let props = share::props(!tab.document.content.text.is_empty());
             page.put("button", &format!("do{n}-share"), &props);
             let space = [val("name", "space"), flag("flexible")];
             page.put("toolbar-space", &format!("space{n}"), &space);
-            button(page, "find", LENS, "Find", &[val("name", "find")]);
+            button(page, "find", LENS, tr!("Find"), &[val("name", "find")]);
             // For those who want them
             let more = [
-                ("undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo"),
-                ("redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo"),
-                ("save", "sf:square.and.arrow.down fd:document-save", "Save"),
+                ("undo", "sf:arrow.uturn.backward fd:edit-undo", tr!("Undo")),
+                ("redo", "sf:arrow.uturn.forward fd:edit-redo", tr!("Redo")),
+                (
+                    "save",
+                    "sf:square.and.arrow.down fd:document-save",
+                    tr!("Save"),
+                ),
             ];
             for (name, icon, label) in more {
                 button(
@@ -352,7 +359,7 @@ pub fn styles(n: u64, current: Block, seat: &str, page: &mut Page) {
     page.put_with("popup", &format!("styles{n}"), &props, |page| {
         for (name, label, block) in BLOCKS {
             let name = if name == "code" { "code-block" } else { name };
-            let mut props = vec![val("label", label), val("type", "radio")];
+            let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
             flag_if(&mut props, "checked", block == current);
             page.put("menu-item", &format!("do{n}-{name}-p"), &props);
         }
@@ -377,9 +384,12 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
     };
     let count = match (find.text.is_empty(), find.all.len(), find.at) {
         (true, ..) => String::new(),
-        (_, 0, _) => "Not found".into(),
-        (_, all, Some(at)) => format!("{} of {all}", at + 1),
-        (_, all, None) => format!("{all} found"),
+        (_, 0, _) => tr!("Not found").into(),
+        (_, all, Some(at)) => {
+            tr!("{at, number} of {all, number}", at = at + 1, all)
+        }
+        // Translators: How often a text is in a document
+        (_, all, None) => trn!("{count} found", "{count} found", all),
     };
     let button = |page: &mut Page, name: &str, icon: &str, label: &str| {
         let props = [
@@ -393,19 +403,24 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
     let row = "w-full flex-row phone:flex-wrap items-center gap-2 px-3 py-1.5";
     let first = Part::new("view", format!("row{n}-find"), |id, page| {
         page.view(id, row, |page| {
-            let (field_id, props) = field(format!("find{n}"), &find.first.0, "Find");
+            let (field_id, props) = field(format!("find{n}"), &find.first.0, tr!("Find"));
             page.put("text-field", &field_id, &props);
             let class = "text-xs text-fg-muted flex-1 min-w-0 truncate";
             page.text(&format!("found{n}"), &count, class);
             let case = [
-                val("label", "Match case"),
+                val("label", tr!("Match case")),
                 val("checked", find.has_case.to_string()),
             ];
             page.put("checkbox", &format!("case{n}"), &case);
-            button(page, "find-previous", "sf:chevron.up fd:go-up", "Previous");
-            button(page, "find-next", "sf:chevron.down fd:go-down", "Next");
+            button(
+                page,
+                "find-previous",
+                "sf:chevron.up fd:go-up",
+                tr!("Previous"),
+            );
+            button(page, "find-next", "sf:chevron.down fd:go-down", tr!("Next"));
             let done = [
-                val("label", "Done"),
+                val("label", tr!("Done")),
                 val("sign", "close"),
                 val("variant", "bubble"),
                 val("size", "sm"),
@@ -417,9 +432,13 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
     if find.is_replacing {
         all.push(Part::new("view", format!("row{n}-with"), |id, page| {
             page.view(id, row, |page| {
-                let (field_id, props) = field(format!("with{n}"), &find.first.1, "Replace with");
+                let (field_id, props) =
+                    field(format!("with{n}"), &find.first.1, tr!("Replace with"));
                 page.put("text-field", &field_id, &props);
-                for (name, label) in [("replace-one", "Replace"), ("replace-all", "Replace All")] {
+                for (name, label) in [
+                    ("replace-one", tr!("Replace")),
+                    ("replace-all", tr!("Replace All")),
+                ] {
                     let mut props = vec![val("label", label), val("size", "sm")];
                     flag_if(&mut props, "disabled", find.all.is_empty());
                     page.put("button", &format!("do{n}-{name}"), &props);
@@ -475,7 +494,7 @@ fn stage(n: u64, tab: &mut Tab, settings: &Settings, page: &mut Page) {
             };
             let mono = if family == MONO { "font-mono" } else { "" };
             let wraps = is_rich || settings.wraps;
-            let is_prose = is_rich || is_prose(&document.name);
+            let is_prose = is_rich || is_prose(document);
             let class = match is_rich {
                 true => mono.to_owned(),
                 false => format!("{mono} text-[{}px]", settings.size),
@@ -522,8 +541,12 @@ fn family_of(name: &str) -> String {
 /// The panel to choose the font of a text. In rich text, that is the one of all that has no other one.
 pub fn fonts(n: u64, tab: &Tab, settings: &Settings, page: &mut Page) {
     let (family, title, parts) = match &tab.document.kind {
-        Kind::Rich(base) => (&base.font, "Document Font", "search preview"),
-        _ => (&settings.family, "Plain Text Font", "search size preview"),
+        Kind::Rich(base) => (&base.font, tr!("Document Font"), "search preview"),
+        _ => (
+            &settings.family,
+            tr!("Plain Text Font"),
+            "search size preview",
+        ),
     };
     let props = [
         val("title", title),
@@ -536,10 +559,10 @@ pub fn fonts(n: u64, tab: &Tab, settings: &Settings, page: &mut Page) {
 }
 
 /// Whether it is for people rather than for programs, and words can be wrong
-fn is_prose(name: &str) -> bool {
-    match name.rsplit_once('.') {
+fn is_prose(document: &Document) -> bool {
+    match document.name.rsplit_once('.') {
         Some((_, end)) => ["txt", "md", "markdown", "rtf"].contains(&&*end.to_lowercase()),
-        None => name.starts_with("Untitled"),
+        None => document.path.is_none(),
     }
 }
 
@@ -571,26 +594,33 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
     let (from, to) = tab.selection;
     let place = match &document.kind {
         Kind::Large(starts) if starts.len() > LISTED => {
-            format!("This file is too large to edit. Only the first {LISTED} lines are shown.")
+            tr!(
+                "This file is too large to edit. Only the first {count, number} lines are shown.",
+                count = LISTED
+            )
         }
-        Kind::Large(_) => "This file is too large to edit.".to_owned(),
-        _ => format!("Line {line}, column {column}"),
+        Kind::Large(_) => tr!("This file is too large to edit.").to_owned(),
+        _ => tr!("Line {line, number}, column {column, number}", line, column),
     };
     let mut notes = Vec::new();
     match to > from && !document.is_large() {
         true => {
             let counts = text::counts(text::slice(&document.content.text, from, to));
-            let characters = count(counts.characters, "character");
-            notes.push(format!(
-                "{} and {characters} selected",
-                count(counts.words, "word")
+            notes.push(tr!(
+                "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected",
+                words = counts.words,
+                characters = counts.characters
             ));
         }
         false => {
             let counts = tab.counts;
-            notes.push(count(counts.lines, "line"));
-            notes.push(count(counts.words, "word"));
-            notes.push(count(counts.characters, "character"));
+            notes.push(trn!("{count} line", "{count} lines", counts.lines));
+            notes.push(trn!("{count} word", "{count} words", counts.words));
+            notes.push(trn!(
+                "{count} character",
+                "{count} characters",
+                counts.characters
+            ));
         }
     }
     if let Kind::Plain(format) = &document.kind {
@@ -598,7 +628,7 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
         notes.push(format.line_end.name().to_owned());
     }
     if document.is_gone {
-        notes.push("The file no longer exists".into());
+        notes.push(tr!("The file no longer exists").into());
     }
     let class = "text-xs text-fg-muted truncate";
     vec![
@@ -611,7 +641,7 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
         Part::new("view", format!("notes{n}-field"), |id, page| {
             let field = "flex-1 min-w-0 flex-row items-center skin-status-field";
             page.view(id, field, |page| {
-                let class = format!("{class} flex-1 min-w-0 text-right");
+                let class = format!("{class} flex-1 min-w-0 text-end");
                 page.text(&format!("notes{n}"), &notes.join("  ·  "), &class);
             });
         }),
@@ -623,30 +653,30 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
 fn buttons(ask: &Ask, alert: Alert) -> Alert {
     match ask {
         Ask::Unsaved => alert
-            .danger("discard", "Don’t Save")
-            .button("save", "Save")
+            .danger("discard", tr!("Don’t Save"))
+            .button("save", tr!("Save"))
             .cancel(),
         Ask::Changed(_) => alert
-            .button("keep", "Keep My Version")
-            .button("load", "Load New Version"),
+            .button("keep", tr!("Keep My Version"))
+            .button("load", tr!("Load New Version")),
         Ask::Conflict => alert
-            .danger("yes", "Replace")
-            .button("load", "Load New Version")
+            .danger("yes", tr!("Replace"))
+            .button("load", tr!("Load New Version"))
             .cancel()
             // Both of the others lose something.
             .with("default", "cancel"),
         Ask::Loses => alert
-            .button("other", "Save As…")
-            .button("yes", "Save Anyway")
+            .button("other", tr!("Save As…"))
+            .button("yes", tr!("Save Anyway"))
             .cancel(),
-        Ask::Encoding(_) => alert.button("yes", "Save as UTF-8").cancel(),
-        Ask::Plain => alert.button("yes", "Convert").cancel(),
-        Ask::Revert => alert.danger("load", "Revert").cancel(),
+        Ask::Encoding(_) => alert.button("yes", tr!("Save as UTF-8")).cancel(),
+        Ask::Plain => alert.button("yes", tr!("Convert")).cancel(),
+        Ask::Revert => alert.danger("load", tr!("Revert")).cancel(),
         Ask::Link => alert
-            .button("yes", "Set Link")
-            .button("remove", "Remove Link")
+            .button("yes", tr!("Set Link"))
+            .button("remove", tr!("Remove Link"))
             .cancel(),
-        Ask::Line => alert.button("yes", "Go").cancel(),
+        Ask::Line => alert.button("yes", tr!("Go")).cancel(),
         Ask::Error(..) => alert,
     }
 }
@@ -658,28 +688,32 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
     let text = |title: &str, note: &str| (title.to_owned(), note.to_owned());
     match ask {
         Ask::Unsaved => (
-            format!("Save changes to “{name}”?"),
-            "Your changes will be lost if you don’t save them.".into(),
+            tr!("Save changes to “{name}”?", name),
+            tr!("Your changes will be lost if you don’t save them.").into(),
         ),
         Ask::Changed(_) => (
-            format!("“{name}” was changed by another app"),
+            tr!("“{name}” was changed by another app", name),
             match document.is_changed() {
-                true => "If you load the new version, your changes will be lost.",
-                false => "You can load the new version or keep yours.",
+                true => tr!("If you load the new version, your changes will be lost."),
+                false => tr!("You can load the new version or keep yours."),
             }
             .into(),
         ),
         Ask::Conflict => (
-            format!("“{name}” was changed by another app"),
-            "The file has changed since you opened it. Do you want to replace it with your version?"
+            tr!("“{name}” was changed by another app", name),
+            tr!("The file has changed since you opened it. Do you want to replace it with your version?")
                 .into(),
         ),
         Ask::Loses => (
-            format!("“{name}” contains content that can’t be saved"),
-            format!(
-                "Text Editor can’t save: {}. To keep the original, save this as another file.",
-                document.loses.join(", ")
-            ),
+            tr!("“{name}” contains content that can’t be saved", name),
+            {
+                let all: Vec<_> = document.loses.iter().map(|l| tr_now!(l)).collect();
+                // Translators: {things} is a list such as “tables and page breaks”
+                tr!(
+                    "Text Editor can’t save: {things}. To keep the original, save this as another file.",
+                    things = formats::list(&all)
+                )
+            },
         ),
         Ask::Encoding(c) => {
             let encoding = match &document.kind {
@@ -687,22 +721,22 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
                 _ => "",
             };
             (
-                format!("“{c}” can’t be saved in this file"),
-                format!("The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."),
+                tr!("“{c}” can’t be saved in this file", c),
+                tr!("The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters.", encoding),
             )
         }
         Ask::Plain => text(
-            "Convert to plain text?",
-            "Styles, links, lists, and the undo history will be lost.",
+            tr!("Convert to plain text?"),
+            tr!("Styles, links, lists, and the undo history will be lost."),
         ),
         Ask::Revert => (
-            format!("Revert “{name}” to the saved version?"),
-            "Changes you made since you last saved will be lost.".into(),
+            tr!("Revert “{name}” to the saved version?", name),
+            tr!("Changes you made since you last saved will be lost.").into(),
         ),
-        Ask::Link => text("Link", "Enter a web or email address."),
+        Ask::Link => text(tr!("Link"), tr!("Enter a web or email address.")),
         Ask::Line => {
             let count = tab.counts.lines;
-            text("Go to line", &format!("Enter a line number from 1 to {count}."))
+            text(tr!("Go to line"), &tr!("Enter a line number from 1 to {count, number}.", count))
         }
         Ask::Error(title, why) => text(title, why),
     }

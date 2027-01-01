@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr ""
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr ""
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr ""
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr ""
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr ""
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr ""
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr ""

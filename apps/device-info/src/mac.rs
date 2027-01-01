@@ -4,10 +4,11 @@
 use std::collections::HashMap;
 
 use byo_kit::formats;
+use byo_kit::{tr, tr_later, tr_now, trc};
 use serde_json::{Map, Value};
 
 use crate::live::Live;
-use crate::model::{Group, filled, hertz, memory};
+use crate::model::{Group, filled, hertz, memory, percent, rate};
 
 /// What to ask `system_profiler` for, and which sections have something from that. What people
 /// look at first is first.
@@ -48,7 +49,7 @@ fn get(value: &Value, name: &str) -> Option<String> {
     match value.get(name)? {
         Value::String(text) => Some(text.trim().to_owned()).filter(|t| !t.is_empty()),
         Value::Number(number) => Some(number.to_string()),
-        Value::Bool(is_so) => Some(if *is_so { "Yes" } else { "No" }.to_owned()),
+        Value::Bool(is_so) => Some(if *is_so { tr!("Yes") } else { tr!("No") }.to_owned()),
         // Such as addresses
         Value::Array(all) => {
             let all: Vec<&str> = all.iter().filter_map(Value::as_str).collect();
@@ -86,8 +87,8 @@ fn plain(text: String) -> String {
     let start = STARTS.iter().find_map(|s| text.strip_prefix(*s));
     let Some(rest) = start else {
         return match &*text {
-            "TRUE" => "Yes".to_owned(),
-            "FALSE" => "No".to_owned(),
+            "TRUE" => tr!("Yes").to_owned(),
+            "FALSE" => tr!("No").to_owned(),
             _ => text,
         };
     };
@@ -96,12 +97,14 @@ fn plain(text: String) -> String {
         return format!("Metal {version}").trim_end().to_owned();
     }
     match rest {
-        "builtin" => "Built-in".to_owned(),
+        "builtin" => tr!("Built-in").to_owned(),
         "usb" | "hdmi" | "pci" => rest.to_uppercase(),
         "displayport" => "DisplayPort".to_owned(),
-        "bluetooth" | "airplay" | "virtual" | "aggregate" | "yes" | "no" | "on" | "off" => {
-            capital(rest)
-        }
+        "yes" => tr!("Yes").to_owned(),
+        "no" => tr!("No").to_owned(),
+        "on" => tr!("On").to_owned(),
+        "off" => tr!("Off").to_owned(),
+        "bluetooth" | "airplay" | "virtual" | "aggregate" => capital(rest),
         // The rest is close enough to words.
         _ => capital(&rest.replace(['_', '-'], " ")),
     }
@@ -114,6 +117,9 @@ fn capital(text: &str) -> String {
 }
 
 fn is_yes(value: &Value, name: &str) -> bool {
+    if let Some(Value::Bool(is_so)) = value.get(name) {
+        return *is_so;
+    }
     let text = get(value, name).unwrap_or_default().to_lowercase();
     text == "true" || text.ends_with("yes")
 }
@@ -212,10 +218,10 @@ impl Mac {
         let name = hardware("machine_name");
         let lower = name.clone().unwrap_or_default().to_lowercase();
         let kind = match &*lower {
-            n if n.contains("book") => "Laptop",
-            n if n.contains("imac") => "All in one",
-            n if n.contains("virtual") => "Virtual machine",
-            _ => "Desktop",
+            n if n.contains("book") => tr_later!("Laptop"),
+            n if n.contains("imac") => tr_later!("All in one"),
+            n if n.contains("virtual") => tr_later!("Virtual machine"),
+            _ => tr_later!("Desktop"),
         };
         let cores = self.sysctl("hw.physicalcpu");
         let processor = self.chip().map(|chip| match cores {
@@ -225,28 +231,28 @@ impl Mac {
         let cards = self.all("SPDisplaysDataType").iter();
         let cards: Vec<String> = cards.filter_map(card_name).collect();
         vec![
-            Group::new("This computer")
-                .row("Model", name.or_else(|| self.sysctl("hw.model")))
-                .row("Kind", kind.to_owned())
+            Group::new(tr_later!("This computer"))
+                .row(tr_later!("Model"), name.or_else(|| self.sysctl("hw.model")))
+                .kind(kind)
                 .row(
-                    "Model identifier",
+                    tr_later!("Model identifier"),
                     hardware("machine_model").or_else(|| self.sysctl("hw.model")),
                 )
-                .row("Processor", processor)
-                .row("Memory", self.installed())
-                .row("Graphics", cards.join(", "))
-                .row("Firmware", hardware("boot_rom_version"))
-                .private("Model number", hardware("model_number"))
-                .private("Serial number", hardware("serial_number"))
-                .private("Hardware UUID", hardware("platform_UUID")),
-            Group::new("System")
+                .row(tr_later!("Processor"), processor)
+                .row(tr_later!("Memory"), self.installed())
+                .row(tr_later!("Graphics"), cards.join(", "))
+                .row(tr_later!("Firmware"), hardware("boot_rom_version"))
+                .private(tr_later!("Model number"), hardware("model_number"))
+                .private(tr_later!("Serial number"), hardware("serial_number"))
+                .private(tr_later!("Hardware UUID"), hardware("platform_UUID")),
+            Group::new(tr_later!("System"))
                 .private(
-                    "Name",
+                    tr_later!("Name"),
                     software("local_host_name").unwrap_or_else(|| live.host.clone()),
                 )
-                .row("Operating system", self.system_name())
-                .row("Kernel", software("kernel_version"))
-                .row("Uptime", live.up()),
+                .row(tr_later!("Operating system"), self.system_name())
+                .row(tr_later!("Kernel"), software("kernel_version"))
+                .row(tr_later!("Uptime"), live.up()),
         ]
     }
 
@@ -261,7 +267,17 @@ impl Mac {
         let levels = (0..count).map(|i| {
             let at = format!("hw.perflevel{i}");
             let name = self.sysctl(&format!("{at}.name"));
-            (name.unwrap_or_else(|| format!("Level {i}")), at)
+            let name = name.map(|name| match &*name {
+                // Translators: Fast cores of a processor
+                "Performance" => trc!("cores", "Performance").to_owned(),
+                // Translators: Cores of a processor that need less power
+                "Efficiency" => trc!("cores", "Efficiency").to_owned(),
+                _ => name,
+            });
+            (
+                name.unwrap_or_else(|| tr!("Level {number}", number = i)),
+                at,
+            )
         });
         levels.collect()
     }
@@ -269,23 +285,27 @@ impl Mac {
     fn processor(&self, live: &Live) -> Vec<Group> {
         let count = |name: &str| self.sysctl(name).filter(|c| c != "0");
         let levels = self.levels();
-        let mut main = Group::new("Processor")
-            .row("Name", self.chip())
-            .row("Architecture", std::env::consts::ARCH.to_owned())
-            .row("Cores", count("hw.physicalcpu"))
-            .row("Threads", count("hw.logicalcpu"))
-            .row("Frequency", self.amount("hw.cpufrequency").map(hertz));
+        let mut main = Group::new(tr_later!("Processor"))
+            .row(tr_later!("Name"), self.chip())
+            .row(tr_later!("Architecture"), std::env::consts::ARCH.to_owned())
+            .row(tr_later!("Cores"), count("hw.physicalcpu"))
+            .row(tr_later!("Threads"), count("hw.logicalcpu"))
+            .row(
+                tr_later!("Frequency"),
+                self.amount("hw.cpufrequency").map(hertz),
+            );
         for (name, at) in &levels {
-            let label = format!("{name} cores");
-            main = main.row(&label, count(&format!("{at}.physicalcpu")));
+            // Translators: {name} is Performance or Efficiency, for example.
+            let label = tr!("{name} cores", name);
+            main = main.row(label, count(&format!("{at}.physicalcpu")));
         }
         const CACHES: [(&str, &str); 4] = [
-            ("l1icachesize", "L1 instruction"),
-            ("l1dcachesize", "L1 data"),
+            ("l1icachesize", tr_later!("L1 instruction")),
+            ("l1dcachesize", tr_later!("L1 data")),
             ("l2cachesize", "L2"),
             ("l3cachesize", "L3"),
         ];
-        let mut caches = Group::new("Caches");
+        let mut caches = Group::new(tr_later!("Caches"));
         for (key, label) in CACHES {
             if levels.is_empty() {
                 let size = self.amount(&format!("hw.{key}"));
@@ -293,7 +313,7 @@ impl Mac {
             }
             for (name, at) in &levels {
                 let size = self.amount(&format!("{at}.{key}"));
-                caches = caches.row(&format!("{label}, {name}"), size.map(memory));
+                caches = caches.row(format!("{}, {name}", tr_now!(label)), size.map(memory));
             }
         }
         let start = "hw.optional.arm.FEAT_";
@@ -310,7 +330,7 @@ impl Mac {
             live.activity(),
             caches,
             live.each_core(),
-            Group::new("Features").row("Supported", features),
+            Group::new(tr_later!("Features")).row(tr_later!("Supported"), features),
         ]
     }
 
@@ -318,23 +338,26 @@ impl Mac {
         let kinds = self.all("SPMemoryDataType");
         let first = kinds.first().unwrap_or(&Value::Null);
         let mut groups = vec![
-            Group::new("Memory")
-                .row("Installed", self.installed())
-                .row("Kind", get(first, "dimm_type"))
-                .row("Manufacturer", get(first, "dimm_manufacturer")),
+            Group::new(tr_later!("Memory"))
+                .row(tr_later!("Installed"), self.installed())
+                .row(tr_later!("Kind"), get(first, "dimm_type"))
+                .row(tr_later!("Manufacturer"), get(first, "dimm_manufacturer")),
             live.in_memory(),
         ];
         // Only those with a processor from Intel have modules.
         for module in kinds.iter().flat_map(items) {
-            let name = name_of(module).unwrap_or_else(|| "Module".into());
+            let name = name_of(module).unwrap_or_else(|| tr!("Module").into());
             groups.push(
                 Group::new(name)
-                    .row("Size", get(module, "dimm_size"))
-                    .row("Kind", get(module, "dimm_type"))
-                    .row("Speed", get(module, "dimm_speed"))
-                    .row("Manufacturer", get(module, "dimm_manufacturer"))
-                    .row("Part number", get(module, "dimm_part_number"))
-                    .private("Serial number", get(module, "dimm_serial_number")),
+                    .row(tr_later!("Size"), get(module, "dimm_size"))
+                    .row(tr_later!("Kind"), get(module, "dimm_type"))
+                    .row(tr_later!("Speed"), get(module, "dimm_speed"))
+                    .row(tr_later!("Manufacturer"), get(module, "dimm_manufacturer"))
+                    .row(tr_later!("Part number"), get(module, "dimm_part_number"))
+                    .private(
+                        tr_later!("Serial number"),
+                        get(module, "dimm_serial_number"),
+                    ),
             );
         }
         groups
@@ -345,12 +368,12 @@ impl Mac {
             let get = |name: &str| get(card, name).map(plain);
             let metal = get("spdisplays_mtlgpufamilysupport").or_else(|| get("spdisplays_metal"));
             let memory = get("spdisplays_vram").or_else(|| get("spdisplays_vram_shared"));
-            Group::new(card_name(card).unwrap_or_else(|| "Graphics".into()))
-                .row("Manufacturer", get("spdisplays_vendor"))
-                .row("Cores", get("sppci_cores"))
-                .row("Metal", metal)
-                .row("Memory", memory)
-                .row("Connection", get("sppci_bus"))
+            Group::new(card_name(card).unwrap_or_else(|| tr!("Graphics").into()))
+                .row(tr_later!("Manufacturer"), get("spdisplays_vendor"))
+                .row(tr_later!("Cores"), get("sppci_cores"))
+                .row(tr_later!("Metal"), metal)
+                .row(tr_later!("Memory"), memory)
+                .row(tr_later!("Connection"), get("sppci_bus"))
         });
         cards.collect()
     }
@@ -368,21 +391,24 @@ impl Mac {
                 is_yes(display, "spdisplays_main"),
                 is_yes(display, "spdisplays_online"),
             ) {
-                (true, _) => "On, main display",
-                (_, true) => "On",
-                _ => "Off",
+                (true, _) => tr!("On, main display"),
+                (_, true) => tr!("On"),
+                _ => tr!("Off"),
             };
             let year = get("_spdisplays_display-year").filter(|y| y != "0");
             let serial = get("spdisplays_display-serial-number")
                 .or_else(|| get("_spdisplays_display-serial-number"));
-            Group::new(name_of(display).unwrap_or_else(|| "Display".into()))
-                .row("Kind", get("spdisplays_display_type"))
-                .row("Resolution", get("_spdisplays_pixels").map(times))
-                .row("Scaled to", resolution.map(times))
-                .row("Connection", get("spdisplays_connection_type"))
-                .row("Status", state.to_owned())
-                .row("Manufactured", year)
-                .private("Serial number", serial.filter(|s| s != "0"))
+            Group::new(name_of(display).unwrap_or_else(|| tr!("Display").into()))
+                .row(tr_later!("Kind"), get("spdisplays_display_type"))
+                .row(
+                    tr_later!("Resolution"),
+                    get("_spdisplays_pixels").map(times),
+                )
+                .row(tr_later!("Scaled to"), resolution.map(times))
+                .row(tr_later!("Connection"), get("spdisplays_connection_type"))
+                .row(tr_later!("Status"), state.to_owned())
+                .row(tr_later!("Manufactured"), year)
+                .private(tr_later!("Serial number"), serial.filter(|s| s != "0"))
         });
         displays.collect()
     }
@@ -401,13 +427,13 @@ impl Mac {
             let size = disk.get("size_in_bytes").and_then(Value::as_u64);
             let size = size.map(formats::bytes).or_else(|| get(disk, "size"));
             let name = get(disk, "device_model").or_else(|| name_of(disk));
-            Group::new(name.unwrap_or_else(|| "Disk".into()))
-                .row("Kind", "SSD (NVMe)".to_owned())
-                .row("Size", size)
-                .row("Health", get(disk, "smart_status"))
-                .row("Device", get(disk, "bsd_name"))
-                .row("Firmware", get(disk, "device_revision"))
-                .private("Serial number", get(disk, "device_serial"))
+            Group::new(name.unwrap_or_else(|| tr!("Disk").into()))
+                .row(tr_later!("Kind"), tr!("SSD (NVMe)").to_owned())
+                .row(tr_later!("Size"), size)
+                .row(tr_later!("Health"), get(disk, "smart_status"))
+                .row(tr_later!("Device"), get(disk, "bsd_name"))
+                .row(tr_later!("Firmware"), get(disk, "device_revision"))
+                .private(tr_later!("Serial number"), get(disk, "device_serial"))
         });
         groups.extend(disks);
         // Others are only known by what is on them.
@@ -419,20 +445,20 @@ impl Mac {
                 continue;
             }
             let kind = get(drive, "medium_type").map(|kind| match &*kind {
-                "ssd" => "SSD".to_owned(),
-                "rotational" => "Hard disk".to_owned(),
+                "ssd" => tr!("SSD").to_owned(),
+                "rotational" => tr!("Hard disk").to_owned(),
                 other => capital(other),
             });
             let place = match is_yes(drive, "is_internal_disk") {
-                true => "Internal",
-                false => "External",
+                true => trc!("disk", "Internal"),
+                false => trc!("disk", "External"),
             };
             groups.push(
                 Group::new(name)
-                    .row("Kind", kind)
-                    .row("Location", place.to_owned())
-                    .row("Connection", get(drive, "protocol"))
-                    .row("Health", get(drive, "smart_status")),
+                    .row(tr_later!("Kind"), kind)
+                    .row(tr_later!("Location"), place.to_owned())
+                    .row(tr_later!("Connection"), get(drive, "protocol"))
+                    .row(tr_later!("Health"), get(drive, "smart_status")),
             );
         }
         groups
@@ -444,7 +470,7 @@ impl Mac {
             list.and_then(Value::as_array).into_iter().flatten()
         });
         let radios: Vec<&Value> = radios.collect();
-        let mut groups: Vec<Group> = Vec::new();
+        let mut groups: Vec<(bool, Group)> = Vec::new();
         for service in self.all("SPNetworkDataType") {
             let interface = get(service, "interface").unwrap_or_default();
             let traffic = live.networks.get(&interface).cloned().unwrap_or_default();
@@ -460,42 +486,48 @@ impl Mac {
             };
             let is_connected = get(service, "ip_address").is_some();
             let state = if is_connected {
-                "Connected"
+                tr!("Connected")
             } else {
-                "Not connected"
+                tr!("Not connected")
             };
             let is_moving = traffic.received + traffic.sent > 0;
-            let title = name_of(service).unwrap_or_else(|| "Network".into());
+            let title = name_of(service).unwrap_or_else(|| tr!("Network").into());
             let group = Group::new(format!("{title} ({interface})"))
-                .row("Status", state.to_owned())
-                .private("Addresses", addresses)
-                .private("Router", inside("IPv4", "Router"))
-                .private("DNS servers", inside("DNS", "ServerAddresses"))
-                .row("Kind", on_air("spairport_network_phymode"))
-                .row("Channel", on_air("spairport_network_channel"))
-                .row("Signal and noise", on_air("spairport_signal_noise"))
+                .row(tr_later!("Status"), state.to_owned())
+                .private(tr_later!("Addresses"), addresses)
+                .private(tr_later!("Router"), inside("IPv4", "Router"))
+                .private(tr_later!("DNS servers"), inside("DNS", "ServerAddresses"))
+                .row(tr_later!("Kind"), on_air("spairport_network_phymode"))
+                .row(tr_later!("Channel"), on_air("spairport_network_channel"))
                 .row(
-                    "Speed",
+                    tr_later!("Signal and noise"),
+                    on_air("spairport_signal_noise"),
+                )
+                .row(
+                    tr_later!("Speed"),
                     on_air("spairport_network_rate").map(|r| format!("{r} Mbit/s")),
                 )
                 .row(
-                    "Security",
+                    tr_later!("Security"),
                     on_air("spairport_security_mode").map(|s| s.replace("Wpa", "WPA")),
                 )
                 .row(
-                    "Received",
+                    tr_later!("Received"),
                     is_moving.then(|| formats::bytes(traffic.received)),
                 )
-                .row("Sent", is_moving.then(|| formats::bytes(traffic.sent)))
+                .row(
+                    tr_later!("Sent"),
+                    is_moving.then(|| formats::bytes(traffic.sent)),
+                )
                 .private(
-                    "MAC address",
+                    tr_later!("MAC address"),
                     inside("Ethernet", "MAC Address").or(traffic.hardware),
                 );
-            groups.push(group);
+            groups.push((!is_connected, group));
         }
         // Those that are used come first, and stay in their order otherwise.
-        groups.sort_by_key(|g| g.value("Status") != Some("Connected"));
-        groups
+        groups.sort_by_key(|(is_last, _)| *is_last);
+        groups.into_iter().map(|(_, g)| g).collect()
     }
 
     fn bluetooth(&self) -> Vec<Group> {
@@ -504,38 +536,42 @@ impl Mac {
             let adapter = answer.get("controller_properties").unwrap_or(&Value::Null);
             let get_plain = |name: &str| get(adapter, name).map(plain);
             groups.push(
-                Group::new("Adapter")
-                    .row("Status", get_plain("controller_state"))
-                    .row("Chip", get_plain("controller_chipset"))
-                    .row("Firmware", get_plain("controller_firmwareVersion"))
-                    .row("Connection", get_plain("controller_transport"))
-                    .private("MAC address", get(adapter, "controller_address")),
+                Group::new(tr_later!("Adapter"))
+                    .row(tr_later!("Status"), get_plain("controller_state"))
+                    .row(tr_later!("Chip"), get_plain("controller_chipset"))
+                    .row(
+                        tr_later!("Firmware"),
+                        get_plain("controller_firmwareVersion"),
+                    )
+                    .row(tr_later!("Connection"), get_plain("controller_transport"))
+                    .private(tr_later!("MAC address"), get(adapter, "controller_address")),
             );
             for (list, state) in [
-                ("device_connected", "Connected"),
-                ("device_not_connected", "Not connected"),
+                ("device_connected", tr!("Connected")),
+                ("device_not_connected", tr!("Not connected")),
             ] {
                 let devices = answer.get(list).and_then(Value::as_array);
                 // Each is an object with only one entry, which has the name.
                 let devices = devices.into_iter().flatten().filter_map(Value::as_object);
                 for (name, device) in devices.flatten() {
+                    let level = |name: &str| get(device, name);
                     let charge = [
-                        ("device_batteryLevelMain", ""),
-                        ("device_batteryLevelLeft", "left "),
-                        ("device_batteryLevelRight", "right "),
-                        ("device_batteryLevelCase", "case "),
+                        level("device_batteryLevelMain"),
+                        level("device_batteryLevelLeft")
+                            .map(|p| tr!("left {percent}", percent = p)),
+                        level("device_batteryLevelRight")
+                            .map(|p| tr!("right {percent}", percent = p)),
+                        level("device_batteryLevelCase")
+                            .map(|p| tr!("case {percent}", percent = p)),
                     ];
-                    let charge = charge
-                        .iter()
-                        .filter_map(|(key, part)| Some(format!("{part}{}", get(device, key)?)));
-                    let charge: Vec<_> = charge.collect();
+                    let charge: Vec<String> = charge.into_iter().flatten().collect();
                     groups.push(
-                        Group::new(name)
-                            .row("Status", state.to_owned())
-                            .row("Kind", get(device, "device_minorType"))
-                            .row("Battery", capital(&charge.join(", ")))
-                            .row("Firmware", get(device, "device_firmwareVersion"))
-                            .private("MAC address", get(device, "device_address")),
+                        Group::new(name.clone())
+                            .row(tr_later!("Status"), state.to_owned())
+                            .row(tr_later!("Kind"), get(device, "device_minorType"))
+                            .row(tr_later!("Battery"), capital(&charge.join(", ")))
+                            .row(tr_later!("Firmware"), get(device, "device_firmwareVersion"))
+                            .private(tr_later!("MAC address"), get(device, "device_address")),
                     );
                 }
             }
@@ -552,19 +588,25 @@ impl Mac {
                 is("coreaudio_default_audio_output_device"),
                 is("coreaudio_default_audio_input_device"),
             ) {
-                (true, true) => "Output and input",
-                (true, false) => "Output",
-                (false, true) => "Input",
+                (true, true) => tr!("Output and input"),
+                (true, false) => tr!("Output"),
+                (false, true) => tr!("Input"),
                 _ => "",
             };
             let rate = get("coreaudio_device_srate").and_then(|r| r.parse::<f64>().ok());
-            Group::new(name_of(device).unwrap_or_else(|| "Sound".into()))
-                .row("Default for", used.to_owned())
-                .row("Manufacturer", get("coreaudio_device_manufacturer"))
-                .row("Connection", get("coreaudio_device_transport"))
-                .row("Output channels", get("coreaudio_device_output"))
-                .row("Input channels", get("coreaudio_device_input"))
-                .row("Sample rate", rate.map(|r| format!("{} kHz", r / 1000.0)))
+            Group::new(name_of(device).unwrap_or_else(|| tr!("Sound").into()))
+                .row(tr_later!("Default for"), used.to_owned())
+                .row(
+                    tr_later!("Manufacturer"),
+                    get("coreaudio_device_manufacturer"),
+                )
+                .row(tr_later!("Connection"), get("coreaudio_device_transport"))
+                .row(tr_later!("Output channels"), get("coreaudio_device_output"))
+                .row(tr_later!("Input channels"), get("coreaudio_device_input"))
+                .row(
+                    tr_later!("Sample rate"),
+                    rate.map(|r| format!("{} kHz", formats::number(r / 1000.0, 1))),
+                )
         });
         devices.collect()
     }
@@ -586,18 +628,19 @@ impl Mac {
                 let product = either("product_id", "USBDeviceKeyProductID");
                 let number = vendor.zip(product);
                 let number = number.map(|(m, d)| format!("{m}:{d}").replace("0x", ""));
-                let group = Group::new(name_of(device).unwrap_or_else(|| "Unknown device".into()))
-                    .row("Manufacturer", maker)
-                    .row(
-                        "Speed",
-                        either("device_speed", "USBDeviceKeyLinkSpeed").map(speed),
-                    )
-                    .row("Version", get(device, "bcd_device"))
-                    .row("ID", number)
-                    .private(
-                        "Serial number",
-                        either("serial_num", "USBDeviceKeySerialNumber"),
-                    );
+                let group =
+                    Group::new(name_of(device).unwrap_or_else(|| tr!("Unknown device").into()))
+                        .row(tr_later!("Manufacturer"), maker)
+                        .row(
+                            tr_later!("Speed"),
+                            either("device_speed", "USBDeviceKeyLinkSpeed").map(speed),
+                        )
+                        .row(tr_later!("Version"), get(device, "bcd_device"))
+                        .row(tr_later!("ID"), number)
+                        .private(
+                            tr_later!("Serial number"),
+                            either("serial_num", "USBDeviceKeySerialNumber"),
+                        );
                 if !group.rows.is_empty() {
                     groups.push(group);
                 }
@@ -617,14 +660,14 @@ impl Mac {
     fn pci(&self) -> Vec<Group> {
         let devices = self.all("SPPCIDataType").iter().map(|device| {
             let get = |name: &str| get(device, name).map(plain);
-            Group::new(name_of(device).unwrap_or_else(|| "Unknown device".into()))
-                .row("Kind", get("sppci_device_type"))
-                .row("Slot", get("sppci_slot_name"))
-                .row("Driver", get("sppci_driver_installed"))
-                .row("Link speed", get("sppci_link-speed"))
-                .row("Link width", get("sppci_link-width"))
-                .row("Manufacturer", get("sppci_vendor-id"))
-                .row("ID", get("sppci_device-id"))
+            Group::new(name_of(device).unwrap_or_else(|| tr!("Unknown device").into()))
+                .row(tr_later!("Kind"), get("sppci_device_type"))
+                .row(tr_later!("Slot"), get("sppci_slot_name"))
+                .row(tr_later!("Driver"), get("sppci_driver_installed"))
+                .row(tr_later!("Link speed"), get("sppci_link-speed"))
+                .row(tr_later!("Link width"), get("sppci_link-width"))
+                .row(tr_later!("Manufacturer"), get("sppci_vendor-id"))
+                .row(tr_later!("ID"), get("sppci_device-id"))
         });
         devices.collect()
     }
@@ -639,10 +682,10 @@ impl Mac {
             // Only what people use. There are many more for sensors and the like.
             let page = number(["PrimaryUsagePage", "UsagePage"]);
             let kind = match (page, number(["PrimaryUsage", "Usage"])) {
-                (Some(1), Some(1 | 2)) => "Mouse or trackpad",
-                (Some(1), Some(4 | 5)) => "Game controller",
-                (Some(1), Some(6 | 7)) => "Keyboard",
-                (Some(13), _) => "Touch or pen",
+                (Some(1), Some(1 | 2)) => tr!("Mouse or trackpad"),
+                (Some(1), Some(4 | 5)) => tr!("Game controller"),
+                (Some(1), Some(6 | 7)) => tr!("Keyboard"),
+                (Some(13), _) => tr!("Touch or pen"),
                 _ => continue,
             };
             let Some(name) = get(device, "Product") else {
@@ -652,15 +695,15 @@ impl Mac {
             if let Some(known) = groups.iter_mut().find(|g| g.title == name) {
                 let kinds = &mut known.rows[0].value;
                 if !kinds.contains(kind) {
-                    *kinds = format!("{kinds}, {}", kind.to_lowercase());
+                    *kinds = format!("{kinds}, {kind}");
                 }
                 continue;
             }
             let group = Group::new(name)
-                .row("Kind", kind.to_owned())
-                .row("Connection", get(device, "Transport"))
-                .row("Manufacturer", get(device, "Manufacturer"))
-                .private("Serial number", get(device, "SerialNumber"));
+                .row(tr_later!("Kind"), kind.to_owned())
+                .row(tr_later!("Connection"), get(device, "Transport"))
+                .row(tr_later!("Manufacturer"), get(device, "Manufacturer"))
+                .private(tr_later!("Serial number"), get(device, "SerialNumber"));
             groups.push(group);
         }
         groups
@@ -681,14 +724,14 @@ impl Mac {
         };
         let state = match &now {
             Some((_, state)) => state.clone(),
-            None if is_yes(charge, "sppower_battery_fully_charged") => "Full".to_owned(),
-            None if is_yes(charge, "sppower_battery_is_charging") => "Charging".to_owned(),
+            None if is_yes(charge, "sppower_battery_fully_charged") => tr!("Full").to_owned(),
+            None if is_yes(charge, "sppower_battery_is_charging") => tr!("Charging").to_owned(),
             None => String::new(),
         };
         let left = get(health, "sppower_battery_health_maximum_capacity");
         let share = left.as_ref().and_then(|c| {
-            let percent: f64 = c.trim_end_matches('%').trim().parse().ok()?;
-            Some(percent / 100.0)
+            let health: f64 = c.trim_end_matches('%').trim().parse().ok()?;
+            Some(health / 100.0)
         });
         let charger = all.iter().find(|v| {
             let name = name_of(v).unwrap_or_default();
@@ -698,25 +741,40 @@ impl Mac {
         let is_plugged = is_yes(charger, "sppower_battery_charger_connected");
         let watts = get(charger, "sppower_ac_charger_watts");
         vec![
-            Group::new("Battery")
+            Group::new(tr_later!("Battery"))
                 .bar(
-                    "Level",
-                    level.map(|l| format!("{l:.0}%")),
+                    tr_later!("Level"),
+                    level.map(|l| percent(l / 100.0)),
                     level.map(|l| l / 100.0),
                 )
-                .row("Status", state)
-                .bar("Health", left, share)
-                .row("Condition", get(health, "sppower_battery_health"))
-                .row("Cycle count", get(health, "sppower_battery_cycle_count"))
-                .row("Chip", get(model, "sppower_battery_device_name"))
-                .row("Firmware", get(model, "sppower_battery_firmware_version"))
-                .private("Serial number", get(model, "sppower_battery_serial_number")),
-            Group::new("Power supply")
-                .row("Status", is_plugged.then(|| "Connected".to_owned()))
-                .row("Name", get(charger, "sppower_ac_charger_name"))
-                .row("Power", watts.map(|w| format!("{w} W")))
+                .row(tr_later!("Status"), state)
+                .bar(tr_later!("Health"), left, share)
+                .row(
+                    tr_later!("Condition"),
+                    get(health, "sppower_battery_health"),
+                )
+                .row(
+                    tr_later!("Cycle count"),
+                    get(health, "sppower_battery_cycle_count"),
+                )
+                .row(tr_later!("Chip"), get(model, "sppower_battery_device_name"))
+                .row(
+                    tr_later!("Firmware"),
+                    get(model, "sppower_battery_firmware_version"),
+                )
                 .private(
-                    "Serial number",
+                    tr_later!("Serial number"),
+                    get(model, "sppower_battery_serial_number"),
+                ),
+            Group::new(tr_later!("Power supply"))
+                .row(
+                    tr_later!("Status"),
+                    is_plugged.then(|| tr!("Connected").to_owned()),
+                )
+                .row(tr_later!("Name"), get(charger, "sppower_ac_charger_name"))
+                .row(tr_later!("Power"), watts.map(|w| format!("{w} W")))
+                .private(
+                    tr_later!("Serial number"),
                     get(charger, "sppower_ac_charger_serial_number"),
                 ),
         ]
@@ -725,20 +783,20 @@ impl Mac {
     fn system(&self) -> Group {
         let software = |name| self.one("SPSoftwareDataType", name);
         let integrity = software("system_integrity").map(|state| match &*state {
-            "integrity_enabled" => "On".to_owned(),
-            "integrity_disabled" => "Off".to_owned(),
+            "integrity_enabled" => tr!("On").to_owned(),
+            "integrity_disabled" => tr!("Off").to_owned(),
             _ => state,
         });
-        Group::new("System")
-            .row("Operating system", self.system_name())
-            .row("Kernel", software("kernel_version"))
-            .row("Startup disk", software("boot_volume"))
-            .row("System Integrity Protection", integrity)
+        Group::new(tr_later!("System"))
+            .row(tr_later!("Operating system"), self.system_name())
+            .row(tr_later!("Kernel"), software("kernel_version"))
+            .row(tr_later!("Startup disk"), software("boot_volume"))
+            .row(tr_later!("System Integrity Protection"), integrity)
             .row(
-                "Firmware",
+                tr_later!("Firmware"),
                 self.one("SPHardwareDataType", "boot_rom_version"),
             )
-            .private("User", software("user_name"))
+            .private(tr_later!("User"), software("user_name"))
     }
 }
 
@@ -748,11 +806,11 @@ fn card_name(card: &Value) -> Option<String> {
 
 fn speed(text: String) -> String {
     match &*text {
-        "low_speed" => "1.5 Mbit/s".to_owned(),
-        "full_speed" => "12 Mbit/s".to_owned(),
-        "high_speed" => "480 Mbit/s".to_owned(),
-        "super_speed" => "5 Gbit/s".to_owned(),
-        "super_speed_plus" => "10 Gbit/s".to_owned(),
+        "low_speed" => rate(1.5),
+        "full_speed" => rate(12.0),
+        "high_speed" => rate(480.0),
+        "super_speed" => rate(5000.0),
+        "super_speed_plus" => rate(10_000.0),
         _ => text.replace("Gb/s", "Gbit/s").replace("Mb/s", "Mbit/s"),
     }
 }
@@ -765,14 +823,17 @@ fn power_now(text: &str) -> Option<(f64, String)> {
     let level = before.rsplit(|c: char| !c.is_ascii_digit()).next()?;
     let mut parts = after.split(';').map(str::trim);
     let state = match parts.next()? {
-        "charged" => "Full".to_owned(),
-        "AC attached" => "Plugged in, not charging".to_owned(),
+        "charged" => tr!("Full").to_owned(),
+        "AC attached" => tr!("Plugged in, not charging").to_owned(),
+        "charging" => tr!("Charging").to_owned(),
+        "discharging" => tr!("Discharging").to_owned(),
         other => capital(other),
     };
     let left = parts.next().and_then(|p| p.split_once(" remaining"));
     let left = left.map(|(time, _)| time).filter(|t| *t != "0:00");
     let state = match left {
-        Some(time) => format!("{state}, {time} remaining"),
+        // Translators: {state} is “Charging”, for example, and {time} is such as 5:21.
+        Some(time) => tr!("{state}, {time} remaining", state, time),
         None => state,
     };
     Some((level.parse().ok()?, state))

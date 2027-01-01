@@ -17,6 +17,7 @@
 mod cldr;
 pub mod dates;
 pub mod message;
+pub mod names;
 pub mod numbers;
 pub mod plural;
 pub mod po;

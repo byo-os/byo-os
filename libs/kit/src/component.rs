@@ -20,8 +20,10 @@ use std::sync::Arc;
 
 use byo::Prop;
 
+use crate::localized::Domain;
 use crate::out::{SharedOut, flag, val};
 use crate::page::{Page, cut, flag_if};
+use crate::{formats, tr};
 
 /// Where programs are that aren't in the `PATH` of a desktop
 const FOLDERS: [&str; 8] = [
@@ -185,6 +187,28 @@ pub struct Component {
     pub download: Option<Download>,
     /// How it is called elsewhere. The first of them whose package manager is there counts.
     pub packages: &'static [Package],
+}
+
+/// What is said about components is in files in `services/components/list`, which have a catalog of their own.
+pub const TEXTS: Domain = Domain("components");
+
+impl Component {
+    /// In the language of whoever reads it, like the next ones
+    pub fn shown_name(&self) -> &'static str {
+        TEXTS.of(self.name)
+    }
+
+    pub fn shown_to(&self) -> &'static str {
+        TEXTS.of(self.to)
+    }
+
+    pub fn shown_why(&self) -> &'static str {
+        TEXTS.of(self.why)
+    }
+
+    pub fn shown_license(&self) -> &'static str {
+        TEXTS.of(self.license)
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -378,20 +402,27 @@ impl Component {
 
     /// For where there is only space for a sentence or two
     pub fn hint(&'static self) -> String {
-        let name = self.name;
+        let (name, to) = (self.shown_name(), self.shown_to());
         match self.way() {
-            Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => format!(
-                "Install {name} to {}, by running {} in a terminal. {}",
-                self.to,
-                package.command(),
-                more(package)
-            )
-            .trim_end()
-            .to_owned(),
+            Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => {
+                let command = package.command();
+                // Translators: {to} is such as “play videos”.
+                let text = tr!(
+                    "Install {name} to {to}, by running {command} in a terminal.",
+                    name,
+                    to,
+                    command
+                );
+                with_more(text, more(package))
+            }
             Way::Download(_) | Way::Unknown => {
-                format!(
-                    "Install {name} to {}. It’s available from {}.",
-                    self.to, self.from
+                let website = self.from;
+                // Translators: {to} is such as “play videos”.
+                tr!(
+                    "Install {name} to {to}. It’s available from {website}.",
+                    name,
+                    to,
+                    website
                 )
             }
         }
@@ -402,9 +433,19 @@ impl Component {
 fn more(package: &Package) -> &'static str {
     match package.manager {
         Manager::Brew if program("brew").is_none() => {
-            "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+            tr!(
+                "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+            )
         }
-        _ => package.note,
+        _ => TEXTS.of(package.note),
+    }
+}
+
+/// Two sentences, if there is another one
+fn with_more(text: String, more: &str) -> String {
+    match more {
+        "" => text,
+        more => format!("{text} {more}"),
     }
 }
 
@@ -515,10 +556,10 @@ fn understand(line: &str) -> Option<What> {
 fn why(errors: &str) -> String {
     // What `pkexec` says if nobody has entered the password, or nothing could ask for it
     if errors.contains("Request dismissed") {
-        return "The change wasn’t authorized.".to_owned();
+        return tr!("The change wasn’t authorized.").to_owned();
     }
     if errors.contains("No authentication agent found") {
-        return "Your system has no way to ask for a password here.".to_owned();
+        return tr!("Your system has no way to ask for a password here.").to_owned();
     }
     let lines = errors.lines().map(str::trim);
     let mut lines = lines.filter(|l| !l.is_empty() && *l != "This incident has been reported.");
@@ -526,7 +567,7 @@ fn why(errors: &str) -> String {
     let error = lines.clone().find_map(|l| l.strip_prefix("Error: "));
     let line = error.or_else(|| lines.next_back());
     let line = line.map(|l| l.strip_prefix("E: ").unwrap_or(l));
-    cut(line.unwrap_or("Unknown error"), 300)
+    cut(line.unwrap_or(tr!("Unknown error")), 300)
 }
 
 /// Something that was said, and in which run. What comes from one that was stopped doesn't count any more.
@@ -569,7 +610,9 @@ enum Stop {
 }
 
 /// What there is to say until there is something else
-const MAY_ASK: &str = "Your system may ask for a password first.";
+fn may_ask() -> &'static str {
+    tr!("Your system may ask for a password first.")
+}
 
 /// What people see of it
 #[derive(Debug, Clone, PartialEq)]
@@ -724,7 +767,7 @@ impl Installer {
             Way::Type(_) | Way::Unknown => return,
         };
         let step = match &self.way {
-            Way::Install(By::PackageKit(_) | By::Root { .. }, _) => MAY_ASK,
+            Way::Install(By::PackageKit(_) | By::Root { .. }, _) => may_ask(),
             _ => "",
         };
         self.run += 1;
@@ -755,8 +798,11 @@ impl Installer {
             // Only once it has ended is it clear what is installed.
             if *stop == Stop::Can {
                 let (next, text) = match job.try_stop() {
-                    true => (Stop::Stops, "Stopping…"),
-                    false => (Stop::TooLate, "The installation can’t be stopped anymore."),
+                    true => (Stop::Stops, tr!("Stopping…")),
+                    false => (
+                        Stop::TooLate,
+                        tr!("The installation can’t be stopped anymore."),
+                    ),
                 };
                 (*stop, *step) = (next, text.to_owned());
                 out.batch(|em| em.patch("task", TASK, &self.task()));
@@ -794,7 +840,7 @@ impl Installer {
             What::At(now, of) => (*done, *all) = (now, of),
             What::Percent(now) => {
                 *percent = Some(now);
-                if *step == MAY_ASK {
+                if *step == may_ask() {
                     step.clear();
                 }
             }
@@ -821,7 +867,7 @@ impl Installer {
 
     fn task(&self) -> Vec<Prop> {
         let mut props = vec![
-            val("title", self.component.name),
+            val("title", self.component.shown_name()),
             val("app-id", self.app),
             val("icon", "sf:arrow.down.circle fd:folder-download"),
             val("can", "cancel"),
@@ -862,36 +908,38 @@ impl Shown {
 
     /// What one has to know about how it gets here, or before typing a command
     fn note(&self) -> String {
-        let Component { name, from, .. } = self.component;
+        let (name, from) = (self.component.shown_name(), self.component.from);
         match &self.way {
             Way::Download(_) => String::new(),
-            Way::Brew(..) => "Homebrew runs this command:".to_owned(),
-            Way::Install(By::Nix(_), Package { name, .. }) => format!(
-                "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+            Way::Brew(..) => tr!("Homebrew runs this command:").to_owned(),
+            Way::Install(By::Nix(_), Package { name, .. }) => tr!(
+                "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:",
+                name
             ),
             Way::Install(_, package) => {
-                let note = match package.note {
-                    "" => String::new(),
-                    note => format!("{note} "),
-                };
-                format!(
-                    "Installs the package “{}” and its dependencies from your system’s package sources. {note}You can \
-                     also run this command in a terminal, then try again:",
-                    package.name
+                let name = package.name;
+                let text = tr!(
+                    "Installs the package “{name}” and its dependencies from your system’s package sources.",
+                    name
+                );
+                let text = with_more(text, TEXTS.of(package.note));
+                with_more(
+                    text,
+                    tr!("You can also run this command in a terminal, then try again:"),
                 )
             }
             Way::Type(package) => {
-                let note = format!(
-                    "Run this command in a terminal, then try again. {}",
-                    more(package)
-                );
-                note.trim_end().to_owned()
+                let text = tr!("Run this command in a terminal, then try again.");
+                with_more(text.to_owned(), more(package))
             }
             Way::Unknown if self.component.packages.is_empty() => {
-                format!("{from} doesn’t offer {name} for this computer.")
+                tr!("{from} doesn’t offer {name} for this computer.", from, name)
             }
             Way::Unknown => {
-                format!("Install {name} with your system’s package manager, then try again.")
+                tr!(
+                    "Install {name} with your system’s package manager, then try again.",
+                    name
+                )
             }
         }
     }
@@ -900,7 +948,8 @@ impl Shown {
     /// [`Installer::act`], there are the buttons `do-again`, and `do-copy-command` with `can_copy`.
     pub fn draw(&self, end: &str, page: &mut Page) {
         let id = |name: &str| format!("{name}{end}");
-        let Component { name, to, why, .. } = self.component;
+        let of = self.component;
+        let (name, to, why) = (of.shown_name(), of.shown_to(), of.shown_why());
         if let State::Runs {
             step,
             done,
@@ -910,33 +959,32 @@ impl Shown {
         } = &self.state
         {
             let title = match self.way {
-                Way::Download(_) => format!("Downloading {name}…"),
-                _ => format!("Installing {name}…"),
+                Way::Download(_) => tr!("Downloading {name}…", name),
+                _ => tr!("Installing {name}…", name),
             };
             let class = "text-lg font-semibold text-fg text-center";
             page.text(&id("component-title"), &title, class);
             let mut bar = vec![val("class", "w-full max-w-xs")];
             if *all > 0 {
-                let mega = |bytes: u64| bytes as f64 / 1e6;
                 bar.push(val("value", done.to_string()));
                 bar.push(val("max", all.to_string()));
-                let detail = format!("{:.0} of {:.0} MB", mega(*done), mega(*all));
-                bar.push(val("detail", detail));
+                bar.push(val("detail", formats::part(*done, *all)));
             } else if let Some(percent) = percent {
                 bar.push(val("value", percent.to_string()));
                 bar.push(val("max", "100"));
-                bar.push(val("detail", format!("{percent}%")));
+                bar.push(val("detail", formats::percent(f64::from(*percent) / 100.0)));
             }
             page.put("progress-bar", &id("component-bar"), &bar);
             if !step.is_empty() {
                 let class = "text-xs text-fg-muted text-center max-w-md";
                 page.text(&id("component-step"), step, class);
             }
-            let mut props = vec![val("label", "Stop")];
+            let mut props = vec![val("label", tr!("Stop"))];
             flag_if(&mut props, "disabled", *stop != Stop::Can);
             return page.put("button", &id("do-stop-component"), &props);
         }
-        let title = format!("Install {name} to {to}");
+        // Translators: {to} is such as “play videos”.
+        let title = tr!("Install {name} to {to}", name, to);
         let class = "text-lg font-semibold text-fg text-center max-w-md";
         page.text(&id("component-title"), &title, class);
         if let State::Failed(why) = &self.state {
@@ -951,23 +999,23 @@ impl Shown {
         };
         page.view(&id("component-buttons"), "flex-row gap-2", |page| {
             let more = if self.is_detailed {
-                "Less Info"
+                tr!("Less Info")
             } else {
-                "More Info"
+                tr!("More Info")
             };
             match can_get {
                 true => {
                     button("do-component-info", more, "default", page);
-                    button("do-get-component", "Install", "primary", page);
+                    button("do-get-component", tr!("Install"), "primary", page);
                 }
                 // There is nothing to press for it, so what one has to do is the first thing.
                 false => {
                     let more = if self.is_detailed {
-                        "Hide Instructions"
+                        tr!("Hide Instructions")
                     } else {
-                        "Show Instructions"
+                        tr!("Show Instructions")
                     };
-                    button("do-again", "Try Again", "default", page);
+                    button("do-again", tr!("Try Again"), "default", page);
                     button("do-component-info", more, "primary", page);
                 }
             }
@@ -999,13 +1047,13 @@ impl Shown {
                         ];
                         page.put("text-field", &id("component-command"), &props);
                         if self.can_copy {
-                            button("do-copy-command", "Copy", "default", page);
+                            button("do-copy-command", tr!("Copy"), "default", page);
                         }
                     },
                 );
                 if can_get {
                     // For those who have typed it
-                    button("do-again", "Try Again", "default", page);
+                    button("do-again", tr!("Try Again"), "default", page);
                 }
             }
             let class = "text-xs text-fg-muted text-center";
@@ -1018,7 +1066,7 @@ impl Shown {
     /// installed, or remove it
     fn draw_manage(&self, end: &str, page: &mut Page) {
         let props = [
-            val("label", "Manage Components…"),
+            val("label", tr!("Manage Components…")),
             val("variant", "ghost"),
             val("size", "sm"),
         ];
@@ -1027,22 +1075,19 @@ impl Shown {
 
     /// What to say of it in a row, where there is little space
     pub fn status(&self) -> String {
-        let Component { license, size, .. } = self.component;
+        let (license, size) = (self.component.shown_license(), self.component.size);
         match &self.state {
             State::Rests => format!("{license} · {size}"),
             State::Runs {
                 percent: Some(percent),
                 all: 0,
                 ..
-            } => format!("{percent}%"),
+            } => formats::percent(f64::from(*percent) / 100.0),
             State::Runs { all: 0, .. } => match self.way {
-                Way::Download(_) => "Downloading…".to_owned(),
-                _ => "Installing…".to_owned(),
+                Way::Download(_) => tr!("Downloading…").to_owned(),
+                _ => tr!("Installing…").to_owned(),
             },
-            State::Runs { done, all, .. } => {
-                let mega = |bytes: u64| bytes as f64 / 1e6;
-                format!("{:.1} of {:.1} MB", mega(*done), mega(*all))
-            }
+            State::Runs { done, all, .. } => formats::part(*done, *all),
             State::Failed(why) => self.failure(why),
         }
     }
@@ -1050,27 +1095,27 @@ impl Shown {
     /// The small button of such a row, with the same names as in [`Self::draw`]. There is none for what we can't get.
     pub fn draw_button(&self, end: &str, page: &mut Page) {
         let (name, label) = match (&self.state, &self.way) {
-            (State::Runs { .. }, _) => ("do-stop-component", "Stop"),
+            (State::Runs { .. }, _) => ("do-stop-component", tr!("Stop")),
             (_, Way::Type(_) | Way::Unknown) => return,
-            (State::Failed(_), _) => ("do-get-component", "Try Again"),
-            (State::Rests, Way::Install(..)) => ("do-get-component", "Install"),
-            (State::Rests, _) => ("do-get-component", "Download"),
+            (State::Failed(_), _) => ("do-get-component", tr!("Try Again")),
+            (State::Rests, Way::Install(..)) => ("do-get-component", tr!("Install")),
+            (State::Rests, _) => ("do-get-component", tr!("Download")),
         };
         let props = [val("label", label), val("size", "sm")];
         page.put("button", &format!("{name}{end}"), &props);
     }
 
     fn failure(&self, why: &str) -> String {
-        let name = self.component.name;
+        let name = self.component.shown_name();
         match self.way {
-            Way::Download(_) => format!("Couldn’t download {name}: {why}"),
-            _ => format!("Couldn’t install {name}: {why}"),
+            Way::Download(_) => tr!("Couldn’t download {name}: {why}", name, why),
+            _ => tr!("Couldn’t install {name}: {why}", name, why),
         }
     }
 
     fn facts(&self) -> String {
         let of = self.component;
-        let parts = [of.from, of.license, of.size];
+        let parts = [of.from, of.shown_license(), of.size];
         let parts: Vec<&str> = parts.into_iter().filter(|p| !p.is_empty()).collect();
         parts.join(" · ")
     }
@@ -1348,12 +1393,15 @@ mod tests {
             assert!(shown.contains(part), "no {part} in {shown}");
         }
         it.act("get-component", &out);
-        assert!(drawn(&it).contains(MAY_ASK));
+        assert!(drawn(&it).contains(may_ask()));
         let news = |what| News { run: 1, what };
         it.hear(news(What::Percent(25)), &out);
         assert!(take().contains("progress=25"));
         let shown = drawn(&it);
-        assert!(shown.contains("25%") && !shown.contains(MAY_ASK), "{shown}");
+        assert!(
+            shown.contains("25%") && !shown.contains(may_ask()),
+            "{shown}"
+        );
 
         // It has ended only when it says so.
         let mut sleeps = Command::new("sleep");

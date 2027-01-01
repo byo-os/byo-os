@@ -3,8 +3,9 @@
 use std::collections::BTreeMap;
 
 use byo_kit::formats;
+use byo_kit::{tr, tr_later};
 
-use crate::model::{Group, celsius, duration, hertz, memory, percent};
+use crate::model::{Group, celsius, duration, hertz, memory, of, percent};
 
 #[derive(Debug, Clone, Default)]
 pub struct Disk {
@@ -50,41 +51,48 @@ impl Live {
     pub fn activity(&self) -> Group {
         let count = self.cores.len();
         let all = (count > 0).then(|| self.cores.iter().sum::<f64>() / count as f64);
-        let load = self.load.map(|l| format!("{l:.2}"));
+        let load = self.load.map(|l| formats::fixed(l, 2));
         let has_load = self.load.iter().any(|l| *l > 0.0);
-        Group::new("Activity")
-            .bar("In use", all.map(percent), all)
+        Group::new(tr_later!("Activity"))
+            .bar(tr_later!("In use"), all.map(percent), all)
             .row(
-                "Load average (1, 5, 15 min)",
+                tr_later!("Load average (1, 5, 15 min)"),
                 has_load.then(|| load.join(", ")),
             )
     }
 
     pub fn each_core(&self) -> Group {
         let count = self.cores.len().max(self.speeds.len());
-        (0..count).fold(Group::new("Core usage"), |group, i| {
+        (0..count).fold(Group::new(tr_later!("Core usage")), |group, i| {
             let share = self.cores.get(i).copied();
             let speed = self.speeds.get(i).copied().filter(|s| *s > 0);
             let parts = [speed.map(hertz), share.map(percent)];
             let parts: Vec<_> = parts.into_iter().flatten().collect();
-            group.bar(&format!("Core {}", i + 1), parts.join(", "), share)
+            group.bar(
+                tr!("Core {number}", number = i + 1),
+                parts.join(", "),
+                share,
+            )
         })
     }
 
     pub fn in_memory(&self) -> Group {
         let share = |part: u64, all: u64| (all > 0).then_some(part as f64 / all as f64);
-        let of = |part: u64, all: u64| format!("{} of {}", memory(part), memory(all));
+        let of = |part: u64, all: u64| of(memory(part), memory(all));
         let free = self.memory.saturating_sub(self.used);
         let has_swap = self.swap > 0;
-        Group::new("Usage")
+        Group::new(tr_later!("Usage"))
             .bar(
-                "In use",
+                tr_later!("In use"),
                 (self.memory > 0).then(|| of(self.used, self.memory)),
                 share(self.used, self.memory),
             )
-            .row("Available", (self.memory > 0).then(|| memory(free)))
+            .row(
+                tr_later!("Available"),
+                (self.memory > 0).then(|| memory(free)),
+            )
             .bar(
-                "Swap in use",
+                tr_later!("Swap in use"),
                 has_swap.then(|| of(self.used_swap, self.swap)),
                 share(self.used_swap, self.swap),
             )
@@ -109,9 +117,9 @@ impl Live {
         let volumes = disks.into_iter().map(|disk| {
             let used = disk.total.saturating_sub(disk.available);
             let kind = match (disk.is_removable, disk.is_read_only) {
-                (true, true) => "Removable, read-only",
-                (true, false) => "Removable",
-                (false, true) => "Read-only",
+                (true, true) => tr!("Removable, read-only"),
+                (true, false) => tr!("Removable"),
+                (false, true) => tr!("Read-only"),
                 (false, false) => "",
             };
             let title = name(disk);
@@ -119,24 +127,25 @@ impl Live {
             let device = Some(disk.name.clone()).filter(|d| *d != title);
             Group::new(title)
                 .bar(
-                    "In use",
+                    tr_later!("In use"),
                     formats::part(used, disk.total),
                     Some(used as f64 / disk.total as f64),
                 )
-                .row("Available", formats::bytes(disk.available))
-                .row("Format", disk.format.clone())
-                .row("Device", device)
-                .row("Mount point", disk.mount.clone())
-                .row("Kind", kind.to_owned())
+                .row(tr_later!("Available"), formats::bytes(disk.available))
+                .row(tr_later!("Format"), disk.format.clone())
+                .row(tr_later!("Device"), device)
+                .row(tr_later!("Mount point"), disk.mount.clone())
+                .row(tr_later!("Kind"), kind.to_owned())
         });
         volumes.collect()
     }
 
     pub fn warmth(&self) -> Group {
         let known = self.temperatures.iter();
-        known.fold(Group::new("Temperatures"), |group, (name, degrees)| {
-            group.row(name, celsius(*degrees))
-        })
+        known.fold(
+            Group::new(tr_later!("Temperatures")),
+            |group, (name, degrees)| group.row(name.clone(), celsius(*degrees)),
+        )
     }
 }
 

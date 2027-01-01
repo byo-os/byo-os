@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
@@ -176,7 +177,7 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
         props.extend(moved.iter().cloned());
         page.put_with("view", id, &props, |page| {
             if let Some(icon) = icon.filter(|icon| !icon.is_empty()) {
-                let class = "absolute right-[-4px] bottom-[-4px] pointer-events-none";
+                let class = "absolute end-[-4px] bottom-[-4px] pointer-events-none";
                 page.any_icon(&format!("{id}-icon"), icon, 20.0, class);
             }
         });
@@ -308,7 +309,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         page.put_with("view", id, &props, |page| {
             all_icon(page);
             let has_tip = launcher.is_all_hovered && !launcher.is_open && !is_carrying;
-            tip(id, "All Apps", has_tip, how, page);
+            tip(id, tr!("All Apps"), has_tip, how, page);
         });
     })];
     let mut was_kept = true;
@@ -471,20 +472,24 @@ fn emerging(side: Side, space: f64, at: f64, middle: f64, far: f64) -> [Prop; 3]
 
 /// The kinds of apps: a name, an icon, and the categories that they have in their files
 pub const KINDS: [(&str, &str, &[&str]); 9] = [
-    ("All Apps", "sf:square.grid.2x2.fill", &[]),
-    ("Internet", "sf:globe", &["Network"]),
-    ("Office", "sf:doc.text.fill", &["Office"]),
-    ("Graphics", "sf:paintbrush.fill", &["Graphics"]),
+    (tr_later!("All Apps"), "sf:square.grid.2x2.fill", &[]),
+    (tr_later!("Internet"), "sf:globe", &["Network"]),
+    (tr_later!("Office"), "sf:doc.text.fill", &["Office"]),
+    (tr_later!("Graphics"), "sf:paintbrush.fill", &["Graphics"]),
     (
-        "Audio and Video",
+        tr_later!("Audio and Video"),
         "sf:music.note",
         &["AudioVideo", "Audio", "Video"],
     ),
-    ("Development", "sf:hammer.fill", &["Development"]),
-    ("Games", "sf:gamecontroller.fill", &["Game"]),
-    ("Education", "sf:book.fill", &["Education", "Science"]),
+    (tr_later!("Development"), "sf:hammer.fill", &["Development"]),
+    (tr_later!("Games"), "sf:gamecontroller.fill", &["Game"]),
     (
-        "Utilities",
+        tr_later!("Education"),
+        "sf:book.fill",
+        &["Education", "Science"],
+    ),
+    (
+        tr_later!("Utilities"),
         "sf:gearshape.fill",
         &["Utility", "System", "Settings"],
     ),
@@ -575,7 +580,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         let look = look("kind-pinned", !launcher.start.is_all);
         parts.push(named(
             "kind-pinned".into(),
-            "Pinned",
+            tr!("Pinned"),
             "sf:pin.fill fd:view-pin",
             look,
         ));
@@ -586,7 +591,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         }
         let id = format!("kind-{i}");
         let look = look(&id, launcher.start.is_all && launcher.kind == i);
-        parts.push(named(id, name, icon, look));
+        parts.push(named(id, tr_now!(name), icon, look));
     }
     if is_menu {
         parts.push(side_line());
@@ -607,7 +612,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         parts.push(side_line());
         let look = look("foot-settings", false);
         let icon = "sf:gearshape.fill";
-        parts.push(named("foot-settings".into(), "Settings", icon, look));
+        parts.push(named("foot-settings".into(), tr!("Settings"), icon, look));
     }
     parts
 }
@@ -620,7 +625,7 @@ fn side_line() -> Part {
 
 pub fn file_name(path: &std::path::Path) -> String {
     if path == byo_kit::folders::home() {
-        return "Home".into();
+        return tr!("Home").into();
     }
     let name = path.file_name().unwrap_or(path.as_os_str());
     name.to_string_lossy().into_owned()
@@ -779,7 +784,7 @@ pub fn folder_icon(id: &str, path: &std::path::Path, size: u32, page: &mut Page)
 /// A folder in the dock
 fn stack(number: usize, path: &std::path::Path, has_tip: bool, is_held: bool, how: How) -> Part {
     let name = match is_trash(path) {
-        true => "Trash".to_owned(),
+        true => tr!("Trash").to_owned(),
         false => file_name(path),
     };
     let faint = faint_if(is_held);
@@ -833,15 +838,15 @@ pub fn open_stack(
         let mut props = vec![val("class", class), val("events", "pointerdown")];
         props.extend(emerging);
         page.put_with("view", "stack-panel", &props, |page| {
-            let class = "w-full shrink-0 flex-row items-center justify-between pl-4 pr-3 py-2.5";
+            let class = "w-full shrink-0 flex-row items-center justify-between ps-4 pe-3 py-2.5";
             page.view("stack-top", class, |page| {
                 let name = if is_trash(path) {
-                    "Trash".to_owned()
+                    tr!("Trash").to_owned()
                 } else {
                     file_name(path)
                 };
                 page.text("stack-name", &name, "text-sm font-semibold text-fg");
-                let props = [val("label", "Open in Files"), val("size", "sm")];
+                let props = [val("label", tr!("Open in Files")), val("size", "sm")];
                 page.put("button", "stack-files", &props);
             });
             let mut files = vec![
@@ -907,7 +912,8 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 let app = window.and_then(|w| launcher.app_of(w));
                 let of = app.map_or("", |a| text(a, "name"));
                 let title = window.map_or("", |w| text(w, "title"));
-                (title.to_owned(), format!("Open window of {of}"))
+                // Translators: a window that is open already, and the name of its app
+                (title.to_owned(), tr!("Open window of {app}", app = of))
             }
             Found::File(path, snippet) => {
                 let folder = path.parent().map(place).unwrap_or_default();
@@ -923,7 +929,7 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
             parts.push(Part::new("view", "result-files", |id, page| {
                 page.view(id, "w-full shrink-0 px-3 pt-3 pb-1", |page| {
                     let class = "text-xs font-semibold text-fg-muted";
-                    page.text("result-files-t", "Files", class);
+                    page.text("result-files-t", tr!("Files"), class);
                 });
             }));
         }
@@ -991,7 +997,7 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
 /// Where something is, as people say it
 fn place(folder: &std::path::Path) -> String {
     match folder.strip_prefix(byo_kit::folders::home()) {
-        Ok(inside) if inside.as_os_str().is_empty() => "Home".into(),
+        Ok(inside) if inside.as_os_str().is_empty() => tr!("Home").into(),
         Ok(inside) => inside.to_string_lossy().into_owned(),
         Err(_) => folder.to_string_lossy().into_owned(),
     }

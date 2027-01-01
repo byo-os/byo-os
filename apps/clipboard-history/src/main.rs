@@ -23,6 +23,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings as Preferences};
+use byo_kit::tr;
 use byo_kit::{context, share};
 
 const APP: &str = "org.byo.Clipboard";
@@ -125,8 +126,15 @@ impl App {
             ];
             em.upsert("setting", "paused", &paused)
         });
-        let preferences = Preferences::new(settings::DOMAIN, APP, "Clipboard", &preferences::CARDS);
+        let preferences = Preferences::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Clipboard"),
+            &preferences::CARDS,
+        );
         preferences.start(&out);
+        byo_kit::formats::observe(&out);
         Self {
             out,
             is_open: false,
@@ -447,11 +455,19 @@ impl App {
                     return false;
                 };
                 let items = [
-                    ("copy", "Copy", true),
+                    ("copy", tr!("Copy"), true),
                     ("share", share::LABEL, true),
                     ("-", "", true),
-                    ("pin", if row.is_pinned { "Unpin" } else { "Pin" }, true),
-                    ("remove", "Delete", true),
+                    (
+                        "pin",
+                        if row.is_pinned {
+                            tr!("Unpin")
+                        } else {
+                            tr!("Pin")
+                        },
+                        true,
+                    ),
+                    ("remove", tr!("Delete"), true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }

@@ -3560,6 +3560,7 @@ dependencies = [
 name = "byo-native"
 version = "0.1.0"
 dependencies = [
+ "byo-kit",
  "byo-orchestrator",
  "serde",
  "serde_json",
@@ -3669,6 +3670,7 @@ name = "byo-peers"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "serde",
  "serde_json",
  "tracing",
@@ -3926,6 +3928,7 @@ name = "byo-rfb"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "flate2",
  "memmap2",
  "tracing",
@@ -4189,6 +4192,18 @@ dependencies = [
  "byo",
  "byo-kit",
  "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-translations"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-strings",
+ "jiff",
  "tracing",
  "tracing-subscriber",
 ]

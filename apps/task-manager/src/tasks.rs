@@ -11,6 +11,7 @@ use byo_kit::objects::{Object, is, share, text};
 use byo_kit::out::{flag, val};
 use byo_kit::pace::{Pace, runs};
 use byo_kit::page::{Page, Part, Parts};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::groups::local;
 use crate::history::History;
@@ -36,8 +37,8 @@ fn is_over(task: &Object) -> bool {
 fn show_rate(rate: f64, unit: &str) -> String {
     match unit {
         "bytes" => describe_rate(rate),
-        unit if rate >= 10.0 => format!("{rate:.0} {unit}/s"),
-        unit => format!("{rate:.1} {unit}/s"),
+        unit if rate >= 10.0 => tr!("{number} {unit}/s", number = formats::number(rate, 0), unit),
+        unit => tr!("{number} {unit}/s", number = formats::fixed(rate, 1), unit),
     }
 }
 
@@ -56,14 +57,16 @@ fn describe(task: &Object, pace: &Pace) -> String {
         number(task, "total").filter(|t| *t > 0.0),
     ) {
         (Some(done), Some(total)) if unit == "bytes" => parts.push(describe_part(done, total)),
-        (Some(done), Some(total)) => parts.push(format!("{done} of {}", show(total))),
+        (Some(done), Some(total)) => {
+            parts.push(tr!("{done} of {total}", done, total = show(total)))
+        }
         (Some(done), None) => parts.push(show(done)),
         _ => {}
     }
-    parts.extend(known.map(|s| format!("{:.0}%", (s * 100.0).floor())));
+    parts.extend(known.map(|s| formats::percent((s * 100.0).floor() / 100.0)));
     match text(task, "state") {
-        "paused" => parts.push("Paused".to_owned()),
-        "waiting" => parts.push("Waiting".to_owned()),
+        "paused" => parts.push(tr!("Paused").to_owned()),
+        "waiting" => parts.push(tr!("Waiting").to_owned()),
         "done" | "failed" => {}
         _ => {
             let rate = pace.rate().filter(|r| !unit.is_empty() && *r > 0.0);
@@ -179,12 +182,12 @@ impl Tasks {
             let task = &entry.object;
             let app = app_of(task, tree);
             let end = match text(task, "state") {
-                "failed" => "Failed",
-                "done" => "Done",
-                _ if entry.is_cancelled => "Cancelled",
-                _ if share(task).is_some_and(|s| s > 0.999) => "Done",
+                "failed" => tr_later!("Failed"),
+                "done" => tr_later!("Done"),
+                _ if entry.is_cancelled => tr_later!("Cancelled"),
+                _ if share(task).is_some_and(|s| s > 0.999) => tr_later!("Done"),
                 // Most just take it away, whether it was done or not.
-                _ => "Ended",
+                _ => tr_later!("Ended"),
             };
             let status = match end {
                 "Failed" => status_of(task),
@@ -279,9 +282,10 @@ impl Tasks {
                 let class = "w-full flex-col items-center gap-1 py-10 shrink-0";
                 page.view(id, class, |page| {
                     let class = "text-sm font-medium text-fg";
-                    page.text("tasks-empty-title", "No Tasks", class);
-                    let note =
-                        "Downloads, copies and other long tasks appear here while they’re running.";
+                    page.text("tasks-empty-title", tr!("No Tasks"), class);
+                    let note = tr!(
+                        "Downloads, copies and other long tasks appear here while they’re running."
+                    );
                     page.text(
                         "tasks-empty-note",
                         note,
@@ -294,9 +298,9 @@ impl Tasks {
             parts.push(Part::new("view", "past-head", |id, page| {
                 let class = "w-full flex-row items-center justify-between pt-3 shrink-0";
                 page.view(id, class, |page| {
-                    page.text("past-title", "Recent", "text-sm font-semibold text-fg");
+                    page.text("past-title", tr!("Recent"), "text-sm font-semibold text-fg");
                     let props = [
-                        val("label", "Clear"),
+                        val("label", tr!("Clear")),
                         val("size", "sm"),
                         val("variant", "ghost"),
                     ];
@@ -355,7 +359,12 @@ fn draw_past(past: &Past, has_line: bool, page: &mut Page) {
         } else {
             "text-fg-muted"
         };
-        let end = format!("{} at {}", past.end, past.time);
+        // Translators: {state} is such as “Done” or “Failed”
+        let end = tr!(
+            "{state} at {time}",
+            state = tr_now!(past.end),
+            time = past.time
+        );
         let class = format!("text-xs whitespace-nowrap {color}");
         page.text(&format!("{id}-end"), &end, &class);
     });
@@ -407,8 +416,8 @@ fn card(entry: &Entry, tree: &ObjectTree, pictures: &mut Pictures) -> Part {
                         page.text(&format!("{id}-status"), &status, &class);
                     }
                     let details = match text(task, "state") {
-                        "failed" => "Failed".to_owned(),
-                        "done" => "Done".to_owned(),
+                        "failed" => tr!("Failed").to_owned(),
+                        "done" => tr!("Done").to_owned(),
                         _ => describe(task, &entry.pace),
                     };
                     if !details.is_empty() {
@@ -449,23 +458,27 @@ fn draw_head(entry: &Entry, app: Option<&Object>, page: &mut Page) {
             });
             let can = |what| text(task, "can").split_whitespace().any(|c| c == what);
             if is(task, "default") {
-                button(page, "show", "Show", &[]);
+                button(page, "show", tr!("Show"), &[]);
             }
             if can("pause") && !is_over(task) {
                 let is_paused = text(task, "state") == "paused";
                 button(
                     page,
                     "hold",
-                    if is_paused { "Resume" } else { "Pause" },
+                    if is_paused {
+                        tr!("Resume")
+                    } else {
+                        tr!("Pause")
+                    },
                     &[],
                 );
             }
             if is_over(task) {
-                button(page, "cancel", "Close", &[]);
+                button(page, "cancel", tr!("Close"), &[]);
             } else if can("cancel") {
                 // It takes a moment until it has ended.
                 let more = entry.is_cancelled.then(|| flag("disabled"));
-                button(page, "cancel", "Cancel", more.as_slice());
+                button(page, "cancel", tr!("Cancel"), more.as_slice());
             }
         },
     );

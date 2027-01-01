@@ -10,6 +10,7 @@ use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::parts::{button, card, row, select_with_icons, wide_row};
 
@@ -36,20 +37,20 @@ const HIDDEN: &str = "window-text";
 
 /// The rows of the sheet, and which colors are in each: those of one bar are next to each other.
 const ROWS: [(&str, &[&str]); 11] = [
-    ("Windows and buttons", &["face"]),
-    ("Text", &["text"]),
-    ("Fields and lists", &["window"]),
-    ("Title bar", &["title", "title-end"]),
-    ("Title", &["title-text"]),
+    (tr_later!("Windows and buttons"), &["face"]),
+    (tr_later!("Text"), &["text"]),
+    (tr_later!("Fields and lists"), &["window"]),
+    (tr_later!("Title bar"), &["title", "title-end"]),
+    (tr_later!("Title"), &["title-text"]),
     (
-        "Inactive title bar",
+        tr_later!("Inactive title bar"),
         &["inactive-title", "inactive-title-end"],
     ),
-    ("Inactive title", &["inactive-title-text"]),
-    ("Selection", &["selection"]),
-    ("Selected text", &["selected-text"]),
-    ("Desktop", &["desktop"]),
-    ("Tooltips", &["tooltip"]),
+    (tr_later!("Inactive title"), &["inactive-title-text"]),
+    (tr_later!("Selection"), &["selection"]),
+    (tr_later!("Selected text"), &["selected-text"]),
+    (tr_later!("Desktop"), &["desktop"]),
+    (tr_later!("Tooltips"), &["tooltip"]),
 ];
 
 const SHEET: &str = "colors-sheet";
@@ -256,7 +257,7 @@ pub fn draw(theme: &[Prop], swatches: &Swatches, page: &mut Page) {
     if all.iter().all(|c| c.id != now) {
         all.push(Combination {
             id: now,
-            name: "Custom",
+            name: tr!("Custom"),
             colors: shown(theme),
         });
     }
@@ -266,13 +267,13 @@ pub fn draw(theme: &[Prop], swatches: &Swatches, page: &mut Page) {
     };
     let options = lines(&|c| format!("{}={}", c.id, c.name));
     let icons = lines(&|c| swatches.icon(&c.colors));
-    wide_row("combos", "Color scheme", "", page, |page| {
+    wide_row("combos", tr!("Color scheme"), "", page, |page| {
         let class = "flex flex-row flex-wrap items-center justify-end gap-2";
         page.view("combos", class, |page| {
             select_with_icons("combo", &options, &icons, now, page);
-            button("combos-custom", "Customize…", "default", page);
+            button("combos-custom", tr!("Customize…"), "default", page);
             if now.starts_with("saved:") {
-                button("combos-delete", "Delete…", "default", page);
+                button("combos-delete", tr!("Delete…"), "default", page);
             }
         });
     });
@@ -333,7 +334,7 @@ fn large(colors: &[String], page: &mut Page) {
                 });
             };
         let titles = [
-            "Inactive",
+            tr!("Inactive"),
             "inactive-title",
             "inactive-title-end",
             "inactive-title-text",
@@ -345,7 +346,7 @@ fn large(colors: &[String], page: &mut Page) {
             page,
             &|_| (),
         );
-        let titles = ["Active", "title", "title-end", "title-text"];
+        let titles = [tr!("Active"), "title", "title-end", "title-text"];
         window(
             "front",
             "left-8 top-8 w-[220px] h-[106px]",
@@ -364,14 +365,14 @@ fn large(colors: &[String], page: &mut Page) {
                     ];
                     page.put_with("view", "preview-list", &list, |page| {
                         let text = readable(color("text"), color("window"), 4.5);
-                        words("preview-text", "Text", "px-1", &text, page);
+                        words("preview-text", tr!("Text"), "px-1", &text, page);
                         let chosen = [
                             val("class", "w-full shrink-0 flex flex-row px-1"),
                             val("background-color", color("selection")),
                         ];
                         page.put_with("view", "preview-chosen", &chosen, |page| {
                             let text = readable(color("selected-text"), color("selection"), 3.0);
-                            words("preview-selected", "Selected", "", &text, page);
+                            words("preview-selected", tr!("Selected"), "", &text, page);
                         });
                     });
                     let button = [
@@ -384,7 +385,7 @@ fn large(colors: &[String], page: &mut Page) {
                     ];
                     page.put_with("view", "preview-button", &button, |page| {
                         let text = readable(color("text"), face, 4.5);
-                        words("preview-label", "Button", "", &text, page);
+                        words("preview-label", tr!("Button"), "", &text, page);
                     });
                 });
             },
@@ -396,17 +397,18 @@ fn large(colors: &[String], page: &mut Page) {
         ];
         page.put_with("view", "preview-tip", &tip, |page| {
             let text = readable(color("text"), color("tooltip"), 4.5);
-            words("preview-tip-text", "Tooltip", "", &text, page);
+            words("preview-tip-text", tr!("Tooltip"), "", &text, page);
         });
     });
 }
 
 fn wells(draft: &Draft, page: &mut Page) {
     for (i, (label, roles)) in ROWS.into_iter().enumerate() {
+        let label = tr_now!(label);
         row(&format!("custom-{i}"), label, "", page, |page| {
             for role in roles {
                 let label = match role.strip_suffix("-end") {
-                    Some(_) => format!("{label} (Right)"),
+                    Some(_) => tr!("{color} (Right)", color = label),
                     None => label.to_owned(),
                 };
                 let props = [
@@ -423,7 +425,7 @@ fn wells(draft: &Draft, page: &mut Page) {
 
 fn sheet(draft: &Draft, page: &mut Page) {
     let window = [
-        val("title", "Color Scheme"),
+        val("title", tr!("Color Scheme")),
         val("app-id", crate::APP),
         val("parent", "settings"),
         flag("sheet"),
@@ -441,12 +443,12 @@ fn sheet(draft: &Draft, page: &mut Page) {
             flag("autofocus"),
         ];
         let actions = Actions::new()
-            .extra("colors-usual", "Restore Defaults")
-            .also("colors-save", "Save As…")
-            .cancel("colors-cancel", "Cancel")
-            .confirm("colors-apply", "Apply")
+            .extra("colors-usual", tr!("Restore Defaults"))
+            .also("colors-save", tr!("Save As…"))
+            .cancel("colors-cancel", tr!("Cancel"))
+            .confirm("colors-apply", tr!("Apply"))
             .all_with(&val("size", "sm"));
-        let dialog = Dialog::new("colors-dialog", "Color Scheme", actions);
+        let dialog = Dialog::new("colors-dialog", tr!("Color Scheme"), actions);
         let dialog = dialog.fills().title_in_bar();
         let inside = |page: &mut Page| {
             page.view("colors-top", "w-full shrink-0 flex flex-col", |page| {
@@ -507,9 +509,9 @@ impl Sheet {
                     .iter()
                     .find(|c| Some(c.id) == now)
                     .map_or("", |c| c.name);
-                Alert::new(&format!("Delete “{name}”?"))
-                    .text("You can’t undo this action.")
-                    .danger("delete", "Delete")
+                Alert::new(&tr!("Delete “{name}”?", name))
+                    .text(tr!("You can’t undo this action."))
+                    .danger("delete", tr!("Delete"))
                     .cancel()
                     .parent("settings")
                     .put("colors-ask", &mut page);
@@ -543,9 +545,9 @@ impl Sheet {
             ("press", "colors-save") => {
                 self.draft.as_ref()?;
                 self.is_naming = true;
-                Alert::new("Save Color Scheme")
-                    .field("", "Name")
-                    .button("save", "Save")
+                Alert::new(tr!("Save Color Scheme"))
+                    .field("", tr!("Name"))
+                    .button("save", tr!("Save"))
                     .cancel()
                     .parent(SHEET)
                     .put("colors-name", &mut page);

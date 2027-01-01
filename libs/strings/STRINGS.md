@@ -60,6 +60,11 @@ files.
 `todo` has `s` (the text), `p` (its plural), `c` (its context), `note` and `in` (the programs). An answer is the same with `t`, which is a list for those with `p`: one for
 each form of the language, in the order of `plural_forms` in its glossary.
 
+With `--short`, both have lines with tabs instead: a name for the text, the text, its plural, and a comment after `# `. The answer is the name and the translation, or all forms. Line breaks are `\n`.
+
+As a library, `document` reads and writes files, `original` writes one back so that only what was changed is different, `glossary` reads those of `assets/locale/glossary`, and
+`checks` says what is wrong with a translation. The app Translations uses them, too.
+
 `check` finds missing translations, arguments that were lost or are wrong, mistakes in the braces, another number of forms or lines, missing “…”, and spaces at the ends.
 
 ## Another language

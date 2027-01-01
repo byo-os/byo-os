@@ -2,6 +2,7 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
+use byo_kit::trc;
 
 use crate::phone;
 use crate::place::EDGE;
@@ -211,7 +212,11 @@ fn draw_level(
         }
         if items.is_empty() {
             let class = "text-sm text-fg-faint px-item py-1";
-            page.text(&format!("{}-none", level_id(number, index)), "Empty", class);
+            page.text(
+                &format!("{}-none", level_id(number, index)),
+                trc!("state", "Empty"),
+                class,
+            );
         }
     });
 }
@@ -377,7 +382,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
                 true => "skin-menu-arrow-disabled",
                 false => marked("skin-menu-arrow-active"),
             };
-            let class = format!("shrink-0 ml-shortcut skin-menu-arrow {state}");
+            let class = format!("shrink-0 ms-shortcut skin-menu-arrow {state}");
             page.view(&format!("{id}-arrow"), &class, |_| ());
         }
         let more = match has_more(item) {
@@ -387,7 +392,7 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             false => keys.show(text(item, "shortcut")),
         };
         if !more.is_empty() {
-            let class = format!("text-sm whitespace-nowrap pl-shortcut {faint}");
+            let class = format!("text-sm whitespace-nowrap ps-shortcut {faint}");
             page.text(&format!("{id}-more"), &more, &class);
         }
     });

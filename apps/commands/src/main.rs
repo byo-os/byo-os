@@ -91,6 +91,7 @@ impl Commands {
             em.upsert("setting", "shortcut", &setting)?;
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
+        byo_kit::formats::observe(&out);
         Self {
             out,
             tree: ObjectTree::new(),

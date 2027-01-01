@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::order;
+use byo_kit::{tr_later, tr_now};
 
 use crate::draw::{self, HEIGHT, LOOK, Look, Part, Places};
 use crate::taskbar::{Area, Side};
@@ -96,50 +97,50 @@ struct Own(&'static str, &'static str, &'static str, Mode);
 
 const MEDIA: Own = Own(
     "media",
-    "Now Playing",
+    tr_later!("Now Playing"),
     "sf:music.note fd:multimedia-player",
     Mode::Needed,
 );
 const TASKS: Own = Own(
     "tasks",
-    "Tasks",
+    tr_later!("Tasks"),
     "sf:hourglass fd:appointment-soon",
     Mode::Show,
 );
 const NOTIFICATIONS: Own = Own(
     "notifications",
-    "Notifications",
+    tr_later!("Notifications"),
     "sf:bell fd:preferences-system-notifications",
     Mode::Show,
 );
 const SPACES: Own = Own(
     "spaces",
-    "Workspaces",
+    tr_later!("Workspaces"),
     "sf:rectangle.split.3x1 fd:preferences-desktop",
     Mode::Needed,
 );
 const WINDOWS: Own = Own(
     "windows",
-    "Windows",
+    tr_later!("Windows"),
     "sf:rectangle.3.group fd:preferences-system-windows",
     Mode::Show,
 );
 const CONTROLS: Own = Own(
     "controls",
-    "Quick settings",
+    tr_later!("Quick settings"),
     "sf:slider.horizontal.3 fd:preferences-system",
     Mode::Show,
 );
 const SCHEME: Own = Own(
     "scheme",
-    "Appearance",
+    tr_later!("Appearance"),
     "sf:circle.lefthalf.filled fd:weather-clear-night",
     Mode::Show,
 );
 
 const WEATHER: Own = Own(
     "weather",
-    "Weather",
+    tr_later!("Weather"),
     "sf:cloud.sun.fill fd:weather-few-clouds",
     Mode::Show,
 );
@@ -148,13 +149,13 @@ const WEATHER: Own = Own(
 const KNOWN: [Own; 2] = [
     Own(
         "org.byo.Clipboard",
-        "Clipboard",
+        tr_later!("Clipboard"),
         "sf:doc.on.clipboard fd:edit-paste",
         Mode::Show,
     ),
     Own(
         "byo-input",
-        "Input method",
+        tr_later!("Input method"),
         "sf:keyboard fd:input-keyboard",
         Mode::Show,
     ),
@@ -245,7 +246,7 @@ impl Tray {
         Entry {
             slot: format!("slot-{name}"),
             name: name.to_owned(),
-            label: label.to_owned(),
+            label: tr_now!(label).to_owned(),
             icon: icon.to_owned(),
             usual,
             mode,

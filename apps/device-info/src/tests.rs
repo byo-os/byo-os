@@ -505,7 +505,7 @@ fn linux() {
     );
     has_all(
         &get("sensors"),
-        &["[Processor (coretemp)]\nPackage id 0: 50 °C\n[thinkpad]\nFan 1: 2650 rpm\n"],
+        &["[Processor (coretemp)]\nPackage id 0: 50 °C\n[thinkpad]\nFan 1: 2,650 rpm\n"],
     );
     let sensors = linux.section("sensors", &live);
     assert_eq!(sensors[0].rows[0].share, Some(0.5));
@@ -640,7 +640,7 @@ fn a_mac() {
     assert!(get(&mac, "pci").is_empty());
     assert_eq!(
         get(&mac, "input"),
-        "[Apple Internal Keyboard / Trackpad]\nKind: Keyboard, mouse or trackpad\n\
+        "[Apple Internal Keyboard / Trackpad]\nKind: Keyboard, Mouse or trackpad\n\
          Connection: FIFO\n"
     );
     has_all(&get(&mac, "sensors"), &["PMU tdie1: 48 °C\n"]);

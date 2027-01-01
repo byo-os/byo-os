@@ -1,5 +1,6 @@
 //! What a card says about someone, and changing that.
 
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::vcard::{Card, Line, escape, split, unescape};
@@ -654,7 +655,7 @@ pub fn merge(card: &mut Card, id: &str, other: &Card, other_id: &str) {
     };
     let mut notes = a.notes.clone();
     let mut note = |text: &str| {
-        if !text.is_empty() && text != "Also: " && !notes.contains(text) {
+        if !text.is_empty() && !notes.contains(text) {
             if !notes.is_empty() {
                 notes.push('\n');
             }
@@ -662,8 +663,8 @@ pub fn merge(card: &mut Card, id: &str, other: &Card, other_id: &str) {
         }
     };
     let is_same = a.name.is_empty() || a.name.to_lowercase() == b.name.to_lowercase();
-    if !is_same {
-        note(&format!("Also: {}", b.name));
+    if !is_same && !b.name.is_empty() {
+        note(&tr!("Also: {name}", name = b.name));
     } else if a.given.is_empty() && a.family.is_empty() {
         let own = [
             ("given", &b.given),
@@ -674,21 +675,22 @@ pub fn merge(card: &mut Card, id: &str, other: &Card, other_id: &str) {
         ];
         new.texts.extend(own.map(|(n, v)| (n, v.clone())));
     }
-    for (name, own, their) in [
-        ("nickname", &a.nickname, &b.nickname),
-        ("company", &a.company, &b.company),
-        ("department", &a.department, &b.department),
-        ("job", &a.job, &b.job),
+    for (name, label, own, their) in [
+        ("nickname", tr!("Nickname"), &a.nickname, &b.nickname),
+        ("company", tr!("Company"), &a.company, &b.company),
+        (
+            "department",
+            tr!("Department"),
+            &a.department,
+            &b.department,
+        ),
+        ("job", tr!("Job"), &a.job, &b.job),
     ] {
         match own.is_empty() {
             true if their.is_empty() => {}
             true => new.texts.push((name, their.clone())),
             false if own.to_lowercase() == their.to_lowercase() || their.is_empty() => {}
-            false => {
-                let mut label = name.to_owned();
-                label[..1].make_ascii_uppercase();
-                note(&format!("{label}: {their}"));
-            }
+            false => note(&format!("{label}: {their}")),
         }
     }
     match (a.birthday, b.birthday) {
@@ -699,7 +701,7 @@ pub fn merge(card: &mut Card, id: &str, other: &Card, other_id: &str) {
             new.birthday = Some(Some(day));
         }
         (Some(own), Some(day)) if own != day && day.year.is_some() => {
-            note(&format!("Birthday: {}", day.show()));
+            note(&tr!("Birthday: {date}", date = day.show()));
         }
         _ => {}
     }

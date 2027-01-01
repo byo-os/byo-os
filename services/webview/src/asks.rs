@@ -1,5 +1,6 @@
 //! What a page wants to know from someone. It is shown in front of that page only, so that other tabs still work.
 
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::address;
@@ -45,14 +46,14 @@ pub type Field = (&'static str, String, bool);
 /// The name of a button, its label, and its variant
 pub type Button = (&'static str, &'static str, &'static str);
 
-/// What a page may want to use
-fn wish(name: &str) -> &'static str {
+/// The question about what a page wants to use
+fn wish(site: &str, name: &str) -> String {
     match name {
-        "Camera" => "use your camera",
-        "Microphone" => "use your microphone",
-        "Geolocation" => "use your location",
-        "Notifications" => "show notifications",
-        _ => "use a restricted feature",
+        "Camera" => tr!("Allow {site} to use your camera?", site),
+        "Microphone" => tr!("Allow {site} to use your microphone?", site),
+        "Geolocation" => tr!("Allow {site} to use your location?", site),
+        "Notifications" => tr!("Allow {site} to show notifications?", site),
+        _ => tr!("Allow {site} to use a restricted feature?", site),
     }
 }
 
@@ -60,27 +61,30 @@ impl Ask {
     pub fn title(&self, url: &str) -> String {
         let site = address::site(url);
         match self {
-            Self::Alert(_) | Self::Confirm(_) | Self::Prompt(..) => format!("{site} says"),
-            Self::Login { url, .. } => {
-                format!("Sign in to {}", address::site(url))
+            Self::Alert(_) | Self::Confirm(_) | Self::Prompt(..) => {
+                // Translators: Above a message of a website
+                tr!("{site} says", site)
             }
-            Self::Leave(_) => "Leave this page?".into(),
-            Self::Outside { .. } => format!("Allow {site} to open another app?"),
+            Self::Login { url, .. } => {
+                tr!("Sign in to {site}", site = address::site(url))
+            }
+            Self::Leave(_) => tr!("Leave this page?").into(),
+            Self::Outside { .. } => tr!("Allow {site} to open another app?", site),
             Self::Permission { request, .. } => {
                 let origin = request.get("top_level_origin").get("host").text();
                 let who = if origin.is_empty() { site } else { &origin };
-                format!("Allow {who} to {}?", wish(&request.get("name").text()))
+                wish(who, &request.get("name").text())
             }
-            Self::Paste(_) => format!("Allow {site} to read the clipboard?"),
-            Self::Color(_) => "Choose a color".into(),
+            Self::Paste(_) => tr!("Allow {site} to read the clipboard?", site),
+            Self::Color(_) => tr!("Choose a color").into(),
             Self::Date { kind, .. } => match kind.as_str() {
-                "time" => "Choose a time".into(),
-                "month" => "Choose a month".into(),
-                "week" => "Choose a week".into(),
-                _ => "Choose a date".into(),
+                "time" => tr!("Choose a time").into(),
+                "month" => tr!("Choose a month").into(),
+                "week" => tr!("Choose a week").into(),
+                _ => tr!("Choose a date").into(),
             },
-            Self::Crashed => "This page crashed".into(),
-            Self::Note(_) => "Passwords".into(),
+            Self::Crashed => tr!("This page crashed").into(),
+            Self::Note(_) => tr!("Passwords").into(),
         }
     }
 
@@ -90,11 +94,11 @@ impl Ask {
                 text.clone()
             }
             Self::Login { url, .. } if address::parts(url).0 != "https" => {
-                "What you enter isn’t encrypted. Others on the network can read it.".into()
+                tr!("What you enter isn’t encrypted. Others on the network can read it.").into()
             }
-            Self::Leave(_) => "Changes you made may not be saved.".into(),
+            Self::Leave(_) => tr!("Changes you made may not be saved.").into(),
             Self::Outside { url, .. } => uri::decode(url).chars().take(200).collect(),
-            Self::Crashed => "Other pages aren’t affected.".into(),
+            Self::Crashed => tr!("Other pages aren’t affected.").into(),
             _ => String::new(),
         }
     }
@@ -103,8 +107,8 @@ impl Ask {
         match self {
             Self::Prompt(_, value) => vec![("", value.clone(), false)],
             Self::Login { .. } => vec![
-                ("User name", String::new(), false),
-                ("Password", String::new(), true),
+                (tr!("User name"), String::new(), false),
+                (tr!("Password"), String::new(), true),
             ],
             Self::Color(value) => vec![("#rrggbb", value.clone(), false)],
             Self::Date { kind, value } => {
@@ -124,29 +128,44 @@ impl Ask {
     /// The last one is what Enter does, and the first what Escape does.
     pub fn buttons(&self) -> Vec<Button> {
         match self {
-            Self::Alert(_) | Self::Note(_) => vec![("yes", "OK", "primary")],
-            Self::Leave(_) => vec![("no", "Stay", "default"), ("yes", "Leave", "primary")],
-            Self::Outside { .. } => vec![("no", "Cancel", "default"), ("yes", "Open", "primary")],
+            Self::Alert(_) | Self::Note(_) => vec![("yes", tr!("OK"), "primary")],
+            Self::Leave(_) => vec![
+                ("no", tr!("Stay"), "default"),
+                ("yes", tr!("Leave"), "primary"),
+            ],
+            Self::Outside { .. } => vec![
+                ("no", tr!("Cancel"), "default"),
+                ("yes", tr!("Open"), "primary"),
+            ],
             Self::Permission { request, .. } if request.get("name").is("Notifications") => {
                 vec![
-                    ("no", "Not Now", "ghost"),
-                    ("never", "Never", "default"),
-                    ("yes", "Allow", "primary"),
+                    ("no", tr!("Not Now"), "ghost"),
+                    ("never", tr!("Never"), "default"),
+                    ("yes", tr!("Allow"), "primary"),
                 ]
             }
             Self::Permission { .. } => vec![
-                ("no", "Not Now", "ghost"),
-                ("never", "Never", "default"),
-                ("always", "Always", "default"),
-                ("yes", "Allow Once", "primary"),
+                ("no", tr!("Not Now"), "ghost"),
+                ("never", tr!("Never"), "default"),
+                ("always", tr!("Always"), "default"),
+                ("yes", tr!("Allow Once"), "primary"),
             ],
             Self::Paste(_) => vec![
-                ("no", "Don’t Allow", "default"),
-                ("yes", "Allow", "primary"),
+                ("no", tr!("Don’t Allow"), "default"),
+                ("yes", tr!("Allow"), "primary"),
             ],
-            Self::Login { .. } => vec![("no", "Cancel", "default"), ("yes", "Sign In", "primary")],
-            Self::Crashed => vec![("no", "Close Tab", "default"), ("yes", "Reload", "primary")],
-            _ => vec![("no", "Cancel", "default"), ("yes", "OK", "primary")],
+            Self::Login { .. } => vec![
+                ("no", tr!("Cancel"), "default"),
+                ("yes", tr!("Sign In"), "primary"),
+            ],
+            Self::Crashed => vec![
+                ("no", tr!("Close Tab"), "default"),
+                ("yes", tr!("Reload"), "primary"),
+            ],
+            _ => vec![
+                ("no", tr!("Cancel"), "default"),
+                ("yes", tr!("OK"), "primary"),
+            ],
         }
     }
 

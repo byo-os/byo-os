@@ -9,6 +9,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::programs;
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::cx::line;
 
@@ -75,7 +76,8 @@ impl Options {
         let paper = get(props, "paper").unwrap_or("A4");
         Some(Self {
             title: if title.is_empty() {
-                "Document".into()
+                // Translators: What is printed, if it has no title
+                tr!("Document").into()
             } else {
                 title
             },

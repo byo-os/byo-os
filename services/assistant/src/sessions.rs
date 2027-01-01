@@ -41,6 +41,7 @@ impl Sessions {
             val("key", "notify"),
             val("default", "true"),
         ];
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.observe_many(&["app", "clipboard"])?;
             em.upsert(TYPE, OBJECT, &[] as &[Prop])?;

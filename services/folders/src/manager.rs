@@ -26,6 +26,7 @@ use crate::sync::process::{Program, Running};
 use crate::sync::rest::Rest;
 use crate::sync::tunnel::{Cables, Door, receive};
 use crate::sync::{First, Hello, Which, is_syncthing_id};
+use byo_kit::tr;
 
 /// How often folders are looked through for what to leave out
 const LOOK: Duration = Duration::from_secs(3600);
@@ -661,9 +662,9 @@ impl Manager {
             return;
         }
         instance.trouble = match &program {
-            None => Some("Syncthing isn’t installed.".into()),
+            None => Some(tr!("Syncthing isn’t installed.").into()),
             Some(p) if !p.is_enough(which) => {
-                Some("Folders with others need Syncthing 2.2 or later.".into())
+                Some(tr!("Folders with others need Syncthing 2.2 or later.").into())
             }
             Some(_) => None,
         };
@@ -719,7 +720,7 @@ impl Manager {
             }
             Err(e) => {
                 tracing::warn!("Syncthing can't be started: {e}");
-                instance.trouble = Some("Syncthing can’t be started.".into());
+                instance.trouble = Some(tr!("Syncthing can’t be started.").into());
                 instance.retry = Some(Instant::now() + Duration::from_secs(60));
             }
         }
@@ -986,16 +987,21 @@ impl Manager {
                         self.stored.insert(key, stored);
                         return;
                     }
-                    Err(e) => format!("The password of the encrypted copy can’t be read: {e}."),
+                    Err(e) => tr!(
+                        "The password of the encrypted copy can’t be read: {error}.",
+                        error = e
+                    ),
                 }
             }
             Ok(Answer::Refused) => {
                 self.stored.remove(&key);
-                "The encrypted copy isn’t wanted there.".into()
+                tr!("The encrypted copy isn’t wanted there.").into()
             }
-            Ok(Answer::Full) => "There isn’t enough space for the encrypted copy there.".into(),
+            Ok(Answer::Full) => {
+                tr!("There isn’t enough space for the encrypted copy there.").into()
+            }
             Err(Error::Denied | Error::Unanswered) => {
-                "The encrypted copy isn’t allowed there.".into()
+                tr!("The encrypted copy isn’t allowed there.").into()
             }
             // They are asked, or it isn't there right now.
             Ok(_) | Err(_) => return,
@@ -1275,7 +1281,7 @@ impl Manager {
     /// The files that were deleted since then and aren't there again, with the version that they had
     fn gone(&self, folder: &str, since: u64) -> io::Result<BTreeMap<String, String>> {
         let Some((running, root)) = self.running(folder) else {
-            return Err(io::Error::other("Syncthing isn’t running"));
+            return Err(io::Error::other(tr!("Syncthing isn’t running")));
         };
         let all = running
             .rest
@@ -1304,7 +1310,7 @@ impl Manager {
     fn restore(&mut self, folder: &str, since: u64) -> io::Result<usize> {
         let gone = self.gone(folder, since)?;
         let Some((running, _)) = self.running(folder) else {
-            return Err(io::Error::other("Syncthing isn’t running"));
+            return Err(io::Error::other(tr!("Syncthing isn’t running")));
         };
         let path = format!("/rest/folder/versions?folder={folder}");
         let failed = running.rest.post(&path, Some(&json!(gone)))?;
@@ -1329,9 +1335,9 @@ impl Manager {
                 let (on, off): (Vec<_>, Vec<_>) = want.with.keys().partition(is_online);
                 let hosted = all.hosted.iter().find(|h| h.id == *id);
                 let trouble = if !want.path.is_dir() {
-                    Some("The folder isn’t there. Is its disk connected?".to_owned())
+                    Some(tr!("The folder isn’t there. Is its disk connected?").to_owned())
                 } else if hosted.is_some_and(|h| h.is_full) {
-                    Some("The space for this encrypted copy is used up.".into())
+                    Some(tr!("The space for this encrypted copy is used up.").into())
                 } else {
                     let own = self.refused.iter().find(|((f, _), _)| f == id);
                     instance.trouble.clone().or(own.map(|(_, why)| why.clone()))
@@ -1351,7 +1357,9 @@ impl Manager {
                 let kept = all.kept.iter().find(|k| k.id == *id);
                 if state == State::Waiting && want.with.is_empty() {
                     let from = kept.and_then(|k| self.others.get(&k.from));
-                    text = from.map_or(text, |o| format!("Waiting for “{}”", o.peer.name));
+                    text = from.map_or(text, |o| {
+                        tr!("Waiting for “{device}”", device = &*o.peer.name)
+                    });
                 }
                 seen.insert(
                     id.clone(),
@@ -1371,19 +1379,36 @@ impl Manager {
                 continue;
             }
             let from = self.others.get(&kept.from);
-            let name =
-                from.map_or_else(|| "The device".to_owned(), |o| format!("“{}”", o.peer.name));
+            let device = from.map(|o| &*o.peer.name);
             let (state, text) = match right(kept, from) {
                 None => (
                     State::Attention,
-                    format!("{name} doesn’t share this folder any more. The files here stay."),
+                    match device {
+                        Some(device) => tr!(
+                            "“{device}” doesn’t share this folder any more. The files here stay.",
+                            device
+                        ),
+                        None => tr!(
+                            "The device doesn’t share this folder any more. The files here stay."
+                        )
+                        .into(),
+                    },
                 ),
-                Some(_) if self.online.contains(&kept.from) => {
-                    (State::Waiting, format!("Waiting for {name}"))
-                }
+                Some(_) if self.online.contains(&kept.from) => (
+                    State::Waiting,
+                    match device {
+                        Some(device) => tr!("Waiting for “{device}”", device),
+                        None => tr!("Waiting for the device").into(),
+                    },
+                ),
                 Some(_) => (
                     State::Waiting,
-                    format!("Waiting for {name}, which is offline"),
+                    match device {
+                        Some(device) => {
+                            tr!("Waiting for “{device}”, which is offline", device)
+                        }
+                        None => tr!("Waiting for the device, which is offline").into(),
+                    },
                 ),
             };
             seen.insert(

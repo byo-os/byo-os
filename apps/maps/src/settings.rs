@@ -2,15 +2,25 @@
 //! another one.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 use crate::consent::ASK;
 
-const DARK: Control =
-    Control::Select(&[("auto", "Auto"), ("always", "Always"), ("never", "Never")]);
+const DARK: Control = Control::Select(&[
+    ("auto", tr_later!("Auto")),
+    ("always", tr_later!("Always")),
+    ("never", tr_later!("Never")),
+]);
 
-const UNITS: Control = Control::Select(&[("metric", "Kilometers"), ("imperial", "Miles")]);
+const UNITS: Control = Control::Select(&[
+    ("metric", tr_later!("Kilometers")),
+    ("imperial", tr_later!("Miles")),
+]);
 
-const WHEEL: Control = Control::Select(&[("move", "Move the map"), ("zoom", "Zoom")]);
+const WHEEL: Control = Control::Select(&[
+    ("move", tr_later!("Move the map")),
+    ("zoom", tr_later!("Zoom")),
+]);
 
 const SIZES: Control = Control::Select(&[
     ("100", "100 MB"),
@@ -20,81 +30,93 @@ const SIZES: Control = Control::Select(&[
 ]);
 
 const STYLES: Control = Control::Select(&[
-    ("standard", "Standard"),
-    ("quiet", "Quiet"),
-    ("classic", "Classic"),
+    ("standard", tr_later!("Standard")),
+    ("quiet", tr_later!("Quiet")),
+    ("classic", tr_later!("Classic")),
 ]);
 
-const POINTS: Control = Control::Select(&[("none", "None"), ("few", "Few"), ("all", "All")]);
+const POINTS: Control = Control::Select(&[
+    ("none", tr_later!("None")),
+    ("few", tr_later!("Few")),
+    ("all", tr_later!("All")),
+]);
 
 /// The other choice is the name of the server, which isn't always the same.
-const ONLINE: Control = Control::Select(&[(ASK, "Ask first")]);
+const ONLINE: Control = Control::Select(&[(ASK, tr_later!("Ask first"))]);
 
 pub static CARDS: [Card; 3] = [
     Card {
-        title: "Map",
+        title: tr_later!("Map"),
         settings: &[
             setting(
                 "style",
                 "standard",
-                "Map style",
-                "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can",
+                tr_later!("Map style"),
+                tr_later!(
+                    "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+                ),
                 STYLES,
             ),
-            setting("dark-map", "auto", "Dark map", "", DARK),
+            setting("dark-map", "auto", tr_later!("Dark map"), "", DARK),
             setting(
                 "points",
                 "few",
-                "Points of interest",
-                "“Few” shows stations, hospitals and attractions",
+                tr_later!("Points of interest"),
+                tr_later!("“Few” shows stations, hospitals and attractions"),
                 POINTS,
             ),
-            setting("buildings", "true", "Buildings", "", Control::Switch),
+            setting(
+                "buildings",
+                "true",
+                tr_later!("Buildings"),
+                "",
+                Control::Switch,
+            ),
             setting(
                 "buildings-3d",
                 "true",
                 "3D buildings",
-                "Shown when zoomed in",
+                tr_later!("Shown when zoomed in"),
                 Control::Switch,
             ),
-            setting("labels", "true", "Labels", "", Control::Switch),
+            setting("labels", "true", tr_later!("Labels"), "", Control::Switch),
         ],
     },
     Card {
         title: "",
         settings: &[
-            setting("units", "metric", "Distances", "", UNITS),
+            setting("units", "metric", tr_later!("Distances"), "", UNITS),
             setting(
                 "wheel",
                 "move",
-                "Scroll wheel",
-                "Scrolling with Ctrl always zooms",
+                tr_later!("Scroll wheel"),
+                tr_later!("Scrolling with Ctrl always zooms"),
                 WHEEL,
             ),
             setting(
                 "cache-size",
                 "500",
-                "Cache size",
-                "Places you viewed before load faster",
+                tr_later!("Cache size"),
+                tr_later!("Places you viewed before load faster"),
                 SIZES,
             ),
         ],
     },
     Card {
-        title: "Privacy",
+        title: tr_later!("Privacy"),
         settings: &[
             setting(
                 "search-allowed",
                 ASK,
-                "Online search",
-                "Sends your searches to a server",
+                tr_later!("Online search"),
+                tr_later!("Sends your searches to a server"),
                 ONLINE,
             ),
             setting(
                 "routes-allowed",
                 ASK,
-                "Online directions",
-                "Sends exact locations to a server",
+                tr_later!("Online directions"),
+                tr_later!("Sends exact locations to a server"),
                 ONLINE,
             ),
         ],

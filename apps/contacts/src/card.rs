@@ -5,6 +5,7 @@ use byo_kit::letters::letter;
 use byo_kit::out::val;
 use byo_kit::props::{get, has};
 use byo_kit::uri::{decode, encode};
+use byo_kit::{tr, tr_later};
 use jiff::civil::Date;
 
 /// Someone in the list
@@ -57,7 +58,7 @@ impl Person {
 
     pub fn title(&self) -> &str {
         match self.name.trim() {
-            "" => "No name",
+            "" => tr!("No name"),
             _ => &self.name,
         }
     }
@@ -100,33 +101,33 @@ pub struct Entry {
 
 /// The parts of an address, in the order of the fields, and their places in the value
 pub const PARTS: [(&str, usize); 6] = [
-    ("Street", 2),
-    ("Address line 2", 1),
-    ("Postal code", 5),
-    ("City", 3),
-    ("Region", 4),
-    ("Country", 6),
+    (tr_later!("Street"), 2),
+    (tr_later!("Address line 2"), 1),
+    (tr_later!("Postal code"), 5),
+    (tr_later!("City"), 3),
+    (tr_later!("Region"), 4),
+    (tr_later!("Country"), 6),
 ];
 
 /// Kinds of entries, and what they are called
 pub const KINDS: [(&str, &str); 4] = [
-    ("phones", "Phone"),
-    ("emails", "Email"),
-    ("addresses", "Address"),
-    ("urls", "Website"),
+    ("phones", tr_later!("Phone")),
+    ("emails", tr_later!("Email")),
+    ("addresses", tr_later!("Address")),
+    ("urls", tr_later!("Website")),
 ];
 
 /// Names that are in every form, and those that are only there for who has them, or wants them
 pub const NAMES: [(&str, &str, bool); 9] = [
-    ("prefix", "Prefix", false),
-    ("given", "First name", true),
-    ("middle", "Middle name", false),
-    ("family", "Last name", true),
-    ("suffix", "Suffix", false),
-    ("nickname", "Nickname", false),
-    ("company", "Company", true),
-    ("department", "Department", false),
-    ("job", "Job title", false),
+    ("prefix", tr_later!("Prefix"), false),
+    ("given", tr_later!("First name"), true),
+    ("middle", tr_later!("Middle name"), false),
+    ("family", tr_later!("Last name"), true),
+    ("suffix", tr_later!("Suffix"), false),
+    ("nickname", tr_later!("Nickname"), false),
+    ("company", tr_later!("Company"), true),
+    ("department", tr_later!("Department"), false),
+    ("job", tr_later!("Job title"), false),
 ];
 
 /// What entries of a kind can be for
@@ -253,7 +254,7 @@ impl Card {
 
     pub fn title(&self) -> String {
         match self.shown_name() {
-            name if name.is_empty() => "No name".to_owned(),
+            name if name.is_empty() => tr!("No name").to_owned(),
             name => name,
         }
     }
@@ -371,21 +372,6 @@ pub fn map_website(url: &str) -> Option<String> {
 
 // -- Birthdays ------------------------------------------------------------------
 
-const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-];
-
 /// A year, if it is known, a month and a day
 fn day_of(birthday: &str) -> Option<(Option<i16>, i8, i8)> {
     if let Some(rest) = birthday.strip_prefix("--") {
@@ -403,11 +389,13 @@ pub fn show_birthday(birthday: &str) -> String {
     let Some((year, month, day)) = day_of(birthday) else {
         return birthday.to_owned();
     };
-    let month = MONTHS[month as usize - 1];
-    match year {
-        Some(year) => format!("{day} {month} {year}"),
-        None => format!("{day} {month}"),
-    }
+    // The 29th of February is there in 2000.
+    let date = Date::new(year.unwrap_or(2000), month, day).unwrap_or_default();
+    let usual = match year {
+        Some(_) => "%-d %B %Y",
+        None => "%-d %B",
+    };
+    byo_kit::formats::time(date, usual)
 }
 
 /// How old someone is
@@ -418,6 +406,21 @@ pub fn age(birthday: &str, today: Date) -> Option<i16> {
     (0..150).contains(&age).then_some(age)
 }
 
+const MONTHS: [&str; 12] = [
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+];
+
 /// Read a day that someone writes, such as `12 April 1985`, `Apr 12`, `12.4.1985` or `1985-04-12`.
 /// With slashes, the month comes first, if it can be one.
 pub fn read_birthday(text: &str) -> Option<String> {
@@ -425,11 +428,25 @@ pub fn read_birthday(text: &str) -> Option<String> {
     if day_of(text).is_some() {
         return Some(text.to_owned());
     }
+    // In another language than English. Nobody was born in this year, so it says that there is none.
+    let never = Date::constant(9996, 1, 1);
+    if let Some(date) = byo_kit::dates::read_day(text, never, never) {
+        return Some(match date.year() {
+            9996 => format!("--{:02}-{:02}", date.month(), date.day()),
+            2030..2100 => date
+                .with()
+                .year(date.year() - 100)
+                .build()
+                .ok()?
+                .to_string(),
+            _ => date.to_string(),
+        });
+    }
     let words = text.split(|c: char| !c.is_alphanumeric());
     let words: Vec<_> = words.filter(|w| !w.is_empty()).collect();
     let month_of = |word: &str| {
         let low = word.to_lowercase();
-        let is_it = |name: &&str| low.len() >= 3 && name.to_lowercase().starts_with(&low);
+        let is_it = |name: &&str| low.len() >= 3 && name.starts_with(&low);
         MONTHS.iter().position(is_it).map(|m| m as i16 + 1)
     };
     let named: Vec<_> = words.iter().filter_map(|w| month_of(w)).collect();

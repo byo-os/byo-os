@@ -7,6 +7,7 @@ use std::time::Duration;
 use byo::Prop;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use tokio::sync::oneshot;
 use zbus::{Connection, OwnedObjectPath, Variant, interface};
 
@@ -216,7 +217,7 @@ impl Agent {
                 .ok()
                 .and_then(|v| bus::text(&v).map(|t| clean(t, 100)))
         });
-        reply.unwrap_or_else(|| "Unknown device".to_owned())
+        reply.unwrap_or_else(|| tr!("Unknown device").to_owned())
     }
 
     fn show(&self, summary: &str, body: &str, answers: Option<[&str; 2]>) -> String {
@@ -283,9 +284,10 @@ impl Agent {
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
         let code = format!("{:03} {:03}", passkey / 1000, passkey % 1000);
-        let body = format!("Make sure that the device shows the code {code}.");
-        self.ask(&format!("Pair with “{name}”?"), &body, ["Pair", "Cancel"])
-            .await
+        let body = tr!("Make sure that the device shows the code {code}.", code);
+        let answers = [tr!("Pair"), tr!("Cancel")];
+        let title = tr!("Pair with “{name}”?", name);
+        self.ask(&title, &body, answers).await
     }
 
     async fn request_authorization(
@@ -294,8 +296,9 @@ impl Agent {
         device: OwnedObjectPath,
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
-        self.ask(&format!("Pair with “{name}”?"), "", ["Pair", "Cancel"])
-            .await
+        let answers = [tr!("Pair"), tr!("Cancel")];
+        let title = tr!("Pair with “{name}”?", name);
+        self.ask(&title, "", answers).await
     }
 
     async fn authorize_service(
@@ -305,12 +308,9 @@ impl Agent {
         _uuid: String,
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
-        self.ask(
-            &format!("Allow “{name}” to connect?"),
-            "",
-            ["Allow", "Don’t Allow"],
-        )
-        .await
+        let title = tr!("Allow “{name}” to connect?", name);
+        self.ask(&title, "", [tr!("Allow"), tr!("Don’t Allow")])
+            .await
     }
 
     async fn display_passkey(
@@ -323,8 +323,9 @@ impl Agent {
         // It comes again for every key.
         if entered == 0 {
             let name = self.name_of(connection, &device).await;
-            let body = format!("Type {passkey:06} on the device, then press Enter.");
-            self.show(&format!("Pair with “{name}”"), &body, None);
+            let code = format!("{passkey:06}");
+            let body = tr!("Type {code} on the device, then press Enter.", code);
+            self.show(&tr!("Pair with “{name}”", name), &body, None);
         }
     }
 
@@ -335,8 +336,9 @@ impl Agent {
         code: String,
     ) {
         let name = self.name_of(connection, &device).await;
-        let body = format!("Type {} on the device, then press Enter.", clean(&code, 20));
-        self.show(&format!("Pair with “{name}”"), &body, None);
+        let code = clean(&code, 20);
+        let body = tr!("Type {code} on the device, then press Enter.", code);
+        self.show(&tr!("Pair with “{name}”", name), &body, None);
     }
 
     /// Old devices without a display have this one.

@@ -10,6 +10,7 @@ use std::thread::JoinHandle;
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 
 use crate::program;
 
@@ -62,10 +63,11 @@ impl Encoder {
     /// Start one that writes to a file, which can be used up to the last seconds if anything
     /// ends too early.
     pub fn start(file: &Path) -> Result<Self, String> {
-        let failed = |e: io::Error| format!("ffmpeg couldn’t be started: {e}");
+        let failed = |e: io::Error| tr!("ffmpeg couldn’t be started: {error}", error = e);
         let list = programs::run(command()?.arg("-encoders"), Duration::from_secs(20));
-        let (encoder, options) = choose(&list.map_err(failed)?.text())
-            .ok_or("The installed version of ffmpeg can’t encode H.264 or MPEG-4")?;
+        let (encoder, options) = choose(&list.map_err(failed)?.text()).ok_or(tr!(
+            "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+        ))?;
         let mut command = command()?;
         // It doesn't wait to find out more about what we send.
         command.args(["-probesize", "1000000", "-analyzeduration", "0"]);
@@ -89,7 +91,10 @@ impl Encoder {
             .stderr(Stdio::piped())
             .spawn()
             .map_err(failed)?;
-        let input = child.stdin.take().ok_or("ffmpeg doesn’t accept input")?;
+        let input = child
+            .stdin
+            .take()
+            .ok_or(tr!("ffmpeg doesn’t accept input"))?;
         let errors = child.stderr.take();
         let errors = std::thread::spawn(move || {
             let mut text = Vec::new();
@@ -145,9 +150,10 @@ pub fn convert(from: &Path, to: &Path) -> Result<(), String> {
         .arg(&new)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
+        .map_err(|e| tr!("ffmpeg couldn’t be started: {error}", error = e))?;
     let result = match output.status.success() {
-        true => std::fs::rename(&new, to).map_err(|e| format!("The video couldn’t be saved: {e}")),
+        true => std::fs::rename(&new, to)
+            .map_err(|e| tr!("The video couldn’t be saved: {error}", error = e)),
         false => Err(why(&String::from_utf8_lossy(&output.stderr))),
     };
     result.inspect_err(|_| {

@@ -8,9 +8,10 @@
 use byo::Command;
 use byo::Prop;
 use byo::screens::{Place, Screen, Screens, Wanted, settle};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::display::{self, Real};
 use crate::parts::{button, card, card_with_note, plain_row, row, select, wide_row};
@@ -213,14 +214,14 @@ impl Displays {
         if self.has_several() {
             let is_arranged = self.arranged().len() > 1;
             let (title, note) = match is_arranged {
-                true => ("Arrangement", "Drag displays to arrange them"),
-                false => ("Displays", ""),
+                true => (tr!("Arrangement"), tr!("Drag displays to arrange them")),
+                false => (tr!("Displays"), ""),
             };
             card_with_note("screens", title, note, page, |page| {
                 if is_arranged {
                     plain_row("screens-all", page, |page| self.draw_canvas(page));
                 }
-                row("screens-main-r", "Main display", "", page, |page| {
+                row("screens-main-r", tr!("Main display"), "", page, |page| {
                     let options: Vec<String> = (self.places.iter())
                         .map(|(key, _)| format!("{key}={}", self.name(key)))
                         .collect();
@@ -229,11 +230,12 @@ impl Displays {
                 });
                 row(
                     "windows-spaces-r",
-                    "Workspaces",
-                    "Shared ones switch on all displays at once",
+                    tr!("Workspaces"),
+                    tr!("Shared ones switch on all displays at once"),
                     page,
                     |page| {
-                        let options = "separate=Separate\ntogether=Shared";
+                        let options =
+                            &options(&[("separate", tr!("Separate")), ("together", tr!("Shared"))]);
                         let value = match self.spaces.as_str() {
                             "together" => "together",
                             _ => "separate",
@@ -242,14 +244,14 @@ impl Displays {
                     },
                 );
                 if self.manager.is_some() {
-                    let note = "Shows the number and name of each display on it";
+                    let note = tr!("Shows the number and name of each display on it");
                     row(
                         "screens-identify-r",
-                        "Display numbers",
+                        tr!("Display numbers"),
                         note,
                         page,
                         |page| {
-                            button("screens-identify", "Identify", "default", page);
+                            button("screens-identify", tr!("Identify"), "default", page);
                         },
                     );
                 }
@@ -257,31 +259,43 @@ impl Displays {
         }
         if self.known.iter().any(|s| s.is_window) {
             card("screens-windows", "", page, |page| {
-                let note = "Each display is a window. Close it to remove the display.";
-                row("screens-add-r", "Display windows", note, page, |page| {
-                    button("screens-add", "Add Display", "default", page);
-                });
+                let note = tr!("Each display is a window. Close it to remove the display.");
+                row(
+                    "screens-add-r",
+                    tr!("Display windows"),
+                    note,
+                    page,
+                    |page| {
+                        button("screens-add", tr!("Add Display"), "default", page);
+                    },
+                );
             });
         }
     }
 
     /// Whether each is a phone or not
     pub fn draw_devices(&self, settings: &Settings, page: &mut Page) {
-        let options = "auto=Automatic\nphone=Phone\ndesktop=Desktop";
+        let options = &options(&[
+            ("auto", tr!("Automatic")),
+            ("phone", tr!("Phone")),
+            ("desktop", tr!("Desktop")),
+        ]);
         if !self.has_several() {
             let key = self.places.first().map_or("", |(key, _)| key);
             let device = self.device(key, settings);
-            let note = "Phones have a home screen, and apps that fill the screen";
+            let note = tr!("Phones have a home screen, and apps that fill the screen");
             card("device", "", page, |page| {
-                row("device-r", "Use as", note, page, |page| {
+                row("device-r", tr!("Use as"), note, page, |page| {
                     select(&format!("opt-{DEVICE}"), options, &device, page);
                 });
             });
             self.draw_orientations(settings, page);
             return;
         }
-        let note = "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays.";
-        card_with_note("device", "Use as", note, page, |page| {
+        let note = tr!(
+            "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+        );
+        card_with_note("device", tr!("Use as"), note, page, |page| {
             for (i, (key, _)) in self.places.iter().enumerate() {
                 let id = match i {
                     0 => "device-r".to_owned(),
@@ -298,7 +312,11 @@ impl Displays {
 
     /// Which way up phones are
     fn draw_orientations(&self, settings: &Settings, page: &mut Page) {
-        let options = "auto=Automatic\nportrait=Portrait\nlandscape=Landscape";
+        let options = &options(&[
+            ("auto", tr!("Automatic")),
+            ("portrait", tr!("Portrait")),
+            ("landscape", tr!("Landscape")),
+        ]);
         let phones: Vec<&str> = (self.places.iter().map(|(key, _)| key.as_str()))
             .filter(|key| self.is_phone(key))
             .collect();
@@ -315,8 +333,8 @@ impl Displays {
                     Some(_) => "portrait",
                 };
                 let label = match phones.len() {
-                    1 => "Orientation".to_owned(),
-                    _ => format!("Orientation of {}", self.name(key)),
+                    1 => tr!("Orientation").to_owned(),
+                    _ => tr!("Orientation of {display}", display = self.name(key)),
                 };
                 row(&format!("turn-{key}-r"), &label, "", page, |page| {
                     select(&format!("screen-turn-{key}"), options, value, page);
@@ -327,7 +345,11 @@ impl Displays {
 
     fn name(&self, key: &str) -> &str {
         let name = self.screen(key).map_or("", |s| s.name.as_str());
-        if name.is_empty() { "Display" } else { name }
+        if name.is_empty() {
+            tr!("Display")
+        } else {
+            name
+        }
     }
 
     fn draw_canvas(&self, page: &mut Page) {
@@ -396,13 +418,13 @@ impl Displays {
                 _ => "off",
             };
             let note = match value {
-                "on" => "Bright parts of videos and pictures are brighter than white",
-                "auto" => "Used while there is a video or picture that has it",
-                _ => "Bright parts of videos and pictures aren’t brighter than white",
+                "on" => tr!("Bright parts of videos and pictures are brighter than white"),
+                "auto" => tr!("Used while there is a video or picture that has it"),
+                _ => tr!("Bright parts of videos and pictures aren’t brighter than white"),
             };
             let label = match self.has_several() {
-                true => format!("High dynamic range on {}", self.name(key)),
-                false => "High dynamic range".to_owned(),
+                true => tr!("High dynamic range on {display}", display = self.name(key)),
+                false => tr!("High dynamic range").to_owned(),
             };
             let row_id = match i {
                 0 => "display-hdr-r".to_owned(),
@@ -413,7 +435,16 @@ impl Displays {
                 false => format!("opt-{HDR}"),
             };
             row(&row_id, &label, note, page, |page| {
-                select(&id, "auto=Automatic\non=On\noff=Off", value, page);
+                select(
+                    &id,
+                    &options(&[
+                        ("auto", tr!("Automatic")),
+                        ("on", tr!("On")),
+                        ("off", tr!("Off")),
+                    ]),
+                    value,
+                    page,
+                );
             });
         }
     }

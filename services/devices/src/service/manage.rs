@@ -11,6 +11,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has};
+use byo_kit::{tr, trn};
 use byo_link::channel::Peer;
 use byo_link::elevation::{Did, Elevations, Ended, For, Journal, Session, Why, may_manage};
 use byo_link::frame::{Header, PAIR};
@@ -154,20 +155,20 @@ fn told(did: &Did) -> Option<String> {
     Some(match did {
         Did::Began {
             management: false, ..
-        } => "Got administrator access".into(),
+        } => tr!("Got administrator access").into(),
         Did::Began { .. } | Did::Ended { .. } => return None,
-        Did::Refused => "Was refused administrator access".into(),
+        Did::Refused => tr!("Was refused administrator access").into(),
         Did::Task { task, about } => match &**task {
-            "status" => "Viewed the status".into(),
-            "logs" => "Viewed the logs".into(),
-            "updates" => "Installed updates".into(),
-            "install" => format!("Installed “{about}”"),
-            "lock" => "Locked the screen".into(),
-            "restart" => "Restarted".into(),
+            "status" => tr!("Viewed the status").into(),
+            "logs" => tr!("Viewed the logs").into(),
+            "updates" => tr!("Installed updates").into(),
+            "install" => tr!("Installed “{about}”", about),
+            "lock" => tr!("Locked the screen").into(),
+            "restart" => tr!("Restarted").into(),
             other => other.to_owned(),
         },
-        Did::Command { text } => format!("Ran “{text}”"),
-        Did::Pressed { text } => format!("Pressed “{text}”"),
+        Did::Command { text } => tr!("Ran “{text}”", text),
+        Did::Pressed { text } => tr!("Pressed “{text}”", text),
     })
 }
 
@@ -303,7 +304,7 @@ impl Service {
             }),
         };
         name.filter(|n| !n.is_empty())
-            .unwrap_or_else(|| "Unknown".into())
+            .unwrap_or_else(|| tr!("Unknown").into())
     }
 
     fn name_of_team(&self, id: &str) -> Option<String> {
@@ -315,24 +316,25 @@ impl Service {
 
     fn name_of_subject(&self, to: &Subject) -> Option<String> {
         match to {
-            Subject::Person(person) if self.is_own(person) => Some("Your Other Devices".into()),
+            Subject::Person(person) if self.is_own(person) => {
+                Some(tr!("Your Other Devices").into())
+            }
             Subject::Person(person) => self.name_of_person(person),
             Subject::Device(device) => self.name_of_device(device),
             Subject::Role(group, Role::Administrator) => {
-                Some(format!("Administrators of “{}”", self.name_of_team(group)?))
+                let team = self.name_of_team(group)?;
+                Some(tr!("Administrators of “{team}”", team))
             }
             _ => None,
         }
     }
 
-    /// In a sentence
-    fn subject_in_text(&self, to: &Subject) -> Option<String> {
+    /// For a sentence: `own` for our other devices, `team` with the name of one, or nothing with that of someone else
+    fn subject_in_text(&self, to: &Subject) -> Option<(&'static str, String)> {
         Some(match to {
-            Subject::Person(person) if self.is_own(person) => "your other devices".into(),
-            Subject::Role(group, Role::Administrator) => {
-                format!("the administrators of “{}”", self.name_of_team(group)?)
-            }
-            _ => format!("“{}”", self.name_of_subject(to)?),
+            Subject::Person(person) if self.is_own(person) => ("own", String::new()),
+            Subject::Role(group, Role::Administrator) => ("team", self.name_of_team(group)?),
+            _ => ("", self.name_of_subject(to)?),
         })
     }
 
@@ -374,26 +376,42 @@ impl Service {
     ) -> Option<(String, &'static str, &'static str)> {
         if kind == "forbid-management" {
             let to = self.old_manager(props)?;
-            let whom = self.subject_in_text(&to);
-            return Some((
-                format!(
-                    "Stop {} from managing this device?",
-                    whom.as_deref().unwrap_or("someone you no longer know")
+            let title = match self.subject_in_text(&to) {
+                Some((kind, name)) => tr!(
+                    "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}",
+                    kind,
+                    name
                 ),
-                "They can’t do anything here anymore that needs an administrator.",
-                "Stop",
+                None => tr!("Stop someone you no longer know from managing this device?").into(),
+            };
+            return Some((
+                title,
+                tr!("They can’t do anything here anymore that needs an administrator."),
+                tr!("Stop"),
             ));
         }
-        let whom = self.subject_in_text(&self.new_manager(props)?)?;
+        let (kind, name) = self.subject_in_text(&self.new_manager(props)?)?;
         let text = match has(props, "scripts") {
             true => {
-                "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+                tr!(
+                    "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+                )
             }
             false => {
-                "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+                tr!(
+                    "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+                )
             }
         };
-        Some((format!("Let {whom} manage this device?"), text, "Allow"))
+        Some((
+            tr!(
+                "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}",
+                kind,
+                name
+            ),
+            text,
+            tr!("Allow"),
+        ))
     }
 
     pub(super) fn allow_management(&mut self, props: &[Prop]) -> Answered {
@@ -571,8 +589,11 @@ impl Service {
         let name = self.name_of_manager(&who.device, &who.person);
         self.notify_about(
             &super::questions::settings("management"),
-            "This device is being managed",
-            &format!("By “{name}”. You can end this in Settings > Help and Management."),
+            tr!("This device is being managed"),
+            &tr!(
+                "By “{name}”. You can end this in Settings > Help and Management.",
+                name
+            ),
         );
         self.dirty.shown = true;
         // They can also see the screen now.
@@ -714,7 +735,7 @@ impl Service {
         if let Some(title) = task.title() {
             let props = [
                 val("title", title),
-                val("status", "For someone who manages this device"),
+                val("status", tr!("For someone who manages this device")),
                 val("state", "running"),
                 val("icon", "fd:system-software-update"),
             ];
@@ -1071,16 +1092,19 @@ impl Service {
     }
 
     /// Title of the question for the passphrase: the devices that wait for it
-    pub(super) fn whom_to_manage(&self) -> Option<String> {
+    pub(super) fn what_to_manage(&self) -> Option<String> {
         let jobs = self.manage.jobs.values().filter(|j| j.state == State::Asks);
         let devices: BTreeSet<TransportId> = jobs.map(|j| j.to).collect();
         let first = self.kept.managed.get(devices.first()?)?;
         Some(match devices.len() {
             1 => {
                 let known = self.name_of_device(&first.device);
-                format!("“{}”", known.unwrap_or_else(|| first.name.clone()))
+                tr!(
+                    "Manage “{device}”?",
+                    device = known.unwrap_or_else(|| first.name.clone())
+                )
             }
-            count => byo_kit::formats::count(count, "device"),
+            count => trn!("Manage {count} device?", "Manage {count} devices?", count),
         })
     }
 
@@ -1227,9 +1251,9 @@ impl Service {
             }
         }
         if is_waiting {
-            self.ask_for_session(
-                "The passphrase is incorrect, or was entered incorrectly too many times.",
-            );
+            self.ask_for_session(tr!(
+                "The passphrase is incorrect, or was entered incorrectly too many times."
+            ));
         }
     }
 
@@ -1243,8 +1267,10 @@ impl Service {
         if is_changed {
             let name = self.name_of_managed(key);
             self.notify(
-                &format!("The log of “{name}” was changed"),
-                "It says who has managed that device. Someone there may have removed something.",
+                &tr!("The log of “{name}” was changed", name),
+                tr!(
+                    "It says who has managed that device. Someone there may have removed something."
+                ),
             );
         }
     }
@@ -1255,7 +1281,7 @@ impl Service {
         known
             .or_else(|| managed.map(|m| m.name.clone()))
             .filter(|n| !n.is_empty())
-            .unwrap_or_else(|| "Unnamed Device".into())
+            .unwrap_or_else(|| tr!("Unnamed Device").into())
     }
 
     pub(super) fn job_done(

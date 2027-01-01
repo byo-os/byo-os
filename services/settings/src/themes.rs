@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 use toml_edit::{ImDocument, Item, TableLike, Value};
 
 use crate::colors::{self, Faces};
@@ -1015,7 +1016,7 @@ impl Theme {
                 let first = self.colors.first()?;
                 (first.name.clone(), first.own.clone())
             }
-            (None, own) => ("Custom".into(), own),
+            (None, own) => (tr!("Custom").into(), own),
         };
         (!own.is_empty()).then_some((name, own))
     }

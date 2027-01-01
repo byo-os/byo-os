@@ -91,8 +91,7 @@ A `catalog` says where the translations of a program are. It counts for all `t` 
 
 Put it before the `t` objects in the first batch.
 
-**Common words.** Nobody has to translate “Cancel” again. We have words that are the same in all programs in [`common`](common), such as OK, Cancel, Save and Delete, and with a `context` `File`, `Edit`, `View` and `Window`
-(`menu`), and `Close`, `Open` and `Back` (`button`). A program just has a `t` of its own with that message, `+t no message=Cancel`. It can't refer to texts of ours, and doesn't have to know which words we have: what
+**Common words.** Nobody has to translate “Cancel” again. We have words that are the same in all programs in [`common.pot`](../../assets/locale/templates/common.pot), such as OK, Cancel, Save and Delete, and with the `context` `menu` also `File`, `Edit`, `View` and `Window`. A program just has a `t` of its own with that message, `+t no message=Cancel`. It can't refer to texts of ours, and doesn't have to know which words we have: what
 it has in its own catalog comes first. They only count in a language that the program is translated to as well, or if it has no `catalog`. Otherwise, there would be one Japanese button in an English window. The words are those
 that people know from their system, so look there before changing one.
 
@@ -157,13 +156,30 @@ Apps that run [on their own](../../platforms/PLATFORMS.md) have this daemon with
 - `name`, `comment` and actions in `app.toml` need translations of their own, which `byo-native entries` writes into `.desktop` files as `Name[pt_BR]`.
 - Times and dates: `byo_kit::formats` has English names of months, and `count`, `ago`, `names` and `left` make English sentences. These need messages, which the kit brings along in a catalog.
 
+## Programs in Rust
+
+Ours don't use `t` objects, but translate in the process, with `tr!` of `byo_kit`, from the same kind of files. So texts can be put together with the numbers, dates and names that a program has anyway, in any prop, and
+in what isn't an object, such as the name of a new file. What a `t` is better at, that texts change without the app doing anything, is little work for a program that draws from its state: it draws
+again. Both read `.po` files and messages with the same code, `byo_kit::localized`. See [`STRINGS.md`](../../libs/strings/STRINGS.md).
+
+## Characters that several languages share
+
+Chinese, Japanese and Korean use the same characters of Unicode, but write some of them differently, such as 直, 骨 or 令. Which font shows a text is decided by, in this order:
+
+1. `lang` of the `text` or `text-field`, such as `lang=ja`. Whoever knows the language of a text should say it: a book, a dictionary, a message in a mail.
+2. What only one language has, such as kana, hangul or bopomofo
+3. The language that someone has chosen, or else that of the system
+
+The fonts are in [`fonts.toml`](../../assets/fonts/fonts.toml) for each language: those of `assets/fonts/fetch.sh`, then those of Linux distributions, macOS and Windows, and others with serifs for text that has some. Hong Kong has
+its own forms, and gets those of Taiwan if there is no such font. The language also goes to the font itself, as some have several forms in one file, also for Serbian, Bulgarian, Urdu or Romanian.
+
 ## Order of the work
 
 1. ✓ `language` and `direction` in `region`. The daemon, with `.po` files, plurals, arguments, and `t` in views
 2. ✓ References in the orchestrator, and `?text`
 3. ✓ An example in Brazilian Portuguese, Japanese, Arabic and Hebrew ([`example`](example/example.sh), in 50 lines of bash)
-4. Lists and styles. `byo_kit::t`, and a program that finds messages in source code and writes a `.pot`
-5. Notes, as the first app with all of it, and the texts of the controls, text and popups daemons
+4. ✓ `tr!` for programs in Rust, and `byo-strings`, which finds texts in source code
+5. ✓ All of our apps and daemons
 6. Catalogs of remote apps
 7. Layout from right to left. ✓ The classes for it. Then controls, symbols and apps
 8. Agreement with words
@@ -177,7 +193,6 @@ Steps 1 to 3, and the classes of step 7. `$t(…)` in `byo!`, the macro in Rust,
 - Plurals, gender, numbers, and Latin names in Arabic and Hebrew sentences are right, and so is the layout with `dir-auto`, also of our buttons. Nothing of an older language stays.
 - The title bar isn't turned around, as `byo-windows` draws it. On a Mac, the buttons of windows are at the right in Hebrew.
 - Chinese characters look different in Japanese. Labels with only such characters, such as 削除, don't say which they are, so `appearance` has the `language`, too.
-- Bold Japanese needs the fonts of `assets/fonts/fetch.sh`. Those that Linux distributions have are called something else, and then only the ordinary weight is found.
 - The text engine has no dictionary for where Japanese and Chinese words end (it says “No segmentation model” in the log), so lines break between any two characters. That is how it is mostly done in Japanese, but ⌥→ in a text field
   doesn't stop at words.
 - If the daemon ends, texts are in the language of the source until it is there again.

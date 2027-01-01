@@ -6,6 +6,7 @@ use std::io;
 use std::path::PathBuf;
 
 use byo_kit::formats;
+use byo_kit::tr;
 use byo_transfer::door::key_of;
 use byo_transfer::names::line;
 use serde::{Deserialize, Serialize};
@@ -87,33 +88,36 @@ pub fn sheet(folder: &str, at: &str, id: &str, password: &str) -> String {
         .chunks(8)
         .map(|c| String::from_utf8_lossy(c).into_owned())
         .collect();
-    format!(
-        "Recovery sheet for “{}”\n\
+    // Translators: Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+    tr!(
+        "Recovery sheet for “{folder}”\n\
          \n\
-         An encrypted copy of this folder is on “{}”. This sheet is the only way to read it if all of your devices are lost. \
+         An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. \
          Keep it where nobody else finds it, and not on the same device.\n\
          \n\
          Folder ID:  {id}\n\
-         Password:   {}\n\
+         Password:   {password}\n\
          \n\
          To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks \
          for nothing else. Write the password without spaces:\n\
          \n\
          FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n",
-        line(folder, 100),
-        line(at, 100),
-        parts.join(" "),
+        folder = line(folder, 100),
+        device = line(at, 100),
+        id,
+        password = parts.join(" ")
     )
 }
 
 /// The question to whoever gets a [`Wish`]
 pub fn question(who: &str, wish: &Wish) -> (String, String) {
-    let title = format!("Keep an encrypted copy for {}?", line(who, 60));
-    let text = format!(
-        "It needs {} now, and gets at most {}. You can’t read it, and {} can’t see anything of yours.",
-        formats::bytes(wish.bytes),
-        formats::bytes(quota_for(wish.bytes)),
-        line(who, 60),
+    let name = line(who, 60);
+    let title = tr!("Keep an encrypted copy for {name}?", name);
+    let text = tr!(
+        "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours.",
+        size = formats::bytes(wish.bytes),
+        largest = formats::bytes(quota_for(wish.bytes)),
+        name
     );
     (title, text)
 }

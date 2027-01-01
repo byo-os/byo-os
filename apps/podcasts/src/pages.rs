@@ -9,6 +9,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{form, formats};
+use byo_kit::{tr, trn};
 
 use crate::books::{self, Book};
 use crate::downloads::State;
@@ -50,16 +51,20 @@ fn title_of(item: &Item) -> String {
 
 pub fn title(app: &App, view: &View) -> String {
     match view {
-        View::Latest => "Latest".into(),
-        View::Queue => "Up Next".into(),
-        View::Shows => "Podcasts".into(),
-        View::Books => "Audiobooks".into(),
-        View::Downloads => "Downloads".into(),
-        View::Show(number) => app.library.show(*number).map_or("Podcast", name).to_owned(),
-        View::Episode(_) => "Episode".into(),
-        View::Book(_) => "Audiobook".into(),
-        View::Follow => "Follow a Podcast".into(),
-        View::FreeBooks => "Free Audiobooks".into(),
+        View::Latest => tr!("Latest").into(),
+        View::Queue => tr!("Up Next").into(),
+        View::Shows => tr!("Podcasts").into(),
+        View::Books => tr!("Audiobooks").into(),
+        View::Downloads => tr!("Downloads").into(),
+        View::Show(number) => app
+            .library
+            .show(*number)
+            .map_or(tr!("Podcast"), name)
+            .to_owned(),
+        View::Episode(_) => tr!("Episode").into(),
+        View::Book(_) => tr!("Audiobook").into(),
+        View::Follow => tr!("Follow a Podcast").into(),
+        View::FreeBooks => tr!("Free Audiobooks").into(),
     }
 }
 
@@ -161,7 +166,9 @@ fn nothing(p: &str, icon: &str, nothing: Empty, page: &mut Page) {
 fn length(position: f64, duration: f64) -> Option<String> {
     let rest = duration - position;
     match duration > 0.0 {
-        true if position > 0.0 && rest > 0.0 => Some(format!("{} left", words::length(rest))),
+        true if position > 0.0 && rest > 0.0 => {
+            Some(tr!("{duration} left", duration = words::length(rest)))
+        }
         true => Some(words::length(duration)),
         false => None,
     }
@@ -174,7 +181,7 @@ fn details(app: &App, id: &str, item: &Item) -> String {
         .time()
         .map(|t| words::day(t.as_second(), app.now_at, &app.zone));
     let length = match mark.is_played {
-        true => Some("Played".to_owned()),
+        true => Some(tr!("Played").to_owned()),
         false => length(mark.position, app.library.duration(id)),
     };
     let all: Vec<_> = day.into_iter().chain(length).collect();
@@ -195,12 +202,21 @@ fn progress(app: &App, number: u64) -> (String, Option<f64>, &'static str) {
     let how_much = match (count, download.total) {
         (1, 0) => formats::bytes(download.done),
         (1, total) => formats::part(download.done, total),
-        (count, _) => format!("{} of {count} files", download.at),
+        (count, _) => trn!(
+            "{number} of {count} file",
+            "{number} of {count} files",
+            count,
+            number = download.at
+        ),
     };
     match &download.state {
-        State::Waiting => ("Waiting".into(), download.share(), ""),
+        State::Waiting => (tr!("Waiting").into(), download.share(), ""),
         State::Running => (how_much, download.share(), ""),
-        State::Paused => (format!("Paused · {how_much}"), download.share(), "paused"),
+        State::Paused => (
+            tr!("Paused · {progress}", progress = how_much),
+            download.share(),
+            "paused",
+        ),
         State::Failed(trouble) => (
             trouble.clone(),
             Some(download.share().unwrap_or(0.0)),
@@ -261,10 +277,10 @@ pub fn row(app: &App, pane: &Pane, i: usize) -> Part {
                 return page.put("list-item", id, &[val("index", i.to_string())]);
             };
             let detail = match (app.library.count_new(show), app.busy.contains(number)) {
-                (_, true) if show.checked == 0 => "Loading…".to_owned(),
+                (_, true) if show.checked == 0 => tr!("Loading…").to_owned(),
                 (0, _) if !show.trouble.is_empty() => show.trouble.clone(),
                 (0, _) => show.author.clone(),
-                (count, _) => format!("{count} new"),
+                (count, _) => trn!("{count} new", "{count} new", count),
             };
             let picture = (app.show_cover(show), &*show.cover);
             tile(
@@ -281,7 +297,7 @@ pub fn row(app: &App, pane: &Pane, i: usize) -> Part {
                 return page.put("list-item", id, &[val("index", i.to_string())]);
             };
             let detail = match app.books.mark(path) {
-                mark if mark.is_finished => "Finished".to_owned(),
+                mark if mark.is_finished => tr!("Finished").to_owned(),
                 _ => book.author.clone(),
             };
             let picture = (book.cover.clone(), "");
@@ -378,13 +394,13 @@ fn episode_row(
                 val("name", DOWNLOADS),
                 val("size", "14"),
                 val("class", "shrink-0 opacity-60"),
-                val("aria-label", "Downloaded"),
+                val("aria-label", tr!("Downloaded")),
             ];
             page.put("icon", &format!("{id}-file"), &props);
         }
         let (icon, what) = match is_playing(app, &What::Episode(episode.to_owned())) {
-            true => (PAUSE, "Pause"),
-            false => (PLAY, "Play"),
+            true => (PAUSE, tr!("Pause")),
+            false => (PLAY, tr!("Play")),
         };
         icon_button(&format!("{id}-play"), icon, what, 16, true, page);
     });
@@ -402,9 +418,9 @@ fn download_row(
     };
     let (text, share, state) = progress(app, number);
     let (icon, what) = match state {
-        "" => ("sf:pause fd:media-playback-pause", "Pause"),
-        "paused" => (DOWNLOADS, "Resume"),
-        _ => ("sf:arrow.clockwise fd:view-refresh", "Try Again"),
+        "" => ("sf:pause fd:media-playback-pause", tr!("Pause")),
+        "paused" => (DOWNLOADS, tr!("Resume")),
+        _ => ("sf:arrow.clockwise fd:view-refresh", tr!("Try Again")),
     };
     in_row((id, i), page, |page| {
         page.view(
@@ -451,9 +467,9 @@ pub fn draw(app: &App, pane: &Pane, numbers: &mut Numbers) -> Part {
                 match pane.list.is_empty() {
                     true => {
                         let empty = if app.busy.contains(number) {
-                            Empty::line("Loading…")
+                            Empty::line(tr!("Loading…"))
                         } else {
-                            Empty::new("No Episodes")
+                            Empty::new(tr!("No Episodes"))
                         };
                         nothing(&p, PODCASTS, empty, page);
                     }
@@ -481,29 +497,35 @@ fn empty(app: &App, p: &str, view: &View, page: &mut Page) {
         View::Books => {
             let folder = app.books_folder();
             let folder = folder.file_name().unwrap_or_default().to_string_lossy();
-            let more =
-                format!("Put audiobooks into the folder “{folder}”, or open them from elsewhere.");
+            let more = tr!(
+                "Put audiobooks into the folder “{folder}”, or open them from elsewhere.",
+                folder
+            );
             let empty = if app.is_scanning {
-                Empty::line("Loading…")
+                Empty::line(tr!("Loading…"))
             } else {
-                Empty::new("No Audiobooks").note(more)
+                Empty::new(tr!("No Audiobooks")).note(more)
             };
-            let empty = empty.button(&format!("{p}-do-open"), "Open Audiobook…", "primary");
+            let empty = empty.button(&format!("{p}-do-open"), tr!("Open Audiobook…"), "primary");
             nothing(p, BOOKS, empty, page);
         }
-        View::Downloads => nothing(p, DOWNLOADS, Empty::new("No Downloads"), page),
+        View::Downloads => nothing(p, DOWNLOADS, Empty::new(tr!("No Downloads")), page),
         View::Latest if has_shows => {
             let empty = if app.busy.is_empty() {
-                Empty::new("No Episodes")
+                Empty::new(tr!("No Episodes"))
             } else {
-                Empty::line("Loading…")
+                Empty::line(tr!("Loading…"))
             };
             nothing(p, PODCASTS, empty, page);
         }
         _ => {
-            let empty = Empty::new("No Podcasts")
-                .note("New episodes of the podcasts you follow appear here.")
-                .button(&format!("{p}-do-follow"), "Follow a Podcast", "primary");
+            let empty = Empty::new(tr!("No Podcasts"))
+                .note(tr!("New episodes of the podcasts you follow appear here."))
+                .button(
+                    &format!("{p}-do-follow"),
+                    tr!("Follow a Podcast"),
+                    "primary",
+                );
             nothing(p, PODCASTS, empty, page);
         }
     }
@@ -514,7 +536,7 @@ fn free_books_row(p: &str, page: &mut Page) {
     page.view(&format!("{p}-free"), class, |page| {
         button(
             &format!("{p}-do-free-books"),
-            "Find Free Audiobooks",
+            tr!("Find Free Audiobooks"),
             "",
             page,
         );
@@ -558,9 +580,9 @@ fn show_head(app: &App, p: &str, show: &Show, page: &mut Page) {
                 let class = "w-full flex-row flex-wrap items-center gap-buttons pt-1";
                 page.view(&format!("{p}-actions"), class, |page| {
                     if !show.home.is_empty() {
-                        button(&format!("{p}-do-on-website"), "Open Website", "", page);
+                        button(&format!("{p}-do-on-website"), tr!("Open Website"), "", page);
                     }
-                    button(&format!("{p}-do-on-unfollow"), "Unfollow…", "", page);
+                    button(&format!("{p}-do-on-unfollow"), tr!("Unfollow…"), "", page);
                 });
             },
         );
@@ -574,22 +596,22 @@ fn queue(app: &App, p: &str, numbers: &mut Numbers, page: &mut Page) {
         .filter_map(|id| Some((id, app.library.find(id)?)));
     let all: Vec<_> = all.collect();
     if all.is_empty() {
-        let more = "Add episodes from their menu. They play one after the other.";
+        let more = tr!("Add episodes from their menu. They play one after the other.");
         let icon = "sf:list.bullet fd:view-list";
-        return nothing(p, icon, Empty::new("Nothing Up Next").note(more), page);
+        return nothing(p, icon, Empty::new(tr!("Nothing Up Next")).note(more), page);
     }
     let ids = all
         .iter()
         .map(|(id, _)| format!("{p}-q-{}", numbers.of(id)));
     let ids: Vec<_> = ids.collect();
-    form::card_in_order(&format!("{p}-queue"), "Up Next", &ids, page, |page| {
+    form::card_in_order(&format!("{p}-queue"), tr!("Up Next"), &ids, page, |page| {
         for (row, (id, (show, item))) in ids.iter().zip(&all) {
             let title = title_of(item);
             let note = format!("{} · {}", name(show), details(app, id, item));
             let texts = ("", &*title, &*note);
             form::movable_row(row, form::Moves::Yes, texts, page, |page| {
                 let props = [
-                    val("label", "Play"),
+                    val("label", tr!("Play")),
                     val("size", "sm"),
                     val("class", "shrink-0"),
                 ];
@@ -602,7 +624,7 @@ fn queue(app: &App, p: &str, numbers: &mut Numbers, page: &mut Page) {
         &format!("{p}-end"),
         "w-full shrink-0 flex-row justify-end",
         |page| {
-            button(&format!("{p}-do-clear"), "Clear", "", page);
+            button(&format!("{p}-do-clear"), tr!("Clear"), "", page);
         },
     );
 }
@@ -653,16 +675,16 @@ fn head(
 
 fn play_button(app: &App, p: &str, what: &What, is_begun: bool, page: &mut Page) {
     let label = match is_playing(app, what) {
-        true => "Pause",
-        false if is_begun || app.is_now(what) => "Resume",
-        false => "Play",
+        true => tr!("Pause"),
+        false if is_begun || app.is_now(what) => tr!("Resume"),
+        false => tr!("Play"),
     };
     button(&format!("{p}-do-on-play"), label, "primary", page);
 }
 
 fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
     let Some((show, item)) = app.library.find(id) else {
-        let empty = Empty::new("This episode is no longer available");
+        let empty = Empty::new(tr!("This episode is no longer available"));
         return nothing(p, PODCASTS, empty, page);
     };
     let what = What::Episode(id.to_owned());
@@ -679,12 +701,12 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
                 button(&format!("{p}-do-on-{name}"), label, "", page);
             }
         }
-        button(&format!("{p}-do-on-show"), "Go to Podcast", "", page);
+        button(&format!("{p}-do-on-show"), tr!("Go to Podcast"), "", page);
     });
     if let Some(download) = app.downloads.of(id) {
         let (text, share, state) = progress(app, download.number);
         let mut props = vec![
-            val("label", "Download"),
+            val("label", tr!("Download")),
             val("detail", text),
             val("class", "w-full shrink-0"),
         ];
@@ -708,7 +730,7 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
                     Tab::Transcript => "transcript",
                 },
             ),
-            val("aria-label", "Show"),
+            val("aria-label", tr!("Show")),
             val("events", "change"),
             val("class", "shrink-0 self-start"),
         ];
@@ -718,9 +740,9 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
         Tab::Notes => show_notes(p, item, page),
         Tab::Chapters if parts.is_empty() => {
             let text = if app.waits_for_chapters(&id.to_owned()) {
-                "Loading…"
+                tr!("Loading…")
             } else {
-                "No Chapters"
+                tr!("No Chapters")
             };
             page.text(&format!("{p}-wait"), text, "text-sm text-fg-muted");
         }
@@ -744,7 +766,7 @@ fn show_notes(p: &str, item: &Item, page: &mut Page) {
                     "text-base font-semibold text-fg w-full pt-1",
                     &paragraph.text,
                 ),
-                Kind::Entry => ("text-sm text-fg w-full pl-5", &paragraph.text),
+                Kind::Entry => ("text-sm text-fg w-full ps-5", &paragraph.text),
             };
             let links = paragraph.links.iter();
             let links =
@@ -759,7 +781,7 @@ fn show_notes(p: &str, item: &Item, page: &mut Page) {
         if all.is_empty() {
             page.text(
                 &format!("{p}-no-notes"),
-                "No Notes",
+                tr!("No Notes"),
                 "text-sm text-fg-muted",
             );
         }
@@ -800,7 +822,7 @@ fn chapters(app: &App, p: &str, what: &What, parts: &[play::Part], page: &mut Pa
                 false => words::clock(part.start),
             };
             let title = match part.title.is_empty() {
-                true => format!("Chapter {}", i + 1),
+                true => tr!("Chapter {number}", number = i + 1),
                 false => part.title.clone(),
             };
             let look = match current == Some(i) {
@@ -855,8 +877,8 @@ fn show_transcript(app: &App, p: &str, id: &str, page: &mut Page) {
     if lines.is_empty() {
         let text = match app.transcripts.get(id) {
             Some(Some(Err(trouble))) => *trouble,
-            Some(None) => "Loading…",
-            _ => "No Transcript",
+            Some(None) => tr!("Loading…"),
+            _ => tr!("No Transcript"),
         };
         return page.text(&format!("{p}-wait"), text, "text-sm text-fg-muted");
     }
@@ -877,7 +899,7 @@ fn show_transcript(app: &App, p: &str, id: &str, page: &mut Page) {
 
 fn book(app: &App, p: &str, path: &str, page: &mut Page) {
     let Some(book) = app.books.find(path) else {
-        let empty = Empty::new("This audiobook is no longer available");
+        let empty = Empty::new(tr!("This audiobook is no longer available"));
         return nothing(p, BOOKS, empty, page);
     };
     let what = What::Book(path.to_owned());
@@ -887,17 +909,17 @@ fn book(app: &App, p: &str, path: &str, page: &mut Page) {
     head(p, ((book.cover.clone(), ""), BOOKS), texts, page, |page| {
         play_button(app, p, &what, mark.is_begun(), page);
         let label = match mark.is_finished {
-            true => "Mark as Unfinished",
-            false => "Mark as Finished",
+            true => tr!("Mark as Unfinished"),
+            false => tr!("Mark as Finished"),
         };
         button(&format!("{p}-do-on-played"), label, "", page);
         if app.is_now(&what) {
-            button(&format!("{p}-do-bookmark"), "Add Bookmark", "", page);
+            button(&format!("{p}-do-bookmark"), tr!("Add Bookmark"), "", page);
         }
         if app.books.is_other(path) {
             button(
                 &format!("{p}-do-on-remove-book"),
-                "Remove from Audiobooks",
+                tr!("Remove from Audiobooks"),
                 "",
                 page,
             );
@@ -905,29 +927,29 @@ fn book(app: &App, p: &str, path: &str, page: &mut Page) {
     });
     let parts = parts(app, &what);
     if !mark.bookmarks.is_empty() {
-        form::card(&format!("{p}-marks"), "Bookmarks", page, |page| {
+        form::card(&format!("{p}-marks"), tr!("Bookmarks"), page, |page| {
             for (i, bookmark) in mark.bookmarks.iter().enumerate() {
                 let time = words::clock(bookmark.position);
                 let label = match bookmark.name.is_empty() {
-                    true => format!("Bookmark {}", i + 1),
+                    true => tr!("Bookmark {number}", number = i + 1),
                     false => cut(&bookmark.name, 80),
                 };
                 let id = format!("{p}-mark-{i}");
                 form::row(&id, &label, &time, page, |page| {
                     let props = [
-                        val("label", "Play"),
+                        val("label", tr!("Play")),
                         val("size", "sm"),
                         val("class", "shrink-0"),
                     ];
                     page.put("button", &format!("{id}-play"), &props);
-                    form::remove(&format!("{id}-remove"), "Bookmark", false, page);
+                    form::remove_as(&format!("{id}-remove"), tr!("Remove Bookmark"), false, page);
                 });
             }
         });
     }
     if !parts.is_empty() {
         let class = "text-sm font-semibold text-fg";
-        page.text(&format!("{p}-parts-title"), "Chapters", class);
+        page.text(&format!("{p}-parts-title"), tr!("Chapters"), class);
         chapters(app, p, &what, &parts, page);
     }
 }
@@ -940,8 +962,8 @@ fn book_detail(book: &Book, mark: &books::Mark) -> String {
     let length = is_known
         .then(|| length(before + mark.position, known))
         .flatten();
-    let files = (count > 1).then(|| formats::count(count, "file"));
-    let finished = mark.is_finished.then(|| "Finished".to_owned());
+    let files = (count > 1).then(|| trn!("{count} file", "{count} files", count));
+    let finished = mark.is_finished.then(|| tr!("Finished").to_owned());
     let all: Vec<_> = finished.or(length).into_iter().chain(files).collect();
     all.join(" · ")
 }
@@ -950,14 +972,18 @@ fn book_detail(book: &Book, mark: &books::Mark) -> String {
 fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
     let (hint, what, note) = match is_books {
         true => (
-            "Title or author",
-            "Search LibriVox",
-            "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name.",
+            tr!("Title or author"),
+            tr!("Search LibriVox"),
+            tr!(
+                "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+            ),
         ),
         false => (
-            "Address or name",
-            "Address or name of a podcast",
-            "Enter the address of a podcast or its website, or a name to search Podcast Index.",
+            tr!("Address or name"),
+            tr!("Address or name of a podcast"),
+            tr!(
+                "Enter the address of a podcast or its website, or a name to search Podcast Index."
+            ),
         ),
     };
     page.view(
@@ -975,7 +1001,7 @@ fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
             page.put("text-field", &format!("{p}-field-{}", app.field), &props);
             button(
                 &format!("{p}-do-find"),
-                if is_books { "Search" } else { "Find" },
+                if is_books { tr!("Search") } else { tr!("Find") },
                 "",
                 page,
             );
@@ -997,13 +1023,13 @@ fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
     if app.hits.is_empty() {
         return;
     }
-    form::card(&format!("{p}-hits"), "Results", page, |page| {
+    form::card(&format!("{p}-hits"), tr!("Results"), page, |page| {
         for (i, hit) in app.hits.iter().enumerate() {
             let is_there = !is_books && app.library.by_url(&hit.url).is_some();
             let label = match (is_books, is_there) {
-                (true, _) => "Download",
-                (false, true) => "Following",
-                (false, false) => "Follow",
+                (true, _) => tr!("Download"),
+                (false, true) => tr!("Following"),
+                (false, false) => tr!("Follow"),
             };
             let id = format!("{p}-hit-{i}");
             form::row(
@@ -1026,7 +1052,7 @@ fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
     if !is_books {
         return;
     }
-    let credit = "Recordings are from LibriVox and the Internet Archive.";
+    let credit = tr!("Recordings are from LibriVox and the Internet Archive.");
     page.text(
         &format!("{p}-credit"),
         credit,

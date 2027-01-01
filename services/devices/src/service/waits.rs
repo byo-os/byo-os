@@ -1,9 +1,9 @@
 //! How long someone who gets back in has to wait. Our server does the waiting, so only it knows, and we ask it to change that.
 
 use byo::Prop;
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::props::number;
+use byo_kit::{tr, trn};
 
 use super::letters::trouble;
 use super::{Service, now};
@@ -27,25 +27,33 @@ fn days(props: &[Prop]) -> Option<u8> {
 }
 
 fn text(days: u8) -> String {
-    formats::count(days.into(), "day")
+    trn!("{count} day", "{count} days", days)
 }
 
 /// What the other devices tell people
 fn news(patience: &Patience, now: u64) -> String {
     let what = match patience.next {
         // Rounded up, so that nobody thinks that there is less time.
-        Some(next) => format!(
-            "It changes from {} to {} in {}.",
-            text(patience.days),
-            text(next.days),
-            formats::count(
-                usize::try_from(next.from.saturating_sub(now).div_ceil(DAY)).unwrap_or(0),
-                "day"
+        Some(next) => {
+            let left = next.from.saturating_sub(now).div_ceil(DAY);
+            // Translators: All three are such as “7 days”. The first two are how long someone has to wait.
+            tr!(
+                "It changes from {old} to {new} in {left}.",
+                old = text(patience.days),
+                new = text(next.days),
+                left = trn!("{count} day", "{count} days", left)
             )
+        }
+        None => trn!(
+            "It is {count} day now.",
+            "It is {count} days now.",
+            patience.days
         ),
-        None => format!("It is {} now.", text(patience.days)),
     };
-    format!("{what} If that wasn’t you, change it back in Settings, and look at your devices.")
+    tr!(
+        "{what} If that wasn’t you, change it back in Settings, and look at your devices.",
+        what
+    )
 }
 
 impl Service {
@@ -115,8 +123,11 @@ impl Service {
             return;
         }
         let name = self.device(&changed.by).map(|d| d.name.clone());
-        let name = name.unwrap_or_else(|| "Another device".into());
-        let title = format!("“{name}” changed how long recovering your account takes");
+        let name = name.unwrap_or_else(|| tr!("Another device").into());
+        let title = tr!(
+            "“{name}” changed how long recovering your account takes",
+            name
+        );
         let place = super::questions::settings("recovery");
         self.notify_about(&place, &title, &news(&changed.patience, now()));
     }

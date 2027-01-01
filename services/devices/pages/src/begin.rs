@@ -4,9 +4,10 @@
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::sheets::{
-    self, CANCEL, Look, NOTE, Sheet, TEXT, choices, field, own_name, problem, text,
+    self, Look, NOTE, Sheet, TEXT, cancel, choices, field, own_name, problem, text,
 };
 use crate::{Asked, LINK, Pages, draw, model, words};
 
@@ -17,7 +18,7 @@ const ADULT: &str = "sf:figure.stand sf:person.fill fd:avatar-default";
 const CHILD: &str = "sf:figure.child sf:person fd:avatar-default";
 
 /// Those that people can choose without knowing an address. The one for trying things out runs on this computer.
-const PROVIDERS: [(&str, &str); 1] = [("localhost", "Test Server")];
+const PROVIDERS: [(&str, &str); 1] = [("localhost", tr_later!("Test Server"))];
 const OTHER: &str = "other";
 /// An account without a server
 const NONE: &str = "none";
@@ -69,19 +70,19 @@ impl Provider {
     pub(crate) fn part(&self, can_be_none: bool) -> Part {
         let mut options = String::new();
         for (host, label) in PROVIDERS {
-            options += &format!("{host}={label}\n");
+            options += &format!("{host}={}\n", tr_now!(label));
         }
-        options += &format!("{OTHER}=Other…");
+        options += &format!("{OTHER}={}", tr!("Other…"));
         if can_be_none {
-            options += &format!("\n-\n{NONE}=Local Account");
+            options += &format!("\n-\n{NONE}={}", tr!("Local Account"));
         }
         let choice = self.choice.clone();
         Part::new("view", "dp-sheet-corner", move |id, page| {
-            page.view(id, "absolute right-0 top-0 flex-row", |page| {
+            page.view(id, "absolute end-0 top-0 flex-row", |page| {
                 let props = [
                     val("options", &*options),
                     val("value", &*choice),
-                    val("aria-label", "Provider"),
+                    val("aria-label", tr!("Provider")),
                     val("size", "sm"),
                     val("class", "w-[134px]"),
                     val("events", "change"),
@@ -94,7 +95,7 @@ impl Provider {
     pub(crate) fn field(&self) -> Option<Part> {
         let hint = "devices.example.org";
         self.is_other()
-            .then(|| field("provider", "Address of the provider", hint, false))
+            .then(|| field("provider", tr!("Address of the provider"), hint, false))
     }
 }
 
@@ -523,15 +524,19 @@ fn names<'a>(all: impl Iterator<Item = &'a str>) -> String {
 pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
     let mut parts = Vec::new();
     if let Some(at) = begin.at() {
-        let content = format!("Step {} of {}", at + 1, begin.steps().len());
+        let content = tr!(
+            "Step {step} of {count}",
+            step = at + 1,
+            count = begin.steps().len()
+        );
         let class = "text-xs text-fg-muted text-center w-full";
         parts.push(text("dp-begin-at", &content, class));
     }
     let back = begin
         .before()
-        .map(|_| ("begin-back", "Back", "", !begin.is_busy));
+        .map(|_| ("begin-back", tr!("Back"), "", !begin.is_busy));
     let mut left = back;
-    let mut right = vec![CANCEL];
+    let mut right = vec![cancel()];
     let title = match begin.step {
         Step::Account => {
             parts.extend(begin.provider.field());
@@ -539,82 +544,85 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
             if begin.is_cloud() {
                 let user = begin.user();
                 let hint = match begin.user.trim().is_empty() {
-                    true => user.as_deref().unwrap_or("e.g. ana"),
+                    true => user.as_deref().unwrap_or(tr!("e.g. ana")),
                     false => "",
                 };
-                parts.push(field("user", "Address", hint, false));
+                parts.push(field("user", tr!("Address"), hint, false));
                 // The whole address, once there is one
                 let address = match (&user, begin.provider.host()) {
                     (None, _) if !begin.user.trim().is_empty() => {
-                        Some("Only letters from a to z, digits, dots, and dashes".to_owned())
+                        Some(tr!("Only letters from a to z, digits, dots, and dashes").to_owned())
                     }
                     (Some(user), Some(host)) => Some(format!("{user}@{host}")),
                     _ => None,
                 };
                 parts.extend(address.map(|a| text("dp-begin-address", &a, NOTE)));
             } else {
-                let note = "Your devices only find each other in the same network.";
+                let note = tr!("Your devices only find each other in the same network.");
                 parts.push(text("dp-begin-local", note, NOTE));
             }
             if begin.needs_invitation {
-                parts.push(field("invitation", "Invitation", "", false));
-                let note = "New accounts need one here. Ask whoever runs it.";
+                parts.push(field("invitation", tr!("Invitation"), "", false));
+                let note = tr!("New accounts need one here. Ask whoever runs it.");
                 parts.push(text("dp-begin-invitation", note, NOTE));
             }
-            left = Some(("begin-sign-in", "Sign In…", "", !begin.is_busy));
-            right.push(("next", "Create Account", "primary", begin.can_create()));
-            "Create Account"
+            left = Some(("begin-sign-in", tr!("Sign In…"), "", !begin.is_busy));
+            right.push(("next", tr!("Create Account"), "primary", begin.can_create()));
+            tr!("Create Account")
         }
         Step::Recovery => {
-            let note = "Choose how you get back in if you lose all of your devices.";
+            let note = tr!("Choose how you get back in if you lose all of your devices.");
             parts.push(text("dp-sheet-note", note, TEXT));
             let account = app.model.account.as_ref();
             let has = |way: &str| account.is_some_and(|a| a.recovery.iter().any(|w| w == way));
             parts.push(choices("dp-begin-ways", "", flag("only-people"), |page| {
                 let (state, label) = match has("password") {
-                    true => ("Done", "Change…"),
-                    false => ("You also get a code by email.", "Set Up…"),
+                    true => (tr!("Done"), tr!("Change…")),
+                    false => (tr!("You also get a code by email."), tr!("Set Up…")),
                 };
                 let can = app.can("password");
                 thing(
                     "password",
-                    "Email and password",
+                    tr!("Email and password"),
                     state,
                     &[("password", label, can)],
                     page,
                 );
                 let state = match has("kit") {
-                    true => "Done",
-                    false => "A page or file for a safe place",
+                    true => tr!("Done"),
+                    false => tr!("A page or file for a safe place"),
                 };
                 let can = app.can("save-kit");
-                let buttons = [("print-kit", "Print…", can), ("save-kit", "Save…", can)];
-                thing("kit", "Recovery Kit", state, &buttons, page);
+                let buttons = [
+                    ("print-kit", tr!("Print…"), can),
+                    ("save-kit", tr!("Save…"), can),
+                ];
+                thing("kit", tr!("Recovery Kit"), state, &buttons, page);
                 // Nobody is known yet in a new account, so there would be nobody to choose.
                 if !app.model.people.is_empty() {
                     let trusted = app.model.trusted();
                     let trusted = names(trusted.iter().map(|p| &*p.name));
                     let state = match trusted.is_empty() {
-                        true => "Someone confirms that it’s you",
+                        true => tr!("Someone confirms that it’s you"),
                         false => &*trusted,
                     };
                     thing(
                         "trust",
-                        "Trusted person",
+                        tr!("Trusted person"),
                         state,
-                        &[("trust", "Choose…", can)],
+                        &[("trust", tr!("Choose…"), can)],
                         page,
                     );
                 }
             }));
             right = vec![on(has("password") || has("kit") || has("people"))];
-            "Recovery"
+            tr!("Recovery")
         }
         Step::Devices => {
             let others = draw::other_devices(app);
             let note = match begin.is_cloud() {
-                true => "Share files, the clipboard, and notifications between them.",
-                false => "Without a second device, your account is lost if you lose this one.",
+                true => tr!("Share files, the clipboard, and notifications between them."),
+                false => tr!("Without a second device, your account is lost if you lose this one."),
             };
             parts.push(text("dp-sheet-note", note, TEXT));
             parts.push(choices(
@@ -627,29 +635,34 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                             (format!("dp-begin-device-{i}"), words::icon(&device.kind));
                         form::row_with_icon(&id, icon, &device.name, "", page, |_| ());
                     }
-                    let note = "Have it turned on and with you";
+                    let note = tr!("Have it turned on and with you");
                     thing(
                         "add-device",
-                        "Another device",
+                        tr!("Another device"),
                         note,
-                        &[("add-device", "Add Device…", true)],
+                        &[("add-device", tr!("Add Device…"), true)],
                         page,
                     );
                 },
             ));
             right = vec![on(!others.is_empty())];
-            "Your Devices"
+            tr!("Your Devices")
         }
         Step::Family => {
-            let note = "Share folders and calendars, and help each other.";
+            let note = tr!("Share folders and calendars, and help each other.");
             parts.push(text("dp-sheet-note", note, TEXT));
             if app.asks_about_family() {
                 right = vec![
-                    ("begin-skip", "Skip", "", true),
-                    ("next", "Set Up Family", "primary", app.can("family-member")),
+                    ("begin-skip", tr!("Skip"), "", true),
+                    (
+                        "next",
+                        tr!("Set Up Family"),
+                        "primary",
+                        app.can("family-member"),
+                    ),
                 ];
                 return Look {
-                    title: "Family".to_owned(),
+                    title: tr!("Family").to_owned(),
                     parts,
                     left,
                     right,
@@ -666,23 +679,29 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 |page| {
                     for (i, member) in members.iter().enumerate() {
                         let id = format!("dp-begin-member-{i}");
-                        let role = crate::family::role(&member.role).map_or("", |r| r.label);
+                        let role =
+                            crate::family::role(&member.role).map_or("", |r| tr_now!(r.label));
                         let name = app.model.name_of(member);
                         form::row_with_icon(&id, sheets::PERSON, name, role, page, |_| ());
                     }
                     let can = app.can("family-member");
                     for (role, icon, label, note) in [
-                        ("adult", ADULT, "An adult", "Has their own account"),
+                        (
+                            "adult",
+                            ADULT,
+                            tr!("An adult"),
+                            tr!("Has their own account"),
+                        ),
                         (
                             "child",
                             CHILD,
-                            "A child",
-                            "Adults approve who they get to know",
+                            tr!("A child"),
+                            tr!("Adults approve who they get to know"),
                         ),
                     ] {
                         let id = format!("dp-begin-{role}");
                         form::row_with_icon(&id, icon, label, note, page, |page| {
-                            let mut props = vec![val("label", "Add…"), val("size", "sm")];
+                            let mut props = vec![val("label", tr!("Add…")), val("size", "sm")];
                             props.extend((!can).then(|| flag("disabled")));
                             page.put("button", &format!("dp-sheet-begin-{role}"), &props);
                         });
@@ -690,20 +709,24 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 },
             ));
             right = vec![match members.is_empty() {
-                true => ("next", "Skip", "", true),
-                false => ("next", "Done", "primary", true),
+                true => ("next", tr!("Skip"), "", true),
+                false => ("next", tr!("Done"), "primary", true),
             }];
-            "Family"
+            tr!("Family")
         }
         Step::There => {
             let account = app.model.account.as_ref();
-            parts.push(text("dp-sheet-note", "Your account already has:", TEXT));
+            parts.push(text(
+                "dp-sheet-note",
+                tr!("Your account already has:"),
+                TEXT,
+            ));
             parts.push(choices("dp-begin-there", "", flag("only-people"), |page| {
                 let devices = draw::other_devices(app);
                 let devices = names(devices.iter().map(|d| &*d.name));
                 let none = |list: String| {
                     if list.is_empty() {
-                        "None".to_owned()
+                        tr!("None").to_owned()
                     } else {
                         list
                     }
@@ -711,7 +734,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 form::row_with_icon(
                     "dp-begin-there-devices",
                     sheets::DEVICES,
-                    "Devices",
+                    tr!("Devices"),
                     &none(devices),
                     page,
                     |_| (),
@@ -723,11 +746,11 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                             .filter(|w| *w != "none" && *w != "devices")
                             .count()
                     });
-                    let note = if ways > 0 { "On" } else { "Off" };
+                    let note = if ways > 0 { tr!("On") } else { tr!("Off") };
                     way(
                         "dp-sheet-begin-recovery",
                         sheets::RECOVERY,
-                        "Recovery",
+                        tr!("Recovery"),
                         note,
                         page,
                     );
@@ -740,7 +763,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 way(
                     "dp-sheet-begin-family",
                     sheets::PEOPLE,
-                    "Family",
+                    tr!("Family"),
                     &none(members),
                     page,
                 );
@@ -748,18 +771,18 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 way(
                     "dp-sheet-begin-people",
                     sheets::PERSON,
-                    "People",
+                    tr!("People"),
                     &none(people),
                     page,
                 );
             }));
             left = None;
-            right = vec![("cancel", "Done", "primary", true)];
-            "You’re Signed In"
+            right = vec![("cancel", tr!("Done"), "primary", true)];
+            tr!("You’re Signed In")
         }
     };
     if begin.is_busy {
-        parts.push(text("dp-sheet-busy", "One moment…", NOTE));
+        parts.push(text("dp-sheet-busy", tr!("One moment…"), NOTE));
     }
     parts.extend(problem(&begin.error));
     Look {
@@ -773,7 +796,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
 /// The button to the next step. It only says that something was left out if that is so.
 fn on(is_done: bool) -> sheets::Button {
     match is_done {
-        true => ("next", "Continue", "primary", true),
-        false => ("next", "Skip", "", true),
+        true => ("next", tr!("Continue"), "primary", true),
+        false => ("next", tr!("Skip"), "", true),
     }
 }

@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use byo_kit::uri::encode;
 use byo_kit::web::{Curl, Fetch, Pace, Reply, Request, Trouble};
+use byo_kit::{tr, tr_later, trc};
 use serde_json::Value;
 
 use crate::geo::{Area, Place};
@@ -77,9 +78,9 @@ impl Spot {
 
 impl Mode {
     pub const ALL: [(Self, &str, &str); 3] = [
-        (Self::Car, "car", "Drive"),
-        (Self::Bike, "bike", "Cycle"),
-        (Self::Foot, "foot", "Walk"),
+        (Self::Car, "car", tr_later!("Drive")),
+        (Self::Bike, "bike", tr_later!("Cycle")),
+        (Self::Foot, "foot", tr_later!("Walk")),
     ];
 
     pub fn name(self) -> &'static str {
@@ -142,9 +143,7 @@ pub fn host(url: &str) -> Option<String> {
 
 /// What people want names to be in, such as `pt-PT,pt,en`
 pub fn language() -> String {
-    let set = ["LC_ALL", "LC_MESSAGES", "LANG"].map(std::env::var);
-    let set = set.into_iter().flatten().find(|l| !l.is_empty());
-    language_of(&set.unwrap_or_default())
+    language_of(&byo_kit::localized::code().replace('-', "_"))
 }
 
 /// Those of a list that the person speaks, without the English that is always at its end. Names on the map are
@@ -286,10 +285,7 @@ fn towards(step: &Value) -> String {
     let all = text(&step["destinations"], 200);
     let places = all.split_once(": ").map_or(&*all, |(_, places)| places);
     let places: Vec<&str> = places.split(',').map(str::trim).take(2).collect();
-    match places.join(", ") {
-        places if places.is_empty() => places,
-        places => format!(" toward {places}"),
-    }
+    places.join(", ")
 }
 
 /// An arrow for a direction, as in the names of OSRM
@@ -316,13 +312,15 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
     let modifier = maneuver["modifier"].as_str().unwrap_or_default();
     let road = road(step);
     let icon = arrow(modifier);
-    let onto = |text: &str| match road.is_empty() {
-        true => text.to_owned(),
-        false => format!("{text} onto {road}"),
+    // One of two whole sentences: without a road, or with one
+    let pick = |plain: &str, with_road: String| match road.is_empty() {
+        true => plain.to_owned(),
+        false => with_road,
     };
-    let along = |text: &str| match road.is_empty() {
-        true => text.to_owned(),
-        false => format!("{text} on {road}"),
+    let towards = |instruction: String| match towards(step) {
+        places if places.is_empty() => instruction,
+        // Translators: {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+        places => tr!("{instruction} toward {places}", instruction, places),
     };
     let side = match modifier {
         m if m.ends_with("left") => "left",
@@ -331,31 +329,46 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
     };
     if kind == "arrive" {
         let text = match (stop, side) {
-            (Some(stop), _) => format!("Arrive at stop {stop}"),
-            (None, "") => "Arrive at your destination".to_owned(),
-            (None, side) => format!("Arrive at your destination on the {side}"),
+            (Some(stop), _) => tr!("Arrive at stop {stop}", stop),
+            (None, "") => tr!("Arrive at your destination").to_owned(),
+            (None, "left") => tr!("Arrive at your destination on the left").to_owned(),
+            (None, _) => tr!("Arrive at your destination on the right").to_owned(),
         };
         return (text, "sf:flag.checkered fd:emblem-ok");
     }
     if step["mode"].as_str() == Some("ferry") {
-        return match road.is_empty() {
-            true => ("Take the ferry".to_owned(), FERRY),
-            false => (format!("Take the ferry “{road}”"), FERRY),
-        };
+        let text = pick(tr!("Take the ferry"), tr!("Take the ferry “{road}”", road));
+        return (text, FERRY);
     }
     if was_ferry {
-        return (onto("Leave the ferry"), icon);
+        let text = pick(
+            tr!("Leave the ferry"),
+            tr!("Leave the ferry onto {road}", road),
+        );
+        return (text, icon);
     }
     if step["mode"].as_str() == Some("pushing bike") {
-        let text = along("Walk your bike");
+        let text = pick(tr!("Walk your bike"), tr!("Walk your bike on {road}", road));
         return (text, "sf:figure.walk fd:go-up");
     }
-    let turn = match modifier {
-        "uturn" => "Make a U-turn".to_owned(),
-        "straight" | "" => "Continue straight".to_owned(),
-        "slight left" | "slight right" => format!("Bear {side}"),
-        "sharp left" | "sharp right" => format!("Take a sharp {side}"),
-        _ => format!("Turn {side}"),
+    let turn = || match modifier {
+        "uturn" => pick(tr!("Make a U-turn"), tr!("Make a U-turn onto {road}", road)),
+        "straight" | "" => pick(
+            tr!("Continue straight"),
+            tr!("Continue straight on {road}", road),
+        ),
+        "slight left" => pick(tr!("Bear left"), tr!("Bear left onto {road}", road)),
+        "slight right" => pick(tr!("Bear right"), tr!("Bear right onto {road}", road)),
+        "sharp left" => pick(
+            tr!("Take a sharp left"),
+            tr!("Take a sharp left onto {road}", road),
+        ),
+        "sharp right" => pick(
+            tr!("Take a sharp right"),
+            tr!("Take a sharp right onto {road}", road),
+        ),
+        _ if side == "left" => pick(tr!("Turn left"), tr!("Turn left onto {road}", road)),
+        _ => pick(tr!("Turn right"), tr!("Turn right onto {road}", road)),
     };
     // Where one drives on the left, they turn the other way.
     let circle = match step["driving_side"].as_str() {
@@ -363,48 +376,113 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
         _ => "sf:arrow.counterclockwise fd:view-refresh",
     };
     match kind {
-        "depart" if road.is_empty() => ("Start".to_owned(), arrow("")),
-        "depart" => (format!("Start on {road}"), arrow("")),
+        "depart" => (
+            pick(trc!("navigation", "Start"), tr!("Start on {road}", road)),
+            arrow(""),
+        ),
         "roundabout" | "rotary" => {
-            let place = match text(&step["rotary_name"], 100) {
-                name if name.is_empty() => "At the roundabout".to_owned(),
-                name => format!("At the roundabout {name}"),
-            };
-            let text = match maneuver["exit"].as_u64() {
-                Some(exit) => onto(&format!("{place}, take exit {exit}")),
-                None => place,
+            let name = text(&step["rotary_name"], 100);
+            let exit = maneuver["exit"].as_u64();
+            let text = match (name.is_empty(), exit) {
+                (true, None) => tr!("At the roundabout").to_owned(),
+                (false, None) => tr!("At the roundabout {name}", name),
+                (true, Some(exit)) => pick(
+                    &tr!("At the roundabout, take exit {exit}", exit),
+                    tr!(
+                        "At the roundabout, take exit {exit} onto {road}",
+                        exit,
+                        road
+                    ),
+                ),
+                (false, Some(exit)) => pick(
+                    &tr!("At the roundabout {name}, take exit {exit}", name, exit),
+                    tr!(
+                        "At the roundabout {name}, take exit {exit} onto {road}",
+                        name,
+                        exit,
+                        road
+                    ),
+                ),
             };
             (text, circle)
         }
-        "exit roundabout" | "exit rotary" => (onto("Exit the roundabout"), circle),
-        "roundabout turn" => (onto(&format!("At the roundabout, {}", lower(&turn))), icon),
-        "merge" => (onto("Merge") + &towards(step), "sf:arrow.merge fd:go-up"),
-        "on ramp" => (onto("Take the ramp") + &towards(step), icon),
-        "off ramp" => {
-            let exit = match text(&step["exits"], 20) {
-                number if number.is_empty() => "Take the exit".to_owned(),
-                number => format!("Take exit {number}"),
+        "exit roundabout" | "exit rotary" => {
+            let text = pick(
+                tr!("Exit the roundabout"),
+                tr!("Exit the roundabout onto {road}", road),
+            );
+            (text, circle)
+        }
+        "roundabout turn" => {
+            let text = match side {
+                "left" => pick(
+                    tr!("At the roundabout, turn left"),
+                    tr!("At the roundabout, turn left onto {road}", road),
+                ),
+                "right" => pick(
+                    tr!("At the roundabout, turn right"),
+                    tr!("At the roundabout, turn right onto {road}", road),
+                ),
+                _ if modifier == "uturn" => pick(
+                    tr!("At the roundabout, make a U-turn"),
+                    tr!("At the roundabout, make a U-turn onto {road}", road),
+                ),
+                _ => pick(
+                    tr!("At the roundabout, continue straight"),
+                    tr!("At the roundabout, continue straight onto {road}", road),
+                ),
             };
-            (onto(&exit) + &towards(step), icon)
+            (text, icon)
         }
-        "fork" if !side.is_empty() => (onto(&format!("Keep {side}")) + &towards(step), icon),
-        "new name" | "continue" | "notification" if side.is_empty() && modifier != "uturn" => {
-            (along("Continue"), icon)
-        }
-        "end of road" => (
-            onto(&format!("At the end of the road, {}", lower(&turn))),
-            icon,
+        "merge" => (
+            towards(pick(tr!("Merge"), tr!("Merge onto {road}", road))),
+            "sf:arrow.merge fd:go-up",
         ),
-        _ if matches!(modifier, "straight" | "") => (along(&turn), icon),
-        _ => (onto(&turn), icon),
+        "on ramp" => {
+            let text = pick(tr!("Take the ramp"), tr!("Take the ramp onto {road}", road));
+            (towards(text), icon)
+        }
+        "off ramp" => {
+            let text = match text(&step["exits"], 20) {
+                number if number.is_empty() => {
+                    pick(tr!("Take the exit"), tr!("Take the exit onto {road}", road))
+                }
+                number => pick(
+                    &tr!("Take exit {number}", number),
+                    tr!("Take exit {number} onto {road}", number, road),
+                ),
+            };
+            (towards(text), icon)
+        }
+        "fork" if !side.is_empty() => {
+            let text = match side {
+                "left" => pick(tr!("Keep left"), tr!("Keep left onto {road}", road)),
+                _ => pick(tr!("Keep right"), tr!("Keep right onto {road}", road)),
+            };
+            (towards(text), icon)
+        }
+        "new name" | "continue" | "notification" if side.is_empty() && modifier != "uturn" => {
+            let text = pick(
+                trc!("navigation", "Continue"),
+                tr!("Continue on {road}", road),
+            );
+            (text, icon)
+        }
+        "end of road" if !side.is_empty() => {
+            let text = match side {
+                "left" => pick(
+                    tr!("At the end of the road, turn left"),
+                    tr!("At the end of the road, turn left onto {road}", road),
+                ),
+                _ => pick(
+                    tr!("At the end of the road, turn right"),
+                    tr!("At the end of the road, turn right onto {road}", road),
+                ),
+            };
+            (text, icon)
+        }
+        _ => (turn(), icon),
     }
-}
-
-/// For the middle of a sentence
-fn lower(text: &str) -> String {
-    let mut letters = text.chars();
-    let first = letters.next().map(|c| c.to_ascii_lowercase());
-    first.into_iter().chain(letters).collect()
 }
 
 fn read_steps(route: &Value) -> Vec<Step> {
@@ -450,12 +528,12 @@ fn read_route(route: &Value) -> Option<Route> {
 
 /// The best one first. There is at least one.
 pub fn read_routes(data: &[u8]) -> Result<Vec<Route>, String> {
-    let broken = || "The server sent an invalid response".to_owned();
+    let broken = || tr!("The server sent an invalid response").to_owned();
     let all: Value = serde_json::from_slice(data).map_err(|_| broken())?;
     match all["code"].as_str() {
         Some("Ok") => {}
-        Some("NoRoute" | "NoSegment") => return Err("No route found".into()),
-        Some("TooBig") => return Err("The route is too long for the server".into()),
+        Some("NoRoute" | "NoSegment") => return Err(tr!("No route found").into()),
+        Some("TooBig") => return Err(tr!("The route is too long for the server").into()),
         _ => return Err(broken()),
     }
     let routes = all["routes"].as_array().into_iter().flatten();
@@ -517,8 +595,8 @@ fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
 fn get(url: String) -> Result<Vec<u8>, String> {
     match Curl.get(&Request::new(url, AGENT)) {
         Ok(reply) => judge(reply),
-        Err(Trouble::NotAllowed) => Err("The server address isn’t encrypted".into()),
-        Err(_) => Err("The server can’t be reached".into()),
+        Err(Trouble::NotAllowed) => Err(tr!("The server address isn’t encrypted").into()),
+        Err(_) => Err(tr!("The server can’t be reached").into()),
     }
 }
 
@@ -527,10 +605,10 @@ fn judge(reply: Reply) -> Result<Vec<u8>, String> {
         200 => Ok(reply.body),
         // OSRM says why there is no way.
         400 if reply.body.starts_with(b"{") => Ok(reply.body),
-        300..=399 => Err("The server is no longer at this address".into()),
-        403 => Err("The server refused access to this app".into()),
-        429 => Err("The server is busy. Try again later.".into()),
-        status => Err(format!("The server reported an error ({status})")),
+        300..=399 => Err(tr!("The server is no longer at this address").into()),
+        403 => Err(tr!("The server refused access to this app").into()),
+        429 => Err(tr!("The server is busy. Try again later.").into()),
+        status => Err(tr!("The server reported an error ({status})", status)),
     }
 }
 

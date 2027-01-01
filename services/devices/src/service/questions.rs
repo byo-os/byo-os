@@ -9,6 +9,7 @@ use byo::tree::PropValue;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{clean, flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::{tr, trn};
 use byo_link::frame::Class;
 use byo_link::grants::{Answer as Answers, Decision, Feature};
 use byo_link::{AccountId, DeviceId, TransportId};
@@ -166,29 +167,38 @@ pub(super) enum InPerson {
     },
 }
 
-/// How a feature is asked about, after the name of whoever wants it
-fn wish(feature: Feature) -> &'static str {
+/// As much of a name as the title of a question has space for
+fn cut_name(name: &str) -> String {
+    let name = clean(name, 200);
+    match name.chars().count() > 60 {
+        true => name.chars().take(59).chain(['…']).collect(),
+        false => name,
+    }
+}
+
+/// How a feature is asked about
+fn wish(name: &str, feature: Feature) -> String {
     match feature.name() {
-        "clipboard" => "use your clipboard",
-        "send" => "send you something",
-        "continue" => "continue what you’re doing",
-        "notifications" => "see your notifications",
-        "settings" => "use the same settings",
-        "print" => "print here",
-        "shares" => "use your shared folders",
-        "sync" => "sync a folder with this device",
-        "media" => "control what is playing",
-        "play" => "play something here",
-        "screen" => "see your screen",
-        "control" => "control this device",
-        "app" => "use an app together",
-        "shell" => "use your files, apps and terminal",
-        "agents" => "use your agents",
-        "search" => "search your files",
-        "store" => "store backups here",
-        "chat" => "send you messages",
-        "presence" => "see when you’re online",
-        _ => "use this device",
+        "clipboard" => tr!("Allow “{name}” to use your clipboard?", name),
+        "send" => tr!("Allow “{name}” to send you something?", name),
+        "continue" => tr!("Allow “{name}” to continue what you’re doing?", name),
+        "notifications" => tr!("Allow “{name}” to see your notifications?", name),
+        "settings" => tr!("Allow “{name}” to use the same settings?", name),
+        "print" => tr!("Allow “{name}” to print here?", name),
+        "shares" => tr!("Allow “{name}” to use your shared folders?", name),
+        "sync" => tr!("Allow “{name}” to sync a folder with this device?", name),
+        "media" => tr!("Allow “{name}” to control what is playing?", name),
+        "play" => tr!("Allow “{name}” to play something here?", name),
+        "screen" => tr!("Allow “{name}” to see your screen?", name),
+        "control" => tr!("Allow “{name}” to control this device?", name),
+        "app" => tr!("Allow “{name}” to use an app together?", name),
+        "shell" => tr!("Allow “{name}” to use your files, apps and terminal?", name),
+        "agents" => tr!("Allow “{name}” to use your agents?", name),
+        "search" => tr!("Allow “{name}” to search your files?", name),
+        "store" => tr!("Allow “{name}” to store backups here?", name),
+        "chat" => tr!("Allow “{name}” to send you messages?", name),
+        "presence" => tr!("Allow “{name}” to see when you’re online?", name),
+        _ => tr!("Allow “{name}” to use this device?", name),
     }
 }
 
@@ -291,7 +301,7 @@ impl Service {
         if self.end_remote_hands()
             && let Some(question) = self.questions.get_mut(&number)
         {
-            question.note = "Screen sharing was stopped for this question.".into();
+            question.note = tr!("Screen sharing was stopped for this question.").into();
             self.draw_question(number);
         }
     }
@@ -333,10 +343,10 @@ impl Service {
 
     fn name_of(&self, device: &DeviceId) -> String {
         self.name_of_device(device)
-            .unwrap_or_else(|| "Unnamed Device".into())
+            .unwrap_or_else(|| tr!("Unnamed Device").into())
     }
 
-    fn draw_question(&self, number: u64) {
+    pub(super) fn draw_question(&self, number: u64) {
         let Some(question) = self.questions.get(&number) else {
             return;
         };
@@ -368,25 +378,30 @@ impl Service {
                 let who = self.who_is(&there.peer)?;
                 let shown = self.shown_peer(&who, Some(*feature));
                 let (name, mut note) = match shown.own {
-                    true => (shown.name, "This is one of your devices.".to_owned()),
+                    true => (shown.name, tr!("This is one of your devices.").to_owned()),
                     false => (
                         shown.person_name,
-                        format!("From the device “{}”.", shown.name),
+                        tr!("From the device “{device}”.", device = shown.name),
                     ),
                 };
                 if header.class == Class::Bulk && self.is_metered() {
-                    note.push_str(" This network may charge for data.");
+                    note.push(' ');
+                    note.push_str(tr!("This network may charge for data."));
                 }
                 let is_once = self.decision(&who, *feature) == Decision::Ask { once: false };
-                (Some(there.peer), name, wish(*feature), note, is_once)
+                let wish = wish(&cut_name(&name), *feature);
+                (Some(there.peer), name, wish, note, is_once)
             }
             About::Pair(invite) => {
                 let invite = self.invites.get(invite)?;
-                let wish = "see your screen";
+                let wish = tr!(
+                    "Allow “{name}” to see your screen?",
+                    name = cut_name(&invite.name)
+                );
                 code = super::pair::spaced(&invite.digits);
                 let note = match code.is_empty() {
-                    true => "They have entered your code. Only allow this if you know them.",
-                    false => "Only allow this if both devices show the same number.",
+                    true => tr!("They have entered your code. Only allow this if you know them."),
+                    false => tr!("Only allow this if both devices show the same number."),
                 }
                 .to_owned();
                 let key = invite.peer(&self.streams);
@@ -424,24 +439,29 @@ impl Service {
             About::Stream(_) => return None,
             About::Passphrase(wanted) => {
                 let name = self.name_of(&self.wanted_device(*wanted)?);
-                let text = "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one.";
-                let alert = Alert::new(&format!("Use “{name}” from here?")).text(&note(text));
-                password(alert, "Passphrase")
-                    .button("yes", "Continue")
-                    .button("there", "Ask on the Other Device")
+                let text = tr!(
+                    "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+                );
+                let alert = Alert::new(&tr!("Use “{name}” from here?", name)).text(&note(text));
+                password(alert, tr!("Passphrase"))
+                    .button("yes", tr!("Continue"))
+                    .button("there", tr!("Ask on the Other Device"))
                     .cancel()
             }
             About::NewPassphrase { first: None, .. } => {
-                let text = "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account.";
-                let alert = Alert::new("Choose a Passphrase for Remote Access").text(&note(text));
-                password(alert, "Passphrase")
-                    .button("yes", "Continue")
+                let text = tr!(
+                    "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+                );
+                let alert =
+                    Alert::new(tr!("Choose a Passphrase for Remote Access")).text(&note(text));
+                password(alert, tr!("Passphrase"))
+                    .button("yes", tr!("Continue"))
                     .cancel()
             }
             About::NewPassphrase { .. } => {
-                let alert = Alert::new("Enter the Passphrase Again").text(&question.note);
-                password(alert, "Passphrase")
-                    .button("yes", "Set Passphrase")
+                let alert = Alert::new(tr!("Enter the Passphrase Again")).text(&question.note);
+                password(alert, tr!("Passphrase"))
+                    .button("yes", tr!("Set Passphrase"))
                     .cancel()
             }
             About::Pair(invite) => {
@@ -450,29 +470,44 @@ impl Service {
                 let (title, button) = match invite.is_for_person() {
                     true if invite.child_name().is_some_and(|n| !n.is_empty()) => {
                         let name = invite.child_name().unwrap_or_default();
-                        (format!("Set up “{}” for “{name}”?", invite.name), "Set Up")
+                        (
+                            tr!(
+                                "Set up “{device}” for “{name}”?",
+                                device = &*invite.name,
+                                name
+                            ),
+                            tr!("Set Up"),
+                        )
                     }
                     true if invite.child_name().is_some() => (
-                        format!("Set up this device for a child of “{}”?", invite.name),
-                        "Set Up",
+                        tr!(
+                            "Set up this device for a child of “{name}”?",
+                            name = &*invite.name
+                        ),
+                        tr!("Set Up"),
                     ),
-                    true => (format!("Connect with “{}”?", invite.name), "Connect"),
+                    true => (
+                        tr!("Connect with “{name}”?", name = &*invite.name),
+                        tr!("Connect"),
+                    ),
                     false => (
-                        format!("Add “{}” to your devices?", invite.name),
-                        "Add Device",
+                        tr!("Add “{device}” to your devices?", device = &*invite.name),
+                        tr!("Add Device"),
                     ),
                 };
                 let text = match (&*digits, invite.is_for_person()) {
                     ("", _) => "",
-                    (_, true) => "Both devices have to show the same number.",
+                    (_, true) => tr!("Both devices have to show the same number."),
                     (_, false) => {
-                        "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+                        tr!(
+                            "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+                        )
                     }
                 };
                 // With numbers, the yes is about them.
                 let (yes, no) = match digits.is_empty() {
-                    true => (button, "Don’t Allow"),
-                    false => ("Numbers Match", "Numbers Don’t Match"),
+                    true => (button, tr!("Don’t Allow")),
+                    false => (tr!("Numbers Match"), tr!("Numbers Don’t Match")),
                 };
                 Alert::new(&title)
                     .text(&note(text))
@@ -481,66 +516,86 @@ impl Service {
                     .button("cancel", no)
             }
             About::Manage => {
-                let whom = self.whom_to_manage()?;
-                let text = "Enter your passphrase for remote access. What you do is written to a log there.";
-                let alert = Alert::new(&format!("Manage {whom}?")).text(&note(text));
-                password(alert, "Passphrase")
-                    .button("yes", "Continue")
+                let title = self.what_to_manage()?;
+                let text = tr!(
+                    "Enter your passphrase for remote access. What you do is written to a log there."
+                );
+                let alert = Alert::new(&title).text(&note(text));
+                password(alert, tr!("Passphrase"))
+                    .button("yes", tr!("Continue"))
                     .cancel()
             }
             About::Help { key, .. } => {
                 let who = self.who_is(key)?;
                 let name = self.name_of_person(&who.person)?;
-                let text = "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first.";
-                Alert::new(&format!("Help “{name}”?"))
+                let text = tr!(
+                    "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+                );
+                Alert::new(&tr!("Help “{name}”?", name))
                     .text(&note(text))
-                    .button("yes", "Help")
-                    .button("cancel", "Not Now")
+                    .button("yes", tr!("Help"))
+                    .button("cancel", tr!("Not Now"))
             }
             About::Elevate(number) => {
                 let name = self.who_wants_access(*number)?;
-                let title = format!("Allow “{name}” to make administrator changes?");
-                let text = "They can then press everything that is usually only for people at this device, except who can get in to it.";
+                let title = tr!("Allow “{name}” to make administrator changes?", name);
+                let text = tr!(
+                    "They can then press everything that is usually only for people at this device, except who can get in to it."
+                );
                 let alert = match question.is_plain {
                     true => Alert::new(&title).text(&note(text)),
                     false => {
-                        let text =
-                            format!("{text} Enter the password of this computer to continue.");
-                        password(Alert::new(&title).text(&note(&text)), "Password")
+                        let text = tr!(
+                            "{text} Enter the password of this computer to continue.",
+                            text
+                        );
+                        password(Alert::new(&title).text(&note(&text)), tr!("Password"))
                     }
                 };
                 alert
-                    .button("once", "Only This Once")
-                    .button("yes", "For This Session")
-                    .button("cancel", "Don’t Allow")
+                    .button("once", tr!("Only This Once"))
+                    .button("yes", tr!("For This Session"))
+                    .button("cancel", tr!("Don’t Allow"))
             }
             About::InPerson(what) => {
                 let (title, text, button) = match what {
                     InPerson::Team { number } => (
-                        format!("Let “{}” manage this device?", self.offered_team(*number)?),
-                        "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device.",
-                        "Allow",
+                        tr!(
+                            "Let “{name}” manage this device?",
+                            name = self.offered_team(*number)?
+                        ),
+                        tr!(
+                            "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+                        ),
+                        tr!("Allow"),
                     ),
                     InPerson::Raised { adult } => (
-                        format!("Let “{}” manage this device?", self.name_of_person(adult)?),
-                        "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device.",
-                        "Allow",
+                        tr!(
+                            "Let “{name}” manage this device?",
+                            name = self.name_of_person(adult)?
+                        ),
+                        tr!(
+                            "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+                        ),
+                        tr!("Allow"),
                     ),
                     InPerson::Confirm { device, .. } => (
-                        format!("Is “{}” yours?", self.name_of(device)),
-                        "It can then use everything here that your own devices may use.",
-                        "Confirm",
+                        tr!("Is “{device}” yours?", device = self.name_of(device)),
+                        tr!("It can then use everything here that your own devices may use."),
+                        tr!("Confirm"),
                     ),
                     InPerson::Kit { .. } => (
-                        "Create a Recovery Kit?".into(),
-                        "Whoever has it can get in to your account.",
-                        "Create",
+                        tr!("Create a Recovery Kit?").into(),
+                        tr!("Whoever has it can get in to your account."),
+                        tr!("Create"),
                     ),
                     InPerson::Do { kind, props, .. } => self.about_request(kind, props)?,
                     InPerson::Rejoin { .. } => (
-                        "Rejoin Your Account?".into(),
-                        "This device and the one with which the account was recovered can use each other again.",
-                        "Rejoin",
+                        tr!("Rejoin Your Account?").into(),
+                        tr!(
+                            "This device and the one with which the account was recovered can use each other again."
+                        ),
+                        tr!("Rejoin"),
                     ),
                 };
                 if question.is_plain {
@@ -551,47 +606,61 @@ impl Service {
                             .cancel(),
                     );
                 }
-                let text = format!("{text} Enter the password of this computer to continue.");
+                let text = tr!(
+                    "{text} Enter the password of this computer to continue.",
+                    text
+                );
                 let alert = Alert::new(&title).text(&note(&text));
-                password(alert, "Password").button("yes", button).cancel()
+                password(alert, tr!("Password"))
+                    .button("yes", button)
+                    .cancel()
             }
             About::Rejoin => {
                 let name = self.recovered_with()?;
                 let account = self.log.as_ref().map(|l| l.state().name.clone());
-                let title = format!(
-                    "{}’s account was recovered on “{name}”",
-                    account.unwrap_or_default()
+                let title = tr!(
+                    "{name}’s account was recovered on “{device}”",
+                    name = account.unwrap_or_default(),
+                    device = name
                 );
-                let text = "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account.";
+                let text = tr!(
+                    "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+                );
                 Alert::new(&title)
                     .text(text)
-                    .button("yes", "Rejoin…")
-                    .button("cancel", "Not Now")
-                    .danger("no", "This Wasn’t Me")
+                    .button("yes", tr!("Rejoin…"))
+                    .button("cancel", tr!("Not Now"))
+                    .danger("no", tr!("This Wasn’t Me"))
             }
             About::Return(device) => {
                 let name = self.returning_name(device)?;
-                Alert::new(&format!("Let “{name}” rejoin your account?"))
-                    .text("It was in the account before you recovered it. Don’t allow this if you have lost that device.")
-                    .button("yes", "Allow")
-                    .button("cancel", "Don’t Allow")
+                Alert::new(&tr!("Let “{name}” rejoin your account?", name))
+                    .text(tr!("It was in the account before you recovered it. Don’t allow this if you have lost that device."))
+                    .button("yes", tr!("Allow"))
+                    .button("cancel", tr!("Don’t Allow"))
             }
             About::Reading(holder) => {
                 let (name, there, left) = self.reading_of(holder)?;
-                let when = match left.div_ceil(86_400) {
-                    0 => "now".to_owned(),
-                    days => {
-                        let days = usize::try_from(days).unwrap_or(usize::MAX);
-                        format!("in {}", byo_kit::formats::count(days, "day"))
-                    }
+                let text = match left.div_ceil(86_400) {
+                    0 => tr!(
+                        "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it.",
+                        name
+                    ),
+                    days => trn!(
+                        "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it.",
+                        "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it.",
+                        days,
+                        name
+                    ),
                 };
-                let text = format!(
-                    "Your account was recovered on “{name}”. It can read your backups {when}, but not change them. If this wasn’t you, don’t allow it."
-                );
-                Alert::new(&format!("“{name}” wants to read your backups on “{there}”"))
-                    .text(&text)
-                    .button("cancel", "OK")
-                    .danger("no", "Don’t Allow")
+                Alert::new(&tr!(
+                    "“{name}” wants to read your backups on “{there}”",
+                    name,
+                    there
+                ))
+                .text(&text)
+                .button("cancel", tr!("OK"))
+                .danger("no", tr!("Don’t Allow"))
             }
         })
     }
@@ -609,52 +678,66 @@ impl Service {
         Some(match kind {
             "allow-management" | "forbid-management" => self.about_managers(kind, props)?,
             "lost" if get(props, "do") == Some("lock") => (
-                format!("Lock “{}” as a lost device?", device()?),
-                "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it.",
-                "Lock",
+                tr!("Lock “{device}” as a lost device?", device = device()?),
+                tr!(
+                    "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+                ),
+                tr!("Lock"),
             ),
             "lost" if get(props, "do") == Some("found") => (
-                format!("Did you find “{}”?", device()?),
-                "It can use your other devices again.",
-                "Mark as Found",
+                tr!("Did you find “{device}”?", device = device()?),
+                tr!("It can use your other devices again."),
+                tr!("Mark as Found"),
             ),
             "delete-account" => (
-                "Delete your account?".into(),
-                "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone.",
-                "Delete Account",
+                tr!("Delete your account?").into(),
+                tr!(
+                    "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+                ),
+                tr!("Delete Account"),
             ),
             "remove" | "lost" => (
-                format!("Remove “{}” from your account?", device()?),
-                "It gets nothing from your other devices anymore, and what is synced there is deleted.",
-                "Remove",
+                tr!("Remove “{device}” from your account?", device = device()?),
+                tr!(
+                    "It gets nothing from your other devices anymore, and what is synced there is deleted."
+                ),
+                tr!("Remove"),
             ),
             "trust" => {
                 let name = self.people.notes.person(&self.person(props)?)?.name;
                 (
-                    format!("Let “{name}” help you get back in?"),
-                    "Together with your server or another person you trust, they could get in to your account.",
-                    "Allow",
+                    tr!("Let “{name}” help you get back in?", name),
+                    tr!(
+                        "Together with your server or another person you trust, they could get in to your account."
+                    ),
+                    tr!("Allow"),
                 )
             }
             "set-password" => (
-                "Set a password for getting back in?".into(),
-                "Whoever knows it and can read your email can get in to your account if none of your devices refuses.",
-                "Set Password",
+                tr!("Set a password for getting back in?").into(),
+                tr!(
+                    "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+                ),
+                tr!("Set Password"),
             ),
             "backup-recovery" => (
-                "Allow reading backups after account recovery?".into(),
-                "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses.",
-                "Allow",
+                tr!("Allow reading backups after account recovery?").into(),
+                tr!(
+                    "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+                ),
+                tr!("Allow"),
             ),
             "recovery-wait" => (
-                "Change how long recovering your account takes?".into(),
-                "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told.",
-                "Change",
+                tr!("Change how long recovering your account takes?").into(),
+                tr!(
+                    "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+                ),
+                tr!("Change"),
             ),
             "set-passphrase" => (
-                "Choose a passphrase for remote access?".into(),
-                "With it, your other devices can control this one from afar.",
-                "Continue",
+                tr!("Choose a passphrase for remote access?").into(),
+                tr!("With it, your other devices can control this one from afar."),
+                tr!("Continue"),
             ),
             "role" | "remove-member" | "invite-member" | "join-group" | "limit" => {
                 self.about_group(kind, props)?
@@ -734,7 +817,7 @@ impl Service {
                 Some(_) => {
                     let first = None;
                     let next = self.ask(About::NewPassphrase { seq, first });
-                    self.note(next, "The passphrases weren’t the same.");
+                    self.note(next, tr!("The passphrases weren’t the same."));
                 }
             },
             About::Pair(invite) => match is_yes {
@@ -813,7 +896,7 @@ impl Service {
                 }
                 return;
             }
-            Ok(false) => "The password is incorrect.".to_owned(),
+            Ok(false) => tr!("The password is incorrect.").to_owned(),
             Err(why) => {
                 tracing::warn!("nobody can check the password of this computer: {why}");
                 question.is_plain = true;
@@ -939,8 +1022,8 @@ impl Service {
 
     pub(super) fn ring_here(&mut self, from: &str) {
         let mut props = notification(
-            "Someone is looking for this device",
-            &format!("From “{from}”"),
+            tr!("Someone is looking for this device"),
+            &tr!("From “{from}”", from),
         );
         props.push(val("urgency", "critical"));
         props.push(val("timeout", "0"));
@@ -948,7 +1031,10 @@ impl Service {
             .page(|page| page.put("notification", "ring", &props));
         let text = [val(
             "text",
-            format!("This is the device that you are looking for. {from} is calling."),
+            tr!(
+                "This is the device that you are looking for. {from} is calling.",
+                from
+            ),
         )];
         // Loud enough to be found, also by those who don't know the sound of a notification
         self.out
@@ -957,10 +1043,10 @@ impl Service {
 
     pub(super) fn show_lost(&self, from: &str, message: &str) {
         let body = match message {
-            "" => format!("From “{from}”"),
+            "" => tr!("From “{from}”", from),
             message => message.to_owned(),
         };
-        let mut props = notification("This device was reported as lost", &body);
+        let mut props = notification(tr!("This device was reported as lost"), &body);
         props.push(val("urgency", "critical"));
         props.push(val("timeout", "0"));
         self.out
@@ -1003,7 +1089,7 @@ pub(super) fn settings_of(kind: &str, id: &impl ToString) -> String {
 
 fn notification(summary: &str, body: &str) -> Vec<Prop> {
     vec![
-        val("app", "Devices"),
+        val("app", tr!("Devices")),
         val("app-id", APP),
         val("icon", "fd:computer-laptop"),
         val("summary", summary),

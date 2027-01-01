@@ -6,6 +6,7 @@ use std::ops::Range;
 
 use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
+use byo_kit::{tr, trn};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 use serde::Deserialize;
@@ -167,7 +168,7 @@ impl Conversation {
     pub fn preview(&self) -> String {
         match (&*self.last_by, self.is_group) {
             _ if self.is_empty => String::new(),
-            ("", _) => format!("You: {}", self.last),
+            ("", _) => tr!("You: {text}", text = self.last),
             (by, true) => format!("{by}: {}", self.last),
             _ => self.last.clone(),
         }
@@ -189,37 +190,44 @@ pub fn sort(all: &mut [Conversation]) {
 /// `Ana`, `Ana and Ben`, `Ana, Ben and 3 others`
 pub fn names(all: &[String]) -> String {
     match all {
-        [] => String::new(),
-        [one] => one.clone(),
-        [one, two] => format!("{one} and {two}"),
-        [one, two, three] => format!("{one}, {two} and {three}"),
-        [one, two, rest @ ..] => format!("{one}, {two} and {} others", rest.len()),
+        [first, second, rest @ ..] if rest.len() > 1 => trn!(
+            "{first}, {second} and {count} other",
+            "{first}, {second} and {count} others",
+            rest.len(),
+            first,
+            second
+        ),
+        _ => formats::list(all),
     }
 }
 
 pub fn writing(all: &[String]) -> String {
     match all {
         [] => String::new(),
-        [_] => format!("{} is writing…", names(all)),
-        _ => format!("{} are writing…", names(all)),
+        [_] => tr!("{person} is writing…", person = names(all)),
+        _ => tr!("{people} are writing…", people = names(all)),
     }
 }
 
 /// What is said below the last message of someone here
 pub fn status(message: &Message, is_group: bool) -> String {
     match &*message.state {
-        "waiting" if message.waits_for.is_empty() => "Waiting for the other devices".into(),
-        "waiting" => format!("Waiting for {}", names(&message.waits_for)),
-        "sent" => "Sent".into(),
+        "waiting" if message.waits_for.is_empty() => tr!("Waiting for the other devices").into(),
+        "waiting" => tr!("Waiting for {people}", people = names(&message.waits_for)),
+        "sent" => tr!("Sent").into(),
         "failed" => match (is_group, message.waits_for.is_empty()) {
-            (true, false) => format!("Not delivered to {}", names(&message.waits_for)),
-            _ => "Not delivered".into(),
+            (true, false) => tr!(
+                "Not delivered to {people}",
+                people = names(&message.waits_for)
+            ),
+            _ => tr!("Not delivered").into(),
         },
-        "read" => "Read".into(),
+        // Translators: The other person has read this message.
+        "read" => tr!("Read").into(),
         "delivered" if is_group && !message.read_by.is_empty() => {
-            format!("Read by {}", names(&message.read_by))
+            tr!("Read by {people}", people = names(&message.read_by))
         }
-        "delivered" => "Delivered".into(),
+        "delivered" => tr!("Delivered").into(),
         _ => String::new(),
     }
 }
@@ -248,9 +256,7 @@ impl Clock {
 
     pub fn time(&self, time: i64) -> String {
         let time = self.at(time);
-        time.map_or(String::new(), |t| {
-            t.strftime(&formats::shown("%H:%M")).to_string()
-        })
+        time.map_or(String::new(), |t| formats::time(&t, "%H:%M"))
     }
 
     /// `Today`, `Yesterday`, `24 Dec`, or with the year if it is another one
@@ -260,25 +266,26 @@ impl Clock {
         };
         let (date, today) = (time.date(), now.date());
         if date == today {
-            return "Today".into();
+            return tr!("Today").into();
         }
         if date.tomorrow().is_ok_and(|d| d == today) {
-            return "Yesterday".into();
+            return tr!("Yesterday").into();
         }
         let usual = if date.year() == today.year() {
             "%-d %b"
         } else {
             "%-d %b %Y"
         };
-        date.strftime(&formats::shown(usual)).to_string()
+        formats::time(date, usual)
     }
 
     /// For lists: the time today, and otherwise the day
     pub fn short(&self, time: i64) -> String {
-        match (time > 0, self.day(time)) {
-            (false, _) => String::new(),
-            (_, day) if day == "Today" => self.time(time),
-            (_, day) => day,
+        let day = |time: i64| self.at(time).map(|t| t.date());
+        match day(time) == day(self.now) {
+            _ if time <= 0 => String::new(),
+            true => self.time(time),
+            false => self.day(time),
         }
     }
 }

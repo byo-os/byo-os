@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr ""
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr ""
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr ""
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr ""
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr ""
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr ""
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr ""
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr ""
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr ""
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr ""
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr ""
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr ""
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr ""

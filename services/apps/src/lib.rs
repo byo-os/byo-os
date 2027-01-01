@@ -24,7 +24,7 @@ use byo_kit::watch::Watch;
 
 use defaults::Defaults;
 use desktop::App;
-use running::{Handover, Leaving, Started, Told, Wish};
+use running::{Handover, Leaving, Started, Told, Wish, text};
 
 /// Installing something changes many files.
 const QUIET: Duration = Duration::from_millis(500);
@@ -189,7 +189,7 @@ impl Apps {
             waiting: HashMap::new(),
             starts: HashMap::new(),
             next: 0,
-            languages: desktop::languages(),
+            languages: desktop::languages(""),
             tree: ObjectTree::new(),
             started: Vec::new(),
             notices: HashMap::new(),
@@ -275,6 +275,7 @@ impl Apps {
     }
 
     fn commands(&mut self, commands: Vec<Command>, now: Instant) {
+        let is_new = byo_kit::formats::is_new(&commands);
         let mut objects = Vec::new();
         for command in commands {
             match &command {
@@ -292,7 +293,18 @@ impl Apps {
             }
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
+        if is_new {
+            self.translate();
+        }
         self.refresh(now);
+    }
+
+    /// Read the names of apps in the language that someone has chosen.
+    fn translate(&mut self) {
+        let region = self.tree.objects_of_type(byo_kit::formats::OBSERVED);
+        let chosen = region.into_iter().map(|o| text(o, "language")).next();
+        self.languages = desktop::languages(chosen.unwrap_or_default());
+        self.read();
     }
 
     fn command(&mut self, command: Command, now: Instant) {
@@ -673,6 +685,7 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
     let (sender, inputs) = mpsc::channel();
     let _watcher = watch(sender.clone());
     let mut apps = Apps::new(SharedOut::new(io.output));
+    byo_kit::formats::observe(&apps.out);
     apps.out.batch(|em| {
         em.observe_many(&[
             "window-info",

@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_link::account::{Certificate, Log, Sync};
 use byo_link::channel::Peer;
 use byo_link::grants::Feature;
@@ -247,9 +248,9 @@ impl Service {
         self.server_changed();
         self.dirty.kept = true;
         if by_others {
-            let text = "Another one of your devices has done that. It can be added again.";
+            let text = tr!("Another one of your devices has done that. It can be added again.");
             let place = super::questions::settings("account");
-            self.notify_about(&place, "This device was signed out", text);
+            self.notify_about(&place, tr!("This device was signed out"), text);
         }
     }
 
@@ -422,9 +423,10 @@ impl Service {
                     service.log_changed();
                     if had_password {
                         service.ask_own(Request::ForgetPassword, |_, _| {});
-                        let text = "It belonged to the old recovery key. Choose a new password.";
+                        let text =
+                            tr!("It belonged to the old recovery key. Choose a new password.");
                         let place = super::questions::settings("recovery");
-                        let title = "Recovery with a password is off";
+                        let title = tr!("Recovery with a password is off");
                         service.notify_about(&place, title, text);
                     }
                     service.ways_changed();
@@ -972,8 +974,8 @@ impl Service {
             }
             Ok(Reply::Refused { why }) if why == api::refusals::DENIED => {
                 self.kept.back = None;
-                let text = "Someone with one of the devices of the account has refused it.";
-                self.notify("You can’t get back in to the account", text);
+                let text = tr!("Someone with one of the devices of the account has refused it.");
+                self.notify(tr!("You can’t get back in to the account"), text);
             }
             _ => {}
         }
@@ -1060,8 +1062,8 @@ impl Service {
                         service.keep_recovery(new);
                         service.kept.confirmed.first(&log, &service.keys.id());
                         service.set_new_log(log);
-                        let text = "Your other devices have to rejoin one by one. Someone has to agree to that on each of them.";
-                        service.notify("You’re back in your account", text);
+                        let text = tr!("Your other devices have to rejoin one by one. Someone has to agree to that on each of them.");
+                        service.notify(tr!("You’re back in your account"), text);
                         if let Some(seq) = seq {
                             service.respond("recover", seq, &[]);
                         }
@@ -1253,11 +1255,11 @@ impl Service {
                 .person(&account)
                 .map(|p| p.name)
                 .unwrap_or_default();
-            let title = format!("“{name}” needs help to get back in");
+            let title = tr!("“{name}” needs help to get back in", name);
             self.notify_about(
                 &super::questions::settings_of("person", &account),
                 &title,
-                "Call them. If it is really them, enter the digits that they tell you.",
+                tr!("Call them. If it is really them, enter the digits that they tell you."),
             );
         }
     }
@@ -1352,10 +1354,10 @@ impl Service {
             .person(&person)
             .map(|p| p.name)
             .unwrap_or_default();
-        let title = format!("“{name}” doesn’t need help");
+        let title = tr!("“{name}” doesn’t need help", name);
         self.notify(
             &title,
-            "Someone at one of their devices has refused it, so nothing was given to the new one.",
+            tr!("Someone at one of their devices has refused it, so nothing was given to the new one."),
         );
     }
 
@@ -1382,9 +1384,12 @@ impl Service {
     }
 
     fn warn(&mut self, device: &str) {
-        let title = format!("“{device}” is trying to get back in to your account");
+        let title = tr!(
+            "“{device}” is trying to get back in to your account",
+            device
+        );
         let place = super::questions::settings("recovery");
-        self.notify_about(&place, &title, "If that isn’t you, refuse it.");
+        self.notify_about(&place, &title, tr!("If that isn’t you, refuse it."));
     }
 
     pub(super) fn is_recovering(&self) -> bool {
@@ -1523,9 +1528,9 @@ impl Service {
             }
             Err(e) => {
                 tracing::warn!("this device can't rejoin: {e}");
-                let text = "Sign out on it, and add it again like a new one.";
+                let text = tr!("Sign out on it, and add it again like a new one.");
                 let place = super::questions::settings("account");
-                self.notify_about(&place, "This device can’t rejoin your account", text);
+                self.notify_about(&place, tr!("This device can’t rejoin your account"), text);
             }
         }
     }
@@ -1598,7 +1603,7 @@ impl Service {
         self.server.has = None;
         self.log_changed();
         self.allow_with_setup(&device, &allows);
-        self.notify("This device has rejoined your account", "");
+        self.notify(tr!("This device has rejoined your account"), "");
     }
 
     /// On the device with which someone has got back in: another one wants to be in the account again.
@@ -1672,8 +1677,10 @@ impl Service {
         self.dirty.kept = true;
         self.log_changed();
         self.renew_recovery();
-        let text = "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices.";
-        self.notify("The other device was refused", text);
+        let text = tr!(
+            "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+        );
+        self.notify(tr!("The other device was refused"), text);
     }
 
     pub(super) fn ask_about_rejoining(&mut self, allows: Vec<Feature>) {

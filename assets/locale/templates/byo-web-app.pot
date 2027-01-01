@@ -1,0 +1,196 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr ""
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr ""
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr ""
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr ""
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr ""
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr ""
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr ""
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr ""
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr ""
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr ""
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr ""
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr ""

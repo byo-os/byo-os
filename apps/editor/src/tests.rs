@@ -437,7 +437,7 @@ fn what_can_not_be_saved() {
     has(&out, "+toolbar");
     t.send(&format!("!input 0 text{n}-0 value=abc spans=\"0-1 bold\""));
     let out = t.send(&format!("!activate 0 do{n}-save-m"));
-    has(&out, "alignment, pictures");
+    has(&out, "alignment and pictures");
     assert_eq!(t.read("a.rtf"), rtf);
     t.send(&format!("!press 0 ask{n}-1 button=yes"));
     has(&t.read("a.rtf"), "{\\b a}bc");
@@ -583,7 +583,7 @@ fn large_files_can_be_read() {
     has_not(&out, "index=121");
     t.send(&format!("!keydown 0 body{n} key=f mod-ctrl seat=c:s"));
     let out = t.send(&format!("!input 0 find{n} value=line seat=c:s"));
-    has(&out, "1 of 20000");
+    has(&out, "1 of 20,000");
     let out = t.send(&format!("!press 0 do{n}-find-next seat=c:s"));
     has(&out, &format!(".select lines{n}-0 selected=1"));
     let w = t.window(n);

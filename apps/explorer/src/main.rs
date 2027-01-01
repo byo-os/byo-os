@@ -15,10 +15,12 @@ use byo::protocol::ResponseKind;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::folders::home;
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 use crate::tabs::{Closed, Tab, Window};
 
@@ -32,87 +34,88 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("window", "New Window", "Ctrl+N"),
-            ("new-tab", "New Tab", "Ctrl+T"),
-            ("folder", "New Folder", "Ctrl+Shift+N"),
+            ("window", tr_later!("New Window"), "Ctrl+N"),
+            ("new-tab", tr_later!("New Tab"), "Ctrl+T"),
+            ("folder", tr_later!("New Folder"), "Ctrl+Shift+N"),
             LINE,
-            ("tab", "Open in New Tab", "Ctrl+Enter"),
-            ("rename", "Rename", "F2"),
-            ("duplicate", "Duplicate", "Ctrl+D"),
-            ("compress", "Compress", ""),
-            ("*compress-tar", "Compress as tar.gz", ""),
+            ("tab", tr_later!("Open in New Tab"), "Ctrl+Enter"),
+            ("rename", tr_later!("Rename"), "F2"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+            ("compress", tr_later!("Compress"), ""),
+            ("*compress-tar", tr_later!("Compress as tar.gz"), ""),
             ("share", byo_kit::share::LABEL, ""),
-            ("trash", "Move to Trash", "Delete"),
-            ("*delete", "Delete Immediately", "Shift+Delete"),
+            ("trash", tr_later!("Move to Trash"), "Delete"),
+            ("*delete", tr_later!("Delete Immediately"), "Shift+Delete"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close-tab", "Close Tab", "Ctrl+W"),
-            ("close", "Close Window", "Ctrl+Shift+W"),
-            ("*close-all", "Close All Windows", "Ctrl+Alt+W"),
-            ("reopen", "Reopen Closed Tab", "Ctrl+Shift+T"),
+            ("close-tab", tr_later!("Close Tab"), "Ctrl+W"),
+            ("close", tr_later!("Close Window"), "Ctrl+Shift+W"),
+            ("*close-all", tr_later!("Close All Windows"), "Ctrl+Alt+W"),
+            ("reopen", tr_later!("Reopen Closed Tab"), "Ctrl+Shift+T"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
             // All others are what the view of the folder says, see `DESKTOP.md`.
-            ("copy-path", "Copy as Path", "Ctrl+Alt+C"),
-            ("move-here", "Move Item Here", "Ctrl+Alt+V"),
-            ("find", "Find…", "Ctrl+F"),
+            ("copy-path", tr_later!("Copy as Path"), "Ctrl+Alt+C"),
+            ("move-here", tr_later!("Move Item Here"), "Ctrl+Alt+V"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("icons", "Icons", "Ctrl+1"),
-            ("list", "List", "Ctrl+2"),
-            ("tree", "Tree", "Ctrl+3"),
-            ("columns", "Columns", "Ctrl+4"),
+            ("icons", tr_later!("Icons"), "Ctrl+1"),
+            ("list", tr_later!("List"), "Ctrl+2"),
+            ("tree", tr_later!("Tree"), "Ctrl+3"),
+            ("columns", tr_later!("Columns"), "Ctrl+4"),
             LINE,
-            ("larger", "Increase Icon Size", "Ctrl++"),
-            ("smaller", "Decrease Icon Size", "Ctrl+-"),
-            ("stacks", "Stacks", ""),
+            ("larger", tr_later!("Increase Icon Size"), "Ctrl++"),
+            ("smaller", tr_later!("Decrease Icon Size"), "Ctrl+-"),
+            ("stacks", tr_later!("Stacks"), ""),
             LINE,
-            ("info", "Show Info", "Ctrl+I"),
-            ("peek", "Quick Look", "Space"),
-            ("hidden", "Show Hidden Files", "Ctrl+H"),
+            ("info", tr_later!("Show Info"), "Ctrl+I"),
+            ("peek", tr_later!("Quick Look"), "Space"),
+            ("hidden", tr_later!("Show Hidden Files"), "Ctrl+H"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
     (
-        "Go",
+        trc_later!("menu", "Go"),
         &[
-            ("back", "Back", "Alt+Left"),
-            ("forward", "Forward", "Alt+Right"),
-            ("up", "Up", "Alt+Up"),
+            ("back", tr_later!("Back"), "Alt+Left"),
+            ("forward", tr_later!("Forward"), "Alt+Right"),
+            // Translators: to the folder that this one is in
+            ("up", tr_later!("Up"), "Alt+Up"),
             LINE,
-            ("home", "Home", ""),
-            ("documents", "Documents", ""),
-            ("desktop", "Desktop", ""),
-            ("downloads", "Downloads", ""),
-            ("computer", "Computer", ""),
+            ("home", tr_later!("Home"), ""),
+            ("documents", tr_later!("Documents"), ""),
+            ("desktop", tr_later!("Desktop"), ""),
+            ("downloads", tr_later!("Downloads"), ""),
+            ("computer", tr_later!("Computer"), ""),
             LINE,
-            ("goto", "Go to Folder…", "Ctrl+Shift+G"),
+            ("goto", tr_later!("Go to Folder…"), "Ctrl+Shift+G"),
         ],
     ),
 ];
 
 /// What files can have in common that are together. `byo-files` calls it that.
 const STACKS: [(&str, &str); 10] = [
-    ("none", "None"),
-    ("kind", "Kind"),
-    ("opened", "Date Last Opened"),
-    ("added", "Date Added"),
-    ("modified", "Date Modified"),
-    ("created", "Date Created"),
-    ("size", "Size"),
-    ("name", "Name"),
-    ("tags", "Tags"),
-    ("app", "Application"),
+    ("none", tr_later!("None")),
+    ("kind", tr_later!("Kind")),
+    ("opened", tr_later!("Date Last Opened")),
+    ("added", tr_later!("Date Added")),
+    ("modified", tr_later!("Date Modified")),
+    ("created", tr_later!("Date Created")),
+    ("size", tr_later!("Size")),
+    ("name", tr_later!("Name")),
+    ("tags", tr_later!("Tags")),
+    ("app", tr_later!("Application")),
 ];
 
 fn draw_menus(n: u64, page: &mut Page) {
@@ -123,7 +126,7 @@ fn draw_menus(n: u64, page: &mut Page) {
             page.put_with(
                 "menu-item",
                 &id,
-                &byo_kit::bar::title(byo_kit::here!(), title),
+                &byo_kit::bar::title(here!(), title),
                 |page| {
                     for (i, (name, label, keys)) in items.iter().enumerate() {
                         if *name == "-" {
@@ -131,7 +134,7 @@ fn draw_menus(n: u64, page: &mut Page) {
                             page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
                             continue;
                         }
-                        let mut props = vec![val("label", *label)];
+                        let mut props = vec![val("label", tr_now!(label))];
                         props.extend(name.starts_with('*').then(|| flag("alternate")));
                         let name = name.trim_start_matches('*');
                         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
@@ -144,7 +147,7 @@ fn draw_menus(n: u64, page: &mut Page) {
                         page.put_with("menu-item", &id, &props, |page| {
                             for (by, label) in STACKS {
                                 let id = format!("do{n}-stack-{by}");
-                                page.put("menu-item", &id, &[val("label", label)]);
+                                page.put("menu-item", &id, &[val("label", tr_now!(label))]);
                             }
                         });
                     }
@@ -242,11 +245,11 @@ fn typed_folder(here: &std::path::Path, text: &str) -> Result<PathBuf, String> {
             true => Ok(real),
             false => Ok(path),
         },
-        Ok(_) => Err("This is a file, not a folder.".to_owned()),
+        Ok(_) => Err(tr!("This is a file, not a folder.").to_owned()),
         Err(e) if e.kind() == io::ErrorKind::PermissionDenied => {
-            Err("You don’t have permission to open it.".to_owned())
+            Err(tr!("You don’t have permission to open it.").to_owned())
         }
-        Err(_) => Err("There is no folder with this path.".to_owned()),
+        Err(_) => Err(tr!("There is no folder with this path.").to_owned()),
     }
 }
 
@@ -288,9 +291,9 @@ fn is_place(path: &std::path::Path) -> bool {
 
 fn title_of(path: &std::path::Path) -> String {
     match path.file_name() {
-        _ if path == home() => "Home".to_owned(),
+        _ if path == home() => tr!("Home").to_owned(),
         Some(name) => name.to_string_lossy().into_owned(),
-        None => "Computer".to_owned(),
+        None => tr!("Computer").to_owned(),
     }
 }
 
@@ -305,8 +308,15 @@ impl Explorer {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Files", &settings::CARDS);
+        let settings = Settings::new(
+            here!(),
+            settings::DOMAIN,
+            APP,
+            tr_later!("Files"),
+            &settings::CARDS,
+        );
         settings.start(&out);
+        formats::observe(&out);
         Self {
             out,
             settings,
@@ -326,6 +336,22 @@ impl Explorer {
 
     fn page(&self, f: impl FnOnce(&mut Page)) {
         self.out.page(f);
+    }
+
+    /// Everything that is there is said in another language from now on.
+    fn translate(&mut self) {
+        self.page(|page| {
+            for window in &self.windows {
+                draw_menus(window.number, page);
+            }
+        });
+        let tabs = self.windows.iter().flat_map(|w| &w.tabs);
+        let ours = tabs.filter(|t| t.path == home() || t.path.file_name().is_none());
+        let ours: Vec<_> = ours.map(|t| (t.number, t.path.clone())).collect();
+        for (tab, path) in ours {
+            let title = title_of(&path);
+            self.moved(tab, path, title);
+        }
     }
 
     /// A folder, or where a file is. Archives open there, in the way that people have chosen.
@@ -376,7 +402,7 @@ impl Explorer {
             draw_menus(n, page);
             let props = [
                 val("window", format!("w{n}")),
-                val("title", "Go to Folder"),
+                val("title", tr!("Go to Folder")),
                 flag("asks"),
             ];
             page.put("commands", &format!("go{n}"), &props);
@@ -420,8 +446,8 @@ impl Explorer {
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if let Some(error) = get(&props, "error") {
                     let text = match error {
-                        "no-app" => "No app can open this file",
-                        _ => "The file can’t be opened",
+                        "no-app" => tr!("No app can open this file"),
+                        _ => tr!("The file can’t be opened"),
                     };
                     self.notify(text);
                 }
@@ -450,7 +476,7 @@ impl Explorer {
 
     fn notify(&self, text: &str) {
         let props = [
-            val("app", "Files"),
+            val("app", tr!("Files")),
             val("summary", text),
             val("timeout", "5000"),
         ];
@@ -468,7 +494,7 @@ impl Explorer {
             page.remove("commands", &format!("go{number}"));
             let props = [
                 val("window", format!("w{number}")),
-                val("title", "Go to Folder"),
+                val("title", tr!("Go to Folder")),
                 flag("asks"),
             ];
             page.put_with("commands", &format!("go{number}"), &props, |page| {
@@ -497,10 +523,18 @@ impl Explorer {
         if self.window(number).is_none() {
             return;
         }
-        let mut ask = Alert::new("Go to Folder")
+        let mut ask = Alert::new(tr!("Go to Folder"))
             .text(wrong)
-            .field(text, "/usr/share or ~/Documents")
-            .button("go", "Go")
+            // Translators: two examples of what can be typed
+            .field(
+                text,
+                &tr!(
+                    "{path} or {other}",
+                    path = "/usr/share",
+                    other = "~/Documents"
+                ),
+            )
+            .button("go", tr!("Go"))
             .cancel()
             .parent(&format!("w{number}"))
             .with("app-id", APP);
@@ -721,7 +755,9 @@ impl Explorer {
                         self.requests += 1;
                         self.out.batch(|em| em.request("open", seq, &opener, &what));
                     }
-                    None => self.notify("The file can’t be opened because byo-apps isn’t running"),
+                    None => self.notify(tr!(
+                        "The file can’t be opened because byo-apps isn’t running"
+                    )),
                 }
             }
             ("note", "close") => {
@@ -775,6 +811,9 @@ fn main() {
         explorer.settings.show("", &explorer.out);
     }
     byo_kit::input::read(|commands| {
+        if formats::is_new(&commands) {
+            explorer.translate();
+        }
         for command in commands {
             if !explorer.update(command) {
                 std::process::exit(0);

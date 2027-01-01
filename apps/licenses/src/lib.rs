@@ -39,9 +39,10 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
+use byo_kit::{tr, tr_later, tr_now};
 
 const APP: &str = "org.byo.Licenses";
-const NAME: &str = "Licenses";
+const NAME: &str = tr_later!("Licenses");
 const FILES: &str = "org.byo.Explorer";
 const PLAIN: &str = "text/plain;charset=utf-8";
 
@@ -211,19 +212,29 @@ fn make(root: &Path) -> Result<(), String> {
         .arg(root)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("Couldn’t start {}: {e}", program.display()))?;
+        .map_err(|e| {
+            tr!(
+                "Couldn’t start {program}: {error}",
+                program = program.display(),
+                error = e
+            )
+        })?;
     match output.status.success() {
         true => Ok(()),
         false => {
             let error = String::from_utf8_lossy(&output.stderr);
             let last = error.lines().rfind(|l| !l.trim().is_empty());
-            Err(last.unwrap_or("No reason was given.").trim().to_owned())
+            Err(last
+                .unwrap_or(tr!("No reason was given."))
+                .trim()
+                .to_owned())
         }
     }
 }
 
 impl App {
     fn new(out: SharedOut, sender: Sender<Message>) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["opener", "application", "clipboard"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -543,7 +554,7 @@ impl App {
 
     fn note(&self, title: &str, body: &str) {
         let note = [
-            val("app", NAME),
+            val("app", tr_now!(NAME)),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -564,7 +575,7 @@ impl App {
         let link = link.filter(|l| l.starts_with("https://") || l.starts_with("http://"));
         match (link, self.opener.clone()) {
             (Some(link), Some(opener)) => self.request("open", &opener, &[val("url", link)]),
-            (Some(link), None) => self.note("No app can open this website", &link),
+            (Some(link), None) => self.note(tr!("No app can open this website"), &link),
             _ => {}
         }
     }
@@ -592,7 +603,10 @@ impl App {
                 let folder = [val("paths", folder.to_string_lossy())];
                 self.request("open", &opener, &folder);
             }
-            _ => self.note("Couldn’t show the file", "No app can open folders."),
+            _ => self.note(
+                tr!("Couldn’t show the file"),
+                tr!("No app can open folders."),
+            ),
         }
     }
 
@@ -655,7 +669,7 @@ impl App {
         };
         self.own = Own::Making;
         let task = [
-            val("title", "Creating the license list"),
+            val("title", tr!("Creating the license list")),
             val("app-id", APP),
             val("icon", "sf:checkmark.seal fd:text-x-copying"),
         ];
@@ -989,10 +1003,13 @@ impl App {
 
     /// Returns whether to go on.
     fn command(&mut self, command: Command) -> bool {
+        if byo_kit::formats::is_new(std::slice::from_ref(&command)) {
+            self.draw();
+        }
         match command {
             Command::Response { props, .. } => {
                 if let Some(error) = get(&props, "error") {
-                    self.note("Couldn’t open the item", error);
+                    self.note(tr!("Couldn’t open the item"), error);
                 }
             }
             Command::Request {

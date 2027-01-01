@@ -7,6 +7,7 @@ use byo_kit::consent::{self, Question};
 use byo_kit::dialog::Actions;
 use byo_kit::out::val;
 use byo_kit::page::{self, Page};
+use byo_kit::{tr, tr_later, tr_now};
 
 use super::APP;
 use crate::item::Kind;
@@ -30,42 +31,44 @@ pub enum Sheet {
     Key { has_one: bool, note: &'static str },
 }
 
-const KEY_TITLE: &str = "Enter your Alpha Vantage key";
-const KEY_TEXT: &str = "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day.";
-const KEY_NOTE: &str = "The key is stored in a file on this computer that only you can read.";
+const KEY_TITLE: &str = tr_later!("Enter your Alpha Vantage key");
+const KEY_TEXT: &str = tr_later!(
+    "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+);
+const KEY_NOTE: &str =
+    tr_later!("The key is stored in a file on this computer that only you can read.");
 
 fn text_about(kind: Kind) -> String {
-    let source = sources::of(kind);
-    let (hears, host) = (source.hears(), source.host());
-    let who = match kind {
-        Kind::Shares => "a server of Alpha Vantage",
-        Kind::Currencies => "a server of the European Central Bank",
-        Kind::Crypto => "a server of CoinGecko",
-    };
-    format!("{hears} sent to {host}, {who}. Nothing is sent until you agree.")
+    sources::of(kind).hears()
 }
 
 /// The question whether the source of a kind may be asked
 fn question(kind: Kind, text: &str, shows_more: bool) -> Question<'_> {
     let (title, more, yes) = match kind {
         Kind::Shares => (
-            "Get share prices online?",
-            "If you agree, prices are requested from this server while Stocks is open, at most once a day for \
+            tr!("Get share prices online?"),
+            tr!(
+                "If you agree, prices are requested from this server while Stocks is open, at most once a day for \
              each symbol. Requests include the name of this app. How many shares you own is never asked or \
-             sent.",
-            "Get Prices",
+             sent."
+            ),
+            tr!("Get Prices"),
         ),
         Kind::Currencies => (
-            "Get exchange rates online?",
-            "If you agree, a file with the rates of all currencies is downloaded from this server while \
-             Stocks is open, usually once a day. Requests include the name of this app.",
-            "Get Rates",
+            tr!("Get exchange rates online?"),
+            tr!(
+                "If you agree, a file with the rates of all currencies is downloaded from this server while \
+             Stocks is open, usually once a day. Requests include the name of this app."
+            ),
+            tr!("Get Rates"),
         ),
         Kind::Crypto => (
-            "Get crypto prices online?",
-            "If you agree, prices are requested from this server when you open or use Stocks, at most every \
-             few minutes. Requests include the name of this app and the currency you chose.",
-            "Get Prices",
+            tr!("Get crypto prices online?"),
+            tr!(
+                "If you agree, prices are requested from this server when you open or use Stocks, at most every \
+             few minutes. Requests include the name of this app and the currency you chose."
+            ),
+            tr!("Get Prices"),
         ),
     };
     Question {
@@ -113,13 +116,13 @@ fn draw_key(page: &mut Page, has_one: bool, note: &str) {
     let sheet = page::Sheet {
         id: SHEET,
         is_fixed: true,
-        ..page::Sheet::new(APP, KEY_TITLE, 440)
+        ..page::Sheet::new(APP, tr_now!(KEY_TITLE), 440)
     };
     let content = |page: &mut Page| {
-        page.text("ask-text", KEY_TEXT, "text-sm text-fg w-full");
+        page.text("ask-text", tr_now!(KEY_TEXT), "text-sm text-fg w-full");
         let field = [
-            val("placeholder", "Key"),
-            val("aria-label", "Alpha Vantage key"),
+            val("placeholder", tr!("Key")),
+            val("aria-label", tr!("Alpha Vantage key")),
             val("purpose", "password"),
             val("events", "input,change"),
             val("class", "w-full"),
@@ -128,14 +131,18 @@ fn draw_key(page: &mut Page, has_one: bool, note: &str) {
         if !note.is_empty() {
             page.text("ask-note", note, "text-xs text-danger w-full");
         }
-        page.text("ask-where", KEY_NOTE, "text-xs text-fg-muted w-full");
+        page.text(
+            "ask-where",
+            tr_now!(KEY_NOTE),
+            "text-xs text-fg-muted w-full",
+        );
     };
     let actions = Actions::new()
-        .when(has_one, |all| all.extra(REMOVE, "Remove Key"))
-        .extra(GET, "Get Free Key")
+        .when(has_one, |all| all.extra(REMOVE, tr!("Remove Key")))
+        .extra(GET, tr!("Get Free Key"))
         .variant("ghost")
-        .cancel(NO, "Cancel")
-        .confirm(YES, "Save");
+        .cancel(NO, tr!("Cancel"))
+        .confirm(YES, tr!("Save"));
     sheet.draw(page, content, actions);
 }
 

@@ -55,7 +55,7 @@ fn private_folder(folder: &Path, user: u32) -> io::Result<()> {
     let found = fs::symlink_metadata(folder)?;
     if !found.is_dir() || found.uid() != user || found.mode() & 0o077 != 0 {
         let path = folder.display();
-        let why = format!("“{path}” can be opened by other people");
+        let why = byo_kit::tr!("“{path}” can be opened by other people", path);
         return Err(io::Error::other(why));
     }
     Ok(())
@@ -69,6 +69,8 @@ pub fn private_subfolder(folder: &Path) -> io::Result<()> {
 
 #[cfg(target_os = "macos")]
 mod platform {
+    use byo_kit::tr;
+
     use super::Speed;
 
     /// What plays sound, the best one first
@@ -102,7 +104,7 @@ mod platform {
     pub fn accelerator() -> Speed {
         match read::<i32>(c"kern.hv_support") {
             Some(1) => Speed::Fast("hvf"),
-            _ => Speed::Slow("This Mac doesn’t support hardware virtualization."),
+            _ => Speed::Slow(tr!("This Mac doesn’t support hardware virtualization.")),
         }
     }
 }
@@ -112,6 +114,8 @@ mod platform {
     use std::fs::File;
     use std::io;
     use std::path::{Path, PathBuf};
+
+    use byo_kit::tr;
 
     use super::Speed;
 
@@ -140,12 +144,12 @@ mod platform {
     pub fn accelerator() -> Speed {
         match File::options().read(true).write(true).open("/dev/kvm") {
             Ok(_) => Speed::Fast("kvm"),
-            Err(e) if e.kind() == io::ErrorKind::PermissionDenied => Speed::Slow(
-                "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again.",
-            ),
-            Err(_) => Speed::Slow(
-                "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer.",
-            ),
+            Err(e) if e.kind() == io::ErrorKind::PermissionDenied => Speed::Slow(tr!(
+                "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+            )),
+            Err(_) => Speed::Slow(tr!(
+                "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+            )),
         }
     }
 }

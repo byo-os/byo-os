@@ -19,6 +19,7 @@ mod unix {
     use std::time::{Duration, SystemTime};
 
     use super::Right;
+    use byo_kit::tr_later;
 
     /// The longest attribute that is read
     const LONGEST: usize = 4096;
@@ -57,8 +58,8 @@ mod unix {
     pub fn rights(info: &Metadata) -> Vec<Right> {
         let mode = info.permissions().mode();
         vec![
-            ("locked", "Locked", mode & 0o200 == 0),
-            ("runs", "Executable", mode & 0o100 != 0),
+            ("locked", tr_later!("Locked"), mode & 0o200 == 0),
+            ("runs", tr_later!("Executable"), mode & 0o100 != 0),
         ]
     }
 
@@ -206,7 +207,11 @@ mod windows {
 
     /// Whether something can be started only depends on its name.
     pub fn rights(info: &Metadata) -> Vec<Right> {
-        vec![("locked", "Locked", info.permissions().readonly())]
+        vec![(
+            "locked",
+            byo_kit::tr_later!("Locked"),
+            info.permissions().readonly(),
+        )]
     }
 
     /// Only trying it out shows that.
@@ -237,9 +242,9 @@ mod windows {
             false => symlink_file(target, to),
         };
         made.map_err(|e| match e.raw_os_error() {
-            Some(ERROR_PRIVILEGE_NOT_HELD) => {
-                io::Error::other("Windows only allows links to be created in Developer Mode")
-            }
+            Some(ERROR_PRIVILEGE_NOT_HELD) => io::Error::other(byo_kit::tr!(
+                "Windows only allows links to be created in Developer Mode"
+            )),
             _ => e,
         })
     }

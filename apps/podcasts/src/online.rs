@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use byo_feeds::transcript::{self, Line};
 use byo_feeds::{Answer, Ask, Chapter, Found, Known, Problem, chapters, fetch, markup};
+use byo_kit::tr;
 use byo_kit::uri::encode_part;
 use byo_kit::web::{Curl, Fetch, Reply, Request, Trouble};
 use serde::Deserialize;
@@ -169,12 +170,17 @@ fn request(url: String) -> Request {
 fn check(reply: Result<Reply, Trouble>, name: &str) -> Result<Reply, String> {
     match reply {
         Ok(reply) if reply.status == 200 => Ok(reply),
-        Ok(reply) if reply.status == 429 => Err(format!(
-            "{name} received too many requests. Try again later."
+        Ok(reply) if reply.status == 429 => Err(tr!(
+            "{name} received too many requests. Try again later.",
+            name
         )),
-        Ok(reply) => Err(format!("{name} couldn’t search (error {}).", reply.status)),
-        Err(Trouble::Slow) => Err(format!("{name} took too long to answer.")),
-        Err(_) => Err(format!("{name} couldn’t be reached.")),
+        Ok(reply) => Err(tr!(
+            "{name} couldn’t search (error {number}).",
+            name,
+            number = reply.status
+        )),
+        Err(Trouble::Slow) => Err(tr!("{name} took too long to answer.", name)),
+        Err(_) => Err(tr!("{name} couldn’t be reached.", name)),
     }
 }
 
@@ -198,7 +204,7 @@ fn search(web: &dyn Fetch, text: &str) -> Result<Vec<Hit>, String> {
     let url = format!("https://{DIRECTORY}/search?term={}", encode_part(text));
     let reply = check(web.get(&request(url)), "Podcast Index")?;
     let all: Directory = serde_json::from_slice(&reply.body)
-        .map_err(|_| "The answer of Podcast Index couldn’t be read.".to_owned())?;
+        .map_err(|_| tr!("The answer of Podcast Index couldn’t be read.").to_owned())?;
     let hits = all.results.into_iter().filter_map(|entry| {
         Some(Hit {
             title: markup::line(&entry.collection_name.unwrap_or_default()),
@@ -252,7 +258,7 @@ fn find_books(web: &dyn Fetch, text: &str) -> Result<Vec<Hit>, String> {
         }
         let reply = check(reply, "LibriVox")?;
         let all: Catalog = serde_json::from_slice(&reply.body)
-            .map_err(|_| "The answer of LibriVox couldn’t be read.".to_owned())?;
+            .map_err(|_| tr!("The answer of LibriVox couldn’t be read.").to_owned())?;
         for hit in all.books.into_iter().filter_map(volume) {
             if found.iter().all(|h| h.url != hit.url) {
                 found.push(hit);

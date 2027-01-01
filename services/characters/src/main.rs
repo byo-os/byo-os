@@ -133,6 +133,7 @@ impl Characters {
     }
 
     fn start(&self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.claim_many(&["character-view"])?;
             let messages = ["navigate", "reveal", "focus"].map(|m| format!("character-view?{m}"));
@@ -184,6 +185,15 @@ impl Characters {
             self.used.note(text);
             self.save();
         }
+    }
+
+    /// Everything that is open in another language
+    fn translate(&mut self) {
+        let mut page = Page::new(());
+        let pickers = self.pickers.iter_mut().filter(|p| p.is_open);
+        let views = self.views.values_mut().chain(pickers.map(|p| &mut p.view));
+        views.for_each(|view| view.refresh(&self.used, &mut page));
+        page.send(&self.out);
     }
 
     /// What someone likes, or the color of the skin, is something else now.
@@ -971,6 +981,9 @@ fn main() {
         });
         match inputs.recv_timeout(wait) {
             Ok(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    characters.translate();
+                }
                 let now = Instant::now();
                 commands
                     .into_iter()

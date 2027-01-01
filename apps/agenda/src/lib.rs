@@ -22,6 +22,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::{context, device, routes, share};
 use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{ToSpan, Zoned};
@@ -152,15 +153,21 @@ fn write_time(time: DateTime, is_all_day: bool) -> String {
 
 impl Agenda {
     fn new(out: SharedOut, now: DateTime) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["calendars", "calendar"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
             // The calendar that was chosen last
             let last = [val("domain", "calendar"), val("key", "last-used")];
             em.upsert("setting", "last", &last)
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Calendar", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Calendar"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -412,7 +419,7 @@ impl Agenda {
 
     fn create(&mut self, start: DateTime, end: DateTime, is_all_day: bool) {
         let mut props = vec![
-            val("title", "New Event"),
+            val("title", tr!("New Event")),
             val("start", write_time(start, is_all_day)),
             val("end", write_time(end, is_all_day)),
         ];
@@ -526,14 +533,17 @@ impl Agenda {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]))
             }
             "calendar" | "calendar-new" => {
-                let label = [val("label", "New Calendar")];
+                let label = [val("label", tr!("New Calendar"))];
                 self.ask("create", &label, Asked::Calendar);
             }
             "import" => {
                 let props = [
                     val("mode", "open"),
                     val("parent", "w"),
-                    val("filters", "Calendars:*.ics;All:*"),
+                    val(
+                        "filters",
+                        format!("{}:*.ics;{}:*", tr!("Calendars"), tr!("All")),
+                    ),
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
@@ -604,7 +614,9 @@ impl Agenda {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
-        if byo_kit::formats::is_new(&commands) {
+        if byo_kit::formats::is_new(&commands) && self.is_open {
+            let title = [val("title", tr!("Calendar"))];
+            self.page(|page| page.patch("app-window", "w", &title));
             self.draw();
         }
         let is_ours = |c: &Command| match c {
@@ -662,15 +674,19 @@ impl Agenda {
                 let error = match error {
                     // Nobody has answered.
                     "unhandled" => {
-                        "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+                        tr!(
+                            "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+                        )
                     }
-                    "permission denied" => "You don’t have permission to change this calendar.",
+                    "permission denied" => {
+                        tr!("You don’t have permission to change this calendar.")
+                    }
                     error => error,
                 };
                 let note = [
-                    val("app", "Calendar"),
+                    val("app", tr!("Calendar")),
                     val("app-id", APP),
-                    val("summary", "The action couldn’t be completed"),
+                    val("summary", tr!("The action couldn’t be completed")),
                     val("body", error),
                     flag("transient"),
                 ];
@@ -1062,11 +1078,11 @@ impl Agenda {
                 let has_one = event.is_some();
                 self.choose(event);
                 let items = [
-                    ("new", "New Event", true),
+                    ("new", tr!("New Event"), true),
                     ("-", "", true),
                     ("share", share::LABEL, has_one),
                     ("-", "", true),
-                    ("delete", "Delete", has_one),
+                    ("delete", tr!("Delete"), has_one),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }

@@ -11,6 +11,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::devices::{Devices, device_in};
 use crate::folder::{About, Entry, Folders, Place, describe_kind, describe_time};
@@ -27,12 +28,12 @@ const SPRING: Duration = Duration::from_millis(900);
 
 /// How large icons can be
 pub const SIZES: [(u32, &str); 6] = [
-    (32, "Extra Small"),
-    (48, "Small"),
-    (64, "Medium"),
-    (96, "Large"),
-    (128, "Extra Large"),
-    (192, "Huge"),
+    (32, tr_later!("Extra Small")),
+    (48, tr_later!("Small")),
+    (64, tr_later!("Medium")),
+    (96, tr_later!("Large")),
+    (128, tr_later!("Extra Large")),
+    (192, tr_later!("Huge")),
 ];
 
 /// How large all is that is selected, folders with everything in them
@@ -168,7 +169,7 @@ impl View {
         // With little space, it is there instead of the files.
         let place = match self.settings.is_browser && self.is_narrow() {
             true => "absolute left-0 top-0 w-full h-full bg-surface",
-            false => "w-64 h-full border-l border-line-faint",
+            false => "w-64 h-full border-s border-line-faint",
         };
         let class = format!("{place} p-3 gap-3 flex-col shrink-0 overflow-clip pb-safe-offset-3");
         page.view(&id(""), &class, |page| {
@@ -177,7 +178,7 @@ impl View {
                 page.view(&id("-top"), class, |page| {
                     page.named(&id("-icon"), "fd:edit-copy", 64, "");
                 });
-                let text = format!("{} files", panel.paths.len());
+                let text = trn!("{count} file", "{count} files", panel.paths.len());
                 page.text(&id("-name"), &text, "text-sm font-semibold text-fg");
                 let size = size_and_count(panel.measured.as_ref(), &panel.paths);
                 return page.text(&id("-size"), &size, "text-xs text-fg-muted");
@@ -222,12 +223,18 @@ impl View {
         let leads_to = entry.path.read_link().ok().map(|p| short_path(&p));
         let size = size_and_count(panel.measured.as_ref(), std::slice::from_ref(&entry.path));
         let facts = [
-            ("kind", "Kind", describe_kind(entry.kind)),
-            ("size", "Size", size),
-            ("modified", "Modified", describe_time(entry.modified, &now)),
-            ("created", "Created", describe_time(created, &now)),
-            ("where", "Where", folder),
-            ("link", "Original", leads_to.unwrap_or_default()),
+            ("kind", tr!("Kind"), describe_kind(entry.kind)),
+            ("size", tr!("Size"), size),
+            (
+                "modified",
+                tr!("Modified"),
+                describe_time(entry.modified, &now),
+            ),
+            ("created", tr!("Created"), describe_time(created, &now)),
+            // Translators: the folder that a file is in
+            ("where", tr!("Where"), folder),
+            // Translators: the file that an alias leads to
+            ("link", tr!("Original"), leads_to.unwrap_or_default()),
         ];
         page.view(&id("facts"), "w-full flex-col gap-1", |page| {
             for (name, label, value) in facts.iter().filter(|(.., v)| !v.is_empty()) {
@@ -251,6 +258,7 @@ impl View {
         };
         page.view(&id("rights"), "w-full flex-col gap-2 pt-1", |page| {
             for (name, label, is_on) in system::rights(&info) {
+                let label = tr_now!(label);
                 let mut props = vec![val("label", label), val("checked", is_on.to_string())];
                 flag_if(&mut props, "disabled", !system::may_change_rights(&info));
                 page.put("checkbox", &id(name), &props);
@@ -267,7 +275,8 @@ impl View {
             std::fs::set_permissions(path, system::with_right(&info, name, is_on))
         });
         if let Err(e) = changed {
-            let text = format!("Can’t change this file: {}", crate::ops::describe(&e));
+            let error = crate::ops::describe(&e);
+            let text = tr!("Can’t change this file: {error}", error);
             self.say(Some(crate::view::Status::Error(text)), page);
         }
         self.redraw_panel(page);
@@ -370,7 +379,7 @@ impl View {
         let place = place.filter(|(_, p)| p.about != About::Heading);
         page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
             if let Some((index, place)) = place {
-                let mut open = vec![val("label", "Open")];
+                let mut open = vec![val("label", tr!("Open"))];
                 flag_if(&mut open, "disabled", !place.opens());
                 page.put("menu-item", &id(&format!("at{index}")), &open);
                 if matches!(place.about, About::Device { .. }) {
@@ -378,7 +387,7 @@ impl View {
                         if what.name == "settings" {
                             page.put("menu-item", &id("line"), &[val("type", "separator")]);
                         }
-                        let mut props = vec![val("label", what.label)];
+                        let mut props = vec![val("label", tr_now!(what.label))];
                         flag_if(&mut props, "disabled", !is_possible);
                         page.put(
                             "menu-item",
@@ -388,12 +397,12 @@ impl View {
                     }
                     return;
                 }
-                let mut props = vec![val("label", "Remove from Sidebar")];
+                let mut props = vec![val("label", tr!("Remove from Sidebar"))];
                 flag_if(&mut props, "disabled", !place.can_go);
                 page.put("menu-item", &id(&format!("unfavor{index}")), &props);
                 page.put("menu-item", &id("line"), &[val("type", "separator")]);
             }
-            let mut props = vec![val("label", "Restore Default Folders")];
+            let mut props = vec![val("label", tr!("Restore Default Folders"))];
             flag_if(&mut props, "disabled", !can_restore);
             page.put("menu-item", &id("restore-places"), &props);
         });
@@ -421,7 +430,7 @@ impl View {
             false => devices.at_side(),
         };
         // They are places like the other ones that aren't on this computer. Without any, nothing is different from before.
-        let heading = (!devices.is_empty()).then(|| Place::heading("Locations"));
+        let heading = (!devices.is_empty()).then(|| Place::heading(tr!("Locations")));
         heading.into_iter().chain(mounts).chain(devices).collect()
     }
 
@@ -473,7 +482,7 @@ impl View {
     pub(crate) fn note_items(&self, name: &str, page: &mut Page) {
         let id = |name: String| format!("{}-do-{name}", self.prefix);
         let item = |page: &mut Page, id: String, label: &str, kind: &str, is_on: bool| {
-            let mut props = vec![val("label", label), val("type", kind)];
+            let mut props = vec![val("label", tr_now!(label)), val("type", kind)];
             props.extend(is_on.then(|| flag("checked")));
             page.put("menu-item", &id, &props);
         };
@@ -520,11 +529,17 @@ fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {
     let Some(measured) = measured else {
         return "…".to_owned();
     };
-    let more = if measured.is_done { "" } else { "…" };
     let size = formats::bytes(measured.size);
+    let files = measured.files;
     match paths {
-        [path] if !path.is_dir() && measured.files <= 1 => size,
-        _ if measured.files == 1 => format!("{size}, 1 file{more}"),
-        _ => format!("{size}, {} files{more}", measured.files),
+        [path] if !path.is_dir() && files <= 1 => size,
+        _ if measured.is_done => trn!("{size}, {count} file", "{size}, {count} files", files, size),
+        // Translators: more files are still being counted
+        _ => trn!(
+            "{size}, {count} file…",
+            "{size}, {count} files…",
+            files,
+            size
+        ),
     }
 }

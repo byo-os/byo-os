@@ -7,6 +7,7 @@ use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
 use super::{APP, Map, Row, SIZES};
 
@@ -22,50 +23,50 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
             ("share", share::LABEL, ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("copy-code", "Copy Code Point", "Ctrl+Shift+C"),
-            ("copy-html", "Copy for HTML", "Ctrl+Alt+C"),
-            ("copy-name", "Copy Name", ""),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("copy-code", tr_later!("Copy Code Point"), "Ctrl+Shift+C"),
+            ("copy-html", tr_later!("Copy for HTML"), "Ctrl+Alt+C"),
+            ("copy-name", tr_later!("Copy Name"), ""),
             LINE,
-            ("favor", "Favorite", "Ctrl+D"),
+            ("favor", tr_later!("Favorite"), "Ctrl+D"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Zoom In", "Ctrl++"),
-            ("smaller", "Zoom Out", "Ctrl+-"),
-            ("usual", "Actual Size", "Ctrl+0"),
+            ("larger", tr_later!("Zoom In"), "Ctrl++"),
+            ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("usual", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("block", "Show in Block", "Ctrl+Shift+B"),
-            ("info", "Show Info", "Ctrl+I"),
+            ("block", tr_later!("Show in Block"), "Ctrl+Shift+B"),
+            ("info", tr_later!("Show Info"), "Ctrl+I"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// What is said about a character: the name of the prop, what it is, and whether one can copy it
 const ROWS: [(&str, &str, bool); 9] = [
-    ("points", "Code point", true),
-    ("block", "Block", false),
-    ("script", "Script", false),
-    ("category", "Category", false),
-    ("version", "Emoji version", false),
+    ("points", tr_later!("Code point"), true),
+    ("block", tr_later!("Block"), false),
+    ("script", tr_later!("Script"), false),
+    ("category", tr_later!("Category"), false),
+    ("version", tr_later!("Emoji version"), false),
     ("html", "HTML", true),
-    ("escape", "Escape sequence", true),
+    ("escape", tr_later!("Escape sequence"), true),
     ("utf-8", "UTF-8", true),
     ("utf-16", "UTF-16", true),
 ];
@@ -75,7 +76,7 @@ const LABEL: &str = "text-xs text-fg-muted";
 
 pub fn window(map: &Map, page: &mut Page) {
     let window = [
-        val("title", "Character Map"),
+        val("title", tr!("Character Map")),
         val("app-id", APP),
         val("width", "1000"),
         val("height", "660"),
@@ -88,7 +89,7 @@ pub fn window(map: &Map, page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Character Map");
+                split::phone_bar(page, "w", tr!("Character Map"));
                 page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "cats", &list);
@@ -118,7 +119,7 @@ pub fn window(map: &Map, page: &mut Page) {
 /// On a phone, what there is to know about a character comes from below.
 fn sheet(page: &mut Page) {
     let window = [
-        val("title", "Info"),
+        val("title", tr!("Info")),
         val("parent", "w"),
         val("width", "360"),
         flag("fit-height"),
@@ -185,14 +186,28 @@ pub fn all(map: &mut Map, page: &mut Page) {
     map.titles.update_in("menu", "bar", parts, page);
 }
 
+/// What the service calls a group is also a key, so it is always in English.
+fn group_name(group: &str) -> &str {
+    match group {
+        "Emoji" => tr!("Emoji"),
+        "Symbols" => tr!("Symbols"),
+        "Scripts" => tr!("Scripts"),
+        // Translators: The blocks of Unicode
+        "Blocks" => tr!("Blocks"),
+        group => group,
+    }
+}
+
 /// What is shown now, and how much there is of it
 fn title(map: &Map) -> (String, String) {
-    let count = match map.count {
-        1 => "1 character".to_owned(),
-        count => format!("{count} characters"),
-    };
+    let count = trn!("{count} character", "{count} characters", map.count);
     match map.text.trim() {
-        "" => (map.name.clone(), count),
+        "" => {
+            let category = map.categories.iter().find(|c| c.id == map.category);
+            // This is always in the language that is used now.
+            let name = category.map_or(&map.name, |c| &c.label);
+            (name.clone(), count)
+        }
         text => (format!("“{}”", byo_kit::page::shorten(text, 30)), count),
     }
 }
@@ -214,12 +229,12 @@ fn bar(map: &Map) -> Vec<Part> {
     let mut all = Vec::new();
     if map.is_narrow() {
         let look = "sf:sidebar.left fd:sidebar-show";
-        all.push(icon("side", look, "Categories", vec![flag("always")]));
+        all.push(icon("side", look, tr!("Categories"), vec![flag("always")]));
     }
     let (name, count) = title(map);
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -237,21 +252,26 @@ fn bar(map: &Map) -> Vec<Part> {
     }));
     let has_one = map.detail("text").is_some();
     let (look, label) = match map.is_favorite() {
-        true => ("sf:star.fill fd:starred", "Remove from Favorites"),
-        false => ("sf:star fd:non-starred", "Add to Favorites"),
+        true => ("sf:star.fill fd:starred", tr!("Remove from Favorites")),
+        false => ("sf:star fd:non-starred", tr!("Add to Favorites")),
     };
     all.push(icon("favor", look, label, unless(has_one)));
     let look = "sf:doc.on.doc fd:edit-copy";
-    all.push(icon("copy", look, "Copy", unless(has_one)));
+    all.push(icon("copy", look, tr!("Copy"), unless(has_one)));
     all.push(share::button("do-share", has_one));
     let look = "sf:info.circle fd:dialog-information";
     let is_shown = device::is_phone("w") && has_one;
     let hidden = (!is_shown).then(|| flag("hidden"));
-    all.push(icon("info", look, "Info", hidden.into_iter().collect()));
+    all.push(icon(
+        "info",
+        look,
+        tr!("Info"),
+        hidden.into_iter().collect(),
+    ));
     all.push(Part::new("toolbar-item", "search", |id, page| {
         let props = [
-            val("label", "Search"),
-            val("sample", "Search"),
+            val("label", tr!("Search")),
+            val("sample", tr!("Search")),
             flag("field"),
             flag("always"),
         ];
@@ -263,7 +283,7 @@ fn bar(map: &Map) -> Vec<Part> {
             ];
             page.put_with("view", "find-box", &props, |page| {
                 let props = [
-                    val("placeholder", "Name, code or character"),
+                    val("placeholder", tr!("Name, code or character")),
                     val("spelling", "off"),
                     val("events", "input"),
                     val("variant", "bubble"),
@@ -293,7 +313,7 @@ fn categories(map: &mut Map, page: &mut Page) {
             Part::new("source-item", format!("head-{group}"), |id, page| {
                 let mut props = vec![
                     val("index", i.to_string()),
-                    val("label", &**group),
+                    val("label", group_name(group)),
                     flag("heading"),
                     flag("collapsible"),
                 ];
@@ -328,8 +348,8 @@ fn from_codes(codes: &str) -> String {
 
 fn copy_button(map: &Map, name: &str, variant: &str, page: &mut Page) {
     let label = match map.copied.as_deref() == Some(name) {
-        true => "Copied",
-        false => "Copy",
+        true => tr!("Copied"),
+        false => tr!("Copy"),
     };
     let props = [
         val("label", label),
@@ -382,7 +402,7 @@ pub(crate) fn picture_class(details: &[Prop]) -> &'static str {
 
 fn info_parts(map: &Map) -> Vec<Part> {
     let Some(details) = &map.details else {
-        let text = "Select a character to see its details";
+        let text = tr!("Select a character to see its details");
         return vec![Part::new("text", "nothing", |id, page| {
             page.text(id, text, "text-sm text-fg-muted w-full text-center p-6");
         })];
@@ -419,7 +439,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
                 page.view(&format!("row-{name}"), class, |page| {
                     let class = "flex-1 min-w-0 flex-col";
                     page.view(&format!("row-{name}-box"), class, |page| {
-                        page.text(&format!("row-{name}-label"), label, LABEL);
+                        page.text(&format!("row-{name}-label"), tr_now!(label), LABEL);
                         let class = "text-sm text-fg w-full break-words";
                         page.text(&format!("row-{name}-value"), value, class);
                     });
@@ -428,7 +448,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
                     }
                     if name == "block" {
                         let props = [
-                            val("label", "Show"),
+                            val("label", tr!("Show")),
                             val("size", "sm"),
                             val("variant", "ghost"),
                         ];
@@ -438,7 +458,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
             }
         });
     }));
-    for (name, title) in [("names", "Also known as"), ("words", "Keywords")] {
+    for (name, title) in [("names", tr!("Also known as")), ("words", tr!("Keywords"))] {
         let words: Vec<_> = of(name).lines().collect();
         if !words.is_empty() {
             all.push(note(&format!("note-{name}"), title, words.join(", ")));
@@ -448,7 +468,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
     let related: Vec<_> = of("related").lines().zip(shown).collect();
     if !related.is_empty() {
         all.push(Part::new("text", "related-title", |id, page| {
-            page.text(id, "Related", LABEL);
+            page.text(id, tr!("Related"), LABEL);
         }));
         all.push(choices("related", "rel", &related, ""));
     }

@@ -11,6 +11,7 @@ use byo_kit::icons;
 use byo_kit::out::{Image, val};
 use byo_kit::page::{Page, Part, Parts, cut};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use crate::place::{Area, Side};
 use crate::reorder::{Row, Thing};
@@ -840,23 +841,23 @@ impl Launcher {
         let is_minimized = is(info, "minimized");
         let mut all = Vec::new();
         if is_minimized || !is(info, "active") {
-            all.push(item(Does::Show(window.clone()), "Show"));
+            all.push(item(Does::Show(window.clone()), tr!("Show")));
         }
         if !is_minimized {
-            all.push(item(Does::Minimize(window.clone()), "Minimize"));
+            all.push(item(Does::Minimize(window.clone()), tr!("Minimize")));
         }
         all.push(line.clone());
         if let Some(known) = self.app(app) {
             // Ours say themselves whether they can have more than one.
             if !is(known, "native") {
-                all.push(item(Does::Launch(None, true), "New Window"));
+                all.push(item(Does::Launch(None, true), tr!("New Window")));
             }
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
-            let label = "Keep in Taskbar".to_owned();
+            let label = tr!("Keep in Taskbar").to_owned();
             all.push((Some(Does::Keep(!is_kept)), label, is_kept));
             all.push(line);
         }
-        all.push(item(Does::CloseWindow(window.clone()), "Close"));
+        all.push(item(Does::CloseWindow(window.clone()), tr!("Close")));
         self.show_menu(app, &all, &[val("at", view)], seat);
     }
 
@@ -1019,7 +1020,7 @@ impl Launcher {
                 "w-[{size}px] h-[{size}px] rounded-[5px] transition-opacity duration-500 {faint}"
             );
             draw::icon(&format!("{id}-icon"), app, &class, page);
-            let place = "absolute top-0 right-0";
+            let place = "absolute top-0 end-0";
             draw::badge(&format!("{id}-badge"), app, place, page);
         })
     }
@@ -1107,14 +1108,14 @@ impl Launcher {
         }
         let plan = &self.taskbar.plan;
         let (spot, name) = if self.is_all_hovered {
-            (Spot::Start, "All Apps".to_owned())
+            (Spot::Start, tr!("All Apps").to_owned())
         } else if self.is_continuing_hovered {
             (Spot::Continuing, self.continuing_name()?)
         } else if let Some(at) = self.hovered_stack {
             let path = self.stacks.get(at)?;
             let is_trash = draw::is_trash(path);
             let name = if is_trash {
-                "Trash".into()
+                tr!("Trash").into()
             } else {
                 draw::file_name(path)
             };
@@ -1126,7 +1127,7 @@ impl Launcher {
         } else {
             let view = self.taskbar.hovered.as_deref()?;
             if view == "desktop" {
-                (Spot::Desktop, "Show Desktop".to_owned())
+                (Spot::Desktop, tr!("Show Desktop").to_owned())
             } else {
                 let at = self.taskbar.buttons.iter().position(|b| b.view == view)?;
                 let [window] = &self.taskbar.buttons[at].windows[..] else {

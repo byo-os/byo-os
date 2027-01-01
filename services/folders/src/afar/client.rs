@@ -10,6 +10,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::out::SharedOut;
+use byo_kit::tr;
 use byo_peers::Backoff;
 use byo_remote::place;
 use byo_remote::sftp::Sftp;
@@ -40,7 +41,7 @@ pub fn source(out: SharedOut) -> Source {
     let look = Look {
         scheme: SCHEME,
         icon: byo_kit::types::folder_for("remote"),
-        note: "Shared folders",
+        note: tr!("Shared folders"),
         // They go to the trash there as a whole.
         removes_folders: true,
     };

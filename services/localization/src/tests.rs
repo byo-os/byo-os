@@ -102,10 +102,7 @@ fn common_words() {
         &t.send(&format!("?expand 1 small:c {cancel}")),
         "キャンセル",
     );
-    has(
-        &t.send("?expand 1 small:c kind=t message=Close context=button"),
-        "閉じる",
-    );
+    has(&t.send("?expand 1 small:c kind=t message=Close"), "閉じる");
     t.send("?expand 1 only:main kind=catalog language=pt-BR text=\"msgid \\\"A\\\"\\nmsgstr \\\"B\\\"\"");
     has(
         &t.send(&format!("?expand 2 only:c {cancel}")),

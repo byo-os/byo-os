@@ -8,6 +8,7 @@ use byo_kit::markdown::{BOLD, CODE, ITALIC, Rich, STRIKE};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
 use crate::content::{Found, Kind, Piece};
 use crate::manual::PARTS;
@@ -32,26 +33,32 @@ const NO_ICON: &str = "sf:questionmark.circle fd:help-contents";
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 pub const MENUS: [(&str, &[Item]); 4] = [
-    ("File", &[("close", "Close", "Ctrl+W")]),
     (
-        "Edit",
+        trc_later!("menu", "File"),
+        &[("close", tr_later!("Close"), "Ctrl+W")],
+    ),
+    (
+        trc_later!("menu", "Edit"),
         &[
-            ("copy-page", "Copy Page", "Ctrl+Shift+C"),
+            ("copy-page", tr_later!("Copy Page"), "Ctrl+Shift+C"),
             ("-", "", ""),
-            ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find Next", "Ctrl+G"),
-            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
-            ("search", "Search All Topics", "Ctrl+Alt+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("find-next", tr_later!("Find Next"), "Ctrl+G"),
+            ("find-previous", tr_later!("Find Previous"), "Ctrl+Shift+G"),
+            ("search", tr_later!("Search All Topics"), "Ctrl+Alt+F"),
         ],
     ),
-    ("View", &[("toolbar", "Customize Toolbar…", "")]),
     (
-        "Go",
+        trc_later!("menu", "View"),
+        &[("toolbar", tr_later!("Customize Toolbar…"), "")],
+    ),
+    (
+        trc_later!("menu", "Go"),
         &[
-            ("previous", "Back", "Alt+Left"),
-            ("next", "Forward", "Alt+Right"),
+            ("previous", tr_later!("Back"), "Alt+Left"),
+            ("next", tr_later!("Forward"), "Alt+Right"),
             ("-", "", ""),
-            ("home", "Welcome", "Alt+Home"),
+            ("home", tr_later!("Welcome"), "Alt+Home"),
         ],
     ),
 ];
@@ -95,7 +102,7 @@ impl Look {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Help"),
+        val("title", tr!("Help")),
         val("app-id", APP),
         val("width", "940"),
         val("height", "680"),
@@ -108,7 +115,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Help");
+                split::phone_bar(page, "w", tr!("Help"));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "topics", &list);
@@ -194,30 +201,36 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
                 page,
                 "topics",
                 "sf:sidebar.left fd:sidebar-show",
-                "Topics",
+                tr!("Topics"),
                 true,
             );
         }));
     }
     all.push(Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Go"), flag("separators")];
+        let props = [val("label", tr!("Go")), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             let (back, next) = (app.history.can_go(-1), app.history.can_go(1));
             button(
                 page,
                 "previous",
                 "sf:chevron.left fd:go-previous",
-                "Back",
+                tr!("Back"),
                 back,
             );
-            button(page, "next", "sf:chevron.right fd:go-next", "Forward", next);
+            button(
+                page,
+                "next",
+                "sf:chevron.right fd:go-next",
+                tr!("Forward"),
+                next,
+            );
         });
     }));
     let (title, note) = app.title();
     all.push(Part::new("toolbar-item", "names", |id, page| {
         let props = [
             val("name", "title"),
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -235,14 +248,14 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
         all.push(Part::new("toolbar-item", "contents-item", |id, page| {
             let props = [
                 val("name", "contents"),
-                val("label", "Contents"),
+                val("label", tr!("Contents")),
                 val("priority", "-1"),
             ];
             page.put_with("toolbar-item", id, &props, |page| {
                 let props = [
                     val("options", contents),
                     val("value", ""),
-                    val("placeholder", "Contents"),
+                    val("placeholder", tr!("Contents")),
                     val("variant", "bubble"),
                     val("class", "w-40"),
                 ];
@@ -253,7 +266,7 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
     let can_find = app.document().is_some();
     all.push(Part::new("button", "do-find", |_, page| {
         let icon = "sf:text.magnifyingglass fd:edit-find";
-        button(page, "find", icon, "Find…", can_find);
+        button(page, "find", icon, tr!("Find…"), can_find);
     }));
     all
 }
@@ -282,7 +295,7 @@ fn contents(document: &Document) -> String {
 fn top(app: &App) -> Vec<Part> {
     let find = Part::new("text-field", "search", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("value", &*app.text),
             val("spelling", "off"),
@@ -317,7 +330,7 @@ fn side(look: &mut Look, app: &App, page: &mut Page) {
         let mut props = vec![val("index", i.to_string())];
         let id = match row {
             Side::Heading(label) => {
-                props.extend([val("label", *label), flag("heading")]);
+                props.extend([val("label", tr_now!(label)), flag("heading")]);
                 format!("topic-title-{label}")
             }
             Side::Topic(at) => {
@@ -332,7 +345,7 @@ fn side(look: &mut Look, app: &App, page: &mut Page) {
                 format!("topic-part-{part}")
             }
             Side::NoManual => {
-                props.extend([val("label", "Manual Pages"), val("icon", MANUAL)]);
+                props.extend([val("label", tr!("Manual Pages")), val("icon", MANUAL)]);
                 "topic-no-manual".to_owned()
             }
         };
@@ -367,9 +380,9 @@ fn finder(app: &App) -> Vec<Part> {
     };
     let count = match (finder.text.trim().is_empty(), finder.all.len(), finder.at) {
         (true, ..) => String::new(),
-        (_, 0, _) => "Not found".to_owned(),
-        (_, all, Some(at)) => format!("{} of {all}", at + 1),
-        (_, all, None) => format!("{all} found"),
+        (_, 0, _) => tr!("Not found").to_owned(),
+        (_, all, Some(at)) => tr!("{number} of {total}", number = at + 1, total = all),
+        (_, all, None) => trn!("{count} found", "{count} found", all),
     };
     let can = !finder.all.is_empty();
     let row = Part::new("view", "find-row", |id, page| {
@@ -377,7 +390,7 @@ fn finder(app: &App) -> Vec<Part> {
         page.view(id, class, |page| {
             let props = [
                 val("default-value", ""),
-                val("placeholder", "Find on this page"),
+                val("placeholder", tr!("Find on this page")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "flex-1 min-w-0 max-w-xs"),
@@ -399,10 +412,10 @@ fn finder(app: &App) -> Vec<Part> {
                 page.put("button", &format!("do-{name}"), &props);
             };
             let up = val("icon", "sf:chevron.up fd:go-up");
-            button(page, "find-previous", up, "Previous", can);
+            button(page, "find-previous", up, tr!("Previous"), can);
             let down = val("icon", "sf:chevron.down fd:go-down");
-            button(page, "find-next", down, "Next", can);
-            button(page, "find-end", val("sign", "close"), "Done", true);
+            button(page, "find-next", down, tr!("Next"), can);
+            button(page, "find-end", val("sign", "close"), tr!("Done"), true);
         });
     });
     vec![row]
@@ -420,10 +433,10 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
         Stage::Page(document) => place_for(app.number, document),
         Stage::List(rows) if rows.is_empty() => match app.is_searching {
             true => {
-                let title = format!("No results for “{}”", cut(app.text.trim(), 40));
+                let title = tr!("No results for “{text}”", text = cut(app.text.trim(), 40));
                 Empty::new(title).part("empty")
             }
-            false => Empty::new("No Pages").part("empty"),
+            false => Empty::new(tr!("No Pages")).part("empty"),
         },
         Stage::List(rows) => Part::new("list-view", &*list, |id, page| {
             let props = [
@@ -434,11 +447,11 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
             ];
             page.put("list-view", id, &props);
         }),
-        Stage::Loading => Empty::line("Loading…").part("empty"),
+        Stage::Loading => Empty::line(tr!("Loading…")).part("empty"),
         Stage::Nothing(title, note) => {
             let mut empty = Empty::new(title).note(note);
             if app.can_retry() {
-                empty = empty.button("do-again", "Try Again", "primary");
+                empty = empty.button("do-again", tr!("Try Again"), "primary");
             }
             empty.part("empty")
         }
@@ -526,7 +539,7 @@ fn place_for(number: u64, document: &Document) -> Part {
         let props = [
             val(
                 "class",
-                "w-full flex-1 min-h-0 flex-col items-center px-8 pt-2 pb-safe-or-10 rounded-br-concentric skin-document",
+                "w-full flex-1 min-h-0 flex-col items-center px-8 pt-2 pb-safe-or-10 rounded-ee-concentric skin-document",
             ),
             val("events", "scroll,resize"),
         ];
@@ -644,7 +657,7 @@ fn draw(app: &App, key: &Key, index: usize, piece: &Piece) -> Part {
                 _ => "pt-3",
             };
             let left = piece.indent.min(COLUMNS) * COLUMN;
-            let class = format!("w-full flex-row shrink-0 {space} pl-[{left}px]");
+            let class = format!("w-full flex-row shrink-0 {space} ps-[{left}px]");
             page.view(id, &class, |page| match &piece.kind {
             Kind::Text(rich) => drawing.rich(rich, BODY, page),
             Kind::Heading(level, rich) => {
@@ -655,7 +668,7 @@ fn draw(app: &App, key: &Key, index: usize, piece: &Piece) -> Part {
                 drawing.rich(rich, class, page);
             }
             Kind::Quote(rich) => {
-                let class = "w-full flex-row pl-3 border-l-2 border-accent";
+                let class = "w-full flex-row ps-3 border-s-2 border-accent";
                 page.view(&format!("{id}-in"), class, |page| {
                     drawing.rich(rich, BODY, page);
                 });

@@ -5,6 +5,7 @@
 //! goes, so the compositor can move it there with a transform. It can go somewhere else at any
 //! time on the way, so stacks can be closed again while they still open.
 
+use byo_kit::trn;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
@@ -523,7 +524,9 @@ impl View {
                     let scrub = desk.scrub.as_ref().filter(|(p, ..)| *p == thing.path);
                     let top = scrub.map_or(0, |(_, top, _)| (*top).min(inside.len() - 1));
                     let label = match (top, inside.len()) {
-                        (0, count) if is_more(&thing.path) => format!("{count} more"),
+                        (0, count) if is_more(&thing.path) => {
+                            trn!("{count} more", "{count} more", count)
+                        }
                         (0, count) => format!("{} ({count})", shorten(&name, most - 8)),
                         (top, _) => shorten(&inside[top].name, most),
                     };

@@ -10,6 +10,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::color::Color;
 use crate::cx::{Answer, Cx, Item, Pictures};
@@ -38,30 +39,54 @@ const PAD: (f64, f64) = (328.0, 140.0);
 /// All tools, with their icons, in the groups that they are shown in. A mark is made with the tool of its name.
 static TOOLS: [&[(&str, &str, &str)]; 4] = [
     &[
-        ("select", "sf:cursorarrow fd:edit-select", "Select"),
-        ("pen", "sf:pencil.tip fd:draw-freehand", "Pen"),
-        ("marker", "sf:highlighter fd:draw-highlight", "Highlighter"),
-        ("eraser", "sf:eraser fd:draw-eraser", "Eraser"),
+        (
+            "select",
+            "sf:cursorarrow fd:edit-select",
+            tr_later!("Select"),
+        ),
+        ("pen", "sf:pencil.tip fd:draw-freehand", tr_later!("Pen")),
+        (
+            "marker",
+            "sf:highlighter fd:draw-highlight",
+            tr_later!("Highlighter"),
+        ),
+        ("eraser", "sf:eraser fd:draw-eraser", tr_later!("Eraser")),
     ],
     &[
-        ("line", "sf:line.diagonal fd:draw-line", "Line"),
-        ("arrow", "sf:arrow.up.right fd:draw-arrow", "Arrow"),
-        ("rect", "sf:rectangle fd:draw-rectangle", "Rectangle"),
-        ("oval", "sf:circle fd:draw-ellipse", "Oval"),
+        ("line", "sf:line.diagonal fd:draw-line", tr_later!("Line")),
+        (
+            "arrow",
+            "sf:arrow.up.right fd:draw-arrow",
+            tr_later!("Arrow"),
+        ),
+        (
+            "rect",
+            "sf:rectangle fd:draw-rectangle",
+            tr_later!("Rectangle"),
+        ),
+        ("oval", "sf:circle fd:draw-ellipse", tr_later!("Oval")),
     ],
     &[
-        ("text", "sf:textformat fd:draw-text", "Text"),
-        ("note", "sf:note.text fd:note", "Note"),
-        ("number", "sf:1.circle fd:draw-number", "Number"),
-        ("signature", "sf:signature fd:document-sign", "Signature"),
+        ("text", "sf:textformat fd:draw-text", tr_later!("Text")),
+        ("note", "sf:note.text fd:note", tr_later!("Note")),
+        ("number", "sf:1.circle fd:draw-number", tr_later!("Number")),
+        (
+            "signature",
+            "sf:signature fd:document-sign",
+            tr_later!("Signature"),
+        ),
     ],
     &[
-        ("blur", "sf:drop.halffull fd:blurfx", "Blur"),
-        ("pixels", "sf:mosaic fd:pixelart-trace", "Pixelate"),
+        ("blur", "sf:drop.halffull fd:blurfx", tr_later!("Blur")),
+        (
+            "pixels",
+            "sf:mosaic fd:pixelart-trace",
+            tr_later!("Pixelate"),
+        ),
         (
             "cover",
             "sf:rectangle.fill fd:draw-rectangle-filled",
-            "Black Out",
+            tr_later!("Black Out"),
         ),
     ],
 ];
@@ -69,7 +94,19 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
 /// How much of what an app was told is remembered, as many never say it back
 const MOST_TOLD: usize = 64;
 
-const WIDTHS: &str = "1=Hairline\n2=Thin\n4=Medium\n8=Thick\n16=Very thick";
+/// Lines, as the options of a `select`
+fn widths() -> String {
+    let all = [
+        (1, tr!("Hairline")),
+        (2, tr!("Thin")),
+        // Translators: How wide a line is
+        (4, trc!("line", "Medium")),
+        (8, tr!("Thick")),
+        (16, tr!("Very thick")),
+    ];
+    all.map(|(width, label)| format!("{width}={label}"))
+        .join("\n")
+}
 
 /// What the file has
 struct Base {
@@ -133,8 +170,8 @@ fn load(source: &Source) -> Result<Base, String> {
             is_document: false,
         });
     }
-    let data =
-        std::fs::read(&source.path).map_err(|e| format!("This file can’t be opened: {e}"))?;
+    let data = std::fs::read(&source.path)
+        .map_err(|e| tr!("This file can’t be opened: {error}", error = e))?;
     let one = stamps::single(&data, source.page)?;
     let picture = paper::draw(&one, source.detail)?;
     let document = Document::read(data)?;
@@ -156,15 +193,15 @@ fn save(
     pages: &BTreeMap<u32, Vec<Mark>>,
 ) -> Result<bool, String> {
     let (data, is_flattened) = if source.is_document() {
-        let data =
-            std::fs::read(&source.path).map_err(|e| format!("This file can’t be opened: {e}"))?;
+        let data = std::fs::read(&source.path)
+            .map_err(|e| tr!("This file can’t be opened: {error}", error = e))?;
         stamps::save(&data, pages, paper::draw)?
     } else {
         let format = format.or_else(|| Format::of(to));
-        let format = format.ok_or("Images can only be saved as PNG, JPEG or WebP")?;
+        let format = format.ok_or(tr!("Images can only be saved as PNG, JPEG or WebP"))?;
         let about = pixels::about(&source.path);
         if about.is_animated && to == source.path {
-            return Err("Animated images can only be saved as a copy".into());
+            return Err(tr!("Animated images can only be saved as a copy").into());
         }
         let mut picture = pixels::read(&source.path, u32::MAX)?;
         if let Some(marks) = pages.get(&1) {
@@ -172,7 +209,8 @@ fn save(
         }
         (pixels::encode(&picture, format, about.profile)?, true)
     };
-    byo_kit::files::write(to, &data).map_err(|e| format!("The file can’t be saved: {e}"))?;
+    byo_kit::files::write(to, &data)
+        .map_err(|e| tr!("The file can’t be saved: {error}", error = e))?;
     Ok(is_flattened)
 }
 
@@ -488,14 +526,19 @@ impl Annotate {
             page.put_with("toolbar", id, &class, |page| {
                 let space = [flag("flexible")];
                 page.put("toolbar-space", &format!("{id}-before"), &space);
-                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Redaction", 0)];
+                let abouts = [
+                    (tr!("Drawing"), 4),
+                    (tr!("Shapes"), 1),
+                    (tr!("Text"), 2),
+                    (tr!("Redaction"), 0),
+                ];
                 for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {
                     let props = group(label, priority);
                     page.put_with("button-group", &format!("{id}-tools{i}"), &props, |page| {
                         for (name, icon, label) in *tools {
                             let flags =
                                 [("selected", self.tool == *name), ("disabled", is_disabled)];
-                            button(page, &format!("tool-{name}"), icon, label, &flags);
+                            button(page, &format!("tool-{name}"), icon, tr_now!(label), &flags);
                         }
                     });
                 }
@@ -503,49 +546,61 @@ impl Annotate {
                 let mut props = vec![
                     val("value", &*color),
                     flag("alpha"),
-                    val("label", "Color"),
+                    val("label", tr!("Color")),
                     bubble.clone(),
                 ];
                 flag_if(&mut props, "disabled", is_disabled);
-                let item = [val("label", "Color"), val("priority", "5")];
+                let item = [val("label", tr!("Color")), val("priority", "5")];
                 page.put_with("toolbar-item", &format!("{id}-color"), &item, |page| {
                     page.put("color-well", &part("color"), &props);
                 });
                 let mut props = vec![
-                    val("options", WIDTHS),
+                    val("options", widths()),
                     val("value", self.width.to_string()),
-                    val("label", "Line Width"),
+                    val("label", tr!("Line Width")),
                     bubble,
                 ];
                 flag_if(&mut props, "disabled", is_disabled);
-                let item = [val("label", "Line Width"), val("priority", "5")];
+                let item = [val("label", tr!("Line Width")), val("priority", "5")];
                 page.put_with("toolbar-item", &format!("{id}-width"), &item, |page| {
                     page.put("select", &part("width"), &props);
                 });
-                let props = group("Filled Shapes", 1);
+                let props = group(tr!("Filled Shapes"), 1);
                 page.put_with("button-group", &format!("{id}-fill"), &props, |page| {
                     let icon = "sf:square.fill fd:fill-color";
                     let flags = [("selected", is_filled), ("disabled", is_disabled)];
-                    button(page, "do-fill", icon, "Filled Shapes", &flags);
+                    button(page, "do-fill", icon, tr!("Filled Shapes"), &flags);
                 });
-                let mut props = group("Undo", 3);
+                let mut props = group(tr!("Undo"), 3);
                 props.push(flag("separators"));
                 page.put_with("button-group", &format!("{id}-past"), &props, |page| {
                     let undo = "sf:arrow.uturn.backward fd:edit-undo";
-                    button(page, "do-undo", undo, "Undo", &[("disabled", !can_undo)]);
+                    button(
+                        page,
+                        "do-undo",
+                        undo,
+                        tr!("Undo"),
+                        &[("disabled", !can_undo)],
+                    );
                     let redo = "sf:arrow.uturn.forward fd:edit-redo";
-                    button(page, "do-redo", redo, "Redo", &[("disabled", !can_redo)]);
+                    button(
+                        page,
+                        "do-redo",
+                        redo,
+                        tr!("Redo"),
+                        &[("disabled", !can_redo)],
+                    );
                     let bin = "sf:trash fd:edit-delete";
                     button(
                         page,
                         "do-delete",
                         bin,
-                        "Delete",
+                        tr!("Delete"),
                         &[("disabled", selected.is_none())],
                     );
                 });
                 if self.tool == "signature" {
-                    let mut props = group("New Signature…", 3);
+                    let mut props = group(tr!("New Signature…"), 3);
                     props.push(val("icon", "sf:plus fd:list-add"));
                     page.put("button", &part("do-sign"), &props);
                 }
@@ -577,7 +632,7 @@ impl Annotate {
                     "flex-col gap-3 p-card rounded-xl border border-line-faint bg-raised shadow-xl";
                 page.view(&part("pad-box"), class, |page| {
                     let class = "text-sm text-fg-muted";
-                    page.text(&part("pad-title"), "Sign here", class);
+                    page.text(&part("pad-title"), tr!("Sign here"), class);
                     let props = [
                         val("class", "rounded-lg border border-line bg-white"),
                         val("width", PAD.0.to_string()),
@@ -591,9 +646,14 @@ impl Annotate {
                         &part("pad-foot"),
                         "flex-row justify-end gap-buttons",
                         |page| {
-                            page.put("button", &part("pad-clear"), &[val("label", "Clear")]);
-                            page.put("button", &part("pad-cancel"), &[val("label", "Cancel")]);
-                            let mut props = vec![val("label", "Done"), val("variant", "primary")];
+                            page.put("button", &part("pad-clear"), &[val("label", tr!("Clear"))]);
+                            page.put(
+                                "button",
+                                &part("pad-cancel"),
+                                &[val("label", tr!("Cancel"))],
+                            );
+                            let mut props =
+                                vec![val("label", tr!("Done")), val("variant", "primary")];
                             flag_if(&mut props, "disabled", is_empty);
                             page.put("button", &part("pad-done"), &props);
                         },
@@ -887,7 +947,7 @@ impl Annotate {
         let source = self.source.clone();
         cx.work(self.number, move |_| {
             let base = match source.path.as_os_str().is_empty() {
-                true => Err("No file is open".to_owned()),
+                true => Err(tr!("No file is open").to_owned()),
                 false => load(&source),
             };
             Loaded(source, base)
@@ -993,7 +1053,7 @@ impl Annotate {
         cx.work(self.number, move |_| {
             let done = match to.is_absolute() {
                 true => save(&source, &to, format, &pages),
-                false => Err("The path has to be absolute".to_owned()),
+                false => Err(tr!("The path has to be absolute").to_owned()),
             };
             Saved(seq, done.map(|is_flattened| (to, is_flattened)))
         });
@@ -1490,6 +1550,10 @@ fn outline(id: &str, frame: Rect, scale: f64, class: &str) -> Part {
 }
 
 impl Item for Annotate {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         let source = Source::parse(props);
         let old = std::mem::replace(&mut self.source, source);

@@ -4,9 +4,10 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::find::rank;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::val;
+use byo_kit::out::{options, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::defaults::Defaults;
 use crate::devices;
@@ -48,10 +49,14 @@ pub fn draw_tabs(settings: &Settings, page: &mut Page) {
     if devices::on_desktop() {
         return;
     }
-    card("sidebars", "Navigation", page, |page| {
-        let note = "Where apps show their sections";
-        row("sidebars-tabs-r", "Sidebars", note, page, |page| {
-            let options = "=Based on app\ntabs=Tabs at the bottom\npages=Separate page";
+    card("sidebars", tr!("Navigation"), page, |page| {
+        let note = tr!("Where apps show their sections");
+        row("sidebars-tabs-r", tr!("Sidebars"), note, page, |page| {
+            let options = &options(&[
+                ("", tr!("Based on app")),
+                ("tabs", tr!("Tabs at the bottom")),
+                ("pages", tr!("Separate page")),
+            ]);
             let chosen = settings.get("sidebars-navigation-tabs");
             select("opt-sidebars-navigation-tabs", options, chosen, page);
         });
@@ -146,9 +151,9 @@ impl Programs {
         }
         if all.len() >= MANY {
             let props = [
-                val("placeholder", "Search apps"),
+                val("placeholder", tr!("Search apps")),
                 val("purpose", "search"),
-                val("aria-label", "Search apps"),
+                val("aria-label", tr!("Search apps")),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full mb-3"),
@@ -160,7 +165,7 @@ impl Programs {
         card("programs", "", page, |page| {
             if all.is_empty() {
                 plain_row("programs-none-row", page, |page| {
-                    page.text("programs-none", "No results", "text-sm text-fg-muted");
+                    page.text("programs-none", tr!("No results"), "text-sm text-fg-muted");
                 });
             }
             for app in all {
@@ -192,7 +197,7 @@ impl Programs {
                     label("app-about", &title, &cut(note, 200), page);
                     if app.is_some_and(|a| self.action(a).is_some()) {
                         let id = format!("program-set-{name}");
-                        button(&id, "Settings…", "default", page);
+                        button(&id, tr!("Settings…"), "default", page);
                     }
                 });
             });

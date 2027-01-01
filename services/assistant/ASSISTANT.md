@@ -66,7 +66,7 @@ Other apps than ours need the [permission](../../system/orchestrator/PERMISSIONS
 
 ### Translations in an app
 
-`byo-translate` shows them itself, so it doesn't get a panel:
+`byo-translate` and `byo-translations` show them themselves, so they don't get a panel:
 
 ```
 ?translate 4 assistant:writing text="Guten Tag" language=English from=German for=app-byo-translate:app seat=c:s
@@ -81,10 +81,11 @@ Other apps than ours need the [permission](../../system/orchestrator/PERMISSIONS
 | `language` | the one to translate into, in English |
 | `from` | the language of the text, if it is known |
 | `for` | an object that hears how far it is, with its whole ID. It has one translation at a time: the next one ends the last with `error=cancelled` |
+| `notes` | what else is known about the text, at most 4,000 characters: terms of a glossary, where it is used, and how to write. It is given to the model as information about the text, and sent to the same provider |
 | `local` | only if it stays on this computer. Otherwise the answer is `error=leaves`, and nobody is asked. The app uses that for translating while someone types |
 
 It takes the provider, the model and the [consent](#who-gets-the-text) of the writing tools. If nobody has agreed yet, the question comes now. An error is `off`,
-`empty`, `too-long`, `no-language`, `cancelled`, `leaves`, or a sentence for people. As nobody has to accept these answers in a panel, only `byo-translate` may ask for them:
+`empty`, `too-long`, `no-language`, `cancelled`, `leaves`, or a sentence for people. As nobody has to accept these answers in a panel, only these two may ask for them:
 the permission `writing-tools` isn't enough.
 
 ### For Settings
@@ -97,7 +98,7 @@ the permission `writing-tools` isn't enough.
 
 ### Who gets the text
 
-Nobody, until someone has chosen a provider and then a tool, or translates something in Translate. Nothing is sent in the background. What is sent is the selected text, and what to do with it.
+Nobody, until someone has chosen a provider and then a tool, or translates something in Translate or Translations. Nothing is sent in the background. What is sent is the selected text, and what to do with it, for Translations also the terms and comments about it.
 
 | Provider | Goes to | Asked first |
 |---|---|---|

@@ -72,6 +72,7 @@ members = [
     "apps/character-map",
     "apps/lexicon",
     "apps/translate",
+    "apps/translations",
     "services/fonts",
     "apps/viewer",
     "libs/acp",

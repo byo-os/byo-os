@@ -9,6 +9,7 @@ use std::ops::Range;
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::content::{Align, BOLD, Block, CODE, ITALIC, Kind, Rich, STRIKE, UNDERLINE};
@@ -557,7 +558,7 @@ impl Paper {
             ]
         };
         Part::new("view", name("block"), |id, page| {
-            let class = format!("w-full flex-row shrink-0 pt-[{above}px] pl-[{left}px]");
+            let class = format!("w-full flex-row shrink-0 pt-[{above}px] ps-[{left}px]");
             page.view(id, &class, |page| match &block.kind {
                 Kind::Text | Kind::Heading(_) | Kind::Caption => {
                     page.put_with("view", &name("in"), &inner("flex-col"), |page| {
@@ -566,7 +567,7 @@ impl Paper {
                 }
                 Kind::Quote => {
                     let class = format!(
-                        "flex-1 min-w-0 flex-row pl-4 border-l-2 border-{}",
+                        "flex-1 min-w-0 flex-row ps-4 border-s-2 border-{}",
                         colors.line
                     );
                     page.view(&name("quote"), &class, |page| {
@@ -732,7 +733,7 @@ fn picture(
             );
             return page.view(id, &around, |page| {
                 let what = if alt.is_empty() {
-                    "Image not loaded"
+                    tr!("Image not loaded")
                 } else {
                     alt
                 };

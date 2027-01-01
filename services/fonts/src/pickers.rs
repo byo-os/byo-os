@@ -10,6 +10,7 @@ use byo_kit::objects::{local, owner};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::choice::{Choice, Limits, label, put_family};
 use crate::chooser::{Chooser, Known, Told};
@@ -165,7 +166,7 @@ impl Object {
             Kind::Well => get(&self.props, "label"),
             _ => get(&self.props, "title"),
         };
-        title.unwrap_or("Fonts").to_owned()
+        title.unwrap_or(tr!("Fonts")).to_owned()
     }
 
     fn draw(&self, known: &Known, is_active: bool) -> Look {
@@ -212,7 +213,7 @@ impl Object {
         let choice = &self.chooser.choice;
         let limits = &self.chooser.limits;
         let family = label(&choice.family, limits);
-        let label = get(&self.props, "label").unwrap_or("Font");
+        let label = get(&self.props, "label").unwrap_or(tr!("Font"));
         let mut props = vec![
             val("class", class),
             val("label", format!("{label}: {family}")),
@@ -257,8 +258,8 @@ impl Object {
         }
         let parts = self.chooser.draw(known, "h-[218px] shrink-0");
         let actions = Actions::new()
-            .cancel(&self.id("cancel"), "Cancel")
-            .confirm(&self.id("choose"), "Choose");
+            .cancel(&self.id("cancel"), tr!("Cancel"))
+            .confirm(&self.id("choose"), tr!("Choose"));
         // Another window says its title itself, also on a phone.
         let title = parent.map_or(String::new(), |_| self.title());
         let dialog = Dialog::new(&self.id("dialog"), &title, actions)
@@ -391,6 +392,7 @@ impl Pickers {
 
     pub fn start(&mut self, saved: Saved) {
         self.known.saved = saved;
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.handle_many(&HANDLED)?;
@@ -459,7 +461,7 @@ impl Pickers {
         page.send(&self.out);
     }
 
-    fn redraw_all(&mut self) {
+    pub fn redraw_all(&mut self) {
         for object in self.objects.keys().cloned().collect::<Vec<_>>() {
             self.redraw(&object);
         }

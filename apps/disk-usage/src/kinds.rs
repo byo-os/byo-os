@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 
+use byo_kit::tr;
 use byo_kit::types;
 
 pub const COUNT: usize = 9;
@@ -42,15 +43,15 @@ impl Kind {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Videos => "Videos",
-            Self::Audio => "Audio",
-            Self::Images => "Images",
-            Self::Documents => "Documents",
-            Self::Archives => "Archives and disk images",
-            Self::Applications => "Applications",
-            Self::Code => "Source code",
-            Self::Data => "Data",
-            Self::Other => "Other",
+            Self::Videos => tr!("Videos"),
+            Self::Audio => tr!("Audio"),
+            Self::Images => tr!("Images"),
+            Self::Documents => tr!("Documents"),
+            Self::Archives => tr!("Archives and disk images"),
+            Self::Applications => tr!("Applications"),
+            Self::Code => tr!("Source code"),
+            Self::Data => tr!("Data"),
+            Self::Other => tr!("Other"),
         }
     }
 

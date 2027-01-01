@@ -20,6 +20,7 @@ use byo::{Command, Prop};
 use byo_kit::objects;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_now};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -141,11 +142,11 @@ fn after(trouble: Trouble, failures: u32) -> i64 {
 fn explain(trouble: Trouble, source: &dyn Source) -> String {
     let who = source.label();
     match trouble {
-        Trouble::Offline => format!("{who} can’t be reached"),
-        Trouble::Busy(_) => format!("{who} is busy. Try again later."),
-        Trouble::Refused => format!("{who} rejected the request. Try again tomorrow."),
-        Trouble::Broken => format!("{who} sent an invalid response"),
-        Trouble::Nothing => format!("{who} has no other images that fit this screen"),
+        Trouble::Offline => tr!("{who} can’t be reached", who),
+        Trouble::Busy(_) => tr!("{who} is busy. Try again later.", who),
+        Trouble::Refused => tr!("{who} rejected the request. Try again tomorrow.", who),
+        Trouble::Broken => tr!("{who} sent an invalid response", who),
+        Trouble::Nothing => tr!("{who} has no other images that fit this screen", who),
     }
 }
 
@@ -176,6 +177,7 @@ impl<W: Web> Wallpapers<W> {
     }
 
     fn start(&self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.observe_many(&["screen", "appearance", "lock", "battery", "network"])?;
             for (key, value) in SETTINGS {
@@ -618,10 +620,15 @@ impl<W: Web> Wallpapers<W> {
         let all = source::ALL.map(|s| (s.name(), s.label()));
         let mut props = vec![val("state", state), val("sources", options(&all))];
         if let Some(source) = source {
+            let topics = source
+                .topics()
+                .iter()
+                .map(|(name, label)| (*name, tr_now!(label)));
+            let topics: Vec<_> = topics.collect();
             props.push(val("source", source.name()));
             props.push(val("label", source.label()));
             props.push(val("host", source.host()));
-            props.push(val("topics", options(source.topics())));
+            props.push(val("topics", options(&topics)));
             props.push(val("topic", self.topic(source)));
             props.extend(
                 trouble
@@ -669,7 +676,7 @@ impl<W: Web> Wallpapers<W> {
         now: Timestamp,
     ) -> Option<Result<(), String>> {
         if self.source().is_none() && matches!(kind, "next" | "hide" | "keep") {
-            return Some(Err("No online source is selected".into()));
+            return Some(Err(tr!("No online source is selected").into()));
         }
         let picture = get(props, "picture").unwrap_or_default();
         let has = |slot: &&Slot| slot.picture.id == picture;
@@ -680,7 +687,7 @@ impl<W: Web> Wallpapers<W> {
             }
             "hide" => {
                 if !self.memory.slots.values().any(|s| has(&s)) {
-                    return Some(Err("The image isn’t the wallpaper anymore".into()));
+                    return Some(Err(tr!("The image isn’t the wallpaper anymore").into()));
                 }
                 self.memory.hide(picture);
                 memory::write(&self.path, &self.memory);
@@ -692,12 +699,13 @@ impl<W: Web> Wallpapers<W> {
             "keep" => {
                 let slot = self.memory.slots.values().find(has).cloned();
                 let (Some(slot), Some(sender)) = (slot, self.sender.clone()) else {
-                    return Some(Err("The image isn’t the wallpaper anymore".into()));
+                    return Some(Err(tr!("The image isn’t the wallpaper anymore").into()));
                 };
                 let folder = self.pictures.clone();
                 std::thread::spawn(move || {
                     let kept = memory::keep(&slot, &folder);
-                    let kept = kept.map_err(|e| format!("The image couldn’t be saved: {e}"));
+                    let kept =
+                        kept.map_err(|e| tr!("The image couldn’t be saved: {error}", error = e));
                     drop(sender.send(Input::Kept(seq, kept)));
                 });
                 None
@@ -820,7 +828,7 @@ impl<W: Web> Wallpapers<W> {
         self.job = None;
         if self.source().is_none() {
             self.forced.clear();
-            self.reply(Some("No online source is selected"));
+            self.reply(Some(tr!("No online source is selected")));
             self.memory.slots.clear();
             self.lists.clear();
             memory::write(&self.path, &self.memory);
@@ -867,10 +875,10 @@ fn show(slot: &Slot, screen: Option<String>) -> Vec<Prop> {
     props.extend(screen.map(|s| val("screen", s)));
     let label = source::find(&slot.source).map_or("", |s| s.label());
     let more = [
-        ("title", &*p.title),
-        ("by", &*p.by),
+        ("title", p.shown_title()),
+        ("by", p.shown_by()),
         ("date", &*p.date),
-        ("license", &*p.license),
+        ("license", p.shown_license()),
         ("license-url", &*p.license_url),
         ("url", &*p.page),
         ("source", label),
@@ -916,6 +924,9 @@ fn main() {
         match inputs.recv_timeout(EVERY) {
             Ok(Input::Commands(commands)) => {
                 let now = Timestamp::now();
+                if byo_kit::formats::is_new(&commands) {
+                    wallpapers.tell();
+                }
                 commands
                     .into_iter()
                     .for_each(|c| wallpapers.command(c, now));

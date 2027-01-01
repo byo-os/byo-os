@@ -2,6 +2,7 @@
 //! something to set.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 /// The monospaced font of the system, as `font-well` calls it. The other one is an empty text.
 pub const MONO: &str = "monospace";
@@ -13,20 +14,20 @@ const FONT: Control = Control::Font {
 
 pub static CARDS: [Card; 2] = [
     Card {
-        title: "Plain text",
+        title: tr_later!("Plain text"),
         settings: &[
-            setting("font-family", MONO, "Font", "", FONT),
+            setting("font-family", MONO, tr_later!("Font"), "", FONT),
             setting("font-size", "14", "", "", Control::Hidden),
-            setting("wrap", "true", "Wrap lines", "", Control::Switch),
+            setting("wrap", "true", tr_later!("Wrap lines"), "", Control::Switch),
         ],
     },
     Card {
-        title: "Windows",
+        title: tr_later!("Windows"),
         settings: &[setting(
             "open-in-tabs",
             "false",
-            "Open files in tabs",
-            "Instead of in separate windows",
+            tr_later!("Open files in tabs"),
+            tr_later!("Instead of in separate windows"),
             Control::Switch,
         )],
     },

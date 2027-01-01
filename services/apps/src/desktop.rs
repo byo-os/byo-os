@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 pub use byo_kit::component::is_installed as exists;
+use byo_kit::localized::Domain;
 use byo_kit::uri;
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -56,23 +57,31 @@ pub struct App {
 pub struct Action {
     pub id: String,
     pub name: String,
+    /// Whether it opens another window
+    pub is_new_window: bool,
     command: String,
 }
 
 type Group = HashMap<String, String>;
 
-/// Languages from the most to the least specific, such as `pt_BR` and `pt`
-pub fn languages() -> Vec<String> {
-    let names = ["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"];
-    let all = names.iter().filter_map(|n| std::env::var(n).ok());
-    let first = all.into_iter().find(|v| !v.is_empty()).unwrap_or_default();
-    let mut languages = Vec::new();
-    for language in first.split(':') {
-        let language = language.split(['.', '@']).next().unwrap_or_default();
-        let parts = [language, language.split('_').next().unwrap_or_default()];
-        for part in parts {
-            if !matches!(part, "" | "C" | "POSIX") && !languages.iter().any(|l| l == part) {
-                languages.push(part.to_owned());
+/// What is in the `app.toml` files of our apps, in other languages
+const NAMES: Domain = Domain("apps");
+
+/// Languages from the most to the least specific, such as `pt_BR` and `pt`. `chosen` is `language` of the `region`,
+/// and empty for those of the system.
+pub fn languages(chosen: &str) -> Vec<String> {
+    let mut languages: Vec<String> = Vec::new();
+    for language in byo_kit::language::wanted(chosen) {
+        // These files have countries instead of scripts.
+        let name = match language.as_str() {
+            "zh-Hans" => "zh_CN".to_owned(),
+            "zh-Hant" => "zh_TW".to_owned(),
+            other => other.replace('-', "_"),
+        };
+        let main = name.split('_').next().unwrap_or_default().to_owned();
+        for part in [name, main] {
+            if !matches!(part.as_str(), "" | "C" | "POSIX") && !languages.contains(&part) {
+                languages.push(part);
             }
         }
     }
@@ -146,13 +155,19 @@ impl App {
         let groups = groups(content);
         let main = groups.get("Desktop Entry")?;
         let get = |group: &Group, key: &str| group.get(key).cloned().unwrap_or_default();
+        let is = |key| main.get(key).is_some_and(|v| v == "true" || v == "1");
+        // Those of our apps aren't in the files, but in a catalog.
+        let is_ours = is("X-BYO-Protocol") && get(main, "Exec").starts_with("byo-");
         let local = |group: &Group, key: &str| {
             let mut found = languages
                 .iter()
                 .filter_map(|l| group.get(&format!("{key}[{l}]")));
-            found.next().cloned().unwrap_or_else(|| get(group, key))
+            let found = found.next().cloned();
+            found.unwrap_or_else(|| match get(group, key) {
+                text if is_ours && !text.is_empty() => NAMES.of(&text).to_owned(),
+                text => text,
+            })
         };
-        let is = |key| main.get(key).is_some_and(|v| v == "true" || v == "1");
         if get(main, "Type") != "Application" || is("Hidden") {
             return None;
         }
@@ -174,9 +189,21 @@ impl App {
             Some(Action {
                 id: id.to_owned(),
                 name: local(group, "Name"),
+                is_new_window: ["new-window", "NewWindow"].contains(&id)
+                    || get(group, "Name") == "New Window",
                 command: get(group, "Exec"),
             })
         });
+        let keywords = get(main, "Keywords");
+        // The catalog has all of ours as one text. In English, too, as some people are used to that.
+        let translated = Some(keywords.trim_end_matches(';')).filter(|k| is_ours && !k.is_empty());
+        let translated = translated
+            .map(|k| NAMES.of(k))
+            .filter(|t| !keywords.starts_with(t));
+        let keywords = match translated {
+            Some(translated) => format!("{translated};{keywords}"),
+            None => local(main, "Keywords"),
+        };
         let types = get(main, "MimeType");
         // Only ours know the event for it.
         let shares = Some(get(main, "X-BYO-Share")).filter(|_| is("X-BYO-Protocol"));
@@ -196,7 +223,7 @@ impl App {
             accent: Some(get(main, "X-BYO-Accent"))
                 .filter(|c| is_color(c))
                 .unwrap_or_default(),
-            keywords: list(&local(main, "Keywords")).collect::<Vec<_>>().join(" "),
+            keywords: list(&keywords).collect::<Vec<_>>().join(" "),
             categories: list(&get(main, "Categories")).collect::<Vec<_>>().join(" "),
             types: list(&types).map(str::to_owned).collect(),
             shares: list(&shares).map(str::to_owned).collect(),

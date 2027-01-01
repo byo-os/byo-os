@@ -19,6 +19,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 use byo_kit::routes;
+use byo_kit::tr;
 
 const APP: &str = "org.byo.RemoteApps";
 const SERVICE: &str = linked::COMPUTERS;
@@ -156,6 +157,7 @@ fn read_apps(props: &[Prop]) -> Vec<Entry> {
 
 impl App {
     fn new(out: SharedOut) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&TYPES)?;
             em.observe("opener")?;
@@ -380,10 +382,10 @@ impl App {
         let error = get(props, "error").map(|error| match get(props, "message") {
             Some(message) => message.to_owned(),
             None => match error {
-                "offline" => "There is no connection to this computer.".to_owned(),
-                "gone" => "It no longer exists.".to_owned(),
-                "no-app" => "No app can open this item.".to_owned(),
-                _ => "The remote apps service isn’t responding.".to_owned(),
+                "offline" => tr!("There is no connection to this computer.").to_owned(),
+                "gone" => tr!("It no longer exists.").to_owned(),
+                "no-app" => tr!("No app can open this item.").to_owned(),
+                _ => tr!("The remote apps service isn’t responding.").to_owned(),
             },
         });
         match (asked, error) {
@@ -408,7 +410,7 @@ impl App {
             (Asked::Kept(id), error) => {
                 self.load(&id);
                 if let Some(error) = error {
-                    self.tell("Can’t change the launcher", &error);
+                    self.tell(tr!("Can’t change the launcher"), &error);
                 }
             }
             (Asked::Installed(id), error) => {
@@ -417,11 +419,13 @@ impl App {
                 let error = error.filter(|_| get(props, "error") != Some("cancelled"));
                 if let Some(error) = error {
                     let name = self.with_id(&id).map_or("", |c| &c.name).to_owned();
-                    let title = format!("Can’t install the helper on “{name}”");
+                    let title = tr!("Can’t install the helper on “{name}”", name);
                     match get(props, "details") {
                         Some(details) => {
                             let alert = Alert::new(&title).text(&error);
-                            let alert = alert.button("ok", "OK").button("more", "More Info");
+                            let alert = alert
+                                .button("ok", tr!("OK"))
+                                .button("more", tr!("More Info"));
                             let question = Question::Failed(details.to_owned());
                             self.question(question, alert.with("cancel", "ok"));
                         }
@@ -462,7 +466,7 @@ impl App {
                     &id,
                     "remove",
                     &[],
-                    Asked::Other("Can’t remove this computer"),
+                    Asked::Other(tr!("Can’t remove this computer")),
                 );
             }
             (Some(Question::Install(id)), "install") => {
@@ -485,7 +489,7 @@ impl App {
                     &id,
                     "launch",
                     &command,
-                    Asked::Other("Can’t run the command"),
+                    Asked::Other(tr!("Can’t run the command")),
                 );
             }
             _ => {}
@@ -493,7 +497,7 @@ impl App {
     }
 
     fn set_terminals(&mut self, to: &str) {
-        let asked = Asked::Other("Can’t change your SSH configuration");
+        let asked = Asked::Other(tr!("Can’t change your SSH configuration"));
         self.ask(SERVICE, "ssh-config", &[val("to", to)], asked);
     }
 
@@ -540,9 +544,19 @@ impl App {
         match name {
             "add" => self.start_adding(seat),
             "close" => self.close(),
-            "connect" => self.ask_of(&id, "connect", &[], Asked::Other("Can’t connect")),
-            "disconnect" => self.ask_of(&id, "disconnect", &[], Asked::Other("Can’t disconnect")),
-            "refresh" => self.ask_of(&id, "refresh", &[], Asked::Other("Can’t refresh the list")),
+            "connect" => self.ask_of(&id, "connect", &[], Asked::Other(tr!("Can’t connect"))),
+            "disconnect" => self.ask_of(
+                &id,
+                "disconnect",
+                &[],
+                Asked::Other(tr!("Can’t disconnect")),
+            ),
+            "refresh" => self.ask_of(
+                &id,
+                "refresh",
+                &[],
+                Asked::Other(tr!("Can’t refresh the list")),
+            ),
             "files" => {
                 let Some(opener) = self.opener.clone() else {
                     return false;
@@ -552,42 +566,53 @@ impl App {
                     &opener,
                     "open",
                     &props,
-                    Asked::Other("Can’t show the files"),
+                    Asked::Other(tr!("Can’t show the files")),
                 );
             }
             "run" => {
-                let alert = Alert::new(&format!("Run a command on “{}”", computer.name));
-                let text = "The command has to be an app that works with BYO/OS. It quits when the connection is lost.";
+                let alert = Alert::new(&tr!("Run a command on “{name}”", name = computer.name));
+                let text = tr!(
+                    "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+                );
                 let alert = alert
                     .text(text)
                     .field("", "byo-notes")
-                    .button("run", "Run")
+                    .button("run", tr!("Run"))
                     .cancel();
                 self.question(Question::Command(id), alert);
             }
             "remove" => {
-                let alert = Alert::new(&format!("Remove “{}”?", computer.name));
-                let text = "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on \
-                            the other computer.";
-                let alert = alert.text(text).danger("remove", "Remove").cancel();
+                let alert = Alert::new(&tr!("Remove “{name}”?", name = computer.name));
+                let text = tr!(
+                    "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on \
+                            the other computer."
+                );
+                let alert = alert.text(text).danger("remove", tr!("Remove")).cancel();
                 self.question(Question::Remove(id), alert);
             }
             "install" => {
-                let alert = Alert::new(&format!("Install the helper on “{}”?", computer.name));
-                let text = "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps \
-                            them running while the connection is lost. If there is none for its system yet, it is built first.";
-                let alert = alert.text(text).button("install", "Install").cancel();
+                let alert = Alert::new(&tr!(
+                    "Install the helper on “{name}”?",
+                    name = computer.name
+                ));
+                let text = tr!(
+                    "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps \
+                            them running while the connection is lost. If there is none for its system yet, it is built first."
+                );
+                let alert = alert.text(text).button("install", tr!("Install")).cancel();
                 self.question(Question::Install(id), alert);
             }
             "terminals" if self.has_terminals => self.set_terminals("off"),
             "terminals" => {
-                let text = "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. \
-                            Devices are included once you’ve connected to them here.";
-                let alert = Alert::new("Use linked devices in terminals?").text(text);
-                self.question(Question::Terminals, alert.button("on", "Add").cancel());
+                let text = tr!(
+                    "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. \
+                            Devices are included once you’ve connected to them here."
+                );
+                let alert = Alert::new(tr!("Use linked devices in terminals?")).text(text);
+                self.question(Question::Terminals, alert.button("on", tr!("Add")).cancel());
             }
             "stop-install" => {
-                self.ask_of(&id, "stop-install", &[], Asked::Other("Can’t stop it"));
+                self.ask_of(&id, "stop-install", &[], Asked::Other(tr!("Can’t stop it")));
             }
             "toolbar" => {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]));
@@ -608,7 +633,12 @@ impl App {
         };
         let app = val("app", &*entry.id);
         match name {
-            "open" => self.ask_of(&id, "launch", &[app], Asked::Other("Can’t open the app")),
+            "open" => self.ask_of(
+                &id,
+                "launch",
+                &[app],
+                Asked::Other(tr!("Can’t open the app")),
+            ),
             "keep" => {
                 let to = val("to", if entry.is_kept { "off" } else { "on" });
                 self.ask_of(&id, "keep", &[app, to], Asked::Kept(id.clone()));
@@ -784,6 +814,9 @@ impl App {
             | Command::Destroy { kind, .. } => TYPES.iter().any(|t| *kind == **t),
             _ => false,
         };
+        if byo_kit::formats::is_new(&commands) {
+            self.draw();
+        }
         let theirs: Vec<_> = commands.iter().filter(|c| is_theirs(c)).cloned().collect();
         if !theirs.is_empty() {
             self.tree.apply(&theirs, str::to_owned, |_, _| ());

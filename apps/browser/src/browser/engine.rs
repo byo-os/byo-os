@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use super::{APP, Asked, Browser};
 use crate::asks::Ask;
@@ -150,7 +151,7 @@ impl Browser {
             }
             "app_display_error_dialog" => {
                 let note = [
-                    val("app", "Browser"),
+                    val("app", tr!("Browser")),
                     val("app-id", APP),
                     val("summary", value.get("message").text()),
                 ];

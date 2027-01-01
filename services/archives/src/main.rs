@@ -39,6 +39,7 @@ fn main() {
     let out = SharedOut::new(io::stdout());
     let store = Store::new(cache.clone());
     let service = Arc::new(Service::new(store, out.clone(), watch.clone()));
+    byo_kit::formats::observe(&out);
     service.start();
     {
         let service = service.clone();

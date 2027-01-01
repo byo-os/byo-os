@@ -1226,6 +1226,26 @@ msgid "translate;translation;translator;language;foreign;phrases;interpreter"
 msgstr ""
 
 #. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr ""
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr ""
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr ""
+
+#. The name of an app
 #: apps/video-editor/app.toml
 msgid "Video Editor"
 msgstr ""

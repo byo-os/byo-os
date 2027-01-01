@@ -10,6 +10,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::{files, split};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use super::{APP, App, Win, index_of};
 use crate::content::{self, Block, Kind};
@@ -25,53 +26,57 @@ use crate::{settings, words};
 const LINE: Entry = ("-", "", "");
 const MENUS: [(&str, &[Entry]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("library", "Show Library", "Ctrl+Shift+L"),
-            ("export", "Export Highlights…", ""),
+            ("library", tr_later!("Show Library"), "Ctrl+Shift+L"),
+            ("export", tr_later!("Export Highlights…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy", "Copy", "Ctrl+C"),
-            ("select-all", "Select All", "Ctrl+A"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("select-all", tr_later!("Select All"), "Ctrl+A"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
             LINE,
-            ("highlight-yellow", "Highlight", "Ctrl+Shift+H"),
-            ("note", "Add Note…", "Ctrl+Shift+N"),
+            ("highlight-yellow", tr_later!("Highlight"), "Ctrl+Shift+H"),
+            ("note", tr_later!("Add Note…"), "Ctrl+Shift+N"),
         ],
     ),
     (
-        "Go",
+        trc_later!("menu", "Go"),
         &[
-            ("next", "Next Page", ""),
-            ("previous", "Previous Page", ""),
-            ("next-chapter", "Next Chapter", "Ctrl+Alt+Right"),
-            ("previous-chapter", "Previous Chapter", "Ctrl+Alt+Left"),
+            ("next", tr_later!("Next Page"), ""),
+            ("previous", tr_later!("Previous Page"), ""),
+            ("next-chapter", tr_later!("Next Chapter"), "Ctrl+Alt+Right"),
+            (
+                "previous-chapter",
+                tr_later!("Previous Chapter"),
+                "Ctrl+Alt+Left",
+            ),
             LINE,
-            ("back", "Go Back", "Ctrl+["),
-            ("start", "Beginning of Book", ""),
+            ("back", tr_later!("Go Back"), "Ctrl+["),
+            ("start", tr_later!("Beginning of Book"), ""),
             LINE,
-            ("bookmark", "Bookmark This Page", "Ctrl+D"),
-            ("speak", "Speak Text", ""),
+            ("bookmark", tr_later!("Bookmark This Page"), "Ctrl+D"),
+            ("speak", tr_later!("Speak Text"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Larger Text", "Ctrl+="),
-            ("smaller", "Smaller Text", "Ctrl+-"),
+            ("larger", tr_later!("Larger Text"), "Ctrl+="),
+            ("smaller", tr_later!("Smaller Text"), "Ctrl+-"),
             LINE,
-            ("layout-pages", "Pages", ""),
-            ("layout-scroll", "Continuous Scroll", ""),
+            ("layout-pages", tr_later!("Pages"), ""),
+            ("layout-scroll", tr_later!("Continuous Scroll"), ""),
             LINE,
-            ("fullscreen", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("fullscreen", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -101,10 +106,10 @@ enum Side {
 
 impl Side {
     const ALL: [(Self, &str, &str); 4] = [
-        (Self::Contents, "contents", "Contents"),
-        (Self::Bookmarks, "bookmarks", "Bookmarks"),
-        (Self::Highlights, "highlights", "Highlights"),
-        (Self::Search, "search", "Search"),
+        (Self::Contents, "contents", tr_later!("Contents")),
+        (Self::Bookmarks, "bookmarks", tr_later!("Bookmarks")),
+        (Self::Highlights, "highlights", tr_later!("Highlights")),
+        (Self::Search, "search", tr_later!("Search")),
     ];
 }
 
@@ -508,7 +513,7 @@ impl App {
         };
         if let Err(e) = self.states.put(&book.key, book.state.clone()) {
             tracing::error!("can't save the state of a book: {e}");
-            self.tell("Your place in the book couldn’t be saved to the disk.");
+            self.tell(tr!("Your place in the book couldn’t be saved to the disk."));
         }
     }
 
@@ -678,17 +683,17 @@ impl App {
                 })
                 .collect();
             let note = if highlight.note.is_empty() {
-                "Add Note…"
+                tr!("Add Note…")
             } else {
-                "Edit Note…"
+                tr!("Edit Note…")
             };
             rows.extend([Row::Line, Row::new("edit-note", note)]);
             rows.extend(
-                (!highlight.note.is_empty()).then(|| Row::new("delete-note", "Delete Note")),
+                (!highlight.note.is_empty()).then(|| Row::new("delete-note", tr!("Delete Note"))),
             );
             rows.extend([
-                Row::new("copy-highlight", "Copy"),
-                Row::new("remove-highlight", "Remove Highlight"),
+                Row::new("copy-highlight", tr!("Copy")),
+                Row::new("remove-highlight", tr!("Remove Highlight")),
             ]);
             self.open_popup(Win::Book(number), rows, event);
             if let Some(popup) = &mut self.popup {
@@ -756,9 +761,9 @@ impl App {
         book.about = Some(at);
         let window = book.window();
         self.page(|page| {
-            Alert::new("Note")
-                .field(&note, "Note")
-                .button("ok", "Save")
+            Alert::new(tr!("Note"))
+                .field(&note, tr!("Note"))
+                .button("ok", tr!("Save"))
                 .cancel()
                 .parent(&window)
                 .put(&format!("{window}-alert-note"), page);
@@ -862,7 +867,7 @@ impl App {
             "export" => {
                 let props = [
                     val("mode", "save"),
-                    val("title", "Export Highlights"),
+                    val("title", tr!("Export Highlights")),
                     val(
                         "name",
                         format!("{}.md", book.title.replace(['/', '\n'], " ")),
@@ -1006,8 +1011,8 @@ impl App {
                     self.alert(
                         &id,
                         &window,
-                        "The highlights couldn’t be exported",
-                        "The file couldn’t be written.",
+                        tr!("The highlights couldn’t be exported"),
+                        tr!("The file couldn’t be written."),
                     );
                 }
             }
@@ -1113,7 +1118,12 @@ fn number_in(props: &[Prop], name: &str) -> Option<f64> {
 fn foot(book: &BookWindow, class: &str) -> Part {
     let share = words::share(book.share());
     let text = match book.reading.page() {
-        Some((page, count)) => format!("Page {page} of {count} in this section · {share}"),
+        Some((page, count)) => tr!(
+            "Page {page} of {count} in this section · {share}",
+            page,
+            count,
+            share
+        ),
         None => share,
     };
     let has_next = book.part + 1 < book.parts.len() || book.page + 1 < book.sizes.len();
@@ -1137,16 +1147,16 @@ fn foot(book: &BookWindow, class: &str) -> Part {
         if !is_paged {
             return page.view(id, "w-full flex-col items-center gap-3 pt-10", |page| {
                 if has_next {
-                    button(&book.id("do-next"), "Next Section", "", page);
+                    button(&book.id("do-next"), tr!("Next Section"), "", page);
                 }
                 page.text(&format!("{id}-text"), &text, &format!("text-xs {class}"));
             });
         }
         let label = |name: &str| {
             if name == "next" {
-                "Next Page"
+                tr!("Next Page")
             } else {
-                "Previous Page"
+                tr!("Previous Page")
             }
         };
         page.view(
@@ -1169,7 +1179,7 @@ fn navigation(book: &BookWindow) -> Vec<Prop> {
     vec![
         val("toolbar", book.id("bar-top")),
         val("title", &*book.title),
-        val("sidebar-title", "Contents"),
+        val("sidebar-title", tr!("Contents")),
         val("class", "w-full h-full"),
         val(
             "showing",
@@ -1218,11 +1228,11 @@ fn draw_window(book: &BookWindow, page: &mut Page) {
             ];
             page.put("toolbar", &id("bar-top"), &bar);
             // This only says how much space there is.
-            page.put("view", &id("size"), &[val("class", "absolute top-0 left-0 w-full h-px pointer-events-none"), val("events", "resize")]);
+            page.put("view", &id("size"), &[val("class", "absolute top-0 start-0 w-full h-px pointer-events-none"), val("events", "resize")]);
             page.put_with("view", &id("rest"), &rest, |page| {
                 page.put_with("navigation-view", &id("nav"), &navigation(book), |page| {
                     page.slot("sidebar", |page| {
-                        page.view(&id("left"), "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric", |page| {
+                        page.view(&id("left"), "w-full h-full flex-col skin-sidebar-back rounded-es-concentric", |page| {
                             page.view(&id("top"), split::ABOVE_LIST, |_| ());
                             let list = [val("class", "w-full flex-1 min-h-0"), val("count", "0")];
                             page.put("source-list", &id("list"), &list);
@@ -1308,11 +1318,11 @@ impl Drawn {
 
 fn label(book: &BookWindow, name: &str) -> String {
     let label = match name {
-        "bookmark" if book.bookmark().is_some() => "Remove Bookmark",
-        "fullscreen" if book.is_full => "Exit Full Screen",
+        "bookmark" if book.bookmark().is_some() => tr!("Remove Bookmark"),
+        "fullscreen" if book.is_full => tr!("Exit Full Screen"),
         _ => {
             let mut all = MENUS.iter().flat_map(|(_, entries)| entries.iter());
-            all.find(|(n, ..)| *n == name).map_or("", |e| e.1)
+            all.find(|(n, ..)| *n == name).map_or("", |e| tr_now!(e.1))
         }
     };
     label.to_owned()
@@ -1332,14 +1342,14 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
         true if book.shows_side => None,
         true => Some(button(
             "contents",
-            "Contents",
+            tr!("Contents"),
             "sf:list.bullet fd:view-list",
             false,
         )),
         false => {
             let props = [
                 val("name", "sidebar"),
-                val("label", "Contents"),
+                val("label", tr!("Contents")),
                 val("icon", "sf:sidebar.left fd:sidebar-show"),
                 val("toggles", book.id("nav")),
                 flag("always"),
@@ -1351,7 +1361,7 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
     };
     let title = Part::new("toolbar-item", book.id("name"), |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "80"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -1389,23 +1399,23 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
     }
     all.push(button(
         "back",
-        "Go Back",
+        tr!("Go Back"),
         "sf:arrow.uturn.backward fd:edit-undo",
         false,
     ));
     all.push(look);
     all.push(button(
         "find",
-        "Find",
+        tr!("Find"),
         "sf:magnifyingglass fd:edit-find",
         false,
     ));
     all.push(button(
         "bookmark",
         if is_marked {
-            "Remove Bookmark"
+            tr!("Remove Bookmark")
         } else {
-            "Bookmark This Page"
+            tr!("Bookmark This Page")
         },
         icon,
         is_marked,
@@ -1417,7 +1427,7 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
 fn top(book: &BookWindow) -> Vec<Part> {
     let options: Vec<_> = Side::ALL
         .iter()
-        .map(|(_, name, label)| format!("{name}={label}"))
+        .map(|(_, name, label)| format!("{name}={}", tr_now!(label)))
         .collect();
     let now = Side::ALL
         .iter()
@@ -1431,7 +1441,7 @@ fn top(book: &BookWindow) -> Vec<Part> {
                 let props = [
                     val("options", options.join("\n")),
                     val("value", now),
-                    val("aria-label", "Show"),
+                    val("aria-label", tr!("Show")),
                     val("events", "change"),
                     val("class", "w-full"),
                 ];
@@ -1442,8 +1452,8 @@ fn top(book: &BookWindow) -> Vec<Part> {
     if book.side == Side::Search {
         all.push(Part::new("text-field", book.id("find"), |id, page| {
             let props = [
-                val("placeholder", "Search in Book"),
-                val("aria-label", "Search in book"),
+                val("placeholder", tr!("Search in Book")),
+                val("aria-label", tr!("Search in book")),
                 val("purpose", "search"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -1452,12 +1462,12 @@ fn top(book: &BookWindow) -> Vec<Part> {
         }));
     }
     let note = match book.side {
-        Side::Contents if book.contents.is_empty() => "This book has no table of contents.",
-        Side::Bookmarks if book.state.bookmarks.is_empty() => "No Bookmarks",
-        Side::Highlights if book.state.highlights.is_empty() => "No Highlights",
-        Side::Search if book.asked.is_some() => "Searching…",
+        Side::Contents if book.contents.is_empty() => tr!("This book has no table of contents."),
+        Side::Bookmarks if book.state.bookmarks.is_empty() => tr!("No Bookmarks"),
+        Side::Highlights if book.state.highlights.is_empty() => tr!("No Highlights"),
+        Side::Search if book.asked.is_some() => tr!("Searching…"),
         Side::Search if book.found.is_empty() && !book.typed.trim().is_empty() => {
-            "Press Enter to search."
+            tr!("Press Enter to search.")
         }
         _ => "",
     };
@@ -1492,9 +1502,9 @@ fn rows(book: &BookWindow) -> (Vec<Part>, Option<usize>) {
             },
         )
     };
-    let remove = |what: &str| {
+    let remove = |label: &str| {
         vec![
-            val("action", format!("Remove {what}")),
+            val("action", label),
             val("action-icon", "sf:trash fd:user-trash"),
         ]
     };
@@ -1509,8 +1519,14 @@ fn rows(book: &BookWindow) -> (Vec<Part>, Option<usize>) {
         }
         Side::Bookmarks => {
             let rows = book.state.bookmarks.iter().enumerate();
-            let rows =
-                rows.map(|(i, b)| row(i, &b.text, &chapter_of(&b.place), remove("Bookmark")));
+            let rows = rows.map(|(i, b)| {
+                row(
+                    i,
+                    &b.text,
+                    &chapter_of(&b.place),
+                    remove(tr!("Remove Bookmark")),
+                )
+            });
             (rows.collect(), book.bookmark())
         }
         Side::Highlights => {
@@ -1522,7 +1538,7 @@ fn rows(book: &BookWindow) -> (Vec<Part>, Option<usize>) {
                 } else {
                     cut(&h.note, 200)
                 };
-                row(i, &text, &detail, remove("Highlight"))
+                row(i, &text, &detail, remove(tr!("Remove Highlight")))
             });
             (rows.collect(), None)
         }

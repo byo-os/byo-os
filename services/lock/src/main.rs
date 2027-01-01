@@ -30,6 +30,7 @@ use byo_kit::motion::FIRM;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::wallpaper::{self, Fit};
 
 use bus::{Event, Tell};
@@ -179,6 +180,7 @@ impl Screen {
                 "wallpaper",
                 "window-manager",
             ])?;
+            byo_kit::formats::begin();
             em.observe(byo_kit::formats::OBSERVED)?;
             for (id, domain, key, default) in SETTINGS {
                 em.upsert(
@@ -425,9 +427,9 @@ impl Screen {
         if self.is_broken || self.people.is_empty() {
             tracing::error!("the screen can't be locked, as nobody could open it again");
             let note = [
-                val("title", "The screen can’t be locked"),
-                val("body", "Passwords can’t be checked on this computer."),
-                val("app-name", "Lock"),
+                val("title", tr!("The screen can’t be locked")),
+                val("body", tr!("Passwords can’t be checked on this computer.")),
+                val("app-name", tr!("Lock")),
             ];
             self.page(|page| page.put("notification", "broken", &note));
             return false;
@@ -668,7 +670,7 @@ impl Screen {
             Say::End(Ok(())) => (self.is_ready, self.is_busy) = (true, false),
             Say::End(Err(error)) => {
                 self.message = match &*error {
-                    "" => ("Incorrect password".to_owned(), true),
+                    "" => (tr!("Incorrect password").to_owned(), true),
                     _ => (error, true),
                 };
                 (self.is_busy, self.early, self.talk) = (false, None, None);
@@ -1297,7 +1299,13 @@ fn main() {
     loop {
         let wait = screen.tick(Instant::now());
         match inputs.recv_timeout(wait) {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| screen.command(c)),
+            Ok(Input::Commands(commands)) => {
+                let is_new = byo_kit::formats::is_new(&commands);
+                commands.into_iter().for_each(|c| screen.command(c));
+                if is_new {
+                    screen.draw();
+                }
+            }
             Ok(Input::Say(number, say)) => screen.heard(number, say),
             Ok(Input::Bus(event)) => screen.bus(&event),
             Ok(Input::Wall(wall, picture)) => screen.painted(&wall, &picture),

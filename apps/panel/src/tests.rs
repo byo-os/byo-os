@@ -1173,7 +1173,7 @@ fn phone(now: Instant) -> Panel<Vec<u8>> {
         "+view phone-bar order=656000",
         "+reserve space top=44 safe",
         "h-[44px]",
-        "content=\"87%\"",
+        "content=87%",
         "background-image=\"$img(10)\"",
     ];
     for expected in expected {
@@ -1503,7 +1503,7 @@ fn the_status_bar_leaves_space_for_a_camera() {
         now,
     );
     assert!(
-        out.contains("+view phone-battery ") && !out.contains("content=\"87%\""),
+        out.contains("+view phone-battery ") && !out.contains("content=87%"),
         "{out}"
     );
     assert!(out.contains("+view phone-sign-12 "), "{out}");

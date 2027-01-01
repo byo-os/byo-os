@@ -26,7 +26,8 @@ pub fn find() -> Facts {
     let home = names.home.trim_end_matches('/').len();
     names.home.truncate(home);
     let mut computer = Vec::new();
-    for (name, value) in byo_about::facts() {
+    // The report is in English, as it is for those who make this.
+    for (name, value) in byo_kit::localized::within("en", byo_about::facts) {
         match name {
             "Name" => names.computer = value,
             _ => computer.push(format!("{name}: {value}")),

@@ -1007,8 +1007,8 @@ fn search_fields_have_a_sign_in_some_themes() {
     let sign = "+icon app_-f-sign ";
     let out = t.send("+appearance settings:look search-sign=right");
     has(&out, sign);
-    has(&out, "right-1.5");
-    has(&out, "pr-6.5");
+    has(&out, "end-1.5");
+    has(&out, "pe-6.5");
     // It is there from the start in others.
     has(
         &t.send("?expand 1 app:g kind=text-field purpose=search"),
@@ -1017,7 +1017,7 @@ fn search_fields_have_a_sign_in_some_themes() {
     has_not(&t.send("?expand 2 app:h kind=text-field"), "+icon");
     let out = t.send("+appearance settings:look search-sign=none");
     has(&out, "-icon app_-f-sign");
-    has_not(&out, "pr-6.5");
+    has_not(&out, "pe-6.5");
 }
 
 #[test]

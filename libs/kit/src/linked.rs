@@ -14,6 +14,7 @@ use crate::out::val;
 use crate::page::shorten;
 use crate::plain::line;
 use crate::props::get;
+use crate::tr;
 
 pub const DEVICE: &str = "linked-device";
 /// Whose the devices of others are
@@ -134,8 +135,8 @@ impl Device {
     pub fn away(&self) -> Option<&'static str> {
         match self.state {
             State::Online => None,
-            State::Asleep => Some("Asleep"),
-            State::Offline => Some("Offline"),
+            State::Asleep => Some(tr!("Asleep")),
+            State::Offline => Some(tr!("Offline")),
         }
     }
 
@@ -176,13 +177,13 @@ pub fn icon_of(kind: &str) -> &'static str {
 /// What a kind of device is called
 pub fn word_of(kind: &str) -> &'static str {
     match kind {
-        "laptop" => "Laptop",
-        "desktop" => "Desktop computer",
-        "phone" => "Phone",
-        "tablet" => "Tablet",
+        "laptop" => tr!("Laptop"),
+        "desktop" => tr!("Desktop computer"),
+        "phone" => tr!("Phone"),
+        "tablet" => tr!("Tablet"),
         "tv" => "TV",
-        "server" => "Server",
-        _ => "Device",
+        "server" => tr!("Server"),
+        _ => tr!("Device"),
     }
 }
 
@@ -251,7 +252,7 @@ impl Computer {
 
 fn name_of(text: &str) -> String {
     match line(text, 200) {
-        name if name.is_empty() => "Unnamed Device".to_owned(),
+        name if name.is_empty() => tr!("Unnamed Device").to_owned(),
         name => shorten(&name, 40),
     }
 }
@@ -366,10 +367,10 @@ pub fn add(device: &str) -> [Prop; 1] {
 /// What to say if `byo-remote` has answered with an error. `None` if it hasn't.
 pub fn failure(answer: &[Prop], name: &str) -> Option<String> {
     let text = match (get(answer, "error")?, get(answer, "message")) {
-        ("unhandled", _) => "The service for remote connections isn’t running.".to_owned(),
-        ("gone", _) => format!("“{name}” is no longer linked with this device."),
+        ("unhandled", _) => tr!("The service for remote connections isn’t running.").to_owned(),
+        ("gone", _) => tr!("“{name}” is no longer linked with this device.", name),
         (_, Some(message)) if !message.trim().is_empty() => line(message, 300),
-        _ => format!("Couldn’t connect to “{name}”."),
+        _ => tr!("Couldn’t connect to “{name}”.", name),
     };
     Some(text)
 }
@@ -377,7 +378,7 @@ pub fn failure(answer: &[Prop], name: &str) -> Option<String> {
 /// The same for the answer to [`add`]. If there is no computer in it, one can't sign in there.
 pub fn not_added(answer: &[Prop], name: &str) -> Option<String> {
     let is_there = get(answer, "computer").is_some();
-    let other = || (!is_there).then(|| format!("“{name}” doesn’t allow remote access."));
+    let other = || (!is_there).then(|| tr!("“{name}” doesn’t allow remote access.", name));
     failure(answer, name).or_else(other)
 }
 

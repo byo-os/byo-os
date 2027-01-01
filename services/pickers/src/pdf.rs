@@ -3,6 +3,7 @@
 //! What is written is always a new file with only what can still be reached. So nothing of what was replaced stays in it,
 //! as it would if changes were only added to the end.
 
+use byo_kit::tr;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{Read as _, Write as _};
 
@@ -444,13 +445,13 @@ impl Document {
             document.search();
         }
         if document.trailer.get("Encrypt").is_some() {
-            return Err("This document is password-protected".into());
+            return Err(tr!("This document is password-protected").into());
         }
         if document.sheets().is_empty() {
-            return Err("This isn’t a valid PDF".into());
+            return Err(tr!("This isn’t a valid PDF").into());
         }
         let last = document.places.keys().max().copied().unwrap_or(0);
-        document.next = last.checked_add(1).ok_or("This isn’t a valid PDF")?;
+        document.next = last.checked_add(1).ok_or(tr!("This isn’t a valid PDF"))?;
         Ok(document)
     }
 
@@ -795,14 +796,14 @@ impl Document {
         let mut data = self.bytes(data).to_vec();
         for (i, filter) in filters.iter().enumerate() {
             if !filter.is_name("FlateDecode") && !filter.is_name("Fl") {
-                return Err("This document uses a feature that isn’t supported".into());
+                return Err(tr!("This document uses a feature that isn’t supported").into());
             }
             let mut unpacked = Vec::new();
             let decoder = flate2::read::ZlibDecoder::new(&data[..]);
             // The end is often missing, but what comes before it can be read.
             let result = decoder.take(MOST).read_to_end(&mut unpacked);
             if unpacked.is_empty() && !data.is_empty() {
-                result.map_err(|_| "This document is damaged".to_owned())?;
+                result.map_err(|_| tr!("This document is damaged").to_owned())?;
             }
             data = match settings.get(i).and_then(Object::dict) {
                 Some(settings) => self.predict(settings, unpacked)?,
@@ -823,7 +824,7 @@ impl Document {
             return Ok(data);
         }
         if kind < 10 {
-            return Err("This document uses a feature that isn’t supported".into());
+            return Err(tr!("This document uses a feature that isn’t supported").into());
         }
         let bits = int("Colors", 1) * int("BitsPerComponent", 8);
         let (pixel, row) = (

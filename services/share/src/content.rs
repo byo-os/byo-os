@@ -11,6 +11,7 @@ use byo_kit::page::{cut, shorten};
 use byo_kit::props::get;
 use byo_kit::types::{self, FOLDER, TEXT, UNKNOWN};
 use byo_kit::uri;
+use byo_kit::{tr, trn};
 
 /// How a target says that it takes links
 pub const LINK: &str = "text/uri-list";
@@ -202,10 +203,10 @@ impl Content {
         match (&self.files[..], &self.text, &self.url) {
             _ if !self.title.trim().is_empty() => self.title.replace('\n', " "),
             ([file], ..) => shorten(&file.name(), 60),
-            ([_, _, ..], ..) => format!("{} files", self.files.len()),
+            ([_, _, ..], ..) => trn!("{count} file", "{count} files", self.files.len()),
             (_, Some(text), _) => first(text),
             (_, _, Some(url)) => host_of(url).to_owned(),
-            _ => "No content".to_owned(),
+            _ => tr!("No content").to_owned(),
         }
     }
 
@@ -215,16 +216,18 @@ impl Content {
         let mut parts = Vec::new();
         match &self.files[..] {
             [] => {}
-            [file] if file.is_folder() => parts.push("Folder".to_owned()),
+            [file] if file.is_folder() => parts.push(tr!("Folder").to_owned()),
             [file] => {
                 if !self.title.trim().is_empty() {
                     parts.push(shorten(&file.name(), 40));
                 }
                 parts.push(formats::bytes(size));
             }
-            files if self.has_folder() => parts.push(format!("{} files", files.len())),
+            files if self.has_folder() => {
+                parts.push(trn!("{count} file", "{count} files", files.len()))
+            }
             files => {
-                parts.push(format!("{} files", files.len()));
+                parts.push(trn!("{count} file", "{count} files", files.len()));
                 parts.push(formats::bytes(size));
             }
         }
@@ -294,7 +297,8 @@ pub fn file_name(name: &str) -> String {
         .collect();
     let name = byo_kit::files::allowed(name.trim().trim_start_matches('.'));
     match name.is_empty() {
-        true => "Shared".to_owned(),
+        // Translators: The name of a file with something that was shared and has no title
+        true => tr!("Shared").to_owned(),
         false => name,
     }
 }

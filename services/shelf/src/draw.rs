@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, shorten};
+use byo_kit::tr;
 
 use crate::shelf::{Item, Shelf, What};
 
@@ -151,13 +152,13 @@ pub fn all(shelf: &Shelf, parts: &mut All, page: &mut Page) {
 
 fn head(shelf: &Shelf) -> Vec<Part> {
     let title = Part::new("text", "title", |id, page| {
-        page.text(id, "Shelf", "text-xs font-medium text-fg-muted");
+        page.text(id, tr!("Shelf"), "text-xs font-medium text-fg-muted");
     });
     let mut parts = vec![title];
     if !shelf.items.is_empty() {
         parts.push(Part::new("button", "clear", |id, page| {
             let props = [
-                val("label", "Clear"),
+                val("label", tr!("Clear")),
                 val("variant", "ghost"),
                 val("size", "sm"),
             ];
@@ -165,7 +166,7 @@ fn head(shelf: &Shelf) -> Vec<Part> {
         }));
     } else if shelf.is_pinned {
         parts.push(Part::new("button", "hide", |id, page| {
-            page.put("button", id, &cross("Hide Shelf"));
+            page.put("button", id, &cross(tr!("Hide Shelf")));
         }));
     }
     parts
@@ -188,7 +189,7 @@ fn empty() -> Part {
         );
         page.view(id, &class, |page| {
             let class = "text-xs text-fg-muted text-center";
-            page.text("empty-text", "Drop items here", class);
+            page.text("empty-text", tr!("Drop items here"), class);
         });
     })
 }
@@ -238,9 +239,9 @@ fn tile(item: &Item) -> Part {
             });
             let class = "text-xs text-fg whitespace-nowrap";
             page.text(&format!("n{number}"), &shorten(&item.name, 18), class);
-            let class = "absolute right-0 top-0 flex-row";
+            let class = "absolute end-0 top-0 flex-row";
             page.view(&format!("c{number}"), class, |page| {
-                let label = format!("Remove “{}”", item.name);
+                let label = tr!("Remove “{name}”", name = item.name);
                 page.put("button", &format!("x{number}"), &cross(&label));
             });
         });
@@ -280,7 +281,7 @@ fn every() -> Part {
                 val("size", "14"),
             ];
             page.put("icon", "every-icon", &icon);
-            page.text("every-text", "Drag All", "text-xs text-fg");
+            page.text("every-text", tr!("Drag All"), "text-xs text-fg");
         });
     })
 }

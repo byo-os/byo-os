@@ -692,7 +692,7 @@ impl Window {
             None => "",
         };
         let class = format!(
-            "absolute right-1 top-0 w-11 h-11 items-center justify-center pointer-events-auto \
+            "absolute end-1 top-0 w-11 h-11 items-center justify-center pointer-events-auto \
              skin-menu-bar-item{open}"
         );
         let props = [val("class", class), val("events", "pointerdown,click")];

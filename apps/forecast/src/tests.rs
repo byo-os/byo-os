@@ -137,7 +137,7 @@ fn a_forecast() {
             "content=\"0.6 mm\"",
             "content=Tomorrow",
             "content=\"15 km/h from SW, gusts of 33\"",
-            "content=\"1013 hPa\"",
+            "content=\"1,013 hPa\"",
             "content=21:01",
             "label=\"Weather data from MET Norway\"",
             "label=\"CC BY 4.0\"",

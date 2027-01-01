@@ -3,9 +3,12 @@
 use std::collections::BTreeMap;
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::find::simplify;
+use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{formats, language};
+use byo_kit::{tr, trc};
 
 use crate::parts::{button, card, card_with_note, row, select, wide_row, with_own};
 use crate::undo::Value;
@@ -26,40 +29,40 @@ const KEYS: [(&str, &str); 6] = [
     ),
 ];
 
-/// Those that can be added
-const LANGUAGES: [&str; 32] = [
-    "Arabic",
-    "Bengali",
-    "Bulgarian",
-    "Catalan",
-    "Croatian",
-    "Czech",
-    "Danish",
-    "Dutch",
-    "English",
-    "Finnish",
-    "French",
-    "German",
-    "Greek",
-    "Hebrew",
-    "Hindi",
-    "Hungarian",
-    "Indonesian",
-    "Italian",
-    "Japanese",
-    "Korean",
-    "Norwegian",
-    "Polish",
-    "Portuguese",
-    "Romanian",
-    "Russian",
-    "Simplified Chinese",
-    "Spanish",
-    "Swedish",
-    "Traditional Chinese",
-    "Turkish",
-    "Ukrainian",
-    "Vietnamese",
+/// Those that can be added: their codes, and what the setting has, which is always in English
+const LANGUAGES: [(&str, &str); 32] = [
+    ("ar", "Arabic"),
+    ("bn", "Bengali"),
+    ("bg", "Bulgarian"),
+    ("ca", "Catalan"),
+    ("hr", "Croatian"),
+    ("cs", "Czech"),
+    ("da", "Danish"),
+    ("nl", "Dutch"),
+    ("en", "English"),
+    ("fi", "Finnish"),
+    ("fr", "French"),
+    ("de", "German"),
+    ("el", "Greek"),
+    ("he", "Hebrew"),
+    ("hi", "Hindi"),
+    ("hu", "Hungarian"),
+    ("id", "Indonesian"),
+    ("it", "Italian"),
+    ("ja", "Japanese"),
+    ("ko", "Korean"),
+    ("no", "Norwegian"),
+    ("pl", "Polish"),
+    ("pt", "Portuguese"),
+    ("ro", "Romanian"),
+    ("ru", "Russian"),
+    ("zh-Hans", "Simplified Chinese"),
+    ("es", "Spanish"),
+    ("sv", "Swedish"),
+    ("zh-Hant", "Traditional Chinese"),
+    ("tr", "Turkish"),
+    ("uk", "Ukrainian"),
+    ("vi", "Vietnamese"),
 ];
 
 /// The value of a menu for something that isn't set
@@ -117,6 +120,24 @@ impl Default for Writing {
             edits_languages: false,
         }
     }
+}
+
+/// How much an agent thinks. They can have others, too.
+fn effort_label(effort: &str) -> String {
+    match effort {
+        "minimal" => trc!("effort", "Minimal").to_owned(),
+        "low" => trc!("effort", "Low").to_owned(),
+        "medium" => trc!("effort", "Medium").to_owned(),
+        "high" => trc!("effort", "High").to_owned(),
+        "max" => trc!("effort", "Max").to_owned(),
+        other => formats::capital(other),
+    }
+}
+
+/// What to call a language in the setting, which has it in English
+fn language_label(name: &str) -> String {
+    let found = LANGUAGES.iter().find(|(_, known)| *known == name);
+    found.map_or_else(|| name.to_owned(), |(code, _)| language::shown(code))
 }
 
 fn is_list(key: &str) -> bool {
@@ -246,7 +267,7 @@ impl Writing {
     /// What to call someone who may get text
     fn name_of(&self, id: &str) -> String {
         if id == "ollama-cloud" {
-            return "Ollama Cloud".to_owned();
+            return tr!("Ollama Cloud").to_owned();
         }
         let all = self.providers.as_deref().unwrap_or_default();
         if let Some(provider) = all.iter().find(|p| p.id == id) {
@@ -264,30 +285,34 @@ impl Writing {
         let has_local = all.iter().any(|p| p.id.starts_with("engine:"));
         let note = match self.providers.is_some() && !has_local {
             true => {
-                "To use models on this computer, install and open an app such as Ollama (ollama.com) \
+                tr!(
+                    "To use models on this computer, install and open an app such as Ollama (ollama.com) \
                  or LM Studio (lmstudio.ai)."
+                )
             }
             false => {
-                "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+                tr!(
+                    "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+                )
             }
         };
         card_with_note("writing-who", "", note, page, |page| {
-            let mut options = "off=Off\n-".to_owned();
+            let mut options = options(&[("off", tr!("Off")), ("-", "")]);
             for p in all {
                 options += &format!("\n{}={}", p.id, p.label);
             }
-            options += "\n-\nserver=Server Address";
+            options += &format!("\n-\nserver={}", tr!("Server Address"));
             let options = with_own(&options, provider, || self.name_of(provider));
             let note = match (provider, self.provider()) {
                 (_, Some(provider)) => provider.note.as_str(),
-                ("server", _) => "Any server with an API like that of OpenAI",
+                ("server", _) => tr!("Any server with an API like that of OpenAI"),
                 _ => "",
             };
-            row("writing-provider-r", "Provider", note, page, |page| {
+            row("writing-provider-r", tr!("Provider"), note, page, |page| {
                 select("writing-provider", &options, provider, page);
             });
             if provider == "server" {
-                wide_row("writing-address-r", "Address", "", page, |page| {
+                wide_row("writing-address-r", tr!("Address"), "", page, |page| {
                     let props = [
                         val("value", self.get("address")),
                         val("placeholder", "http://localhost:8080"),
@@ -312,9 +337,13 @@ impl Writing {
         let chosen = self.get("model");
         let note = match &self.models {
             Models::Failed(why) => why.as_str(),
-            Models::Asked => "Looking for models…",
-            Models::There(all) if all.is_empty() => "This provider lists no models to choose from",
-            Models::NotAllowed => "To choose a model, allow this provider to receive text first",
+            Models::Asked => tr!("Looking for models…"),
+            Models::There(all) if all.is_empty() => {
+                tr!("This provider lists no models to choose from")
+            }
+            Models::NotAllowed => {
+                tr!("To choose a model, allow this provider to receive text first")
+            }
             _ => "",
         };
         let empty = Vec::new();
@@ -322,11 +351,11 @@ impl Writing {
             Models::There(all) => all,
             _ => &empty,
         };
-        row("writing-model-r", "Model", note, page, |page| {
+        row("writing-model-r", tr!("Model"), note, page, |page| {
             if matches!(self.models, Models::NotAllowed) {
-                return button("writing-allow", "Allow…", "default", page);
+                return button("writing-allow", tr!("Allow…"), "default", page);
             }
-            let mut options = format!("{AUTO}=Automatic\n-");
+            let mut options = options(&[(AUTO, tr!("Automatic")), ("-", "")]);
             for model in all {
                 // The first one is where the value ends.
                 if !model.id.contains('=') {
@@ -347,13 +376,11 @@ impl Writing {
         if efforts.is_empty() {
             return;
         }
-        let note = "Higher levels take longer and are rarely better for short texts";
-        row("writing-effort-r", "Effort", note, page, |page| {
-            let mut options = format!("{AUTO}=Lowest");
+        let note = tr!("Higher levels take longer and are rarely better for short texts");
+        row("writing-effort-r", tr!("Effort"), note, page, |page| {
+            let mut options = options(&[(AUTO, tr!("Lowest"))]);
             for effort in efforts {
-                let mut letters = effort.chars();
-                let first = letters.next().map(|c| c.to_uppercase().to_string());
-                let label = format!("{}{}", first.unwrap_or_default(), letters.as_str());
+                let label = effort_label(effort);
                 options += &format!("\n{effort}={label}");
             }
             let effort = self.get("effort");
@@ -368,10 +395,10 @@ impl Writing {
         if all.peek().is_none() {
             return;
         }
-        let note = "Text is only sent when you choose a writing tool";
+        let note = tr!("Text is only sent when you choose a writing tool");
         card_with_note(
             "writing-may",
-            "Allowed to receive text",
+            tr!("Allowed to receive text"),
             note,
             page,
             |page| {
@@ -393,34 +420,38 @@ impl Writing {
     fn draw_languages(&self, page: &mut Page) {
         card("writing-languages", "", page, |page| {
             let own: Vec<_> = self.get("languages").lines().collect();
-            let note = match (self.edits_languages, own.as_slice()) {
-                (true, _) => String::new(),
-                (_, [first, second, _, more @ ..]) if !more.is_empty() => {
-                    format!("{first}, {second} and {} more", own.len() - 2)
-                }
-                (_, all) => all.join(", "),
+            let labels: Vec<_> = own.iter().map(|name| language_label(name)).collect();
+            let note = match self.edits_languages {
+                true => String::new(),
+                // All, or the first two and how many more there are
+                false => formats::names(&labels, if labels.len() > 3 { 2 } else { 3 }),
             };
-            let title = "Languages in Translate menu";
+            let title = tr!("Languages in Translate menu");
             row("writing-languages-r", title, &note, page, |page| {
                 let label = if self.edits_languages {
-                    "Done"
+                    tr!("Done")
                 } else {
-                    "Edit…"
+                    tr!("Edit…")
                 };
                 button("writing-languages-edit", label, "default", page);
             });
             if !self.edits_languages {
                 return;
             }
-            for (i, language) in own.iter().enumerate() {
+            for (i, language) in labels.iter().enumerate() {
                 let id = format!("writing-language-{i}-r");
                 row(&id, language, "", page, |page| {
                     remove(&format!("writing-drop-{i}"), page);
                 });
             }
-            let others = LANGUAGES.iter().filter(|l| !own.contains(*l));
-            let others: Vec<_> = others.map(|l| format!("{l}={l}")).collect();
-            row("writing-add-r", "Add language", "", page, |page| {
+            let others = LANGUAGES.iter().filter(|(_, name)| !own.contains(name));
+            let mut others: Vec<_> = others.map(|(c, name)| (language::shown(c), name)).collect();
+            others.sort_by_cached_key(|(label, _)| simplify(label));
+            let others: Vec<_> = others
+                .iter()
+                .map(|(l, name)| format!("{name}={l}"))
+                .collect();
+            row("writing-add-r", tr!("Add language"), "", page, |page| {
                 select("writing-add", &others.join("\n"), "", page);
             });
         });
@@ -518,7 +549,7 @@ impl Writing {
 
 fn remove(id: &str, page: &mut Page) {
     let props = [
-        val("label", "Remove"),
+        val("label", tr!("Remove")),
         val("sign", "close"),
         val("size", "sm"),
         val("variant", "ghost"),

@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 
 use crate::categories;
 use crate::data::{DATA, Item, LAST, codes};
@@ -110,47 +111,47 @@ pub fn title(item: Item) -> String {
         return in_words(name);
     }
     match DATA.category(code) {
-        "Cc" => "Control character",
-        "Co" => "Private use",
-        "Cs" => "Surrogate (UTF-16)",
-        _ if code & 0xfffe == 0xfffe || (0xfdd0..=0xfdef).contains(&code) => "Noncharacter",
-        _ => "Unassigned",
+        "Cc" => tr!("Control character"),
+        "Co" => tr!("Private use"),
+        "Cs" => tr!("Surrogate (UTF-16)"),
+        _ if code & 0xfffe == 0xfffe || (0xfdd0..=0xfdef).contains(&code) => tr!("Noncharacter"),
+        _ => tr!("Unassigned"),
     }
     .to_owned()
 }
 
 fn kind(category: &str) -> &'static str {
     match category {
-        "Lu" => "Uppercase letter",
-        "Ll" => "Lowercase letter",
-        "Lt" => "Titlecase letter",
-        "Lm" => "Modifier letter",
-        "Lo" => "Letter",
-        "Mn" => "Nonspacing mark",
-        "Mc" => "Spacing mark",
-        "Me" => "Enclosing mark",
-        "Nd" => "Digit",
-        "Nl" => "Letter number",
-        "No" => "Other number",
-        "Pc" => "Connector punctuation",
-        "Pd" => "Dash",
-        "Ps" => "Opening bracket",
-        "Pe" => "Closing bracket",
-        "Pi" => "Opening quote",
-        "Pf" => "Closing quote",
-        "Po" => "Punctuation",
-        "Sm" => "Math symbol",
-        "Sc" => "Currency",
-        "Sk" => "Modifier symbol",
-        "So" => "Symbol",
-        "Zs" => "Space",
-        "Zl" => "Line separator",
-        "Zp" => "Paragraph separator",
-        "Cc" => "Control character",
-        "Cf" => "Format character",
-        "Cs" => "Surrogate (UTF-16)",
-        "Co" => "Private use",
-        _ => "Unassigned",
+        "Lu" => tr!("Uppercase letter"),
+        "Ll" => tr!("Lowercase letter"),
+        "Lt" => tr!("Titlecase letter"),
+        "Lm" => tr!("Modifier letter"),
+        "Lo" => tr!("Letter"),
+        "Mn" => tr!("Nonspacing mark"),
+        "Mc" => tr!("Spacing mark"),
+        "Me" => tr!("Enclosing mark"),
+        "Nd" => tr!("Digit"),
+        "Nl" => tr!("Letter number"),
+        "No" => tr!("Other number"),
+        "Pc" => tr!("Connector punctuation"),
+        "Pd" => tr!("Dash"),
+        "Ps" => tr!("Opening bracket"),
+        "Pe" => tr!("Closing bracket"),
+        "Pi" => tr!("Opening quote"),
+        "Pf" => tr!("Closing quote"),
+        "Po" => tr!("Punctuation"),
+        "Sm" => tr!("Math symbol"),
+        "Sc" => tr!("Currency"),
+        "Sk" => tr!("Modifier symbol"),
+        "So" => tr!("Symbol"),
+        "Zs" => tr!("Space"),
+        "Zl" => tr!("Line separator"),
+        "Zp" => tr!("Paragraph separator"),
+        "Cc" => tr!("Control character"),
+        "Cf" => tr!("Format character"),
+        "Cs" => tr!("Surrogate (UTF-16)"),
+        "Co" => tr!("Private use"),
+        _ => tr!("Unassigned"),
     }
 }
 
@@ -267,9 +268,13 @@ pub fn details(text: &str, code: Option<u32>, used: &Used) -> Option<Vec<Prop>> 
         Item::Emoji(number) => {
             let emoji = &DATA.emoji[number as usize];
             let id = categories::group_of(item).unwrap_or_default();
-            let group = categories::find(&id).map(|c| c.label).unwrap_or_default();
+            let mut group = categories::find(&id).map(|c| c.label).unwrap_or_default();
+            // Other languages have capital letters in the middle of sentences, too.
+            if byo_kit::language::main_part(&byo_kit::localized::code()) == "en" {
+                group = group.to_lowercase();
+            }
             props.extend([
-                val("category", format!("Emoji: {}", group.to_lowercase())),
+                val("category", tr!("Emoji: {group}", group)),
                 val("group-category", id),
                 val("version", emoji.version),
                 val("words", emoji.words.replace('|', "\n")),

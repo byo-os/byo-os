@@ -6,33 +6,34 @@
 use crate::engine::{Choices, Composition, Engine, Item, Key, Kind, Mode, Options, step, turn};
 use crate::reading::Reading;
 use crate::words::{Candidate, JapaneseWords, Segment, Words};
+use byo_kit::tr_later;
 
 use byo_conversion::kana::{to_half_width, to_katakana, to_wide_latin};
 
 static MODES: [Mode; 5] = [
     Mode {
         id: "hiragana",
-        name: "Hiragana",
+        name: tr_later!("Hiragana"),
         mark: "あ",
     },
     Mode {
         id: "katakana",
-        name: "Katakana",
+        name: tr_later!("Katakana"),
         mark: "ア",
     },
     Mode {
         id: "half-katakana",
-        name: "Half-Width Katakana",
+        name: tr_later!("Half-Width Katakana"),
         mark: "ｱ",
     },
     Mode {
         id: "wide-latin",
-        name: "Full-Width Latin",
+        name: tr_later!("Full-Width Latin"),
         mark: "Ａ",
     },
     Mode {
         id: "latin",
-        name: "Latin",
+        name: tr_later!("Latin"),
         mark: "A",
     },
 ];

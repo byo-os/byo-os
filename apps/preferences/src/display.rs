@@ -5,9 +5,10 @@
 //! kept is how much larger everything is than that, so it stays right if the display is another one.
 
 use byo::Prop;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use crate::looks::percent;
 use crate::parts::{card, select, slider_with_mark, wide_row};
@@ -118,14 +119,14 @@ pub fn sizes(id: &str, stops: &Stops, page: &mut Page) {
     let class = "flex flex-row items-center gap-4";
     page.view(&format!("{start}-sizes"), class, |page| {
         let class = "text-xs text-fg-muted";
-        page.text(&format!("{start}-less"), "More space", class);
+        page.text(&format!("{start}-less"), tr!("More space"), class);
         let Stops {
             range,
             scale,
             recommended,
         } = *stops;
         slider_with_mark(id, range, scale, Some(recommended), page);
-        page.text(&format!("{start}-more"), "Larger", class);
+        page.text(&format!("{start}-more"), tr!("Larger"), class);
     });
 }
 
@@ -133,8 +134,8 @@ pub fn sizes(id: &str, stops: &Stops, page: &mut Page) {
 pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mut Page) {
     screens.draw(page);
     let title = match screens.has_several() {
-        true => "Scale",
-        false => "Display",
+        true => tr!("Scale"),
+        false => tr!("Display"),
     };
     card("display", title, page, |page| {
         if screens.has_several() {
@@ -143,7 +144,7 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
             let real = real(display);
             let stops = Stops::new(real, screens.only_size(settings));
             let about = note(real, stops.scale);
-            wide_row("display-scale-r", "Scale", &about, page, |page| {
+            wide_row("display-scale-r", tr!("Scale"), &about, page, |page| {
                 sizes("opt-display-scale", &stops, page);
             });
         }
@@ -154,19 +155,21 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
         let is_whole = number(display, "scale").is_some_and(|s| (s - s.round()).abs() <= 0.01);
         let about = match chosen {
             _ if has(display, "limited") => {
-                "Not available at this scale, as it requires too many pixels"
+                tr!("Not available at this scale, as it requires too many pixels")
             }
-            _ if is_whole => "Has no effect at this scale",
-            "composited" => "Everything is drawn larger and then scaled down, so lines are uniform",
-            _ => "Text and controls are sharp. Only what apps draw themselves is scaled down.",
+            _ if is_whole => tr!("Has no effect at this scale"),
+            "composited" => {
+                tr!("Everything is drawn larger and then scaled down, so lines are uniform")
+            }
+            _ => tr!("Text and controls are sharp. Only what apps draw themselves is scaled down."),
         };
         wide_row(
             "display-rendering-r",
-            "Fractional scaling",
+            tr!("Fractional scaling"),
             about,
             page,
             |page| {
-                let options = "mixed=Sharp\ncomposited=Uniform";
+                let options = &options(&[("mixed", tr!("Sharp")), ("composited", tr!("Uniform"))]);
                 select("opt-display-rendering", options, chosen, page);
             },
         );

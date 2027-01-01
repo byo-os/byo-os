@@ -1,5 +1,6 @@
 //! Copies in other formats, for others. `ffmpeg` makes those that aren't WAV.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -13,7 +14,13 @@ const FORMATS: [(&str, &[&str]); 4] = [
     ("opus", &["-c:a", "libopus", "-b:a", "128k", "-f", "opus"]),
 ];
 
-pub const FILTERS: &str = "WAV (original):*.wav;AAC:*.m4a;MP3:*.mp3;FLAC:*.flac;Opus:*.opus";
+/// They are found again by their names, see `filters`.
+pub fn filters() -> String {
+    format!(
+        "{}:*.wav;AAC:*.m4a;MP3:*.mp3;FLAC:*.flac;Opus:*.opus",
+        tr!("WAV (original)")
+    )
+}
 
 /// Write a copy, whose name says what kind it is. The error is for people.
 pub fn export(from: &Path, to: &Path) -> Result<(), String> {
@@ -26,7 +33,7 @@ pub fn export(from: &Path, to: &Path) -> Result<(), String> {
         None if kind == "wav" => std::fs::copy(from, &new)
             .map(drop)
             .map_err(|e| e.to_string()),
-        None => Err(format!("“.{kind}” isn’t a supported format.")),
+        None => Err(tr!("“.{kind}” isn’t a supported format.", kind)),
     };
     let result = result.and_then(|()| std::fs::rename(&new, to).map_err(|e| e.to_string()));
     result.inspect_err(|_| {
@@ -37,7 +44,7 @@ pub fn export(from: &Path, to: &Path) -> Result<(), String> {
 fn convert(from: &Path, to: &Path, options: &[&str]) -> Result<(), String> {
     let program = program::find("ffmpeg").ok_or_else(|| {
         let hint = program::FFMPEG.hint();
-        format!("{hint} You can export WAV files without it.")
+        format!("{hint} {}", tr!("You can export WAV files without it."))
     })?;
     let output = Command::new(program)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
@@ -46,14 +53,14 @@ fn convert(from: &Path, to: &Path, options: &[&str]) -> Result<(), String> {
         .arg(to)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
+        .map_err(|e| tr!("ffmpeg couldn’t be started: {error}", error = e))?;
     if output.status.success() {
         return Ok(());
     }
     let errors = String::from_utf8_lossy(&output.stderr);
     let last = errors.lines().rfind(|l| !l.trim().is_empty());
     Err(last
-        .unwrap_or("ffmpeg failed without an error message.")
+        .unwrap_or(tr!("ffmpeg failed without an error message."))
         .trim()
         .to_owned())
 }
@@ -81,7 +88,7 @@ mod tests {
     #[test]
     fn all_formats_are_offered() {
         for (name, _) in FORMATS {
-            assert!(FILTERS.contains(&format!("*.{name}")), "{name}");
+            assert!(filters().contains(&format!("*.{name}")), "{name}");
         }
     }
 }

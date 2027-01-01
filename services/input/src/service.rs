@@ -12,6 +12,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::task::Task;
+use byo_kit::{tr, tr_now};
 
 use crate::draw::{self, Content, Shown, Strip};
 use crate::engine::{Composition, Engine, Key, Options};
@@ -277,11 +278,12 @@ impl Person {
 
     /// What is typed with: a character for it, and what it is called
     fn mark(&self) -> (&'static str, &'static str) {
-        match self.engines.get(self.source.id) {
+        let (mark, name) = match self.engines.get(self.source.id) {
             Some(engine) if engine.modes().len() > 1 => (engine.mode().mark, engine.mode().name),
             Some(engine) => (engine.mode().mark, self.source.name),
             None => ("A", self.source.name),
-        }
+        };
+        (mark, tr_now!(name))
     }
 
     /// Nothing is at the caret any more.
@@ -352,17 +354,20 @@ impl Service {
             em.upsert("setting", SCREEN_KEYS, &props)?;
             Ok(())
         });
+        byo_kit::formats::observe(&self.out);
         self.tell();
     }
 
     /// Whoever shows the settings knows from this what there is.
     fn tell(&mut self) {
-        let lines = SOURCES.iter().map(|s| format!("{}={}", s.id, s.name));
+        let lines = SOURCES
+            .iter()
+            .map(|s| format!("{}={}", s.id, tr_now!(s.name)));
         let mut props = vec![val("available", lines.collect::<Vec<_>>().join("\n"))];
         let chosen = self.sources.iter().map(|s| s.id);
         props.push(val("chosen", chosen.collect::<Vec<_>>().join("\n")));
         let missing = self.missing().map(|n| n.name());
-        let missing = missing.collect::<Vec<_>>().join(", ");
+        let missing = byo_kit::formats::list(&missing.collect::<Vec<_>>());
         if self.was_loaded && !self.is_loading && !missing.is_empty() {
             props.push(val("missing", missing));
         }
@@ -951,8 +956,8 @@ impl Service {
     fn about(&self, progress: &Progress) -> Vec<Prop> {
         let names: Vec<_> = self.missing().map(Needs::name).collect();
         let mut props = vec![
-            val("title", "Downloading dictionaries"),
-            val("status", names.join(", ")),
+            val("title", tr!("Downloading dictionaries")),
+            val("status", byo_kit::formats::list(&names)),
             val("app-id", "byo-input"),
             val("icon", "sf:arrow.down.circle fd:folder-download"),
             val("can", "cancel"),
@@ -1184,7 +1189,7 @@ impl Service {
                 for source in &sources {
                     item(
                         &format!("use-{}", source.id),
-                        source.name,
+                        tr_now!(source.name),
                         *source == chosen,
                     );
                 }
@@ -1192,7 +1197,7 @@ impl Service {
                 if let Some((modes, mode)) = modes.filter(|(modes, _)| modes.len() > 1) {
                     page.put("menu-item", "line-modes", &line);
                     for one in modes {
-                        let label = format!("{}  {}", one.mark, one.name);
+                        let label = format!("{}  {}", one.mark, tr_now!(one.name));
                         let mut props = vec![val("label", label), val("type", "radio")];
                         flag_if(&mut props, "checked", one == mode);
                         page.put("menu-item", &format!("mode-{}", one.id), &props);
@@ -1200,14 +1205,14 @@ impl Service {
                 }
                 if is_missing {
                     page.put("menu-item", "line-fetch", &line);
-                    let mut props = vec![val("label", "Download Dictionaries")];
+                    let mut props = vec![val("label", tr!("Download Dictionaries"))];
                     flag_if(&mut props, "disabled", is_fetching);
                     page.put("menu-item", "menu-fetch", &props);
                 }
                 page.put("menu-item", "line-keyboard", &line);
                 let label = match has_screen_keys {
-                    true => "Hide Keyboard",
-                    false => "Show Keyboard",
+                    true => tr!("Hide Keyboard"),
+                    false => tr!("Show Keyboard"),
                 };
                 page.put("menu-item", "menu-keyboard", &[val("label", label)]);
             });
@@ -1217,6 +1222,9 @@ impl Service {
     }
 
     pub fn update(&mut self, commands: Vec<Command>) {
+        if byo_kit::formats::is_new(&commands) {
+            self.tell();
+        }
         for command in commands {
             if self.screens.apply(&command) {
                 continue;
@@ -1328,20 +1336,28 @@ impl Service {
         let name = needs.name();
         Some(match (&self.fetching, &self.trouble) {
             (Some(Progress { done, total }), _) if *total > 0 => {
-                let percent = (done * 100 / total).min(100);
-                let what = format!("Downloading the {name} dictionary: {percent}%");
+                let percent = byo_kit::formats::percent((*done as f64 / *total as f64).min(1.0));
+                let what = tr!(
+                    "Downloading the {name} dictionary: {percent}",
+                    name,
+                    percent
+                );
                 Content::Notice(what, false)
             }
             (Some(_), _) => {
-                let what = format!("Downloading the {name} dictionary");
+                let what = tr!("Downloading the {name} dictionary", name);
                 Content::Notice(what, false)
             }
             (None, Some(trouble)) => {
-                let what = format!("The {name} dictionary can’t be downloaded: {trouble}");
+                let what = tr!(
+                    "The {name} dictionary can’t be downloaded: {trouble}",
+                    name,
+                    trouble
+                );
                 Content::Notice(what, true)
             }
             (None, None) => {
-                let what = format!("The {name} dictionary isn’t installed");
+                let what = tr!("The {name} dictionary isn’t installed", name);
                 Content::Notice(what, true)
             }
         })

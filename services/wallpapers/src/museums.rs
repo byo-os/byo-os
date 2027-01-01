@@ -1,13 +1,14 @@
 //! Paintings of museums, of which only those are taken that belong to everyone: the Art Institute of Chicago
 //! (<https://api.artic.edu/docs/>) and The Met (<https://metmuseum.github.io/>).
 
+use byo_kit::tr_later;
 use byo_kit::uri;
 use jiff::civil::Date;
 use serde_json::{Value, json};
 
 use crate::source::{Entry, Part, Picture, Source, Trouble, link, plain};
 
-const FREE: &str = "Public domain";
+const FREE: &str = tr_later!("Public domain");
 const CC0: &str = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 /// How many there are in a part of a list. Both allow this many.
@@ -56,8 +57,11 @@ fn read_work(work: &Value, pictures: &str) -> Option<Picture> {
     let height = height.saturating_mul(u64::from(WIDEST)) / width;
     Some(Picture {
         id: format!("artic-{id}"),
-        title: or(words(&work["title"], 120), "Untitled"),
-        by: or(words(&work["artist_title"], 160), "Unknown artist"),
+        title: or(words(&work["title"], 120), tr_later!("Untitled")),
+        by: or(
+            words(&work["artist_title"], 160),
+            tr_later!("Unknown artist"),
+        ),
         date: words(&work["date_display"], 60),
         license: FREE.into(),
         license_url: CC0.into(),
@@ -88,11 +92,11 @@ impl Source for Chicago {
 
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
-            ("landscape", "Landscapes"),
-            ("water", "Water"),
-            ("flowers", "Flowers"),
-            ("animals", "Animals"),
-            ("impressionism", "Impressionism"),
+            ("landscape", tr_later!("Landscapes")),
+            ("water", tr_later!("Water")),
+            ("flowers", tr_later!("Flowers")),
+            ("animals", tr_later!("Animals")),
+            ("impressionism", tr_later!("Impressionism")),
         ]
     }
 
@@ -190,9 +194,9 @@ impl Source for Met {
 
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
-            ("landscapes", "Landscapes"),
-            ("cities", "Cities"),
-            ("flowers", "Flowers"),
+            ("landscapes", tr_later!("Landscapes")),
+            ("cities", tr_later!("Cities")),
+            ("flowers", tr_later!("Flowers")),
         ]
     }
 
@@ -246,8 +250,11 @@ impl Source for Met {
         }
         Ok(Some(Picture {
             id: format!("met-{id}"),
-            title: or(words(&work["title"], 120), "Untitled"),
-            by: or(words(&work["artistDisplayName"], 160), "Unknown artist"),
+            title: or(words(&work["title"], 120), tr_later!("Untitled")),
+            by: or(
+                words(&work["artistDisplayName"], 160),
+                tr_later!("Unknown artist"),
+            ),
             date: words(&work["objectDate"], 60),
             license: FREE.into(),
             license_url: CC0.into(),

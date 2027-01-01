@@ -7,6 +7,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::native::Native;
+use byo_kit::tr;
 
 use crate::aria;
 use crate::expand::{control_height, control_text};
@@ -350,11 +351,8 @@ impl Form {
         let mut props: HashMap<String, String> = kept
             .map(|(name, value)| (name.to_owned(), value.clone()))
             .collect();
-        for (name, value) in [
-            ("options", "true=On\nfalse=Off"),
-            ("inline", ""),
-            ("size", "sm"),
-        ] {
+        let options = format!("true={}\nfalse={}", tr!("On"), tr!("Off"));
+        for (name, value) in [("options", &*options), ("inline", ""), ("size", "sm")] {
             props.insert(name.to_owned(), value.to_owned());
         }
         let pair = Form {
@@ -576,7 +574,7 @@ impl Form {
         let (root, top) = match self.is_themed {
             true => (
                 "flex flex-col-reverse",
-                "order-1 w-full flex-row shrink-0 pl-[2px] pr-2 -mb-[2px]",
+                "order-1 w-full flex-row shrink-0 ps-[2px] pe-2 -mb-[2px]",
             ),
             false => (
                 "flex flex-col",
@@ -630,7 +628,7 @@ impl Form {
                 };
                 // The one that is chosen is larger, but what is after it stays where it is.
                 let look = match is_chosen {
-                    true => "-ml-[2px] pl-[11px] pr-[9px] skin-tab-front",
+                    true => "-ms-[2px] ps-[11px] pe-[9px] skin-tab-front",
                     false => "my-[2px] px-[9px]",
                 };
                 let props = [
@@ -825,14 +823,14 @@ impl Form {
             let has_rest = total > sum || sum == 0.0;
             let ends = |is_first: bool, is_last: bool| {
                 let left = if is_first {
-                    "rounded-l-full"
+                    "rounded-s-full"
                 } else {
-                    "rounded-l-[3px]"
+                    "rounded-s-[3px]"
                 };
                 let right = if is_last {
-                    "rounded-r-full"
+                    "rounded-e-full"
                 } else {
-                    "rounded-r-[3px]"
+                    "rounded-e-[3px]"
                 };
                 format!("{left} {right}")
             };
@@ -941,7 +939,7 @@ impl Form {
 
     /// What isn't done yet, for themes that leave a gap before it. All of it is there if nobody knows how far it is.
     fn rest(&self) -> [Prop; 2] {
-        let look = "absolute top-0 right-0 h-full transition-all duration-300 skin-progress-rest";
+        let look = "absolute top-0 end-0 h-full transition-all duration-300 skin-progress-rest";
         let left = format!("{:.1}%", self.done().unwrap_or_default() * 100.0);
         [class(look), Prop::val("left", left)]
     }

@@ -8,6 +8,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
 
 use crate::window::{PART, Window};
+use byo_kit::tr;
 
 const INIT: u8 = 1;
 const VERSION: u8 = 2;
@@ -86,7 +87,7 @@ struct Packet {
 struct Fields<'a>(&'a [u8]);
 
 fn odd() -> Trouble {
-    Trouble::Failed("The other computer sent an unexpected answer".into())
+    Trouble::Failed(tr!("The other computer sent an unexpected answer").into())
 }
 
 impl<'a> Fields<'a> {

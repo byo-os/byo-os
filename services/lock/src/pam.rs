@@ -8,6 +8,7 @@ use std::path::Path;
 use zeroize::Zeroize;
 
 use crate::talk::Asker;
+use byo_kit::tr;
 
 const SUCCESS: c_int = 0;
 const BUFFER_ERROR: c_int = 5;
@@ -163,7 +164,7 @@ extern "C" fn converse(
 /// Whether whoever answers is that user of this computer
 pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
     let (Some(pam), Some(service)) = (Pam::load(), service()) else {
-        return Err("Passwords can’t be checked on this computer".into());
+        return Err(tr!("Passwords can’t be checked on this computer").into());
     };
     let user = CString::new(user).map_err(|e| e.to_string())?;
     let conversation = Conversation {
@@ -180,8 +181,9 @@ pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
             &raw mut handle,
         );
         if result != SUCCESS {
-            return Err(format!(
-                "Passwords can’t be checked on this computer ({result})"
+            return Err(tr!(
+                "Passwords can’t be checked on this computer ({result})",
+                result
             ));
         }
         for step in [pam.authenticate, pam.account] {
@@ -198,11 +200,11 @@ pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
                 Ok(())
             }
             AUTH_ERROR | USER_UNKNOWN => Err(String::new()),
-            MAX_TRIES => Err("Too many attempts. Try again later.".into()),
+            MAX_TRIES => Err(tr!("Too many attempts. Try again later.").into()),
             _ => {
                 let text = (pam.describe)(handle, result);
                 match text.is_null() {
-                    true => Err(format!("Authentication failed ({result})")),
+                    true => Err(tr!("Authentication failed ({result})", result)),
                     false => Err(CStr::from_ptr(text).to_string_lossy().into_owned()),
                 }
             }

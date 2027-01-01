@@ -9,6 +9,7 @@ use byo::tree::ObjectState;
 use super::running::{Started, Wish, text};
 use super::{Apps, exe};
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 
 /// The app for reports, see `FEEDBACK.md`
 const FEEDBACK: &str = "byo-feedback";
@@ -155,12 +156,12 @@ impl Apps {
     fn show_service_notice(&self, id: &str, service: &str, restarts: bool, can_report: bool) {
         let name = service.rsplit(':').next().unwrap_or(service);
         let body = match restarts {
-            true => format!("The service “{name}” was restarted."),
-            false => format!("The service “{name}” is no longer running."),
+            true => tr!("The service “{name}” was restarted.", name),
+            false => tr!("The service “{name}” is no longer running.", name),
         };
         let mut props = vec![
             val("app", "BYO/OS"),
-            val("summary", "A part of the desktop quit unexpectedly"),
+            val("summary", tr!("A part of the desktop quit unexpectedly")),
             val("body", body),
         ];
         props.extend(can_report.then(|| flag("default")));
@@ -169,7 +170,7 @@ impl Apps {
                 if !can_report {
                     return Ok(());
                 }
-                let report = [val("label", "Report…")];
+                let report = [val("label", tr!("Report…"))];
                 em.upsert("action", &format!("{id}-report"), &report)
             })
         });
@@ -180,8 +181,8 @@ impl Apps {
         let shown = &self.shown[app];
         let name = &shown.app.name;
         let (summary, again) = match has_shown {
-            true => (format!("“{name}” quit unexpectedly"), "Reopen"),
-            false => (format!("“{name}” couldn’t be opened"), "Try Again"),
+            true => (tr!("“{name}” quit unexpectedly", name), tr!("Reopen")),
+            false => (tr!("“{name}” couldn’t be opened", name), tr!("Try Again")),
         };
         let mut props = vec![
             val("app", name.as_str()),
@@ -197,10 +198,10 @@ impl Apps {
                 let again = [val("label", again)];
                 em.upsert("action", &format!("{id}-reopen"), &again)?;
                 if can_report {
-                    let report = [val("label", "Report…")];
+                    let report = [val("label", tr!("Report…"))];
                     return em.upsert("action", &format!("{id}-report"), &report);
                 }
-                let details = [val("label", "Show Details")];
+                let details = [val("label", tr!("Show Details"))];
                 em.upsert("action", &format!("{id}-details"), &details)
             })
         });

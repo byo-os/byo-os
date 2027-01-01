@@ -11,6 +11,7 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::out::{flag as set, val};
 use byo_kit::page::{Page, shorten};
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::manager::seat_prop;
@@ -124,7 +125,7 @@ fn with_folders(path: &str) -> Vec<String> {
 
 fn name_of(path: &str) -> &str {
     match path.rsplit('/').next() {
-        Some("") | None => "Computer",
+        Some("") | None => tr!("Computer"),
         Some(name) => name,
     }
 }
@@ -314,7 +315,11 @@ impl Daemon {
             "" if !path.is_empty() => name_of(&path),
             title => title,
         };
-        let edited = if flag(props, "edited") { "Edited" } else { "" };
+        let edited = if flag(props, "edited") {
+            tr!("Edited")
+        } else {
+            ""
+        };
         let note = [text("note"), edited].map(str::to_owned);
         let note: Vec<String> = note.into_iter().filter(|n| !n.is_empty()).collect();
         let note = note.join("  ·  ");

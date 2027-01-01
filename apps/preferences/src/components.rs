@@ -3,12 +3,14 @@
 use std::collections::BTreeSet;
 
 use byo::{Command, Prop};
-use byo_kit::component::list::KINDS;
+use byo_kit::component::list::{self, KINDS};
 use byo_kit::form::remove;
 use byo_kit::formats;
+use byo_kit::localized::Domain;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, trn};
 
 use crate::parts::{button, card, row, row_with_icon};
 
@@ -77,7 +79,7 @@ pub fn of_address(address: &str) -> Option<&str> {
 pub fn manage(id: &str, page: &mut Page) {
     button(
         &format!("manage-{id}"),
-        "Manage Components…",
+        tr!("Manage Components…"),
         "default",
         page,
     );
@@ -88,8 +90,12 @@ impl Item {
         self.state != "missing"
     }
 
-    /// Whether an app uses it, by the name of the app
+    /// Whether an app uses it, by the English name of the app
     fn is_for(&self, app: &str) -> bool {
+        // What we got is for people, and may be translated.
+        if let Some(known) = list::all().iter().find(|known| known.id == self.id) {
+            return known.used_by.contains(&app);
+        }
         let mut all = self.used_by.split(", ").flat_map(|n| n.split(" and "));
         all.any(|name| name == app)
     }
@@ -102,7 +108,19 @@ fn total(items: &[&Item]) -> String {
         0 => String::new(),
         bytes => formats::bytes(bytes),
     };
-    facts(&[&format!("{} installed", items.len()), &size])
+    let count = trn!("{count} installed", "{count} installed", items.len());
+    facts(&[&count, &size])
+}
+
+/// The heading above those that aren't installed
+fn available(kind: &str) -> &'static str {
+    match kind {
+        "dictionary" => tr!("Available Dictionaries"),
+        "voice" => tr!("Available Voices"),
+        "model" => tr!("Available Speech Models"),
+        "font" => tr!("Available Fonts"),
+        _ => tr!("Available Programs"),
+    }
 }
 
 fn icon(kind: &str) -> &'static str {
@@ -131,12 +149,6 @@ fn by_label(by: &str) -> &str {
 fn facts(all: &[&str]) -> String {
     let all: Vec<&str> = all.iter().copied().filter(|f| !f.is_empty()).collect();
     all.join(" · ")
-}
-
-fn with_capital(text: &str) -> String {
-    let mut letters = text.chars();
-    let first = letters.next().map(|c| c.to_uppercase().to_string());
-    first.unwrap_or_default() + letters.as_str()
 }
 
 /// The lines of each of these props belong together.
@@ -278,14 +290,14 @@ impl Components {
             1 => &first.id,
             _ => &first.kind,
         };
-        card("used", "Components", page, |page| {
+        card("used", tr!("Components"), page, |page| {
             for item in installed.iter().take(MANY) {
                 let note = facts(&[&item.version, &item.size]);
                 let id = format!("used-{}", item.id);
                 row_with_icon(&id, icon(&item.kind), &item.name, &note, page, |_| ());
             }
             let label = match installed.is_empty() {
-                true => "None installed".to_owned(),
+                true => tr!("None installed").to_owned(),
                 false => total(&installed),
             };
             row("used-all", &label, "", page, |page| manage(at, page));
@@ -323,7 +335,7 @@ impl Components {
 
     pub fn draw(&self, page: &mut Page) {
         let Some(items) = &self.items else {
-            let props = [val("label", "Checking for components…")];
+            let props = [val("label", tr!("Checking for components…"))];
             return page.put("progress-bar", "components-wait", &props);
         };
         for (kind, title) in KINDS {
@@ -334,7 +346,8 @@ impl Components {
             }
             let id = format!("components-own-{kind}");
             let footer = total(&installed);
-            card(&id, title, page, |page| {
+            // The headings are those of the kit.
+            card(&id, Domain("byo-kit").of(title), page, |page| {
                 for item in installed {
                     self.draw_installed(item, page);
                 }
@@ -342,12 +355,12 @@ impl Components {
             page.patch("form-group", &id, &[val("footer", footer)]);
         }
         card("components-fonts", "", page, |page| {
-            let note = "Shows, adds and removes your fonts";
-            row("components-fonts-r", "Fonts", note, page, |page| {
-                button("launch-font-book", "Open Font Book", "default", page);
+            let note = tr!("Shows, adds and removes your fonts");
+            row("components-fonts-r", tr!("Fonts"), note, page, |page| {
+                button("launch-font-book", tr!("Open Font Book"), "default", page);
             });
         });
-        for (kind, title) in KINDS {
+        for (kind, _) in KINDS {
             // Nobody can do anything about those that there is no version of for this computer.
             let missing = items
                 .iter()
@@ -357,7 +370,7 @@ impl Components {
                 continue;
             }
             let id = format!("components-{kind}");
-            card(&id, &format!("Available {title}"), page, |page| {
+            card(&id, available(kind), page, |page| {
                 self.draw_missing(kind, &missing, page);
             });
         }
@@ -369,8 +382,8 @@ impl Components {
             return;
         }
         card("components-link", "", page, |page| {
-            let note = "Programs, dictionaries and voices that apps use";
-            row("components-link-r", "Components", note, page, |page| {
+            let note = tr!("Programs, dictionaries and voices that apps use");
+            row("components-link-r", tr!("Components"), note, page, |page| {
                 manage("all", page);
             });
         });
@@ -384,7 +397,7 @@ impl Components {
         let Item { id, name, .. } = item;
         let busy = self.busy_with(item);
         let old = if item.state == "old" {
-            "Older version"
+            tr!("Older version")
         } else {
             ""
         };
@@ -405,7 +418,7 @@ impl Components {
             }
             if item.state == "old" && item.way == "install" {
                 let id = format!("component-install-{id}");
-                button(&id, "Update", "default", page);
+                button(&id, tr!("Update"), "default", page);
             }
             if item.is_removable {
                 let id = format!("component-remove-{id}");
@@ -422,13 +435,15 @@ impl Components {
         for item in shown {
             let Item { id, name, .. } = item;
             let busy = self.busy_with(item);
-            let what = with_capital(&item.to);
+            let what = formats::capital(&item.to);
             let note = match busy {
                 Some(busy) => busy.status.clone(),
                 None if item.way == "type" => {
-                    format!(
-                        "{what}. To install it, run this command in a terminal: {}",
-                        item.command
+                    // Translators: {what} is what the program is for, such as “Run containers”.
+                    tr!(
+                        "{what}. To install it, run this command in a terminal: {command}",
+                        what,
+                        command = item.command
                     )
                 }
                 None => facts(&[&what, &item.used_by, &item.size]),
@@ -439,13 +454,17 @@ impl Components {
                     self.draw_stop(busy, page);
                 } else if item.way == "install" {
                     let id = format!("component-install-{id}");
-                    button(&id, "Install", "default", page);
+                    button(&id, tr!("Install"), "default", page);
                 }
             });
         }
         if items.len() > MANY {
-            let label = if is_open { "Show Fewer" } else { "Show All" };
-            let count = format!("{} available", items.len());
+            let label = if is_open {
+                tr!("Show Fewer")
+            } else {
+                tr!("Show All")
+            };
+            let count = trn!("{count} available", "{count} available", items.len());
             row(
                 &format!("components-{kind}-more"),
                 &count,
@@ -462,7 +481,7 @@ impl Components {
         if busy.can_stop {
             button(
                 &format!("component-stop-{}", busy.id),
-                "Stop",
+                tr!("Stop"),
                 "default",
                 page,
             );

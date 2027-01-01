@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr ""
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr ""
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr ""
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr ""
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr ""
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr ""
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr ""
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr ""

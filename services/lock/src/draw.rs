@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::tr;
 
 use crate::people::Person;
 use crate::{Mode, Screen};
@@ -142,11 +143,9 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             id,
             "flex-col items-center gap-0 mt-[9vh] shrink-0",
             |page| {
-                let day = now
-                    .strftime(&byo_kit::formats::shown("%A, %-d %B"))
-                    .to_string();
+                let day = byo_kit::formats::time(&now, "%A, %-d %B");
                 page.text("day", &day, &format!("text-xl font-medium {ink}"));
-                let time = now.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
+                let time = byo_kit::formats::time(&now, "%H:%M");
                 page.text(
                     "time",
                     &time,
@@ -210,7 +209,11 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
             |page| {
                 if screen.is_ready {
                     let is_greeter = matches!(screen.mode, Mode::Greeter);
-                    let open = if is_greeter { "Log In" } else { "Unlock" };
+                    let open = if is_greeter {
+                        tr!("Log In")
+                    } else {
+                        tr!("Unlock")
+                    };
                     page.put(
                         "button",
                         &format!("ready-{}", screen.field),
@@ -220,7 +223,7 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
                 }
                 let (hint, is_secret) = match &screen.ask {
                     Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
-                    None => ("Password", true),
+                    None => (tr!("Password"), true),
                 };
                 let mut props = vec![
                     val("placeholder", hint),
@@ -251,11 +254,11 @@ pub fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut 
         if screen.is_other || screen.people.is_empty() {
             page.text(
                 "who-title",
-                "Log In",
+                tr!("Log In"),
                 &format!("text-lg font-semibold {ink}"),
             );
             let props = [
-                val("placeholder", "User name"),
+                val("placeholder", tr!("User name")),
                 val("events", "change"),
                 val("spelling", "off"),
                 val("class", "w-60"),
@@ -290,7 +293,7 @@ pub fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut 
                 }
             },
         );
-        page.text("choose", "Choose a user", &format!("text-sm {faint}"));
+        page.text("choose", tr!("Choose a user"), &format!("text-sm {faint}"));
     });
 }
 
@@ -310,10 +313,10 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
         };
         let is_greeter = matches!(screen.mode, Mode::Greeter);
         if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
-            page.put("button", "back", &[val("label", "Switch User")]);
+            page.put("button", "back", &[val("label", tr!("Switch User"))]);
         }
         if is_greeter && screen.person.is_none() && !screen.is_other && !screen.people.is_empty() {
-            page.put("button", "other", &[val("label", "Other User…")]);
+            page.put("button", "other", &[val("label", tr!("Other User…"))]);
         }
         if is_greeter && screen.sessions.len() > 1 {
             let options: Vec<String> = screen
@@ -332,26 +335,26 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
         let has_field = screen.asks_who() || screen.person.is_some() && !screen.is_ready;
         if has_field && !screen.is_on_phone() {
             let label = match screen.wants_keys {
-                true => "Hide Keyboard",
-                false => "Show Keyboard",
+                true => tr!("Hide Keyboard"),
+                false => tr!("Show Keyboard"),
             };
             let icon = "sf:keyboard fd:input-keyboard-virtual";
             button("screen-keys", label, icon, page);
         }
         button(
             "sleep-now",
-            "Sleep",
+            tr!("Sleep"),
             "sf:moon.fill fd:weather-clear-night",
             page,
         );
         if is_greeter {
             button(
                 "restart",
-                "Restart",
+                tr!("Restart"),
                 "sf:arrow.clockwise fd:system-reboot",
                 page,
             );
-            button("off", "Shut Down", "sf:power fd:system-shutdown", page);
+            button("off", tr!("Shut Down"), "sf:power fd:system-shutdown", page);
         }
     });
 }

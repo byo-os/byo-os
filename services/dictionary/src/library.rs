@@ -5,6 +5,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use byo_kit::dictionary::{Article, Entry};
+use byo_kit::tr;
 use serde::Deserialize;
 
 use crate::dictd::Dictd;
@@ -60,59 +61,59 @@ struct About {
     website: String,
 }
 
-/// Languages with their codes of two and three letters
-const LANGUAGES: [(&str, &str, &str); 40] = [
-    ("af", "afr", "Afrikaans"),
-    ("ar", "ara", "Arabic"),
-    ("bg", "bul", "Bulgarian"),
-    ("br", "bre", "Breton"),
-    ("ca", "cat", "Catalan"),
-    ("cs", "ces", "Czech"),
-    ("cy", "cym", "Welsh"),
-    ("da", "dan", "Danish"),
-    ("de", "deu", "German"),
-    ("el", "ell", "Greek"),
-    ("en", "eng", "English"),
-    ("eo", "epo", "Esperanto"),
-    ("es", "spa", "Spanish"),
-    ("et", "est", "Estonian"),
-    ("fi", "fin", "Finnish"),
-    ("fr", "fra", "French"),
-    ("ga", "gle", "Irish"),
-    ("hi", "hin", "Hindi"),
-    ("hr", "hrv", "Croatian"),
-    ("hu", "hun", "Hungarian"),
-    ("id", "ind", "Indonesian"),
-    ("is", "isl", "Icelandic"),
-    ("it", "ita", "Italian"),
-    ("ja", "jpn", "Japanese"),
-    ("ku", "kur", "Kurdish"),
-    ("la", "lat", "Latin"),
-    ("lt", "lit", "Lithuanian"),
-    ("nb", "nob", "Norwegian"),
-    ("nl", "nld", "Dutch"),
-    ("no", "nor", "Norwegian"),
-    ("pl", "pol", "Polish"),
-    ("pt", "por", "Portuguese"),
-    ("ro", "ron", "Romanian"),
-    ("ru", "rus", "Russian"),
-    ("sk", "slk", "Slovak"),
-    ("sl", "slv", "Slovenian"),
-    ("sv", "swe", "Swedish"),
-    ("tr", "tur", "Turkish"),
-    ("uk", "ukr", "Ukrainian"),
-    ("zh", "zho", "Chinese"),
+/// The codes of languages with two and three letters
+const LANGUAGES: [(&str, &str); 40] = [
+    ("af", "afr"),
+    ("ar", "ara"),
+    ("bg", "bul"),
+    ("br", "bre"),
+    ("ca", "cat"),
+    ("cs", "ces"),
+    ("cy", "cym"),
+    ("da", "dan"),
+    ("de", "deu"),
+    ("el", "ell"),
+    ("en", "eng"),
+    ("eo", "epo"),
+    ("es", "spa"),
+    ("et", "est"),
+    ("fi", "fin"),
+    ("fr", "fra"),
+    ("ga", "gle"),
+    ("hi", "hin"),
+    ("hr", "hrv"),
+    ("hu", "hun"),
+    ("id", "ind"),
+    ("is", "isl"),
+    ("it", "ita"),
+    ("ja", "jpn"),
+    ("ku", "kur"),
+    ("la", "lat"),
+    ("lt", "lit"),
+    ("nb", "nob"),
+    ("nl", "nld"),
+    ("no", "nor"),
+    ("pl", "pol"),
+    ("pt", "por"),
+    ("ro", "ron"),
+    ("ru", "rus"),
+    ("sk", "slk"),
+    ("sl", "slv"),
+    ("sv", "swe"),
+    ("tr", "tur"),
+    ("uk", "ukr"),
+    ("zh", "zho"),
 ];
 
 /// The short code and the name of a language
-fn language(code: &str) -> Option<(&'static str, &'static str)> {
+fn language(code: &str) -> Option<(&'static str, String)> {
     let mut all = LANGUAGES.iter();
-    let found = all.find(|(short, long, _)| *short == code || *long == code)?;
-    Some((found.0, found.2))
+    let found = all.find(|(short, long)| *short == code || *long == code)?;
+    Some((found.0, byo_kit::language::shown(found.0)))
 }
 
 /// `eng-deu`, which can have something before it, such as `freedict-`: the languages from and to
-fn pair(name: &str) -> Option<[(&'static str, &'static str); 2]> {
+fn pair(name: &str) -> Option<[(&'static str, String); 2]> {
     let mut parts = name.rsplit('-');
     let (to, from) = (parts.next()?, parts.next()?);
     let is_long = from.len() == 3 && to.len() == 3;
@@ -137,7 +138,9 @@ fn guess(id: String, kind: Kind, path: PathBuf, is_own: bool) -> Dictionary {
     let (name, from, to) = match (kind, pair, own) {
         (Kind::WordNet, ..) => ("WordNet".to_owned(), "en", "en"),
         (_, Some([from, to]), _) => (format!("{} – {}", from.1, to.1), from.0, to.0),
-        (Kind::Thesaurus, _, Some(own)) => (format!("{} Thesaurus", own.1), own.0, own.0),
+        (Kind::Thesaurus, _, Some(own)) => {
+            (tr!("{language} Thesaurus", language = own.1), own.0, own.0)
+        }
         _ => (name.to_string(), "", ""),
     };
     Dictionary {

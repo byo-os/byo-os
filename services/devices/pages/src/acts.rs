@@ -1,6 +1,7 @@
 //! What buttons and menu items do. [`Pages::can`] says when.
 
 use super::*;
+use byo_kit::{tr, tr_now};
 
 impl Pages {
     /// Whether something can be done now
@@ -187,7 +188,7 @@ impl Pages {
                         LINK,
                         "lost",
                         &props,
-                        Asked::Other("Can’t unlock this device"),
+                        Asked::Other(tr!("Can’t unlock this device")),
                     );
                 }
             }
@@ -200,7 +201,7 @@ impl Pages {
                     LINK,
                     "receive-nearby",
                     &props,
-                    Asked::Other("Can’t change who can send you files"),
+                    Asked::Other(tr!("Can’t change who can send you files")),
                 );
             }
             "guest" => {
@@ -215,7 +216,12 @@ impl Pages {
             "rename-account" => {
                 let old = self.model.account.as_ref().map(|a| a.name.clone());
                 let old = old.unwrap_or_default();
-                self.ask_name(Question::RenameAccount, "Your Name", &old, "Rename");
+                self.ask_name(
+                    Question::RenameAccount,
+                    tr!("Your Name"),
+                    &old,
+                    tr!("Rename"),
+                );
             }
             "sign-out" => {
                 let account = self.model.account.as_ref();
@@ -226,26 +232,34 @@ impl Pages {
                 let is_last = self.model.own_devices().iter().all(|d| d.is_this);
                 let text = match (is_last, has_ways) {
                     (false, _) => {
-                        "Files stay on it. To sign in again, you need another device or a way to recover your account."
+                        tr!(
+                            "Files stay on it. To sign in again, you need another device or a way to recover your account."
+                        )
                     }
                     (true, true) => {
-                        "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+                        tr!(
+                            "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+                        )
                     }
                     (true, false) => {
-                        "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+                        tr!(
+                            "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+                        )
                     }
                 };
                 self.ask_first(
                     Question::SignOut,
-                    "Sign out on this device?",
+                    tr!("Sign out on this device?"),
                     text,
-                    "Sign Out",
+                    tr!("Sign Out"),
                 );
             }
             "delete-account" => {
-                let title = "Delete your account?";
-                let text = "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this.";
-                self.ask_first(Question::DeleteAccount, title, text, "Delete Account");
+                let title = tr!("Delete your account?");
+                let text = tr!(
+                    "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+                );
+                self.ask_first(Question::DeleteAccount, title, text, tr!("Delete Account"));
             }
             "recover" => self.open_sign_in(seat),
             "digits" => {
@@ -319,21 +333,23 @@ impl Pages {
                 self.open_sheet(sheet, seat);
             }
             "forget-password" => {
-                let title = "Remove the email address and password?";
-                let text =
-                    "You can’t recover your account with them any more. The server forgets both.";
-                self.ask_first(Question::ForgetPassword, title, text, "Remove");
+                let title = tr!("Remove the email address and password?");
+                let text = tr!(
+                    "You can’t recover your account with them any more. The server forgets both."
+                );
+                self.ask_first(Question::ForgetPassword, title, text, tr!("Remove"));
             }
             // The service asks for it itself, so that no app ever has it.
             "passphrase" => {
-                let title = "Can’t set the passphrase";
+                let title = tr!("Can’t set the passphrase");
                 self.ask(LINK, "set-passphrase", &[], Asked::Other(title));
             }
             "forget-passphrase" => {
-                let title = "Remove the passphrase for remote access?";
-                let text =
-                    "You can then only allow a device to control another one at that one itself.";
-                self.ask_here(Question::ForgetPassphrase, title, text, "Remove");
+                let title = tr!("Remove the passphrase for remote access?");
+                let text = tr!(
+                    "You can then only allow a device to control another one at that one itself."
+                );
+                self.ask_here(Question::ForgetPassphrase, title, text, tr!("Remove"));
             }
             // The service asks for the password of this device, so that nobody can do it from afar.
             "confirm-device" => {
@@ -354,9 +370,11 @@ impl Pages {
                 }
             }
             "remove-server" => {
-                let title = "Stop using this server?";
-                let text = "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account.";
-                self.ask_first(Question::NoServer, title, text, "Remove");
+                let title = tr!("Stop using this server?");
+                let text = tr!(
+                    "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+                );
+                self.ask_first(Question::NoServer, title, text, tr!("Remove"));
             }
             "trust" => self.open_sheet(Sheet::Trust, seat),
             "print-kit" | "save-kit" => {
@@ -364,9 +382,11 @@ impl Pages {
                 self.ask(LINK, "recovery-kit", &[], Asked::Kit { is_printed });
             }
             "refuse" => {
-                let title = "Refuse the new device?";
-                let text = "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is.";
-                self.ask_first(Question::RefuseRecovery, title, text, "Refuse");
+                let title = tr!("Refuse the new device?");
+                let text = tr!(
+                    "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+                );
+                self.ask_first(Question::RefuseRecovery, title, text, tr!("Refuse"));
             }
             "help" => {
                 if let Place::Person(person) = self.place.clone() {
@@ -379,13 +399,18 @@ impl Pages {
                     self.open_sheet(sheet, seat);
                 }
             }
-            "new-list" => self.ask_name(Question::NewList, "New List", "", "Create"),
+            "new-list" => self.ask_name(Question::NewList, tr!("New List"), "", tr!("Create")),
             "new-group" => {
                 let question = Question::NewGroup("household");
-                self.ask_name(question, "New Group", "", "Create");
+                self.ask_name(question, tr!("New Group"), "", tr!("Create"));
             }
             "new-team" => {
-                self.ask_name(Question::NewGroup("team"), "New Team", "", "Create");
+                self.ask_name(
+                    Question::NewGroup("team"),
+                    tr!("New Team"),
+                    "",
+                    tr!("Create"),
+                );
             }
             // The first member makes the family.
             "family-member" => {
@@ -428,23 +453,29 @@ impl Pages {
             }
             "rename" => {
                 let (question, what) = match (&self.place, self.shown_group()) {
-                    (_, Some(group)) => (Question::RenameGroup(group.id.clone()), "Rename Group"),
-                    (Place::Device(id), _) => (Question::RenameDevice(id.clone()), "Rename Device"),
+                    (_, Some(group)) => {
+                        (Question::RenameGroup(group.id.clone()), tr!("Rename Group"))
+                    }
+                    (Place::Device(id), _) => {
+                        (Question::RenameDevice(id.clone()), tr!("Rename Device"))
+                    }
                     (Place::This, _) => {
                         let id = self.model.this().map(|d| d.id.clone()).unwrap_or_default();
-                        (Question::RenameDevice(id), "Rename This Device")
+                        (Question::RenameDevice(id), tr!("Rename This Device"))
                     }
                     _ => return false,
                 };
-                self.ask_name(question, what, &title, "Rename");
+                self.ask_name(question, what, &title, tr!("Rename"));
             }
             "remove" => self.ask_to_remove(&title),
             "block" => {
                 if let Place::Person(id) = self.place.clone() {
-                    let text = "This person can’t connect to your devices or see when you’re online, and isn’t told. \
-                                What they have already received stays with them.";
-                    let title = format!("Block “{title}”?");
-                    self.ask_first(Question::Block(id), &title, text, "Block");
+                    let text = tr!(
+                        "This person can’t connect to your devices or see when you’re online, and isn’t told. \
+                                What they have already received stays with them."
+                    );
+                    let title = tr!("Block “{title}”?", title);
+                    self.ask_first(Question::Block(id), &title, text, tr!("Block"));
                 }
             }
             "unblock" | "accept" | "decline" => return self.act_on_person(name),
@@ -481,7 +512,12 @@ impl Pages {
 
     pub(crate) fn pause(&mut self, is_on: bool) {
         let props = [val("on", is_on.to_string())];
-        self.ask(LINK, "pause", &props, Asked::Other("Can’t change sharing"));
+        self.ask(
+            LINK,
+            "pause",
+            &props,
+            Asked::Other(tr!("Can’t change sharing")),
+        );
     }
 
     pub(crate) fn ask_to_remove(&mut self, name: &str) {
@@ -490,52 +526,62 @@ impl Pages {
                 let Some(id) = self.model.this().map(|d| d.id.clone()) else {
                     return;
                 };
-                let text = "It can no longer connect to your other devices, or to the people that you know. Files aren’t \
-                            changed.";
+                let text = tr!(
+                    "It can no longer connect to your other devices, or to the people that you know. Files aren’t \
+                            changed."
+                );
                 (
                     Question::RemoveDevice(id),
-                    "Remove this device from your account?".to_owned(),
+                    tr!("Remove this device from your account?").to_owned(),
                     text,
                 )
             }
             Place::Device(id) if self.model.device(&id).is_some_and(|d| d.is_unconfirmed) => {
-                let text = "It gets nothing from this device then. Your other devices decide by themselves, so do the \
-                            same on them.";
+                let text = tr!(
+                    "It gets nothing from this device then. Your other devices decide by themselves, so do the \
+                            same on them."
+                );
                 (
                     Question::RemoveDevice(id),
-                    format!("Remove “{name}” from your devices?"),
+                    tr!("Remove “{name}” from your devices?", name),
                     text,
                 )
             }
             Place::Device(id) => {
-                let text = "It can no longer connect to your devices, or use your account. Files that are already on it \
-                            stay there. To add it again, you have to pair it.";
+                let text = tr!(
+                    "It can no longer connect to your devices, or use your account. Files that are already on it \
+                            stay there. To add it again, you have to pair it."
+                );
                 (
                     Question::RemoveDevice(id),
-                    format!("Remove “{name}” from your devices?"),
+                    tr!("Remove “{name}” from your devices?", name),
                     text,
                 )
             }
             Place::Person(id) => {
-                let text = "Your devices can no longer connect to those of this person. Shared folders are no longer \
-                            shared, but copies stay with both of you.";
+                let text = tr!(
+                    "Your devices can no longer connect to those of this person. Shared folders are no longer \
+                            shared, but copies stay with both of you."
+                );
                 (
                     Question::RemovePerson(id),
-                    format!("Remove “{name}”?"),
+                    tr!("Remove “{name}”?", name),
                     text,
                 )
             }
             Place::Group(id) => {
-                let text = "The people in it stay connected, but can no longer do what only this list allowed.";
+                let text = tr!(
+                    "The people in it stay connected, but can no longer do what only this list allowed."
+                );
                 (
                     Question::RemoveGroup(id),
-                    format!("Remove the list “{name}”?"),
+                    tr!("Remove the list “{name}”?", name),
                     text,
                 )
             }
             _ => return,
         };
-        self.ask_first(question, &title, text, "Remove");
+        self.ask_first(question, &title, text, tr!("Remove"));
     }
 
     /// Files were dropped onto a device.
@@ -556,13 +602,13 @@ impl Pages {
             return false;
         };
         if let actions::How::Files { .. } = action.how {
-            let title = format!("Send to “{}”", self.name_of_place());
+            let title = tr!("Send to “{name}”", name = self.name_of_place());
             let parent = self.parent();
             self.sending = Some(id);
             let props = [
                 val("mode", "open"),
                 val("title", title),
-                val("accept", "Send"),
+                val("accept", tr!("Send")),
                 val("parent", parent),
                 flag("multiple"),
             ];
@@ -577,7 +623,7 @@ impl Pages {
         let Some((target, kind, props)) = request else {
             return false;
         };
-        self.ask(&target, kind, &props, Asked::Other(action.failed));
+        self.ask(&target, kind, &props, Asked::Other(tr_now!(action.failed)));
         true
     }
 }

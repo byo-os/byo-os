@@ -5,6 +5,7 @@ use tiny_skia::{LineCap, LineJoin, PathBuilder, Stroke};
 use crate::pixels::{Area, Color, mix, rub};
 use crate::raster::{self, Cover, Marks, is_like};
 use crate::sheet::Sheet;
+use byo_kit::tr_later;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Brush {
@@ -20,10 +21,10 @@ pub enum Brush {
 
 impl Brush {
     pub const ALL: [(Self, &'static str, &'static str); 4] = [
-        (Self::Round, "round", "Brush"),
-        (Self::Pen, "pen", "Calligraphy Pen"),
-        (Self::Marker, "marker", "Marker"),
-        (Self::Crayon, "crayon", "Crayon"),
+        (Self::Round, "round", tr_later!("Brush")),
+        (Self::Pen, "pen", tr_later!("Calligraphy Pen")),
+        (Self::Marker, "marker", tr_later!("Marker")),
+        (Self::Crayon, "crayon", tr_later!("Crayon")),
     ];
 }
 

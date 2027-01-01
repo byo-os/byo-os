@@ -5,6 +5,7 @@ use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form::{self, plain_row, row, select_as_wide};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
+use byo_kit::{formats, tr};
 use byo_network_firewall::{Connection, Incoming, Kind, Rule, Status, Zone, file_name};
 
 use super::{App, Place};
@@ -13,11 +14,11 @@ use crate::network::Add;
 
 pub fn notice(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
-    let button = Some(("dismiss", "Dismiss"));
+    let button = Some(("dismiss", tr!("Dismiss")));
     if let Some(why) = &app.network.trouble {
         all.push(note(
             "net-trouble",
-            "The change couldn’t be made",
+            tr!("The change couldn’t be made"),
             why,
             button,
         ));
@@ -30,7 +31,7 @@ fn install(app: &App, installer: &Installer) -> Part {
     Part::new("view", "empty", |id, page| {
         page.view(id, MIDDLE, |page| {
             if let Some(name) = &app.network.state.installs {
-                let title = format!("Installing {name}…");
+                let title = tr!("Installing {name}…", name);
                 let class = "text-lg font-semibold text-fg text-center";
                 page.text("empty-title", &title, class);
                 let props = [val("class", "w-full max-w-xs")];
@@ -49,8 +50,8 @@ fn install(app: &App, installer: &Installer) -> Part {
 pub fn middle(app: &mut App, page: &mut Page) {
     let instead = match app.place {
         _ if !app.network.is_there() => Some(empty(
-            "Firewall Unavailable",
-            "The network firewall service isn’t running.",
+            tr!("Firewall Unavailable"),
+            tr!("The network firewall service isn’t running."),
         )),
         Place::Incoming => instead_of_incoming(app),
         _ => instead_of_apps(app),
@@ -83,16 +84,16 @@ fn instead_of_incoming(app: &App) -> Option<Part> {
         return Some(install(app, &app.network.firewalld));
     }
     if !incoming.trouble.is_empty() {
-        let empty = Empty::new("The firewall’s rules couldn’t be loaded")
+        let empty = Empty::new(tr!("The firewall’s rules couldn’t be loaded"))
             .note(&*incoming.trouble)
-            .button("net-again", "Try Again", "primary");
+            .button("net-again", tr!("Try Again"), "primary");
         return Some(empty.part("empty"));
     }
     None
 }
 
 fn on_or_off(id: &str, is_on: bool, page: &mut Page) {
-    let label = if is_on { "On" } else { "Off" };
+    let label = if is_on { tr!("On") } else { tr!("Off") };
     page.text(id, label, "text-sm text-fg-muted");
 }
 
@@ -107,8 +108,8 @@ fn incoming(app: &App, of: &Incoming) -> Vec<Part> {
             } else {
                 "firewalld"
             };
-            let note = format!("Managed by {by}");
-            row("net-power", "Firewall", &note, page, |page| {
+            let note = tr!("Managed by {by}", by);
+            row("net-power", tr!("Firewall"), &note, page, |page| {
                 let mut props = vec![
                     val("checked", of.is_on.to_string()),
                     val("events", "change"),
@@ -117,18 +118,18 @@ fn incoming(app: &App, of: &Incoming) -> Vec<Part> {
                 page.put("switch", "net-power", &props);
             });
             if of.kind == Kind::Ufw {
-                let label = "Other incoming connections";
+                let label = tr!("Other incoming connections");
                 row("net-otherwise", label, "", page, |page| {
                     let what = match of.otherwise.as_str() {
-                        "allow" => "Allowed",
-                        _ => "Blocked",
+                        "allow" => tr!("Allowed"),
+                        _ => tr!("Blocked"),
                     };
                     page.text("net-otherwise", what, "text-sm text-fg-muted");
                 });
             }
             if !of.zone_names.is_empty() {
-                let note = "For networks that aren’t assigned to another zone";
-                row("net-zone", "Default zone", note, page, |page| {
+                let note = tr!("For networks that aren’t assigned to another zone");
+                row("net-zone", tr!("Default zone"), note, page, |page| {
                     let names = of.zone_names.iter();
                     let options: Vec<_> = names.map(|n| format!("{n}={}", title(n))).collect();
                     let options = options.join("\n");
@@ -149,15 +150,19 @@ fn incoming(app: &App, of: &Incoming) -> Vec<Part> {
 
 fn mac(of: &Incoming, page: &mut Page) {
     for (id, label, is_on) in [
-        ("net-power", "Firewall", of.is_on),
-        ("net-block", "Block all incoming connections", of.blocks_all),
-        ("net-stealth", "Stealth mode", of.is_stealthy),
+        ("net-power", tr!("Firewall"), of.is_on),
+        (
+            "net-block",
+            tr!("Block all incoming connections"),
+            of.blocks_all,
+        ),
+        ("net-stealth", tr!("Stealth mode"), of.is_stealthy),
     ] {
         row(id, label, "", page, |page| on_or_off(id, is_on, page));
     }
     plain_row("net-settings-row", page, |page| {
         page.view("net-settings-box", "flex-1 flex-row justify-end", |page| {
-            let props = [val("label", "Open System Settings…")];
+            let props = [val("label", tr!("Open System Settings…"))];
             page.put("button", "net-settings", &props);
         });
     });
@@ -172,17 +177,17 @@ fn title(zone: &str) -> String {
 
 fn zone_card(app: &App, of: &Incoming, at: usize, zone: &Zone) -> Part {
     let heading = match (of.kind, zone.name.as_str()) {
-        (Kind::Mac, _) => "Apps".to_owned(),
-        (_, "") => "Rules".to_owned(),
-        (_, name) => format!("Allowed in the zone “{}”", title(name)),
+        (Kind::Mac, _) => tr!("Apps").to_owned(),
+        (_, "") => tr!("Rules").to_owned(),
+        (_, name) => tr!("Allowed in the zone “{zone}”", zone = title(name)),
     };
-    let networks = zone.interfaces.join(", ");
+    let networks = formats::list(&zone.interfaces);
     Part::new("form-group", format!("net-zone-{at}"), |id, page| {
         form::card_with_note(id, &heading, &cut(&networks, 200), page, |page| {
             if of.is_locked {
-                let note = "An administrator password is required.";
-                return row("net-unlock", "Your rules", note, page, |page| {
-                    let mut props = vec![val("label", "Show Rules")];
+                let note = tr!("An administrator password is required.");
+                return row("net-unlock", tr!("Your rules"), note, page, |page| {
+                    let mut props = vec![val("label", tr!("Show Rules"))];
                     flag_if(&mut props, "disabled", app.is_changing());
                     page.put("button", "net-unlock", &props);
                 });
@@ -195,13 +200,13 @@ fn zone_card(app: &App, of: &Incoming, at: usize, zone: &Zone) -> Part {
                 if zone.rules.is_empty() {
                     let class = "text-sm text-fg-muted";
                     plain_row("net-none", page, |page| {
-                        page.text("net-none-text", "No Apps", class)
+                        page.text("net-none-text", tr!("No Apps"), class)
                     });
                 }
                 return;
             }
             plain_row(&format!("net-add-row-{at}"), page, |page| {
-                let mut props = vec![val("label", "Allow Service or Port…")];
+                let mut props = vec![val("label", tr!("Allow Service or Port…"))];
                 flag_if(&mut props, "disabled", !app.can_add());
                 page.put("button", &format!("net-add-{at}"), &props);
             });
@@ -233,8 +238,8 @@ fn rule_row(app: &App, kind: Kind, key: usize, rule: &Rule, page: &mut Page) {
 /// What is in the sheet for something that should be allowed
 pub fn form(app: &App, add: &Add) -> Vec<Part> {
     let of = match add.zone.as_str() {
-        "" => "For all networks".to_owned(),
-        zone => format!("In the zone “{}”", title(zone)),
+        "" => tr!("For all networks").to_owned(),
+        zone => tr!("In the zone “{zone}”", zone = title(zone)),
     };
     let mut all = vec![Part::new("text", "sheet-subject", |id, page| {
         page.text(id, &of, "text-base font-semibold text-fg");
@@ -242,16 +247,16 @@ pub fn form(app: &App, add: &Add) -> Vec<Part> {
     all.push(crate::fields::line(
         "net",
         "what",
-        "Service or port",
+        tr!("Service or port"),
         |_, page| {
             let id = add.input.id("net", "what");
-            add.input.draw(&id, "ssh or 8080/tcp", "", page);
+            add.input.draw(&id, tr!("ssh or 8080/tcp"), "", page);
         },
     ));
     let suggested = app.network.suggestions();
     if !suggested.is_empty() {
         all.push(Part::new("view", "net-suggested", |id, page| {
-            let class = "w-full shrink-0 flex-row flex-wrap gap-1.5 pl-[108px]";
+            let class = "w-full shrink-0 flex-row flex-wrap gap-1.5 ps-[108px]";
             page.view(id, class, |page| {
                 for (i, name) in suggested.iter().enumerate() {
                     let props = [val("label", *name), val("size", "sm")];
@@ -262,7 +267,7 @@ pub fn form(app: &App, add: &Add) -> Vec<Part> {
     }
     if let Some(mistake) = &add.mistake {
         all.push(Part::new("text", "sheet-mistake", |id, page| {
-            let class = "w-full pl-[108px] text-xs break-words text-danger";
+            let class = "w-full ps-[108px] text-xs break-words text-danger";
             page.text(id, mistake, class);
         }));
     }
@@ -276,53 +281,53 @@ fn instead_of_apps(app: &App) -> Option<Part> {
     match apps.status {
         Status::Missing => return Some(install(app, &app.network.opensnitch)),
         Status::Waits => {
-            let mut empty =
-                Empty::new("OpenSnitch Is Off").note("Turn it on to control what apps connect to.");
+            let mut empty = Empty::new(tr!("OpenSnitch Is Off"))
+                .note(tr!("Turn it on to control what apps connect to."));
             if !app.is_changing() {
-                empty = empty.button("net-start-apps", "Turn On", "primary");
+                empty = empty.button("net-start-apps", tr!("Turn On"), "primary");
             }
             return Some(empty.part("empty"));
         }
         Status::Taken => {
-            let more = "Quit the OpenSnitch app to see its connections and rules here.";
-            return Some(empty("OpenSnitch Is Open", more));
+            let more = tr!("Quit the OpenSnitch app to see its connections and rules here.");
+            return Some(empty(tr!("OpenSnitch Is Open"), more));
         }
         Status::Elsewhere => {
-            let more = "Its configuration has the address of another computer.";
-            return Some(empty("OpenSnitch Is Managed Remotely", more));
+            let more = tr!("Its configuration has the address of another computer.");
+            return Some(empty(tr!("OpenSnitch Is Managed Remotely"), more));
         }
         Status::Connected => {}
     }
     let (is_empty, title, more) = match app.place {
         Place::Connections => (
             app.network.connections(&app.query).is_empty(),
-            "No Connections",
-            "Connections that apps make appear here.",
+            tr!("No Connections"),
+            tr!("Connections that apps make appear here."),
         ),
         _ => (
             app.network.app_rules(&app.query).is_empty(),
-            "No Rules",
-            "Your answers to questions about connections appear here.",
+            tr!("No Rules"),
+            tr!("Your answers to questions about connections appear here."),
         ),
     };
     is_empty.then(|| match app.query.trim() {
         "" => empty(title, more),
-        query => empty(&format!("No results for “{}”", cut(query, 60)), ""),
+        query => empty(&tr!("No results for “{query}”", query = cut(query, 60)), ""),
     })
 }
 
 /// What a program is called in a list
 fn program(path: &str) -> &str {
     match file_name(path) {
-        "" => "Unknown",
+        "" => tr!("Unknown"),
         name => name,
     }
 }
 
 fn result(of: &Connection) -> (&'static str, &'static str) {
     match of.is_allowed {
-        true => ("Allowed", "text-success"),
-        false => ("Blocked", "text-danger"),
+        true => (tr!("Allowed"), "text-success"),
+        false => (tr!("Blocked"), "text-danger"),
     }
 }
 
@@ -400,18 +405,18 @@ pub fn bottom(app: &App) -> Vec<Part> {
     };
     // A rule that blocks something counts more than one that allows it, so that has to be changed instead.
     let button = match (of.is_allowed, of.rule.is_empty()) {
-        (true, _) => Some(("net-decide", "Always Deny")),
-        (false, true) => Some(("net-decide", "Always Allow")),
+        (true, _) => Some(("net-decide", tr!("Always Deny"))),
+        (false, true) => Some(("net-decide", tr!("Always Allow"))),
         (false, false) => None,
     };
     let what = format!("{} · {}", server(of), of.protocol.to_uppercase());
     let rule = match of.rule.as_str() {
-        "" => "No rule".to_owned(),
-        name => format!("Rule: {}", cut(name, 120)),
+        "" => tr!("No rule").to_owned(),
+        name => tr!("Rule: {rule}", rule = cut(name, 120)),
     };
     vec![Part::new("view", "net-details", |id, page| {
         let class = "w-full flex-row items-center gap-3 px-4 pt-2.5 pb-safe-or-2 border-t border-line-faint \
-                     bg-raised rounded-br-concentric";
+                     bg-raised rounded-ee-concentric";
         page.view(id, class, |page| {
             let class = "flex-1 min-w-0 flex-col gap-0.5";
             page.view("net-details-text", class, |page| {
@@ -430,7 +435,7 @@ pub fn bottom(app: &App) -> Vec<Part> {
                 page.put("button", id, &props);
             };
             if !of.rule.is_empty() {
-                put("net-show-rules", "Show Rules", false);
+                put("net-show-rules", tr!("Show Rules"), false);
             }
             if let Some((id, label)) = button {
                 put(id, label, app.is_changing());
@@ -449,19 +454,20 @@ fn app_rules(app: &App) -> Vec<Part> {
                 plain_row(&id, page, |page| {
                     verdict(&format!("{id}-verdict"), rule.allows, page);
                     let who = match rule.program.as_str() {
-                        "" => "Any app",
+                        "" => tr!("Any app"),
                         path => program(path),
                     };
+                    // Translators: {app} is the name of an app, and {details} such as “to example.org, on port 443”
                     let label = match rule.more.as_str() {
                         "" => who.to_owned(),
-                        more => format!("{who} {}", cut(more, 200)),
+                        more => tr!("{app} {details}", app = who, details = cut(more, 200)),
                     };
                     let mut notes = Vec::new();
                     if !rule.program.is_empty() {
                         notes.push(shorten(&rule.program, 200));
                     }
                     if rule.is_temporary {
-                        notes.push("Until restart".to_owned());
+                        notes.push(tr!("Until restart").to_owned());
                     }
                     form::label(&id, &label, &notes.join(" · "), page);
                     let mut props = vec![
@@ -470,7 +476,8 @@ fn app_rules(app: &App) -> Vec<Part> {
                     ];
                     flag_if(&mut props, "disabled", app.is_changing());
                     page.put("switch", &format!("net-rule-{key}"), &props);
-                    let name = format!("the rule for “{who}”");
+                    // Translators: this becomes the {what} in “Remove {what}”
+                    let name = tr!("the rule for “{app}”", app = who);
                     form::remove(&format!("net-delete-{key}"), &name, app.is_changing(), page);
                 });
             }

@@ -13,6 +13,7 @@ use std::time::Duration;
 
 use byo_kit::component::{Component, list};
 use byo_kit::programs;
+use byo_kit::tr;
 
 use crate::extension::Extension;
 use crate::platform;
@@ -85,7 +86,7 @@ impl std::fmt::Display for Trouble {
         match self {
             Self::Io(error) => write!(f, "{error}"),
             Self::Unreadable(why) => write!(f, "{why}"),
-            Self::Ended => write!(f, "The web engine quit unexpectedly."),
+            Self::Ended => f.write_str(tr!("The web engine quit unexpectedly.")),
         }
     }
 }
@@ -264,16 +265,14 @@ pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("l
 
 /// What the hub has to know from the start
 pub fn info(look: &Look, shortcuts: &[&str]) -> Value {
-    let languages = std::env::var("LANG").unwrap_or_default();
-    let language = languages
-        .split('.')
-        .next()
-        .unwrap_or_default()
-        .replace('_', "-");
-    let languages: Vec<Value> = match language.as_str() {
-        "" | "C" | "POSIX" => vec!["en-US".into()],
-        language => vec![language.into()],
+    // What websites are asked for. English is what most have if they don't have that one.
+    let language = match byo_kit::localized::code() {
+        code if code == "en" => "en-US".to_owned(),
+        code => code,
     };
+    let is_english = language.starts_with("en");
+    let mut languages: Vec<Value> = vec![language.into()];
+    languages.extend((!is_english).then(|| "en".into()));
     record! {
         browser_shortcuts: shortcuts.iter().map(|&s| s.into()).collect::<Vec<Value>>(),
         interface_color_scheme: if look.is_dark { "Dark" } else { "Light" },

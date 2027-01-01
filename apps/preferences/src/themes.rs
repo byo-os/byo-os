@@ -9,6 +9,7 @@ use byo_kit::icons;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::colors::{Answered, Swatches};
 use crate::matching::{Matching, Scene};
@@ -18,14 +19,14 @@ use crate::settings::Settings;
 pub const OBSERVED: &str = "desktop-theme";
 
 /// What our own look is called. It isn't in a file.
-pub const STANDARD: &str = "Default";
+pub const STANDARD: &str = tr_later!("Default");
 
 /// The headings in the sheet, and which of ours are below each. Those that others made come last.
 const FAMILIES: [(&str, &[&str]); 5] = [
     // Only ours
-    ("Modern", &[]),
+    (tr_later!("Modern"), &[]),
     (
-        "Redmond",
+        tr_later!("Redmond"),
         &[
             "redmond-vintage",
             "redmond-classic",
@@ -34,7 +35,7 @@ const FAMILIES: [(&str, &[&str]); 5] = [
         ],
     ),
     (
-        "Cupertino",
+        tr_later!("Cupertino"),
         &[
             "cupertino-vintage",
             "cupertino-classic",
@@ -43,10 +44,13 @@ const FAMILIES: [(&str, &[&str]); 5] = [
     ),
     // Several companies have made desktops there.
     (
-        "Mountain View",
+        tr_later!("Mountain View"),
         &["mountain-view-classic", "mountain-view-studio", "paper"],
     ),
-    ("Workstations", &["redwood-classic", "workstation-classic"]),
+    (
+        tr_later!("Workstations"),
+        &["redwood-classic", "workstation-classic"],
+    ),
 ];
 
 const SHEET: &str = "themes-sheet";
@@ -83,7 +87,7 @@ impl Entry<'_> {
     fn name(&self) -> &str {
         match self.id {
             Some(_) => get(self.props, "name").unwrap_or_default(),
-            None => STANDARD,
+            None => tr_now!(STANDARD),
         }
     }
 
@@ -268,19 +272,19 @@ impl Themes {
             Some(Entry { id, props })
         });
         let mut rest: Vec<Entry> = all.collect();
-        let mut groups = vec![("Modern", vec![self.standard()])];
+        let mut groups = vec![(tr!("Modern"), vec![self.standard()])];
         for (family, ids) in FAMILIES {
             let mut own = Vec::new();
             for id in ids {
                 let at = rest.iter().position(|e| e.id == Some(*id));
                 own.extend(at.map(|at| rest.remove(at)));
             }
-            match groups.iter_mut().find(|(name, _)| *name == family) {
+            match groups.iter_mut().find(|(name, _)| *name == tr_now!(family)) {
                 Some((_, all)) => all.extend(own),
-                None => groups.push((family, own)),
+                None => groups.push((tr_now!(family), own)),
             }
         }
-        groups.push(("Others", rest));
+        groups.push((tr!("Others"), rest));
         groups.retain(|(_, entries)| !entries.is_empty());
         groups
     }
@@ -367,18 +371,25 @@ impl Themes {
         let chosen = self.chosen(look);
         let mistakes = get(chosen.props, "mistakes");
         let note = match mistakes.and_then(|m| m.lines().next()) {
-            Some(first) => format!(
-                "{}. Parts of this theme’s file are invalid and were ignored. {first}",
-                chosen.name()
+            // Translators: {reason} is what is wrong in the file, in English.
+            Some(reason) => tr!(
+                "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}",
+                theme = chosen.name(),
+                reason
             ),
             None => chosen.name().to_owned(),
         };
-        wide_row("theme", "Theme", &note, page, |page| {
+        wide_row("theme", tr!("Theme"), &note, page, |page| {
             page.view("theme", "flex flex-row items-center gap-3", |page| {
                 self.picture("theme-now", chosen, look, SMALL, false, page);
                 page.view("theme-buttons", "flex flex-col items-start gap-2", |page| {
-                    button("theme-change", "Change…", "default", page);
-                    button("theme-match", "Match Settings to Theme…", "default", page);
+                    button("theme-change", tr!("Change…"), "default", page);
+                    button(
+                        "theme-match",
+                        tr!("Match Settings to Theme…"),
+                        "default",
+                        page,
+                    );
                 });
             });
         });
@@ -452,7 +463,7 @@ impl Themes {
         self.groups.clear();
         self.width = (self.window - 24.0).clamp(300.0, SIZE.0);
         let window = [
-            val("title", "Theme"),
+            val("title", tr!("Theme")),
             val("app-id", crate::APP),
             val("parent", "settings"),
             flag("sheet"),
@@ -470,9 +481,9 @@ impl Themes {
                 flag("autofocus"),
             ];
             let actions = Actions::new()
-                .confirm("themes-done", "Done")
+                .confirm("themes-done", tr!("Done"))
                 .with(val("size", "sm"));
-            let dialog = Dialog::new("themes-dialog", "Theme", actions).fills();
+            let dialog = Dialog::new("themes-dialog", tr!("Theme"), actions).fills();
             let inside = |page: &mut Page| {
                 let class = "w-full flex-1 min-h-0";
                 page.scroll("themes-all", class, "flex flex-col gap-4", |_| ());

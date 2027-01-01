@@ -8,6 +8,7 @@ use byo_kit::form;
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Sheet, cut, flag_if};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use crate::computers::{Computer, Kind};
 use crate::fit::Mode;
@@ -23,27 +24,27 @@ const LINE: Item = ("-", "", "");
 
 pub static MENUS: [(&str, &[Item]); 2] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Computer…", "Ctrl+N"),
+            ("add", tr_later!("Add Computer…"), "Ctrl+N"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Computer",
+        trc_later!("menu", "Computer"),
         &[
-            ("open", "Connect", "Ctrl+O"),
-            ("session", "Open Separate Session", ""),
+            ("open", tr_later!("Connect"), "Ctrl+O"),
+            ("session", tr_later!("Open Separate Session"), ""),
             LINE,
-            ("mirror", "Show My Screen There", ""),
-            ("extend", "Use as Second Display", ""),
+            ("mirror", tr_later!("Show My Screen There"), ""),
+            ("extend", tr_later!("Use as Second Display"), ""),
             LINE,
-            ("edit", "Edit…", "Ctrl+I"),
-            ("duplicate", "Duplicate", "Ctrl+D"),
-            ("remove", "Remove…", "Ctrl+Backspace"),
+            ("edit", tr_later!("Edit…"), "Ctrl+I"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+            ("remove", tr_later!("Remove…"), "Ctrl+Backspace"),
         ],
     ),
 ];
@@ -51,27 +52,27 @@ pub static MENUS: [(&str, &[Item]); 2] = [
 /// Those of a screen have no keys, as all of them go to the other computer.
 static SCREEN_MENUS: [(&str, &[Item]); 2] = [
     (
-        "Connection",
+        trc_later!("menu", "Connection"),
         &[
-            ("connect", "Reconnect", ""),
-            ("close", "Disconnect", ""),
+            ("connect", tr_later!("Reconnect"), ""),
+            ("close", tr_later!("Disconnect"), ""),
             LINE,
-            ("control", "Request Control", ""),
+            ("control", tr_later!("Request Control"), ""),
             LINE,
-            ("end-session", "End Session…", ""),
+            ("end-session", tr_later!("End Session…"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("match", "Match Window Size", ""),
-            ("fit", "Zoom to Fit", ""),
-            ("actual", "Actual Size", ""),
+            ("match", tr_later!("Match Window Size"), ""),
+            ("fit", tr_later!("Zoom to Fit"), ""),
+            ("actual", tr_later!("Actual Size"), ""),
             LINE,
-            ("view-only", "View Only", ""),
+            ("view-only", tr_later!("View Only"), ""),
             LINE,
-            ("full", "Enter Full Screen", ""),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("full", tr_later!("Enter Full Screen"), ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
@@ -82,7 +83,7 @@ pub const CARD: (u32, u32) = (216, 184);
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Remote Desktop"),
+        val("title", tr!("Remote Desktop")),
         val("app-id", APP),
         val("width", "740"),
         val("height", "500"),
@@ -145,7 +146,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     let items = (first.min(count)..end.min(count)).map(|i| {
         let computer = &all[i];
         let note = match app.devices.of_card(&computer.id) {
-            _ if app.is_open_now(&computer.id) => "Connected".to_owned(),
+            _ if app.is_open_now(&computer.id) => tr!("Connected").to_owned(),
             Some(device) => device.status().to_owned(),
             None if computer.name.is_empty() => computer.kind.label().to_owned(),
             None => format!("{} · {}", computer.kind.label(), computer.address),
@@ -191,10 +192,10 @@ fn bar(can_open: bool, is_saved: bool) -> Vec<Part> {
         })
     };
     let title = Part::new("toolbar-item", "title", |id, page| {
-        let props = [val("label", "Title"), flag("always")];
+        let props = [val("label", tr!("Title")), flag("always")];
         page.put_with("toolbar-item", id, &props, |page| {
             let class = "text-sm font-semibold text-fg whitespace-nowrap px-1";
-            page.text("title-text", "Remote Desktop", class);
+            page.text("title-text", tr!("Remote Desktop"), class);
         });
     });
     vec![
@@ -203,12 +204,17 @@ fn bar(can_open: bool, is_saved: bool) -> Vec<Part> {
         button(
             "open",
             "sf:play.fill fd:media-playback-start",
-            "Connect",
+            tr!("Connect"),
             can_open,
         ),
-        button("edit", "sf:pencil fd:document-edit", "Edit…", is_saved),
-        button("remove", "sf:trash fd:edit-delete", "Remove…", is_saved),
-        button("add", "sf:plus fd:list-add", "Add Computer…", true),
+        button("edit", "sf:pencil fd:document-edit", tr!("Edit…"), is_saved),
+        button(
+            "remove",
+            "sf:trash fd:edit-delete",
+            tr!("Remove…"),
+            is_saved,
+        ),
+        button("add", "sf:plus fd:list-add", tr!("Add Computer…"), true),
     ]
 }
 
@@ -231,7 +237,7 @@ fn problem(app: &App) -> Vec<Part> {
                 &app.problem,
                 "flex-1 min-w-0 text-sm text-fg",
             );
-            let props = [val("label", "OK"), val("size", "sm")];
+            let props = [val("label", tr!("OK")), val("size", "sm")];
             page.put("button", "do-hide-problem", &props);
         });
     });
@@ -239,10 +245,10 @@ fn problem(app: &App) -> Vec<Part> {
 }
 
 fn empty() -> Part {
-    let empty = Empty::new("No Computers")
+    let empty = Empty::new(tr!("No Computers"))
         .icon(ICON)
-        .note("Add a computer to view and control its screen.")
-        .button("empty-add", "Add Computer…", "primary");
+        .note(tr!("Add a computer to view and control its screen."))
+        .button("empty-add", tr!("Add Computer…"), "primary");
     // It is on top of the list.
     Part::new("view", "empty", |id, page| {
         page.view(id, "absolute inset-0 pointer-events-none", |page| {
@@ -320,8 +326,8 @@ fn menus(
 /// Its title, and the button that ends it
 fn words(draft: &Draft) -> (&'static str, &'static str) {
     match draft.computer.id.is_empty() {
-        true => ("Add Computer", "Add"),
-        false => ("Edit Computer", "Save"),
+        true => (tr!("Add Computer"), tr!("Add")),
+        false => (tr!("Edit Computer"), tr!("Save")),
     }
 }
 
@@ -344,17 +350,21 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
     };
     let rows = Part::new("form-group", "sheet-rows", |id, page| {
         form::card(id, "", page, |page| {
-            let options = Kind::ALL.map(|(_, name, label)| format!("{name}={label}"));
+            let options = Kind::ALL.map(|(_, name, label)| format!("{name}={}", tr_now!(label)));
             let note = match kind {
                 Kind::Session => {
-                    "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+                    tr!(
+                        "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+                    )
                 }
                 Kind::Share => {
-                    "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+                    tr!(
+                        "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+                    )
                 }
-                Kind::Vnc => "The screen of a Mac or another computer with a VNC server",
+                Kind::Vnc => tr!("The screen of a Mac or another computer with a VNC server"),
             };
-            form::row("in-kind", "Type", note, page, |page| {
+            form::row("in-kind", tr!("Type"), note, page, |page| {
                 form::select_as_wide(
                     "in-kind",
                     &options.join("\n"),
@@ -363,28 +373,29 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
                     page,
                 );
             });
-            form::row("in-address", "Address", "", page, |page| {
+            form::row("in-address", tr!("Address"), "", page, |page| {
                 field("in-address", &draft.address, "user@computer.local", page);
             });
-            form::row("in-name", "Name", "", page, |page| {
-                field("in-name", &draft.name, "Same as address", page);
+            form::row("in-name", tr!("Name"), "", page, |page| {
+                field("in-name", &draft.name, tr!("Same as address"), page);
             });
             let usual = if kind == Kind::Vnc { "5900" } else { "22" };
             let label = if kind == Kind::Vnc {
-                "VNC port"
+                tr!("VNC port")
             } else {
-                "SSH port"
+                tr!("SSH port")
             };
             form::row("in-port", label, "", page, |page| {
                 field("in-port", &draft.port, usual, page);
             });
             if kind == Kind::Vnc {
-                let note = "Without SSH, the screen and everything you type are sent unencrypted";
-                form::row("in-ssh", "Connect through SSH", note, page, |page| {
+                let note =
+                    tr!("Without SSH, the screen and everything you type are sent unencrypted");
+                form::row("in-ssh", tr!("Connect through SSH"), note, page, |page| {
                     form::switch("in-ssh", computer.ssh, page);
                 });
             }
-            form::row("in-view-only", "View only", "", page, |page| {
+            form::row("in-view-only", tr!("View only"), "", page, |page| {
                 form::switch("in-view-only", computer.view_only, page);
             });
         });
@@ -397,15 +408,15 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
     }
     let (title, yes) = words(draft);
     let actions = Actions::new()
-        .cancel("sheet-cancel", "Cancel")
+        .cancel("sheet-cancel", tr!("Cancel"))
         .confirm("sheet-save", yes);
     vec![Dialog::new("sheet-dialog", title, actions).part(all)]
 }
 
 pub fn remove(name: &str, page: &mut Page) {
-    Alert::new(&format!("Remove “{}”?", cut(name, 80)))
-        .text("The computer will be removed from the list. A session that is running there isn’t ended.")
-        .danger("remove", "Remove")
+    Alert::new(&tr!("Remove “{name}”?", name = cut(name, 80)))
+        .text(tr!("The computer will be removed from the list. A session that is running there isn’t ended."))
+        .danger("remove", tr!("Remove"))
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -491,8 +502,8 @@ pub fn viewer(viewer: &mut Viewer, page: &mut Page) {
 
     let (is_full, is_here) = (viewer.is_full, viewer.is_here());
     let label = |name: &str, usual: &'static str| match name {
-        "full" if is_full => "Exit Full Screen",
-        "close" if is_here => "Stop",
+        "full" if is_full => tr!("Exit Full Screen"),
+        "close" if is_here => tr!("Stop"),
         _ => usual,
     };
     let is_possible = |name: &str| match name {
@@ -530,10 +541,10 @@ pub fn viewer(viewer: &mut Viewer, page: &mut Page) {
 fn screens(viewer: &Viewer) -> Part {
     let n = viewer.n;
     Part::new("menu-item", format!("menu{n}-of-Screen"), |id, page| {
-        page.put_with("menu-item", id, &[val("label", "Screen")], |page| {
+        page.put_with("menu-item", id, &[val("label", tr!("Screen"))], |page| {
             for (i, screen) in viewer.screens.iter().enumerate() {
                 let name = match screen.name.trim() {
-                    "" => format!("Screen {}", i + 1),
+                    "" => tr!("Screen {number}", number = i + 1),
                     name => cut(name, 60),
                 };
                 let mut props = vec![val("label", name), val("type", "radio")];
@@ -554,7 +565,7 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
     let title = Part::new("toolbar-item", format!("title{n}"), |id, page| {
         let props = [
             val("name", "title"),
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "100"),
             flag("flexible"),
             flag("always"),
@@ -569,26 +580,26 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
         });
     });
     let sizes = Part::new("button-group", format!("sizes{n}"), |id, page| {
-        let props = [val("name", "sizes"), val("label", "Size")];
+        let props = [val("name", "sizes"), val("label", tr!("Size"))];
         page.put_with("button-group", id, &props, |page| {
             for (mode, name, icon, label) in [
                 (
                     Mode::Match,
                     "match",
                     "sf:rectangle.arrowtriangle.2.outward fd:view-restore",
-                    "Match Window Size",
+                    tr!("Match Window Size"),
                 ),
                 (
                     Mode::Fit,
                     "fit",
                     "sf:arrow.down.right.and.arrow.up.left fd:zoom-fit-best",
-                    "Zoom to Fit",
+                    tr!("Zoom to Fit"),
                 ),
                 (
                     Mode::Actual,
                     "actual",
                     "sf:1.magnifyingglass fd:zoom-original",
-                    "Actual Size",
+                    tr!("Actual Size"),
                 ),
             ] {
                 let mut rest = Vec::new();
@@ -610,17 +621,21 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
     let (icon, label) = match viewer.is_full {
         true => (
             "sf:arrow.down.right.and.arrow.up.left.rectangle fd:view-restore",
-            "Exit Full Screen",
+            tr!("Exit Full Screen"),
         ),
         false => (
             "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
-            "Enter Full Screen",
+            tr!("Enter Full Screen"),
         ),
     };
     if viewer.is_here() {
         // There is nothing to choose here, but it has to be easy to end.
         let stop = Part::new("button", format!("do{n}-close"), |_, page| {
-            let props = [val("name", "close"), val("label", "Stop"), flag("always")];
+            let props = [
+                val("name", "close"),
+                val("label", tr!("Stop")),
+                flag("always"),
+            ];
             page.put("button", &format!("do{n}-close"), &props);
         });
         return vec![title, single("full", icon, label), stop];
@@ -632,7 +647,7 @@ fn screen_bar(viewer: &Viewer) -> Vec<Part> {
         single(
             "close",
             "sf:xmark.circle fd:network-disconnect",
-            "Disconnect",
+            tr!("Disconnect"),
         ),
     ]
 }
@@ -645,9 +660,13 @@ fn cover(viewer: &Viewer) -> Vec<Part> {
         Phase::New | Phase::Shown => return Vec::new(),
         Phase::Waiting(what) => (what.as_str(), "", None),
         Phase::Lost(why) if viewer.is_here() => {
-            (why.as_str(), "Waiting for it to reconnect…", None)
+            (why.as_str(), tr!("Waiting for it to reconnect…"), None)
         }
-        Phase::Lost(why) => (why.as_str(), "Reconnecting…", Some("Reconnect Now")),
+        Phase::Lost(why) => (
+            why.as_str(),
+            tr!("Reconnecting…"),
+            Some(tr!("Reconnect Now")),
+        ),
         Phase::Stopped(why, button) => (why.as_str(), "", Some(*button)),
     };
     let is_busy = matches!(viewer.phase, Phase::Waiting(_) | Phase::Lost(_));
@@ -670,7 +689,7 @@ fn cover(viewer: &Viewer) -> Vec<Part> {
             }
             let class = "w-full flex-row justify-center gap-2";
             page.view(&format!("card-buttons{n}"), class, |page| {
-                let label = if is_busy { "Cancel" } else { "Close" };
+                let label = if is_busy { tr!("Cancel") } else { tr!("Close") };
                 page.put("button", &format!("card{n}-close"), &[val("label", label)]);
                 if let Some(label) = button {
                     let props = [val("label", label), val("variant", "primary")];
@@ -690,14 +709,14 @@ fn older(viewer: &Viewer) -> Part {
         page.view(id, class, |page| {
             let class = "max-w-full flex-row items-center gap-3 p-3 rounded-xl skin-window-content shadow-xl pointer-events-auto";
             page.view(&format!("older-card{n}"), class, |page| {
-                let text = format!(
-                    "“{}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster \
-                     screen, update BYO/OS on this computer.",
-                    cut(viewer.computer.title(), 80)
+                let text = tr!(
+                    "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and \
+                     faster screen, update BYO/OS on this computer.",
+                    name = cut(viewer.computer.title(), 80)
                 );
                 let class = "min-w-0 flex-1 max-w-[440px] text-sm text-fg";
                 page.text(&format!("older-text{n}"), &text, class);
-                page.put("button", &format!("card{n}-hide-note"), &[val("label", "OK")]);
+                page.put("button", &format!("card{n}-hide-note"), &[val("label", tr!("OK"))]);
             });
         });
     })
@@ -715,29 +734,39 @@ pub fn ask(n: u32, name: &str, prompt: &Prompt, page: &mut Page) {
     };
     let alert = match prompt {
         Prompt::NewKey { kind, fingerprint } => {
-            let text = format!(
+            let text = tr!(
                 "You haven’t connected to this computer before, so its identity can’t be verified. Compare the \
-                 fingerprint with the one that the computer shows.\n{kind}: {fingerprint}"
+                 fingerprint with the one that the computer shows.\n{kind}: {fingerprint}",
+                kind,
+                fingerprint
             );
-            Alert::new(&format!("Connect to “{name}”?"))
+            Alert::new(&tr!("Connect to “{name}”?", name))
                 .text(&text)
-                .button("yes", "Connect")
+                .button("yes", tr!("Connect"))
                 .with("default", "cancel")
         }
-        Prompt::Password => typed(&format!("Enter the password for “{name}”"), "", "Connect"),
+        Prompt::Password => typed(
+            &tr!("Enter the password for “{name}”", name),
+            "",
+            tr!("Connect"),
+        ),
         Prompt::Passphrase(path) => {
-            let text = format!("The key is saved in {}.", cut(path, 200));
-            typed("Enter the passphrase for your SSH key", &text, "Connect")
+            let text = tr!("The key is saved in {path}.", path = cut(path, 200));
+            typed(
+                tr!("Enter the passphrase for your SSH key"),
+                &text,
+                tr!("Connect"),
+            )
         }
         Prompt::Other(text) => typed(
-            &format!("“{name}” requires more information"),
+            &tr!("“{name}” requires more information", name),
             &cut(text, 600),
-            "Continue",
+            tr!("Continue"),
         ),
         Prompt::Confirm(text) | Prompt::Say(text) => {
-            Alert::new(&format!("Continue connecting to “{name}”?"))
+            Alert::new(&tr!("Continue connecting to “{name}”?", name))
                 .text(&cut(text, 600))
-                .button("yes", "Continue")
+                .button("yes", tr!("Continue"))
         }
     };
     alert
@@ -748,9 +777,9 @@ pub fn ask(n: u32, name: &str, prompt: &Prompt, page: &mut Page) {
 }
 
 pub fn end(n: u32, name: &str, page: &mut Page) {
-    Alert::new(&format!("End the session on “{}”?", cut(name, 80)))
-        .text("All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead.")
-        .danger("yes", "End Session")
+    Alert::new(&tr!("End the session on “{name}”?", name = cut(name, 80)))
+        .text(tr!("All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."))
+        .danger("yes", tr!("End Session"))
         .cancel()
         .with("app-id", APP)
         .parent(&format!("w{n}"))

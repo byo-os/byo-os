@@ -9,6 +9,7 @@ use byo_kit::find::simplify;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use crate::live::Live;
 use crate::mime::{Attachment, Message, Person, oddities};
@@ -118,12 +119,12 @@ impl Mailer {
     fn live(&self, account: &str) -> Result<&Live, String> {
         self.accounts
             .get(account)
-            .ok_or_else(|| "The account doesn’t exist.".into())
+            .ok_or_else(|| tr!("The account doesn’t exist.").into())
     }
 
     pub fn list(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let folder =
-            get(props, "folder").map(|f| split_folder(f).ok_or("The folder doesn’t exist."));
+            get(props, "folder").map(|f| split_folder(f).ok_or(tr!("The folder doesn’t exist.")));
         let folder = folder.transpose()?;
         let view = get(props, "view").unwrap_or("inbox");
         if let Some((account, id)) = folder
@@ -214,7 +215,9 @@ impl Mailer {
     /// All mails that belong together, from the first to the last
     pub fn thread(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = ids(props).into_iter().next().unwrap_or_default();
-        let (live, mail) = self.mail(&id).ok_or("This message no longer exists.")?;
+        let (live, mail) = self
+            .mail(&id)
+            .ok_or(tr!("This message no longer exists."))?;
         let thread = live.mailbox.thread(mail.key);
         let is_away = |m: &Mail| matches!(live.mailbox.role_of(m), Role::Junk | Role::Trash);
         let mails = live.mailbox.mails().filter(|m| m.is_shown());
@@ -237,7 +240,7 @@ impl Mailer {
 
     /// Read a mail from the disk, or ask the server for it and try again later.
     pub fn read_mail(&mut self, id: &str, asked: &Asked) -> Result<Option<Vec<u8>>, String> {
-        let gone = "This message no longer exists.";
+        let gone = tr!("This message no longer exists.");
         let (account, key) = split(id).ok_or(gone)?;
         let live = self.accounts.get_mut(account).ok_or(gone)?;
         let mail = live.mailbox.mail(key).ok_or(gone)?;
@@ -260,7 +263,9 @@ impl Mailer {
         let Some(data) = self.read_mail(&id, asked)? else {
             return Ok(None);
         };
-        let (live, mail) = self.mail(&id).ok_or("This message no longer exists.")?;
+        let (live, mail) = self
+            .mail(&id)
+            .ok_or(tr!("This message no longer exists."))?;
         let (headers, _) = crate::mime::Headers::parse(&data);
         let message = Message::read(&data);
         let from = headers.people("from");
@@ -323,17 +328,17 @@ impl Mailer {
         let id = ids(&asked.props).into_iter().next().unwrap_or_default();
         let number: usize = get(&asked.props, "file")
             .and_then(|f| f.parse().ok())
-            .ok_or("No file was specified.")?;
+            .ok_or(tr!("No file was specified."))?;
         let Some(data) = self.read_mail(&id, asked)? else {
             return Ok(None);
         };
-        let (file, content) = Message::file(&data, number).ok_or("The file doesn’t exist.")?;
+        let (file, content) = Message::file(&data, number).ok_or(tr!("The file doesn’t exist."))?;
         let is_risky = is_risky(&file, &content);
         let path = match get(&asked.props, "path") {
             Some(path) => {
                 let path = Path::new(path);
                 if !path.is_absolute() {
-                    return Err("The path must start with a slash.".into());
+                    return Err(tr!("The path must start with a slash.").into());
                 }
                 // Whoever saves several has chosen a folder.
                 if path.is_dir() {
@@ -343,9 +348,10 @@ impl Mailer {
                 }
             }
             None if is_risky => {
-                return Err(
-                    "This file can run as a program, so it can only be saved, not opened.".into(),
-                );
+                return Err(tr!(
+                    "This file can run as a program, so it can only be saved, not opened."
+                )
+                .into());
             }
             None => {
                 let folder = cache().join(format!("{id}-{number}"));
@@ -354,7 +360,7 @@ impl Mailer {
             }
         };
         crate::store::write(&path, &content)
-            .map_err(|e| format!("The file couldn’t be saved: {e}"))?;
+            .map_err(|e| tr!("The file couldn’t be saved: {error}", error = e))?;
         Ok(Some(vec![
             val("path", path.to_string_lossy()),
             val("name", file.name),
@@ -400,7 +406,7 @@ impl Mailer {
             if let Some(live) = self.accounts.get_mut(account)
                 && let Err(e) = live.mailbox.flush()
             {
-                return Err(format!("Couldn’t write to the disk: {e}"));
+                return Err(tr!("Couldn’t write to the disk: {error}", error = e));
             }
         }
         let count = val("count", before.len().to_string());
@@ -442,11 +448,11 @@ impl Mailer {
     pub fn mark(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let is_on = get(props, "value") != Some("false");
         let (flag, label) = match (get(props, "flag"), is_on) {
-            (Some("seen"), true) => (SEEN, "Mark as Read"),
-            (Some("seen"), false) => (SEEN, "Mark as Unread"),
-            (Some("flagged"), true) => (FLAGGED, "Flag"),
-            (Some("flagged"), false) => (FLAGGED, "Remove Flag"),
-            _ => return Err("The flag must be “seen” or “flagged”.".into()),
+            (Some("seen"), true) => (SEEN, tr!("Mark as Read")),
+            (Some("seen"), false) => (SEEN, tr!("Mark as Unread")),
+            (Some("flagged"), true) => (FLAGGED, tr!("Flag")),
+            (Some("flagged"), false) => (FLAGGED, tr!("Remove Flag")),
+            _ => return Err(tr!("The flag must be “seen” or “flagged”.").into()),
         };
         // Opening a mail marks it, too, and nobody would want to undo that.
         let label = if has(props, "quiet") { "" } else { label };
@@ -460,12 +466,12 @@ impl Mailer {
     pub fn move_to(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let ids = self.about(props);
         if let Some(role) = get(props, "role") {
-            let role = Role::from_name(role).ok_or("The folder doesn’t exist.")?;
+            let role = Role::from_name(role).ok_or(tr!("The folder doesn’t exist."))?;
             let label = match role {
-                Role::Archive => "Archive",
-                Role::Junk => "Move to Junk",
-                Role::Trash => "Delete",
-                _ => "Move",
+                Role::Archive => tr!("Archive"),
+                Role::Junk => tr!("Move to Junk"),
+                Role::Trash => tr!("Delete"),
+                _ => tr!("Move"),
             };
             return self.change(&ids, label, |live, key| {
                 let folder = live.mailbox.need(role);
@@ -474,10 +480,10 @@ impl Mailer {
             });
         }
         let to = get(props, "to").and_then(split_folder);
-        let (account, folder) = to.ok_or("The folder doesn’t exist.")?;
-        self.change(&ids, "Move", |live, key| {
+        let (account, folder) = to.ok_or(tr!("The folder doesn’t exist."))?;
+        self.change(&ids, tr!("Move"), |live, key| {
             if live.mailbox.account.id != account {
-                return Err("Messages can’t be moved between accounts.".into());
+                return Err(tr!("Messages can’t be moved between accounts.").into());
             }
             live.mailbox.place(key, folder);
             Ok(())
@@ -488,11 +494,13 @@ impl Mailer {
     pub fn delete(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let is_forever = has(props, "forever");
         let about = self.about(props);
-        self.change(&about, "Delete", |live, key| {
+        self.change(&about, tr!("Delete"), |live, key| {
             let role = live.mailbox.mail(key).map(|m| live.mailbox.role_of(m));
             match role {
                 Some(Role::Trash | Role::Junk) if is_forever => live.mailbox.let_go(key),
-                Some(Role::Trash) => return Err("This message is already in the trash.".into()),
+                Some(Role::Trash) => {
+                    return Err(tr!("This message is already in the trash.").into());
+                }
                 _ => {
                     let folder = live.mailbox.need(Role::Trash);
                     live.mailbox.place(key, folder);
@@ -504,11 +512,11 @@ impl Mailer {
 
     pub fn empty(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let folder = get(props, "folder").and_then(split_folder);
-        let (account, id) = folder.ok_or("The folder doesn’t exist.")?;
+        let (account, id) = folder.ok_or(tr!("The folder doesn’t exist."))?;
         let live = self.live(account)?;
         let role = live.mailbox.folder(id).map(|f| f.role);
         if !matches!(role, Some(Role::Trash | Role::Junk)) {
-            return Err("Only Trash and Junk can be emptied.".into());
+            return Err(tr!("Only Trash and Junk can be emptied.").into());
         }
         let mails = live.mailbox.mails().filter(|m| m.folder == id);
         let all: Vec<_> = mails.map(|m| format!("{account}-{}", m.key)).collect();
@@ -516,7 +524,7 @@ impl Mailer {
     }
 
     pub fn take_back(&mut self) -> Result<Vec<Prop>, String> {
-        let step = self.undo.pop().ok_or("There’s nothing to undo.")?;
+        let step = self.undo.pop().ok_or(tr!("There’s nothing to undo."))?;
         for before in &step.before {
             let Some(live) = self.accounts.get_mut(&before.account) else {
                 continue;
@@ -547,7 +555,7 @@ impl Mailer {
             .trim()
             .to_owned();
         if text.is_empty() {
-            return Err("No search text was specified.".into());
+            return Err(tr!("No search text was specified.").into());
         }
         let folder = get(&asked.props, "folder").and_then(split_folder);
         let id = self.number();
@@ -567,7 +575,7 @@ impl Mailer {
             }
         }
         match search.left {
-            0 if search.problem.is_empty() => Err("There are no accounts.".into()),
+            0 if search.problem.is_empty() => Err(tr!("There are no accounts.").into()),
             0 => Err(search.problem),
             _ => {
                 self.searches.insert(id, search);

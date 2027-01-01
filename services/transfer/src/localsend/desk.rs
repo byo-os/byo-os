@@ -11,6 +11,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::{formats, opening};
 
 use super::receive::{self, Phase as Taking};
@@ -19,6 +20,7 @@ use super::{Local, Near};
 use crate::names::line;
 use crate::send::LONGEST_TEXT;
 use crate::service::{After, DOMAIN, Extra, MAIN, id_of};
+use crate::words::{What, left_out, quoted};
 
 /// What the names of devices begin with
 const DEVICE: &str = "localsend-";
@@ -115,11 +117,11 @@ pub struct Desk<W: Work> {
 type Refusal = (&'static str, &'static str);
 
 /// What it is, such as `“Plan.pdf”` or `3 items`
-fn what(names: &[String], items: usize, is_text: bool) -> String {
+fn what(names: &[String], items: usize, is_text: bool) -> What {
     match names {
-        _ if is_text => "text".into(),
-        [one] => format!("“{}”", line(one, 60)),
-        _ => formats::count(items, "item"),
+        _ if is_text => What::Text,
+        [one] => What::One(line(one, 60)),
+        _ => What::Many(items as u64),
     }
 }
 
@@ -175,29 +177,32 @@ impl<W: Work> Desk<W> {
         let Some(near) = self.near.iter().find(|n| n.id == to) else {
             return Some(Err((
                 "unknown-device",
-                "This device isn’t nearby any more.",
+                tr!("This device isn’t nearby any more."),
             )));
         };
         Some(if paths.iter().any(|p| !p.is_absolute()) {
-            Err(("files", "These files aren’t on this computer."))
+            Err(("files", tr!("These files aren’t on this computer.")))
         } else if paths.len() > MOST_PATHS {
             Err((
                 "files",
-                "These are too many files. Put them in a folder first.",
+                tr!("These are too many files. Put them in a folder first."),
             ))
         } else if paths.is_empty() && text.is_none() {
-            Err(("nothing", "There is nothing to send."))
+            Err(("nothing", tr!("There is nothing to send.")))
         } else if text.as_ref().is_some_and(|t| t.len() > LONGEST_TEXT) {
-            Err(("too-long", "The text is too long. Save it as a file first."))
+            Err((
+                "too-long",
+                tr!("The text is too long. Save it as a file first."),
+            ))
         } else if near.is_encrypted {
             self.send(&to, paths, text);
             Ok(())
         } else if !self.plain.is_empty() {
-            Err(("busy", "Answer the other question first."))
+            Err(("busy", tr!("Answer the other question first.")))
         } else {
-            let alert = Alert::new(&format!("Send to “{}” without encryption?", near.name))
-                .text("Encryption is turned off in LocalSend on that device. Others in this network could read what you send.")
-                .button("send", "Send Anyway")
+            let alert = Alert::new(&tr!("Send to “{device}” without encryption?", device = &*near.name))
+                .text(tr!("Encryption is turned off in LocalSend on that device. Others in this network could read what you send."))
+                .button("send", tr!("Send Anyway"))
                 .cancel()
                 .with("only-people", "true");
             self.next += 1;
@@ -210,12 +215,12 @@ impl<W: Work> Desk<W> {
 
     fn send(&mut self, to: &str, paths: Vec<PathBuf>, text: Option<String>) {
         if self.work.send(to, paths, text).is_none() {
-            self.fail("This device isn’t nearby any more.");
+            self.fail(tr!("This device isn’t nearby any more."));
         }
     }
 
     fn fail(&mut self, why: &str) {
-        self.put("lsfail", Alert::new("Nothing was sent").text(why));
+        self.put("lsfail", Alert::new(tr!("Nothing was sent")).text(why));
     }
 
     // -- How it is --------------------------------------------------------------------------------------
@@ -310,26 +315,26 @@ impl<W: Work> Desk<W> {
         let who = &view.to;
         let what = what(&view.names, view.items, view.names.is_empty());
         let (state, status) = match view.phase {
-            Phase::Preparing => ("running", format!("To “{who}”")),
-            Phase::Sending => ("running", format!("To “{who}” with LocalSend")),
-            Phase::Waiting => ("waiting", format!("Waiting for “{who}” to accept")),
-            Phase::Pin => ("waiting", format!("“{who}” wants a PIN")),
-            Phase::Done if view.left_out > 0 => {
-                let count = formats::count(view.left_out as usize, "item");
-                (
-                    "done",
-                    format!("{count} couldn’t be read and weren’t sent."),
-                )
-            }
-            Phase::Done => ("done", format!("To “{who}”")),
-            Phase::Refused => ("failed", format!("“{who}” declined.")),
+            Phase::Preparing => ("running", tr!("To “{device}”", device = &**who)),
+            Phase::Sending => (
+                "running",
+                tr!("To “{device}” with LocalSend", device = &**who),
+            ),
+            Phase::Waiting => (
+                "waiting",
+                tr!("Waiting for “{device}” to accept", device = &**who),
+            ),
+            Phase::Pin => ("waiting", tr!("“{device}” wants a PIN", device = &**who)),
+            Phase::Done if view.left_out > 0 => ("done", left_out(view.left_out as u64)),
+            Phase::Done => ("done", tr!("To “{device}”", device = &**who)),
+            Phase::Refused => ("failed", tr!("“{device}” declined.", device = &**who)),
             Phase::Failed => ("failed", view.problem.clone()),
             Phase::Cancelled => ("", String::new()),
         };
         let title = match state {
-            "done" => format!("Sent {what}"),
-            "failed" => format!("Couldn’t send {what}"),
-            _ => format!("Sending {what}"),
+            "done" => what.sent(),
+            "failed" => what.not_sent(),
+            _ => what.sending(),
         };
         self.task(
             &format!("ls-out-{}", view.id),
@@ -341,10 +346,10 @@ impl<W: Work> Desk<W> {
         let alert = format!("lspin-{}", view.id);
         let is_asked = self.alerts.contains(&alert);
         if view.phase == Phase::Pin && !is_asked {
-            let question = Alert::new(&format!("Enter the PIN of “{who}”"))
-                .text("LocalSend on that device only takes files with a PIN.")
-                .field("", "PIN")
-                .button("send", "Send")
+            let question = Alert::new(&tr!("Enter the PIN of “{device}”", device = &**who))
+                .text(tr!("LocalSend on that device only takes files with a PIN."))
+                .field("", tr!("PIN"))
+                .button("send", tr!("Send"))
                 .cancel();
             self.put(&alert, question);
         } else if view.phase != Phase::Pin {
@@ -362,36 +367,35 @@ impl<W: Work> Desk<W> {
                 Some(text) => lines.push(line(text, 200)),
                 None => {
                     if view.names.len() > 1 {
-                        let names = view.names.iter().take(5).map(|n| line(n, 40));
-                        let mut names = names.collect::<Vec<_>>().join(", ");
-                        if view.names.len() > 5 {
-                            names.push('…');
-                        }
-                        lines.push(names);
+                        let names: Vec<String> = view.names.iter().map(|n| line(n, 40)).collect();
+                        lines.push(formats::names(&names, 5));
                     }
                     lines.push(formats::bytes(view.total));
                 }
             }
             lines.push(
-                "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+                tr!("It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it.")
                     .into(),
             );
-            let question = Alert::new(&format!("Accept {what} from “{who}”?"))
+            let question = Alert::new(&what.accept(&quoted(who)))
                 .text(&lines.join("\n\n"))
-                .button("accept", "Accept")
-                .button("cancel", "Decline")
+                .button("accept", tr!("Accept"))
+                .button("cancel", tr!("Decline"))
                 .with("only-people", "true");
             return self.put(&alert, question);
         }
         self.close(&alert);
         let (state, status) = match view.phase {
-            Taking::Taking => ("running", format!("From “{who}” with LocalSend")),
+            Taking::Taking => (
+                "running",
+                tr!("From “{device}” with LocalSend", device = &**who),
+            ),
             Taking::Failed => ("failed", view.problem.clone()),
             _ => ("", String::new()),
         };
         let title = match state {
-            "failed" => format!("Couldn’t receive {what}"),
-            _ => format!("Receiving {what}"),
+            "failed" => what.not_received(),
+            _ => what.receiving(),
         };
         self.task(
             &format!("ls-in-{}", view.id),
@@ -405,7 +409,7 @@ impl<W: Work> Desk<W> {
         }
     }
 
-    fn arrived(&self, view: &receive::View, what: &str) {
+    fn arrived(&self, view: &receive::View, what: &What) {
         let id = format!("lsnote-{}", view.id);
         let is_text = view.text.is_some();
         let body = match &view.text {
@@ -417,20 +421,18 @@ impl<W: Work> Desk<W> {
                     .and_then(|p| p.parent())
                     .and_then(|p| p.file_name());
                 let place = place.unwrap_or_default().to_string_lossy();
-                let is = if view.got.len() > 1 { "are" } else { "is" };
-                format!("{what} {is} in “{}”.", line(&place, 60))
+                what.is_in(&line(&place, 60))
             }
         };
         let mut props = vec![
-            val("app", "File Transfer"),
+            val("app", tr!("File Transfer")),
             val("icon", "sf:arrow.down.circle fd:document-save"),
             val(
                 "summary",
-                format!(
-                    "{} from {}",
-                    if is_text { "Text" } else { "Files" },
-                    view.from
-                ),
+                match is_text {
+                    true => tr!("Text from {name}", name = &*view.from),
+                    false => tr!("Files from {name}", name = &*view.from),
+                },
             ),
             val("body", body),
             val("category", "transfer.complete"),
@@ -438,7 +440,11 @@ impl<W: Work> Desk<W> {
         if !is_text {
             props.push(flag("default"));
         }
-        let label = if is_text { "Copy" } else { "Show in Files" };
+        let label = if is_text {
+            tr!("Copy")
+        } else {
+            tr!("Show in Files")
+        };
         let action = format!("lsuse-{}", view.id);
         self.out.batch(|em| {
             em.upsert_with("notification", &id, &props, |em| {
@@ -581,6 +587,15 @@ impl<W: Work> Extra for Desk<W> {
                 Some(After::Nothing)
             }
             _ => None,
+        }
+    }
+
+    fn speak(&mut self) {
+        for view in self.sending.values().cloned().collect::<Vec<_>>() {
+            self.show_sending(&view);
+        }
+        for view in self.receiving.values().cloned().collect::<Vec<_>>() {
+            self.show_receiving(&view, true);
         }
     }
 

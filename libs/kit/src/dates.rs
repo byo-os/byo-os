@@ -4,8 +4,9 @@ use byo::Prop;
 use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{Timestamp, ToSpan, Zoned};
 
+use crate::localized::{self, dates::language};
 use crate::props::get;
-use crate::{formats, tr};
+use crate::{formats, language, tr, trn};
 
 /// Something that happens, on the clock here
 #[derive(Debug, Clone, PartialEq)]
@@ -39,6 +40,70 @@ pub fn day(date: Date, today: Date) -> String {
         _ => "%-d %b %Y",
     };
     formats::time(date, usual)
+}
+
+/// A day that someone has written in another language than English, such as `24. Dez. 2026`, `2026年12月24日` or `morgen`: whatever
+/// [`formats::time`] and [`day`] write, and a bit more. Without a year, it is that of `near`. `None` in English, which everyone
+/// who reads dates knows anyway, and if there is no name of a month and the year isn't first.
+pub fn read_day(text: &str, near: Date, today: Date) -> Option<Date> {
+    let code = localized::code();
+    if language::main_part(&code) == "en" {
+        return None;
+    }
+    let mut text = formats::plain_digits(&text.trim().to_lowercase());
+    for (days, name) in [(0, tr!("Today")), (1, tr!("Tomorrow"))] {
+        if text == name.to_lowercase() {
+            return Some(plus(today, days));
+        }
+    }
+    let known = self::language(&code);
+    // Some days of the week have numbers in Vietnamese: `Thứ 4, 24 thg 2`
+    for day in known.days.iter().chain(known.short_days) {
+        let day = day.to_lowercase();
+        if day.contains(|c: char| c.is_ascii_digit()) && text.starts_with(&day) {
+            text = text.split_off(day.len());
+            break;
+        }
+    }
+    let forms = [
+        known.months,
+        known.short_months,
+        known.lone_months,
+        known.lone_short_months,
+    ];
+    let names = forms.into_iter().flat_map(|names| (1..).zip(names));
+    let names = names.map(|(month, name)| (month, name.trim_end_matches('.').to_lowercase()));
+    // `12月` also has `2月` in it.
+    let found = names.filter(|(_, name)| text.contains(&**name));
+    let named = found.max_by_key(|(_, name)| (name.len(), text.rfind(&**name)));
+    if let Some((_, name)) = &named {
+        text = text.replacen(&**name, " ", 1);
+    }
+    let numbers = text.split(|c: char| !c.is_ascii_digit());
+    let numbers: Vec<i16> = numbers.filter_map(|n| n.parse().ok()).collect();
+    let (year, month, day) = match (named, &numbers[..]) {
+        (Some((month, _)), [day]) => (near.year(), month, *day),
+        (Some((month, _)), [year @ 100..=9999, day] | [day, year]) => (*year, month, *day),
+        (None, [year @ 100..=9999, month, day]) => (*year, i8::try_from(*month).ok()?, *day),
+        _ => return None,
+    };
+    let year = if year < 100 { year + 2000 } else { year };
+    Date::new(year, month, day.try_into().ok()?).ok()
+}
+
+/// How often something happens, as people write it: `5 times`
+pub fn times(count: u32) -> String {
+    trn!("{count} time", "{count} times", count)
+}
+
+/// The number in what [`times`] writes
+pub fn read_times(text: &str) -> Option<u32> {
+    let text = formats::plain_digits(&text.trim().to_lowercase());
+    let digits: String = text.chars().filter(char::is_ascii_digit).collect();
+    let count = digits.parse().ok().filter(|n| *n > 0)?;
+    let is_it = formats::plain_digits(&times(count).to_lowercase()) == text;
+    let (_, rest) = text.split_once(&*digits)?;
+    (is_it || matches!(rest.trim(), "times" | "x") && text.starts_with(&*digits)).then_some(count)
 }
 
 /// A moment in seconds since 1970, as `today at 14:05`, `yesterday at 14:05`, `3 Mar at 14:05` or `3 Mar 2025 at 14:05`.
@@ -179,5 +244,44 @@ mod tests {
             all,
             ["Yesterday", "Today", "Tomorrow", "3 Jan", "30 Dec 2025"]
         );
+    }
+
+    #[test]
+    fn days_that_people_write() {
+        let (near, today) = (date(2026, 5, 1), date(2026, 5, 2));
+        let read = |text: &str| read_day(text, near, today);
+        // All that we write can be read again.
+        for code in [
+            "de", "fr", "es", "it", "pt-BR", "nl", "sv", "pl", "ru", "uk", "tr", "id", "hi", "th",
+            "ja", "zh-Hans", "ko", "vi", "ar", "fa", "he",
+        ] {
+            localized::within(code, || {
+                for month in 1..=12 {
+                    let day = date(2027, month, 24);
+                    for usual in ["%-d %b %Y", "%-d %B %Y", "%a, %-d %b %Y"] {
+                        let text = formats::time(day, usual);
+                        assert_eq!(read(&text), Some(day), "{code}: {text}");
+                    }
+                }
+            });
+        }
+        localized::within("de", || {
+            assert_eq!(read("24 dez"), Some(date(2026, 12, 24)));
+            assert_eq!(read("24. Dezember 27"), Some(date(2027, 12, 24)));
+            assert_eq!(read("24.12.2026"), None);
+            assert_eq!(read("31. Feb. 2026"), None);
+        });
+        assert_eq!(read("24 Dec 2026"), None);
+    }
+
+    #[test]
+    fn how_often() {
+        assert_eq!((times(1), times(5)), ("1 time".into(), "5 times".into()));
+        for (text, count) in [("1 time", 1), ("5 times", 5), (" 5x", 5), ("1 times", 1)] {
+            assert_eq!(read_times(text), Some(count), "{text}");
+        }
+        for text in ["5", "0 times", "times", "24 Dec", "24.12."] {
+            assert_eq!(read_times(text), None, "{text}");
+        }
     }
 }

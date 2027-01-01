@@ -6,6 +6,7 @@
 use std::fmt::Write;
 
 use crate::{Object, Panel, calendar, controls, is, menus, system, tasks, text, tray, weather};
+use byo_kit::tr;
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -136,8 +137,8 @@ fn filmed<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
     let uses = panel.all("camera-use");
     let camera = text(uses.last()?, "camera");
     let title = match camera {
-        "" => "A camera is in use".to_owned(),
-        name => format!("“{name}” is in use"),
+        "" => tr!("A camera is in use").to_owned(),
+        name => tr!("“{name}” is in use", name),
     };
     Some(Part {
         keeps: false,
@@ -209,9 +210,9 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
         notification(o, number(o), &actions, look)
     });
     let is_empty = panel.is_list_open && notifications.is_empty();
-    let empty = is_empty.then(|| empty_card("notes-none", "No notifications", look));
+    let empty = is_empty.then(|| empty_card("notes-none", tr!("No notifications"), look));
     let is_silent = panel.tray.is_media_open;
-    let silence = is_silent.then(|| empty_card("media-none", "Not playing", look));
+    let silence = is_silent.then(|| empty_card("media-none", tr!("Not playing"), look));
 
     let is_open = panel.has_card();
     let behind = Part {

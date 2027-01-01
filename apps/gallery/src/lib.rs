@@ -12,6 +12,7 @@ use byo_kit::dialog::Actions;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, Sent, Sheet};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::{device, menus};
 
 const APP: &str = "org.byo.ControlGallery";
@@ -37,11 +38,11 @@ impl Place {
 
     fn name(self) -> &'static str {
         match self {
-            Self::Controls => "Controls",
-            Self::Buttons => "Buttons",
-            Self::Fields => "Fields",
-            Self::Lists => "Lists",
-            Self::Dialogs => "Dialogs",
+            Self::Controls => tr!("Controls"),
+            Self::Buttons => tr!("Buttons"),
+            Self::Fields => tr!("Fields"),
+            Self::Lists => tr!("Lists"),
+            Self::Dialogs => tr!("Dialogs"),
         }
     }
 
@@ -56,7 +57,14 @@ impl Place {
     }
 
     fn route(self) -> String {
-        format!("/{}", self.name().to_lowercase())
+        let name = match self {
+            Self::Controls => "controls",
+            Self::Buttons => "buttons",
+            Self::Fields => "fields",
+            Self::Lists => "lists",
+            Self::Dialogs => "dialogs",
+        };
+        format!("/{name}")
     }
 
     fn at(route: &str) -> Option<Self> {
@@ -99,6 +107,7 @@ impl App {
             items: Parts::default(),
             titles: Parts::default(),
         };
+        byo_kit::formats::observe(&app.out);
         app.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
             draw::window(page);
@@ -117,6 +126,17 @@ impl App {
         let mut page = Page::new(());
         draw::all(self, &mut page);
         page.send(&self.out);
+    }
+
+    /// Everything in another language
+    fn translate(&mut self) {
+        let title = val("title", tr!("Control Gallery"));
+        let side = val("sidebar-title", tr!("Control Gallery"));
+        self.page(|page| {
+            page.patch("app-window", "w", &[title]);
+            page.patch("navigation-view", "nav", &[side]);
+        });
+        self.draw();
     }
 
     fn go(&mut self, place: Place) {
@@ -232,21 +252,20 @@ impl App {
 
 fn alert(id: &str) -> Option<Alert> {
     Some(match id.trim_start_matches("menu-") {
-        "open-message" => {
-            Alert::new("The file couldn’t be opened.").text("You don’t have permission to read it.")
-        }
-        "open-question" => Alert::new("Delete “Plan”?")
-            .text("You can’t undo this action.")
-            .danger("delete", "Delete")
+        "open-message" => Alert::new(tr!("The file couldn’t be opened."))
+            .text(tr!("You don’t have permission to read it.")),
+        "open-question" => Alert::new(tr!("Delete “Plan”?"))
+            .text(tr!("You can’t undo this action."))
+            .danger("delete", tr!("Delete"))
             .cancel(),
-        "open-save" => Alert::new("Save the changes to “Plan”?")
-            .text("They are lost otherwise.")
-            .button("save", "Save")
-            .danger("discard", "Don’t Save")
+        "open-save" => Alert::new(tr!("Save the changes to “Plan”?"))
+            .text(tr!("They are lost otherwise."))
+            .button("save", tr!("Save"))
+            .danger("discard", tr!("Don’t Save"))
             .cancel(),
-        "open-name" => Alert::new("Name of the new folder")
-            .field("Folder", "")
-            .button("create", "Create")
+        "open-name" => Alert::new(tr!("Name of the new folder"))
+            .field(tr!("Folder"), "")
+            .button("create", tr!("Create"))
             .cancel(),
         _ => return None,
     })
@@ -254,11 +273,11 @@ fn alert(id: &str) -> Option<Alert> {
 
 fn sheet(page: &mut Page) {
     let actions = Actions::new()
-        .danger("sheet-delete", "Delete")
-        .cancel("sheet-cancel", "Cancel")
-        .confirm("sheet-ok", "Add")
+        .danger("sheet-delete", tr!("Delete"))
+        .cancel("sheet-cancel", tr!("Cancel"))
+        .confirm("sheet-ok", tr!("Add"))
         .with(flag("default"));
-    Sheet::new(APP, "New Event", 420).draw(page, draw::sheet, actions);
+    Sheet::new(APP, tr!("New Event"), 420).draw(page, draw::sheet, actions);
 }
 
 /// Until its window is closed. The first argument can be the page to begin with.
@@ -267,6 +286,9 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
     let place = route.and_then(|route| Place::at(route));
     let mut app = App::new(SharedOut::new(io.output), place.unwrap_or(Place::Controls));
     byo_kit::input::read_while(io.input, |commands| {
+        if byo_kit::formats::is_new(&commands) {
+            app.translate();
+        }
         commands.into_iter().all(|command| app.update(command))
     });
     0

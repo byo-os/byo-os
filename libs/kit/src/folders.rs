@@ -13,8 +13,9 @@ use std::sync::atomic::{AtomicU32, Ordering};
 #[cfg(unix)]
 use rustix::process::getuid;
 
-#[cfg(any(unix, windows))]
 use crate::programs::is_there;
+#[cfg(any(unix, windows))]
+use crate::tr_later;
 
 /// The path of a socket has to be shorter than 104 bytes on a Mac. The names of folders and sockets in it come after this.
 const LONGEST: usize = 60;
@@ -106,13 +107,13 @@ fn known(_: &str) -> Option<PathBuf> {
 /// [`crate::types::folder_for`]
 pub fn special() -> Vec<(PathBuf, &'static str)> {
     const ALL: [(&str, &str, &str); 7] = [
-        ("DESKTOP", "Desktop", "desktop"),
-        ("DOCUMENTS", "Documents", "documents"),
-        ("DOWNLOAD", "Downloads", "downloads"),
-        ("PICTURES", "Pictures", "pictures"),
-        ("MUSIC", "Music", "music"),
-        ("VIDEOS", "Videos", "videos"),
-        ("PUBLICSHARE", "Public", "public"),
+        ("DESKTOP", tr_later!("Desktop"), "desktop"),
+        ("DOCUMENTS", tr_later!("Documents"), "documents"),
+        ("DOWNLOAD", tr_later!("Downloads"), "downloads"),
+        ("PICTURES", tr_later!("Pictures"), "pictures"),
+        ("MUSIC", tr_later!("Music"), "music"),
+        ("VIDEOS", tr_later!("Videos"), "videos"),
+        ("PUBLICSHARE", tr_later!("Public"), "public"),
     ];
     let home = home();
     let config = config();

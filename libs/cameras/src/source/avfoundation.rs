@@ -1,6 +1,7 @@
 //! Cameras of a Mac, with `ffmpeg`, which knows AVFoundation. macOS asks once whether the program that has started BYO/OS, such as
 //! Terminal, may use the camera.
 
+use byo_kit::tr;
 use std::process::Command;
 use std::time::Duration;
 
@@ -50,7 +51,7 @@ impl Backend for AvFoundation {
         };
         command.args(["-list_devices", "true", "-i", ""]);
         let done = programs::run(&mut command, Duration::from_secs(20));
-        let done = done.map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
+        let done = done.map_err(|e| tr!("ffmpeg couldn’t be started: {error}", error = e))?;
         let found = devices(&done.errors);
         let cameras = found.into_iter().map(|(number, name)| Camera {
             id: name.clone(),
@@ -77,7 +78,7 @@ impl Backend for AvFoundation {
             command.args(["-i", &format!("{}:none", camera.device)]);
             command.args(["-pix_fmt", "yuv420p", "-f", "yuv4mpegpipe", "pipe:1"]);
             let mut pipe = Pipe::start(&mut command)
-                .map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
+                .map_err(|e| tr!("ffmpeg couldn’t be started: {error}", error = e))?;
             match pipe.begin() {
                 Ok(()) => return Ok(Box::new(pipe)),
                 Err(e) => last = e,

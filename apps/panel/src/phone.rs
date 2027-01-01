@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands};
 use byo_kit::props::number;
+use byo_kit::{tr, tr_later};
 
 use crate::draw::{BAR, FRAME, LOOK, Places, difference, quote};
 use crate::{Object, Panel, apart, is, prop, text};
@@ -75,12 +76,24 @@ enum Page {
 
 /// Their names, which are those in the menu of the system, what they say, and icons for them
 const ENDS: [(&str, &str, &str); 4] = [
-    ("sleep", "Sleep", "sf:moon.zzz.fill fd:system-suspend"),
-    ("restart", "Restart…", "sf:arrow.clockwise fd:system-reboot"),
-    ("off", "Shut Down…", "sf:power fd:system-shutdown"),
+    (
+        "sleep",
+        tr_later!("Sleep"),
+        "sf:moon.zzz.fill fd:system-suspend",
+    ),
+    (
+        "restart",
+        tr_later!("Restart…"),
+        "sf:arrow.clockwise fd:system-reboot",
+    ),
+    (
+        "off",
+        tr_later!("Shut Down…"),
+        "sf:power fd:system-shutdown",
+    ),
     (
         "logout",
-        "Log Out…",
+        tr_later!("Log Out…"),
         "sf:rectangle.portrait.and.arrow.right fd:system-log-out",
     ),
 ];
@@ -643,7 +656,7 @@ impl<W: Write> Panel<W> {
         let titles = self.bar_titles();
         let app = titles.iter().find(|t| t.is_app);
         let name = app.map(|t| t.label).filter(|l| !l.is_empty());
-        titles.first().map(|_| name.unwrap_or("Menu"))
+        titles.first().map(|_| name.unwrap_or(tr!("Menu")))
     }
 
     /// A finger is at the left of the bar. All that it does from now on is about the popup, which comes down with it.

@@ -72,7 +72,7 @@ fn number(id: u32, is_output: bool) -> u64 {
 fn name(path: &str, bundle: &str) -> Option<String> {
     // Those of Safari and of all others that show websites have the same program for that.
     if bundle.starts_with("com.apple.WebKit") {
-        return Some("Web Content".to_owned());
+        return Some(byo_kit::tr!("Web Content").to_owned());
     }
     // Helpers are in the app that they are for.
     let mut parts = path.split('/');

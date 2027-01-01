@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later, tr_now};
 
 /// More than any list of fonts or characters has
 const MAX_TABLE: u64 = 64 * 1024 * 1024;
@@ -41,7 +42,7 @@ pub fn table_of(props: &[Prop]) -> Result<String, String> {
     if let Some(text) = get(props, "text") {
         return Ok(text.to_owned());
     }
-    let path = get(props, "path").ok_or("The fonts can’t be loaded")?;
+    let path = get(props, "path").ok_or(tr!("The fonts can’t be loaded"))?;
     let data = byo::memory::read(path, MAX_TABLE).map_err(|e| e.to_string())?;
     String::from_utf8(data).map_err(|e| e.to_string())
 }
@@ -155,15 +156,15 @@ pub struct Details {
 impl Details {
     pub fn read(props: &[Prop], table: &str) -> Self {
         const TEXTS: [(&str, &str); 9] = [
-            ("version", "Version"),
-            ("designer", "Designer"),
-            ("designer-url", "Designer website"),
-            ("maker", "Manufacturer"),
-            ("maker-url", "Website"),
-            ("description", "Description"),
-            ("copyright", "Copyright"),
-            ("license", "License"),
-            ("license-url", "License website"),
+            ("version", tr_later!("Version")),
+            ("designer", tr_later!("Designer")),
+            ("designer-url", tr_later!("Designer website")),
+            ("maker", tr_later!("Manufacturer")),
+            ("maker-url", tr_later!("Website")),
+            ("description", tr_later!("Description")),
+            ("copyright", tr_later!("Copyright")),
+            ("license", tr_later!("License")),
+            ("license-url", tr_later!("License website")),
         ];
         let text = |name: &str| get(props, name).unwrap_or_default().to_owned();
         let axes = Table::read(get(props, "axes").unwrap_or_default());
@@ -252,69 +253,105 @@ impl Glyph {
 pub const SCRIPTS: [(&str, &str, &str); 32] = [
     (
         "Latn",
-        "Latin",
-        "The quick brown fox jumps over the lazy dog",
+        tr_later!("Latin"),
+        "The quick brown fox jumps over the lazy dog", // Not translated
     ),
-    ("Grek", "Greek", "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία"),
+    (
+        "Grek",
+        tr_later!("Greek"),
+        "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία",
+    ),
     (
         "Cyrl",
-        "Cyrillic",
+        tr_later!("Cyrillic"),
         "Съешь ещё этих мягких французских булок",
     ),
-    ("Armn", "Armenian", "Բոլոր մարդիկ ծնվում են ազատ"),
-    ("Hebr", "Hebrew", "דג סקרן שט בים מאוכזב ולפתע מצא חברה"),
-    ("Arab", "Arabic", "نص حكيم له سر قاطع وذو شأن عظيم"),
-    ("Syrc", "Syriac", "ܟܠ ܒܪܢܫܐ ܒܪܝܠܗ ܚܐܪܐ"),
-    ("Thaa", "Thaana", "ހުރިހާ އިންސާނުން"),
+    ("Armn", tr_later!("Armenian"), "Բոլոր մարդիկ ծնվում են ազատ"),
+    (
+        "Hebr",
+        tr_later!("Hebrew"),
+        "דג סקרן שט בים מאוכזב ולפתע מצא חברה",
+    ),
+    (
+        "Arab",
+        tr_later!("Arabic"),
+        "نص حكيم له سر قاطع وذو شأن عظيم",
+    ),
+    ("Syrc", tr_later!("Syriac"), "ܟܠ ܒܪܢܫܐ ܒܪܝܠܗ ܚܐܪܐ"),
+    ("Thaa", tr_later!("Thaana"), "ހުރިހާ އިންސާނުން"),
     (
         "Deva",
-        "Devanagari",
+        tr_later!("Devanagari"),
         "सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता है",
     ),
-    ("Beng", "Bengali", "সমস্ত মানুষ স্বাধীনভাবে জন্মগ্রহণ করে"),
-    ("Guru", "Gurmukhi", "ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਜ਼ਾਦ ਹੈ"),
+    (
+        "Beng",
+        tr_later!("Bengali"),
+        "সমস্ত মানুষ স্বাধীনভাবে জন্মগ্রহণ করে",
+    ),
+    ("Guru", tr_later!("Gurmukhi"), "ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਜ਼ਾਦ ਹੈ"),
     (
         "Gujr",
-        "Gujarati",
+        tr_later!("Gujarati"),
         "પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો સમાન છે",
     ),
-    ("Orya", "Odia", "ସମସ୍ତ ମଣିଷ ଜନ୍ମରୁ ସ୍ୱାଧୀନ"),
+    ("Orya", tr_later!("Odia"), "ସମସ୍ତ ମଣିଷ ଜନ୍ମରୁ ସ୍ୱାଧୀନ"),
     (
         "Taml",
-        "Tamil",
+        tr_later!("Tamil"),
         "மனிதப் பிறவியினர் சகலரும் சுதந்திரமாகவே பிறக்கின்றனர்",
     ),
-    ("Telu", "Telugu", "మానవులందరూ స్వతంత్రులుగా జన్మించారు"),
-    ("Knda", "Kannada", "ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿ ಹುಟ್ಟಿದ್ದಾರೆ"),
-    ("Mlym", "Malayalam", "മനുഷ്യരെല്ലാവരും സ്വതന്ത്രരായി ജനിച്ചിട്ടുള്ളവരാണ്"),
-    ("Sinh", "Sinhala", "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත"),
-    ("Thai", "Thai", "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า"),
-    ("Laoo", "Lao", "ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ"),
-    ("Tibt", "Tibetan", "འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ"),
-    ("Mymr", "Burmese", "လူတိုင်းသည် တူညီ လွတ်လပ်သော"),
-    ("Geor", "Georgian", "ყველა ადამიანი იბადება თავისუფალი"),
-    ("Ethi", "Ethiopic", "የሰው ልጅ ሁሉ ሲወለድ ነጻ"),
-    ("Cher", "Cherokee", "ᏂᎦᏓ ᎠᏂᏴᏫ ᏂᎨᎫᏓᎸᎾ"),
-    ("Khmr", "Khmer", "មនុស្សទាំងអស់កើតមកមានសេរីភាព"),
-    ("Mong", "Mongolian", "ᠬᠦᠮᠦᠨ ᠪᠦᠷ ᠲᠥᠷᠥᠵᠦ"),
-    ("Jpan", "Japanese", "いろはにほへと ちりぬるを 永遠の東京"),
-    ("Kore", "Korean", "모든 인간은 태어날 때부터 자유로우며"),
+    ("Telu", tr_later!("Telugu"), "మానవులందరూ స్వతంత్రులుగా జన్మించారు"),
+    (
+        "Knda",
+        tr_later!("Kannada"),
+        "ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿ ಹುಟ್ಟಿದ್ದಾರೆ",
+    ),
+    (
+        "Mlym",
+        tr_later!("Malayalam"),
+        "മനുഷ്യരെല്ലാവരും സ്വതന്ത്രരായി ജനിച്ചിട്ടുള്ളവരാണ്",
+    ),
+    ("Sinh", tr_later!("Sinhala"), "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත"),
+    ("Thai", tr_later!("Thai"), "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า"),
+    ("Laoo", tr_later!("Lao"), "ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ"),
+    ("Tibt", tr_later!("Tibetan"), "འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ"),
+    ("Mymr", tr_later!("Burmese"), "လူတိုင်းသည် တူညီ လွတ်လပ်သော"),
+    (
+        "Geor",
+        tr_later!("Georgian"),
+        "ყველა ადამიანი იბადება თავისუფალი",
+    ),
+    ("Ethi", tr_later!("Ethiopic"), "የሰው ልጅ ሁሉ ሲወለድ ነጻ"),
+    ("Cher", tr_later!("Cherokee"), "ᏂᎦᏓ ᎠᏂᏴᏫ ᏂᎨᎫᏓᎸᎾ"),
+    ("Khmr", tr_later!("Khmer"), "មនុស្សទាំងអស់កើតមកមានសេរីភាព"),
+    ("Mong", tr_later!("Mongolian"), "ᠬᠦᠮᠦᠨ ᠪᠦᠷ ᠲᠥᠷᠥᠵᠦ"),
+    (
+        "Jpan",
+        tr_later!("Japanese"),
+        "いろはにほへと ちりぬるを 永遠の東京",
+    ),
+    (
+        "Kore",
+        tr_later!("Korean"),
+        "모든 인간은 태어날 때부터 자유로우며",
+    ),
     (
         "Hans",
-        "Chinese, simplified",
+        tr_later!("Chinese, simplified"),
         "人人生而自由，在尊严和权利上一律平等",
     ),
     (
         "Hant",
-        "Chinese, traditional",
+        tr_later!("Chinese, traditional"),
         "人人生而自由，在尊嚴和權利上一律平等",
     ),
-    ("Yiii", "Yi", "ꋍꏂꊿꃅꄿꐨꐥ"),
+    ("Yiii", tr_later!("Yi"), "ꋍꏂꊿꃅꄿꐨꐥ"),
 ];
 
 pub fn script_name(code: &str) -> &str {
     let known = SCRIPTS.iter().find(|s| s.0 == code);
-    known.map_or(code, |s| s.1)
+    known.map_or(code, |s| tr_now!(s.1))
 }
 
 /// The scripts of these families, with how many there are for each

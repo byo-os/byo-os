@@ -50,13 +50,15 @@ impl Search<'_> {
         let text = short(value);
         let known = path.first().and_then(|k| known::find(&domain.name, k));
         // What is the same for all keys in a domain says nothing about one.
-        let about = known.filter(|k| k.key != "*").map_or("", |k| k.about);
+        let known = known.filter(|k| k.key != "*");
+        let (about, in_english) = known.map_or(("", ""), |k| (k.about(), k.about));
         let places = [
             path.last().map_or("", String::as_str),
             &path.join(" "),
             &domain.name,
             &text,
             about,
+            in_english,
         ];
         let places = places.map(simplify);
         let has = |places: &[String]| {

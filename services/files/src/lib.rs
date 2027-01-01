@@ -37,7 +37,10 @@ use std::sync::mpsc::{self, Sender};
 use byo::pipes::Io;
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, val};
+use byo_kit::page::shorten;
+use byo_kit::tr;
 
 use crate::dialog::{Dialog, End, new_folder};
 use crate::folder::{Entry, Folders};
@@ -110,6 +113,8 @@ struct Files {
     sender: Sender<Input>,
     /// Whether the platform has file dialogs
     native: byo_kit::native::Native,
+    /// The language and so on that everything was drawn in
+    written: formats::Since,
 }
 
 /// How many files are shown at most that were found
@@ -168,6 +173,7 @@ impl Files {
             next: 0,
             sequences: HashMap::new(),
             acting: HashMap::new(),
+            written: formats::Since::now(),
         }
     }
 
@@ -175,7 +181,7 @@ impl Files {
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.observe_many(&OBSERVED)?;
-            em.observe(byo_kit::formats::OBSERVED)?;
+
             em.observe(LOOK)?;
             em.observe(byo_kit::native::TYPE)?;
             em.observe_many(&byo_kit::linked::OBSERVED)?;
@@ -192,6 +198,27 @@ impl Files {
             }
             Ok(())
         });
+        formats::observe(&self.out);
+    }
+
+    /// Everything is said in another language from now on. Whoever claims types again is asked for all of them.
+    fn translate(&mut self) {
+        let mut page = Page::new(&mut self.icons);
+        for object in self.objects.values_mut() {
+            let view = match object {
+                Object::View(view) => view,
+                Object::Dialog(dialog) => &mut dialog.view,
+                Object::Icon => continue,
+            };
+            // All of it is drawn soon, so this doesn't have to be sent.
+            view.renew_places(&mut page);
+            view.reload_all(&mut self.folders, &mut page);
+        }
+        drop(page);
+        self.out.batch(|em| {
+            em.unclaim_many(&TYPES)?;
+            em.claim_many(&TYPES)
+        });
     }
 
     #[cfg(test)]
@@ -202,7 +229,13 @@ impl Files {
 
     fn take(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                let is_new = self.written.has_changed();
+                commands.into_iter().for_each(|c| self.command(c));
+                if is_new {
+                    self.translate();
+                }
+            }
             Input::Changed(path) => self.folders.changed(&path),
             Input::Again(path) => self.folders.try_again(&path),
             Input::Read(path, content) => {
@@ -316,12 +349,12 @@ impl Files {
             return;
         };
         if !place::is_local(folder) {
-            let error = "Only folders on this computer can be searched".to_owned();
+            let error = tr!("Only folders on this computer can be searched").to_owned();
             let _ = self.sender.send(Input::Read(path, Err(error)));
             return;
         }
         let Some(finder) = &self.finder else {
-            let error = "Search isn’t available. The search service isn’t running.".to_owned();
+            let error = tr!("Search isn’t available. The search service isn’t running.").to_owned();
             let _ = self.sender.send(Input::Read(path, Err(error)));
             return;
         };
@@ -733,7 +766,10 @@ impl Files {
                 told
             }
             ("new-folder", _) => {
-                match new_folder(view.here(), get(props, "name").unwrap_or("Untitled Folder")) {
+                match new_folder(
+                    view.here(),
+                    get(props, "name").unwrap_or(tr!("Untitled Folder")),
+                ) {
                     Ok(p) => {
                         folders.changed(&p);
                         view.change(seat, folders, &mut page, |v| v.reveal(p))
@@ -764,8 +800,9 @@ impl Files {
         }
         if let Some((text, _)) = view.search() {
             name = match text.trim() {
-                "" => format!("Search “{name}”"),
-                text => format!("“{}” in {name}", byo_kit::page::shorten(text, 40)),
+                "" => tr!("Search “{name}”", name),
+                // Translators: what was searched for, and the name of the folder
+                text => tr!("“{text}” in {name}", text = shorten(text, 40), name),
             };
         }
         let selected = join_paths(view.selected());
@@ -860,7 +897,7 @@ impl Files {
             Some(mount) => self.open_archive(id, path, mount, seat),
             None => {
                 let name = place::name_of(&path);
-                self.complain(id, format!("“{name}” can’t be opened"));
+                self.complain(id, tr!("“{name}” can’t be opened", name));
             }
         }
     }

@@ -1,6 +1,7 @@
 //! Families and other groups: members, roles, and what adults decide for children.
 
 use super::*;
+use byo_kit::tr;
 
 impl Pages {
     /// `group` is empty for a family that isn't there yet.
@@ -42,7 +43,7 @@ impl Pages {
         // The first member makes the family.
         if joining.group.is_empty() {
             joining.is_busy = true;
-            let props = [val("kind", "family"), val("name", "Family")];
+            let props = [val("kind", "family"), val("name", tr!("Family"))];
             let asked = Asked::Grouped {
                 is_for_member: true,
             };
@@ -103,25 +104,40 @@ impl Pages {
             return true;
         }
         let name = self.model.name_of(member).to_owned();
-        let kind = family::word(&group.kind);
+        let kind = group.kind.clone();
         let (group, person) = (group.id.clone(), member.person.clone());
         let (title, text) = match role.name {
             "child" => (
-                format!("Make “{name}” a child in the {kind}?"),
-                format!(
-                    "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+                tr!(
+                    "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}",
+                    kind,
+                    name
+                ),
+                tr!(
+                    "Adults then decide who “{name}” gets to know. “{name}” has to accept this first.",
+                    name
                 ),
             ),
             "administrator" => (
-                format!("Make “{name}” an administrator of the {kind}?"),
-                format!(
-                    "“{name}” can then manage devices that allow it, and give out codes for new ones."
+                tr!(
+                    "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}",
+                    kind,
+                    name
+                ),
+                tr!(
+                    "“{name}” can then manage devices that allow it, and give out codes for new ones.",
+                    name
                 ),
             ),
             "organizer" => (
-                format!("Make “{name}” an organizer of the {kind}?"),
-                format!(
-                    "“{name}” can then invite and remove people, and change roles, also yours."
+                tr!(
+                    "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}",
+                    kind,
+                    name
+                ),
+                tr!(
+                    "“{name}” can then invite and remove people, and change roles, also yours.",
+                    name
                 ),
             ),
             _ => {
@@ -131,7 +147,7 @@ impl Pages {
         };
         let alert = Alert::new(&title)
             .text(&text)
-            .button("yes", "Change Role")
+            .button("yes", tr!("Change Role"))
             .cancel();
         let alert = alert.with("only-people", "true");
         self.question(Question::Role(group, person, role.name), alert);
@@ -144,7 +160,12 @@ impl Pages {
             val("person", person),
             val("role", role),
         ];
-        self.ask(LINK, "role", &props, Asked::Other("Can’t change the role"));
+        self.ask(
+            LINK,
+            "role",
+            &props,
+            Asked::Other(tr!("Can’t change the role")),
+        );
     }
 
     pub(crate) fn expel(&mut self, at: usize) -> bool {
@@ -152,12 +173,17 @@ impl Pages {
             return false;
         };
         let name = self.model.name_of(member);
-        let title = format!("Remove “{name}” from the {}?", family::word(&group.kind));
-        let text = format!(
-            "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+        let title = tr!(
+            "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}",
+            kind = &*group.kind,
+            name
+        );
+        let text = tr!(
+            "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts.",
+            name
         );
         let question = Question::Expel(group.id.clone(), member.person.clone());
-        self.ask_first(question, &title, &text, "Remove");
+        self.ask_first(question, &title, &text, tr!("Remove"));
         true
     }
 
@@ -173,14 +199,14 @@ impl Pages {
                 LINK,
                 "join-group",
                 &props,
-                Asked::Other("Can’t join this group"),
+                Asked::Other(tr!("Can’t join this group")),
             ),
             "decline-group" => {
                 self.ask(
                     LINK,
                     "leave-group",
                     &props,
-                    Asked::Other("Can’t decline the invitation"),
+                    Asked::Other(tr!("Can’t decline the invitation")),
                 );
             }
             "refuse-role" => {
@@ -188,19 +214,24 @@ impl Pages {
                     LINK,
                     "refuse-role",
                     &props,
-                    Asked::Other("Can’t refuse this role"),
+                    Asked::Other(tr!("Can’t refuse this role")),
                 );
             }
             _ => {
-                let kind = family::word(&group.kind);
-                let title = format!("Leave the {kind} “{}”?", group.name);
+                let title = tr!(
+                    "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}",
+                    kind = &*group.kind,
+                    name = &*group.name
+                );
                 let text = match &*group.role {
-                    "child" => "An adult has to allow this first.",
+                    "child" => tr!("An adult has to allow this first."),
                     _ => {
-                        "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+                        tr!(
+                            "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+                        )
                     }
                 };
-                self.ask_first(Question::Leave(id), &title, text, "Leave");
+                self.ask_first(Question::Leave(id), &title, text, tr!("Leave"));
             }
         }
         true
@@ -211,7 +242,7 @@ impl Pages {
             val("question", question),
             val("allow", is_allowed.to_string()),
         ];
-        let title = "Can’t answer this";
+        let title = tr!("Can’t answer this");
         self.ask(LINK, "answer-child", &props, Asked::Other(title));
     }
 
@@ -244,7 +275,7 @@ impl Pages {
             LINK,
             "limit",
             &props,
-            Asked::Other("Can’t change what this child can do"),
+            Asked::Other(tr!("Can’t change what this child can do")),
         );
         true
     }
@@ -264,7 +295,12 @@ impl Pages {
             groups.push(&group.id);
         }
         let props = [val("person", &**id), val("groups", groups.join(" "))];
-        self.ask(LINK, "put", &props, Asked::Other("Can’t change the lists"));
+        self.ask(
+            LINK,
+            "put",
+            &props,
+            Asked::Other(tr!("Can’t change the lists")),
+        );
         true
     }
 }

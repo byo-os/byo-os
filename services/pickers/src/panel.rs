@@ -202,6 +202,10 @@ pub fn column(page: &mut Page, id: &str, class: &str, parts: Vec<Part>) {
 }
 
 impl Item for Panel {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw(cx);
     }

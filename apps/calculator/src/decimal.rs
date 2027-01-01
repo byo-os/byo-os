@@ -3,6 +3,7 @@
 //! They have up to 60 digits, which is more than what is ever shown. What gets lost by rounding stays
 //! in those that nobody sees.
 
+use byo_kit::tr;
 use std::cmp::Ordering;
 
 /// How many digits a number has at most
@@ -33,13 +34,13 @@ pub enum Error {
 impl Error {
     pub fn text(self) -> &'static str {
         match self {
-            Self::Unreadable => "Invalid expression",
-            Self::DivisionByZero => "Can’t divide by zero",
-            Self::NotReal => "Not a real number",
-            Self::Undefined => "Undefined",
-            Self::Overflow => "Too large",
-            Self::NotWhole => "Whole numbers from 0 only",
-            Self::TooLarge => "Angle too large",
+            Self::Unreadable => tr!("Invalid expression"),
+            Self::DivisionByZero => tr!("Can’t divide by zero"),
+            Self::NotReal => tr!("Not a real number"),
+            Self::Undefined => tr!("Undefined"),
+            Self::Overflow => tr!("Too large"),
+            Self::NotWhole => tr!("Whole numbers from 0 only"),
+            Self::TooLarge => tr!("Angle too large"),
         }
     }
 }

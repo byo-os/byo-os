@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use crate::pages::Page;
 use crate::styles::{BOLD, Block, CODE, ITALIC, Look, Paragraph, STRIKE, UNDERLINE, clean_link};
+use byo_kit::tr_later;
 
 /// Groups in groups. No program needs that many.
 const DEPTH: usize = 500;
@@ -171,6 +172,7 @@ struct Reader<'a> {
     is_exact: bool,
     /// We wrote it, with this size.
     own: Option<i32>,
+    /// In English, as they are kept in drafts. See [`Document::loses`](crate::doc::Document::loses).
     loses: BTreeSet<&'static str>,
 }
 
@@ -321,7 +323,7 @@ impl<'a> Reader<'a> {
         self.is_optional = false;
         if self.groups.len() >= DEPTH {
             self.too_deep = 1;
-            self.loses.insert("deeply nested groups");
+            self.loses.insert(tr_later!("deeply nested groups"));
             return;
         }
         self.groups.push(self.state);
@@ -429,14 +431,15 @@ impl<'a> Reader<'a> {
         let page = page.unwrap_or(self.page);
         if page == SYMBOLS {
             if self.state.place == Place::Body && byte != 0xb7 {
-                self.loses.insert("symbols");
+                self.loses.insert(tr_later!("symbols"));
             }
             return self.put('•');
         }
         let table = self.pages.entry(page).or_insert_with(|| Page::new(page));
         let c = table.as_ref().map_or('\u{fffd}', |t| t.decode(byte));
         if c == '\u{fffd}' && self.state.place == Place::Body {
-            self.loses.insert("characters in an old encoding");
+            self.loses
+                .insert(tr_later!("characters in an old encoding"));
         }
         self.put(c);
     }
@@ -537,10 +540,10 @@ impl<'a> Reader<'a> {
         let has_back = of(self.state.back).is_some_and(|c| c.iter().any(|part| *part < 230));
         // Links have their own color.
         if has_back || (has_color && self.state.format.link == 0) {
-            self.loses.insert("colors");
+            self.loses.insert(tr_later!("colors"));
         }
         if self.state.is_raised {
-            self.loses.insert("superscript and subscript");
+            self.loses.insert(tr_later!("superscript and subscript"));
         }
     }
 
@@ -662,16 +665,18 @@ impl<'a> Reader<'a> {
                 }
             }
             // What we have nothing for
-            "pict" | "shppict" | "object" | "shp" | "shpgrp" | "do" => self.skip_as("pictures"),
+            "pict" | "shppict" | "object" | "shp" | "shpgrp" | "do" => {
+                self.skip_as(tr_later!("pictures"))
+            }
             "NeXTGraphic" => {
-                self.skip_as("pictures");
+                self.skip_as(tr_later!("pictures"));
                 self.after_picture = true;
             }
             "nonshppict" | "info" | "filetbl" | "tc" | "tcn" | "xe" | "template" => self.skip(),
             "header" | "headerl" | "headerr" | "headerf" | "footer" | "footerl" | "footerr"
-            | "footerf" => self.skip_as("headers and footers"),
-            "footnote" => self.skip_as("footnotes"),
-            "annotation" | "atnauthor" | "atnid" => self.skip_as("comments"),
+            | "footerf" => self.skip_as(tr_later!("headers and footers")),
+            "footnote" => self.skip_as(tr_later!("footnotes")),
+            "annotation" | "atnauthor" | "atnid" => self.skip_as(tr_later!("comments")),
             _ if is_optional => self.skip(),
 
             // The document
@@ -714,7 +719,7 @@ impl<'a> Reader<'a> {
             "v" => self.state.is_hidden = is_on,
             "deleted" => {
                 self.state.is_hidden = is_on;
-                self.loses.insert("deleted text");
+                self.loses.insert(tr_later!("deleted text"));
             }
 
             // Paragraphs
@@ -730,13 +735,13 @@ impl<'a> Reader<'a> {
             "par" | "sect" => self.end_paragraph(false),
             "line" => self.end_paragraph(true),
             "page" | "column" => {
-                self.loses.insert("page breaks");
+                self.loses.insert(tr_later!("page breaks"));
                 if !self.runs.is_empty() {
                     self.end_paragraph(false);
                 }
             }
             "trowd" | "intbl" => {
-                self.loses.insert("tables");
+                self.loses.insert(tr_later!("tables"));
             }
             "cell" | "nestcell" => self.put('\t'),
             "row" | "nestrow" => self.end_paragraph(false),
@@ -769,7 +774,8 @@ impl<'a> Reader<'a> {
 
     fn stop(&mut self) {
         self.at = self.data.len();
-        self.loses.insert("everything after the size limit");
+        self.loses
+            .insert(tr_later!("everything after the size limit"));
     }
 
     fn finish(mut self) -> Document {
@@ -900,14 +906,14 @@ impl<'a> Reader<'a> {
         let is_list = matches!(block, Block::Bullet | Block::Number);
         let is_heading = matches!(block, Block::Heading(_));
         if is_list && raw.layout.level > 0 {
-            self.loses.insert("list levels");
+            self.loses.insert(tr_later!("list levels"));
         }
         if !is_blank(&raw.runs) {
             if raw.layout.is_aligned {
-                self.loses.insert("alignment");
+                self.loses.insert(tr_later!("alignment"));
             }
             if raw.layout.is_indented && matches!(block, Block::Plain | Block::Heading(_)) {
-                self.loses.insert("indents");
+                self.loses.insert(tr_later!("indents"));
             }
         }
         // Headings are bold anyway.
@@ -930,7 +936,7 @@ impl<'a> Reader<'a> {
             let has_other =
                 !self.is_same_font(format.font, font) || (format.size != size && !is_heading);
             if has_other && !is_code && is_shown(&text) {
-                self.loses.insert("fonts and sizes");
+                self.loses.insert(tr_later!("fonts and sizes"));
             }
             let link = format.link.checked_sub(1);
             let link = link.and_then(|l| self.links.get(l).cloned());

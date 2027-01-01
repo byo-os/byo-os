@@ -16,6 +16,7 @@ use crate::job::Job;
 use crate::names::alternatives;
 use crate::tree::{Kind, ROOT, Tree};
 use crate::trouble::{Result, Trouble};
+use byo_kit::tr;
 
 /// What nobody has to be asked about. Tests would take long with that much.
 const HARMLESS: u64 = if cfg!(test) { 1 << 20 } else { 1 << 30 };
@@ -90,9 +91,9 @@ impl Extraction<'_> {
         for item in items {
             let node = &self.source.tree.nodes[item.node];
             if matches!(node.kind, Kind::Link(_)) {
-                return Err(Trouble::unsupported(
-                    "This item is only a link to another item",
-                ));
+                return Err(Trouble::unsupported(tr!(
+                    "This item is only a link to another item"
+                )));
             }
             if self.to.join(&item.name).symlink_metadata().is_ok() {
                 return Err(Trouble::new("exists"));
@@ -199,16 +200,19 @@ impl Extraction<'_> {
         let size = byo_kit::formats::bytes(size);
         Trouble::with(
             "full",
-            format!("Not enough disk space. The contents need {size}."),
+            tr!("Not enough disk space. The contents need {size}.", size),
         )
     }
 
     fn strange(&self, size: u64) -> Trouble {
         let (name, size) = (self.source.name, byo_kit::formats::bytes(size));
         let small = byo_kit::formats::bytes(self.source.bytes);
-        let text = format!(
+        let text = tr!(
             "“{name}” is only {small}, but its contents need {size} or more. It might have been \
-             made to fill the disk."
+             made to fill the disk.",
+            name,
+            small,
+            size
         );
         Trouble::with("ask", text)
     }

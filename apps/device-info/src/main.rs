@@ -23,6 +23,7 @@ use std::time::{Duration, Instant};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::formats::{self, Since};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -30,6 +31,7 @@ use byo_kit::ranges;
 use byo_kit::routes;
 use byo_kit::share;
 use byo_kit::task::Task;
+use byo_kit::tr;
 
 use draw::{FIRST, Look};
 use gather::{Ask, Machine, News};
@@ -85,6 +87,14 @@ pub struct App {
     next: Option<Instant>,
     copied: String,
     look: Look,
+    /// The language that all of it is in
+    written: Since,
+    /// Some of what was found is in another language.
+    is_stale: bool,
+}
+
+fn file_name() -> String {
+    format!("{}.txt", tr!("Device Info"))
 }
 
 impl App {
@@ -93,8 +103,11 @@ impl App {
             em.observe_many(&objects::KINDS)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        formats::observe(&out);
         Self {
             out,
+            written: Since::now(),
+            is_stale: false,
             asks,
             stop,
             is_open: false,
@@ -144,8 +157,9 @@ impl App {
             return;
         }
         self.stop.store(false, Ordering::Relaxed);
+        self.is_stale = false;
         let props = [
-            val("title", "Gathering information about this computer"),
+            val("title", tr!("Gathering information about this computer")),
             val("unit", "sections"),
             val("icon", "fd:computer"),
             val("app-id", "byo-device-info"),
@@ -314,10 +328,10 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "save"),
-            val("title", "Save Report"),
-            val("name", "Device Info.txt"),
-            val("filters", "Text:*.txt;JSON:*.json"),
-            val("accept", "Save"),
+            val("title", tr!("Save Report")),
+            val("name", file_name()),
+            val("filters", format!("{}:*.txt;JSON:*.json", tr!("Text"))),
+            val("accept", tr!("Save")),
         ];
         self.page(|page| page.put("file-dialog", id, &props));
     }
@@ -327,7 +341,7 @@ impl App {
         let when = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M").to_string();
         let what = vec![
             val("text", model::report_text(&self.sections(), &when, false)),
-            val("name", "Device Info.txt"),
+            val("name", file_name()),
         ];
         self.page(|page| share::ask("share", "w", what, seat, page));
     }
@@ -349,9 +363,9 @@ impl App {
         if let Err(e) = byo_kit::files::write(&report.path, &text) {
             tracing::error!("can't write {}: {e}", report.path.display());
             let props = [
-                val("app", "Device Info"),
+                val("app", tr!("Device Info")),
                 val("app-id", APP),
-                val("summary", "Couldn’t save the report"),
+                val("summary", tr!("Couldn’t save the report")),
                 val("body", e.to_string()),
             ];
             self.page(|page| page.put("notification", "not-saved", &props));
@@ -572,7 +586,19 @@ impl App {
             self.tree.apply(&objects, str::to_owned, |_, _| ());
             self.draw();
         }
+        if self.written.has_changed() && self.is_open {
+            self.translate();
+        }
         commands.into_iter().all(|c| self.command(c))
+    }
+
+    /// Write all of it again. The values are words, too, so they are asked for again.
+    fn translate(&mut self) {
+        self.is_stale = true;
+        self.look = Look::default();
+        self.page(draw::window);
+        self.load();
+        self.draw();
     }
 
     /// The computer has said something.
@@ -606,6 +632,9 @@ impl App {
                 self.next = Some(Instant::now() + PERIOD);
                 self.draw();
                 self.save();
+                if self.is_stale {
+                    self.load();
+                }
             }
         }
     }

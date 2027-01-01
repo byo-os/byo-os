@@ -2,6 +2,7 @@
 //! This only knows where everything is.
 
 use crate::model::{Model, Port};
+use byo_kit::tr;
 
 pub type Point = (f64, f64);
 
@@ -90,7 +91,7 @@ fn cards(model: &Model, is_left: bool) -> Vec<Card> {
     };
     if is_left && needs_monitors(model) {
         let monitors = model.devices(true);
-        all.extend(monitors.map(|d| card(&d.id, &d.name, "Monitor", SPEAKER)));
+        all.extend(monitors.map(|d| card(&d.id, &d.name, tr!("Monitor"), SPEAKER)));
     }
     all
 }

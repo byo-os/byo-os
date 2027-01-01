@@ -4,6 +4,7 @@
 
 pub mod parse;
 
+use byo_kit::tr;
 use std::io::{self, BufRead, BufReader, ErrorKind, Read, Write};
 
 pub use parse::{Code, Data, Fetched, Listed, Status};
@@ -88,9 +89,10 @@ impl Client<Stream> {
 
     fn start_tls(mut self, server: &Server) -> Result<Self> {
         if !self.can("STARTTLS")? {
-            return Err(Trouble::Offline(format!(
-                "{} doesn’t offer encryption on port {}.",
-                server.host, server.port
+            return Err(Trouble::Offline(tr!(
+                "{server} doesn’t offer encryption on port {port}.",
+                server = server.host,
+                port = server.port
             )));
         }
         self.command(&[Part::Raw("STARTTLS")])?;
@@ -265,7 +267,7 @@ impl<S: Read + Write> Client<S> {
             Data::Status(Status::Bye, _, text) => {
                 self.is_over = true;
                 return Err(Trouble::Offline(match text.is_empty() {
-                    true => "The server closed the connection.".into(),
+                    true => tr!("The server closed the connection.").into(),
                     false => text,
                 }));
             }
@@ -331,7 +333,7 @@ impl<S: Read + Write> Client<S> {
             self.log_in_plain(name, password)
         } else if self.can("LOGINDISABLED")? {
             Err(Trouble::Login(
-                "it doesn’t allow sign-in with a password".into(),
+                tr!("it doesn’t allow sign-in with a password").into(),
             ))
         } else {
             let parts = [Part::Raw("LOGIN"), Part::Text(name), Part::Text(password)];

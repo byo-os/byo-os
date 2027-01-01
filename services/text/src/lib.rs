@@ -229,6 +229,7 @@ impl Handler for Daemon {
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
             Ok(commands) => {
+                byo_kit::formats::hear(&commands);
                 for command in commands {
                     if let Err(e) = self.command(command) {
                         tracing::warn!("can't write: {e}");
@@ -1588,13 +1589,14 @@ impl Daemon {
 pub fn run(mut io: Io, args: Vec<String>) -> i32 {
     let mut daemon = Daemon::new(io.output, io.client);
     daemon.has_primary = !args.iter().any(|a| a == "--no-primary");
+    byo_kit::formats::begin();
     Emitter::new(&mut daemon.out)
         .frame(|em| {
             byo_write!(em,
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation,native-widgets
+                #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation,native-widgets,region
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

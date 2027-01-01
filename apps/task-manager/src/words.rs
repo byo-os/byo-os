@@ -1,13 +1,13 @@
 //! Numbers and times as people read them. Sizes and what is left are as in the panel.
 
-use byo_kit::formats;
+use byo_kit::{formats, tr};
 
 pub fn describe_size(bytes: f64) -> String {
     formats::bytes(bytes as u64)
 }
 
 pub fn describe_rate(bytes: f64) -> String {
-    format!("{}/s", describe_size(bytes))
+    tr!("{size}/s", size = describe_size(bytes))
 }
 
 pub fn describe_part(done: f64, total: f64) -> String {
@@ -19,10 +19,10 @@ pub fn describe_duration(seconds: u64) -> String {
     let (days, hours) = (seconds / 86400, seconds / 3600 % 24);
     let minutes = seconds / 60 % 60;
     match (days, hours, minutes) {
-        (0, 0, 0) => format!("{seconds} s"),
-        (0, 0, m) => format!("{m} min"),
-        (0, h, m) => format!("{h} h {m} min"),
-        (d, h, _) => format!("{d} d {h} h"),
+        (0, 0, 0) => tr!("{seconds} s", seconds),
+        (0, 0, m) => tr!("{minutes} min", minutes = m),
+        (0, h, m) => tr!("{hours} h {minutes} min", hours = h, minutes = m),
+        (d, h, _) => tr!("{days} d {hours} h", days = d, hours = h),
     }
 }
 

@@ -4,10 +4,10 @@
 use std::collections::BTreeMap;
 
 use byo::Prop;
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::get;
+use byo_kit::{tr, trn};
 use byo_link::frame::{Class, Header, Refusal};
 use byo_link::grants::{Decision, Feature, Who};
 use byo_link::{DeviceId, OpHash, TransportId, keys, plain_name};
@@ -104,13 +104,6 @@ fn choice(word: &str) -> Option<Option<u8>> {
     }
 }
 
-fn after(days: u8) -> String {
-    match days {
-        0 => "at once".into(),
-        days => format!("after {}", formats::count(days.into(), "day")),
-    }
-}
-
 /// Whether what another device says about itself makes sense
 pub(super) fn is_choice(word: &str) -> bool {
     choice(word).is_some()
@@ -196,17 +189,25 @@ impl Service {
         self.choose_backup_recovery(days);
         let name = self.name_of_device(&who.device).unwrap_or_default();
         let text = match days {
-            Some(days) => format!(
-                "If you lose all your devices and recover your account, the new device can read your backups here {}.",
-                after(days)
+            Some(0) => tr!(
+                "If you lose all your devices and recover your account, the new device can read your backups here at once."
+            )
+            .into(),
+            Some(days) => trn!(
+                "If you lose all your devices and recover your account, the new device can read your backups here after {count} day.",
+                "If you lose all your devices and recover your account, the new device can read your backups here after {count} days.",
+                days
             ),
-            None => {
+            None => tr!(
                 "Someone has to confirm a recovered account here before it can read your backups."
-                    .into()
-            }
+            )
+            .into(),
         };
         self.notify(
-            &format!("“{name}” changed what is possible after account recovery"),
+            &tr!(
+                "“{name}” changed what is possible after account recovery",
+                name
+            ),
             &text,
         );
     }
@@ -300,13 +301,14 @@ impl Service {
         self.say_status();
         self.tell_about_reading(None);
         let text = match days {
-            0 => "It has recovered your account.".to_owned(),
-            days => format!(
-                "It has recovered your account. It can read your backups here in {}, if none of your devices refuses.",
-                formats::count(days.into(), "day")
+            0 => tr!("It has recovered your account.").to_owned(),
+            days => trn!(
+                "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses.",
+                "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses.",
+                days
             ),
         };
-        self.notify(&format!("“{name}” wants to read your backups"), &text);
+        self.notify(&tr!("“{name}” wants to read your backups", name), &text);
         self.ask_about_reading(self.me());
     }
 
@@ -411,9 +413,9 @@ impl Service {
         };
         reading.is_refused = true;
         self.reading_changed();
-        let title = "The recovered account can’t read your backups";
+        let title = tr!("The recovered account can’t read your backups");
         let text = match by {
-            Some(name) => format!("Someone has refused that on “{name}”."),
+            Some(name) => tr!("Someone has refused that on “{name}”.", name),
             None => String::new(),
         };
         self.notify(title, &text);
@@ -718,10 +720,6 @@ mod tests {
         for wrong in ["", "2", "-1", "03", "1.0", "always", "256"] {
             assert_eq!(choice(wrong), None, "{wrong}");
         }
-        assert_eq!(
-            [0, 1, 7].map(after),
-            ["at once", "after 1 day", "after 7 days"]
-        );
     }
 
     #[test]

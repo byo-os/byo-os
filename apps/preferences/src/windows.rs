@@ -2,17 +2,24 @@
 //! here, too, for `byo-shelf`.
 
 use byo::Prop;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::matching::{self, BUTTONS, SIDES};
 use crate::parts::{
-    card, card_with_note, mark, picture, plain_row, row, screen, select, select_as_wide, wide_row,
+    card, card_with_note, later, mark, picture, plain_row, row, screen, select, select_as_wide,
+    wide_row,
 };
 use crate::settings::Settings;
 
-const ACTIONS: &str =
-    "none=None\n-\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop";
+const ACTIONS: [(&str, &str); 5] = [
+    ("none", tr_later!("None")),
+    ("-", ""),
+    ("windows", tr_later!("All windows")),
+    ("app-windows", tr_later!("App windows")),
+    ("desktop", tr_later!("Show desktop")),
+];
 
 /// The corners at the top and bottom: their names, and what a mark there looks like
 const CORNERS: [[(&str, &str); 2]; 2] = [
@@ -43,54 +50,73 @@ pub fn event(kind: &str, id: &str, settings: &mut Settings, out: &SharedOut) -> 
 /// `theme` is the one that is on, if any.
 pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     card("frames", "", page, |page| {
-        wide_row("window-buttons-r", "Button position", "", page, |page| {
-            page.view(
-                "window-sides",
-                "flex flex-row flex-wrap gap-3 pt-1",
-                |page| {
-                    let chosen = matching::effective(BUTTONS, theme, settings);
-                    let wanted = matching::recommended(BUTTONS, theme);
-                    for (side, label) in SIDES {
-                        let is_chosen = chosen == side;
-                        // The others only fit to some themes.
-                        let is_plain = matches!(side, "left" | "right")
-                            || (side == "split" && theme.is_some());
-                        if !is_plain && !is_chosen && wanted != side {
-                            continue;
+        wide_row(
+            "window-buttons-r",
+            tr!("Button position"),
+            "",
+            page,
+            |page| {
+                page.view(
+                    "window-sides",
+                    "flex flex-row flex-wrap gap-3 pt-1",
+                    |page| {
+                        let chosen = matching::effective(BUTTONS, theme, settings);
+                        let wanted = matching::recommended(BUTTONS, theme);
+                        for (side, label) in SIDES {
+                            let is_chosen = chosen == side;
+                            // The others only fit to some themes.
+                            let is_plain = matches!(side, "left" | "right")
+                                || (side == "split" && theme.is_some());
+                            if !is_plain && !is_chosen && wanted != side {
+                                continue;
+                            }
+                            let id = format!("window-side-{side}");
+                            picture(&id, tr_now!(label), "p-1.5", is_chosen, page, |page| {
+                                window(&id, side, mark(is_chosen), page);
+                            });
                         }
-                        let id = format!("window-side-{side}");
-                        picture(&id, label, "p-1.5", is_chosen, page, |page| {
-                            window(&id, side, mark(is_chosen), page);
-                        });
-                    }
-                },
-            );
-        });
-        let note = "In full screen, swipe it up to show all windows, or sideways to switch spaces";
-        row("window-handle-r", "Gesture bar", note, page, |page| {
-            let options = "auto=On touchscreens\nalways=Always\nnever=Never";
+                    },
+                );
+            },
+        );
+        let note =
+            tr!("In full screen, swipe it up to show all windows, or sideways to switch spaces");
+        row("window-handle-r", tr!("Gesture bar"), note, page, |page| {
+            let options = &options(&[
+                ("auto", tr!("On touchscreens")),
+                ("always", tr!("Always")),
+                ("never", tr!("Never")),
+            ]);
             let handle = settings.get("windows-handle");
             select("opt-windows-handle", options, handle, page);
         });
     });
-    let note = "What happens when you move the pointer to a corner of the screen";
-    card_with_note("corners", "Hot corners", note, page, |page| {
+    let note = tr!("What happens when you move the pointer to a corner of the screen");
+    card_with_note("corners", tr!("Hot corners"), note, page, |page| {
         plain_row("corners-r-row", page, |page| {
             page.view("corners-all", "w-full flex flex-col", |page| {
                 draw_corners(settings, page);
             });
         });
     });
-    let note = "Drop something on the shelf to hold it there, and drag it on later";
-    card_with_note("shelf", "Shelf", note, page, |page| {
-        let note = "At the edge, or when you shake what you’re dragging";
-        row("shelf-show-r", "Show the shelf", note, page, |page| {
-            let options = "edge=When dragging to the edge\nalways=Whenever you drag\nnever=Never";
+    let note = tr!("Drop something on the shelf to hold it there, and drag it on later");
+    card_with_note("shelf", tr!("Shelf"), note, page, |page| {
+        let note = tr!("At the edge, or when you shake what you’re dragging");
+        row("shelf-show-r", tr!("Show the shelf"), note, page, |page| {
+            let options = &options(&[
+                ("edge", tr!("When dragging to the edge")),
+                ("always", tr!("Whenever you drag")),
+                ("never", tr!("Never")),
+            ]);
             let shows = settings.get("shelf-show");
             select("opt-shelf-show", options, shows, page);
         });
-        row("shelf-side-r", "Position", "", page, |page| {
-            let options = "auto=Automatic\nleft=Left\nright=Right";
+        row("shelf-side-r", tr!("Position"), "", page, |page| {
+            let options = &options(&[
+                ("auto", tr!("Automatic")),
+                ("left", tr!("Left")),
+                ("right", tr!("Right")),
+            ]);
             let side = settings.get("shelf-side");
             select("opt-shelf-side", options, side, page);
         });
@@ -139,7 +165,7 @@ fn draw_corners(settings: &Settings, page: &mut Page) {
                     let value = settings.get(&name);
                     // Two have to fit next to each other.
                     let width = "w-[110px] @md:w-[160px]";
-                    select_as_wide(&format!("opt-{name}"), ACTIONS, value, width, page);
+                    select_as_wide(&format!("opt-{name}"), &later(&ACTIONS), value, width, page);
                 }
             });
         }

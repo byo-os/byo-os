@@ -8,6 +8,7 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use byo_kit::component::{Component, list, program};
+use byo_kit::tr;
 use byo_kit::{folders, programs};
 use serde_json::Value;
 
@@ -251,7 +252,7 @@ fn place_of(host: &str, has_tls: bool) -> Place {
         return Place::At(Address::Unix(path.into()));
     }
     if host.starts_with("ssh://") {
-        let wrong = || Place::Never("The address of this computer isn’t valid.".to_owned());
+        let wrong = || Place::Never(tr!("The address of this computer isn’t valid.").to_owned());
         return Remote::parse(host).map_or_else(wrong, Place::There);
     }
     let is_encrypted = has_tls || std::env::var_os("DOCKER_TLS_VERIFY").is_some();
@@ -267,9 +268,9 @@ fn place_of(host: &str, has_tls: bool) -> Place {
             }))
         }
         Some(_) => {
-            Place::Never("Connections with TLS aren’t supported. Use ssh instead.".to_owned())
+            Place::Never(tr!("Connections with TLS aren’t supported. Use ssh instead.").to_owned())
         }
-        None => Place::Never("This kind of connection isn’t supported.".to_owned()),
+        None => Place::Never(tr!("This kind of connection isn’t supported.").to_owned()),
     }
 }
 
@@ -331,7 +332,7 @@ impl Starter {
     /// Start it, and wait for that. What was opened as an app may still take a while after that.
     pub fn start(&self) -> Result<(), String> {
         let run = |words: &[String]| -> Result<Vec<u8>, String> {
-            let (program, arguments) = words.split_first().ok_or("Nothing to start")?;
+            let (program, arguments) = words.split_first().ok_or(tr!("Nothing to start"))?;
             let done = programs::run(Command::new(program).args(arguments), LONG);
             let done = done.map_err(|e| e.to_string())?;
             match done.is_right() {

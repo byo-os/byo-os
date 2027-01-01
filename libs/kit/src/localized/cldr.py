@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Make cldr.rs, with the names of months, the patterns of dates and so on, from the data of Unicode.
 
-    npm pack cldr-dates-full@49.1.0 cldr-numbers-full@49.1.0     (and unpack each one into a folder)
-    python3 libs/kit/src/localized/cldr.py <folder with both> > libs/kit/src/localized/cldr.rs
+    npm pack cldr-dates-full@49.1.0 cldr-numbers-full@49.1.0 cldr-localenames-full@49.1.0     (and unpack each one into a folder)
+    python3 libs/kit/src/localized/cldr.py <folder with all> > libs/kit/src/localized/cldr.rs
+
+The names of languages, countries and currencies go to assets/locale/names.
 
 To add a language, add it to LANGUAGES, and run this again.
 """
 import glob
 import json
+import os
 import sys
 
 LANGUAGES = {
@@ -35,11 +38,33 @@ def many(values):
     return "&[" + ", ".join(text(v) for v in values) + "]"
 
 
+# Languages whose names without a region aren't enough
+VARIANTS = ["en-GB", "en-US", "es-419", "es-ES", "fr-CA", "pt-BR", "pt-PT", "zh-Hans", "zh-Hant"]
+
+
+def write_names(read):
+    """`l pt Portuguese`, `c BR Brazil`, `m EUR Euro`, without what is only historic"""
+    folder = f"{os.path.dirname(os.path.abspath(__file__))}/../../../../assets/locale/names"
+    os.makedirs(folder, exist_ok=True)
+    for code, locale in LANGUAGES.items():
+        shown = read("localenames", locale, "languages")["localeDisplayNames"]["languages"]
+        lines = [f"l {c} {n}" for c, n in shown.items() if len(c) in (2, 3) and c not in ("mul", "zxx", "und") or c in VARIANTS]
+        lands = read("localenames", locale, "territories")["localeDisplayNames"]["territories"]
+        lands.update({c[:2]: n for c, n in lands.items() if c.endswith("-alt-short") and c[:2] in ("HK", "MO", "PS", "MM")})
+        skipped = ("EU", "EZ", "UN", "XA", "XB", "ZZ", "QO")
+        lines += [f"c {c} {n}" for c, n in lands.items() if len(c) == 2 and c.isalpha() and c not in skipped]
+        money = read("numbers", locale, "currencies")["numbers"]["currencies"]
+        lines += [f"m {c} {money[c]['displayName']}" for c in CURRENCIES if c in money]
+        with open(f"{folder}/{code}.txt", "w", encoding="utf-8") as file:
+            file.write("# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py\n" + "\n".join(lines) + "\n")
+
+
 def main():
     def read(package, locale, name):
         path = glob.glob(f"{sys.argv[1]}/cldr-{package}-full*/package/main/{locale}/{name}.json")[0]
         return json.load(open(path, encoding="utf-8"))["main"][locale]
 
+    write_names(read)
     print("// Made by cldr.py, from the data of Unicode CLDR 49.1 (Unicode License v3). Don't change it by hand.\n")
     print("use super::dates::Language;\n")
     print("/// The forms for `strftime` that are known, the longest first")

@@ -8,6 +8,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::pages::{self, Place};
 use crate::parts::{card, gray_out, row, select_as_wide, switch};
@@ -222,8 +223,10 @@ impl Account {
                 }
                 self.problem = match get(props, "error") {
                     None => String::new(),
-                    Some("unknown") => "This device can’t be reached. Try again later.".to_owned(),
-                    Some(_) => "Settings can’t be shared right now. Try again.".to_owned(),
+                    Some("unknown") => {
+                        tr!("This device can’t be reached. Try again later.").to_owned()
+                    }
+                    Some(_) => tr!("Settings can’t be shared right now. Try again.").to_owned(),
                 };
             }
             _ => return false,
@@ -262,9 +265,9 @@ impl Account {
         let account = self.pages.model().account.as_ref();
         let name = account.filter(|_| self.is_ready()).map(|a| &*a.name);
         let (label, detail) = match name {
-            Some("") => ("Account", ""),
-            Some(name) => (name, "Account"),
-            None => ("Set Up Account", "Connect your devices"),
+            Some("") => (tr!("Account"), ""),
+            Some(name) => (name, tr!("Account")),
+            None => (tr!("Set Up Account"), tr!("Connect your devices")),
         };
         Part::new("source-item", id, |id, page| {
             let mut props = vec![val("index", index.to_string()), val("label", label)];
@@ -313,7 +316,7 @@ impl Account {
     pub fn draw_receiving(&self, page: &mut Page) {
         let model = self.pages.model();
         if model.is_ready() && !model.is_child() {
-            card("receiving", "Receiving files", page, |page| {
+            card("receiving", tr!("Receiving files"), page, |page| {
                 self.pages.receiving_row(page)
             });
         }
@@ -334,16 +337,16 @@ impl Account {
         };
         card("all-sharing", "", page, |page| self.pages.pause_row(page));
         card("together", "", page, |page| {
-            let note = "Paste what was copied on another device within the last two minutes";
-            toggle("clipboard", "Shared Clipboard", note, page);
-            let note = "What you’re doing on another device is at the end of the dock";
-            toggle("continue", "Continue on Other Devices", note, page);
-            toggle("players", "Media controls", "", page);
-            toggle("printers", "Printers", "", page);
+            let note = tr!("Paste what was copied on another device within the last two minutes");
+            toggle("clipboard", tr!("Shared Clipboard"), note, page);
+            let note = tr!("What you’re doing on another device is at the end of the dock");
+            toggle("continue", tr!("Continue on Other Devices"), note, page);
+            toggle("players", tr!("Media controls"), "", page);
+            toggle("printers", tr!("Printers"), "", page);
         });
         self.draw_settings(page);
         card("together-notes", "", page, |page| {
-            let label = "Show notifications on my other devices";
+            let label = tr!("Show notifications on my other devices");
             toggle("notifications", label, "", page);
             if settings.is("together-notifications") {
                 self.pages.notices_rows(page);
@@ -372,12 +375,12 @@ impl Account {
             () if !self.problem.is_empty() => &*self.problem,
             () if !said.is_empty() => &*said,
             () if is_joined => "",
-            () => "The settings that this device has now are kept for 30 days.",
+            () => tr!("The settings that this device has now are kept for 30 days."),
         };
         card("together-settings", "", page, |page| {
             row(
                 "together-settings-r",
-                "Settings and themes",
+                tr!("Settings and themes"),
                 note,
                 page,
                 |page| {

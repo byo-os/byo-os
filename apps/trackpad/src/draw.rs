@@ -5,28 +5,32 @@ use byo_kit::empty::Empty;
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{self, Page, Part, flag_if};
+use byo_kit::{tr, tr_later, trc_later};
 
 use super::{APP, App};
 use crate::keys::{ARROWS, Held, Key, MEDIA, MODS, TYPING, VOLUME, sign};
 
 pub const MENUS: [(&str, Items); 2] = [
-    ("File", &[("close", "Close", "Ctrl+W")]),
     (
-        "View",
+        trc_later!("menu", "File"),
+        &[("close", tr_later!("Close"), "Ctrl+W")],
+    ),
+    (
+        trc_later!("menu", "View"),
         &[
-            ("keyboard", "Text Field", "Ctrl+K"),
-            ("keys", "Keys", "Ctrl+Shift+K"),
+            ("keyboard", tr_later!("Text Field"), "Ctrl+K"),
+            ("keys", tr_later!("Keys"), "Ctrl+Shift+K"),
             ("-", "", ""),
-            ("pace-slow", "Slow Pointer", ""),
-            ("pace-normal", "Normal Pointer", ""),
-            ("pace-fast", "Fast Pointer", ""),
+            ("pace-slow", tr_later!("Slow Pointer"), ""),
+            ("pace-normal", tr_later!("Normal Pointer"), ""),
+            ("pace-fast", tr_later!("Fast Pointer"), ""),
         ],
     ),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Trackpad"),
+        val("title", tr!("Trackpad")),
         val("app-id", APP),
         val("menus", "bar"),
         val("decorations", "overlay"),
@@ -80,12 +84,12 @@ pub fn bar(app: &App) -> Vec<Part> {
         let props = [
             val("options", options.join("\n")),
             val("value", app.device.clone().unwrap_or_default()),
-            val("placeholder", "Choose Device"),
+            val("placeholder", tr!("Choose Device")),
             val("variant", "bubble"),
             val("class", "min-w-0 max-w-56"),
         ];
         parts.push(Part::new("toolbar-item", "devices", |id, page| {
-            let item = [val("label", "Device"), flag("always")];
+            let item = [val("label", tr!("Device")), flag("always")];
             page.put_with("toolbar-item", id, &item, |page| {
                 page.put("select", "device", &props);
             });
@@ -99,7 +103,7 @@ pub fn bar(app: &App) -> Vec<Part> {
             let mut props = vec![
                 val("name", "keyboard"),
                 val("icon", "sf:keyboard fd:input-keyboard-virtual"),
-                val("label", "Text Field"),
+                val("label", tr!("Text Field")),
                 flag("always"),
             ];
             flag_if(&mut props, "selected", app.has_field);
@@ -111,9 +115,9 @@ pub fn bar(app: &App) -> Vec<Part> {
 
 pub fn body(app: &App) -> Vec<Part> {
     if app.devices.is_empty() {
-        let empty = Empty::new("No Devices")
+        let empty = Empty::new(tr!("No Devices"))
             .icon("sf:rectangle.and.hand.point.up.left fd:input-touchpad")
-            .note("Add a device to control it from here.");
+            .note(tr!("Add a device to control it from here."));
         return vec![empty.part("none")];
     }
     if !app.is_on() {
@@ -132,8 +136,8 @@ pub fn body(app: &App) -> Vec<Part> {
 /// All of it is for fingers. There is only something to read on it if that isn't as good as it should be.
 fn surface(app: &App) -> Part {
     let note = match () {
-        () if app.state == "lost" => "Reconnecting…",
-        () if app.is_slow => "Slow connection",
+        () if app.state == "lost" => tr!("Reconnecting…"),
+        () if app.is_slow => tr!("Slow connection"),
         () => "",
     };
     Part::new("view", "surface", |id, page| {
@@ -143,7 +147,7 @@ fn surface(app: &App) -> Part {
                 "w-full flex-1 min-h-0 flex-col items-center justify-end p-3 rounded-card bg-control \
                  border border-line",
             ),
-            val("label", "Trackpad"),
+            val("label", tr!("Trackpad")),
             val(
                 "events",
                 "pointerdown verbose, pointermove verbose, pointerup verbose, pointercancel verbose, \
@@ -168,7 +172,7 @@ fn waiting(app: &App) -> Empty {
     let (title, note, can_retry) = app.problem();
     let empty = Empty::new(title).note(note);
     match can_retry {
-        true => empty.button("do-retry", "Try Again", "primary"),
+        true => empty.button("do-retry", tr!("Try Again"), "primary"),
         false => empty,
     }
 }
@@ -178,14 +182,14 @@ fn field(app: &App) -> Part {
     Part::new("view", format!("row-{id}"), |row, page| {
         page.view(row, "w-full shrink-0 flex-row items-center gap-2", |page| {
             let props = [
-                val("placeholder", "Type or dictate text"),
+                val("placeholder", tr!("Type or dictate text")),
                 val("enter", "send"),
                 val("class", "flex-1 min-w-0"),
                 val("events", "input, change"),
                 flag("autofocus"),
             ];
             page.put("text-field", &id, &props);
-            page.put("button", "do-send", &[val("label", "Send")]);
+            page.put("button", "do-send", &[val("label", tr!("Send"))]);
         });
     })
 }
@@ -205,7 +209,7 @@ fn look(label: &str) -> Vec<Prop> {
 
 fn button(page: &mut Page, key: &Key) {
     let is_icon = key.sign.starts_with("sf:");
-    let mut props = look(if is_icon { key.label } else { key.sign });
+    let mut props = look(key.shown());
     props.extend(is_icon.then(|| val("icon", key.sign)));
     page.put("button", &format!("key-{}", key.name), &props);
 }

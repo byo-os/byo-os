@@ -1,6 +1,7 @@
 //! A color that someone is choosing, in all the ways to say it, and what each slider does to it.
 
 use crate::color::{Cmyk, Color, Hsb};
+use byo_kit::{tr_later, tr_now};
 
 /// It keeps what gets lost in the color itself, such as the hue of black.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -28,18 +29,36 @@ pub enum Channel {
 
 /// What each is called, what it says, in short, and what 1 is shown as
 const CHANNELS: [(Channel, &str, &str, &str, f64); 12] = [
-    (Channel::Red, "red", "Red", "R", 255.0),
-    (Channel::Green, "green", "Green", "G", 255.0),
-    (Channel::Blue, "blue", "Blue", "B", 255.0),
-    (Channel::Hue, "hue", "Hue", "H", 360.0),
-    (Channel::Saturation, "saturation", "Saturation", "S", 100.0),
-    (Channel::Brightness, "brightness", "Brightness", "B", 100.0),
-    (Channel::Cyan, "cyan", "Cyan", "C", 100.0),
-    (Channel::Magenta, "magenta", "Magenta", "M", 100.0),
-    (Channel::Yellow, "yellow", "Yellow", "Y", 100.0),
-    (Channel::Black, "black", "Black", "K", 100.0),
-    (Channel::Gray, "gray", "Gray", "W", 100.0),
-    (Channel::Alpha, "alpha", "Opacity", "A", 100.0),
+    (Channel::Red, "red", tr_later!("Red"), "R", 255.0),
+    (Channel::Green, "green", tr_later!("Green"), "G", 255.0),
+    (Channel::Blue, "blue", tr_later!("Blue"), "B", 255.0),
+    (Channel::Hue, "hue", tr_later!("Hue"), "H", 360.0),
+    (
+        Channel::Saturation,
+        "saturation",
+        tr_later!("Saturation"),
+        "S",
+        100.0,
+    ),
+    (
+        Channel::Brightness,
+        "brightness",
+        tr_later!("Brightness"),
+        "B",
+        100.0,
+    ),
+    (Channel::Cyan, "cyan", tr_later!("Cyan"), "C", 100.0),
+    (
+        Channel::Magenta,
+        "magenta",
+        tr_later!("Magenta"),
+        "M",
+        100.0,
+    ),
+    (Channel::Yellow, "yellow", tr_later!("Yellow"), "Y", 100.0),
+    (Channel::Black, "black", tr_later!("Black"), "K", 100.0),
+    (Channel::Gray, "gray", tr_later!("Gray"), "W", 100.0),
+    (Channel::Alpha, "alpha", tr_later!("Opacity"), "A", 100.0),
 ];
 
 impl Channel {
@@ -58,7 +77,7 @@ impl Channel {
     }
 
     pub fn label(self) -> &'static str {
-        self.about().1
+        tr_now!(self.about().1)
     }
 
     pub fn short(self) -> &'static str {

@@ -29,6 +29,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 use byo_kit::task::Task;
+use byo_kit::tr;
 use byo_kit::watch::Watch;
 use library::{Family, Folders, Library, Removed, Scanner};
 use pickers::Pickers;
@@ -291,16 +292,16 @@ impl Fonts {
 
     /// Do what someone asks for, or find out who does. `Ok(None)` is for what takes longer.
     fn request(&mut self, kind: &str, seq: u64, props: &[Prop]) -> Result<Option<Answer>, String> {
-        let library = self.library.clone().ok_or("Fonts are still loading")?;
+        let library = self.library.clone().ok_or(tr!("Fonts are still loading"))?;
         if kind == "fonts" {
             return Ok(Some(answer::families(&library, props)));
         }
         if self.waiting >= MAX_WAITING {
-            return Err("Too many requests at once. Try again in a moment".into());
+            return Err(tr!("Too many requests at once. Try again in a moment").into());
         }
         let family = || {
-            let name = get(props, "family").ok_or("No font was specified")?;
-            let family = library.find(name).ok_or("This font isn’t installed")?;
+            let name = get(props, "family").ok_or(tr!("No font was specified"))?;
+            let family = library.find(name).ok_or(tr!("This font isn’t installed"))?;
             Ok::<_, String>(family.clone())
         };
         let change = |change| Ok::<_, String>(Job::Change(change, seq, family()?));
@@ -317,7 +318,7 @@ impl Fonts {
             }
             "remove" => change(Change::Remove)?,
             "restore" => {
-                let name = get(props, "family").ok_or("No font was specified")?;
+                let name = get(props, "family").ok_or(tr!("No font was specified"))?;
                 Job::Restore(seq, name.to_owned())
             }
             "enable" => change(Change::Enable)?,
@@ -326,13 +327,18 @@ impl Fonts {
                 let files = get(props, "paths").unwrap_or_default().lines();
                 let files: Vec<_> = files.filter(|f| !f.is_empty()).map(PathBuf::from).collect();
                 match files.len() {
-                    0 => return Err("No files were specified".into()),
+                    0 => return Err(tr!("No files were specified").into()),
                     1..=MAX_INSTALL if files.iter().all(|f| f.is_absolute()) => {}
-                    1..=MAX_INSTALL => return Err("The paths have to be absolute".into()),
-                    _ => return Err(format!("Only {MAX_INSTALL} files can be installed at once")),
+                    1..=MAX_INSTALL => return Err(tr!("The paths have to be absolute").into()),
+                    _ => {
+                        return Err(tr!(
+                            "Only {count} files can be installed at once",
+                            count = MAX_INSTALL
+                        ));
+                    }
                 }
                 let props = [
-                    val("title", "Installing fonts"),
+                    val("title", tr!("Installing fonts")),
                     val("total", files.len().to_string()),
                     val("unit", "files"),
                     val("app-id", APP),
@@ -476,7 +482,12 @@ fn main() {
             Some(since) => inputs.recv_timeout(REST.saturating_sub(since.elapsed())),
         };
         match input {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| fonts.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    fonts.pickers.redraw_all();
+                }
+                commands.into_iter().for_each(|c| fonts.command(c));
+            }
             Ok(Input::Changed) => {
                 changed.get_or_insert_with(Instant::now);
             }

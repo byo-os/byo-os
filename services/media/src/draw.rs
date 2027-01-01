@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::tr;
 
 use crate::view::{Engine, Stage, View, time};
 
@@ -268,8 +269,8 @@ fn button<E: Engine>(
 
 fn play_button<E: Engine>(view: &View<E>, page: &mut Page, size: u32) {
     let (icon, label) = match view.is_playing() {
-        true => ("sf:pause.fill fd:media-playback-pause", "Pause"),
-        false => ("sf:play.fill fd:media-playback-start", "Play"),
+        true => ("sf:pause.fill fd:media-playback-pause", tr!("Pause")),
+        false => ("sf:play.fill fd:media-playback-start", tr!("Play")),
     };
     button(view, page, "play-pause", icon, label, size);
 }
@@ -280,13 +281,13 @@ fn mute_button<E: Engine>(view: &View<E>, page: &mut Page) {
         0.0 => "sf:speaker.fill fd:audio-volume-low",
         _ => "sf:speaker.wave.2.fill fd:audio-volume-high",
     };
-    button(view, page, "mute", icon, "Mute", 20);
+    button(view, page, "mute", icon, tr!("Mute"), 20);
 }
 
 fn full_button<E: Engine>(view: &View<E>, page: &mut Page) {
     if view.settings.has_button("full") {
         let icon = "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen";
-        button(view, page, "full", icon, "Full Screen", 20);
+        button(view, page, "full", icon, tr!("Full Screen"), 20);
     }
 }
 
@@ -360,7 +361,7 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
     page.view(&view.id("line"), class, |page| {
         let class = "text-xs text-fg-muted w-12 shrink-0 tabular-nums";
         let id = view.id("time");
-        page.text(&id, &time(p.position), &format!("{class} text-right"));
+        page.text(&id, &time(p.position), &format!("{class} text-end"));
         time_line(view, page);
         let left = p.duration - p.position;
         page.text(&view.id("left"), &format!("−{}", time(left)), class);
@@ -390,17 +391,17 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
         let has = |name| view.settings.has_button(name);
         if has("previous") {
             let icon = "sf:backward.fill fd:media-skip-backward";
-            button(view, page, "previous", icon, "Previous", 22);
+            button(view, page, "previous", icon, tr!("Previous"), 22);
         }
         play_button(view, page, 28);
         if has("next") {
             let icon = "sf:forward.fill fd:media-skip-forward";
-            button(view, page, "next", icon, "Next", 22);
+            button(view, page, "next", icon, tr!("Next"), 22);
         }
         let class = "flex-1 basis-0 flex flex-row items-center justify-end gap-1";
         page.view(&view.id("more"), class, |page| {
             if p.speed != 1.0 {
-                let speed = format!("{}×", p.speed);
+                let speed = format!("{}×", byo_kit::formats::number(p.speed, 2));
                 page.text(&view.id("speed"), &speed, "text-xs text-fg-muted mr-1");
             }
             if has("list") {
@@ -409,7 +410,7 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
                     page,
                     "list",
                     "sf:list.bullet fd:view-list",
-                    "Playlist",
+                    tr!("Playlist"),
                     20,
                 );
             }

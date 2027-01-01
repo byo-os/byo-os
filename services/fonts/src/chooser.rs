@@ -8,6 +8,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use crate::choice::{
     self, Choice, Entry, Limits, Look, MONO, Named, RANGE, closest, has_letters, label, put_family,
@@ -263,7 +264,7 @@ impl Chooser {
                 let props = [val("class", "flex-1 min-w-0"), val("events", "keydown")];
                 page.put_with("view", &self.id("search"), &props, |page| {
                     let props = [
-                        val("placeholder", "Search"),
+                        val("placeholder", tr!("Search")),
                         val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input"),
@@ -288,7 +289,7 @@ impl Chooser {
                             let class = "w-full h-full flex-col items-center justify-center";
                             page.view(&self.id("none"), class, |page| {
                                 let id = self.id("none-text");
-                                page.text(&id, "No fonts", "text-sm text-fg-muted");
+                                page.text(&id, tr!("No fonts"), "text-sm text-fg-muted");
                             });
                         }
                         false => self.draw_families(known, page),
@@ -381,15 +382,15 @@ impl Chooser {
                     flag_if(&mut props, "disabled", styles.len() < 2);
                     page.put("select", &self.id("style"), &props);
                 } else {
-                    let class = "flex-1 min-w-0 text-sm text-fg-muted text-right";
-                    page.text(&self.id("size-label"), "Size", class);
+                    let class = "flex-1 min-w-0 text-sm text-fg-muted text-end";
+                    page.text(&self.id("size-label"), tr!("Size"), class);
                 }
                 if self.limits.has("size") {
                     let props = [val("class", "w-12 shrink-0"), val("events", "keydown")];
                     page.put_with("view", &self.id("size-box"), &props, |page| {
                         let props = [
                             val("value", self.typed.as_deref().unwrap_or(&size)),
-                            val("aria-label", "Size"),
+                            val("aria-label", tr!("Size")),
                             val("spelling", "off"),
                             val("events", "input,change"),
                         ];

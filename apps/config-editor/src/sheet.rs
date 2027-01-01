@@ -4,6 +4,7 @@ use byo_kit::alert::Alert;
 use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_now};
 use toml_edit::Value;
 
 use crate::domain::{Path, show_path};
@@ -137,9 +138,9 @@ impl Sheet {
 
     fn title(&self) -> &'static str {
         match self.about {
-            About::NewKey(_) => "New Key",
-            About::Edit(_) => "Edit",
-            _ => "Import",
+            About::NewKey(_) => tr!("New Key"),
+            About::Edit(_) => tr!("Edit"),
+            _ => tr!("Import"),
         }
     }
 
@@ -158,8 +159,8 @@ impl Sheet {
         let alert = Alert::new(&title).text(&lines.collect::<Vec<_>>().join("\n"));
         let alert = match self.about {
             About::Warning => alert,
-            About::NewDomain => alert.field(&self.given, "Domain").cancel(),
-            _ => alert.field(&self.given, "Name").cancel(),
+            About::NewDomain => alert.field(&self.given, tr!("Domain")).cancel(),
+            _ => alert.field(&self.given, tr!("Name")).cancel(),
         };
         alert.button("ok", ok).parent("w").put("question", page);
     }
@@ -195,8 +196,8 @@ impl Sheet {
         if self.has_name() {
             all.push(Part::new("text-field", "sheet-name", |id, page| {
                 let hint = match self.about {
-                    About::Import(_) => "Domain",
-                    _ => "Name",
+                    About::Import(_) => tr!("Domain"),
+                    _ => tr!("Name"),
                 };
                 let props = [
                     val("value", &*self.given),
@@ -217,9 +218,9 @@ impl Sheet {
                 page.text(id, mistake, "text-xs text-danger");
             }));
         }
-        let actions = Actions::new().cancel("do-cancel", "Cancel");
+        let actions = Actions::new().cancel("do-cancel", tr!("Cancel"));
         let actions = match self.adds(domains) {
-            true => actions.danger("do-ok", ok).confirm("do-add", "Add"),
+            true => actions.danger("do-ok", ok).confirm("do-add", tr!("Add")),
             false => actions.confirm("do-ok", ok),
         };
         vec![Dialog::new("sheet-dialog", &title, actions).part(all)]
@@ -227,41 +228,64 @@ impl Sheet {
 
     /// The title, a text below it, and what the button says
     fn words(&self, is_there: bool) -> (String, String, &'static str) {
-        let kind = self.field.as_ref().map_or(Kind::Text, Field::kind).label();
-        let kind = kind.to_lowercase();
+        let kind = self.field.as_ref().map_or(Kind::Text, Field::kind);
         let place = |path: &[String]| {
             let names = std::iter::once(&self.domain).chain(path);
             names.map(String::as_str).collect::<Vec<_>>().join(" › ")
         };
         match &self.about {
             About::Warning => (
-                "Changing settings here can cause problems".to_owned(),
-                "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key.".to_owned(),
-                "Continue",
+                tr!("Changing settings here can cause problems").to_owned(),
+                tr!("Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key.").to_owned(),
+                tr!("Continue"),
             ),
             About::NewDomain => (
-                "New domain".to_owned(),
-                "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key.".to_owned(),
-                "Create",
+                tr!("New domain").to_owned(),
+                tr!("Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key.").to_owned(),
+                tr!("Create"),
             ),
             About::NewKey(table) => (
-                format!("New {kind}"),
-                format!("In {}", place(table)),
-                "Create",
+                match kind {
+                    Kind::Text => tr!("New text"),
+                    Kind::Number => tr!("New number"),
+                    Kind::Switch => tr!("New boolean"),
+                    Kind::Date => tr!("New date"),
+                    Kind::List => tr!("New list"),
+                    Kind::Table => tr!("New table"),
+                }
+                .to_owned(),
+                // Translators: {place} is a domain and the tables in it, such as “dock › edge”
+                tr!("In {place}", place = place(table)),
+                tr!("Create"),
             ),
-            About::Edit(path) => (format!("Edit {kind}"), place(path), "Save"),
+            About::Edit(path) => (
+                match kind {
+                    Kind::Text => tr!("Edit text"),
+                    Kind::Number => tr!("Edit number"),
+                    Kind::Switch => tr!("Edit boolean"),
+                    Kind::Date => tr!("Edit date"),
+                    Kind::List => tr!("Edit list"),
+                    Kind::Table => tr!("Edit table"),
+                }
+                .to_owned(),
+                place(path),
+                tr!("Save"),
+            ),
             About::Rename(path) => (
-                format!("Rename “{}”", path.last().map_or("", String::as_str)),
+                tr!(
+                    "Rename “{name}”",
+                    name = path.last().map_or("", String::as_str)
+                ),
                 String::new(),
-                "Rename",
+                tr!("Rename"),
             ),
             About::Import(_) => (
-                "Import settings".to_owned(),
+                tr!("Import settings").to_owned(),
                 match is_there {
-                    true => "This domain already has settings. You can replace all of them, or add only the keys from the file.".to_owned(),
-                    false => "Choose the domain that the settings are for.".to_owned(),
+                    true => tr!("This domain already has settings. You can replace all of them, or add only the keys from the file.").to_owned(),
+                    false => tr!("Choose the domain that the settings are for.").to_owned(),
                 },
-                if is_there { "Replace" } else { "Import" },
+                if is_there { tr!("Replace") } else { tr!("Import") },
             ),
         }
     }
@@ -276,7 +300,8 @@ impl Sheet {
                 page.view("sheet-line", "w-full flex-row items-start gap-2", |page| {
                     field.draw(page);
                     if field.shape == Shape::Text && !options.is_empty() {
-                        let label = |o: &&'static str| (*o, if o.is_empty() { "None" } else { *o });
+                        let label =
+                            |o: &&'static str| (*o, if o.is_empty() { tr!("None") } else { *o });
                         let all: Vec<_> = options.iter().map(label).collect();
                         let now = options.iter().find(|o| **o == field.text);
                         let id = format!("pick-{}", field.number);
@@ -284,7 +309,7 @@ impl Sheet {
                     }
                 });
                 if let Some(known) = known {
-                    page.text("sheet-about", known.about, "text-xs text-fg-muted");
+                    page.text("sheet-about", known.about(), "text-xs text-fg-muted");
                 }
             });
         })
@@ -297,13 +322,16 @@ impl Field {
         Part::new("view", "sheet-types", |id, page| {
             let class = "w-full flex-row items-center justify-between gap-2";
             page.view(id, class, |page| {
-                let kinds = KINDS.map(|(_, name, label)| (name, label));
+                let kinds = KINDS.map(|(_, name, label)| (name, tr_now!(label)));
                 let id = format!("kind-{}", self.number);
                 select(&id, &kinds, Some(self.kind().name()), "w-32 shrink-0", page);
                 if self.shape == Shape::Number {
                     let is_hex = self.text.trim().to_lowercase().starts_with("0x");
                     let mut props = vec![
-                        val("options", "dec=Decimal\nhex=Hexadecimal"),
+                        val(
+                            "options",
+                            format!("dec={}\nhex={}", tr!("Decimal"), tr!("Hexadecimal")),
+                        ),
                         val("value", if is_hex { "hex" } else { "dec" }),
                     ];
                     let can = based(&self.text, true).is_some();
@@ -318,23 +346,23 @@ impl Field {
         let id = format!("edit-{}", self.number);
         let hint = match self.shape {
             Shape::Table => {
-                let text = "To edit the contents of a table, open it in the list.";
+                let text = tr!("To edit the contents of a table, open it in the list.");
                 return page.text("sheet-hint", text, "text-sm text-fg-muted flex-1 min-w-0");
             }
             Shape::Switch => {
                 let is_on = self.text == "true";
                 let props = [
-                    val("label", if is_on { "Yes" } else { "No" }),
+                    val("label", if is_on { tr!("Yes") } else { tr!("No") }),
                     val("checked", is_on.to_string()),
                     val("class", "flex-1"),
                 ];
                 return page.put("switch", &id, &props);
             }
             Shape::Text => "",
-            Shape::Number => "12 or 1.5",
-            Shape::Date => "2026-12-24, 2026-12-24 18:00 or 18:00",
-            Shape::Texts | Shape::Scalars => "One item per line",
-            Shape::Raw => "[ … ], in TOML format",
+            Shape::Number => tr!("12 or 1.5"),
+            Shape::Date => tr!("2026-12-24, 2026-12-24 18:00 or 18:00"),
+            Shape::Texts | Shape::Scalars => tr!("One item per line"),
+            Shape::Raw => tr!("[ … ], in TOML format"),
         };
         let mut props = vec![
             val("value", &*self.given),
@@ -369,7 +397,7 @@ fn select(id: &str, options: &[(&str, &str)], value: Option<&str>, class: &str, 
     let mut props = vec![val("options", options.join("\n")), val("class", class)];
     match value {
         Some(value) => props.push(val("value", value)),
-        None => props.extend([val("value", ""), val("placeholder", "Choose…")]),
+        None => props.extend([val("value", ""), val("placeholder", tr!("Choose…"))]),
     }
     page.put("select", id, &props);
 }

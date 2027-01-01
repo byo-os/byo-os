@@ -13,6 +13,7 @@ use crate::keys;
 use crate::signs::Sign;
 use crate::state::number;
 use crate::toolbar::{SOLID, bubble_skins};
+use byo_kit::tr;
 
 impl View {
     pub(super) fn root_props(&self) -> [Prop; 2] {
@@ -189,7 +190,7 @@ impl View {
 
     pub(super) fn draw_field(&self, em: &mut Em) -> io::Result<()> {
         let props = [
-            Prop::val("placeholder", "Search tabs"),
+            Prop::val("placeholder", tr!("Search tabs")),
             Prop::val("purpose", "search"),
             Prop::val("events", "input,change"),
             class("max-w-80"),
@@ -331,7 +332,7 @@ impl View {
         };
         // In the overview, it is at the end of the row with the search field.
         let place = match part {
-            "add" => "absolute right-6 bottom-1",
+            "add" => "absolute end-6 bottom-1",
             _ => "relative",
         };
         let look = format!(
@@ -428,9 +429,9 @@ impl View {
         let held = self.sliding();
         let is_held = held.is_some_and(|h| h.tab == tab.name);
         let size = match (is_vertical, is_small) {
-            (true, _) => "w-full h-document-tab shrink-0 pl-side-item pr-1",
+            (true, _) => "w-full h-document-tab shrink-0 ps-side-item pe-1",
             (_, true) => "w-9 h-document-tab shrink-0 justify-center",
-            _ => "flex-1 min-w-28 max-w-60 h-document-tab pl-document-tab pr-1",
+            _ => "flex-1 min-w-28 max-w-60 h-document-tab ps-document-tab pe-1",
         };
         let skins = match (self.is_bubble(), is_active, is_hovered) {
             (true, true, _) if !self.has_glider() => {

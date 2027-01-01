@@ -8,6 +8,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{device, share, split};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::menus::icon_button;
 use crate::play::{Now, Sleep, State, What};
@@ -79,7 +80,7 @@ pub fn in_page(id: &str) -> Option<(u64, &str)> {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Podcasts"),
+        val("title", tr!("Podcasts")),
         val("app-id", APP),
         val("width", "980"),
         val("height", "700"),
@@ -115,7 +116,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
     page.view("side", class, |page| {
         let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
         page.put("source-list", "places", &list);
@@ -129,9 +130,9 @@ fn navigation(app: Option<&App>) -> [Prop; 10] {
         val("toolbar", "bar-top"),
         val(
             "title",
-            app.map_or("Podcasts".into(), |a| pages::title(a, &a.root)),
+            app.map_or(tr!("Podcasts").into(), |a| pages::title(a, &a.root)),
         ),
-        val("sidebar-title", "Podcasts"),
+        val("sidebar-title", tr!("Podcasts")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -143,13 +144,21 @@ fn navigation(app: Option<&App>) -> [Prop; 10] {
 
 /// The first places at the side. What someone follows comes below them.
 const PLACES: [(View, &str, &str); 5] = [
-    (View::Latest, "Latest", "sf:clock fd:document-open-recent"),
-    (View::Queue, "Up Next", "sf:list.bullet fd:view-list"),
-    (View::Shows, "Podcasts", PODCASTS),
-    (View::Books, "Audiobooks", BOOKS),
+    (
+        View::Latest,
+        tr_later!("Latest"),
+        "sf:clock fd:document-open-recent",
+    ),
+    (
+        View::Queue,
+        tr_later!("Up Next"),
+        "sf:list.bullet fd:view-list",
+    ),
+    (View::Shows, tr_later!("Podcasts"), PODCASTS),
+    (View::Books, tr_later!("Audiobooks"), BOOKS),
     (
         View::Downloads,
-        "Downloads",
+        tr_later!("Downloads"),
         "sf:arrow.down.circle fd:folder-download",
     ),
 ];
@@ -169,7 +178,7 @@ fn sides(app: &App) -> Vec<Part> {
     for (i, (view, label, icon)) in PLACES.iter().enumerate() {
         let mut props = vec![
             val("index", i.to_string()),
-            val("label", *label),
+            val("label", tr_now!(label)),
             val("icon", *icon),
         ];
         let count = match view {
@@ -191,7 +200,7 @@ fn sides(app: &App) -> Vec<Part> {
     }
     let heading = [
         val("index", PLACES.len().to_string()),
-        val("label", "Following"),
+        val("label", tr!("Following")),
         flag("heading"),
         flag("collapsible"),
     ];
@@ -421,10 +430,14 @@ fn toolbar(app: &App) -> Vec<Part> {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
         match is_about_books {
-            true => button("open", add, "Open Audiobook…"),
-            false => button("follow", add, "Follow a Podcast"),
+            true => button("open", add, tr!("Open Audiobook…")),
+            false => button("follow", add, tr!("Follow a Podcast")),
         },
-        button("refresh", "sf:arrow.clockwise fd:view-refresh", "Refresh"),
+        button(
+            "refresh",
+            "sf:arrow.clockwise fd:view-refresh",
+            tr!("Refresh"),
+        ),
         share::button("do-share", menus::can(app, "share")),
     ];
     toggle.into_iter().chain(rest).collect()
@@ -461,8 +474,8 @@ fn detail(now: &Now) -> &str {
 
 fn play_button(id: &str, now: &Now, size: u32, page: &mut Page) {
     let (icon, label) = match now.is_playing() {
-        true => ("sf:pause.fill fd:media-playback-pause", "Pause"),
-        false => ("sf:play.fill fd:media-playback-start", "Play"),
+        true => ("sf:pause.fill fd:media-playback-pause", tr!("Pause")),
+        false => ("sf:play.fill fd:media-playback-start", tr!("Play")),
     };
     icon_button(id, icon, label, size, true, page);
 }
@@ -471,11 +484,11 @@ fn skip_button(id: &str, is_forward: bool, size: u32, page: &mut Page) {
     let (icon, label) = match is_forward {
         true => (
             "sf:goforward.30 fd:media-seek-forward",
-            "Skip Forward 30 Seconds",
+            tr!("Skip Forward 30 Seconds"),
         ),
         false => (
             "sf:gobackward.15 fd:media-seek-backward",
-            "Skip Back 15 Seconds",
+            tr!("Skip Back 15 Seconds"),
         ),
     };
     icon_button(id, icon, label, size, true, page);
@@ -484,9 +497,9 @@ fn skip_button(id: &str, is_forward: bool, size: u32, page: &mut Page) {
 /// The buttons for the speed and for sleeping, which open a menu
 fn choices(app: &App, start: &str, page: &mut Page) {
     let sleep = match app.sleep {
-        None => "Sleep".to_owned(),
-        Some(Sleep::At(_, minutes)) => format!("Sleep: {minutes} min"),
-        Some(Sleep::End | Sleep::Part(_)) => "Sleep: at End".to_owned(),
+        None => tr!("Sleep").to_owned(),
+        Some(Sleep::At(_, minutes)) => tr!("Sleep: {minutes} min", minutes),
+        Some(Sleep::End | Sleep::Part(_)) => tr!("Sleep: at End").to_owned(),
     };
     for (name, label) in [("speed", words::speed(app.speed())), ("sleep", sleep)] {
         let props = [
@@ -506,7 +519,7 @@ fn slider(start: &str, now: &Now, page: &mut Page) {
         val("step", "0.1"),
         val("value", format!("{:.1}", now.position.min(now.duration))),
         val("events", "input,change"),
-        val("aria-label", "Position"),
+        val("aria-label", tr!("Position")),
         flag("plain"),
     ];
     page.view(
@@ -586,7 +599,7 @@ fn heading(app: &App, now: &Now, class: &str, page: &mut Page) {
         val("events", "click"),
         val("cursor", "pointer"),
         val("focusable", "controls"),
-        val("aria-label", format!("Show {}", now.title)),
+        val("aria-label", tr!("Show {title}", title = now.title)),
     ];
     page.put_with("view", "bar-title", &props, |page| {
         pages::cover("bar-cover", (path, &*version), 40, icon, page);
@@ -649,7 +662,7 @@ fn small(app: &App, now: &Now, page: &mut Page) {
     let props = [
         val(
             "class",
-            "absolute top-0 left-0 h-0.5 bg-accent pointer-events-none",
+            "absolute top-0 start-0 h-0.5 bg-accent pointer-events-none",
         ),
         val("width", percent(now, now.position)),
     ];
@@ -669,7 +682,7 @@ fn small(app: &App, now: &Now, page: &mut Page) {
 /// The window for it. What is in it comes with the next drawing.
 pub fn sheet(page: &mut Page) {
     let window = [
-        val("title", "Now Playing"),
+        val("title", tr!("Now Playing")),
         val("app-id", APP),
         val("parent", "w"),
         val("width", "380"),
@@ -691,10 +704,10 @@ pub fn sheet(page: &mut Page) {
 fn content_of_sheet(app: &App, now: &Now) -> Part {
     let ((path, version), icon) = picture(app, now);
     let actions = Actions::new()
-        .extra("now-now", "Show Details")
-        .confirm("now-hide", "Done")
+        .extra("now-now", tr!("Show Details"))
+        .confirm("now-hide", tr!("Done"))
         .variant("default");
-    let dialog = Dialog::new("now-dialog", "Now Playing", actions);
+    let dialog = Dialog::new("now-dialog", tr!("Now Playing"), actions);
     let dialog = dialog.fills().title_in_bar();
     Part::new("view", "now-all", |id, page| {
         let inside = |page: &mut Page| {
@@ -721,12 +734,12 @@ fn content_of_sheet(app: &App, now: &Now) -> Part {
                 let class = "w-full flex-row items-center justify-center gap-3";
                 page.view("now-buttons", class, |page| {
                     let previous = "sf:backward.end.fill fd:media-skip-backward";
-                    icon_button("now-previous", previous, "Previous", 20, true, page);
+                    icon_button("now-previous", previous, tr!("Previous"), 20, true, page);
                     skip_button("now-back", false, 24, page);
                     play_button("now-play", now, 36, page);
                     skip_button("now-forward", true, 24, page);
                     let next = "sf:forward.end.fill fd:media-skip-forward";
-                    icon_button("now-next", next, "Next", 20, app.has_next(), page);
+                    icon_button("now-next", next, tr!("Next"), 20, app.has_next(), page);
                 });
                 page.view("now-choices", "flex-row items-center gap-buttons", |page| {
                     choices(app, "now", page);

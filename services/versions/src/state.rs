@@ -1,5 +1,6 @@
 //! What is different from the last commit, and how that looks for a folder.
 
+use byo_kit::tr;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -33,12 +34,12 @@ impl State {
     /// For people
     pub fn label(self) -> &'static str {
         match self {
-            Self::Changed | Self::Modified => "Modified",
-            Self::Untracked => "Not tracked",
-            Self::Renamed => "Renamed",
-            Self::Deleted => "Deleted",
-            Self::Added => "Added",
-            Self::Conflict => "Conflict",
+            Self::Changed | Self::Modified => tr!("Modified"),
+            Self::Untracked => tr!("Not tracked"),
+            Self::Renamed => tr!("Renamed"),
+            Self::Deleted => tr!("Deleted"),
+            Self::Added => tr!("Added"),
+            Self::Conflict => tr!("Conflict"),
         }
     }
 }

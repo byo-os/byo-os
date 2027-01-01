@@ -12,6 +12,7 @@ use byo_kit::app_menu::{self, Shown, Titles};
 use byo_kit::objects::text;
 use byo_kit::out::val;
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use crate::controls::{MENUS_BUTTON as SIDE, Menus};
 use crate::manager::seat_prop;
@@ -581,7 +582,7 @@ impl Daemon {
                 let props = [val("type", "separator")];
                 page.put("menu-item", &format!("{popup}-line"), &props);
             }
-            let mut props = vec![val("label", "Menu Bar"), val("type", "checkbox")];
+            let mut props = vec![val("label", tr!("Menu Bar")), val("type", "checkbox")];
             props.extend(window.has_menus_row().then(|| Prop::flag("checked")));
             page.put("menu-item", &format!("{popup}{CHANGE}"), &props);
         });

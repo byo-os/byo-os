@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::{tr, tr_later, trc_later};
 
 use super::compose::{Composer, FIELDS};
 use super::draw::{Item, LINE, icon};
@@ -17,33 +18,33 @@ const ABOVE: usize = 6;
 
 pub const MENUS: [(&str, &[Item]); 2] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("send", "Send", "Ctrl+Enter"),
-            ("keep", "Save Draft", "Ctrl+S"),
-            ("attach", "Attach Files…", "Ctrl+Shift+A"),
+            ("send", tr_later!("Send"), "Ctrl+Enter"),
+            ("keep", tr_later!("Save Draft"), "Ctrl+S"),
+            ("attach", tr_later!("Attach Files…"), "Ctrl+Shift+A"),
             LINE,
-            ("discard", "Delete Draft", ""),
-            ("close", "Close", "Ctrl+W"),
+            ("discard", tr_later!("Delete Draft"), ""),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Format",
+        trc_later!("menu", "Format"),
         &[
-            ("rich", "Rich Text", "Ctrl+Shift+T"),
+            ("rich", tr_later!("Rich Text"), "Ctrl+Shift+T"),
             LINE,
-            ("bold", "Bold", "Ctrl+B"),
-            ("italic", "Italic", "Ctrl+I"),
-            ("underline", "Underline", "Ctrl+U"),
+            ("bold", tr_later!("Bold"), "Ctrl+B"),
+            ("italic", tr_later!("Italic"), "Ctrl+I"),
+            ("underline", tr_later!("Underline"), "Ctrl+U"),
             LINE,
-            ("bullets", "Bulleted List", ""),
-            ("numbers", "Numbered List", ""),
-            ("quote", "Quote", ""),
+            ("bullets", tr_later!("Bulleted List"), ""),
+            ("numbers", tr_later!("Numbered List"), ""),
+            ("quote", tr_later!("Quote"), ""),
             LINE,
-            ("link", "Add Link…", "Ctrl+K"),
-            ("unlink", "Remove Link", ""),
+            ("link", tr_later!("Add Link…"), "Ctrl+K"),
+            ("unlink", tr_later!("Remove Link"), ""),
             LINE,
-            ("copies", "Show Cc and Bcc", ""),
+            ("copies", tr_later!("Show Cc and Bcc"), ""),
         ],
     ),
 ];
@@ -94,7 +95,7 @@ pub fn window(c: &Composer, page: &mut Page) {
                     "w-full flex-1 min-h-0 flex-col pt-1.5",
                     |_| (),
                 );
-                page.view(&c.name("over"), "absolute top-0 left-0 right-0 h-0", |_| ());
+                page.view(&c.name("over"), "absolute top-0 start-0 end-0 h-0", |_| ());
             });
         });
     });
@@ -103,7 +104,7 @@ pub fn window(c: &Composer, page: &mut Page) {
 
 pub fn title(c: &Composer) -> String {
     match c.subject().trim() {
-        "" => "New Message".to_owned(),
+        "" => tr!("New Message").to_owned(),
         subject => shorten(subject, 80),
     }
 }
@@ -155,46 +156,50 @@ fn toolbar(c: &Composer) -> Vec<Part> {
             });
         })
     };
-    let mut insert = vec![("attach", "sf:paperclip fd:mail-attachment", "Attach Files")];
+    let mut insert = vec![(
+        "attach",
+        "sf:paperclip fd:mail-attachment",
+        tr!("Attach Files"),
+    )];
     if c.is_rich {
-        insert.push(("link", "sf:link fd:insert-link", "Add Link"));
+        insert.push(("link", "sf:link fd:insert-link", tr!("Add Link")));
     }
     let mut all = vec![
-        button("send", "sf:paperplane fd:mail-send", "Send"),
+        button("send", "sf:paperplane fd:mail-send", tr!("Send")),
         Part::new("toolbar-space", c.name("space"), |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
     ];
     if c.is_rich {
         let letters = [
-            ("bold", "sf:bold fd:format-text-bold", "Bold"),
-            ("italic", "sf:italic fd:format-text-italic", "Italic"),
+            ("bold", "sf:bold fd:format-text-bold", tr!("Bold")),
+            ("italic", "sf:italic fd:format-text-italic", tr!("Italic")),
             (
                 "underline",
                 "sf:underline fd:format-text-underline",
-                "Underline",
+                tr!("Underline"),
             ),
         ];
         let lists = [
             (
                 "bullets",
                 "sf:list.bullet fd:view-list-bullet",
-                "Bulleted List",
+                tr!("Bulleted List"),
             ),
             (
                 "numbers",
                 "sf:list.number fd:view-list-ordered",
-                "Numbered List",
+                tr!("Numbered List"),
             ),
         ];
-        all.push(group("letters", "Text Style", &letters));
-        all.push(group("lists", "Lists", &lists));
+        all.push(group("letters", tr!("Text Style"), &letters));
+        all.push(group("lists", tr!("Lists"), &lists));
     }
-    all.push(group("insert", "Insert", &insert));
+    all.push(group("insert", tr!("Insert"), &insert));
     all.push(button(
         "rich",
         "sf:textformat fd:preferences-desktop-font",
-        "Rich Text",
+        tr!("Rich Text"),
     ));
     all
 }
@@ -245,10 +250,10 @@ fn row(id: &str, label: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
 
 fn field(c: &Composer, name: &'static str) -> Part {
     let label = match name {
-        "to" => "To",
-        "cc" => "Cc",
-        "bcc" => "Bcc",
-        _ => "Subject",
+        "to" => tr!("To"),
+        "cc" => tr!("Cc"),
+        "bcc" => tr!("Bcc"),
+        _ => tr!("Subject"),
     };
     Part::new("view", c.name(&format!("row-{name}")), |id, page| {
         row(id, label, page, |page| {
@@ -265,7 +270,7 @@ fn field(c: &Composer, name: &'static str) -> Part {
             page.put("text-field", &c.name(name), &props);
             if name == "to" && !c.has_copies {
                 let props = [
-                    val("label", "Cc, Bcc"),
+                    val("label", tr!("Cc, Bcc")),
                     val("variant", "ghost"),
                     val("size", "sm"),
                 ];
@@ -277,7 +282,7 @@ fn field(c: &Composer, name: &'static str) -> Part {
 
 fn from(c: &Composer, accounts: &[Account]) -> Part {
     Part::new("view", c.name("row-from"), |id, page| {
-        row(id, "From", page, |page| {
+        row(id, tr!("From"), page, |page| {
             let option = |a: &Account| format!("{}={} ({})", a.id, a.address, a.label);
             let options: Vec<_> = accounts.iter().map(option).collect();
             let props = [
@@ -297,7 +302,7 @@ fn files(c: &Composer) -> Part {
         page.scroll(&id, class, "px-4 py-2 flex-row flex-wrap items-center gap-2", |page| {
             for file in &c.files {
                 let id = c.name(&format!("file-{}", file.number));
-                let class = "max-w-full flex-row items-center gap-2 pl-2 pr-1 py-1 rounded-card bg-raised \
+                let class = "max-w-full flex-row items-center gap-2 ps-2 pe-1 py-1 rounded-card bg-raised \
                              border border-line-faint";
                 page.view(&id, class, |page| {
                     let kind = byo_kit::types::by_name(&file.name).unwrap_or("application/octet-stream");
@@ -308,7 +313,7 @@ fn files(c: &Composer) -> Part {
                     let class = "text-xs text-fg-muted shrink-0 whitespace-nowrap";
                     page.text(&format!("{id}-size"), &formats::bytes(file.size), class);
                     let props = [
-                        val("label", "Remove"),
+                        val("label", tr!("Remove")),
                         val("variant", "ghost"),
                         val("size", "sm"),
                     ];
@@ -316,7 +321,7 @@ fn files(c: &Composer) -> Part {
                 });
             }
             if c.is_attaching {
-                page.text(&c.name("busy"), "Attaching…", "text-xs text-fg-muted");
+                page.text(&c.name("busy"), tr!("Attaching…"), "text-xs text-fg-muted");
             }
         });
     })
@@ -358,7 +363,7 @@ fn found(c: &Composer) -> Part {
         };
         let at = rows(c).position(|name| name == found.field).unwrap_or(0);
         let props = [
-            val("class", "absolute left-20 right-4 flex-col skin-floating"),
+            val("class", "absolute start-20 end-4 flex-col skin-floating"),
             val("top", (ABOVE + (at + 1) * ROW).to_string()),
             val("height", (found.people.len() * row + around).to_string()),
             // The field still has the keyboard.
@@ -397,14 +402,14 @@ fn found(c: &Composer) -> Part {
 /// Where the address of a link is written
 fn link_card(c: &Composer, link: &str) -> Part {
     Part::new("view", c.name("link-card"), |id, page| {
-        let class = "absolute top-2 right-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
+        let class = "absolute top-2 end-4 w-[320px] flex-col gap-3 p-3 rounded-xl bg-raised \
                      border border-line shadow-lg";
         // The text still knows what is selected then.
         let card = [val("class", class), flag("focus-over")];
         page.put_with("view", id, &card, |page| {
             let props = [
                 val("value", link),
-                val("placeholder", "Link address"),
+                val("placeholder", tr!("Link address")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -413,8 +418,8 @@ fn link_card(c: &Composer, link: &str) -> Part {
             let row = c.name("link-row");
             page.view(&row, "w-full flex-row justify-end gap-buttons", |page| {
                 let all = [
-                    ("linkcancel", "Cancel", "default"),
-                    ("linkset", "Add", "primary"),
+                    ("linkcancel", tr!("Cancel"), "default"),
+                    ("linkset", tr!("Add"), "primary"),
                 ];
                 for (name, label, variant) in all {
                     let props = [

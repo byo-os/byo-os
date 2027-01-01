@@ -10,6 +10,7 @@ use byo_kit::component::{Heard, Installer, News, list};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use jiff::Zoned;
 
 use crate::copies;
@@ -285,22 +286,29 @@ impl Window {
         }
         let name = draw::title(&loaded.path);
         let day = byo_kit::dates::moment(version.time, &self.now);
-        let title = format!("Replace “{name}” with an earlier version?");
+        let title = tr!("Replace “{name}” with an earlier version?", name);
         let ask = match loaded.items.first() {
             Some(Item::Current) => {
-                let text = format!(
-                    "The version by {} from {day} will replace the current one, whose uncommitted changes will be lost. \
-                     You can’t undo this action.",
-                    draw::author(version)
+                let text = tr!(
+                    "The version by {author} from {day} will replace the current one, whose uncommitted changes will be \
+                     lost. You can’t undo this action.",
+                    author = draw::author(version),
+                    day
                 );
-                Alert::new(&title).text(&text).danger("replace", "Replace")
+                Alert::new(&title)
+                    .text(&text)
+                    .danger("replace", tr!("Replace"))
             }
             _ => {
-                let text = format!(
-                    "The version by {} from {day} will replace the current one, which stays in the version history.",
-                    draw::author(version)
+                let text = tr!(
+                    "The version by {author} from {day} will replace the current one, which stays in the version \
+                     history.",
+                    author = draw::author(version),
+                    day
                 );
-                Alert::new(&title).text(&text).button("replace", "Replace")
+                Alert::new(&title)
+                    .text(&text)
+                    .button("replace", tr!("Replace"))
             }
         };
         let mut page = Page::new(());
@@ -322,7 +330,7 @@ impl Window {
         };
         jobs.push(Box::new(move |run| {
             let done = restore(run, &loaded, &version);
-            Done::Restored(done.map(|()| "Restored".to_owned()))
+            Done::Restored(done.map(|()| tr!("Restored").to_owned()))
         }));
     }
 
@@ -334,7 +342,7 @@ impl Window {
         let day = copies::day(version.time, self.now.time_zone());
         jobs.push(Box::new(move |run| {
             let done = restore_copy(run, &loaded, &version, &day);
-            Done::Restored(done.map(|path| format!("Saved as “{}”", draw::title(&path))))
+            Done::Restored(done.map(|path| tr!("Saved as “{name}”", name = draw::title(&path))))
         }));
     }
 

@@ -4,6 +4,7 @@
 use serde_json::Value;
 
 use crate::model::clean;
+use byo_kit::tr_later;
 
 #[derive(Debug, PartialEq)]
 pub struct Task {
@@ -11,51 +12,49 @@ pub struct Task {
     pub label: &'static str,
     /// What the sheet with the answers is called
     pub title: &'static str,
-    /// Whoever uses the device would notice, so it is asked first: the question without the device, and what happens.
-    pub question: Option<(&'static str, &'static str)>,
+    /// Whoever uses the device would notice, so it is asked first, with what happens.
+    pub warning: Option<&'static str>,
 }
 
 pub static TASKS: [Task; 6] = [
     Task {
         name: "status",
-        label: "Show Status",
-        title: "Status",
-        question: None,
+        label: tr_later!("Show Status"),
+        title: tr_later!("Status"),
+        warning: None,
     },
     Task {
         name: "logs",
-        label: "Show Logs",
-        title: "Logs",
-        question: None,
+        label: tr_later!("Show Logs"),
+        title: tr_later!("Logs"),
+        warning: None,
     },
     Task {
         name: "updates",
-        label: "Install Updates",
-        title: "Install Updates",
-        question: Some((
-            "Install updates on",
-            "Apps may close, and the device may have to be restarted afterward.",
+        label: tr_later!("Install Updates"),
+        title: tr_later!("Install Updates"),
+        warning: Some(tr_later!(
+            "Apps may close, and the device may have to be restarted afterward."
         )),
     },
     Task {
         name: "install",
-        label: "Install Pages…",
-        title: "Install Pages",
-        question: None,
+        label: tr_later!("Install Pages…"),
+        title: tr_later!("Install Pages"),
+        warning: None,
     },
     Task {
         name: "lock",
-        label: "Lock Screen",
-        title: "Lock Screen",
-        question: None,
+        label: tr_later!("Lock Screen"),
+        title: tr_later!("Lock Screen"),
+        warning: None,
     },
     Task {
         name: "restart",
-        label: "Restart",
-        title: "Restart",
-        question: Some((
-            "Restart",
-            "Whoever uses the device can lose what isn’t saved.",
+        label: tr_later!("Restart"),
+        title: tr_later!("Restart"),
+        warning: Some(tr_later!(
+            "Whoever uses the device can lose what isn’t saved."
         )),
     },
 ];

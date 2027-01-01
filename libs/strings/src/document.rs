@@ -75,7 +75,7 @@ fn unquote(text: &str) -> Option<String> {
     Some(out)
 }
 
-fn escape(text: &str) -> String {
+pub(crate) fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for c in text.chars() {
         match c {
@@ -87,6 +87,15 @@ fn escape(text: &str) -> String {
         }
     }
     out
+}
+
+/// What the first entry says about the file
+pub(crate) fn fields(header: &Entry) -> Vec<(String, String)> {
+    let text = header.texts.first().map_or("", String::as_str);
+    let fields = text.lines().filter_map(|l| l.split_once(':'));
+    fields
+        .map(|(k, v)| (k.trim().to_owned(), v.trim().to_owned()))
+        .collect()
 }
 
 /// What the next line in quotes belongs to
@@ -103,10 +112,16 @@ enum Part {
 impl Document {
     /// Read a file. What makes no sense in it is left out.
     pub fn read(text: &str) -> Self {
+        Self::read_with(text, |_, _| ())
+    }
+
+    /// The same, and say of each entry, also the first one with the header, at which line it is over.
+    pub(crate) fn read_with(text: &str, mut found: impl FnMut(&Entry, usize)) -> Self {
         let mut document = Self::default();
         let mut entry = Entry::default();
         let (mut part, mut has_id) = (Part::None, false);
-        for line in text.trim_start_matches('\u{feff}').lines() {
+        let text = text.trim_start_matches('\u{feff}');
+        for (number, line) in text.lines().enumerate() {
             let mut line = line.trim();
             let mut is_obsolete = false;
             if let Some(rest) = line.strip_prefix("#~") {
@@ -140,6 +155,7 @@ impl Document {
                 _ => false,
             };
             if is_new && has_id {
+                found(&entry, number);
                 document.add(std::mem::take(&mut entry));
                 has_id = false;
                 part = Part::None;
@@ -213,6 +229,7 @@ impl Document {
             };
         }
         if has_id {
+            found(&entry, text.lines().count());
             document.add(entry);
         }
         document
@@ -223,11 +240,7 @@ impl Document {
             self.entries.push(entry);
             return;
         }
-        let text = entry.texts.first().map_or("", String::as_str);
-        let fields = text.lines().filter_map(|l| l.split_once(':'));
-        self.header = fields
-            .map(|(k, v)| (k.trim().to_owned(), v.trim().to_owned()))
-            .collect();
+        self.header = fields(&entry);
         self.notes = entry.notes;
     }
 
@@ -291,7 +304,7 @@ impl Document {
 }
 
 /// A keyword with its text, which has a line of its own for each line in it
-fn field(out: &mut String, start: &str, word: &str, text: &str) -> std::fmt::Result {
+pub(crate) fn field(out: &mut String, start: &str, word: &str, text: &str) -> std::fmt::Result {
     let lines: Vec<&str> = text.split_inclusive('\n').collect();
     if lines.len() < 2 && !(word == "msgstr" && text.ends_with('\n')) {
         return writeln!(out, "{start}{word} \"{}\"", escape(text));
@@ -304,7 +317,7 @@ fn field(out: &mut String, start: &str, word: &str, text: &str) -> std::fmt::Res
 }
 
 impl Entry {
-    fn write(&self, out: &mut String) -> std::fmt::Result {
+    pub(crate) fn write(&self, out: &mut String) -> std::fmt::Result {
         for note in &self.notes {
             writeln!(out, "{}", format!("# {note}").trim_end())?;
         }

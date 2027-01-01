@@ -34,6 +34,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::task::Task;
 use byo_kit::{context, device, folders, form, routes, share};
+use byo_kit::{formats, tr};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -53,8 +54,7 @@ const LOOK_EVERY: Duration = Duration::from_secs(60);
 const MEASURE_EVERY: Duration = Duration::from_secs(1);
 
 /// The files that can be books
-const SOUND: &str =
-    "Audiobooks:*.m4b *.m4a *.mp3 *.opus *.ogg *.oga *.flac *.aac *.wav;All files:*";
+const SOUND: &str = "*.m4b *.m4a *.mp3 *.opus *.ogg *.oga *.flac *.aac *.wav";
 
 /// A page
 #[derive(Debug, Clone, PartialEq)]
@@ -169,10 +169,17 @@ impl App {
             em.observe_many(&["opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let mut settings = Settings::new(settings::DOMAIN, APP, "Podcasts", &settings::CARDS);
+        formats::observe(&out);
+        let mut settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Podcasts"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         for who in [Who::Directory, Who::Librivox] {
-            settings.offer(who.setting(), [(who.host(), "Allowed")], &out);
+            settings.offer(who.setting(), [(who.host(), tr!("Allowed"))], &out);
         }
         Self {
             out,
@@ -293,7 +300,7 @@ impl App {
         self.page(|page| {
             Alert::new(title)
                 .text(text)
-                .button("ok", "OK")
+                .button("ok", tr!("OK"))
                 .parent("w")
                 .put("alert-trouble", page);
         });
@@ -301,7 +308,7 @@ impl App {
 
     fn tell_people(&self, title: &str, text: &str) {
         let note = [
-            val("app", "Podcasts"),
+            val("app", tr!("Podcasts")),
             val("app-id", APP),
             val("summary", title),
             val("body", text),
@@ -313,8 +320,8 @@ impl App {
     fn not_saved(&self, e: &io::Error) {
         tracing::error!("can't save: {e}");
         self.tell_people(
-            "Your changes couldn’t be saved",
-            "There may not be enough space on the disk.",
+            tr!("Your changes couldn’t be saved"),
+            tr!("There may not be enough space on the disk."),
         );
     }
 
@@ -510,9 +517,9 @@ impl App {
                 self.push(View::FreeBooks);
                 self.focus_field(seat);
             }
-            "import" => self.ask_file("import", "Import Podcasts", seat),
-            "export" => self.ask_file("export", "Export Podcasts", seat),
-            "open" => self.ask_file("book", "Open Audiobook", seat),
+            "import" => self.ask_file("import", tr!("Import Podcasts"), seat),
+            "export" => self.ask_file("export", tr!("Export Podcasts"), seat),
+            "open" => self.ask_file("book", tr!("Open Audiobook"), seat),
             "refresh" => {
                 self.refresh(true);
                 self.scan();
@@ -590,7 +597,14 @@ impl App {
                 val("mode", "open"),
                 val("filters", "Podcast lists:*.opml *.xml;All files:*"),
             ]),
-            _ => props.extend([val("mode", "open"), flag("multiple"), val("filters", SOUND)]),
+            _ => props.extend([
+                val("mode", "open"),
+                flag("multiple"),
+                val(
+                    "filters",
+                    format!("{}:{SOUND};{}:*", tr!("Audiobooks"), tr!("All files")),
+                ),
+            ]),
         }
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| page.put("file-dialog", &format!("ask-{name}"), &props));
@@ -769,11 +783,13 @@ impl App {
         let Some(show) = self.library.show(number) else {
             return;
         };
-        let title = format!("Unfollow “{}”?", shorten(&show.title, 60));
+        let title = tr!("Unfollow “{podcast}”?", podcast = shorten(&show.title, 60));
         self.page(|page| {
             Alert::new(&title)
-                .text("Its downloads and your place in its episodes are removed.")
-                .danger("unfollow", "Unfollow")
+                .text(tr!(
+                    "Its downloads and your place in its episodes are removed."
+                ))
+                .danger("unfollow", tr!("Unfollow"))
                 .cancel()
                 .parent("w")
                 .put("alert-unfollow", page);
@@ -1332,7 +1348,12 @@ fn main() {
         let input = inputs.recv_timeout(app.patience(Instant::now()));
         app.now_at = now();
         match input {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if formats::is_new(&commands) {
+                    app.draw();
+                }
+                commands.into_iter().for_each(|c| app.command(c));
+            }
             Ok(Input::News(news)) => app.hear(news),
             Ok(Input::Loaded(loaded)) => app.loaded(loaded),
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,

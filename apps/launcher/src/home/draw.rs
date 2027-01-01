@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::motion::{FIRM, SOFT};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
+use byo_kit::tr;
 
 use super::pages::{self, DOTS, ICON, IN_FOLDER, Layout, TITLE, Tile};
 use super::{Home, LANDS, NAME, ORDER, PULLS, Pages, VIEW, Way};
@@ -130,7 +131,7 @@ fn picture(launcher: &Launcher, id: &str, tile: &Tile, page: &mut Page) {
 fn badge(launcher: &Launcher, id: &str, tile: &Tile, page: &mut Page) {
     let mut apps = tile.apps().iter().filter_map(|a| launcher.app(a));
     let app = apps.find(|a| draw::badge_of(Some(a)).is_some());
-    let place = "absolute top-[-4px] right-[-4px]";
+    let place = "absolute top-[-4px] end-[-4px]";
     draw::badge(&format!("{id}-badge"), app, place, page);
 }
 
@@ -439,8 +440,8 @@ impl Launcher {
             page.put_with("view", id, &props, |page| {
                 let mut props = vec![
                     val("value", name.as_str()),
-                    val("placeholder", "Folder"),
-                    val("label", "Name"),
+                    val("placeholder", tr!("Folder")),
+                    val("label", tr!("Name")),
                     val("spelling", "off"),
                     val("variant", "plain"),
                     val("events", "input, change"),
@@ -573,14 +574,14 @@ impl Launcher {
                     let class = "w-full shrink-0 flex-row items-center gap-2 p-3";
                     page.view("search-top", class, |page| {
                         let props = [
-                            val("placeholder", "Search"),
+                            val("placeholder", tr!("Search")),
                             val("purpose", "search"),
                             val("spelling", "off"),
                             val("events", "input"),
                             val("class", "flex-1 min-w-0"),
                         ];
                         page.put("text-field", "query", &props);
-                        let props = [val("label", "Cancel"), val("variant", "ghost")];
+                        let props = [val("label", tr!("Cancel")), val("variant", "ghost")];
                         page.put("button", "search-cancel", &props);
                     });
                     page.scroll("results", "hidden", "", |_| ());
@@ -625,7 +626,7 @@ impl Launcher {
         if has_query && found.is_empty() {
             results.push(Part::new("view", "nothing", |id, page| {
                 page.view(id, "w-full p-6 flex-row justify-center", |page| {
-                    page.text("nothing-text", "No results", "text-sm text-fg-muted");
+                    page.text("nothing-text", tr!("No results"), "text-sm text-fg-muted");
                 });
             }));
         }

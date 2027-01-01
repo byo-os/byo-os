@@ -1,6 +1,7 @@
 //! Simple looks for pictures. Each only changes the numbers of a pixel by themselves, so it costs next to nothing.
 
 use crate::frame::Frame;
+use byo_kit::{tr_later, tr_now};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Effect {
@@ -15,18 +16,24 @@ pub enum Effect {
 
 /// All of them, with what they are called
 pub const ALL: [(Effect, &str, &str); 6] = [
-    (Effect::None, "none", "None"),
-    (Effect::Vivid, "vivid", "Vivid"),
-    (Effect::Warm, "warm", "Warm"),
-    (Effect::Cool, "cool", "Cool"),
-    (Effect::Mono, "mono", "Mono"),
-    (Effect::Sepia, "sepia", "Sepia"),
+    (Effect::None, "none", tr_later!("None")),
+    (Effect::Vivid, "vivid", tr_later!("Vivid")),
+    (Effect::Warm, "warm", tr_later!("Warm")),
+    (Effect::Cool, "cool", tr_later!("Cool")),
+    (Effect::Mono, "mono", tr_later!("Mono")),
+    (Effect::Sepia, "sepia", tr_later!("Sepia")),
 ];
 
 /// How much more there is of the brightness and of both colors, and what is added to these
 type Change = (f32, f32, [f32; 2]);
 
 impl Effect {
+    /// What it is called in the language of people
+    pub fn label(self) -> &'static str {
+        let found = ALL.iter().find(|e| e.0 == self);
+        found.map_or("", |e| tr_now!(e.2))
+    }
+
     pub fn from_name(name: &str) -> Self {
         let found = ALL.iter().find(|e| e.1 == name);
         found.map_or(Self::None, |e| e.0)

@@ -24,6 +24,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
+use byo_kit::{tr, tr_later, tr_now};
 use byo_network_firewall::KIND;
 use byo_orchestrator::firewall::Firewall;
 use byo_orchestrator::journal::{Entries, Entry};
@@ -35,7 +36,7 @@ use fields::{Fields, Form};
 use model::{Group, Names, Program};
 use network::Network;
 
-const NAME: &str = "Firewall";
+const NAME: &str = tr_later!("Firewall");
 const APP: &str = "org.byo.Rules";
 
 /// Who has the rules
@@ -88,6 +89,7 @@ enum Asked {
 /// The answer to a test
 struct Outcome {
     title: &'static str,
+    color: &'static str,
     text: String,
 }
 
@@ -162,9 +164,10 @@ fn is_same(a: &Entry, b: &Entry) -> bool {
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["process", "application", KIND, byo_kit::formats::OBSERVED])?;
+            em.observe_many(&["process", "application", KIND])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        byo_kit::formats::observe(&out);
         let mut trial = Trial::default();
         trial.fields.action = "observe".to_owned();
         Self {
@@ -313,11 +316,11 @@ impl App {
         }
         let mut rows = Vec::new();
         for (heading, places) in [
-            ("Network", network),
-            ("Desktop Protocol", vec![Place::Activity, Place::Test]),
-            ("Running", programs(true)),
-            ("Not Running", programs(false)),
-            ("Profiles", profiles),
+            (tr!("Network"), network),
+            (tr!("Desktop Protocol"), vec![Place::Activity, Place::Test]),
+            (tr!("Running"), programs(true)),
+            (tr!("Not Running"), programs(false)),
+            (tr!("Profiles"), profiles),
         ] {
             let mut places = places.into_iter().filter(|p| finds(p)).peekable();
             if places.peek().is_some() {
@@ -423,17 +426,19 @@ impl App {
         match (asked, error) {
             (Asked::Rules, None) => match Report::read(text("content")) {
                 Ok(report) => self.have(report),
-                Err(e) => self.fail("The rules couldn’t be read", &e),
+                Err(e) => self.fail(tr!("The rules couldn’t be read"), &e),
             },
             (Asked::Rules, Some(error)) => {
                 let why = match error {
                     "not-allowed" => {
-                        "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+                        tr!(
+                            "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+                        )
                     }
-                    "unhandled" => "The orchestrator isn’t responding.",
+                    "unhandled" => tr!("The orchestrator isn’t responding."),
                     other => other,
                 };
-                self.fail("The rules couldn’t be loaded", why);
+                self.fail(tr!("The rules couldn’t be loaded"), why);
             }
             (Asked::Change, None) => {
                 self.trouble = None;
@@ -563,7 +568,7 @@ impl App {
 
     /// The narrowest rule that allows what was refused, or the other way around, or why there is none
     fn rule_for(&self, entry: &Entry) -> Result<Own, String> {
-        let why = "A rule can’t describe this action exactly.";
+        let why = tr!("A rule can’t describe this action exactly.");
         let rule = entry.rule().ok_or(why)?;
         let own = match self.program_of(&entry.process) {
             Some(program) => program.own(),
@@ -580,7 +585,7 @@ impl App {
             ..own
         };
         let checked = self.firewall.check_own(&own);
-        checked.map_err(|_| "Only system.toml can allow this.".to_owned())?;
+        checked.map_err(|_| tr!("Only system.toml can allow this.").to_owned())?;
         Ok(own)
     }
 
@@ -822,10 +827,12 @@ impl App {
         if !self.draft.is_changed() {
             return self.close();
         }
-        let alert = Alert::new("Apply your changes before closing?")
-            .text("Your changes to the rules are lost if you don’t apply them.")
-            .button("apply", "Apply")
-            .danger("discard", "Don’t Apply")
+        let alert = Alert::new(tr!("Apply your changes before closing?"))
+            .text(tr!(
+                "Your changes to the rules are lost if you don’t apply them."
+            ))
+            .button("apply", tr!("Apply"))
+            .danger("discard", tr!("Don’t Apply"))
             .cancel()
             .parent("w");
         self.page(|page| alert.put("question", page));
@@ -1078,8 +1085,7 @@ impl App {
                 let rules = get(&props, "rules").unwrap_or_default();
                 self.restored = Some(people::read(rules).0);
             }
-            // Times are written in another way.
-            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
+
             _ => {}
         }
         self.is_open
@@ -1106,6 +1112,12 @@ impl App {
             }
             self.refresh();
         }
+        // The language is another one, or times are written in another way.
+        if self.is_open && byo_kit::formats::is_new(&commands) {
+            let title = [val("title", tr_now!(NAME))];
+            self.page(|page| page.patch("app-window", "w", &title));
+            self.draw();
+        }
         commands.into_iter().all(|c| self.command(c))
     }
 
@@ -1122,14 +1134,15 @@ fn outcome(props: &[Prop], error: Option<&str>) -> Outcome {
     let text = |name| get(props, name).unwrap_or_default();
     if let Some(error) = error {
         return Outcome {
-            title: "The test couldn’t be run",
-            text: format!("The orchestrator reported: {error}"),
+            title: tr!("The test couldn’t be run"),
+            color: "text-danger",
+            text: tr!("The orchestrator reported: {error}", error),
         };
     }
-    let title = match text("allowed") {
-        "true" => "Allowed",
-        "ask" => "Asks for permission",
-        _ => "Not allowed",
+    let (title, color) = match text("allowed") {
+        "true" => (tr!("Allowed"), "text-success"),
+        "ask" => (tr!("Asks for permission"), "text-warning"),
+        _ => (tr!("Not allowed"), "text-danger"),
     };
     let name = match text("by") {
         "permission" => text("permission"),
@@ -1137,6 +1150,7 @@ fn outcome(props: &[Prop], error: Option<&str>) -> Outcome {
     };
     Outcome {
         title,
+        color,
         text: words::reason(text("by"), text("rule"), name),
     }
 }

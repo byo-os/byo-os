@@ -9,6 +9,7 @@ use jiff::civil::Date;
 
 use crate::look::Recipe;
 use crate::scan::{Photo, as_word, from_word};
+use byo_kit::{tr, tr_later};
 
 pub type File = Arc<Path>;
 
@@ -46,15 +47,27 @@ pub enum Step {
 }
 
 impl Step {
-    /// What it is called in the menu, after “Undo”
-    pub fn label(&self) -> &'static str {
+    /// What taking it back is called in the menu
+    pub fn undo(&self) -> &'static str {
         match self {
-            Self::Favorite(..) => "Favorite",
-            Self::Fill(..) => "Album Change",
-            Self::Album(..) | Self::NoAlbum(_) => "Album",
-            Self::Rename(..) => "Rename",
-            Self::Edits(_) => "Edit",
-            Self::Trash(_) | Self::PutBack(_) => "Move to Trash",
+            Self::Favorite(..) => tr!("Undo Favorite"),
+            Self::Fill(..) => tr!("Undo Album Change"),
+            Self::Album(..) | Self::NoAlbum(_) => tr!("Undo Album"),
+            Self::Rename(..) => tr!("Undo Rename"),
+            Self::Edits(_) => tr!("Undo Edit"),
+            Self::Trash(_) | Self::PutBack(_) => tr!("Undo Move to Trash"),
+        }
+    }
+
+    /// What doing it again is called
+    pub fn redo(&self) -> &'static str {
+        match self {
+            Self::Favorite(..) => tr!("Redo Favorite"),
+            Self::Fill(..) => tr!("Redo Album Change"),
+            Self::Album(..) | Self::NoAlbum(_) => tr!("Redo Album"),
+            Self::Rename(..) => tr!("Redo Rename"),
+            Self::Edits(_) => tr!("Redo Edit"),
+            Self::Trash(_) | Self::PutBack(_) => tr!("Redo Move to Trash"),
         }
     }
 }
@@ -201,8 +214,8 @@ impl Library {
     /// The first name that is free: `Untitled Album`, `Untitled Album 2` and so on
     pub fn new_album(&self, files: Vec<File>) -> Album {
         let mut names = (1..).map(|n| match n {
-            1 => "Untitled Album".to_owned(),
-            n => format!("Untitled Album {n}"),
+            1 => tr!("Untitled Album").to_owned(),
+            n => tr!("Untitled Album {n}", n),
         });
         let is_free = |name: &String| self.albums.iter().all(|a| a.name != *name);
         let mut ids = (1..).map(|n| format!("album-{n}"));
@@ -436,10 +449,10 @@ pub enum Level {
 }
 
 pub const LEVELS: [(Level, &str, &str); 4] = [
-    (Level::Years, "years", "Years"),
-    (Level::Months, "months", "Months"),
-    (Level::Days, "days", "Days"),
-    (Level::All, "photos", "All Photos"),
+    (Level::Years, "years", tr_later!("Years")),
+    (Level::Months, "months", tr_later!("Months")),
+    (Level::Days, "days", tr_later!("Days")),
+    (Level::All, "photos", tr_later!("All Photos")),
 ];
 
 impl Level {

@@ -16,6 +16,7 @@ use crate::energy::Meter;
 use crate::history::STEP;
 use crate::machine::{self, Chip, Disk, Fact, Network};
 use crate::words::describe_size;
+use byo_kit::{localized, tr};
 
 /// How busy something is can only be known from two samples, so the second one comes soon.
 const SOON: Duration = Duration::from_millis(600);
@@ -136,6 +137,8 @@ struct Sampler {
     users: Users,
     me: Option<Uid>,
     chip: Arc<Chip>,
+    /// That of the words in there
+    language: String,
     meter: Meter,
 }
 
@@ -229,6 +232,7 @@ impl Sampler {
             users: Users::new_with_refreshed_list(),
             me: own.and_then(|p| p.user_id().cloned()),
             chip: Arc::new(chip()),
+            language: localized::code(),
             meter: Meter::default(),
         }
     }
@@ -253,7 +257,7 @@ impl Sampler {
             let usage = disk.usage();
             let kind = match disk.kind() {
                 DiskKind::SSD => "SSD",
-                DiskKind::HDD => "Hard disk",
+                DiskKind::HDD => tr!("Hard disk"),
                 DiskKind::Unknown(_) => "",
             };
             Disk {
@@ -297,6 +301,11 @@ impl Sampler {
     fn sample(&mut self, what: Watch, has_processes: bool) -> Sample {
         let cpu = CpuRefreshKind::nothing().with_cpu_usage().with_frequency();
         self.system.refresh_cpu_specifics(cpu);
+        let language = localized::code();
+        if language != self.language {
+            self.chip = Arc::new(chip());
+            self.language = language;
+        }
         self.system.refresh_memory();
         let mut processes = has_processes.then(|| self.list());
         let is_measured = match &mut processes {
@@ -306,8 +315,8 @@ impl Sampler {
         let (disks, networks) = (self.disks(), self.networks());
         let cores = self.system.cpus();
         let speeds = cores.iter().map(|c| c.frequency());
-        let mut facts = vec![("Available".to_owned(), self.system.available_memory())];
-        facts.push(("Free".to_owned(), self.system.free_memory()));
+        let mut facts = vec![(tr!("Available").to_owned(), self.system.available_memory())];
+        facts.push((tr!("Free").to_owned(), self.system.free_memory()));
         let facts = facts.into_iter();
         let facts = facts.map(|(label, size)| (label, describe_size(size as f64)));
         let more = std::fs::read_to_string("/proc/meminfo").unwrap_or_default();

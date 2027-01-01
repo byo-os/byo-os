@@ -12,6 +12,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::scrolls::{Scroll, Wheel};
+use byo_kit::tr;
 
 use super::draw::{self, Drawn};
 use super::grid::{Aim, Grid};
@@ -292,7 +293,7 @@ impl Launcher {
             return None;
         }
         let is_pinned = self.pinned().iter().flatten().any(|t| t.has(app));
-        let label = if is_pinned { "Unpin" } else { "Pin" };
+        let label = if is_pinned { tr!("Unpin") } else { tr!("Pin") };
         Some((Some(Does::Pin(!is_pinned)), label.to_owned(), false))
     }
 
@@ -680,7 +681,7 @@ impl Launcher {
             val(n, get(props, &name).unwrap_or("0"))
         });
         let files = Does::Set(super::ON_DESKTOP, "false");
-        let all = [(Some(files), "Show Files on Desktop".to_owned(), false)];
+        let all = [(Some(files), tr!("Show Files on Desktop").to_owned(), false)];
         self.show_menu("", &all, &place, get(props, "seat"));
     }
 
@@ -703,10 +704,10 @@ impl Launcher {
         }
         let item = |does, label: &str| (Some(Does::Folder(does)), label.to_owned(), false);
         let all = [
-            item(FolderDoes::Open, "Open"),
-            item(FolderDoes::Rename, "Rename"),
+            item(FolderDoes::Open, tr!("Open")),
+            item(FolderDoes::Rename, tr!("Rename")),
             (None, String::new(), false),
-            item(FolderDoes::Ungroup, "Ungroup"),
+            item(FolderDoes::Ungroup, tr!("Ungroup")),
         ];
         self.show_menu(&key, &all, &place, seat);
     }

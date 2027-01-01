@@ -3,6 +3,7 @@
 //! The start of such a file says how long it is. That is written anew each second, and if the
 //! last time is missing after a crash, the length of the file says it as well.
 
+use byo_kit::tr;
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
 use std::os::unix::fs::FileExt as _;
@@ -83,9 +84,9 @@ impl Writer {
             self.format.write(*sample, &mut data);
         }
         if self.length + data.len() as u64 > MOST {
-            return Err(io::Error::other(
-                "the maximum length of a WAV file was reached",
-            ));
+            return Err(io::Error::other(tr!(
+                "the maximum length of a WAV file was reached"
+            )));
         }
         self.file.write_all(&data)?;
         self.length += data.len() as u64;
@@ -139,7 +140,7 @@ pub fn info(path: &Path) -> io::Result<Info> {
     let mut start = [0; 12];
     file.read_exact(&mut start)?;
     if &start[..4] != b"RIFF" || &start[8..] != b"WAVE" {
-        return Err(wrong("not a WAV file"));
+        return Err(wrong(tr!("not a WAV file")));
     }
     let mut format = None;
     let mut at = 12;
@@ -187,7 +188,7 @@ pub fn info(path: &Path) -> io::Result<Info> {
 pub fn repair(path: &Path) -> io::Result<Info> {
     let known = info(path)?;
     if known.start != HEADER {
-        return Err(wrong("not recorded with this app"));
+        return Err(wrong(tr!("not recorded with this app")));
     }
     let file = File::options().write(true).open(path)?;
     let size = file.metadata()?.len();
@@ -251,7 +252,7 @@ pub fn cut(from: &Path, to: &Path, start: f64, end: f64) -> io::Result<()> {
     let info = info(from)?;
     let (start, end) = (info.at(start), info.at(end));
     if end <= start {
-        return Err(wrong("nothing would be left"));
+        return Err(wrong(tr!("nothing would be left")));
     }
     let length = (end - start) * info.format.frame();
     let mut out = BufWriter::new(File::create(to)?);

@@ -3,6 +3,7 @@
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::split;
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use crate::account;
 use crate::pages::{Found, Info, all_inside};
@@ -14,7 +15,7 @@ pub fn draw_field(page: &mut Page) {
     let field = Part::new("view", "find-box", |id, page| {
         page.put_with("view", id, &props, |page| {
             let props = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -27,6 +28,11 @@ pub fn draw_field(page: &mut Page) {
     page.view("side-top", split::ABOVE_LIST, |page| {
         split::search_row(field).draw(page);
     });
+}
+
+/// What [`draw_field`] says, in another language
+pub fn speak(page: &mut Page) {
+    page.patch("text-field", "find", &[val("placeholder", tr!("Search"))]);
 }
 
 /// The ID of the list, for all pages as well as for what was found
@@ -80,7 +86,7 @@ pub fn pages(all: &[&Info], account: impl Fn(usize, &str) -> Part) -> Vec<Part> 
     let rows = rows(all).into_iter().enumerate();
     let parts = rows.map(|(i, row)| match row {
         Err(group) => Part::new("source-item", format!("group-{group}"), |id, page| {
-            heading(id, i, group, page);
+            heading(id, i, tr_now!(group), page);
         }),
         Ok(info) if info.name == account::NAME => account(i, &format!("go-{}", info.name)),
         Ok(info) => Part::new("source-item", format!("go-{}", info.name), |id, page| {
@@ -98,7 +104,7 @@ pub fn pages(all: &[&Info], account: impl Fn(usize, &str) -> Part) -> Vec<Part> 
 pub fn found(all: &[Found]) -> Vec<Part> {
     if all.is_empty() {
         return vec![Part::new("source-item", "found-none", |id, page| {
-            heading(id, 0, "No results", page);
+            heading(id, 0, tr!("No results"), page);
         })];
     }
     let parts = all.iter().enumerate().map(|(i, found)| {
@@ -123,10 +129,10 @@ pub fn found(all: &[Found]) -> Vec<Part> {
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const VIEW: [Item; 4] = [
-    ("find", "Search", "Ctrl+F"),
+    ("find", tr_later!("Search"), "Ctrl+F"),
     ("-", "", ""),
-    ("previous", "Previous Page", "Up"),
-    ("next", "Next Page", "Down"),
+    ("previous", tr_later!("Previous Page"), "Up"),
+    ("next", tr_later!("Next Page"), "Down"),
 ];
 
 pub fn draw_menus(page: &mut Page) {
@@ -138,23 +144,33 @@ pub fn draw_menus(page: &mut Page) {
         page.put(
             "menu-item",
             &id,
-            &[val("label", label), val("shortcut", keys)],
+            &[val("label", tr_now!(label)), val("shortcut", keys)],
         );
     };
     page.put_with("menu", "main-menu", &[val("window", "settings")], |page| {
-        page.put_with("menu-item", "title-file", &[val("label", "File")], |page| {
-            item(page, ("close", "Close", "Ctrl+W"));
-        });
+        page.put_with(
+            "menu-item",
+            "title-file",
+            &[val("label", trc!("menu", "File"))],
+            |page| {
+                item(page, ("close", tr_later!("Close"), "Ctrl+W"));
+            },
+        );
         // What is in it is in `changes.rs`.
         page.put(
             "menu-item",
             "title-edit",
-            &byo_kit::bar::title(byo_kit::here!(), "Edit"),
+            &byo_kit::bar::title(byo_kit::here!(), trc_later!("menu", "Edit")),
         );
-        page.put_with("menu-item", "title-view", &[val("label", "View")], |page| {
-            VIEW.into_iter().for_each(|i| item(page, i));
-        });
-        page.put("menu-item", "title-go", &[val("label", "Go")]);
+        page.put_with(
+            "menu-item",
+            "title-view",
+            &[val("label", trc!("menu", "View"))],
+            |page| {
+                VIEW.into_iter().for_each(|i| item(page, i));
+            },
+        );
+        page.put("menu-item", "title-go", &[val("label", trc!("menu", "Go"))]);
     });
 }
 
@@ -181,8 +197,8 @@ pub fn menu(all: &[&Info], has: impl Fn(&Info) -> bool, shown: &str, ways: Ways)
     };
     let line = [val("type", "separator")];
     let mut parts = vec![
-        way("back", "Back", "Ctrl+[", ways.back),
-        way("forward", "Forward", "Ctrl+]", ways.forward),
+        way("back", tr!("Back"), "Ctrl+[", ways.back),
+        way("forward", tr!("Forward"), "Ctrl+]", ways.forward),
         Part::new("menu-item", "go-line", |id, page| {
             page.put("menu-item", id, &line);
         }),

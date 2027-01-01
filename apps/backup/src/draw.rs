@@ -5,11 +5,12 @@ use byo_kit::component::Way;
 use byo_kit::dates;
 use byo_kit::dialog::Actions;
 use byo_kit::empty::Empty;
-use byo_kit::formats::{self, bytes, count};
+use byo_kit::formats::{self, bytes};
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, Sheet, flag_if};
 use byo_kit::{form, split};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 use jiff::{Timestamp, Zoned};
 
 use super::model::{Before, Device, Offer, Place, Recovery};
@@ -21,45 +22,45 @@ pub const NARROW: f64 = 672.0;
 const LINE: (&str, &str, &str) = ("-", "", "");
 pub static MENUS: [(&str, Items); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Location…", "Ctrl+N"),
-            ("offer", "Offer Storage…", ""),
+            ("add", tr_later!("Add Location…"), "Ctrl+N"),
+            ("offer", tr_later!("Offer Storage…"), ""),
             LINE,
-            ("kit", "Save Backup Key…", ""),
-            ("password", "Choose Password…", ""),
+            ("kit", tr_later!("Save Backup Key…"), ""),
+            ("password", tr_later!("Choose Password…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
-            ("close", "Close", "Ctrl+W"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Backup",
+        trc_later!("menu", "Backup"),
         &[
-            ("start", "Back Up Now", "Ctrl+B"),
-            ("stop", "Stop", "Ctrl+."),
-            ("pause", "Pause for a Day", ""),
+            ("start", tr_later!("Back Up Now"), "Ctrl+B"),
+            ("stop", tr_later!("Stop"), "Ctrl+."),
+            ("pause", tr_later!("Pause for a Day"), ""),
             LINE,
-            ("remove", "Remove Location…", "Ctrl+Backspace"),
+            ("remove", tr_later!("Remove Location…"), "Ctrl+Backspace"),
         ],
     ),
     (
-        "History",
+        trc_later!("menu", "History"),
         &[
-            ("show", "Show Files", "Ctrl+Shift+F"),
-            ("earlier", "Earlier", "Ctrl+["),
-            ("later", "Later", "Ctrl+]"),
+            ("show", tr_later!("Show Files"), "Ctrl+Shift+F"),
+            ("earlier", tr_later!("Earlier"), "Ctrl+["),
+            ("later", tr_later!("Later"), "Ctrl+]"),
             LINE,
-            ("restore", "Restore", "Ctrl+R"),
-            ("restore-to", "Restore To…", "Ctrl+Shift+R"),
-            ("restore-all", "Restore All Files…", ""),
+            ("restore", tr_later!("Restore"), "Ctrl+R"),
+            ("restore-to", tr_later!("Restore To…"), "Ctrl+Shift+R"),
+            ("restore-all", tr_later!("Restore All Files…"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -107,7 +108,7 @@ fn time_alone(seconds: i64) -> String {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Backups"),
+        val("title", tr!("Backups")),
         val("app-id", APP),
         val("width", "860"),
         val("height", "640"),
@@ -131,7 +132,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", |page| {
-                        let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+                        let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
                         page.view("side", class, |page| {
                             let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "places", &list);
@@ -163,15 +164,15 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
     let is_choosing = app.is_none_or(|a| a.is_choosing);
     let title = app.map(|a| match a.shown() {
         Shown::Place(id) => a.with_id(&id).map_or(String::new(), |p| p.name.clone()),
-        Shown::Add => "Add Location".to_owned(),
-        Shown::Files => "Backed-Up Files".to_owned(),
-        Shown::Offers => "Backups From Others".to_owned(),
+        Shown::Add => tr!("Add Location").to_owned(),
+        Shown::Files => tr!("Backed-Up Files").to_owned(),
+        Shown::Offers => tr!("Backups From Others").to_owned(),
     });
     [
         val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
-        val("title", title.unwrap_or_else(|| "Backups".to_owned())),
-        val("sidebar-title", "Backups"),
+        val("title", title.unwrap_or_else(|| tr!("Backups").to_owned())),
+        val("sidebar-title", tr!("Backups")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -219,7 +220,7 @@ impl Drawn {
         let titles = menus::draw(byo_kit::here!(), &all, |item| {
             item.disable(!can(app, item.name));
             if item.name == "pause" && app.model.main.paused_until.is_some() {
-                item.label = "Resume";
+                item.label = tr!("Resume");
             }
         });
         self.titles.update_in("menu", "bar", titles, page);
@@ -248,20 +249,20 @@ fn toolbar(app: &App) -> Vec<Part> {
     });
     let rest = match &app.look {
         Some(_) => vec![
-            button("done", BACK, "Back"),
+            button("done", BACK, tr!("Back")),
             space,
-            button("restore", RESTORE, "Restore"),
-            button("restore-to", FOLDER, "Restore To…"),
+            button("restore", RESTORE, tr!("Restore")),
+            button("restore-to", FOLDER, tr!("Restore To…")),
         ],
         None => vec![
-            button("add", ADD, "Add Location"),
+            button("add", ADD, tr!("Add Location")),
             space,
             match app.place().is_some_and(Place::is_running) {
-                true => button("stop", STOP, "Stop"),
-                false => button("start", START, "Back Up Now"),
+                true => button("stop", STOP, tr!("Stop")),
+                false => button("start", START, tr!("Back Up Now")),
             },
-            button("show", HISTORY, "Show Files"),
-            button("remove", REMOVE, "Remove Location"),
+            button("show", HISTORY, tr!("Show Files")),
+            button("remove", REMOVE, tr!("Remove Location")),
         ],
     };
     toggle.into_iter().chain(rest).collect()
@@ -288,17 +289,25 @@ fn icon_of(app: &App, place: &Place) -> &'static str {
     }
 }
 
+fn number(number: usize) -> String {
+    formats::number(number as f64, 0)
+}
+
 /// What to say about a place in a line of its own
 fn state_of(place: &Place) -> String {
     match (&*place.state, place.last) {
         ("running", _) => match place.progress {
-            Some(progress) => format!("Backing up… {progress}%"),
-            None => "Backing up…".to_owned(),
+            Some(progress) => {
+                let progress = formats::percent(f64::from(progress) / 100.0);
+                // Translators: {progress} is such as 50%
+                tr!("Backing up… {progress}", progress)
+            }
+            None => tr!("Backing up…").to_owned(),
         },
-        ("failed", _) => "Backup failed".to_owned(),
+        ("failed", _) => tr!("Backup failed").to_owned(),
         (_, Some(last)) => time_alone(last),
-        ("read-only", None) => "Not connected".to_owned(),
-        (_, None) => "No backup yet".to_owned(),
+        ("read-only", None) => tr!("Not connected").to_owned(),
+        (_, None) => tr!("No backup yet").to_owned(),
     }
 }
 
@@ -312,9 +321,9 @@ fn sides(app: &App) -> Vec<Part> {
                     props.push(val("detail", state_of(&place)));
                     (place.name.clone(), icon_of(app, &place))
                 }
-                Shown::Add => ("Add Location".to_owned(), ADD),
-                Shown::Files => ("Backed-Up Files".to_owned(), FILES),
-                Shown::Offers => ("Backups From Others".to_owned(), PEOPLE),
+                Shown::Add => (tr!("Add Location").to_owned(), ADD),
+                Shown::Files => (tr!("Backed-Up Files").to_owned(), FILES),
+                Shown::Offers => (tr!("Backups From Others").to_owned(), PEOPLE),
             };
             props.extend([val("label", label), val("icon", icon)]);
             page.put("source-item", id, &props);
@@ -328,7 +337,7 @@ fn sides(app: &App) -> Vec<Part> {
 fn content(app: &App) -> Vec<Part> {
     let main = &app.model.main;
     if !main.is_there {
-        let nothing = Empty::new("The backup service isn’t running").icon(HISTORY);
+        let nothing = Empty::new(tr!("The backup service isn’t running")).icon(HISTORY);
         return vec![nothing.part("nothing")];
     }
     let shown = app.shown();
@@ -369,13 +378,13 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                 page,
                 |page| {
                     if place.is_running() {
-                        button("page-stop", "Stop", "", "sm", page);
+                        button("page-stop", tr!("Stop"), "", "sm", page);
                     } else if place.is_read_only() {
-                        button("do-restore-all", "Restore All Files…", "", "sm", page);
+                        button("do-restore-all", tr!("Restore All Files…"), "", "sm", page);
                     } else if place.is_metered {
-                        button("do-start-metered", "Back Up Anyway", "", "sm", page);
+                        button("do-start-metered", tr!("Back Up Anyway"), "", "sm", page);
                     } else {
-                        button("page-start", "Back Up Now", "primary", "sm", page);
+                        button("page-start", tr!("Back Up Now"), "primary", "sm", page);
                     }
                 },
             );
@@ -384,17 +393,23 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
                     let props = [
                         val("value", progress.to_string()),
                         val("max", "100"),
-                        val("aria-label", "Backup"),
+                        val("aria-label", tr!("Backup")),
                         val("class", "w-full"),
                     ];
                     page.put("progress-bar", "head-bar", &props);
                 });
             }
             if place.count > 0 {
-                let note = "See your files as they were, and restore them.";
-                form::row("head-history", "Earlier versions", note, page, |page| {
-                    button("page-show", "Show Files", "", "sm", page);
-                });
+                let note = tr!("See your files as they were, and restore them.");
+                form::row(
+                    "head-history",
+                    tr!("Earlier versions"),
+                    note,
+                    page,
+                    |page| {
+                        button("page-show", tr!("Show Files"), "", "sm", page);
+                    },
+                );
             }
         });
     }));
@@ -413,73 +428,73 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
         form::card(id, "", page, |page| {
             // Otherwise, it is above.
             if place.is_running() || !place.message.is_empty() {
-                let last = place.last.map_or("None yet".to_owned(), time_alone);
-                fact("fact-last", "Last backup", &last, page);
+                let last = place.last.map_or(tr!("None yet").to_owned(), time_alone);
+                fact("fact-last", tr!("Last backup"), &last, page);
             }
             if let (Some(next), false) = (place.next, place.is_running()) {
                 let next = match main.paused_until {
-                    Some(until) => format!("Paused until {}", time(until)),
-                    None if !main.is_automatic => "Only when you start it".to_owned(),
+                    Some(until) => tr!("Paused until {time}", time = time(until)),
+                    None if !main.is_automatic => tr!("Only when you start it").to_owned(),
                     None if next <= Timestamp::now().as_second() => {
-                        "As soon as possible".to_owned()
+                        tr!("As soon as possible").to_owned()
                     }
                     None => time_alone(next),
                 };
-                form::row("fact-next", "Next backup", "", page, |page| {
+                form::row("fact-next", tr!("Next backup"), "", page, |page| {
                     page.text("fact-next-value", &next, SMALL);
                     if main.paused_until.is_some() {
-                        button("do-pause", "Resume", "", "sm", page);
+                        button("do-pause", tr!("Resume"), "", "sm", page);
                     }
                 });
             }
             // The first one is made in two parts, which nobody needs to know.
             let has_history = |first: &i64| place.last.is_some_and(|last| last - first >= 3600);
             if let Some(first) = place.first.filter(has_history) {
-                fact("fact-first", "Oldest backup", &time_alone(first), page);
-                fact("fact-count", "Backups", &place.count.to_string(), page);
+                fact("fact-first", tr!("Oldest backup"), &time_alone(first), page);
+                fact("fact-count", tr!("Backups"), &number(place.count), page);
             }
             if place.size > 0 {
-                fact("fact-size", "Your files", &bytes(place.size), page);
+                fact("fact-size", tr!("Your files"), &bytes(place.size), page);
             }
             if let Some((free, total)) = place.space {
-                let text = format!("{} of {}", bytes(free), bytes(total));
-                fact("fact-space", "Available", &text, page);
+                let text = tr!("{free} of {total}", free = bytes(free), total = bytes(total));
+                fact("fact-space", tr!("Available"), &text, page);
             }
             if !place.is_read_only() {
                 let who = match main.is_sealed {
-                    true => "Your devices can open the backups. The key opens them, too.",
+                    true => tr!("Your devices can open the backups. The key opens them, too."),
                     false => {
-                        "Only this computer can open the backups. If you lose it, you need the key."
+                        tr!("Only this computer can open the backups. If you lose it, you need the key.")
                     }
                 };
-                form::row("fact-password", "Backup key", who, page, |page| {
-                    button("do-kit", "Save Backup Key…", "", "sm", page);
+                form::row("fact-password", tr!("Backup key"), who, page, |page| {
+                    button("do-kit", tr!("Save Backup Key…"), "", "sm", page);
                 });
                 if let Some(device) = app.model.device(&place.device).filter(|d| d.is_own) {
                     recovery(app, &device.id, &device.recovery, page);
                 }
             }
             if place.unread > 0 {
-                let note = "Other users or programs don’t allow access to them.";
+                let note = tr!("Other users or programs don’t allow access to them.");
                 form::row(
                     "fact-unread",
-                    "Files that weren’t backed up",
+                    tr!("Files that weren’t backed up"),
                     note,
                     page,
                     |page| {
-                        page.text("fact-unread-value", &place.unread.to_string(), SMALL);
+                        page.text("fact-unread-value", &number(place.unread), SMALL);
                     },
                 );
             }
             if place.lost > 0 {
-                let note = "They were deleted there, not by this computer.";
+                let note = tr!("They were deleted there, not by this computer.");
                 form::row(
                     "fact-lost",
-                    "Backups that disappeared",
+                    tr!("Backups that disappeared"),
                     note,
                     page,
                     |page| {
-                        page.text("fact-lost-value", &place.lost.to_string(), SMALL);
+                        page.text("fact-lost-value", &number(place.lost), SMALL);
                     },
                 );
             }
@@ -490,20 +505,22 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
 
 /// After how many days a new device can read backups, as `?backup-recovery` wants them
 const WAITS: [(&str, &str); 6] = [
-    ("never", "Someone Has to Confirm"),
-    ("0", "Allow Immediately"),
-    ("1", "Allow After 1 Day"),
-    ("3", "Allow After 3 Days"),
-    ("7", "Allow After 7 Days"),
-    ("14", "Allow After 14 Days"),
+    ("never", tr_later!("Someone Has to Confirm")),
+    ("0", tr_later!("Allow Immediately")),
+    ("1", tr_later!("Allow After 1 Day")),
+    ("3", tr_later!("Allow After 3 Days")),
+    ("7", tr_later!("Allow After 7 Days")),
+    ("14", tr_later!("Allow After 14 Days")),
 ];
 
-const RECOVERY: &str = "After account recovery";
+const RECOVERY: &str = tr_later!("After account recovery");
 
 fn choose_recovery(id: &str, value: &str, page: &mut Page) {
-    let note = "If you lose all your devices, the new one on which you recover your account can restore these backups.";
-    form::wide_row(id, RECOVERY, note, page, |page| {
-        let options = WAITS.map(|(days, label)| format!("{days}={label}"));
+    let note = tr!(
+        "If you lose all your devices, the new one on which you recover your account can restore these backups."
+    );
+    form::wide_row(id, tr_now!(RECOVERY), note, page, |page| {
+        let options = WAITS.map(|(days, label)| format!("{days}={}", tr_now!(label)));
         form::select_as_wide(id, &options.join("\n"), value, "w-60", page);
     });
 }
@@ -511,11 +528,20 @@ fn choose_recovery(id: &str, value: &str, page: &mut Page) {
 /// `whose` is the device with the backups, or `here`.
 fn recovery(app: &App, whose: &str, recovery: &Recovery, page: &mut Page) {
     if !recovery.reader.is_empty() {
-        let label = format!("“{}” wants to read these backups", recovery.reader);
-        let note = "Your account was recovered on it.";
+        let label = tr!(
+            "“{device}” wants to read these backups",
+            device = recovery.reader
+        );
+        let note = tr!("Your account was recovered on it.");
         let row = format!("reading-{whose}");
         form::row_with_icon(&row, WARNING, &label, note, page, |page| {
-            button(&format!("refuse-{whose}"), "Don’t Allow", "", "sm", page);
+            button(
+                &format!("refuse-{whose}"),
+                tr!("Don’t Allow"),
+                "",
+                "sm",
+                page,
+            );
         });
     }
     if recovery.after.is_empty() {
@@ -526,7 +552,8 @@ fn recovery(app: &App, whose: &str, recovery: &Recovery, page: &mut Page) {
     match recovery.is_fixed {
         true => {
             let known = WAITS.iter().find(|(days, _)| *days == recovery.after);
-            fact(&id, RECOVERY, known.map_or("", |(_, label)| label), page);
+            let known = known.map_or("", |(_, label)| tr_now!(label));
+            fact(&id, tr_now!(RECOVERY), known, page);
         }
         false => choose_recovery(&id, &recovery.after, page),
     }
@@ -538,8 +565,8 @@ fn adding(app: &App) -> Vec<Part> {
     if !app.model.has_backups() {
         all.push(Part::new("view", "intro", |id, page| {
             page.view(id, "w-full flex-col items-center gap-1 py-4", |page| {
-                page.text("intro-title", "Back up this computer", "text-xl font-semibold text-fg");
-                let note = "Choose where to keep encrypted copies of your files. After that, it’s automatic.";
+                page.text("intro-title", tr!("Back up this computer"), "text-xl font-semibold text-fg");
+                let note = tr!("Choose where to keep encrypted copies of your files. After that, it’s automatic.");
                 page.text("intro-note", note, "text-sm text-fg-muted text-center");
             });
         }));
@@ -554,7 +581,7 @@ fn adding(app: &App) -> Vec<Part> {
                     page.put(
                         "progress-bar",
                         "busy-bar",
-                        &[val("label", "Setting up…"), val("class", "w-60")],
+                        &[val("label", tr!("Setting up…")), val("class", "w-60")],
                     );
                 },
             );
@@ -571,9 +598,13 @@ fn adding(app: &App) -> Vec<Part> {
         page.put("button", id, &props);
     };
     all.push(Part::new("form-group", "disks", |id, page| {
-        form::card(id, "Disks", page, |page| {
+        form::card(id, tr!("Disks"), page, |page| {
             for (i, disk) in app.disks.iter().enumerate() {
-                let note = format!("{} of {} available", bytes(disk.free), bytes(disk.size));
+                let note = tr!(
+                    "{free} of {total} available",
+                    free = bytes(disk.free),
+                    total = bytes(disk.size)
+                );
                 form::row_with_icon(
                     &format!("disk-{i}"),
                     DISK,
@@ -581,14 +612,21 @@ fn adding(app: &App) -> Vec<Part> {
                     &note,
                     page,
                     |page| {
-                        choose(&format!("use-disk-{i}"), "Use", true, page);
+                        choose(&format!("use-disk-{i}"), tr!("Use"), true, page);
                     },
                 );
             }
-            let note = "A disk that isn’t in this computer is safer.";
-            form::row_with_icon("other-folder", FOLDER, "Other folder", note, page, |page| {
-                choose("do-choose-folder", "Choose…", true, page);
-            });
+            let note = tr!("A disk that isn’t in this computer is safer.");
+            form::row_with_icon(
+                "other-folder",
+                FOLDER,
+                tr!("Other folder"),
+                note,
+                page,
+                |page| {
+                    choose("do-choose-folder", tr!("Choose…"), true, page);
+                },
+            );
         });
     }));
     // Others have to offer something first.
@@ -604,30 +642,32 @@ fn adding(app: &App) -> Vec<Part> {
     let devices: Vec<&Device> = app.model.devices.iter().filter(is_shown).collect();
     if !devices.is_empty() {
         all.push(Part::new("form-group", "devices", |id, page| {
-            form::card(id, "Devices", page, |page| {
+            form::card(id, tr!("Devices"), page, |page| {
                 if is_old {
                     newer_restic(app, page);
                 }
                 for device in devices {
                     let space = match app.source(&device.id) {
-                        _ if !device.is_online => "Offline".to_owned(),
+                        _ if !device.is_online => tr!("Offline").to_owned(),
                         Some(Source::Found(space)) if space.free < crate::GB => {
-                            "Not enough free space".to_owned()
+                            tr!("Not enough free space").to_owned()
                         }
-                        Some(Source::Found(space)) => format!("{} available", bytes(space.free)),
+                        Some(Source::Found(space)) => {
+                            tr!("{size} available", size = bytes(space.free))
+                        }
                         Some(Source::Failed(why)) => why.clone(),
-                        Some(Source::Asked) => "Checking…".to_owned(),
+                        Some(Source::Asked) => tr!("Checking…").to_owned(),
                         None => String::new(),
                     };
                     let about = match app.model.person(&device.person) {
                         "" => space,
-                        person => format!("{person}, {space}"),
+                        person => tr!("{person}, {state}", person, state = space),
                     };
                     let icon = device_icon(app, &device.id);
                     let row = format!("device-{}", device.id);
                     form::row_with_icon(&row, icon, &device.name, &about, page, |page| {
                         let id = format!("use-device-{}", device.id);
-                        choose(&id, "Use", app.has_space(device), page);
+                        choose(&id, tr!("Use"), app.has_space(device), page);
                     });
                 }
             });
@@ -643,9 +683,9 @@ fn newer_restic(app: &App, page: &mut Page) {
     let can_get = matches!(app.installer.way, Way::Download(_));
     let note = match can_get {
         true => shown.status(),
-        false => "Install version 0.17 or later.".to_owned(),
+        false => tr!("Install version 0.17 or later.").to_owned(),
     };
-    let label = "Backing up to devices needs a newer version of restic";
+    let label = tr!("Backing up to devices needs a newer version of restic");
     form::row_with_icon("newer-restic", WARNING, label, &note, page, |page| {
         if can_get {
             shown.draw_button("", page);
@@ -656,10 +696,17 @@ fn newer_restic(app: &App, page: &mut Page) {
 /// Backups of other computers
 fn sources(app: &App, choose: &dyn Fn(&str, &str, bool, &mut Page)) -> Part {
     Part::new("form-group", "sources", |id, page| {
-        form::card(id, "Restore from another computer", page, |page| {
-            form::row_with_icon("source-disk", DISK, "Disk or folder", "", page, |page| {
-                choose("do-choose-source", "Choose…", true, page);
-            });
+        form::card(id, tr!("Restore from another computer"), page, |page| {
+            form::row_with_icon(
+                "source-disk",
+                DISK,
+                tr!("Disk or folder"),
+                "",
+                page,
+                |page| {
+                    choose("do-choose-source", tr!("Choose…"), true, page);
+                },
+            );
             for before in &app.model.before {
                 from_before(before, choose, page);
             }
@@ -674,15 +721,20 @@ fn sources(app: &App, choose: &dyn Fn(&str, &str, bool, &mut Page)) -> Part {
                         continue;
                     }
                     let name = match &*stored.name {
-                        "" => "Unknown computer",
+                        "" => tr!("Unknown computer"),
                         name => name,
                     };
                     let size = bytes(stored.bytes);
-                    let note = format!("On “{on}”, {size}, {}", time(stored.seen));
+                    let note = tr!(
+                        "On “{device}”, {size}, {time}",
+                        device = on,
+                        size,
+                        time = time(stored.seen)
+                    );
                     let row = format!("stored-{j}-{device}");
                     form::row_with_icon(&row, HISTORY, name, &note, page, |page| {
                         let id = format!("open-stored-{j}-{device}");
-                        choose(&id, "Open", !app.model.main.is_old, page);
+                        choose(&id, tr!("Open"), !app.model.main.is_old, page);
                     });
                 }
             }
@@ -694,21 +746,24 @@ fn sources(app: &App, choose: &dyn Fn(&str, &str, bool, &mut Page)) -> Part {
 fn from_before(before: &Before, choose: &dyn Fn(&str, &str, bool, &mut Page), page: &mut Page) {
     let note = match &*before.reading {
         "ready" => return,
-        _ if !before.is_online => "Offline".to_owned(),
-        "possible" if before.days == 0 => "You can ask to restore the backups there.".to_owned(),
-        "possible" => format!(
-            "You can ask to restore the backups there. That takes {}.",
-            count(before.days, "day")
+        _ if !before.is_online => tr!("Offline").to_owned(),
+        "possible" if before.days == 0 => {
+            tr!("You can ask to restore the backups there.").to_owned()
+        }
+        "possible" => trn!(
+            "You can ask to restore the backups there. That takes {count} day.",
+            "You can ask to restore the backups there. That takes {count} days.",
+            before.days
         ),
-        "waiting" => format!("Available from {}", time(before.until)),
-        "refused" => "One of your devices has refused this.".to_owned(),
-        _ => "Someone has to confirm this computer there first.".to_owned(),
+        "waiting" => tr!("Available from {time}", time = time(before.until)),
+        "refused" => tr!("One of your devices has refused this.").to_owned(),
+        _ => tr!("Someone has to confirm this computer there first.").to_owned(),
     };
     let row = format!("before-{}", before.id);
     form::row_with_icon(&row, HISTORY, &before.name, &note, page, |page| {
         if before.reading == "possible" {
             let id = format!("read-{}", before.id);
-            choose(&id, "Ask", before.is_online, page);
+            choose(&id, tr!("Ask"), before.is_online, page);
         }
     });
 }
@@ -716,8 +771,16 @@ fn from_before(before: &Before, choose: &dyn Fn(&str, &str, bool, &mut Page), pa
 fn files(app: &App) -> Vec<Part> {
     let model = &app.model;
     let size = match model.main.size {
-        Some((size, files)) => format!("{} in {}", bytes(size), count(files, "file")),
-        None if model.main.is_measuring => "Calculating…".to_owned(),
+        Some((size, files)) => {
+            let size = bytes(size);
+            trn!(
+                "{size} in {count} file",
+                "{size} in {count} files",
+                files,
+                size
+            )
+        }
+        None if model.main.is_measuring => tr!("Calculating…").to_owned(),
         None => String::new(),
     };
     let amount = |id: &str| {
@@ -728,8 +791,8 @@ fn files(app: &App) -> Vec<Part> {
     let named = |path: &str| path.rsplit('/').next().unwrap_or(path).to_owned();
     vec![
         Part::new("form-group", "inside", |id, page| {
-            form::card(id, "Backed up", page, |page| {
-                fact("home-row", "Home folder", &size, page);
+            form::card(id, tr!("Backed up"), page, |page| {
+                fact("home-row", tr!("Home folder"), &size, page);
                 for (i, path) in model.folders.iter().enumerate() {
                     form::row(
                         &format!("folder-row-{i}"),
@@ -741,14 +804,14 @@ fn files(app: &App) -> Vec<Part> {
                         },
                     );
                 }
-                let note = "Such as one on another disk";
-                form::row("add-folder-row", "Other folders", note, page, |page| {
-                    button("do-add-folder", "Add…", "", "sm", page);
+                let note = tr!("Such as one on another disk");
+                form::row("add-folder-row", tr!("Other folders"), note, page, |page| {
+                    button("do-add-folder", tr!("Add…"), "", "sm", page);
                 });
             });
         }),
         Part::new("form-group", "choices", |id, page| {
-            form::card(id, "Also back up", page, |page| {
+            form::card(id, tr!("Also back up"), page, |page| {
                 // There is nothing to decide about what this computer doesn't have.
                 let is_there = |r: &crate::model::Rule| {
                     r.is_included || r.bytes > 0 || model.main.size.is_none()
@@ -768,9 +831,10 @@ fn files(app: &App) -> Vec<Part> {
             });
         }),
         Part::new("form-group", "outside", |id, page| {
-            let note =
-                "Caches, the trash, and what can be downloaded or built again are never backed up.";
-            form::card_with_note(id, "Not backed up", note, page, |page| {
+            let note = tr!(
+                "Caches, the trash, and what can be downloaded or built again are never backed up."
+            );
+            form::card_with_note(id, tr!("Not backed up"), note, page, |page| {
                 let always = model.rules.iter().enumerate();
                 for (i, rule) in always.filter(|(_, r)| !r.is_choice && r.id != "own") {
                     fact(&format!("never-{i}"), &rule.name, &amount(&rule.id), page);
@@ -782,11 +846,11 @@ fn files(app: &App) -> Vec<Part> {
                 }
                 form::row(
                     "leave-out-row",
-                    "Other folders",
+                    tr!("Other folders"),
                     &amount("own"),
                     page,
                     |page| {
-                        button("do-leave-out", "Leave Out…", "", "sm", page);
+                        button("do-leave-out", tr!("Leave Out…"), "", "sm", page);
                     },
                 );
             });
@@ -796,12 +860,16 @@ fn files(app: &App) -> Vec<Part> {
 
 fn offers(app: &App) -> Vec<Part> {
     if app.model.offers.is_empty() {
-        let note = "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so \
-                    you can’t read them.";
-        let nothing = Empty::new("Storage for Others").icon(PEOPLE).note(note);
+        let note = tr!(
+            "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so \
+                    you can’t read them."
+        );
+        let nothing = Empty::new(tr!("Storage for Others"))
+            .icon(PEOPLE)
+            .note(note);
         return vec![
             nothing
-                .button("do-offer", "Offer Storage…", "primary")
+                .button("do-offer", tr!("Offer Storage…"), "primary")
                 .part("nothing"),
         ];
     }
@@ -814,7 +882,7 @@ fn offers(app: &App) -> Vec<Part> {
         .collect();
     all.push(Part::new("view", "more-offers", |id, page| {
         page.view(id, "w-full flex-row justify-end", |page| {
-            button("do-offer", "Offer Storage…", "", "", page);
+            button("do-offer", tr!("Offer Storage…"), "", "", page);
         });
     }));
     all
@@ -824,7 +892,7 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
     Part::new("form-group", format!("offer-{i}"), |id, page| {
         form::card(id, &offer.name, page, |page| {
             let note = match (offer.is_away, offer.message.is_empty()) {
-                (true, _) => format!("“{}” isn’t connected.", offer.folder),
+                (true, _) => tr!("“{name}” isn’t connected.", name = offer.folder),
                 (_, false) => offer.message.clone(),
                 // Our own folder for that is nothing that anyone has chosen.
                 _ if offer.folder.contains("/byo-os/backup-stores/") => String::new(),
@@ -833,18 +901,24 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
             let used = formats::part(offer.used, offer.quota);
             form::row(
                 &format!("offer-{i}-used"),
-                &format!("{used} used"),
+                &tr!("{size} used", size = used),
                 &note,
                 page,
                 |page| {
-                    button(&format!("quota-{i}"), "Change Size…", "", "sm", page);
-                    button(&format!("withdraw-{i}"), "Stop Offering…", "", "sm", page);
+                    button(&format!("quota-{i}"), tr!("Change Size…"), "", "sm", page);
+                    button(
+                        &format!("withdraw-{i}"),
+                        tr!("Stop Offering…"),
+                        "",
+                        "sm",
+                        page,
+                    );
                 },
             );
             if offer.kept.is_empty() {
                 let none = format!("offer-{i}-none");
                 form::plain_row(&format!("{none}-row"), page, |page| {
-                    form::label(&none, "No backups yet", "", page);
+                    form::label(&none, tr!("No backups yet"), "", page);
                 });
             }
             if offer.to == OWN {
@@ -852,11 +926,15 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
             }
             for (j, kept) in offer.kept.iter().enumerate() {
                 let name = if kept.name.is_empty() {
-                    "Unknown device"
+                    tr!("Unknown device")
                 } else {
                     &kept.name
                 };
-                let note = format!("{}, last seen {}", bytes(kept.bytes), time(kept.seen));
+                let note = tr!(
+                    "{size}, last seen {time}",
+                    size = bytes(kept.bytes),
+                    time = time(kept.seen)
+                );
                 let row = format!("kept-{i}-{j}");
                 form::row_with_icon(
                     &row,
@@ -866,9 +944,15 @@ fn offer(app: &App, i: usize, offer: &Offer) -> Part {
                     page,
                     |page| {
                         if !kept.deleted.is_empty() {
-                            button(&format!("undo-{i}-{j}"), "Restore Deleted…", "", "sm", page);
+                            button(
+                                &format!("undo-{i}-{j}"),
+                                tr!("Restore Deleted…"),
+                                "",
+                                "sm",
+                                page,
+                            );
                         }
-                        button(&format!("forget-{i}-{j}"), "Delete…", "", "sm", page);
+                        button(&format!("forget-{i}-{j}"), tr!("Delete…"), "", "sm", page);
                     },
                 );
             }
@@ -884,12 +968,16 @@ fn time_line(look: &Look) -> Vec<Part> {
     let now = look.moments.get(look.dragged.unwrap_or(look.at));
     let label = match now {
         Some((when, _)) => time_alone(*when),
-        None if look.is_asking => "Looking for earlier versions…".to_owned(),
-        None => "No other versions of this folder".to_owned(),
+        None if look.is_asking => tr!("Looking for earlier versions…").to_owned(),
+        None => tr!("No other versions of this folder").to_owned(),
     };
     let note = match count {
         0 | 1 => String::new(),
-        count => format!("{} of {count}", look.dragged.unwrap_or(look.at) + 1),
+        count => tr!(
+            "{number} of {total}",
+            number = look.dragged.unwrap_or(look.at) + 1,
+            total = count
+        ),
     };
     let mut all = vec![Part::new("view", "time-row", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
@@ -909,7 +997,7 @@ fn time_line(look: &Look) -> Vec<Part> {
                 val("step", "1"),
                 val("value", look.at.to_string()),
                 val("events", "input,change"),
-                val("aria-label", "Time"),
+                val("aria-label", tr!("Time")),
                 val("class", "w-full"),
                 flag("plain"),
             ];
@@ -941,7 +1029,7 @@ fn sheet(
 pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
     sheet(
         "setup-sheet",
-        &format!("Back Up to “{name}”"),
+        &tr!("Back Up to “{name}”", name),
         page,
         |page| {
             page.put_with("form-group", "setup-form", &[], |page| {
@@ -954,18 +1042,18 @@ pub fn set_up(name: &str, set_up: &SetUp, page: &mut Page) {
             });
         },
         Actions::new()
-            .cancel("do-end-setup", "Cancel")
-            .confirm("do-finish-setup", "Back Up"),
+            .cancel("do-end-setup", tr!("Cancel"))
+            .confirm("do-finish-setup", tr!("Back Up")),
     );
 }
 
 fn password_row(is_chosen: bool, page: &mut Page) {
     let note = match is_chosen {
-        true => "Your own",
-        false => "A strong one is created for you.",
+        true => tr!("Your own"),
+        false => tr!("A strong one is created for you."),
     };
-    form::row("setup-password-line", "Password", note, page, |page| {
-        button("do-password", "Choose…", "", "sm", page);
+    form::row("setup-password-line", tr!("Password"), note, page, |page| {
+        button("do-password", tr!("Choose…"), "", "sm", page);
     });
 }
 
@@ -976,7 +1064,9 @@ pub fn password_is_chosen(page: &mut Page) {
 /// The password, for people and for a camera. `picture` has the code, and how wide it is.
 pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
     let content = |page: &mut Page| {
-        let note = "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone.";
+        let note = tr!(
+            "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+        );
         page.text("kit-note", note, "text-sm text-fg w-full shrink-0");
         if let Some((picture, side)) = picture {
             page.view(
@@ -988,7 +1078,7 @@ pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
                             "class",
                             format!("w-[{side}px] h-[{side}px] shrink-0 bg-white"),
                         ),
-                        val("label", "QR code"),
+                        val("label", tr!("QR code")),
                         picture,
                     ];
                     page.put("view", "kit-picture", &props);
@@ -999,10 +1089,10 @@ pub fn kit(password: &str, picture: Option<(Prop, usize)>, page: &mut Page) {
         page.text("kit-password", password, class);
     };
     let actions = Actions::new()
-        .also("do-print-kit", "Print…")
-        .also("do-save-kit", "Save…")
-        .confirm("do-end-kit", "Done");
-    sheet("kit-sheet", "Backup Key", page, content, actions);
+        .also("do-print-kit", tr!("Print…"))
+        .also("do-save-kit", tr!("Save…"))
+        .confirm("do-end-kit", tr!("Done"));
+    sheet("kit-sheet", tr!("Backup Key"), page, content, actions);
 }
 
 /// Offering storage: for whom, how much, and where
@@ -1011,20 +1101,23 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
         page.put_with("form-group", "offer-form", &[], |page| {
             let line = |(id, name): &(String, String)| format!("{id}={}", name.replace('\n', " "));
             let people: Vec<String> = app.can_get_offers().iter().map(line).collect();
-            form::row("offer-to-row", "For", "", page, |page| {
+            form::row("offer-to-row", tr!("For"), "", page, |page| {
                 form::select_as_wide("offer-to", &people.join("\n"), &offering.to, "w-56", page);
             });
             let sizes = SIZES.map(|s| format!("{s}={}", bytes(s * 1_000_000_000)));
-            form::row("offer-size-row", "Up to", "", page, |page| {
+            form::row("offer-size-row", tr!("Up to"), "", page, |page| {
                 let value = offering.size.to_string();
                 form::select_as_wide("offer-size", &sizes.join("\n"), &value, "w-56", page);
             });
-            let mut places = vec!["=This computer".to_owned()];
+            let mut places = vec![format!("={}", tr!("This computer"))];
             places.extend(app.disks.iter().enumerate().map(|(i, d)| {
                 let name = d.name.replace('\n', " ");
-                format!("{i}={name} ({} available)", bytes(d.free))
+                format!(
+                    "{i}={}",
+                    tr!("{name} ({size} available)", name, size = bytes(d.free))
+                )
             }));
-            form::row("offer-disk-row", "On", "", page, |page| {
+            form::row("offer-disk-row", tr!("On"), "", page, |page| {
                 form::select_as_wide(
                     "offer-disk",
                     &places.join("\n"),
@@ -1038,9 +1131,9 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
         page.view("offer-notes", "w-full shrink-0 flex-col -mt-3", |_| ());
     };
     let actions = Actions::new()
-        .cancel("do-end-offer", "Cancel")
-        .confirm("do-make-offer", "Offer");
-    sheet("offer-sheet", "Offer Storage", page, content, actions);
+        .cancel("do-end-offer", tr!("Cancel"))
+        .confirm("do-make-offer", tr!("Offer"));
+    sheet("offer-sheet", tr!("Offer Storage"), page, content, actions);
 }
 
 /// Why it didn't work, below the form

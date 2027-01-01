@@ -1,6 +1,7 @@
 //! What someone has installed for our apps, such as ffmpeg or a dictionary. The list of `byo_kit::component` says what each
 //! is and which license it has, see `services/COMPONENTS.md`.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 
 use byo_kit::component::list::Entry;
@@ -25,15 +26,18 @@ pub fn add(shipped: &mut Shipped, there: &[&Entry], folder: &Path) {
         let is_address = of.from.contains('.') && !of.from.contains(' ');
         let place = shipped.items.len();
         shipped.items.push(Item {
-            name: of.name.to_owned(),
+            name: of.shown_name().to_owned(),
             license: of.license.to_owned(),
             group: Group::Extra,
             homepage: match is_address {
                 true => format!("https://{}", of.from),
                 false => String::new(),
             },
-            summary: format!("Used to {}.", of.to),
-            note: of.why.to_owned(),
+            summary: {
+                // Translators: {to} is such as “play videos”.
+                tr!("Used to {to}.", to = of.shown_to())
+            },
+            note: of.shown_why().to_owned(),
             downloads: files,
             ..Item::default()
         });

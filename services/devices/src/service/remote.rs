@@ -4,6 +4,7 @@ use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
 use byo_kit::out::val;
+use byo_kit::tr;
 use byo_link::grants::{Answer, Feature, Who};
 use byo_link::passphrase::{Check, Context, Keeper, Prove, Proving, Refused};
 use byo_link::{DeviceId, TransportId, password};
@@ -171,8 +172,11 @@ impl Service {
     }
 
     pub(super) fn tried(&mut self, device: &str, there: &str) {
-        let title = format!("Wrong passphrases for “{there}”");
-        let body = format!("They came from “{device}”. If that wasn’t you, remove that device.");
+        let title = tr!("Wrong passphrases for “{device}”", device = there);
+        let body = tr!(
+            "They came from “{device}”. If that wasn’t you, remove that device.",
+            device
+        );
         self.notify(&title, &body);
     }
 
@@ -366,7 +370,7 @@ impl Service {
                 let next = self.ask(About::Passphrase(number));
                 self.note(
                     next,
-                    "The passphrase is incorrect, or was entered incorrectly too many times.",
+                    tr!("The passphrase is incorrect, or was entered incorrectly too many times."),
                 );
             }
         }

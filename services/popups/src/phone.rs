@@ -10,6 +10,7 @@ use byo_kit::motion;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::place::{self, EDGE, GAP, Point, Rect};
 use crate::{Object, PATIENCE, Popup, Popups, draw, has_more, is_usable, text};
@@ -199,7 +200,7 @@ pub fn draw_back(
     let props = [
         val("class", class),
         val("events", draw::FINGER_EVENTS),
-        val("aria-label", "Back"),
+        val("aria-label", tr!("Back")),
     ];
     page.put_with("view", &id, &props, |page| {
         let props = [

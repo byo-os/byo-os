@@ -148,9 +148,9 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     let icon = state.props.get("icon").map_or("", String::as_str);
     let look = match (label.is_empty(), state.disabled) {
         (true, false) => "shrink-0",
-        (false, false) => "shrink-0 mr-1",
+        (false, false) => "shrink-0 me-1",
         (true, true) => "shrink-0 opacity-50",
-        (false, true) => "shrink-0 mr-1 opacity-50",
+        (false, true) => "shrink-0 me-1 opacity-50",
     };
     let size = match button_size(state) {
         "sm" => "12",

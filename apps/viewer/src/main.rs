@@ -26,6 +26,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::types;
+use byo_kit::{tr, tr_later, trc_later};
 use dialogs::{After, Dialog, Question};
 use drawing::{draw_bar, draw_menus, draw_sidebar, draw_stage, draw_tools};
 use layout::{Document, Look, Spot, Zoom};
@@ -35,8 +36,14 @@ use tools::{Can, Pen};
 const APP: &str = "org.byo.Viewer";
 const SIZE: (&str, &str) = ("900", "640");
 
-const FILTERS: &str = "Images and documents:*.png *.jpg *.jpeg *.gif *.webp *.svg *.svgz *.bmp \
-                       *.tif *.tiff *.ico *.avif *.heic *.jxl *.exr *.tga *.psd *.pdf;All files:*";
+fn filters() -> String {
+    format!(
+        "{}:*.png *.jpg *.jpeg *.gif *.webp *.svg *.svgz *.bmp \
+                       *.tif *.tiff *.ico *.avif *.heic *.jxl *.exr *.tga *.psd *.pdf;{}:*",
+        tr!("Images and documents"),
+        tr!("All files")
+    )
+}
 
 const PDF: &str = "application/pdf";
 
@@ -53,65 +60,65 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 const MENUS: [(&str, &[Item]); 5] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("open", "Open…", "Ctrl+O"),
+            ("open", tr_later!("Open…"), "Ctrl+O"),
             LINE,
-            ("save", "Save", "Ctrl+S"),
-            ("save-copy", "Save a Copy…", "Ctrl+Shift+S"),
+            ("save", tr_later!("Save"), "Ctrl+S"),
+            ("save-copy", tr_later!("Save a Copy…"), "Ctrl+Shift+S"),
             LINE,
-            ("print", "Print…", "Ctrl+P"),
-            ("share", "Share…", ""),
+            ("print", tr_later!("Print…"), "Ctrl+P"),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("copy", "Copy", "Ctrl+C"),
-            ("delete", "Delete Annotation", "Delete"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("delete", tr_later!("Delete Annotation"), "Delete"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Zoom In", "Ctrl++"),
-            ("smaller", "Zoom Out", "Ctrl+-"),
-            ("actual", "Actual Size", "Ctrl+0"),
-            ("fit", "Zoom to Fit", "Ctrl+9"),
+            ("larger", tr_later!("Zoom In"), "Ctrl++"),
+            ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("actual", tr_later!("Actual Size"), "Ctrl+0"),
+            ("fit", tr_later!("Zoom to Fit"), "Ctrl+9"),
             LINE,
-            ("right", "Rotate Right", "Ctrl+R"),
-            ("left", "Rotate Left", "Ctrl+Shift+R"),
+            ("right", tr_later!("Rotate Right"), "Ctrl+R"),
+            ("left", tr_later!("Rotate Left"), "Ctrl+Shift+R"),
             LINE,
-            ("sidebar", "Sidebar", "Ctrl+B"),
-            ("checks", "Transparency Grid", ""),
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Shift+F"),
+            ("sidebar", tr_later!("Sidebar"), "Ctrl+B"),
+            ("checks", tr_later!("Transparency Grid"), ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Shift+F"),
         ],
     ),
     (
-        "Tools",
+        trc_later!("menu", "Tools"),
         &[
-            ("markup", "Markup", "Ctrl+Shift+A"),
-            ("fill", "Filled Shapes", ""),
-            ("sign", "New Signature…", ""),
+            ("markup", tr_later!("Markup"), "Ctrl+Shift+A"),
+            ("fill", tr_later!("Filled Shapes"), ""),
+            ("sign", tr_later!("New Signature…"), ""),
             LINE,
-            ("crop", "Crop…", "Ctrl+K"),
+            ("crop", tr_later!("Crop…"), "Ctrl+K"),
         ],
     ),
     (
-        "Go",
+        trc_later!("menu", "Go"),
         &[
-            ("previous", "Previous", "Alt+Left"),
-            ("next", "Next", "Alt+Right"),
-            ("first", "First", ""),
-            ("last", "Last", ""),
+            ("previous", tr_later!("Previous"), "Alt+Left"),
+            ("next", tr_later!("Next"), "Alt+Right"),
+            ("first", tr_later!("First"), ""),
+            ("last", tr_later!("Last"), ""),
         ],
     ),
 ];
@@ -388,11 +395,18 @@ struct Viewer {
 
 impl Viewer {
     fn new(out: SharedOut) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Viewer", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Viewer"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -534,7 +548,7 @@ impl Viewer {
             return;
         }
         let window = [
-            val("title", "Viewer"),
+            val("title", tr!("Viewer")),
             val("app-id", APP),
             val("width", SIZE.0),
             val("height", SIZE.1),
@@ -548,8 +562,8 @@ impl Viewer {
                     let icon = [val("name", "fd:image-x-generic sf:photo"), val("size", "72")];
                     page.put("icon", "start-icon", &icon);
                     let class = "text-sm text-fg-muted text-center";
-                    page.text("start-text", "Open pictures or documents to view them", class);
-                    let open = [val("label", "Open…"), val("variant", "primary")];
+                    page.text("start-text", tr!("Open pictures or documents to view them"), class);
+                    let open = [val("label", tr!("Open…")), val("variant", "primary")];
                     page.put("button", "start-open", &open);
                 });
             });
@@ -652,6 +666,16 @@ impl Viewer {
         window.can_mark = !window.document.pages.is_empty()
             && (window.document.is_paper || kind.starts_with("image/"));
         self.draw(n);
+    }
+
+    /// All windows again, as the language is another one
+    fn draw_all(&mut self) {
+        let all: Vec<u64> = self.windows.keys().copied().collect();
+        for n in all {
+            let checks = self.settings.is("checks");
+            self.page(|page| draw_menus(n, checks, page));
+            self.draw(n);
+        }
     }
 
     fn draw(&mut self, n: u64) {
@@ -1007,7 +1031,7 @@ impl Viewer {
                     val("parent", format!("w{n}")),
                     val("mode", "open"),
                     flag("multiple"),
-                    val("filters", FILTERS),
+                    val("filters", filters()),
                     val("folder", folder.to_string_lossy()),
                 ];
                 self.is_asking = true;
@@ -1058,9 +1082,12 @@ impl Viewer {
                 };
                 props.extend([
                     val("mode", "save"),
-                    val("title", "Save a Copy"),
-                    val("accept", "Save"),
-                    val("name", format!("{start} copy.{ending}")),
+                    val("title", tr!("Save a Copy")),
+                    val("accept", tr!("Save")),
+                    val(
+                        "name",
+                        format!("{}.{ending}", tr!("{name} copy", name = start)),
+                    ),
                 ]);
                 let folder = path.parent().unwrap_or(Path::new("/"));
                 props.push(val("folder", folder.to_string_lossy()));
@@ -1416,7 +1443,7 @@ impl Viewer {
         let mut props = vec![
             val("mode", "open"),
             flag("multiple"),
-            val("filters", FILTERS),
+            val("filters", filters()),
         ];
         props.extend(self.has_start.then(|| val("parent", "start")));
         self.page(|page| page.put("file-dialog", "ask0", &props));
@@ -1507,6 +1534,9 @@ fn main() {
         false => viewer.open(paths),
     }
     byo_kit::input::read(|commands| {
+        if byo_kit::formats::is_new(&commands) {
+            viewer.draw_all();
+        }
         for command in commands {
             if !viewer.update(command) {
                 std::process::exit(0);

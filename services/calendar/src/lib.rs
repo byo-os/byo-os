@@ -19,6 +19,7 @@ use byo_kit::objects::local;
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::undo::History;
 use byo_kit::watch::Watch;
 use jiff::civil::{Date, DateTime, Time};
@@ -113,11 +114,11 @@ fn change(props: &[Prop]) -> Result<Change, String> {
             let end = end.and_then(time);
             let Some(((start, is_day), (end, _))) = start.zip(end).filter(|(s, e)| s.1 == e.1)
             else {
-                return Err("The start and end must both be dates or both be times.".into());
+                return Err(tr!("The start and end must both be dates or both be times.").into());
             };
             let is_ordered = if is_day { start < end } else { start <= end };
             if !is_ordered {
-                return Err("The end must be after the start.".into());
+                return Err(tr!("The end must be after the start.").into());
             }
             Some((start, end, is_day))
         }
@@ -145,7 +146,7 @@ fn todo_change(props: &[Prop]) -> Result<TodoChange, String> {
     let text = |name: &str| get(props, name).map(str::to_owned);
     let due = match get(props, "due") {
         Some("") => Some(None),
-        Some(due) => Some(Some(time(due).ok_or("The due date isn’t valid.")?)),
+        Some(due) => Some(Some(time(due).ok_or(tr!("The due date isn’t valid."))?)),
         None => None,
     };
     let priority = match get(props, "priority") {
@@ -153,7 +154,7 @@ fn todo_change(props: &[Prop]) -> Result<TodoChange, String> {
         Some("medium") => Some(5),
         Some("low") => Some(9),
         Some("" | "none") => Some(0),
-        Some(_) => return Err("The priority must be high, medium, low, or none.".into()),
+        Some(_) => return Err(tr!("The priority must be high, medium, low, or none.").into()),
         None => None,
     };
     let is_flagged = match get(props, "flagged") {
@@ -233,17 +234,18 @@ fn scope(props: &[Prop]) -> Scope {
 fn describe(at: &Zoned, is_all_day: bool, more: &str, now: &Zoned) -> String {
     let days = (at.date() - now.date()).get_days();
     let mut text = match days {
-        -1 => "Yesterday".to_owned(),
-        0 => "Today".to_owned(),
-        1 => "Tomorrow".to_owned(),
-        _ => at
-            .strftime(&byo_kit::formats::shown("%A, %-d %B"))
-            .to_string(),
+        -1 => tr!("Yesterday").to_owned(),
+        0 => tr!("Today").to_owned(),
+        1 => tr!("Tomorrow").to_owned(),
+        _ => byo_kit::formats::time(at, "%A, %-d %B"),
     };
     if !is_all_day {
-        text += &at
-            .strftime(&byo_kit::formats::shown(" at %H:%M"))
-            .to_string();
+        // Translators: {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+        text = tr!(
+            "{day} at {time}",
+            day = text,
+            time = byo_kit::formats::time(at, "%H:%M")
+        );
     }
     if !more.is_empty() {
         text += &format!("\n{more}");
@@ -253,9 +255,19 @@ fn describe(at: &Zoned, is_all_day: bool, more: &str, now: &Zoned) -> String {
 
 impl Calendars {
     fn new(out: SharedOut, store: Store, now: Zoned) -> Self {
-        let events = Findable::new(out.clone(), "Calendar", "byo-agenda");
-        let todos =
-            Findable::new(out.clone(), "Reminders", "byo-reminders").called("findable-reminders");
+        let events = Findable::new(
+            out.clone(),
+            byo_kit::here!(),
+            byo_kit::tr_later!("Calendar"),
+            "byo-agenda",
+        );
+        let todos = Findable::new(
+            out.clone(),
+            byo_kit::here!(),
+            byo_kit::tr_later!("Reminders"),
+            "byo-reminders",
+        )
+        .called("findable-reminders");
         Self {
             findable: [events, todos],
             out,
@@ -275,9 +287,9 @@ impl Calendars {
     }
 
     fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.observe_many(&["opener"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("calendars", ALL, &[val("version", "0")])
         });
         self.tell();
@@ -476,7 +488,10 @@ impl Calendars {
 
     fn todo(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
-        let todo = self.store.todo(id).ok_or("The reminder doesn’t exist.")?;
+        let todo = self
+            .store
+            .todo(id)
+            .ok_or(tr!("The reminder doesn’t exist."))?;
         let remind: Vec<_> = todo.remind().iter().map(i64::to_string).collect();
         let due = todo.due.as_ref().map(|d| show_time(d, todo.is_all_day));
         let mut all = vec![
@@ -584,7 +599,7 @@ impl Calendars {
         let (moment, details) = self
             .store
             .details(id, from(props), at)
-            .ok_or("The event doesn’t exist.")?;
+            .ok_or(tr!("The event doesn’t exist."))?;
         let remind: Vec<_> = details.remind.iter().map(i64::to_string).collect();
         Ok(vec![
             val("id", moment.id),
@@ -799,13 +814,13 @@ impl Calendars {
     fn remind(&self, number: u64, about: &About, now: &Zoned) {
         let (app, app_id, title, none, body, category, actions) = match about {
             About::Event(moment) => (
-                "Calendar",
+                tr!("Calendar"),
                 "org.byo.Agenda",
                 &moment.title,
-                "Event",
+                tr!("Event"),
                 describe(&moment.start, moment.is_all_day, &moment.place, now),
                 "calendar.reminder",
-                &[("later", "Snooze 5 Minutes")][..],
+                &[("later", tr!("Snooze 5 Minutes"))][..],
             ),
             About::Todo(todo) => {
                 let list = self.store.calendars.iter().find(|c| c.id == todo.list);
@@ -815,13 +830,16 @@ impl Calendars {
                     None => list.to_owned(),
                 };
                 (
-                    "Reminders",
+                    tr!("Reminders"),
                     "org.byo.Reminders",
                     &todo.title,
-                    "Reminder",
+                    tr!("Reminder"),
                     body,
                     "reminder.due",
-                    &[("complete", "Complete"), ("later", "Snooze 1 Hour")][..],
+                    &[
+                        ("complete", tr!("Complete")),
+                        ("later", tr!("Snooze 1 Hour")),
+                    ][..],
                 )
             }
         };

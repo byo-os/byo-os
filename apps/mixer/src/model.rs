@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use byo::tree::ObjectTree;
 use byo_kit::apps::rank;
 use byo_kit::objects::{Object, is, text};
+use byo_kit::tr;
 
 /// Where someone has put a slider, by the ID of the object, and whether they have let go of it
 pub type Wanted = HashMap<String, (f64, bool)>;
@@ -84,22 +85,22 @@ fn number(object: &Object, name: &str) -> f64 {
 fn channel(object: &Object) -> String {
     let channel = text(object, "channel");
     let known = match channel {
-        "FL" => "Left",
-        "FR" => "Right",
-        "MONO" => "Mono",
-        "FC" => "Center",
-        "LFE" => "Subwoofer",
-        "RL" => "Rear left",
-        "RR" => "Rear right",
-        "SL" => "Side left",
-        "SR" => "Side right",
+        "FL" => tr!("Left"),
+        "FR" => tr!("Right"),
+        "MONO" => tr!("Mono"),
+        "FC" => tr!("Center"),
+        "LFE" => tr!("Subwoofer"),
+        "RL" => tr!("Rear left"),
+        "RR" => tr!("Rear right"),
+        "SL" => tr!("Side left"),
+        "SR" => tr!("Side right"),
         _ => "",
     };
     let aux = channel
         .strip_prefix("AUX")
         .and_then(|n| n.parse::<u32>().ok());
     match (known, aux, channel) {
-        ("", Some(n), _) => format!("Channel {}", n.saturating_add(1)),
+        ("", Some(n), _) => tr!("Channel {number}", number = n.saturating_add(1)),
         ("", None, "") => text(object, "name").to_owned(),
         ("", None, other) => other.to_owned(),
         (known, ..) => known.to_owned(),

@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page as Out, Part};
+use byo_kit::tr;
 
 use crate::board::{Act, Board, CATEGORIES, Enter, Key, Page, Rect};
 
@@ -135,11 +136,11 @@ fn label_of<'a>(act: &'a Act, look: &Look<'a>) -> &'a str {
         Act::Hide => "⌄",
         Act::Return => match look.enter {
             Enter::Return => "↩",
-            Enter::Search => "Search",
-            Enter::Go => "Go",
-            Enter::Send => "Send",
-            Enter::Next => "Next",
-            Enter::Done => "Done",
+            Enter::Search => tr!("Search"),
+            Enter::Go => tr!("Go"),
+            Enter::Send => tr!("Send"),
+            Enter::Next => tr!("Next"),
+            Enter::Done => tr!("Done"),
         },
         _ => "",
     }

@@ -1,6 +1,7 @@
 //! Where the part of a picture is that stays, and what happens to it while someone drags its edges.
 
 use crate::look::{Crop, WHOLE};
+use byo_kit::tr_later;
 
 /// How close to an edge or corner the pointer has to be, in pixels
 const NEAR: f64 = 14.0;
@@ -10,9 +11,9 @@ const LEAST: f64 = 0.04;
 
 /// Shapes that people can choose: `value=label`, and how wide they are for their height
 pub const SHAPES: [(&str, &str, f64); 7] = [
-    ("free", "Freeform", 0.0),
-    ("original", "Original", 0.0),
-    ("square", "Square", 1.0),
+    ("free", tr_later!("Freeform"), 0.0),
+    ("original", tr_later!("Original"), 0.0),
+    ("square", tr_later!("Square"), 1.0),
     ("5:4", "5:4", 1.25),
     ("4:3", "4:3", 4.0 / 3.0),
     ("3:2", "3:2", 1.5),

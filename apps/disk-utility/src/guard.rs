@@ -1,7 +1,8 @@
 //! What may be done with which disk. The window asks before it offers something, and the thread that does it asks again right
 //! before, with what the system says then.
 
-use crate::model::{Abilities, Disk, Lock, Volume};
+use crate::model::{Abilities, Disk, Lock, Taken, Volume};
+use byo_kit::{tr, tr_later, tr_now};
 
 /// Something that can be done, without the details
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -19,13 +20,15 @@ pub enum What {
     Restore,
 }
 
-pub const CHANGED: &str = "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again.";
+pub const CHANGED: &str = tr_later!(
+    "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+);
 
-const SYSTEM: &str = "Your computer is running from this disk.";
-const SYSTEM_VOLUME: &str = "This volume is needed by the system.";
-const READ_ONLY: &str = "This disk is read-only.";
-const NO_VOLUME: &str = "Select a volume first.";
-const UNSUPPORTED: &str = "This isn’t supported for this volume.";
+const SYSTEM: &str = tr_later!("Your computer is running from this disk.");
+const SYSTEM_VOLUME: &str = tr_later!("This volume is needed by the system.");
+const READ_ONLY: &str = tr_later!("This disk is read-only.");
+const NO_VOLUME: &str = tr_later!("Select a volume first.");
+const UNSUPPORTED: &str = tr_later!("This isn’t supported for this volume.");
 
 /// Whether something may be done with a disk, or a volume on it, and why not
 pub fn may(
@@ -40,45 +43,45 @@ pub fn may(
         What::Repair | What::Rename | What::Erase | What::Partition | What::Restore
     );
     if writes && disk.is_read_only {
-        return no(READ_ONLY);
+        return no(tr_now!(READ_ONLY));
     }
     match (what, volume) {
-        (What::Eject, _) if disk.is_system => no(SYSTEM),
-        (What::Eject, _) if !disk.can_eject => no("This disk can’t be ejected."),
+        (What::Eject, _) if disk.is_system => no(tr_now!(SYSTEM)),
+        (What::Eject, _) if !disk.can_eject => no(tr!("This disk can’t be ejected.")),
         (What::Eject, _) => free(disk, None),
         // There can be changes next to what the system needs. The plan checks each of them.
-        (What::Partition, _) if disk.scheme.is_none() => {
-            no("This disk has no partition map. Erase the disk to create one.")
-        }
+        (What::Partition, _) if disk.scheme.is_none() => no(tr!(
+            "This disk has no partition map. Erase the disk to create one."
+        )),
         (What::Partition, _) => Ok(()),
         (What::Erase | What::Restore | What::SaveImage, None) => match disk.is_system {
-            true => no(SYSTEM),
+            true => no(tr_now!(SYSTEM)),
             false => free(disk, None),
         },
-        (_, None) => no(NO_VOLUME),
+        (_, None) => no(tr_now!(NO_VOLUME)),
         (What::Mount, Some(v)) => match (v.lock, v.can_mount, v.is_mounted()) {
-            (Lock::Locked, ..) => no("Unlock this volume first."),
-            (_, false, _) => no("This volume has no file system that can be mounted."),
-            (_, _, true) => no("This volume is already mounted."),
+            (Lock::Locked, ..) => no(tr!("Unlock this volume first.")),
+            (_, false, _) => no(tr!("This volume has no file system that can be mounted.")),
+            (_, _, true) => no(tr!("This volume is already mounted.")),
             _ => Ok(()),
         },
-        (What::Unmount, Some(v)) if v.is_system => no(SYSTEM_VOLUME),
-        (What::Unmount, Some(v)) if !v.is_mounted() => no("This volume isn’t mounted."),
+        (What::Unmount, Some(v)) if v.is_system => no(tr_now!(SYSTEM_VOLUME)),
+        (What::Unmount, Some(v)) if !v.is_mounted() => no(tr!("This volume isn’t mounted.")),
         (What::Unmount, _) => Ok(()),
         (What::Unlock, Some(v)) => match v.lock {
             Lock::Locked => Ok(()),
-            _ => no("This volume isn’t locked."),
+            _ => no(tr!("This volume isn’t locked.")),
         },
         // Without unmounting it, only some systems can look at it.
-        (What::Check, Some(v)) if v.is_system && !can.is_live => no(SYSTEM_VOLUME),
-        (What::Check, Some(v)) if !v.can_check => no(UNSUPPORTED),
+        (What::Check, Some(v)) if v.is_system && !can.is_live => no(tr_now!(SYSTEM_VOLUME)),
+        (What::Check, Some(v)) if !v.can_check => no(tr_now!(UNSUPPORTED)),
         (What::Check, _) => Ok(()),
-        (_, Some(v)) if v.is_system => no(SYSTEM_VOLUME),
-        (What::Repair, Some(v)) if !v.can_repair => no(UNSUPPORTED),
-        (What::Rename, Some(v)) if !v.can_rename => no(UNSUPPORTED),
+        (_, Some(v)) if v.is_system => no(tr_now!(SYSTEM_VOLUME)),
+        (What::Repair, Some(v)) if !v.can_repair => no(tr_now!(UNSUPPORTED)),
+        (What::Rename, Some(v)) if !v.can_rename => no(tr_now!(UNSUPPORTED)),
         (What::Repair | What::Rename, _) => Ok(()),
         (What::Restore | What::SaveImage, Some(v)) if !v.is_partition => {
-            no("Select a disk or partition first.")
+            no(tr!("Select a disk or partition first."))
         }
         (What::Erase | What::Restore | What::SaveImage, Some(v)) => free(disk, Some(v)),
     }
@@ -95,11 +98,10 @@ pub fn inside<'a>(disk: &'a Disk, volume: Option<&Volume>) -> Vec<&'a Volume> {
 fn free(disk: &Disk, volume: Option<&Volume>) -> Result<(), String> {
     for volume in inside(disk, volume) {
         if volume.is_system {
-            return Err(SYSTEM_VOLUME.to_owned());
+            return Err(tr_now!(SYSTEM_VOLUME).to_owned());
         }
-        if !volume.taken.is_empty() {
-            let (name, by) = (volume.title(), &volume.taken);
-            return Err(format!("“{name}” is in use by {by}."));
+        if volume.taken != Taken::No {
+            return Err(volume.taken.problem(volume.title()));
         }
     }
     Ok(())
@@ -112,11 +114,11 @@ pub fn find<'a>(
     now: &'a [Disk],
 ) -> Result<(&'a Disk, Option<&'a Volume>), String> {
     let disk = now.iter().find(|d| d.is_unchanged(meant));
-    let disk = disk.ok_or_else(|| CHANGED.to_owned())?;
+    let disk = disk.ok_or_else(|| tr_now!(CHANGED).to_owned())?;
     let Some(id) = volume else {
         return Ok((disk, None));
     };
-    let volume = disk.volume(id).ok_or_else(|| CHANGED.to_owned())?;
+    let volume = disk.volume(id).ok_or_else(|| tr_now!(CHANGED).to_owned())?;
     Ok((disk, Some(volume)))
 }
 
@@ -162,7 +164,7 @@ mod tests {
         let mut one = disk();
         let can = Abilities::default();
         assert_eq!(may(What::Erase, &one, None, &can), Ok(()));
-        one.volumes[0].taken = "swap".into();
+        one.volumes[0].taken = Taken::Swap;
         assert!(may(What::Erase, &one, None, &can).is_err());
         assert!(may(What::Eject, &one, None, &can).is_err());
         // It is in the container that someone wants to erase.

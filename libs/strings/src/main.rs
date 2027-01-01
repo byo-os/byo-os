@@ -14,10 +14,13 @@ usage: byo-strings update               find all texts, and bring templates and 
        byo-strings stats                how much is translated
        byo-strings unmarked [program…]  what looks like text, but isn't translated
        byo-strings repeated             texts of several programs, which could be in common.pot
-       byo-strings todo <language> [catalog…]     what isn't translated, as lines of JSON
-       byo-strings take <language> [--replace]    the same lines with \"t\" on stdin, to put them into the files
+       byo-strings todo <language> [--short] [catalog…]     what isn't translated, as lines of JSON
+       byo-strings take <language> [--short] [--replace]    the same lines with \"t\" on stdin, to put them into the files
        byo-strings merge <template.pot> <file.po>     bring one file up to date, for other programs
        byo-strings extract <folder>     a template for a program somewhere else, on stdout";
+
+/// Lines with tabs instead of JSON
+const SHORT: &str = "--short";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -31,11 +34,17 @@ fn main() -> ExitCode {
         "unmarked" => unmarked(&project, rest),
         "repeated" => repeated(&project),
         "todo" if !rest.is_empty() => {
-            print!("{}", work::list(&project, &rest[0], &rest[1..]));
+            let domains: Vec<String> = rest[1..].iter().filter(|a| *a != SHORT).cloned().collect();
+            let list = match domains.len() == rest.len() - 1 {
+                true => work::list,
+                false => work::table,
+            };
+            print!("{}", list(&project, &rest[0], &domains));
             Ok(true)
         }
         "take" if !rest.is_empty() => {
-            take(&project, &rest[0], rest.contains(&"--replace".to_owned()))
+            let has = |name: &str| rest.iter().any(|a| a == name);
+            take(&project, &rest[0], has("--replace"), has(SHORT))
         }
         "merge" if rest.len() == 2 => merge(&rest[0], &rest[1]),
         "extract" if rest.len() == 1 => project
@@ -202,10 +211,19 @@ fn repeated(project: &Project) -> std::io::Result<bool> {
     Ok(true)
 }
 
-fn take(project: &Project, language: &str, replaces: bool) -> std::io::Result<bool> {
+fn take(
+    project: &Project,
+    language: &str,
+    replaces: bool,
+    is_short: bool,
+) -> std::io::Result<bool> {
     let mut lines = String::new();
     std::io::stdin().read_to_string(&mut lines)?;
-    let (count, problems) = work::take(project, language, &lines, replaces)?;
+    let take = match is_short {
+        true => work::take_table,
+        false => work::take,
+    };
+    let (count, problems) = take(project, language, &lines, replaces)?;
     problems.iter().for_each(|p| eprintln!("{p}"));
     println!("{count} translations");
     Ok(problems.is_empty())

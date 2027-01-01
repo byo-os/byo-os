@@ -620,7 +620,7 @@ fn a_finger_along_the_letters() {
     let out = with_letters(&mut t, "");
     has(&out, "+view app_-l-strip ");
     has(&out, "+text app_-l-s25-t content=Z");
-    has(&out, "pr-5");
+    has(&out, "pe-5");
     // The first one begins in the middle, 18 pixels down.
     let out = t.send("!pointerdown 0 app_-l-strip y=40 pointer-type=touch");
     has(&out, "handled=true capture=true");
@@ -646,7 +646,7 @@ fn a_finger_along_the_letters() {
     // While someone searches
     let out = t.send("?expand 5 app:l kind=list-view count=260 item-height=20 sections=\"\"");
     has_not(&out, "app_-l-strip");
-    has_not(&out, "pr-5");
+    has_not(&out, "pe-5");
 }
 
 #[test]

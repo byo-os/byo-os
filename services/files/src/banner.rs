@@ -6,6 +6,7 @@ use std::rc::Rc;
 use byo_kit::formats;
 use byo_kit::out::val;
 use byo_kit::page::shorten;
+use byo_kit::{tr, trc, trn};
 
 use crate::devices::device_in;
 use crate::folder::{Content, Entry, Sort, compare};
@@ -31,8 +32,8 @@ impl Banner {
             self.mount.size.map(formats::bytes),
             self.mount
                 .free
-                .map(|f| format!("{} free", formats::bytes(f))),
-            (self.changes == Some(false)).then(|| "read-only".to_owned()),
+                .map(|f| tr!("{size} free", size = formats::bytes(f))),
+            (self.changes == Some(false)).then(|| tr!("read-only").to_owned()),
         ];
         let facts: Vec<String> = facts.into_iter().flatten().collect();
         facts.join(" · ")
@@ -95,7 +96,7 @@ impl View {
         };
         let id = |part: &str| format!("{}-banner{part}", self.prefix);
         let mount = &banner.mount;
-        let class = "flex-row items-center gap-2 mx-1.5 mt-1.5 pl-3 pr-1.5 h-9 shrink-0 \
+        let class = "flex-row items-center gap-2 mx-1.5 mt-1.5 ps-3 pe-1.5 h-9 shrink-0 \
                      rounded-lg bg-fg/5";
         page.view(&id(""), class, |page| {
             let icon = page.icons.of_mount(&mount.place);
@@ -111,7 +112,7 @@ impl View {
             });
             // What isn't in a file on this computer has nothing to do with extracting.
             if place::local_of(&mount.place).is_some() {
-                let props = [val("label", "Extract…"), val("size", "sm")];
+                let props = [val("label", tr!("Extract…")), val("size", "sm")];
                 page.put("button", &format!("{}-extract-all", self.prefix), &props);
             }
         });
@@ -128,9 +129,13 @@ impl View {
         let text = match (content, files.len()) {
             (None, _) => "…".to_owned(),
             (Some(Err(e)), _) => e.clone(),
-            (_, 0) => "Empty".to_owned(),
-            (_, 1) => format!("1 item, {}", formats::bytes(entry.size)),
-            (_, count) => format!("{count} items, {}", formats::bytes(entry.size)),
+            (_, 0) => trc!("state", "Empty").to_owned(),
+            (_, count) => trn!(
+                "{count} item, {size}",
+                "{count} items, {size}",
+                count,
+                size = formats::bytes(entry.size)
+            ),
         };
         page.view(&id("in"), "w-full h-full flex-col gap-3 p-4", |page| {
             page.view(
@@ -154,7 +159,8 @@ impl View {
                         self.draw_file_inside(&id(&format!("r{i}")), file, page);
                     }
                     if let Some(more) = files.len().checked_sub(MOST).filter(|m| *m > 0) {
-                        let text = format!("and {more} more");
+                        // Translators: below the first items of a list
+                        let text = trn!("and {count} more", "and {count} more", more);
                         page.text(&id("more"), &text, "text-sm text-fg-faint px-1 py-1");
                     }
                 });

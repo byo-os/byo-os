@@ -318,7 +318,17 @@ impl Settings {
                 "region" => {
                     let (country, chosen) = Formats::choose(&props, formats::system());
                     let languages = language::wanted(get(&props, "language").unwrap_or_default());
+                    // What we say ourselves. Tests run at the same time, and see English.
+                    if !cfg!(test) {
+                        byo_kit::localized::set(&languages);
+                    }
+                    // How numbers look depends on the language, too, so whoever shows them finds out.
+                    let own = ["numbers", "digits", "short-date"].map(|key| {
+                        let chosen = get(&props, key).filter(|v| !matches!(*v, "" | "auto"))?;
+                        Some(val(key, chosen))
+                    });
                     props = chosen.props(&country);
+                    props.extend(own.into_iter().flatten());
                     props.push(val("language", languages.join(" ")));
                 }
                 _ => {}

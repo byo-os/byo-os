@@ -182,17 +182,17 @@ impl Space {
             let Some(size) = size else {
                 continue;
             };
-            let has = |sides: [&str; 3]| sides.contains(&name);
-            if has(["p", "py", "pt"]) {
+            let has = |sides: &[&str]| sides.contains(&name);
+            if has(&["p", "py", "pt"]) {
                 space.top = size;
             }
-            if has(["p", "py", "pb"]) {
+            if has(&["p", "py", "pb"]) {
                 space.bottom = size;
             }
-            if has(["p", "px", "pl"]) {
+            if has(&["p", "px", "pl", "ps"]) {
                 space.left = size;
             }
-            if has(["p", "px", "pr"]) {
+            if has(&["p", "px", "pr", "pe"]) {
                 space.right = size;
             }
         }
@@ -203,7 +203,10 @@ impl Space {
     fn sides(classes: &str) -> String {
         let side = |class: &str| match class.strip_prefix("p-") {
             Some(size) => Some(format!("px-{size}")),
-            None if ["px-", "pl-", "pr-"].iter().any(|p| class.starts_with(p)) => {
+            None if ["px-", "pl-", "pr-", "ps-", "pe-"]
+                .iter()
+                .any(|p| class.starts_with(p)) =>
+            {
                 Some(class.to_owned())
             }
             None => None,
@@ -390,7 +393,7 @@ impl List {
             let class = match at {
                 0 => "h-3/5 shrink-0 flex-row items-center px-item pt-1 overflow-clip",
                 1 | 2 => {
-                    "h-2/5 min-w-0 flex-row items-center pl-item pb-1.5 overflow-clip opacity-70"
+                    "h-2/5 min-w-0 flex-row items-center ps-item pb-1.5 overflow-clip opacity-70"
                 }
                 _ => "hidden",
             };
@@ -1644,7 +1647,7 @@ mod tests {
             left: 12.0,
         };
         assert_eq!(space, expected);
-        assert_eq!(Space::sides("p-list pt-4 pr-1 pb-2"), "px-list pr-1");
+        assert_eq!(Space::sides("p-list pt-4 pe-1 pb-2"), "px-list pe-1");
     }
 
     #[test]

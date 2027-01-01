@@ -13,6 +13,7 @@ use byo::tree::ObjectTree;
 use byo_kit::folders;
 use byo_kit::objects::is;
 use byo_kit::out::{SharedOut, val};
+use byo_kit::tr;
 use byo_peers::{Error, Limits, Peer};
 use byo_remote::keys::{self, FEATURE, KEYS, SHELL};
 use byo_remote::peers::{self, device_of};
@@ -131,12 +132,15 @@ fn tell(out: &SharedOut, peer: &Peer) {
     }
     let name = byo_kit::out::clean(&peer.name, 60).replace('\n', " ");
     let props = [
-        val("app", "Remote Apps"),
+        val("app", tr!("Remote Apps")),
         val("app-id", "org.byo.RemoteApps"),
-        val("summary", format!("“{name}” is signed in on this computer")),
+        val(
+            "summary",
+            tr!("“{name}” is signed in on this computer", name),
+        ),
         val(
             "body",
-            "It can use a terminal and all of your files. You can change this in Settings.",
+            tr!("It can use a terminal and all of your files. You can change this in Settings."),
         ),
     ];
     out.batch(|em| em.upsert("notification", NOTE, &props));

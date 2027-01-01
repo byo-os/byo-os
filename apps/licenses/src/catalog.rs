@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use byo_kit::find::{compare_names, simplify};
+use byo_kit::tr;
 
 use crate::data::{Group, Shipped};
 use crate::spdx::{self, Kind};
@@ -36,14 +37,14 @@ impl Source {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Code => "Code",
-            Self::Art => "Fonts and Images",
-            Self::Data => "Data",
-            Self::Extra => "Optional Software",
-            Self::Debian => "Debian Packages",
+            Self::Code => tr!("Code"),
+            Self::Art => tr!("Fonts and Images"),
+            Self::Data => tr!("Data"),
+            Self::Extra => tr!("Optional Software"),
+            Self::Debian => tr!("Debian Packages"),
             Self::Homebrew => "Homebrew",
             Self::Pacman => "Pacman",
-            Self::Alpine => "Alpine Packages",
+            Self::Alpine => tr!("Alpine Packages"),
         }
     }
 
@@ -169,7 +170,7 @@ impl Package {
             }
             let text = texts::standard(name).unwrap_or_default();
             self.texts.push(Text {
-                label: format!("{name} (standard text)"),
+                label: tr!("{name} (standard text)", name),
                 from: Origin::Usual(name),
                 hash: texts::hash(text),
             });

@@ -1,19 +1,26 @@
 //! What can be set, in the domain `browser`. `BROWSER.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "browser";
 
 const STARTS: Control = Control::Select(&[
-    ("new-tab", "New tab"),
-    ("before", "Tabs from last time"),
-    ("page", "Homepage"),
+    ("new-tab", tr_later!("New tab")),
+    ("before", tr_later!("Tabs from last time")),
+    ("page", tr_later!("Homepage")),
 ]);
 
-const LOOKS: Control = Control::Select(&[("theme", "Match the desktop"), ("plain", "Standard")]);
+const LOOKS: Control = Control::Select(&[
+    ("theme", tr_later!("Match the desktop")),
+    ("plain", tr_later!("Standard")),
+]);
 
 /// What going back or forward with fingers looks like, see `swipe.rs`
-const SWIPES: Control = Control::Select(&[("page", "Move the page"), ("arrow", "Show an arrow")]);
+const SWIPES: Control = Control::Select(&[
+    ("page", tr_later!("Move the page")),
+    ("arrow", tr_later!("Show an arrow")),
+]);
 
 /// Those in `address::ENGINES`
 const ENGINES: Control = Control::Select(&[
@@ -31,66 +38,84 @@ pub static CARDS: [Card; 3] = [
     Card {
         title: "",
         settings: &[
-            setting("start", "new-tab", "On startup, open", "", STARTS),
+            setting(
+                "start",
+                "new-tab",
+                tr_later!("On startup, open"),
+                "",
+                STARTS,
+            ),
             setting(
                 "start-page",
                 "",
-                "Homepage",
+                tr_later!("Homepage"),
                 "",
                 Control::Field("example.org"),
             ),
             setting(
                 "tabs-at-the-side",
                 "false",
-                "Show tabs in the sidebar",
+                tr_later!("Show tabs in the sidebar"),
                 "",
                 Control::Switch,
             ),
-            setting("swipe", "page", "Swipe to go back or forward", "", SWIPES),
+            setting(
+                "swipe",
+                "page",
+                tr_later!("Swipe to go back or forward"),
+                "",
+                SWIPES,
+            ),
             setting(
                 "downloads",
                 "",
-                "Save downloads to",
+                tr_later!("Save downloads to"),
                 "",
-                Control::Folder("Downloads folder"),
+                Control::Folder(tr_later!("Downloads folder")),
             ),
         ],
     },
     Card {
-        title: "Search",
+        title: tr_later!("Search"),
         settings: &[
-            setting("search", "DuckDuckGo", "Search engine", "", ENGINES),
+            setting(
+                "search",
+                "DuckDuckGo",
+                tr_later!("Search engine"),
+                "",
+                ENGINES,
+            ),
             setting(
                 "suggestions",
                 "false",
-                "Show search suggestions",
-                "Sends what you type to the search engine",
+                tr_later!("Show search suggestions"),
+                tr_later!("Sends what you type to the search engine"),
                 Control::Switch,
             ),
         ],
     },
     Card {
-        title: "Websites",
+        title: tr_later!("Websites"),
         settings: &[
             setting(
                 "block-pop-ups",
                 "true",
-                "Block pop-up windows",
+                tr_later!("Block pop-up windows"),
                 "",
                 Control::Switch,
             ),
             setting(
                 "scripts",
                 "true",
-                "Enable JavaScript",
-                "Many websites don’t work without it",
+                tr_later!("Enable JavaScript"),
+                tr_later!("Many websites don’t work without it"),
                 Control::Switch,
             ),
             setting(
                 "page-controls",
                 "theme",
-                "Buttons and text fields",
-                "Lets websites detect your theme, except in private windows",
+                tr_later!("Buttons and text fields"),
+                tr_later!("Lets websites detect your theme, except in private windows"),
                 LOOKS,
             ),
         ],

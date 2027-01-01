@@ -11,6 +11,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::folder::{About, Entry, Folders, Sort};
 use crate::groups::Grouping;
@@ -30,69 +31,69 @@ const SOON: Duration = Duration::from_secs(5);
 
 /// Files that are selected. Those that begin with a star are there with Alt, for the one before them.
 const FILES: [Item; 22] = [
-    ("open", "Open", "Enter"),
-    ("tab", "Open in New Tab", "Ctrl+Enter"),
-    ("with", "Open With", ""),
-    ("contents", "Show Contents", ""),
-    ("extract", "Extract Here", ""),
-    ("extract-to", "Extract To…", ""),
+    ("open", tr_later!("Open"), "Enter"),
+    ("tab", tr_later!("Open in New Tab"), "Ctrl+Enter"),
+    ("with", tr_later!("Open With"), ""),
+    ("contents", tr_later!("Show Contents"), ""),
+    ("extract", tr_later!("Extract Here"), ""),
+    ("extract-to", tr_later!("Extract To…"), ""),
     ("", "", ""),
-    ("cut", "Cut", "Ctrl+X"),
-    ("copy", "Copy", "Ctrl+C"),
-    ("*copy-path", "Copy as Path", "Ctrl+Alt+C"),
-    ("duplicate", "Duplicate", "Ctrl+D"),
-    ("compress", "Compress", ""),
-    ("*compress-tar", "Compress as tar.gz", ""),
-    ("share", "Share…", ""),
-    ("send", "Send To", ""),
+    ("cut", tr_later!("Cut"), "Ctrl+X"),
+    ("copy", tr_later!("Copy"), "Ctrl+C"),
+    ("*copy-path", tr_later!("Copy as Path"), "Ctrl+Alt+C"),
+    ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+    ("compress", tr_later!("Compress"), ""),
+    ("*compress-tar", tr_later!("Compress as tar.gz"), ""),
+    ("share", tr_later!("Share…"), ""),
+    ("send", tr_later!("Send To"), ""),
     ("", "", ""),
-    ("rename", "Rename", "F2"),
-    ("trash", "Move to Trash", "Delete"),
-    ("*delete", "Delete Immediately", "Shift+Delete"),
-    ("info", "Show Info", "Ctrl+I"),
-    ("versions", "Browse Versions", ""),
-    ("favor", "Add to Sidebar", ""),
+    ("rename", tr_later!("Rename"), "F2"),
+    ("trash", tr_later!("Move to Trash"), "Delete"),
+    ("*delete", tr_later!("Delete Immediately"), "Shift+Delete"),
+    ("info", tr_later!("Show Info"), "Ctrl+I"),
+    ("versions", tr_later!("Browse Versions"), ""),
+    ("favor", tr_later!("Add to Sidebar"), ""),
 ];
 
 const FOLDER: [Item; 11] = [
-    ("folder", "New Folder", "Ctrl+Shift+N"),
-    ("paste", "Paste", "Ctrl+V"),
-    ("*move-here", "Move Item Here", "Ctrl+Alt+V"),
+    ("folder", tr_later!("New Folder"), "Ctrl+Shift+N"),
+    ("paste", tr_later!("Paste"), "Ctrl+V"),
+    ("*move-here", tr_later!("Move Item Here"), "Ctrl+Alt+V"),
     ("", "", ""),
-    ("stacks", "Stacks", ""),
-    ("sort", "Sort By", ""),
-    ("size", "Icon Size", ""),
-    ("column", "Show Columns", ""),
-    ("hidden", "Show Hidden Files", "Ctrl+H"),
-    ("info", "Show Info", "Ctrl+I"),
-    ("changes", "Show Changes", ""),
+    ("stacks", tr_later!("Stacks"), ""),
+    ("sort", tr_later!("Sort By"), ""),
+    ("size", tr_later!("Icon Size"), ""),
+    ("column", tr_later!("Show Columns"), ""),
+    ("hidden", tr_later!("Show Hidden Files"), "Ctrl+H"),
+    ("info", tr_later!("Show Info"), "Ctrl+I"),
+    ("changes", tr_later!("Show Changes"), ""),
 ];
 
 /// Files that a source shows, such as those in an archive
 const PLACED: [Item; 13] = [
-    ("open", "Open", "Enter"),
-    ("tab", "Open in New Tab", "Ctrl+Enter"),
-    ("extract-to", "Copy To…", ""),
+    ("open", tr_later!("Open"), "Enter"),
+    ("tab", tr_later!("Open in New Tab"), "Ctrl+Enter"),
+    ("extract-to", tr_later!("Copy To…"), ""),
     ("", "", ""),
-    ("cut", "Cut", "Ctrl+X"),
-    ("copy", "Copy", "Ctrl+C"),
-    ("*copy-path", "Copy as Path", "Ctrl+Alt+C"),
-    ("duplicate", "Duplicate", "Ctrl+D"),
+    ("cut", tr_later!("Cut"), "Ctrl+X"),
+    ("copy", tr_later!("Copy"), "Ctrl+C"),
+    ("*copy-path", tr_later!("Copy as Path"), "Ctrl+Alt+C"),
+    ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
     ("", "", ""),
-    ("rename", "Rename", "F2"),
-    ("delete", "Delete Immediately", "Delete"),
+    ("rename", tr_later!("Rename"), "F2"),
+    ("delete", tr_later!("Delete Immediately"), "Delete"),
     ("", "", ""),
-    ("info", "Show Info", "Ctrl+I"),
+    ("info", tr_later!("Show Info"), "Ctrl+I"),
 ];
 
 const TRASHED: [Item; 4] = [
-    ("restore", "Put Back", ""),
-    ("copy", "Copy", "Ctrl+C"),
+    ("restore", tr_later!("Put Back"), ""),
+    ("copy", tr_later!("Copy"), "Ctrl+C"),
     ("", "", ""),
-    ("delete", "Delete Immediately", "Delete"),
+    ("delete", tr_later!("Delete Immediately"), "Delete"),
 ];
 
-const TRASH: [Item; 1] = [("empty", "Empty Trash", "")];
+const TRASH: [Item; 1] = [("empty", tr_later!("Empty Trash"), "")];
 
 /// What an app can also have done, without keys for it
 pub const ARCHIVES: [&str; 5] = [
@@ -138,10 +139,10 @@ pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
 }
 
 pub(crate) const SORTS: [(Sort, &str); 4] = [
-    (Sort::Name, "Name"),
-    (Sort::Size, "Size"),
-    (Sort::Modified, "Date Modified"),
-    (Sort::Kind, "Kind"),
+    (Sort::Name, tr_later!("Name")),
+    (Sort::Size, tr_later!("Size")),
+    (Sort::Modified, tr_later!("Date Modified")),
+    (Sort::Kind, tr_later!("Kind")),
 ];
 
 impl Status {
@@ -150,8 +151,11 @@ impl Status {
         match self {
             Status::Question(q) => match q.wants {
                 Wants::Yes => &[],
-                Wants::Password => &[("password", "Password")],
-                Wants::NameAndPassword => &[("name", "Name"), ("password", "Password")],
+                Wants::Password => &[("password", tr_later!("Password"))],
+                Wants::NameAndPassword => &[
+                    ("name", tr_later!("Name")),
+                    ("password", tr_later!("Password")),
+                ],
             },
             _ => &[],
         }
@@ -216,7 +220,7 @@ impl View {
         };
         let sources = &page.icons.sources;
         if !sources.can(&entry.path, "move") && !sources.can(&entry.path, "remove") {
-            let text = "This location is read-only".to_owned();
+            let text = tr!("This location is read-only").to_owned();
             return self.say(Some(Status::Error(text)), page);
         }
         let (path, name, is_folder) = (entry.path.clone(), entry.name.clone(), entry.is_folder);
@@ -370,7 +374,8 @@ impl View {
         }
         let id = |part: &str| format!("{}-say{part}", self.prefix);
         let root = place::root_of(&question.place).unwrap_or(question.place.clone());
-        let title = format!("Unlock “{}”", shorten(&crate::view::name_of(&root), 40));
+        let name = shorten(&crate::view::name_of(&root), 40);
+        let title = tr!("Unlock “{name}”", name);
         let mut window = vec![
             val("title", &*title),
             flag("sheet"),
@@ -395,8 +400,8 @@ impl View {
                 let icon = page.icons.of_mount(&root);
                 page.named(&id("-icon"), &icon, 48, "");
                 let actions = Actions::new()
-                    .cancel(&id("-no"), "Cancel")
-                    .confirm(&id("-yes"), "Unlock");
+                    .cancel(&id("-no"), tr!("Cancel"))
+                    .confirm(&id("-yes"), tr!("Unlock"));
                 // The title is next to the icon.
                 let dialog_id = id("-dialog");
                 let dialog = Dialog::new(&dialog_id, "", actions).fills().question();
@@ -411,7 +416,7 @@ impl View {
                         page.text(&id("-text"), &question.text, class);
                         for (i, (name, label)) in fields.iter().enumerate() {
                             let mut props = vec![
-                                val("placeholder", *label),
+                                val("placeholder", tr_now!(label)),
                                 val("events", "input,change"),
                                 val("spelling", "off"),
                                 val("class", "w-full shrink-0"),
@@ -434,8 +439,8 @@ impl View {
             return;
         };
         let alert = Alert::new(title)
-            .text("You can’t undo this action.")
-            .danger("yes", "Delete")
+            .text(tr!("You can’t undo this action."))
+            .danger("yes", tr!("Delete"))
             .cancel();
         let alert = match self.settings.window.as_deref() {
             Some(window) => alert.parent(window),
@@ -477,13 +482,16 @@ impl View {
         let id = |part: &str| format!("{}-{part}", self.prefix);
         let (text, buttons): (_, &[_]) = match &self.status {
             None => return,
-            Some(Status::Busy(text)) => (text, &[("stop", "Stop", "default")]),
-            Some(Status::Error(text)) => (text, &[("no", "OK", "default")]),
+            Some(Status::Busy(text)) => (text, &[("stop", tr!("Stop"), "default")]),
+            Some(Status::Error(text)) => (text, &[("no", tr!("OK"), "default")]),
             Some(Status::Ask(..)) => return,
             Some(status) if !status.fields().is_empty() => return,
             Some(Status::Question(Question { text, .. })) => (
                 text,
-                &[("no", "Cancel", "default"), ("yes", "Continue", "primary")],
+                &[
+                    ("no", tr!("Cancel"), "default"),
+                    ("yes", tr!("Continue"), "primary"),
+                ],
             ),
         };
         let class = "flex-row items-center gap-2 px-3 h-11 shrink-0 border-t border-line";
@@ -518,8 +526,11 @@ impl View {
     pub(crate) fn ask_to_delete(&mut self, paths: Vec<PathBuf>, page: &mut Page) {
         let title = match &paths[..] {
             [] => return,
-            [path] => format!("Delete “{}”?", shorten(&place::name_of(path), 60)),
-            all => format!("Delete {} items?", all.len()),
+            [path] => tr!(
+                "Delete “{name}”?",
+                name = shorten(&place::name_of(path), 60)
+            ),
+            all => trn!("Delete {count} item?", "Delete {count} items?", all.len()),
         };
         self.say(Some(Status::Ask(title, Job::Delete(paths))), page);
     }
@@ -1051,7 +1062,7 @@ impl View {
                     "paste" | "*move-here" => can_paste && can("write"),
                     _ => true,
                 };
-                let mut props = vec![val("label", *label), val("shortcut", *shortcut)];
+                let mut props = vec![val("label", tr_now!(label)), val("shortcut", *shortcut)];
                 byo_kit::page::flag_if(&mut props, "disabled", !is_on);
                 byo_kit::page::flag_if(&mut props, "alternate", name.starts_with('*'));
                 let name = &name.trim_start_matches('*');
@@ -1074,13 +1085,14 @@ impl View {
                         let is_by_hand = self.is_by_hand();
                         if self.can_arrange() && (is_by_hand || self.has_spots()) {
                             let id = format!("{}-do-by-hand", self.prefix);
-                            let mut props = vec![val("label", "Manual"), val("type", "radio")];
+                            let mut props = vec![val("label", tr!("Manual")), val("type", "radio")];
                             byo_kit::page::flag_if(&mut props, "checked", is_by_hand);
                             page.put("menu-item", &id, &props);
                         }
                         for (sort, label) in SORTS {
                             let id = format!("{}-do-by-{}", self.prefix, sort.name());
-                            let mut props = vec![val("label", label), val("type", "radio")];
+                            let mut props =
+                                vec![val("label", tr_now!(label)), val("type", "radio")];
                             byo_kit::page::flag_if(
                                 &mut props,
                                 "checked",
@@ -1091,7 +1103,7 @@ impl View {
                     }),
                     "with" => page.put_with("menu-item", &id, &props, |page| {
                         let id = format!("{}-do-none", self.prefix);
-                        let props = [val("label", "No Apps Available"), flag("disabled")];
+                        let props = [val("label", tr!("No Apps Available")), flag("disabled")];
                         page.put("menu-item", &id, &props);
                     }),
                     "send" => {

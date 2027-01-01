@@ -4,6 +4,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::find::rank;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::{tr, tr_later, tr_now};
 use byo_orchestrator::people::Own;
 
 use crate::model::Names;
@@ -199,9 +200,11 @@ impl Fields {
     /// `has_all` is for rules, which can be about everything.
     pub fn draw(&self, prefix: &'static str, has_all: bool, names: &Names) -> Vec<Part> {
         let action = words::find(&self.action);
-        let mut parts = vec![line(prefix, "action", "Action", |id, page| {
+        let mut parts = vec![line(prefix, "action", tr!("Action"), |id, page| {
             let actions = ACTIONS.iter().filter(|a| has_all || a.name != "all");
-            let options: Vec<_> = actions.map(|a| format!("{}={}", a.name, a.label)).collect();
+            let options: Vec<_> = actions
+                .map(|a| format!("{}={}", a.name, tr_now!(a.label)))
+                .collect();
             let props = [
                 val("options", options.join("\n")),
                 val("value", action.name),
@@ -214,7 +217,11 @@ impl Fields {
             ("part", action.part, &self.part),
             (
                 "of",
-                if action.has_target { "Recipient" } else { "" },
+                if action.has_target {
+                    tr_later!("Recipient")
+                } else {
+                    ""
+                },
                 &self.of,
             ),
         ] {
@@ -224,10 +231,10 @@ impl Fields {
             // An empty type isn't for all, so that nobody allows that by accident.
             let hint = match (has_all, name) {
                 (false, _) => "",
-                (true, "of") => "Any",
-                (true, _) => "Use * for all",
+                (true, "of") => tr!("Any"),
+                (true, _) => tr!("Use * for all"),
             };
-            parts.push(line(prefix, name, label, |_, page| {
+            parts.push(line(prefix, name, tr_now!(label), |_, page| {
                 input.draw(&input.id(prefix, name), hint, "", page);
             }));
         }
@@ -239,7 +246,7 @@ impl Fields {
                 |id, page| {
                     page.view(
                         id,
-                        "w-full shrink-0 flex-row flex-wrap gap-1.5 pl-[108px]",
+                        "w-full shrink-0 flex-row flex-wrap gap-1.5 ps-[108px]",
                         |page| {
                             for (i, name) in suggested.iter().enumerate() {
                                 let props = [val("label", *name), val("size", "sm")];
@@ -268,7 +275,7 @@ pub fn line(prefix: &str, name: &str, label: &str, draw: impl FnOnce(&str, &mut 
             line,
             "w-full shrink-0 flex-row items-center gap-3",
             |page| {
-                let class = "w-24 shrink-0 text-sm text-fg-muted text-right";
+                let class = "w-24 shrink-0 text-sm text-fg-muted text-end";
                 page.text(&format!("{id}-label"), label, class);
                 draw(&id, page);
             },
@@ -292,8 +299,8 @@ pub struct Form {
 impl Form {
     pub fn title(&self) -> &'static str {
         match self.at {
-            Some(_) => "Edit Rule",
-            None => "New Rule",
+            Some(_) => tr!("Edit Rule"),
+            None => tr!("New Rule"),
         }
     }
 
@@ -352,7 +359,7 @@ impl Form {
     }
 
     pub fn draw_text(&self) -> Part {
-        line("rule", "text", "Rule", |_, page| {
+        line("rule", "text", tr!("Rule"), |_, page| {
             let id = self.text.id("rule", "text");
             let hint = "allow event view!click to notes";
             self.text.draw(&id, hint, "font-mono", page);
@@ -360,7 +367,7 @@ impl Form {
     }
 
     pub fn draw_verdict(&self) -> Part {
-        line("rule", "verdict", "Rule type", |id, page| {
+        line("rule", "verdict", tr!("Rule type"), |id, page| {
             let props = [
                 val("options", "allow=Allow\ndeny=Deny"),
                 val("value", if self.allows { "allow" } else { "deny" }),
@@ -394,7 +401,7 @@ pub fn body(title: &str, rows: Vec<Part>, ok: &str) -> Vec<Part> {
         });
     });
     let actions = Actions::new()
-        .cancel("do-cancel", "Cancel")
+        .cancel("do-cancel", tr!("Cancel"))
         .confirm("do-ok", ok);
     let dialog = Dialog::new("sheet-dialog", title, actions).fills();
     vec![dialog.title_in_bar().part(vec![rows])]

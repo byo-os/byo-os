@@ -2,6 +2,7 @@
 
 use crate::color::Color;
 use crate::saved::Saved;
+use byo_kit::{tr, tr_later, tr_now};
 
 const BASIC: [u32; 40] = [
     0xef4444, 0xf97316, 0xf59e0b, 0xeab308, 0x84cc16, 0x22c55e, 0x10b981, 0x14b8a6, 0x06b6d4,
@@ -25,9 +26,9 @@ const DARK: [u32; 20] = [
 
 /// Palettes that are always there: how they are called in props, and what people see
 const BUILT_IN: [(&str, &str, &[u32]); 3] = [
-    ("basic", "Basic", &BASIC),
-    ("pastel", "Pastel", &PASTEL),
-    ("dark", "Dark", &DARK),
+    ("basic", tr_later!("Basic"), &BASIC),
+    ("pastel", tr_later!("Pastel"), &PASTEL),
+    ("dark", tr_later!("Dark"), &DARK),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -48,8 +49,9 @@ impl Palette {
     /// All that there are, with their names
     pub fn all(saved: &Saved) -> Vec<(Self, String)> {
         let built_in = BUILT_IN.iter().enumerate();
-        let built_in = built_in.map(|(i, (_, label, _))| (Self::BuiltIn(i), (*label).to_owned()));
-        let used = [(Self::Recent, "Recent"), (Self::Saved, "Saved")];
+        let built_in =
+            built_in.map(|(i, (_, label, _))| (Self::BuiltIn(i), tr_now!(label).to_owned()));
+        let used = [(Self::Recent, tr!("Recent")), (Self::Saved, tr!("Saved"))];
         let used = used.map(|(palette, label)| (palette, label.to_owned()));
         let own = saved.palettes.iter().enumerate();
         let own = own.map(|(i, p)| (Self::Own(i), p.name.clone()));

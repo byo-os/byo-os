@@ -22,6 +22,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: third_party/patch.sh --check
 
+  # Whether all texts are marked, translated and without mistakes. See libs/strings/STRINGS.md.
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install # version pinned in rust-toolchain.toml
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-strings -- check
+
   check:
     runs-on: ubuntu-latest
     steps:

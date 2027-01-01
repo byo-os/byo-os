@@ -555,7 +555,7 @@ fn rows_that_change_places() {
     has(&out, "skin-form-row");
     let out = t.send("?expand 10 app:p kind=form-group plain order=early");
     has(&out, "@view app_-early-line class=hidden");
-    has(&out, "py-1 gap-2 @max-2xs:gap-2 pr-8");
+    has(&out, "py-1 gap-2 @max-2xs:gap-2 pe-8");
     has(
         &out,
         "@view app_-early-root class=\"relative w-full shrink-0 flex flex-col   \" order=2",

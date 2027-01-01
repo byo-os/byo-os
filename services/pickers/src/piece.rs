@@ -3,6 +3,7 @@
 
 use byo::Prop;
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::color::Color;
 use crate::cx::{Answer, Cx, Frame, Item, Pictures, Step, Told};
@@ -73,10 +74,10 @@ impl Kind {
     fn label(&self) -> &'static str {
         match self {
             Self::Surface(Surface::Slider { channel, .. }) => channel.label(),
-            Self::Surface(Surface::Wheel) => "Hue and saturation",
-            Self::Surface(Surface::Spectrum) => "Spectrum",
-            Self::Crayons => "Crayons",
-            Self::Swatches { .. } => "Colors",
+            Self::Surface(Surface::Wheel) => tr!("Hue and saturation"),
+            Self::Surface(Surface::Spectrum) => tr!("Spectrum"),
+            Self::Crayons => tr!("Crayons"),
+            Self::Swatches { .. } => tr!("Colors"),
         }
     }
 }
@@ -171,6 +172,10 @@ impl Piece {
 }
 
 impl Item for Piece {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.kind = Kind::new(get(props, "kind").unwrap_or_default(), props);
         self.props = props.to_vec();

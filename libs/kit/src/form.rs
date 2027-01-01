@@ -6,6 +6,7 @@ use byo::Prop;
 use crate::out::{flag, val};
 use crate::page::Page;
 use crate::props::get;
+use crate::tr;
 
 /// A group with a title, if that isn't empty. All in it has to be in rows, which have lines between them.
 pub fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
@@ -76,9 +77,14 @@ pub fn movable_row(
 
 /// A cross in a row that takes something away. `what` is its name, for screen readers and hints.
 pub fn remove(id: &str, what: &str, is_disabled: bool, page: &mut Page) {
+    remove_as(id, &tr!("Remove {what}", what), is_disabled, page);
+}
+
+/// The same with all of the label, for what has no name of its own: “Remove Bookmark”
+pub fn remove_as(id: &str, label: &str, is_disabled: bool, page: &mut Page) {
     let mut props = vec![
         val("sign", "close"),
-        val("label", format!("Remove {what}")),
+        val("label", label),
         val("variant", "ghost"),
         val("size", "sm"),
         val("class", "shrink-0"),
@@ -206,7 +212,7 @@ pub fn select_as_wide(id: &str, options: &str, value: &str, width: &str, page: &
     let props = [
         val("options", options),
         val("value", value),
-        val("placeholder", "Choose…"),
+        val("placeholder", tr!("Choose…")),
         val("class", width),
         val("events", "change"),
     ];

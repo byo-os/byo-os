@@ -13,6 +13,7 @@ use byo_kit::files::split_once;
 pub use byo_kit::find::compare_names;
 use byo_kit::types::{self, FOLDER};
 use byo_kit::watch::Watch;
+use byo_kit::{formats, tr, trc};
 
 use crate::Input;
 use crate::facts::Facts;
@@ -266,12 +267,12 @@ impl Folders {
                 std::thread::sleep(pause);
             }
             let content = read(&path).map_err(|e| match e.kind() {
-                io::ErrorKind::NotFound => "This folder doesn’t exist".to_owned(),
+                io::ErrorKind::NotFound => tr!("This folder doesn’t exist").to_owned(),
                 io::ErrorKind::PermissionDenied => {
-                    "You don’t have permission to open this folder".to_owned()
+                    tr!("You don’t have permission to open this folder").to_owned()
                 }
-                io::ErrorKind::NotADirectory => "This isn’t a folder".to_owned(),
-                _ => format!("This folder can’t be opened: {e}"),
+                io::ErrorKind::NotADirectory => tr!("This isn’t a folder").to_owned(),
+                _ => tr!("This folder can’t be opened: {error}", error = e),
             });
             let _ = sender.send(Input::Read(path, content));
         });
@@ -428,43 +429,49 @@ pub fn describe_kind(kind: &str) -> String {
     let (group, rest) = kind.split_once('/').unwrap_or((kind, ""));
     let short = rest.trim_start_matches("x-").split(['+', '.']).next();
     let short = short.unwrap_or_default().to_uppercase();
-    let what = match (group, rest) {
-        _ if kind == FOLDER => return "Folder".to_owned(),
-        _ if kind == types::UNKNOWN => return "File".to_owned(),
-        ("text", "plain") => return "Plain text".to_owned(),
-        ("application", "pdf") => return "PDF document".to_owned(),
+    // Names of companies and so on are too long.
+    let is_short = short.len() <= 10 && !short.is_empty();
+    match (group, rest) {
+        _ if kind == FOLDER => return tr!("Folder").to_owned(),
+        _ if kind == types::UNKNOWN => return tr!("File").to_owned(),
+        ("text", "plain") => return tr!("Plain text").to_owned(),
+        ("application", "pdf") => return tr!("PDF document").to_owned(),
         ("application", "x-executable" | "x-pie-executable") => {
-            return "Executable file".to_owned();
+            return tr!("Executable file").to_owned();
         }
-        ("application", "x-desktop") => return "Application".to_owned(),
+        ("application", "x-desktop") => return tr!("Application").to_owned(),
         ("application", r) if r.contains("wordprocessing") || r.ends_with("msword") => {
-            return "Text document".to_owned();
+            return tr!("Text document").to_owned();
         }
-        ("application", r) if r.contains("opendocument.text") => return "Text document".to_owned(),
+        ("application", r) if r.contains("opendocument.text") => {
+            return tr!("Text document").to_owned();
+        }
         ("application", r) if r.contains("spreadsheet") || r.contains("excel") => {
-            return "Spreadsheet".to_owned();
+            return tr!("Spreadsheet").to_owned();
         }
         ("application", r) if r.contains("presentation") || r.contains("powerpoint") => {
-            return "Presentation".to_owned();
+            return tr!("Presentation").to_owned();
         }
         ("application", r)
             if ["zip", "tar", "7z", "rar", "compress"]
                 .iter()
                 .any(|a| r.contains(a)) =>
         {
-            return "Archive".to_owned();
+            return trc!("file", "Archive").to_owned();
         }
-        ("image", _) => "image",
-        ("video", _) => "video",
-        ("audio", _) => "audio",
-        ("font", _) => "font",
-        ("text", _) => "text file",
-        _ => "file",
-    };
-    // Long ones are names of companies and so on.
-    match short.len() <= 10 && !short.is_empty() {
-        true => format!("{short} {what}"),
-        false => format!("{}{}", what[..1].to_uppercase(), &what[1..]),
+        // Translators: {format} is something like PNG or MP4
+        ("image", _) if is_short => tr!("{format} image", format = short),
+        ("video", _) if is_short => tr!("{format} video", format = short),
+        ("audio", _) if is_short => tr!("{format} audio", format = short),
+        ("font", _) if is_short => tr!("{format} font", format = short),
+        ("text", _) if is_short => tr!("{format} text file", format = short),
+        _ if is_short => tr!("{format} file", format = short),
+        ("image", _) => tr!("Image").to_owned(),
+        ("video", _) => tr!("Video").to_owned(),
+        ("audio", _) => tr!("Audio").to_owned(),
+        ("font", _) => tr!("Font").to_owned(),
+        ("text", _) => tr!("Text file").to_owned(),
+        _ => tr!("File").to_owned(),
     }
 }
 
@@ -549,22 +556,14 @@ pub fn describe_time(time: Option<SystemTime>, now: &jiff::Zoned) -> String {
     };
     let day = time.date();
     if day == now.date() {
-        return time
-            .strftime(&byo_kit::formats::shown("Today at %H:%M"))
-            .to_string();
+        return tr!("Today at {time}", time = formats::time(&time, "%H:%M"));
     }
     if Some(day) == now.date().yesterday().ok() {
-        return time
-            .strftime(&byo_kit::formats::shown("Yesterday at %H:%M"))
-            .to_string();
+        return tr!("Yesterday at {time}", time = formats::time(&time, "%H:%M"));
     }
     match day.year() == now.year() {
-        true => time
-            .strftime(&byo_kit::formats::shown("%-d %b %H:%M"))
-            .to_string(),
-        false => time
-            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
-            .to_string(),
+        true => formats::time(&time, "%-d %b %H:%M"),
+        false => formats::time(&time, "%-d %b %Y"),
     }
 }
 
@@ -761,7 +760,7 @@ fn default_places() -> [Vec<Place>; 2] {
         let name = path.file_name().unwrap_or_default();
         name.to_string_lossy().into_owned()
     };
-    let mut folders = vec![place("Home", home(), "home")];
+    let mut folders = vec![place(tr!("Home"), home(), "home")];
     let special = special_folders().into_iter().filter(|(p, _)| p.is_dir());
     folders.extend(special.map(|(path, role)| place(&name(&path), path, role)));
 
@@ -769,9 +768,9 @@ fn default_places() -> [Vec<Place>; 2] {
     if let Some(trash) = crate::ops::trash_files()
         && (trash.is_dir() || std::fs::create_dir_all(&trash).is_ok())
     {
-        rest.push(place("Trash", trash, "trash"));
+        rest.push(place(tr!("Trash"), trash, "trash"));
     }
-    rest.extend(system::root().map(|root| place("Computer", root, "computer")));
+    rest.extend(system::root().map(|root| place(tr!("Computer"), root, "computer")));
     for path in system::disks() {
         let name = match path.file_name() {
             Some(_) => name(&path),

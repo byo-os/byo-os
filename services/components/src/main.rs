@@ -19,6 +19,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use look::{By, There, names};
 use managers::Here;
@@ -102,7 +103,7 @@ impl Work for Worker {
             return;
         };
         let Some(mut command) = managers::removal(package, &Here) else {
-            let why = "The package manager can’t be found.".to_owned();
+            let why = tr!("The package manager can’t be found.").to_owned();
             let _ = inputs.send(ended(Err(why)));
             return;
         };
@@ -240,12 +241,12 @@ fn row(t: &There) -> [String; COLUMNS.len()] {
     COLUMNS.map(|column| {
         let text = match column {
             "ids" => *id,
-            "names" => component.name,
+            "names" => component.shown_name(),
             "kinds" => *kind,
-            "to" => component.to,
-            "used-by" => return names(t.entry.used_by),
+            "to" => component.shown_to(),
+            "used-by" => return look::apps(t.entry.used_by),
             "from" => component.from,
-            "licenses" => component.license,
+            "licenses" => component.shown_license(),
             "sizes" => match (t.by, t.bytes) {
                 // What it would have
                 (By::Nobody, _) => component.size,
@@ -311,6 +312,7 @@ impl Components {
         };
         new.out
             .batch(|em| em.observe_many(&[items::TYPE, "opener"]));
+        formats::observe(&new.out);
         new.tell();
         new
     }
@@ -327,7 +329,7 @@ impl Components {
             Some(Busy::Removes(entry)) => props.extend([
                 val("busy", entry.id),
                 val("doing", "remove"),
-                val("status", "Removing…"),
+                val("status", tr!("Removing…")),
             ]),
             None => {}
         }
@@ -439,10 +441,10 @@ impl Components {
             }
             let why = match (installer.trouble(), installer.command()) {
                 (Some(why), _) => why.to_owned(),
-                (None, Some(command)) => format!("Run this command in a terminal: {command}"),
-                (None, None) => "There is no version for this computer.".to_owned(),
+                (None, Some(command)) => tr!("Run this command in a terminal: {command}", command),
+                (None, None) => tr!("There is no version for this computer.").to_owned(),
             };
-            self.complain("install", entry.component.name, &why, "");
+            self.complain("install", entry.component.shown_name(), &why, "");
         }
         self.tell();
     }
@@ -460,7 +462,7 @@ impl Components {
             Heard::Changed if installer.is_running() => return self.tell(),
             Heard::Changed => {
                 if let Some(why) = installer.trouble().map(str::to_owned) {
-                    self.complain("install", entry.component.name, &why, "");
+                    self.complain("install", entry.component.shown_name(), &why, "");
                 }
             }
             Heard::Installed => {}
@@ -502,36 +504,45 @@ impl Components {
         } = checked;
         let package = match result {
             Ok(package) => package,
-            Err(why) => return self.complain("remove", entry.component.name, &why, &parent),
+            Err(why) => {
+                return self.complain("remove", entry.component.shown_name(), &why, &parent);
+            }
         };
-        let mut text = format!(
-            "It’s used by {} to {}. You can install it again at any time.",
-            names(entry.used_by),
-            entry.component.to
+        let mut text = tr!(
+            "It’s used by {app} to {purpose}. You can install it again at any time.",
+            app = look::apps(entry.used_by),
+            purpose = entry.component.shown_to(),
         );
         let also = package.map(|p| look::also_in(entry, p)).unwrap_or_default();
         if !also.is_empty() {
-            text += &format!(" This also removes {}.", names(&also));
+            text += " ";
+            text += &tr!("This also removes {name}.", name = names(&also));
         }
         if package.is_some() {
-            text += " Packages that were installed with it aren’t removed.";
+            text += " ";
+            text += tr!("Packages that were installed with it aren’t removed.");
         }
         self.question = Some(Question::Component(entry, package));
-        let alert = Alert::new(&format!("Remove “{}”?", entry.component.name))
-            .text(&text)
-            .danger("remove", "Remove")
-            .cancel();
+        let alert = Alert::new(&tr!(
+            "Remove “{name}”?",
+            name = entry.component.shown_name()
+        ))
+        .text(&text)
+        .danger("remove", tr!("Remove"))
+        .cancel();
         self.put(alert, &parent);
     }
 
     /// The same for what someone else has
     fn ask_about(&mut self, named: Named, parent: &str) {
-        let title = format!("Remove “{}”?", named.item.name);
-        let text = "It isn’t one of the components that can be installed here, so you can’t get it back here.";
+        let title = tr!("Remove “{name}”?", name = named.item.name);
+        let text = tr!(
+            "It isn’t one of the components that can be installed here, so you can’t get it back here."
+        );
         self.question = Some(Question::Item(named));
         let alert = Alert::new(&title)
             .text(text)
-            .danger("remove", "Remove")
+            .danger("remove", tr!("Remove"))
             .cancel();
         self.put(alert, parent);
     }
@@ -550,8 +561,11 @@ impl Components {
 
     fn complain(&mut self, what: &str, name: &str, why: &str, parent: &str) {
         self.question = None;
-        let title = format!("Couldn’t {what} “{name}”");
-        self.put(Alert::new(&title).text(why).button("ok", "OK"), parent);
+        let title = match what {
+            "install" => tr!("Couldn’t install “{name}”", name),
+            _ => tr!("Couldn’t remove “{name}”", name),
+        };
+        self.put(Alert::new(&title).text(why).button("ok", tr!("OK")), parent);
     }
 
     fn answered(&mut self, answer: Answer) {
@@ -575,12 +589,15 @@ impl Components {
 
     fn remove(&mut self, entry: &'static Entry, package: Option<&'static Package>) {
         if self.busy.is_some() {
-            let why = "Wait until the current installation has finished.";
-            return self.complain("remove", entry.component.name, why, "");
+            let why = tr!("Wait until the current installation has finished.");
+            return self.complain("remove", entry.component.shown_name(), why, "");
         }
         self.busy = Some(Busy::Removes(entry));
         let task = [
-            val("title", format!("Removing {}", entry.component.name)),
+            val(
+                "title",
+                tr!("Removing {name}", name = entry.component.shown_name()),
+            ),
             val("app-id", APP),
             val("icon", "sf:trash fd:user-trash"),
         ];
@@ -596,7 +613,7 @@ impl Components {
         let entry = *entry;
         self.out.batch(|em| em.destroy("task", TASK));
         if let Err(why) = result {
-            self.complain("remove", entry.component.name, &why, "");
+            self.complain("remove", entry.component.shown_name(), &why, "");
         }
         self.finish();
     }
@@ -672,7 +689,7 @@ impl Components {
                     && let Some(why) = get(&props, "error")
                 {
                     let why = match why {
-                        "unhandled" => "The program that uses it isn’t running.",
+                        "unhandled" => tr!("The program that uses it isn’t running."),
                         why => why,
                     };
                     self.complain("remove", &name, why, "");
@@ -713,8 +730,13 @@ fn main() {
     for input in inputs {
         match input {
             Input::Commands(commands) => {
+                let is_new = formats::is_new(&commands);
                 for command in commands {
                     components.command(command);
+                }
+                if is_new {
+                    components.version += 1;
+                    components.tell();
                 }
             }
             Input::Looked(all) => components.looked(all),

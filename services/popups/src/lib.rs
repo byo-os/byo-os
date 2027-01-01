@@ -191,6 +191,7 @@ impl Popups {
 
     fn start(&self) {
         self.out.batch(|em| em.observe_many(&OBSERVED));
+        byo_kit::formats::observe(&self.out);
         let mut page = Page::new(());
         draw::frame(&mut page);
         page.send(&self.out);

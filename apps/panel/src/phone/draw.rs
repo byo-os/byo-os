@@ -4,6 +4,7 @@ use std::fmt::Write;
 use std::time::Instant;
 
 use byo_kit::motion::SOFT;
+use byo_kit::{formats, tr, tr_now};
 
 use super::{BANNER_WIDTH, ENDS, Kind, Page, Phone, SHEET_WIDTH};
 use crate::controls::{self, device, first, network, radio, slider};
@@ -190,8 +191,7 @@ fn color(is_white: bool) -> &'static str {
 
 /// The time, with a small sign next to it if there are menus to pull down
 fn clock<W: std::io::Write>(panel: &Panel<W>) -> Part {
-    let format = byo_kit::formats::shown("%H:%M");
-    let time = panel.calendar.now.strftime(&format).to_string();
+    let time = formats::time(panel.calendar.now, "%H:%M");
     let shown = match panel.menus_name() {
         Some(_) => "",
         None => "hidden",
@@ -214,7 +214,7 @@ fn menus<W: std::io::Write>(panel: &Panel<W>) -> Option<Part> {
     let commands = format!(
         "+view phone-app events=pointerdown touch-action=none aria-label={}
             class=\"w-full h-full pointer-events-auto\"",
-        quote(&format!("Menus of {name}"))
+        quote(&tr!("Menus of {app}", app = name))
     );
     Some(kept("phone-app", commands))
 }
@@ -337,7 +337,8 @@ fn battery(battery: &Object, color: &str, has_level: bool) -> String {
     let width = (level / 5.0).round().max(1.0);
     let words = match has_level {
         true => format!(
-            "+text phone-level content=\"{level}%\" class=\"text-[13px] font-medium whitespace-nowrap text-{color}\""
+            "+text phone-level content={} class=\"text-[13px] font-medium whitespace-nowrap text-{color}\"",
+            quote(&formats::percent(level / 100.0))
         ),
         false => String::new(),
     };
@@ -364,8 +365,7 @@ fn notes<W: std::io::Write>(
     let most = if is_sheet { LISTED } else { BANNERS };
     let mut parts = Vec::new();
     if is_sheet {
-        let day = byo_kit::formats::shown("%A, %-d %B");
-        let day = panel.calendar.now.strftime(&day).to_string();
+        let day = formats::time(panel.calendar.now, "%A, %-d %B");
         let commands = format!(
             "+view phone-day class=\"w-full px-1\" {{
                 +text phone-day-t content={} class=\"text-2xl font-semibold text-fg\" }}",
@@ -417,9 +417,12 @@ fn notes<W: std::io::Write>(
         inside.push((id, vec![notification(note, n, &actions, look)]));
     }
     if is_sheet && all.is_empty() {
-        let commands = "+view phone-none class=\"w-full py-4 flex flex-row justify-center\" {
-            +text phone-none-t content=\"No notifications\" class=\"text-sm text-fg-muted\" }";
-        parts.push(Part::new("phone-none", commands.into()));
+        let commands = format!(
+            "+view phone-none class=\"w-full py-4 flex flex-row justify-center\" {{
+            +text phone-none-t content={} class=\"text-sm text-fg-muted\" }}",
+            quote(tr!("No notifications"))
+        );
+        parts.push(Part::new("phone-none", commands));
     }
     parts
 }
@@ -549,12 +552,12 @@ fn ends() -> Part {
         inside += &wide_button(
             &format!("phone-end-{name}"),
             icon,
-            label,
+            tr_now!(label),
             &format!("w-full {CALM}"),
         );
     }
     let look = format!("w-full justify-center {CALM}");
-    inside += &wide_button("phone-end-no", "", "Cancel", &look);
+    inside += &wide_button("phone-end-no", "", tr!("Cancel"), &look);
     let commands = format!("+view phone-ends class=\"w-full flex flex-col gap-2\" {{ {inside} }}");
     Part::new("phone-ends", commands)
 }
@@ -563,7 +566,7 @@ fn ends() -> Part {
 fn sure(name: &str) -> Part {
     let (title, more, label) = crate::system::question(name).unwrap_or_default();
     let look = format!("flex-1 basis-0 justify-center {CALM}");
-    let no = wide_button("phone-end-no", "", "Cancel", &look);
+    let no = wide_button("phone-end-no", "", tr!("Cancel"), &look);
     let look = format!("flex-1 basis-0 justify-center {ON} text-on-accent");
     let yes = wide_button("phone-end-yes", "", label, &look);
     let commands = format!(
@@ -586,9 +589,9 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         let is_on = is(wifi, "on");
         let used = network(tree).filter(|n| text(n, "kind") == "wifi");
         let note = match used {
-            _ if !is_on => "Off",
+            _ if !is_on => tr!("Off"),
             Some(network) => text(network, "name"),
-            None => "Not connected",
+            None => tr!("Not connected"),
         };
         let icon = match is_on {
             true => "sf:wifi fd:network-wireless",
@@ -601,12 +604,12 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         let devices = tree.objects_of_type("bluetooth-device").into_iter();
         let mut used = devices.filter(|d| text(d, "state") == "connected");
         let note = match used.next() {
-            _ if !is_on => "Off",
+            _ if !is_on => tr!("Off"),
             Some(device) => text(device, "name"),
-            None => "On",
+            None => tr!("On"),
         };
         let icon = "fd:bluetooth sf:wave.3.right";
-        radios += &wide("phone-bluetooth", icon, "Bluetooth", note, is_on);
+        radios += &wide("phone-bluetooth", icon, tr!("Bluetooth"), note, is_on);
     }
     if !radios.is_empty() {
         parts.push(row("phone-radios", &radios));
@@ -615,31 +618,34 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     let mut others = small(
         "phone-dark",
         "sf:circle.lefthalf.filled fd:weather-clear-night",
-        "Dark Mode",
+        tr!("Dark Mode"),
         panel.is_dark(),
     );
     others += &small(
         "phone-quiet",
         "sf:bell.slash.fill fd:notifications-disabled",
-        "Quiet",
+        tr!("Quiet"),
         controls.is_quiet,
     );
     if panel.own_settings().is_some() {
         let (icon, label) = match panel.has_sensor() {
-            true => ("sf:rectangle.portrait.rotate fd:rotation-allowed", "Rotate"),
-            false => ("sf:rectangle fd:video-display", "Landscape"),
+            true => (
+                "sf:rectangle.portrait.rotate fd:rotation-allowed",
+                tr!("Rotate"),
+            ),
+            false => ("sf:rectangle fd:video-display", tr!("Landscape")),
         };
         others += &small("phone-turn", icon, label, panel.is_rotation_on());
     }
     if !tree.objects_of_type("capture-tool").is_empty() {
         let camera = "sf:camera.fill fd:camera-photo";
-        others += &small("phone-picture", camera, "Screenshot", false);
+        others += &small("phone-picture", camera, tr!("Screenshot"), false);
     }
     let record = "sf:record.circle fd:media-record";
     if panel.own_recording().is_some() {
-        others += &small("phone-stop", record, "Stop", true);
+        others += &small("phone-stop", record, tr!("Stop"), true);
     } else if !tree.objects_of_type("capture-tool").is_empty() {
-        others += &small("phone-video", record, "Record", false);
+        others += &small("phone-video", record, tr!("Record"), false);
     }
     parts.push(row("phone-switches", &others));
 
@@ -667,8 +673,8 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     parts.extend(tray(panel, look));
 
     let battery = first(tree, "battery").map(|b| {
-        let level = text(b, "level");
-        format!("{level}% · {}", controls::battery_text(b))
+        let level = formats::percent(level_of(b) / 100.0);
+        format!("{level} · {}", controls::battery_text(b))
     });
     let mut buttons = vec![
         ("end", "sf:power fd:system-shutdown"),

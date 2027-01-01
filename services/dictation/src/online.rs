@@ -8,6 +8,7 @@ use std::io::{BufRead, BufReader, Write};
 use std::process::{Command, Stdio};
 
 use byo_kit::address::Address;
+use byo_kit::tr;
 use byo_kit::web::{Stop, quoted};
 use byo_speech::wav::{self, Sound};
 use serde_json::Value;
@@ -120,15 +121,25 @@ impl Online {
             .unwrap_or_default();
         let said = byo_kit::page::cut(&byo_kit::out::clean(said, 1000).replace('\n', " "), 200);
         match status {
-            "000" => format!("{name} isn’t responding."),
+            "000" => tr!("{name} isn’t responding.", name),
             // What it says could have a part of the key in it.
             "401" | "403" => {
-                format!("{name} didn’t accept the key. Check it in the Dictation settings.")
+                tr!(
+                    "{name} didn’t accept the key. Check it in the Dictation settings.",
+                    name
+                )
             }
-            "404" => format!("{name} doesn’t have the model “{}”.", self.model),
-            "429" => format!("{name} doesn’t accept more requests from you at the moment."),
-            _ if !said.is_empty() => format!("{name} says: {said}"),
-            _ => format!("{name} answered with status {status}."),
+            "404" => tr!(
+                "{name} doesn’t have the model “{model}”.",
+                name,
+                model = self.model
+            ),
+            "429" => tr!(
+                "{name} doesn’t accept more requests from you at the moment.",
+                name
+            ),
+            _ if !said.is_empty() => tr!("{name} says: {text}", name, text = said),
+            _ => tr!("{name} answered with status {status}.", name, status),
         }
     }
 }
@@ -235,7 +246,9 @@ impl Engine for Online {
         command.stdin(Stdio::piped()).stdout(Stdio::piped());
         command.stderr(Stdio::from(its_settings));
         let missing = |e: std::io::Error| match e.kind() {
-            std::io::ErrorKind::NotFound => "This requires curl, which isn’t installed.".to_owned(),
+            std::io::ErrorKind::NotFound => {
+                tr!("This requires curl, which isn’t installed.").to_owned()
+            }
             _ => e.to_string(),
         };
         let mut child = command.spawn().map_err(missing)?;
@@ -263,9 +276,9 @@ impl Engine for Online {
         let _ = writer.join();
         match result {
             Ok(Some(text)) => Ok(clean(&text)),
-            Ok(None) => Err(format!(
-                "The answer of {} isn’t the text of a recording.",
-                self.address.name()
+            Ok(None) => Err(tr!(
+                "The answer of {name} isn’t the text of a recording.",
+                name = self.address.name()
             )),
             Err((status, answer)) => Err(self.reason(&status, &answer)),
         }

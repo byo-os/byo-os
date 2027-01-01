@@ -3,6 +3,7 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, cut, flag_if, shorten};
+use byo_kit::{tr, trc, trn};
 use byo_network_firewall::file_name;
 
 use crate::proto::Connection;
@@ -70,17 +71,21 @@ pub fn lasts(name: &str) -> Lasts {
 fn port(connection: &Connection) -> String {
     let name = match connection.port {
         22 => "SSH",
-        25 | 465 | 587 => "Sending mail",
+        25 | 465 | 587 => tr!("Sending mail"),
         53 => "DNS",
         80 => "HTTP",
-        123 => "Time",
+        123 => trc!("port", "Time"),
         443 => "HTTPS",
         143 | 993 => "IMAP",
-        853 => "Encrypted DNS",
+        853 => tr!("Encrypted DNS"),
         _ => "",
     };
     let protocol = connection.protocol.to_uppercase();
-    let port = format!("{protocol} port {}", connection.port);
+    let port = tr!(
+        "{protocol} port {number}",
+        protocol,
+        number = connection.port.to_string()
+    );
     match name {
         "" => port,
         name => format!("{name} ({port})"),
@@ -126,8 +131,8 @@ pub fn draw(of: &Question, around: &Around, page: &mut Page) {
 fn head(of: &Question, number: u32, page: &mut Page) {
     let connection = &of.connection;
     let name = match file_name(&connection.path) {
-        "" => "An unknown program".to_owned(),
-        name => format!("“{}”", shorten(name, 40)),
+        "" => None,
+        name => Some(shorten(name, 40)),
     };
     let to = shorten(connection.to(), 80);
     page.view(
@@ -142,7 +147,10 @@ fn head(of: &Question, number: u32, page: &mut Page) {
             page.put("icon", &format!("icon-{number}"), &props);
             let class = "flex-1 min-w-0 flex-col gap-1";
             page.view(&format!("words-{number}"), class, |page| {
-                let title = format!("Allow {name} to connect to {to}?");
+                let title = match &name {
+                    None => tr!("Allow an unknown program to connect to {to}?", to),
+                    Some(name) => tr!("Allow “{name}” to connect to {to}?", name, to),
+                };
                 let class = "w-full text-base font-semibold text-fg break-words";
                 page.text(&format!("title-{number}"), &title, class);
                 let mut lines = vec![port(connection), shorten(&connection.path, 200)];
@@ -169,7 +177,15 @@ fn choices(of: &Question, around: &Around, page: &mut Page) {
         Lasts::Always => "always",
     };
     let props = [
-        val("options", "once=Once\nrestart=Until restart\nalways=Always"),
+        val(
+            "options",
+            format!(
+                "once={}\nrestart={}\nalways={}",
+                tr!("Once"),
+                tr!("Until restart"),
+                tr!("Always")
+            ),
+        ),
         val("value", lasts),
         val("class", "w-full"),
     ];
@@ -178,7 +194,7 @@ fn choices(of: &Question, around: &Around, page: &mut Page) {
     if of.lasts != Lasts::Once {
         let to = shorten(of.connection.to(), 40);
         let props = [
-            val("label", format!("Only connections to {to}")),
+            val("label", tr!("Only connections to {to}", to)),
             val("checked", of.is_only_there.to_string()),
         ];
         page.put("checkbox", &format!("only-{number}"), &props);
@@ -190,18 +206,20 @@ fn foot(around: &Around, page: &mut Page) {
     let class = "w-full flex-row items-center gap-2";
     page.view(&format!("foot-{number}"), class, |page| {
         let what = match around.allows_unanswered {
-            true => "Allowed if you don’t answer",
-            false => "Denied if you don’t answer",
+            true => tr!("Allowed if you don’t answer"),
+            false => tr!("Denied if you don’t answer"),
         };
         let more = match around.more {
             0 => String::new(),
-            1 => " · 1 more request".to_owned(),
-            n => format!(" · {n} more requests"),
+            n => format!(
+                " · {}",
+                trn!("{count} more request", "{count} more requests", n)
+            ),
         };
         let class = "flex-1 min-w-0 text-xs text-fg-muted";
         page.text(&format!("hint-{number}"), &format!("{what}{more}"), class);
         // None of them is the one that Enter means, as someone may be writing just now.
-        for (name, label) in [("deny", "Deny"), ("allow", "Allow")] {
+        for (name, label) in [("deny", tr!("Deny")), ("allow", tr!("Allow"))] {
             let mut props = vec![val("label", label), val("class", "min-w-20 shrink-0")];
             flag_if(&mut props, "disabled", !around.is_ready);
             page.put("button", &format!("{name}-{number}"), &props);

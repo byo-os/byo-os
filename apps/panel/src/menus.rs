@@ -7,6 +7,7 @@ use std::io::Write;
 
 use byo::Prop;
 use byo_kit::bar::{self, Title};
+use byo_kit::tr;
 
 use crate::draw::{HEIGHT, Look, Part, quote};
 use crate::{Panel, is, prop, text};
@@ -208,7 +209,7 @@ impl<W: Write> Panel<W> {
         for (n, title) in self.bar_titles().iter().enumerate() {
             // The menu itself already has the name of the app.
             let label = if title.is_app {
-                "Application"
+                tr!("Application")
             } else {
                 title.label
             };
@@ -253,7 +254,7 @@ impl<W: Write> Panel<W> {
         let window = self.bar_window().map(|w| text(w, "window"));
         let window = window.map_or(String::new(), |w| format!("window={w}"));
         let app = titles.iter().find(|t| t.is_app);
-        let name = app.map_or("Menu", |t| t.label);
+        let name = app.map_or(tr!("Menu"), |t| t.label);
         let mut all = vec![Float {
             key: MAIN.to_owned(),
             props: format!("title={} min-width={WIDTH} stays {window}", quote(name)),

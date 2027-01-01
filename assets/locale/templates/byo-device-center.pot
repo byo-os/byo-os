@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr ""
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr ""

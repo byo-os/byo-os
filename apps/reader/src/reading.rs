@@ -610,7 +610,7 @@ impl Reading {
             ];
             page.put_with("view", &name("window"), &window, |page| {
                 let lines = [
-                    val("class", "absolute top-0 left-0 flex-col"),
+                    val("class", "absolute top-0 start-0 flex-col"),
                     val("width", style.width.to_string()),
                     val("translate-y", format!("{:.2}", -top)),
                 ];

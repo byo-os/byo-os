@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr ""
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr ""
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr ""
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr ""
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr ""
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr ""

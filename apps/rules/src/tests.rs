@@ -139,7 +139,10 @@ fn programs_and_their_rules() {
     let out = t.choose(&Place::Profile("app".into()));
     has_all(
         &out,
-        &["Used by Notes, panel", "Your rules for the profile “app”"],
+        &[
+            "Used by Notes and panel",
+            "Your rules for the profile “app”",
+        ],
     );
     t.send("!input 0 filter value=screen");
     assert_eq!(t.0.rows.len(), 2);

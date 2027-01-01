@@ -9,6 +9,7 @@ use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
 use byo_kit::{context as popup, form};
+use byo_kit::{formats, tr, tr_later, trc_later, trn};
 
 use super::{APP, App, Ask, Draft, Entry, Kind, Phase, Sheet};
 use crate::disk::{Info, Snapshot};
@@ -22,8 +23,15 @@ pub const NARROW: f64 = 700.0;
 const ROW: u32 = 60;
 
 /// For the panel that opens files
-pub const DISCS: &str = "Disc images:*.iso *.img;All files:*";
-pub const DISKS: &str = "Disk images:*.qcow2 *.img *.raw *.vdi *.vhd *.vhdx *.vmdk;All files:*";
+/// Filters for file dialogs: images of discs, and of disks
+pub fn discs() -> String {
+    format!("{}:*.iso *.img;{}:*", tr!("Disc images"), tr!("All files"))
+}
+
+pub fn disks() -> String {
+    let (disks, all) = (tr!("Disk images"), tr!("All files"));
+    format!("{disks}:*.qcow2 *.img *.raw *.vdi *.vhd *.vhdx *.vmdk;{all}:*")
+}
 
 /// What someone has to type in the machine to see the shared folder
 pub const MOUNT: &str = "sudo mount -t 9p -o trans=virtio,version=9p2000.L shared /mnt";
@@ -36,41 +44,41 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Machine…", "Ctrl+N"),
+            ("new", tr_later!("New Machine…"), "Ctrl+N"),
             LINE,
-            ("show-files", "Show in Files", ""),
-            ("trash", "Move to Trash…", "Ctrl+Backspace"),
+            ("show-files", tr_later!("Show in Files"), ""),
+            ("trash", tr_later!("Move to Trash…"), "Ctrl+Backspace"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Machine",
+        trc_later!("menu", "Machine"),
         &[
-            ("toggle", "Start", "Ctrl+R"),
-            ("stop", "Shut Down", ""),
-            ("reset", "Restart…", ""),
-            ("force", "Force Stop…", ""),
+            ("toggle", tr_later!("Start"), "Ctrl+R"),
+            ("stop", tr_later!("Shut Down"), ""),
+            ("reset", tr_later!("Restart…"), ""),
+            ("force", tr_later!("Force Stop…"), ""),
             LINE,
-            ("cd", "Choose Disc Image…", ""),
-            ("eject", "Eject Disc Image", "Ctrl+E"),
+            ("cd", tr_later!("Choose Disc Image…"), ""),
+            ("eject", tr_later!("Eject Disc Image"), "Ctrl+E"),
             LINE,
-            ("snapshot", "Take Snapshot…", ""),
+            ("snapshot", tr_later!("Take Snapshot…"), ""),
             LINE,
-            ("keys", "Send Ctrl+Alt+Delete", ""),
+            ("keys", tr_later!("Send Ctrl+Alt+Delete"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("details", "Show Machine Settings", "Ctrl+I"),
-            ("full", "Full Screen", "F11"),
+            ("details", tr_later!("Show Machine Settings"), "Ctrl+I"),
+            ("full", tr_later!("Full Screen"), "F11"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
@@ -82,7 +90,7 @@ pub fn pixels(key: &str) -> String {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Virtual Machines"),
+        val("title", tr!("Virtual Machines")),
         val("app-id", APP),
         val("zoom", "fill"),
         val("width", "1080"),
@@ -96,7 +104,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", "Virtual Machines");
+                split::phone_bar(page, "w", tr!("Virtual Machines"));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
@@ -194,9 +202,9 @@ fn text(id: &str, text: &str, class: &str) -> Part {
 /// The label of what starts a machine, or stops it for a moment
 fn toggle(app: &App) -> (&'static str, &'static str) {
     match app.run().map(|r| r.phase) {
-        None => ("Start", "sf:play.fill fd:media-playback-start"),
-        Some(Phase::Paused) => ("Resume", "sf:play.fill fd:media-playback-start"),
-        Some(_) => ("Pause", "sf:pause.fill fd:media-playback-pause"),
+        None => (tr!("Start"), "sf:play.fill fd:media-playback-start"),
+        Some(Phase::Paused) => (tr!("Resume"), "sf:play.fill fd:media-playback-start"),
+        Some(_) => (tr!("Pause"), "sf:pause.fill fd:media-playback-pause"),
     }
 }
 
@@ -210,7 +218,11 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() && app.entry().is_some() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(button(
+            "back",
+            "sf:chevron.left fd:go-previous",
+            tr!("Back"),
+        ));
     }
     let (path, name) = match app.entry() {
         Some(entry) => (Some(entry.folder.as_path()), entry.name()),
@@ -219,24 +231,25 @@ fn bar(app: &App) -> Vec<Part> {
     all.push(titles::item("w", path, &name, ""));
     let (label, icon) = toggle(app);
     let shown = match app.shows_details {
-        true => ("sf:display fd:video-display", "Show Screen"),
-        false => ("sf:slider.horizontal.3 fd:configure", "Machine Settings"),
+        true => ("sf:display fd:video-display", tr!("Show Screen")),
+        false => (
+            "sf:slider.horizontal.3 fd:configure",
+            tr!("Machine Settings"),
+        ),
     };
     all.extend([
-        button("new", NEW, "New Machine"),
+        button("new", NEW, tr!("New Machine")),
         button("toggle", icon, label),
-        button("stop", "sf:power fd:system-shutdown", "Shut Down"),
+        button("stop", "sf:power fd:system-shutdown", tr!("Shut Down")),
         button("details", shown.0, shown.1),
         button(
             "full",
             "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
-            "Full Screen",
+            tr!("Full Screen"),
         ),
     ]);
     all
 }
-
-const EMPTY: &str = "Create a machine, or drop a disc or disk image here.";
 
 /// What can't be in two places at once: narrow windows have it at the side while nothing else is shown.
 fn is_at_side(app: &App) -> bool {
@@ -257,7 +270,7 @@ fn side(app: &App) -> Vec<Part> {
         if app.entries.is_empty() {
             all.push(nothing(app));
         }
-        let mut props = vec![val("label", "New Machine…"), val("class", "w-full")];
+        let mut props = vec![val("label", tr!("New Machine…")), val("class", "w-full")];
         flag_if(&mut props, "disabled", !app.can("new"));
         all.push(Part::new("button", "do-new-side", |id, page| {
             page.put("button", id, &props);
@@ -280,7 +293,7 @@ fn problem(app: &App) -> Option<Part> {
                 page.put("icon", "problem-icon", &icon);
                 let what = clean(&app.problem, 400);
                 page.text("problem-text", &what, "flex-1 min-w-0 text-sm text-fg");
-                let props = [val("label", "OK"), val("size", "sm")];
+                let props = [val("label", tr!("OK")), val("size", "sm")];
                 page.put("button", "do-hide-problem", &props);
             });
         })
@@ -335,7 +348,7 @@ fn item(index: usize, entry: &Entry) -> Part {
 fn nothing(app: &App) -> Part {
     let has_qemu = app.found.as_ref().is_some_and(|f| !f.archs().is_empty());
     if app.found.is_none() || !app.is_known {
-        return Empty::line("Looking for machines…").part("empty");
+        return Empty::line(tr!("Looking for machines…")).part("empty");
     }
     if !has_qemu || app.tool().is_none() {
         return Part::new("view", "empty", |id, page| {
@@ -343,11 +356,13 @@ fn nothing(app: &App) -> Part {
         });
     }
     if !app.entries.is_empty() {
-        return Empty::new("No Machine Selected").part("empty");
+        return Empty::new(tr!("No Machine Selected")).part("empty");
     }
-    let mut nothing = Empty::new("No Machines").icon(MACHINE).note(EMPTY);
+    let mut nothing = Empty::new(tr!("No Machines"))
+        .icon(MACHINE)
+        .note(tr!("Create a machine, or drop a disc or disk image here."));
     if !app.is_narrow() {
-        nothing = nothing.button("do-new-first", "New Machine…", "primary");
+        nothing = nothing.button("do-new-first", tr!("New Machine…"), "primary");
     }
     nothing.part("empty")
 }
@@ -376,7 +391,7 @@ fn stage(app: &App, is_covered: bool) -> Vec<Part> {
         Err(why) => broken(why),
         Ok(_) if is_starting => {
             let class = "text-sm text-fg-muted text-center w-full flex-1";
-            text("starting", "Starting…", class)
+            text("starting", tr!("Starting…"), class)
         }
         Ok(machine) => details(app, entry, machine),
     });
@@ -388,10 +403,10 @@ fn broken(why: &str) -> Part {
         let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
         page.view(id, class, |page| {
             let class = "text-lg font-semibold text-fg text-center";
-            page.text("broken-title", "This machine can’t be opened", class);
+            page.text("broken-title", tr!("This machine can’t be opened"), class);
             let class = "text-sm text-fg-muted text-center max-w-md";
             page.text("broken-why", &clean(why, 400), class);
-            let props = [val("label", "Show in Files")];
+            let props = [val("label", tr!("Show in Files"))];
             page.put("button", "do-show-files", &props);
         });
     })
@@ -441,9 +456,9 @@ fn hint(app: &App) -> Part {
     };
     let is_paused = app.run().is_some_and(|r| r.phase == Phase::Paused);
     let hint = match (is_paused, app.typing.is_some()) {
-        (true, _) => "Paused".to_owned(),
-        (_, true) => format!("Press {keys} to release the keyboard"),
-        _ => "Select the screen to use the machine".to_owned(),
+        (true, _) => tr!("Paused").to_owned(),
+        (_, true) => tr!("Press {keys} to release the keyboard", keys),
+        _ => tr!("Select the screen to use the machine").to_owned(),
     };
     text(
         "hint",
@@ -458,9 +473,9 @@ fn hint(app: &App) -> Part {
 pub fn size(bytes: u64) -> String {
     let gigabytes = bytes as f64 / f64::from(1 << 30);
     match gigabytes {
-        size if size < 0.1 => format!("{} MB", bytes >> 20),
-        size if size >= 10.0 || size.fract() < 0.05 => format!("{size:.0} GB"),
-        size => format!("{size:.1} GB"),
+        size if size < 0.1 => tr!("{size} MB", size = bytes >> 20),
+        size if size >= 10.0 => tr!("{size} GB", size = formats::number(size, 0)),
+        size => tr!("{size} GB", size = formats::number(size, 1)),
     }
 }
 
@@ -487,11 +502,16 @@ fn cpus(id: &str, machine: &Machine, page: &mut Page) {
     number(id, machine.cpus.to_string(), limits, "", page);
 }
 
+fn gigabytes() -> String {
+    // Translators: gigabytes, after a number
+    format!(" {}", tr!("GB"))
+}
+
 fn memory(id: &str, machine: &Machine, page: &mut Page) {
     let now = f64::from(machine.memory) / 1024.0;
     let most = (f64::from(system::memory()) / 1024.0).floor().max(now);
     let limits = ["0.5".to_owned(), "0.5".to_owned(), most.to_string()];
-    number(id, now.to_string(), limits, " GB", page);
+    number(id, now.to_string(), limits, &gigabytes(), page);
 }
 
 fn systems(id: &str, value: System, page: &mut Page) {
@@ -514,10 +534,10 @@ fn slow(app: &App, arch: Arch) -> Option<String> {
     match &app.program(arch)?.speed {
         Speed::Fast(_) => None,
         Speed::Different => Some(
-            "This machine has a different kind of processor than this computer, so it will be slow."
+            tr!("This machine has a different kind of processor than this computer, so it will be slow.")
                 .to_owned(),
         ),
-        Speed::Slow(why) => Some(format!("This machine will be slow. {why}")),
+        Speed::Slow(why) => Some(tr!("This machine will be slow. {reason}", reason = why)),
     }
 }
 
@@ -532,10 +552,10 @@ fn details(app: &App, entry: &Entry, machine: &Machine) -> Part {
             let mut notes: Vec<_> = slow(app, machine.arch).into_iter().collect();
             if app.program(machine.arch).is_none() {
                 let arch = machine.arch.label();
-                notes.push(format!("Install QEMU for {arch} to run this machine."));
+                notes.push(tr!("Install QEMU for {arch} to run this machine.", arch));
             }
             if entry.runs() {
-                notes.push("Changes take effect the next time it starts.".to_owned());
+                notes.push(tr!("Changes take effect the next time it starts.").to_owned());
             }
             if !notes.is_empty() {
                 let class = "text-sm text-fg-muted w-full shrink-0 pb-3";
@@ -552,8 +572,8 @@ fn details(app: &App, entry: &Entry, machine: &Machine) -> Part {
 }
 
 fn general(machine: &Machine, page: &mut Page) {
-    form::card("general", "General", page, |page| {
-        form::row("name", "Name", "", page, |page| {
+    form::card("general", tr!("General"), page, |page| {
+        form::row("name", tr!("Name"), "", page, |page| {
             let props = [
                 val("value", &*machine.name),
                 val("spelling", "off"),
@@ -562,85 +582,94 @@ fn general(machine: &Machine, page: &mut Page) {
             ];
             page.put("text-field", "set-name", &props);
         });
-        let note = "Chooses devices that the system has drivers for";
-        form::row("system", "System", note, page, |page| {
+        let note = tr!("Chooses devices that the system has drivers for");
+        form::row("system", tr!("System"), note, page, |page| {
             systems("set-system", machine.system, page);
         });
     });
 }
 
 fn hardware(machine: &Machine, page: &mut Page) {
-    form::card("hardware", "Hardware", page, |page| {
-        form::row("arch", "Architecture", "", page, |page| {
+    form::card("hardware", tr!("Hardware"), page, |page| {
+        form::row("arch", tr!("Architecture"), "", page, |page| {
             let class = "text-sm text-fg-muted";
             page.text("arch-value", machine.arch.label(), class);
         });
-        form::row("cpus", "Processors", "", page, |page| {
+        form::row("cpus", tr!("Processors"), "", page, |page| {
             cpus("set-cpus", machine, page);
         });
-        form::row("memory", "Memory", "", page, |page| {
+        form::row("memory", tr!("Memory"), "", page, |page| {
             memory("set-memory", machine, page);
         });
         if machine.arch == Arch::X86 {
             let note =
-                "Installed systems usually only start with the one they were installed with.";
-            form::row("firmware", "Firmware", note, page, |page| {
+                tr!("Installed systems usually only start with the one they were installed with.");
+            form::row("firmware", tr!("Firmware"), note, page, |page| {
                 let value = if machine.is_uefi { "uefi" } else { "bios" };
                 let options = "uefi=UEFI\nbios=BIOS";
                 form::select_as_wide("set-firmware", options, value, "w-40", page);
             });
         }
-        let note = "Sharper on high-resolution displays, but slower";
-        form::row("sharp", "Full resolution", note, page, |page| {
+        let note = tr!("Sharper on high-resolution displays, but slower");
+        form::row("sharp", tr!("Full resolution"), note, page, |page| {
             form::switch("set-sharp", machine.is_sharp, page);
         });
-        form::row("sound", "Sound", "", page, |page| {
+        form::row("sound", tr!("Sound"), "", page, |page| {
             form::switch("set-sound", machine.has_sound, page);
         });
     });
 }
 
 fn storage(app: &App, entry: &Entry, machine: &Machine, page: &mut Page) {
-    form::card("storage", "Storage", page, |page| {
+    form::card("storage", tr!("Storage"), page, |page| {
         let note = match &entry.disk {
             None => String::new(),
             Some(Err(why)) => clean(why, 300),
-            Some(Ok(disk)) => format!("{}, {} used", size(disk.size), size(disk.used)),
+            Some(Ok(disk)) => tr!(
+                "{size}, {used} used",
+                size = size(disk.size),
+                used = size(disk.used)
+            ),
         };
-        form::row("disk", "Disk", &note, page, |page| {
+        form::row("disk", tr!("Disk"), &note, page, |page| {
             let can = app.can("grow") && matches!(entry.disk, Some(Ok(_)));
-            buttons_of("disk-buttons", &[("do-grow", "Enlarge…", can)], page);
+            buttons_of("disk-buttons", &[("do-grow", tr!("Enlarge…"), can)], page);
         });
         let note = match &machine.cd {
             Some(path) => file_name(path),
-            None => "None".to_owned(),
+            None => tr!("None").to_owned(),
         };
-        form::row("cd", "Disc image", &note, page, |page| {
+        form::row("cd", tr!("Disc image"), &note, page, |page| {
             let buttons = [
-                ("do-eject", "Eject", app.can("eject")),
-                ("do-cd", "Choose…", true),
+                ("do-eject", tr!("Eject"), app.can("eject")),
+                ("do-cd", tr!("Choose…"), true),
             ];
             buttons_of("cd-buttons", &buttons, page);
         });
-        form::row("cd-first", "Start from the disc image", "", page, |page| {
-            form::switch("set-cd-first", machine.cd_first, page);
-        });
+        form::row(
+            "cd-first",
+            tr!("Start from the disc image"),
+            "",
+            page,
+            |page| {
+                form::switch("set-cd-first", machine.cd_first, page);
+            },
+        );
     });
 }
 
 fn date(seconds: i64) -> String {
     let time = jiff::Timestamp::from_second(seconds).unwrap_or_default();
     let time = time.to_zoned(jiff::tz::TimeZone::system());
-    time.strftime(&byo_kit::formats::shown("%-d %b %Y, %H:%M"))
-        .to_string()
+    formats::time(&time, "%-d %b %Y, %H:%M")
 }
 
 fn snapshots(app: &App, entry: &Entry, page: &mut Page) {
     let none = Info::default();
     let info = entry.disk.as_ref().and_then(|d| d.as_ref().ok());
     let info = info.unwrap_or(&none);
-    let note = "Snapshots contain the disk, but not what is open in memory.";
-    form::card_with_note("snapshots", "Snapshots", note, page, |page| {
+    let note = tr!("Snapshots contain the disk, but not what is open in memory.");
+    form::card_with_note("snapshots", tr!("Snapshots"), note, page, |page| {
         for (i, Snapshot { name, time, .. }) in info.snapshots.iter().enumerate() {
             let name = clean(name, 60);
             form::row(
@@ -651,27 +680,29 @@ fn snapshots(app: &App, entry: &Entry, page: &mut Page) {
                 |page| {
                     let (restore, forget) = (format!("do-restore-{i}"), format!("do-forget-{i}"));
                     let buttons = [
-                        (&*restore, "Restore…", !entry.runs() && !entry.is_busy),
-                        (&*forget, "Delete…", !entry.is_busy),
+                        (&*restore, tr!("Restore…"), !entry.runs() && !entry.is_busy),
+                        (&*forget, tr!("Delete…"), !entry.is_busy),
                     ];
                     buttons_of(&format!("snapshot-{i}-buttons"), &buttons, page);
                 },
             );
         }
         form::plain_row("snapshot-new", page, |page| {
-            let buttons = [("do-snapshot", "Take Snapshot…", app.can("snapshot"))];
+            let buttons = [("do-snapshot", tr!("Take Snapshot…"), app.can("snapshot"))];
             buttons_of("snapshot-new-buttons", &buttons, page);
         });
     });
 }
 
 fn network(machine: &Machine, page: &mut Page) {
-    form::card("network", "Network", page, |page| {
-        form::row("network", "Network", "", page, |page| {
+    form::card("network", tr!("Network"), page, |page| {
+        form::row("network", tr!("Network"), "", page, |page| {
             form::switch("set-network", machine.has_network, page);
         });
-        let note = "The port on this computer, then the one in the machine. Only this computer can use them.";
-        form::row("ports", "Forwarded ports", note, page, |page| {
+        let note = tr!(
+            "The port on this computer, then the one in the machine. Only this computer can use them."
+        );
+        form::row("ports", tr!("Forwarded ports"), note, page, |page| {
             let ports: Vec<_> = machine.ports.iter().map(Port::to_string).collect();
             let mut props = vec![
                 val("value", ports.join(", ")),
@@ -687,13 +718,13 @@ fn network(machine: &Machine, page: &mut Page) {
 }
 
 fn sharing(app: &App, machine: &Machine, page: &mut Page) {
-    form::card("sharing", "Sharing", page, |page| {
+    form::card("sharing", tr!("Sharing"), page, |page| {
         let has_agent = app.program(machine.arch).is_none_or(|p| p.has_agent);
         let note = match has_agent {
-            true => "Requires “spice-vdagent” in the machine",
-            false => "This version of QEMU doesn’t support it.",
+            true => tr!("Requires “spice-vdagent” in the machine"),
+            false => tr!("This version of QEMU doesn’t support it."),
         };
-        form::row("clipboard", "Share clipboard", note, page, |page| {
+        form::row("clipboard", tr!("Share clipboard"), note, page, |page| {
             form::switch("set-clipboard", machine.has_clipboard, page);
         });
         if machine.system != System::Linux {
@@ -701,23 +732,30 @@ fn sharing(app: &App, machine: &Machine, page: &mut Page) {
         }
         let note = match &machine.folder {
             Some(path) => shorten(&clean(&path.to_string_lossy(), 500), 60),
-            None => "None".to_owned(),
+            None => tr!("None").to_owned(),
         };
-        form::row("folder", "Shared folder", &note, page, |page| {
+        form::row("folder", tr!("Shared folder"), &note, page, |page| {
             let buttons = [
-                ("do-no-folder", "Remove", machine.folder.is_some()),
-                ("do-folder", "Choose…", true),
+                ("do-no-folder", tr!("Remove"), machine.folder.is_some()),
+                ("do-folder", tr!("Choose…"), true),
             ];
             buttons_of("folder-buttons", &buttons, page);
         });
         if machine.folder.is_some() {
-            form::row("write", "Allow changes", "", page, |page| {
+            form::row("write", tr!("Allow changes"), "", page, |page| {
                 form::switch("set-write", machine.can_write, page);
             });
-            let note = format!("Run this in the machine to open it in “/mnt”: {MOUNT}");
+            let note = tr!(
+                "Run this in the machine to open it in “/mnt”: {command}",
+                command = MOUNT
+            );
             debug_assert!(MOUNT.contains(SHARE));
-            form::row("mount", "Command", &note, page, |page| {
-                buttons_of("mount-buttons", &[("do-copy-mount", "Copy", true)], page);
+            form::row("mount", tr!("Command"), &note, page, |page| {
+                buttons_of(
+                    "mount-buttons",
+                    &[("do-copy-mount", tr!("Copy"), true)],
+                    page,
+                );
             });
         }
     });
@@ -729,7 +767,7 @@ const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 /// The one for a new machine
 pub fn sheet(page: &mut Page) {
-    byo_kit::page::Sheet::new(APP, "New Machine", 540).window(page, |_| ());
+    byo_kit::page::Sheet::new(APP, tr!("New Machine"), 540).window(page, |_| ());
 }
 
 fn new(app: &App, draft: &Draft) -> Vec<Part> {
@@ -743,7 +781,12 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
         let props = [
             val(
                 "options",
-                "disc=Disc Image\ndisk=Disk Image\nempty=Empty Disk",
+                format!(
+                    "disc={}\ndisk={}\nempty={}",
+                    tr!("Disc Image"),
+                    tr!("Disk Image"),
+                    tr!("Empty Disk")
+                ),
             ),
             val("value", kind),
             val("class", "w-full shrink-0"),
@@ -751,9 +794,9 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
         page.put("segmented", id, &props);
     })];
     let note = match draft.kind {
-        Kind::Disc => "Installs a system from an ISO file.",
-        Kind::Disk => "Copies a disk that already has a system. The original stays as it is.",
-        Kind::Empty => "Creates a machine without a system.",
+        Kind::Disc => tr!("Installs a system from an ISO file."),
+        Kind::Disk => tr!("Copies a disk that already has a system. The original stays as it is."),
+        Kind::Empty => tr!("Creates a machine without a system."),
     };
     all.push(text("new-note", note, NOTE));
     let archs = app.found.as_ref().map(|f| f.archs()).unwrap_or_default();
@@ -762,12 +805,12 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
             form::card("new-card", "", page, |page| {
                 if draft.kind != Kind::Empty {
                     let file = draft.file.as_deref();
-                    let note = file.map_or("None".to_owned(), file_name);
-                    form::row("new-file", "Image", &note, page, |page| {
-                        page.put("button", "sheet-file", &[val("label", "Choose…")]);
+                    let note = file.map_or(tr!("None").to_owned(), file_name);
+                    form::row("new-file", tr!("Image"), &note, page, |page| {
+                        page.put("button", "sheet-file", &[val("label", tr!("Choose…"))]);
                     });
                 }
-                form::row("new-name", "Name", "", page, |page| {
+                form::row("new-name", tr!("Name"), "", page, |page| {
                     let props = [
                         val("value", &*machine.name),
                         val("spelling", "off"),
@@ -776,11 +819,11 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
                     ];
                     page.put("text-field", "new-name", &props);
                 });
-                form::row("new-system", "System", "", page, |page| {
+                form::row("new-system", tr!("System"), "", page, |page| {
                     systems("new-system", machine.system, page);
                 });
                 if archs.len() > 1 {
-                    form::row("new-arch", "Architecture", "", page, |page| {
+                    form::row("new-arch", tr!("Architecture"), "", page, |page| {
                         let options = archs.iter();
                         let options = options.map(|a| format!("{}={}", a.name(), a.label()));
                         let options = options.collect::<Vec<_>>().join("\n");
@@ -788,17 +831,23 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
                         form::select_as_wide("new-arch", &options, value, "w-56", page);
                     });
                 }
-                form::row("new-cpus", "Processors", "", page, |page| {
+                form::row("new-cpus", tr!("Processors"), "", page, |page| {
                     cpus("new-cpus", machine, page);
                 });
-                form::row("new-memory", "Memory", "", page, |page| {
+                form::row("new-memory", tr!("Memory"), "", page, |page| {
                     memory("new-memory", machine, page);
                 });
                 if draft.kind != Kind::Disk {
-                    let note = "Only takes up space on this computer once it’s used";
-                    form::row("new-disk", "Disk size", note, page, |page| {
+                    let note = tr!("Only takes up space on this computer once it’s used");
+                    form::row("new-disk", tr!("Disk size"), note, page, |page| {
                         let limits = ["1", "10", "2000"].map(str::to_owned);
-                        number("new-disk", draft.disk.to_string(), limits, " GB", page);
+                        number(
+                            "new-disk",
+                            draft.disk.to_string(),
+                            limits,
+                            &gigabytes(),
+                            page,
+                        );
                     });
                 }
             });
@@ -806,17 +855,17 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
     }));
     let mut notes: Vec<_> = slow(app, machine.arch).into_iter().collect();
     if machine.system == System::Windows {
-        let note = "Windows 11 requires a TPM, which these machines don’t have.";
+        let note = tr!("Windows 11 requires a TPM, which these machines don’t have.");
         notes.push(note.to_owned());
     }
     if !notes.is_empty() {
         all.push(text("new-warning", &notes.join(" "), NOTE));
     }
     let actions = Actions::new()
-        .cancel("sheet-cancel", "Cancel")
-        .confirm("sheet-create", "Create")
+        .cancel("sheet-cancel", tr!("Cancel"))
+        .confirm("sheet-create", tr!("Create"))
         .disabled_if(!app.is_draft_complete());
-    let dialog = Dialog::new("sheet-dialog", "New Virtual Machine", actions);
+    let dialog = Dialog::new("sheet-dialog", tr!("New Virtual Machine"), actions);
     vec![dialog.fills().part(all)]
 }
 
@@ -829,8 +878,8 @@ fn creating(draft: &Draft, percent: f64) -> Vec<Part> {
         }
         page.put("progress-bar", id, &props);
     });
-    let title = format!("Creating “{name}”…");
-    let actions = Actions::new().cancel("sheet-cancel", "Cancel");
+    let title = tr!("Creating “{name}”…", name);
+    let actions = Actions::new().cancel("sheet-cancel", tr!("Cancel"));
     vec![Dialog::new("sheet-dialog", &title, actions).part(vec![bar])]
 }
 
@@ -839,39 +888,39 @@ pub fn ask(ask: &Ask, entry: &Entry, page: &mut Page) {
     let name = entry.name();
     let short = |name: &str| clean(name, 60);
     let alert = match ask {
-        Ask::Snapshot => Alert::new("Take Snapshot")
-            .text("You can restore the disk to this state later. It’s best to shut down the machine first.")
-            .field("", "Name")
-            .button("yes", "Take Snapshot"),
+        Ask::Snapshot => Alert::new(tr!("Take Snapshot"))
+            .text(tr!("You can restore the disk to this state later. It’s best to shut down the machine first."))
+            .field("", tr!("Name"))
+            .button("yes", tr!("Take Snapshot")),
         Ask::Restore(_, snapshot) => {
-            Alert::new(&format!("Restore “{}”?", short(snapshot)))
-                .text(&format!(
-                    "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+            Alert::new(&tr!("Restore “{name}”?", name = short(snapshot)))
+                .text(&tr!(
+                    "Everything on the disk of “{name}” will be as it was then. Later changes will be lost.", name
                 ))
-                .danger("yes", "Restore")
+                .danger("yes", tr!("Restore"))
         }
         Ask::Forget(_, snapshot) => {
-            Alert::new(&format!("Delete the snapshot “{}”?", short(snapshot)))
-                .text(&format!("“{name}” itself stays as it is. You can’t undo this."))
-                .danger("yes", "Delete")
+            Alert::new(&tr!("Delete the snapshot “{name}”?", name = short(snapshot)))
+                .text(&tr!("“{name}” itself stays as it is. You can’t undo this.", name))
+                .danger("yes", tr!("Delete"))
         }
         Ask::Grow => {
             let info = entry.disk.as_ref().and_then(|d| d.as_ref().ok());
             let now = info.map_or(String::new(), |i| (i.size >> 30).to_string());
-            Alert::new("Enlarge Disk")
-                .text("Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself.")
-                .field(&now, "Size in GB")
-                .button("yes", "Enlarge")
+            Alert::new(tr!("Enlarge Disk"))
+                .text(tr!("Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."))
+                .field(&now, tr!("Size in GB"))
+                .button("yes", tr!("Enlarge"))
         }
-        Ask::Force => Alert::new(&format!("Force “{name}” to stop?"))
-            .text("This is like unplugging it. Unsaved work will be lost.")
-            .danger("yes", "Force Stop"),
-        Ask::Reset => Alert::new(&format!("Restart “{name}” without shutting it down?"))
-            .text("Unsaved work will be lost.")
-            .danger("yes", "Restart"),
-        Ask::Trash => Alert::new(&format!("Move “{name}” to the trash?"))
-            .text("This includes its disk and all snapshots.")
-            .danger("yes", "Move to Trash"),
+        Ask::Force => Alert::new(&tr!("Force “{name}” to stop?", name))
+            .text(tr!("This is like unplugging it. Unsaved work will be lost."))
+            .danger("yes", tr!("Force Stop")),
+        Ask::Reset => Alert::new(&tr!("Restart “{name}” without shutting it down?", name))
+            .text(tr!("Unsaved work will be lost."))
+            .danger("yes", tr!("Restart")),
+        Ask::Trash => Alert::new(&tr!("Move “{name}” to the trash?", name))
+            .text(tr!("This includes its disk and all snapshots."))
+            .danger("yes", tr!("Move to Trash")),
     };
     alert
         .cancel()
@@ -882,14 +931,20 @@ pub fn ask(ask: &Ask, entry: &Entry, page: &mut Page) {
 
 pub fn ask_close(names: &[String], page: &mut Page) {
     let title = match names {
-        [name] => format!("Keep “{name}” running?"),
-        names => format!("Keep {} machines running?", names.len()),
+        [name] => tr!("Keep “{name}” running?", name),
+        names => trn!(
+            "Keep {count} machine running?",
+            "Keep {count} machines running?",
+            names.len()
+        ),
     };
     Alert::new(&title)
-        .text("Machines that keep running will be here when you open Virtual Machines again.")
-        .check("Don’t ask again")
-        .button("keep", "Keep Running")
-        .button("stop", "Shut Down")
+        .text(tr!(
+            "Machines that keep running will be here when you open Virtual Machines again."
+        ))
+        .check(tr!("Don’t ask again"))
+        .button("keep", tr!("Keep Running"))
+        .button("stop", tr!("Shut Down"))
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -904,12 +959,12 @@ pub fn context(app: &App, event: &[Prop], page: &mut Page) {
     let item = |name: &'static str, label: &'static str| (name, label, app.can(name));
     let items = [
         item("toggle", label),
-        item("stop", "Shut Down"),
+        item("stop", tr!("Shut Down")),
         ("-", "", true),
-        item("snapshot", "Take Snapshot…"),
-        item("show-files", "Show in Files"),
+        item("snapshot", tr!("Take Snapshot…")),
+        item("show-files", tr!("Show in Files")),
         ("-", "", true),
-        item("trash", "Move to Trash…"),
+        item("trash", tr!("Move to Trash…")),
     ];
     popup::open("popup", event, &items, page);
 }
@@ -917,8 +972,8 @@ pub fn context(app: &App, event: &[Prop], page: &mut Page) {
 fn menus(app: &App) -> Vec<Part> {
     let label = |name: &str, usual: &'static str| match name {
         "toggle" => toggle(app).0,
-        "details" if app.shows_details => "Show Screen",
-        "full" if app.is_full => "Exit Full Screen",
+        "details" if app.shows_details => tr!("Show Screen"),
+        "full" if app.is_full => tr!("Exit Full Screen"),
         _ => usual,
     };
     byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {

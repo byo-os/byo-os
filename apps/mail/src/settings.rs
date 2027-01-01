@@ -1,26 +1,30 @@
 //! What can be set, in the domain `mail`, which `byo-mail` reads as well. `MAIL.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "mail";
 
 const TIMES: Control = Control::Select(&[
-    ("1", "Every minute"),
-    ("5", "Every 5 minutes"),
-    ("15", "Every 15 minutes"),
-    ("30", "Every 30 minutes"),
-    ("60", "Every hour"),
+    ("1", tr_later!("Every minute")),
+    ("5", tr_later!("Every 5 minutes")),
+    ("15", tr_later!("Every 15 minutes")),
+    ("30", tr_later!("Every 30 minutes")),
+    ("60", tr_later!("Every hour")),
 ]);
 
 const DELAYS: Control = Control::Select(&[
-    ("0", "Off"),
-    ("5", "5 seconds"),
-    ("10", "10 seconds"),
-    ("30", "30 seconds"),
+    ("0", tr_later!("Off")),
+    ("5", tr_later!("5 seconds")),
+    ("10", tr_later!("10 seconds")),
+    ("30", tr_later!("30 seconds")),
 ]);
 
-const PICTURES: Control =
-    Control::Select(&[("always", "Always"), ("ask", "Ask"), ("never", "Never")]);
+const PICTURES: Control = Control::Select(&[
+    ("always", tr_later!("Always")),
+    ("ask", tr_later!("Ask")),
+    ("never", tr_later!("Never")),
+]);
 
 pub static CARDS: [Card; 3] = [
     Card {
@@ -29,40 +33,46 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "check-every",
                 "5",
-                "Check for new mail",
-                "For servers that don’t announce new mail",
+                tr_later!("Check for new mail"),
+                tr_later!("For servers that don’t announce new mail"),
                 TIMES,
             ),
             setting(
                 "notify",
                 "true",
-                "Notifications for new mail",
+                tr_later!("Notifications for new mail"),
                 "",
                 Control::Switch,
             ),
         ],
     },
     Card {
-        title: "Reading",
+        title: tr_later!("Reading"),
         settings: &[
             setting(
                 "conversations",
                 "true",
-                "Organize by conversation",
+                tr_later!("Organize by conversation"),
                 "",
                 Control::Switch,
             ),
             setting(
                 "pictures",
                 "ask",
-                "Load remote images",
-                "Senders can tell when you read their messages",
+                tr_later!("Load remote images"),
+                tr_later!("Senders can tell when you read their messages"),
                 PICTURES,
             ),
         ],
     },
     Card {
-        title: "Composing",
-        settings: &[setting("send-delay", "10", "Undo send delay", "", DELAYS)],
+        title: tr_later!("Composing"),
+        settings: &[setting(
+            "send-delay",
+            "10",
+            tr_later!("Undo send delay"),
+            "",
+            DELAYS,
+        )],
     },
 ];

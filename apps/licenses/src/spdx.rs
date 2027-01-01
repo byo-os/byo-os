@@ -1,5 +1,6 @@
 //! License expressions such as `MIT OR (Apache-2.0 AND BSD-3-Clause)`, and which kind a license is.
 
+use byo_kit::tr;
 /// How deep parentheses can be
 const DEEPEST: usize = 32;
 
@@ -34,22 +35,22 @@ impl Kind {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::PublicDomain => "Public domain",
-            Self::Permissive => "Permissive",
-            Self::Weak => "Weak copyleft",
-            Self::Copyleft => "Strong copyleft",
-            Self::Other => "Other",
+            Self::PublicDomain => tr!("Public domain"),
+            Self::Permissive => tr!("Permissive"),
+            Self::Weak => tr!("Weak copyleft"),
+            Self::Copyleft => tr!("Strong copyleft"),
+            Self::Other => tr!("Other"),
         }
     }
 
     /// What that means, in a few words
     pub fn note(self) -> &'static str {
         match self {
-            Self::PublicDomain => "No conditions",
-            Self::Permissive => "Few conditions, such as keeping notices",
-            Self::Weak => "Changes must stay open source",
-            Self::Copyleft => "Works that include it must stay open source",
-            Self::Other => "Unknown or custom terms",
+            Self::PublicDomain => tr!("No conditions"),
+            Self::Permissive => tr!("Few conditions, such as keeping notices"),
+            Self::Weak => tr!("Changes must stay open source"),
+            Self::Copyleft => tr!("Works that include it must stay open source"),
+            Self::Other => tr!("Unknown or custom terms"),
         }
     }
 

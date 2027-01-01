@@ -9,6 +9,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use byo_kit::folders;
+use byo_kit::tr;
 use rustix::fs::Access;
 use rustix::process::{Pid, test_kill_process};
 use zeroize::Zeroizing;
@@ -310,7 +311,7 @@ impl Store {
             // The numbers in the list are those of something else.
             return Err(Trouble::with(
                 "failed",
-                "The archive has changed. Try again.",
+                tr!("The archive has changed. Try again."),
             ));
         }
         extract(&source, items, to, job)
@@ -384,7 +385,7 @@ fn split(place: &str) -> Result<(PathBuf, Vec<String>)> {
     }
     // Reading from a device or a pipe could take forever.
     if !file.metadata()?.is_file() {
-        return Err(Trouble::unsupported("This isn’t an archive"));
+        return Err(Trouble::unsupported(tr!("This isn’t an archive")));
     }
     let name = |part: Component| match part {
         Component::Normal(name) => Ok(name.to_string_lossy().into_owned()),

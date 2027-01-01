@@ -1,5 +1,6 @@
 //! What rich text is made of, and how a `text-field` says it. See "Rich text" in `INPUT.md`.
 
+use byo_kit::tr_later;
 use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::Arc;
@@ -15,14 +16,14 @@ pub const CODE: u8 = 16;
 
 /// The kinds of paragraphs: what the field calls them, and what people do
 pub const BLOCKS: [(&str, &str, Block); 8] = [
-    ("plain", "Body", Block::Plain),
-    ("heading-1", "Heading 1", Block::Heading(1)),
-    ("heading-2", "Heading 2", Block::Heading(2)),
-    ("heading-3", "Heading 3", Block::Heading(3)),
-    ("bullet", "Bulleted List", Block::Bullet),
-    ("number", "Numbered List", Block::Number),
+    ("plain", tr_later!("Body"), Block::Plain),
+    ("heading-1", tr_later!("Heading 1"), Block::Heading(1)),
+    ("heading-2", tr_later!("Heading 2"), Block::Heading(2)),
+    ("heading-3", tr_later!("Heading 3"), Block::Heading(3)),
+    ("bullet", tr_later!("Bulleted List"), Block::Bullet),
+    ("number", tr_later!("Numbered List"), Block::Number),
     ("quote", "Quote", Block::Quote),
-    ("code", "Code Block", Block::Code),
+    ("code", tr_later!("Code Block"), Block::Code),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

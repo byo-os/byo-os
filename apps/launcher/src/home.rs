@@ -15,6 +15,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::scrolls::{Scroll, Wheel};
+use byo_kit::{tr, tr_now};
 
 use crate::place::Area;
 use crate::{Does, Launcher, apart, is, local, text};
@@ -785,10 +786,10 @@ impl Launcher {
         }
         let item = |does, label: &str| (Some(Does::Folder(does)), label.to_owned(), false);
         let all = [
-            item(FolderDoes::Open, "Open"),
-            item(FolderDoes::Rename, "Rename"),
+            item(FolderDoes::Open, tr!("Open")),
+            item(FolderDoes::Rename, tr!("Rename")),
             (None, String::new(), false),
-            item(FolderDoes::Ungroup, "Ungroup"),
+            item(FolderDoes::Ungroup, tr!("Ungroup")),
         ];
         self.show_menu(&key, &all, &at, seat);
     }
@@ -827,8 +828,8 @@ impl Launcher {
         let dock = self.home_dock();
         let is_there = dock.iter().any(|d| d == app);
         let label = match is_there {
-            true => "Remove from Dock",
-            false if dock.len() < IN_DOCK => "Add to Dock",
+            true => tr!("Remove from Dock"),
+            false if dock.len() < IN_DOCK => tr!("Add to Dock"),
             false => return None,
         };
         Some((Some(Does::Keep(!is_there)), label.to_owned(), false))
@@ -1046,7 +1047,8 @@ impl Launcher {
         };
         let mut kinds = crate::draw::KINDS.iter().skip(1);
         let kind = kinds.find(|(.., wanted)| has(one, wanted) && has(other, wanted));
-        kind.map_or("Folder", |(name, ..)| *name).to_owned()
+        kind.map_or(tr!("Folder"), |(name, ..)| tr_now!(name))
+            .to_owned()
     }
 
     /// Those in the dock are the first ones that are kept in the one of a computer, so nothing is lost there.

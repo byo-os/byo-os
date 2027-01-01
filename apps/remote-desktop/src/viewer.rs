@@ -12,6 +12,7 @@ use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_peers::{Asker, Backoff, Error};
 use byo_remote::screens::{Choice, HOLDING, new_token};
 use byo_remote_frames::clipboard::{Clips, Say};
@@ -340,22 +341,24 @@ impl Viewer {
             return String::new();
         }
         match &self.way {
-            Way::Here { is_extra: true, .. } => return "Uses this device as a display".to_owned(),
-            Way::Here { .. } => return "Shows its screen here".to_owned(),
-            _ if self.asks_control.is_some() => return "Requesting control…".to_owned(),
+            Way::Here { is_extra: true, .. } => {
+                return tr!("Uses this device as a display").to_owned();
+            }
+            Way::Here { .. } => return tr!("Shows its screen here").to_owned(),
+            _ if self.asks_control.is_some() => return tr!("Requesting control…").to_owned(),
             _ => {}
         }
         let is_silent = self.heard.is_some_and(|h| h.elapsed() > SILENT);
         let time = match self.latency {
-            _ if is_silent => "Not responding".to_owned(),
-            Some(time) if time < Duration::from_millis(1) => "< 1 ms".to_owned(),
-            Some(time) => format!("{} ms", time.as_millis()),
+            _ if is_silent => tr!("Not responding").to_owned(),
+            Some(time) if time < Duration::from_millis(1) => tr!("< 1 ms").to_owned(),
+            Some(time) => tr!("{number} ms", number = time.as_millis()),
             None => String::new(),
         };
         match (self.can_act(), time.as_str()) {
             (true, _) => time,
-            (false, "") => "View only".to_owned(),
-            (false, _) => format!("View only · {time}"),
+            (false, "") => tr!("View only").to_owned(),
+            (false, _) => tr!("View only · {time}", time),
         }
     }
 
@@ -390,7 +393,7 @@ impl Viewer {
         }
         self.phase = match &self.phase {
             Phase::Lost(why) => Phase::Lost(why.clone()),
-            _ => Phase::Waiting("Connecting…".to_owned()),
+            _ => Phase::Waiting(tr!("Connecting…").to_owned()),
         };
         let (n, epoch, sender) = (self.n, self.epoch, env.sender.clone());
         let door = env.folder.join(n.to_string());
@@ -483,7 +486,7 @@ impl Viewer {
         let name = self.computer.title();
         let why = match get(props, "message") {
             Some(why) => cut(why, 400),
-            None => format!("Can’t connect to “{name}”"),
+            None => tr!("Can’t connect to “{name}”", name),
         };
         self.gone(Why::Said(why, has(props, "again")), env);
         true
@@ -598,16 +601,16 @@ impl Viewer {
             self.end_line(env);
             // The other device comes again if it can.
             self.is_over = !self.was_shown;
-            self.phase = Phase::Lost(format!("The connection to “{name}” was lost"));
+            self.phase = Phase::Lost(tr!("The connection to “{name}” was lost", name));
             self.retry = Some(Instant::now() + RETURNING);
             return self.draw(env);
         }
         if !(self.was_shown && why.can_pass()) {
             let text = why.text(&name, self.computer.kind == Kind::Vnc);
-            return self.stop(text, "Try Again", env);
+            return self.stop(text, tr!("Try Again"), env);
         }
         self.end_line(env);
-        self.phase = Phase::Lost(format!("The connection to “{name}” was lost"));
+        self.phase = Phase::Lost(tr!("The connection to “{name}” was lost", name));
         let lasted = self.since.take().map_or(Duration::ZERO, |s| s.elapsed());
         self.retry = Some(Instant::now() + self.backoff.ended(lasted));
         self.draw(env);
@@ -721,11 +724,11 @@ impl Viewer {
         let name = self.computer.title().to_owned();
         let (why, button) = match state {
             State::Starting => {
-                self.phase = Phase::Waiting("Starting a session…".to_owned());
+                self.phase = Phase::Waiting(tr!("Starting a session…").to_owned());
                 return self.draw(env);
             }
             State::Asking => {
-                self.phase = Phase::Waiting(format!("Waiting for approval on “{name}”…"));
+                self.phase = Phase::Waiting(tr!("Waiting for approval on “{name}”…", name));
                 return self.draw(env);
             }
             State::Ready | State::ReadyToLook => {
@@ -740,33 +743,41 @@ impl Viewer {
                 self.is_over = true;
                 return;
             }
-            State::Denied => (format!("“{name}” declined the request"), "Try Again"),
+            State::Denied => (tr!("“{name}” declined the request", name), tr!("Try Again")),
             State::NoDesktop => (
-                format!("Nobody is logged in to BYO/OS on “{name}”"),
-                "Try Again",
+                tr!("Nobody is logged in to BYO/OS on “{name}”", name),
+                tr!("Try Again"),
             ),
             State::Busy => (
-                format!("Someone else is already viewing the screen of “{name}”"),
-                "Try Again",
+                tr!(
+                    "Someone else is already viewing the screen of “{name}”",
+                    name
+                ),
+                tr!("Try Again"),
             ),
             State::Taken => (
-                "This session was opened on another computer".to_owned(),
-                "Connect",
+                tr!("This session was opened on another computer").to_owned(),
+                tr!("Connect"),
             ),
-            State::Ended if self.computer.kind == Kind::Session => {
-                ("The session has ended".to_owned(), "Start New Session")
-            }
-            State::Ended => (format!("“{name}” stopped sharing its screen"), "Try Again"),
+            State::Ended if self.computer.kind == Kind::Session => (
+                tr!("The session has ended").to_owned(),
+                tr!("Start New Session"),
+            ),
+            State::Ended => (
+                tr!("“{name}” stopped sharing its screen", name),
+                tr!("Try Again"),
+            ),
             State::Broken => (
-                format!(
+                tr!(
                     "The session on “{name}” couldn’t be started. For details, see \
-                     ~/.local/share/byo-os/remote/session.log there."
+                     ~/.local/share/byo-os/remote/session.log there.",
+                    name
                 ),
-                "Try Again",
+                tr!("Try Again"),
             ),
             State::Off => (
-                format!("Screen sharing is turned off on “{name}”"),
-                "Try Again",
+                tr!("Screen sharing is turned off on “{name}”", name),
+                tr!("Try Again"),
             ),
         };
         self.stop(why, button, env);
@@ -833,7 +844,7 @@ impl Viewer {
         let text = why.text(self.computer.title());
         let (id, window) = (self.id("ask"), self.id("w"));
         self.page(env, |page| {
-            Alert::new("You can only view this screen")
+            Alert::new(tr!("You can only view this screen"))
                 .text(&text)
                 .with("app-id", APP)
                 .parent(&window)
@@ -1025,7 +1036,11 @@ impl Viewer {
         self.page(env, |page| page.remove("alert", &id));
         if answer.button == "cancel" {
             if !matches!(asked, Asked::End | Asked::Note) {
-                self.stop("The connection was canceled".to_owned(), "Connect", env);
+                self.stop(
+                    tr!("The connection was canceled").to_owned(),
+                    tr!("Connect"),
+                    env,
+                );
             }
             return;
         }

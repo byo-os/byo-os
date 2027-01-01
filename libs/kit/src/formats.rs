@@ -318,10 +318,15 @@ fn of_system(locale: String) -> System {
 
 /// Follow what `byo-settings` says, also about the language. Until it has said so, that of the system is used.
 pub fn observe(out: &SharedOut) {
+    begin();
+    out.batch(|em| em.observe(OBSERVED));
+}
+
+/// The first half of [`observe`], for those that observe [`OBSERVED`] themselves, as they have no [`SharedOut`]
+pub fn begin() {
     if heard().is_none() {
         localized::set(&crate::language::wanted(""));
     }
-    out.batch(|em| em.observe(OBSERVED));
 }
 
 /// Look for it in what has come in. Only those who don't use [`crate::input::read`] have to do this. Returns whether
@@ -368,6 +373,31 @@ pub fn is_new(commands: &[Command]) -> bool {
     })
 }
 
+/// The language and formats at some time, for programs that only do everything again if those have really changed. Daemons can
+/// then release and claim their types in one batch, and are asked for all that they have drawn.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Since {
+    language: String,
+    formats: Formats,
+}
+
+impl Since {
+    pub fn now() -> Self {
+        Self {
+            language: localized::code(),
+            formats: now(),
+        }
+    }
+
+    /// Whether there is something else since then, or since the last time that it was asked
+    pub fn has_changed(&mut self) -> bool {
+        let new = Self::now();
+        let has_changed = *self != new;
+        *self = new;
+        has_changed
+    }
+}
+
 /// What someone has chosen, once that is known
 pub fn heard() -> Option<Formats> {
     HEARD.read().ok()?.1
@@ -400,6 +430,22 @@ pub fn time(time: impl Into<BrokenDownTime>, usual: &str) -> String {
     }
     let text = dates::language(&language).write(&usual, &time);
     localized::numbers().shape(&text)
+}
+
+/// The same text with the digits 0 to 9, in whichever it is written
+pub fn plain_digits(text: &str) -> String {
+    let plain = |c: char| {
+        // The zeros of all that [`numbers::Digits`] has
+        let zeros = ['٠', '۰', '०', '০', '๐', '᠐'];
+        let value = |zero: &char| {
+            u32::from(c)
+                .checked_sub(u32::from(*zero))
+                .filter(|n| *n < 10)
+        };
+        let digit = zeros.iter().find_map(value);
+        digit.and_then(|n| char::from_digit(n, 10)).unwrap_or(c)
+    };
+    text.chars().map(plain).collect()
 }
 
 /// A date with only numbers, such as `31/12/2026`
@@ -465,6 +511,11 @@ pub(crate) fn percent_in(language: &str, numbers: &Numbers, part: f64, digits: u
     let start = pattern.find(['#', '0']).unwrap_or(0);
     let end = pattern.rfind('0').map_or(0, |i| i + 1);
     format!("{}{number}{}", &pattern[..start], &pattern[end..])
+}
+
+/// The same with exactly that many digits after the point, such as for prices of shares: `1.59%`
+pub fn exact_percent(part: f64, digits: usize) -> String {
+    percent_in(&localized::code(), &localized::numbers(), part, digits)
 }
 
 /// An amount of money in a currency such as `EUR`: `1.234,50 €`

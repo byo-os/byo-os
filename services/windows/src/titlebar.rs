@@ -266,8 +266,8 @@ impl Window {
             return None;
         }
         let (size, sides) = match self.look.signs {
-            Signs::Flat => ("20", "w-5 h-5 mr-2"),
-            _ => ("16", "w-4 h-4 mr-1.5"),
+            Signs::Flat => ("20", "w-5 h-5 me-2"),
+            _ => ("16", "w-4 h-4 me-1.5"),
         };
         let class = |shown| {
             let class = format!("{sides} shrink-0 pointer-events-none {shown}");
@@ -394,7 +394,7 @@ impl Window {
         }
         if !self.shown_path().is_empty() {
             let props = [
-                Prop::val("class", "shrink-0 mr-1.5"),
+                Prop::val("class", "shrink-0 me-1.5"),
                 Prop::val("events", "pointerdown,pointermove,pointerup"),
                 Prop::flag("draggable"),
             ];
@@ -423,7 +423,7 @@ impl Window {
         let around = [
             Prop::val(
                 "class",
-                "w-6 h-6 ml-1 shrink-0 items-center justify-center skin-titlebar-menu",
+                "w-6 h-6 ms-1 shrink-0 items-center justify-center skin-titlebar-menu",
             ),
             Prop::val("events", "pointerdown"),
         ];

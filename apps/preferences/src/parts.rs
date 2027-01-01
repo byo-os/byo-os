@@ -4,8 +4,9 @@ pub use byo_kit::form::{
     card, card_with_note, gray_out, label, plain_row, row, row_with_icon, select_as_wide, switch,
     wide_row, with_own,
 };
-use byo_kit::out::{flag, val};
+use byo_kit::out::{flag, options_later, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 /// How wide menus are. Next to them, there has to be space for what they are about, also in a window
 /// that is as narrow as it can be.
@@ -42,6 +43,11 @@ pub fn link(name: &str, icons: &str, label: &str, value: &str, page: &mut Page) 
     byo_devices_pages::link(&format!("link-{name}"), icons, label, value, page);
 }
 
+/// The lines for a menu from a constant with labels that were marked for translation
+pub fn later(all: &[(&str, &str)]) -> String {
+    options_later(byo_kit::here!(), all)
+}
+
 /// `options` has a `value=label` in each line.
 pub fn select(id: &str, options: &str, value: &str, page: &mut Page) {
     select_as_wide(id, options, value, WIDTH, page);
@@ -53,7 +59,7 @@ pub fn select_with_icons(id: &str, options: &str, icons: &str, value: &str, page
         val("options", options),
         val("icons", icons),
         val("value", value),
-        val("placeholder", "Choose…"),
+        val("placeholder", tr!("Choose…")),
         val("class", WIDTH),
         val("events", "change"),
     ];

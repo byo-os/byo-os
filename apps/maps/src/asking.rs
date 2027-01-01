@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::consent as question;
+use byo_kit::tr;
 
 use super::{Asked, Maps, Wish};
 use crate::consent::{About, Consent, Service};
@@ -20,7 +21,7 @@ impl Maps {
     /// That the settings can also allow it for the server that there is now
     pub(super) fn offer(&mut self, service: Service) {
         let host = self.host(service);
-        let host = host.as_deref().map(|h| (h, "Allowed"));
+        let host = host.as_deref().map(|h| (h, tr!("Allowed")));
         self.settings.offer(service.key(), host, &self.out);
     }
 
@@ -62,7 +63,7 @@ impl Maps {
             shows_more: false,
         };
         let Some(host) = self.host(consent.service()) else {
-            self.note = "No server is set for this in the settings".into();
+            self.note = tr!("No server is set for this in the settings").into();
             return self.draw();
         };
         if self.settings.get(consent.service().key()) == host {
@@ -81,12 +82,12 @@ impl Maps {
                 self.asks_end = end;
                 let area = self.view_area();
                 let url = web::search_url(&self.search_server, &text, area, &self.language);
-                self.ask(Asked::Search(end), url, "Searching…");
+                self.ask(Asked::Search(end), url, tr!("Searching…"));
             }
             Wish::What(place) => {
                 self.leave();
                 let url = web::reverse_url(&self.search_server, place, &self.language);
-                self.ask(Asked::What(place), url, "Searching…");
+                self.ask(Asked::What(place), url, tr!("Searching…"));
             }
             Wish::Route => {
                 self.asks_about = self.stops();
@@ -95,7 +96,7 @@ impl Maps {
                     return;
                 }
                 let url = web::route_url(&self.route_server, self.mode, &places);
-                self.ask(Asked::Route, url, "Getting directions…");
+                self.ask(Asked::Route, url, tr!("Getting directions…"));
             }
         }
     }
@@ -112,7 +113,7 @@ impl Maps {
 
     pub(super) fn refuse(&mut self) {
         self.drop_wish();
-        self.note = "Nothing was sent".into();
+        self.note = tr!("Nothing was sent").into();
         self.draw();
     }
 

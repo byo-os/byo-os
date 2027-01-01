@@ -2,6 +2,7 @@
 //! that other programs find it again.
 
 use base64::prelude::{BASE64_STANDARD, Engine};
+use byo_kit::tr;
 use quick_xml::Reader;
 use quick_xml::events::Event;
 use zeroize::Zeroizing;
@@ -82,7 +83,7 @@ impl Node {
     }
 
     pub fn read(xml: &[u8], stream: &mut Stream) -> Result<Self, Error> {
-        let bad = Error::Broken("invalid contents");
+        let bad = Error::Broken(tr!("invalid contents"));
         let mut reader = Reader::from_reader(xml);
         let mut open: Vec<Node> = Vec::new();
         let start = |tag: &quick_xml::events::BytesStart<'_>| {

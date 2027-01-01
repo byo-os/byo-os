@@ -1,6 +1,7 @@
 //! What could be meant by what someone types into the address field.
 
 use byo_kit::out::val;
+use byo_kit::tr;
 
 use super::{Asked, Browser, Guess};
 use crate::wire::Value;
@@ -33,13 +34,13 @@ impl Browser {
                 Some(url) => Guess {
                     icon: "sf:globe fd:applications-internet",
                     label: address::show(&url),
-                    note: "Open website".into(),
+                    note: tr!("Open website").into(),
                     url,
                 },
                 None => Guess {
                     icon: "sf:magnifyingglass fd:system-search",
                     label: typed.trim().to_owned(),
-                    note: format!("Search with {}", self.search),
+                    note: tr!("Search with {engine}", engine = self.search),
                     url: address::search(&self.search, &typed),
                 },
             });

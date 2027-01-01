@@ -6,6 +6,7 @@ use toml_edit::{DocumentMut, InlineTable, Key, Value};
 
 use crate::known;
 use crate::value::{clean, of_item};
+use byo_kit::tr;
 
 /// The names of tables, and then that of a key
 pub type Path = Vec<String>;
@@ -32,9 +33,9 @@ pub fn is_name(name: &str) -> bool {
 /// What is wrong with the name of a key, if anything
 pub fn mistake(name: &str, is_in_table: bool) -> Option<&'static str> {
     match is_in_table {
-        _ if name.is_empty() => Some("Enter a name"),
-        true if name.chars().any(char::is_control) => Some("Names can’t contain line breaks"),
-        false if !is_name(name) => Some("Names can only contain a–z, 0–9, -, _ and ."),
+        _ if name.is_empty() => Some(tr!("Enter a name")),
+        true if name.chars().any(char::is_control) => Some(tr!("Names can’t contain line breaks")),
+        false if !is_name(name) => Some(tr!("Names can only contain a–z, 0–9, -, _ and .")),
         _ => None,
     }
 }

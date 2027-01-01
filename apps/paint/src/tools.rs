@@ -4,6 +4,7 @@ use crate::brush::Brush;
 use crate::letters::{Font, Letters};
 use crate::pixels::{BLACK, Color, Image, WHITE};
 use crate::shapes::{Fill, Kind};
+use byo_kit::tr_later;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tool {
@@ -34,92 +35,97 @@ pub const TOOLS: [About; 16] = [
         Tool::Lasso,
         "lasso",
         "sf:lasso fd:tool-lasso fd:edit-select-lasso",
-        "Freeform Selection",
+        tr_later!("Freeform Selection"),
     ),
     (
         Tool::Select,
         "select",
         "sf:rectangle.dashed fd:tool-rect-selection fd:edit-select",
-        "Rectangular Selection",
+        tr_later!("Rectangular Selection"),
     ),
     (
         Tool::Eraser,
         "eraser",
         "sf:eraser fd:draw-eraser fd:edit-clear",
-        "Eraser",
+        tr_later!("Eraser"),
     ),
     (
         Tool::Bucket,
         "fill",
         "sf:drop.fill fd:fill-color fd:color-fill",
-        "Fill",
+        tr_later!("Fill"),
     ),
     (
         Tool::Picker,
         "picker",
         "sf:eyedropper fd:color-picker",
-        "Pick Color",
+        tr_later!("Pick Color"),
     ),
     (
         Tool::Magnifier,
         "magnifier",
         "sf:plus.magnifyingglass fd:zoom-in",
-        "Magnifier",
+        tr_later!("Magnifier"),
     ),
     (
         Tool::Pencil,
         "pencil",
         "sf:pencil fd:draw-freehand fd:document-edit",
-        "Pencil",
+        tr_later!("Pencil"),
     ),
     (
         Tool::Brush,
         "brush",
         "sf:paintbrush.pointed sf:paintbrush fd:draw-brush",
-        "Brush",
+        tr_later!("Brush"),
     ),
     (
         Tool::Airbrush,
         "airbrush",
         "sf:aqi.medium fd:draw-airbrush fd:tool-airbrush",
-        "Airbrush",
+        tr_later!("Airbrush"),
     ),
     (
         Tool::Text,
         "text",
         "sf:textformat fd:draw-text fd:insert-text",
-        "Text",
+        tr_later!("Text"),
     ),
-    (Tool::Line, "line", "sf:line.diagonal fd:draw-line", "Line"),
+    (
+        Tool::Line,
+        "line",
+        "sf:line.diagonal fd:draw-line",
+        tr_later!("Line"),
+    ),
     (
         Tool::Curve,
         "curve",
         "sf:scribble fd:draw-bezier-curves",
-        "Curve",
+        tr_later!("Curve"),
     ),
     (
         Tool::Rectangle,
         "rectangle",
         "sf:rectangle fd:draw-rectangle",
-        "Rectangle",
+        tr_later!("Rectangle"),
     ),
     (
         Tool::Polygon,
         "polygon",
         "sf:hexagon fd:draw-polygon",
-        "Polygon",
+        tr_later!("Polygon"),
     ),
     (
         Tool::Ellipse,
         "ellipse",
         "sf:oval sf:circle fd:draw-ellipse",
-        "Ellipse",
+        tr_later!("Ellipse"),
     ),
     (
         Tool::Rounded,
         "rounded",
         "sf:app fd:draw-rectangle",
-        "Rounded Rectangle",
+        tr_later!("Rounded Rectangle"),
     ),
 ];
 
@@ -167,7 +173,7 @@ impl Tool {
 }
 
 /// How different colors can be that are filled as one
-pub const TOLERANCES: [(u8, &str); 2] = [(0, "Exact"), (40, "Similar")];
+pub const TOLERANCES: [(u8, &str); 2] = [(0, tr_later!("Exact")), (40, tr_later!("Similar"))];
 
 /// 28 colors as they are on the oldest color screens, dark ones above their light ones
 pub const PALETTE: [Color; 28] = [

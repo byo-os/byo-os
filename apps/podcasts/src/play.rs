@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::icons;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use crate::library::Id;
 use crate::{APP, App, View};
@@ -512,7 +513,7 @@ impl App {
             "playing" => now.state = State::Playing,
             "paused" => now.state = State::Paused,
             "error" => {
-                let error = get(props, "error").unwrap_or("This can’t be played.");
+                let error = get(props, "error").unwrap_or(tr!("This can’t be played."));
                 now.state = State::Failed(error.to_owned());
             }
             "ended" => return self.ended(position),
@@ -567,7 +568,7 @@ impl App {
             && now.cut_at.is_none_or(|at| (at - now.position).abs() > 30.0);
         if is_cut {
             now.cut_at = Some(now.position);
-            now.state = State::Failed("The connection was interrupted.".to_owned());
+            now.state = State::Failed(tr!("The connection was interrupted.").to_owned());
             self.keep_position();
             self.tell();
             return self.draw();
@@ -649,7 +650,7 @@ impl App {
         let mut can = vec!["play", "pause", "seek", "raise", "previous"];
         can.extend(self.has_next().then_some("next"));
         let mut props = vec![
-            val("app", "Podcasts"),
+            val("app", tr!("Podcasts")),
             val("app-id", APP),
             val("title", &*now.title),
             val("artist", &*now.by),

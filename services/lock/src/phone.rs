@@ -3,6 +3,7 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::tr;
 
 use crate::draw::{avatar, end, note_card, people};
 use crate::layouts::{self, LAYOUTS, Layout, large};
@@ -240,7 +241,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
         let hint = Part::new("view", format!("hint-{n}"), |id, page| {
             page.view(id, "w-full pb-8 flex-row justify-center", |page| {
                 let class = format!("text-[15px] font-medium {}", ink.faint);
-                page.text("hint-text", "Swipe up to unlock", &class);
+                page.text("hint-text", tr!("Swipe up to unlock"), &class);
             });
         });
         // It is on top of everything, so it doesn't matter where one swipes.
@@ -283,8 +284,8 @@ pub fn all(screen: &Screen) -> Vec<Part> {
         None if screen.asks_who() => Part::new("view", format!("people-{n}"), |id, page| {
             page.view(id, "flex-col items-center gap-3", |page| {
                 let class = format!("text-lg font-semibold {}", ink.text);
-                page.text("who-title", "Log In", &class);
-                field(screen, "User name", false, &ink, page);
+                page.text("who-title", tr!("Log In"), &class);
+                field(screen, tr!("User name"), false, &ink, page);
             });
         }),
         None => Part::new("view", format!("people-{n}"), |id, page| {
@@ -321,7 +322,11 @@ pub fn side(screen: &Screen, id: &str, page: &mut Page) {
         let class = "w-full pb-8 flex-row justify-center";
         page.view(&format!("{id}-hint"), class, |page| {
             let class = format!("text-[15px] font-medium {}", ink.faint);
-            page.text(&format!("{id}-hint-text"), "Swipe up to unlock", &class);
+            page.text(
+                &format!("{id}-hint-text"),
+                tr!("Swipe up to unlock"),
+                &class,
+            );
         });
     });
 }
@@ -341,7 +346,7 @@ fn clock(screen: &Screen, n: u64, is_alone: bool, ink: &Ink) -> Part {
 /// The IDs of the texts begin with `before`.
 fn time(screen: &Screen, id: &str, before: &str, is_alone: bool, ink: &Ink, page: &mut Page) {
     let now = jiff::Zoned::now();
-    let show = |format: &str| now.strftime(&byo_kit::formats::shown(format)).to_string();
+    let show = |format: &str| byo_kit::formats::time(&now, format);
     let (day, time) = (show("%A, %-d %B"), show("%H:%M"));
     let (place, size) = match is_alone {
         // “10:30 PM” needs more space.
@@ -367,15 +372,15 @@ fn one(screen: &Screen, person: &Person, is_low: bool, ink: &Ink, page: &mut Pag
     page.text("name", &person.name, &class);
     if screen.is_ready {
         let label = match screen.mode {
-            Mode::Greeter => "Log In",
-            Mode::Lock => "Unlock",
+            Mode::Greeter => tr!("Log In"),
+            Mode::Lock => tr!("Unlock"),
         };
         let props = [val("label", label), val("variant", "primary")];
         page.put("button", &format!("ready-{}", screen.field), &props);
     } else {
         let (hint, is_secret) = match &screen.ask {
             Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
-            None => ("Password", true),
+            None => (tr!("Password"), true),
         };
         field(screen, hint, is_secret, ink, page);
     }
@@ -469,8 +474,8 @@ fn keys(screen: &Screen, id: &str, is_low: bool, ink: &Ink, page: &mut Page) {
                 "mt-2 h-11 w-64 flex-row items-center justify-center rounded-full bg-accent";
             page.press("enter", class, |page| {
                 let label = match screen.mode {
-                    Mode::Greeter => "Log In",
-                    Mode::Lock => "Unlock",
+                    Mode::Greeter => tr!("Log In"),
+                    Mode::Lock => tr!("Unlock"),
                 };
                 page.text(
                     "enter-text",

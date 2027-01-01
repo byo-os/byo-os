@@ -102,7 +102,8 @@ fn nobody_looks() {
     t.engine.tick();
     let out = (t.take)();
     assert!(out.contains("+task task-5 title=\"Ada: Fix it\""), "{out}");
-    t.engine.announce("done", 5, "is done", "All of it");
+    t.engine
+        .announce("done", 5, |a| format!("{a} is done"), "All of it");
     let out = (t.take)();
     assert!(out.contains("+notification done-5"), "{out}");
     assert!(!out.contains("+action"), "{out}");
@@ -118,10 +119,10 @@ fn nobody_looks() {
     // Whoever looks at it needs no notification.
     t.engine.wish(Wish::Look(Some(5), true));
     (t.take)();
-    t.engine.announce("done", 5, "is done", "");
+    t.engine.announce("done", 5, |a| format!("{a} is done"), "");
     t.engine.set_watched(false);
     t.engine.set_notifies(false);
-    t.engine.announce("done", 5, "is done", "");
+    t.engine.announce("done", 5, |a| format!("{a} is done"), "");
     assert_eq!((t.take)(), "");
 }
 

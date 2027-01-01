@@ -1,5 +1,8 @@
 //! Names of languages, and which one the system has. Codes are such as `en-US`, whoever they are from.
 
+use crate::formats::capital;
+use crate::localized::names;
+
 /// Those that voices and dictation know, by what they are called
 pub const LANGUAGES: [(&str, &str); 54] = [
     ("af", "Afrikaans"),
@@ -78,6 +81,41 @@ pub fn name(code: &str) -> String {
         Some((_, rest)) => format!("{name} ({})", rest.replace(['_', '-'], ", ").to_uppercase()),
         None => (*name).to_owned(),
     }
+}
+
+/// The name of a language for a list, in the language of whoever reads it: `Alemão (Áustria)` for `de-AT`. What nobody
+/// knows is its code.
+pub fn shown(code: &str) -> String {
+    let code = plain(code);
+    let of = |code: &str| names::of(names::Kind::Language, code);
+    if let Some(name) = of(&code).or_else(|| of(&main_part(&code)).filter(|_| !code.contains('-')))
+    {
+        return capital(name);
+    }
+    let (main, rest) = code.split_once('-').unwrap_or((&code, ""));
+    let Some(name) = of(main) else {
+        return code.clone();
+    };
+    let part = |part: &str| country(&part.to_uppercase());
+    let rest: Vec<_> = rest.split('-').map(part).collect();
+    format!("{} ({})", capital(name), rest.join(", "))
+}
+
+/// What a language is called by those who speak it, such as `Português (Brasil)`
+pub fn own_name(code: &str) -> String {
+    crate::localized::within(code, || shown(code))
+}
+
+/// The name of a country such as `BR`, in the language of whoever reads it
+pub fn country(code: &str) -> String {
+    let name = names::of(names::Kind::Country, code);
+    name.map_or_else(|| code.to_owned(), str::to_owned)
+}
+
+/// The name of a currency such as `EUR`, in the same way
+pub fn currency(code: &str) -> String {
+    let name = names::of(names::Kind::Currency, code);
+    name.map_or_else(|| code.to_owned(), capital)
 }
 
 /// `en-US` for `en_US.UTF-8`

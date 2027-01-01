@@ -11,6 +11,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use byo_kit::objects::{Object, is, text};
+use byo_kit::tr;
 
 use crate::signs::{Reach, STRIP_ASIDE, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
@@ -1313,9 +1314,9 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
 /// What a button is called for those who don't see it
 fn spoken(action: &str) -> &str {
     match action {
-        "close" => "Close",
-        "minimize" => "Minimize",
-        "maximize" => "Zoom",
+        "close" => tr!("Close"),
+        "minimize" => tr!("Minimize"),
+        "maximize" => tr!("Zoom"),
         _ => action,
     }
 }

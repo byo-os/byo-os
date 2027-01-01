@@ -3,6 +3,7 @@
 
 use byo::tree::ObjectTree;
 use byo_kit::objects::{Object, is, local, text};
+use byo_kit::{tr, tr_later, trc};
 
 use crate::model::{Group, duration, filled, percent};
 
@@ -65,8 +66,8 @@ pub fn complete(
             let radios = all(tree, "radio").into_iter();
             let radios = radios.filter(|r| text(r, "kind") == "bluetooth");
             let radios = radios.map(|r| {
-                let state = if is(r, "on") { "On" } else { "Off" };
-                Group::new("Bluetooth").row("Status", state.to_owned())
+                let state = if is(r, "on") { tr!("On") } else { tr!("Off") };
+                Group::new(tr_later!("Bluetooth")).row(tr_later!("Status"), state.to_owned())
             });
             let mut own: Vec<Group> = radios.collect();
             let devices = all(tree, "bluetooth-device").into_iter();
@@ -77,8 +78,10 @@ pub fn complete(
         }
         "battery" => battery(tree, &mut groups),
         "software" => {
-            let own = Group::new("Desktop")
-                .row("BYO/OS", format!("Version {}", env!("CARGO_PKG_VERSION")));
+            let own = Group::new(tr_later!("Desktop")).row(
+                tr_later!("BYO/OS"),
+                tr!("Version {number}", number = env!("CARGO_PKG_VERSION")),
+            );
             groups.insert(0, own);
             groups.push(programs(tree));
         }
@@ -101,22 +104,22 @@ fn screens(tree: &ObjectTree) -> Vec<Group> {
         let scale = number("scale").map(|scale| {
             let own = number("pixel-ratio").unwrap_or(scale);
             match (scale - own).abs() < 0.001 {
-                true => format!("{} (Recommended)", percent(scale)),
+                true => tr!("{percent} (Recommended)", percent = percent(scale)),
                 false => percent(scale),
             }
         });
         let looks = number("width").zip(number("height"));
         let name = match text(screen, "name") {
-            "" => "Display",
-            name => name,
+            "" => tr!("Display").to_owned(),
+            name => name.to_owned(),
         };
         Group::new(name)
-            .row("Resolution", pixels)
+            .row(tr_later!("Resolution"), pixels)
             .row(
-                "Scaled to",
+                tr_later!("Scaled to"),
                 looks.map(|(width, height)| size(width, height)),
             )
-            .row("Scale", scale)
+            .row(tr_later!("Scale"), scale)
     };
     all.into_iter().map(group).collect()
 }
@@ -125,73 +128,91 @@ fn screen_group(screen: Screen) -> Group {
     let pixels = |side: f64| (side * screen.scale).round();
     let size = |width: f64, height: f64| format!("{width:.0} × {height:.0}");
     let real = size(pixels(screen.width), pixels(screen.height));
-    Group::new("Desktop")
-        .row("Resolution", real)
-        .row("Scaled to", size(screen.width, screen.height))
-        .row("Scale", percent(screen.scale))
+    Group::new(tr_later!("Desktop"))
+        .row(tr_later!("Resolution"), real)
+        .row(tr_later!("Scaled to"), size(screen.width, screen.height))
+        .row(tr_later!("Scale"), percent(screen.scale))
 }
 
 fn sound(device: &Object) -> Group {
     let is_input = text(device, "direction") == "input";
     let volume = share(device, "volume", 1.0);
     let shown = match is(device, "muted") {
-        true => Some("Muted".to_owned()),
+        true => Some(tr!("Muted").to_owned()),
         false => volume.map(percent),
     };
-    Group::new(text(device, "name"))
-        .row("Kind", if is_input { "Input" } else { "Output" }.to_owned())
-        .row("In use", is(device, "chosen").then(|| "Yes".to_owned()))
-        .bar("Volume", shown, volume)
+    Group::new(text(device, "name").to_owned())
+        .row(
+            tr_later!("Kind"),
+            if is_input {
+                tr!("Input")
+            } else {
+                tr!("Output")
+            }
+            .to_owned(),
+        )
+        .row(
+            tr_later!("In use"),
+            is(device, "chosen").then(|| tr!("Yes").to_owned()),
+        )
+        .bar(tr_later!("Volume"), shown, volume)
 }
 
 fn network(network: &Object) -> Group {
-    let kind = match text(network, "kind") {
-        "wifi" => "Wi-Fi",
-        "wired" => "Ethernet",
-        "vpn" => "VPN",
-        other => other,
+    let title = match text(network, "kind") {
+        "wifi" => tr!("Wi-Fi connection").to_owned(),
+        "wired" => tr!("Ethernet connection").to_owned(),
+        "vpn" => tr!("VPN connection").to_owned(),
+        other => tr!("{name} connection", name = other),
     };
     let strength = share(network, "strength", 100.0);
-    Group::new(format!("{kind} connection"))
-        .private("Name", text(network, "name").to_owned())
-        .bar("Signal strength", strength.map(percent), strength)
-        .row("Encrypted", is(network, "secure").then(|| "Yes".to_owned()))
+    Group::new(title)
+        .private(tr_later!("Name"), text(network, "name").to_owned())
+        .bar(
+            tr_later!("Signal strength"),
+            strength.map(percent),
+            strength,
+        )
+        .row(
+            tr_later!("Encrypted"),
+            is(network, "secure").then(|| tr!("Yes").to_owned()),
+        )
 }
 
 fn bluetooth(device: &Object) -> Group {
     let is_connected = text(device, "state") == "connected";
     let state = if is_connected {
-        "Connected"
+        tr!("Connected")
     } else {
-        "Not connected"
+        tr!("Not connected")
     };
     let battery = share(device, "battery", 100.0);
-    Group::new(text(device, "name"))
-        .row("Status", state.to_owned())
-        .bar("Battery", battery.map(percent), battery)
+    Group::new(text(device, "name").to_owned())
+        .row(tr_later!("Status"), state.to_owned())
+        .bar(tr_later!("Battery"), battery.map(percent), battery)
 }
 
 fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
     let is_known = groups.iter().any(|g| g.value("Level").is_some());
-    let mut group = Group::new("Current status");
+    let mut group = Group::new(tr_later!("Current status"));
     if let Some(battery) = all(tree, "battery").first() {
         let (level, state) = (share(battery, "level", 100.0), text(battery, "state"));
         // The computer has said the same already.
         if !is_known {
             let state = match state {
-                "charging" => "Charging",
-                "discharging" => "Discharging",
-                "full" => "Full",
-                "holding" => "Plugged in, not charging",
+                "charging" => tr!("Charging"),
+                "discharging" => tr!("Discharging"),
+                "full" => tr!("Full"),
+                "holding" => tr!("Plugged in, not charging"),
                 other => other,
             };
             group = group
-                .bar("Level", level.map(percent), level)
-                .row("Status", state.to_owned());
+                .bar(tr_later!("Level"), level.map(percent), level)
+                .row(tr_later!("Status"), state.to_owned());
         }
         let label = match state {
-            "charging" => "Time until full",
-            _ => "Time remaining",
+            "charging" => tr_later!("Time until full"),
+            _ => tr_later!("Time remaining"),
         };
         let left = text(battery, "left").parse::<f64>().ok();
         let left = left.filter(|l| *l > 0.0).map(|l| duration(l as u64));
@@ -202,24 +223,27 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
     }
     if let Some(profile) = all(tree, "power-profile").first() {
         let name = match text(profile, "chosen") {
-            "power-saver" => "Low Power",
-            "balanced" => "Balanced",
-            "performance" => "High Performance",
+            "power-saver" => trc!("power", "Low Power"),
+            "balanced" => trc!("power", "Balanced"),
+            "performance" => trc!("power", "High Performance"),
             other => other,
         };
-        group = group.row("Power profile", name.to_owned());
+        group = group.row(tr_later!("Power profile"), name.to_owned());
     }
     groups.insert(0, group);
 }
 
 fn programs(tree: &ObjectTree) -> Group {
     let programs = all(tree, "process").into_iter();
-    programs.fold(Group::new("Desktop components"), |group, program| {
-        let name = local(&program.id);
-        let state = match is(program, "not-responding") {
-            true => "Not responding",
-            false => "Running",
-        };
-        group.row(name, state.to_owned())
-    })
+    programs.fold(
+        Group::new(tr_later!("Desktop components")),
+        |group, program| {
+            let name = local(&program.id);
+            let state = match is(program, "not-responding") {
+                true => tr!("Not responding"),
+                false => tr!("Running"),
+            };
+            group.row(name.to_owned(), state.to_owned())
+        },
+    )
 }

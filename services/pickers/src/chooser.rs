@@ -9,6 +9,7 @@ use byo_kit::icons::{self, Picture};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::color::Color;
 use crate::crayons;
@@ -40,25 +41,35 @@ const DETAIL: u32 = 464;
 
 /// Names, icons and labels. Next to each other, words would need more space than there is.
 const PAGES: [(&str, &str, &str); 5] = [
-    ("wheel", "sf:paintpalette fd:color-select", "Wheel"),
+    (
+        "wheel",
+        "sf:paintpalette fd:color-select",
+        tr_later!("Wheel"),
+    ),
     (
         "sliders",
         "sf:slider.horizontal.3 fd:preferences-system",
-        "Sliders",
+        tr_later!("Sliders"),
     ),
-    ("palettes", "sf:square.grid.3x3 fd:view-grid", "Palettes"),
-    ("image", "sf:photo fd:image-x-generic", "Image"),
+    (
+        "palettes",
+        "sf:square.grid.3x3 fd:view-grid",
+        tr_later!("Palettes"),
+    ),
+    ("image", "sf:photo fd:image-x-generic", tr_later!("Image")),
     (
         "crayons",
         "fd:org.byo.ColorPicker sf:pencil fd:document-edit",
-        "Crayons",
+        tr_later!("Crayons"),
     ),
 ];
 
 /// What can be below them
 const PARTS: [&str; 4] = ["field", "eyedropper", "recent", "saved"];
 
-const SLIDERS: &str = "rgb=RGB\nhsb=HSB\ncmyk=CMYK\ngray=Gray";
+fn sliders() -> String {
+    format!("rgb=RGB\nhsb=HSB\ncmyk=CMYK\ngray={}", tr!("Gray"))
+}
 
 pub struct Chooser {
     number: u64,
@@ -137,7 +148,7 @@ impl Chooser {
     /// Go on with what people had the last time.
     pub fn begin(&mut self, cx: &Cx) {
         let is_known = |l: &str| l.split('=').next() == Some(&*cx.saved.sliders);
-        if SLIDERS.lines().any(is_known) {
+        if sliders().lines().any(is_known) {
             self.sliders.clone_from(&cx.saved.sliders);
         }
         self.choose_pages(None, cx);
@@ -210,7 +221,7 @@ impl Chooser {
                     let group = format!("{id}-group");
                     page.put_with("button-group", &group, &[val("size", "sm")], |page| {
                         for (name, icon, label) in self.pages.iter().map(|i| PAGES[*i]) {
-                            let mut props = vec![val("icon", icon), val("label", label)];
+                            let mut props = vec![val("icon", icon), val("label", tr_now!(label))];
                             flag_if(&mut props, "selected", self.page == name);
                             flag_if(&mut props, "disabled", self.is_disabled);
                             page.put("button", &self.id(&format!("tab-{name}")), &props);
@@ -227,7 +238,7 @@ impl Chooser {
         let mut props = vec![
             val("label", "…"),
             val("variant", "ghost"),
-            val("tooltip", "More"),
+            val("tooltip", tr!("More")),
         ];
         flag_if(&mut props, "disabled", self.is_disabled);
         page.put("button", &self.id("more"), &props);
@@ -301,7 +312,7 @@ impl Chooser {
     }
 
     fn draw_wheel(&mut self, cx: &Cx) -> Vec<Part> {
-        let look = self.look("wheel", "Hue and saturation", "mt-2.5 mb-2");
+        let look = self.look("wheel", tr!("Hue and saturation"), "mt-2.5 mb-2");
         let wheel = pieces::wheel(&mut self.pictures, &cx.out, &self.tone, &look);
         vec![
             pieces::part(look.id, wheel),
@@ -312,7 +323,7 @@ impl Chooser {
     fn draw_sliders(&mut self, cx: &Cx) -> Vec<Part> {
         let mut parts = vec![Part::new("segmented", self.id("kinds"), |id, page| {
             let mut props = vec![
-                val("options", SLIDERS),
+                val("options", sliders()),
                 val("value", &*self.sliders),
                 val("size", "sm"),
                 val("class", "w-full mt-1 mb-1"),
@@ -362,7 +373,7 @@ impl Chooser {
         };
         let place = match own {
             None => {
-                let look = self.look("spectrum", "Spectrum", "w-full h-[200px]");
+                let look = self.look("spectrum", tr!("Spectrum"), "w-full h-[200px]");
                 let spectrum = pieces::spectrum(&mut self.pictures, &cx.out, &self.tone, &look);
                 pieces::part(look.id, spectrum)
             }
@@ -392,16 +403,16 @@ impl Chooser {
         let (open, back) = (self.id("open"), self.id("spectrum-again"));
         let buttons = Part::new("view", self.id("image-row"), |id, page| {
             page.view(id, "w-full flex-row items-center gap-2", |page| {
-                let mut props = vec![val("label", "Open Image…")];
+                let mut props = vec![val("label", tr!("Open Image…"))];
                 flag_if(&mut props, "disabled", self.is_disabled);
                 page.put("button", &open, &props);
                 if is_own {
-                    let props = [val("label", "Spectrum"), val("variant", "ghost")];
+                    let props = [val("label", tr!("Spectrum")), val("variant", "ghost")];
                     page.put("button", &back, &props);
                 }
                 if cannot {
                     let class = "text-xs text-fg-muted flex-1 min-w-0 truncate";
-                    page.text(&format!("{id}-note"), "Can’t open", class);
+                    page.text(&format!("{id}-note"), tr!("Can’t open"), class);
                 }
             });
         });
@@ -409,11 +420,11 @@ impl Chooser {
     }
 
     fn draw_crayons(&mut self, cx: &Cx) -> Vec<Part> {
-        let look = self.look("box", "Crayons", "");
+        let look = self.look("box", tr!("Crayons"), "");
         let all = pieces::crayons(&mut self.pictures, &cx.out, &cx.saved, &self.tone, &look);
         let shown = self.pointed.or_else(|| crayons::of(self.tone.color));
         let name = shown.and_then(|c| crayons::ALL.get(c));
-        let name = name.map_or("Choose a crayon", |c| c.0);
+        let name = name.map_or(tr!("Choose a crayon"), |c| tr_now!(c.0));
         let foot = Part::new("text", self.id("box-name"), |id, page| {
             page.text(
                 id,
@@ -430,14 +441,18 @@ impl Chooser {
             let class = "w-full flex-1 flex-col items-center justify-center gap-2 px-3";
             page.view(id, class, |page| {
                 let class = "text-sm font-semibold text-fg text-center w-full";
-                let title = "Start a new box of crayons?";
+                let title = tr!("Start a new box of crayons?");
                 page.text(&format!("{id}-title"), title, class);
                 let class = "text-xs text-fg-muted text-center w-full";
-                let text = "All crayons will be full length again, in all apps.";
+                let text = tr!("All crayons will be full length again, in all apps.");
                 page.text(&format!("{id}-text"), text, class);
                 page.view(&format!("{id}-row"), "flex-row gap-2 mt-2", |page| {
-                    page.put("button", &self.id("old-box"), &[val("label", "Cancel")]);
-                    let props = [val("label", "New Box"), val("variant", "primary")];
+                    page.put(
+                        "button",
+                        &self.id("old-box"),
+                        &[val("label", tr!("Cancel"))],
+                    );
+                    let props = [val("label", tr!("New Box")), val("variant", "primary")];
                     page.put("button", &self.id("new-box"), &props);
                 });
             });
@@ -489,7 +504,10 @@ impl Chooser {
                     page.put("select", &self.id("palette"), &props);
                 }
                 if own.is_some() {
-                    let mut props = vec![val("label", "+"), val("tooltip", "Add Color to Palette")];
+                    let mut props = vec![
+                        val("label", "+"),
+                        val("tooltip", tr!("Add Color to Palette")),
+                    ];
                     flag_if(&mut props, "disabled", self.is_disabled);
                     page.put("button", &self.id("add"), &props);
                 }
@@ -502,14 +520,14 @@ impl Chooser {
         let colors = palette.colors(&cx.saved);
         let id = self.id("swatch");
         let swatches = pieces::swatches(&id, &colors, &self.tone, SWATCH, self.is_disabled);
-        let all = self.look("palette-all", "Colors", "w-full");
+        let all = self.look("palette-all", tr!("Colors"), "w-full");
         let grid = Part::new("scroll-view", self.id("palette-colors"), |id, page| {
             let class = [val("class", "w-full flex-1 min-h-0")];
             page.put_with("scroll-view", id, &class, |page| {
                 page.put_with("view", &all.id, &pieces::swatches_root(&all), |page| {
                     if colors.is_empty() {
                         let class = "text-sm text-fg-muted";
-                        page.text(&format!("{id}-none"), "No Colors", class);
+                        page.text(&format!("{id}-none"), tr!("No Colors"), class);
                     }
                     swatches.into_iter().for_each(|s| s.draw(page));
                 });
@@ -532,7 +550,7 @@ impl Chooser {
                     if has_eyedropper {
                         let mut props = vec![
                             val("icon", "sf:eyedropper fd:color-select"),
-                            val("label", "Pick Color from Screen"),
+                            val("label", tr!("Pick Color from Screen")),
                             val("variant", "bubble"),
                             val("class", "shrink-0"),
                         ];
@@ -559,7 +577,7 @@ impl Chooser {
             let old = [
                 val("class", class),
                 val("background-color", self.before.hex()),
-                val("label", "Previous Color"),
+                val("label", tr!("Previous Color")),
                 val("events", "pointerdown"),
                 val("cursor", "pointer"),
             ];
@@ -567,7 +585,7 @@ impl Chooser {
         });
         let mut props = vec![
             val("value", self.tone.color.hex()),
-            val("label", "Color"),
+            val("label", tr!("Color")),
             val("spelling", "off"),
             val("events", "change"),
             val("class", "flex-1 min-w-0"),
@@ -634,8 +652,8 @@ impl Chooser {
             val("class", class),
             val("events", "pointerdown,keydown"),
             val("cursor", "pointer"),
-            val("label", "Save Color"),
-            val("tooltip", "Save Color"),
+            val("label", tr!("Save Color")),
+            val("tooltip", tr!("Save Color")),
             flag("focusable"),
         ];
         page.put_with("view", &id, &props, |page| {
@@ -922,19 +940,21 @@ impl Chooser {
         match about.map(|s| s.split('-').next().unwrap_or_default()) {
             None => {
                 if shows("palettes") {
-                    items.push(("palette-new", "New Palette"));
+                    items.push(("palette-new", tr!("New Palette")));
                 }
                 if own && self.page == "palettes" {
-                    items.push(("palette-rename", "Rename Palette"));
-                    items.push(("palette-delete", "Delete Palette"));
+                    items.push(("palette-rename", tr!("Rename Palette")));
+                    items.push(("palette-delete", tr!("Delete Palette")));
                 }
                 if shows("crayons") {
-                    items.push(("box", "New Box of Crayons…"));
+                    items.push(("box", tr!("New Box of Crayons…")));
                 }
             }
-            Some("box") => items.push(("box", "New Box of Crayons…")),
-            Some("saved") => items.push(("remove", "Remove")),
-            Some("swatch") if own || palette == Palette::Saved => items.push(("remove", "Remove")),
+            Some("box") => items.push(("box", tr!("New Box of Crayons…"))),
+            Some("saved") => items.push(("remove", tr!("Remove"))),
+            Some("swatch") if own || palette == Palette::Saved => {
+                items.push(("remove", tr!("Remove")))
+            }
             _ => {}
         }
         if items.is_empty() {
@@ -969,7 +989,7 @@ impl Chooser {
                 return;
             }
             ("palette-new", _) => {
-                let name = cx.saved.free_name("My Colors");
+                let name = cx.saved.free_name(tr!("My Colors"));
                 cx.saved.palettes.push(saved::Palette {
                     name,
                     colors: vec![self.tone.color],
@@ -1010,8 +1030,8 @@ impl Chooser {
         self.is_away = true;
         let mut props = vec![
             val("mode", "open"),
-            val("title", "Choose Image"),
-            val("filters", crate::PICTURES),
+            val("title", tr!("Choose Image")),
+            val("filters", crate::pictures()),
         ];
         props.extend(self.parent.as_deref().map(|p| val("parent", p)));
         if let Some(folder) = self.own.as_ref().and_then(|(path, _)| path.parent()) {

@@ -13,6 +13,7 @@ use byo_kit::device;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::{routes, share};
 
 const APP: &str = "org.byo.CharacterMap";
@@ -100,6 +101,7 @@ fn code_of(url: &str) -> Option<String> {
 
 impl Map {
     fn new(out: SharedOut) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("characters")?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -272,6 +274,17 @@ impl Map {
         self.waiting += 1;
         let props = [val("category", &*self.category), val("text", &*self.text)];
         self.page(|page| page.message("navigate", "chars", &props));
+    }
+
+    /// Everything in another language, also what the service says
+    fn translate(&mut self) {
+        if self.is_open {
+            let title = [val("title", tr!("Character Map"))];
+            self.page(|page| page.patch("app-window", "w", &title));
+        }
+        self.ask("categories", &[], Asked::Categories);
+        self.load();
+        self.draw();
     }
 
     /// Show what something else than the grid has chosen.
@@ -643,6 +656,9 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
         byo_kit::input::read_from(io.input, |commands| drop(sender.send(commands)))
     });
     for commands in inputs {
+        if byo_kit::formats::is_new(&commands) {
+            map.translate();
+        }
         if !commands.into_iter().all(|c| map.update(c)) {
             break;
         }

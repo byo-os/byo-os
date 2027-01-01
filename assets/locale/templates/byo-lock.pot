@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr ""
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr ""
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr ""
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr ""
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr ""
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr ""
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr ""
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr ""
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr ""
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr ""
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr ""
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr ""
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr ""
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr ""
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr ""

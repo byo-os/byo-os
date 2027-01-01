@@ -10,6 +10,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo_kit::programs;
+use byo_kit::{formats, here, tr, tr_later};
 use serde_json::Value;
 
 use crate::gpu::number_of;
@@ -35,6 +36,7 @@ pub enum Source {
 pub struct Battery {
     /// In percent
     pub level: f64,
+    /// In English, as it is also compared
     pub state: String,
     pub is_charging: bool,
     /// What goes in or out, in watts
@@ -63,8 +65,9 @@ pub struct Power {
 }
 
 const LOCKED: &str =
-    "Total power isn’t available. Only administrators can read it on this computer.";
-const UNKNOWN: &str = "Total power isn’t available. This computer doesn’t report it right now.";
+    tr_later!("Total power isn’t available. Only administrators can read it on this computer.");
+const UNKNOWN: &str =
+    tr_later!("Total power isn’t available. This computer doesn’t report it right now.");
 
 /// Tell what there is as long as someone wants to know it.
 pub fn watch(orders: &Receiver<bool>, tell: impl Fn(Power)) {
@@ -240,17 +243,23 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
     let cycles = number("cycle_count").filter(|c| *c > 0.0);
     let model = read("model_name").filter(|m| !m.is_empty());
     let facts = [
-        ("Model", model),
-        ("Voltage", volts.map(|v| format!("{v:.1} V"))),
-        ("Health", health.map(|(now, new)| describe_share(now / new))),
-        ("Cycle count", cycles.map(|c| format!("{c:.0}"))),
+        (tr!("Model"), model),
+        (
+            tr!("Voltage"),
+            volts.map(|v| tr!("{number} V", number = formats::fixed(v, 1))),
+        ),
+        (
+            tr!("Health"),
+            health.map(|(now, new)| describe_share(now / new)),
+        ),
+        (tr!("Cycle count"), cycles.map(|c| format!("{c:.0}"))),
     ];
     let is_on_battery = state == "Discharging";
     Some(Battery {
         level: number("capacity")?,
         state: match &*state {
-            "Discharging" => "On battery".to_owned(),
-            "Not charging" => "Plugged in, not charging".to_owned(),
+            "Discharging" => tr_later!("On battery").to_owned(),
+            "Not charging" => tr_later!("Plugged in, not charging").to_owned(),
             _ => state,
         },
         is_charging,
@@ -261,7 +270,7 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
 }
 
 fn describe_share(share: f64) -> String {
-    format!("{:.0}%", share * 100.0)
+    formats::percent(share)
 }
 
 fn known<const N: usize>(facts: [(&str, Option<String>); N]) -> Vec<Fact> {
@@ -299,21 +308,24 @@ fn parse_ioreg(text: &str) -> (Option<Battery>, Option<f64>) {
     let power = power.filter(|p| *p > 0.0);
     let (is_charging, is_plugged) = (is("IsCharging"), is("ExternalConnected"));
     let state = match (is_charging, is_plugged) {
-        (true, _) => "Charging",
-        (_, false) => "On battery",
-        _ if is("FullyCharged") => "Full",
-        _ => "Plugged in, not charging",
+        (true, _) => tr_later!("Charging"),
+        (_, false) => tr_later!("On battery"),
+        _ if is("FullyCharged") => tr_later!("Full"),
+        _ => tr_later!("Plugged in, not charging"),
     };
     let health = number("AppleRawMaxCapacity").zip(number("DesignCapacity"));
     let health = health.filter(|(_, new)| *new > 0.0);
     let facts = [
-        ("Voltage", volts.map(|v| format!("{v:.1} V"))),
         (
-            "Health",
+            tr!("Voltage"),
+            volts.map(|v| tr!("{number} V", number = formats::fixed(v, 1))),
+        ),
+        (
+            tr!("Health"),
             health.map(|(now, new)| describe_share((now / new).min(1.0))),
         ),
         (
-            "Cycle count",
+            tr!("Cycle count"),
             number("CycleCount").map(|c| format!("{c:.0}")),
         ),
     ];
@@ -381,20 +393,21 @@ fn parse_inhibitors(text: &str) -> Vec<Awake> {
 
 pub fn describe_watts(watts: f64) -> String {
     match watts {
-        w if w < 0.0005 => "0 mW".to_owned(),
-        w if w < 0.1 => format!("{:.0} mW", w * 1000.0),
-        w if w < 100.0 => format!("{w:.1} W"),
-        w => format!("{w:.0} W"),
+        w if w < 0.0005 => tr!("{number} mW", number = 0),
+        w if w < 0.1 => tr!("{number} mW", number = formats::number(w * 1000.0, 0)),
+        w if w < 100.0 => tr!("{number} W", number = formats::fixed(w, 1)),
+        w => tr!("{number} W", number = formats::number(w, 0)),
     }
 }
 
 /// What the battery does now
 pub fn describe(battery: &Battery) -> String {
     let left = battery.left.map(describe_duration);
+    let state = here!().of(&battery.state);
     match left {
-        Some(left) if battery.is_charging => format!("{}, {left} until full", battery.state),
-        Some(left) => format!("{}, {left} remaining", battery.state),
-        None => battery.state.clone(),
+        Some(left) if battery.is_charging => tr!("{state}, {time} until full", state, time = left),
+        Some(left) => tr!("{state}, {time} remaining", state, time = left),
+        None => state.to_owned(),
     }
 }
 

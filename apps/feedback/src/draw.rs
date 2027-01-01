@@ -6,19 +6,19 @@ use byo::Prop;
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
 use super::report::Kind;
 use super::{APP, Form};
 
 /// The menu File: a name, a label and keys for each item
 pub const MENU: [(&str, &str, &str); 4] = [
-    ("new", "New Feedback", "Ctrl+N"),
+    ("new", tr_later!("New Feedback"), "Ctrl+N"),
     ("-", "", ""),
-    ("save", "Save to File…", "Ctrl+S"),
-    ("close", "Close", "Ctrl+W"),
+    ("save", tr_later!("Save to File…"), "Ctrl+S"),
+    ("close", tr_later!("Close"), "Ctrl+W"),
 ];
 
-const KINDS: &str = "problem=Problem\nsuggestion=Suggestion";
 const TROUBLE: &str = "sf:exclamationmark.triangle.fill fd:dialog-warning";
 
 /// What a window got last, so that only what is different is sent
@@ -34,8 +34,8 @@ pub struct Drawn {
 pub fn window(n: u32, kind: Kind, page: &mut Page) {
     let id = |name: &str| format!("{name}-{n}");
     let title = match kind {
-        Kind::Crash => "Problem Report",
-        Kind::Problem | Kind::Suggestion => "Feedback Assistant",
+        Kind::Crash => tr!("Problem Report"),
+        Kind::Problem | Kind::Suggestion => tr!("Feedback Assistant"),
     };
     let window = [
         val("title", title),
@@ -69,12 +69,12 @@ pub fn window(n: u32, kind: Kind, page: &mut Page) {
         });
     });
     page.put_with("menu", &id("bar"), &[val("window", id("w"))], |page| {
-        let file = byo_kit::bar::title(byo_kit::here!(), "File");
+        let file = byo_kit::bar::title(byo_kit::here!(), trc_later!("menu", "File"));
         page.put_with("menu-item", &id("file"), &file, |page| {
             for (name, label, keys) in MENU {
                 let props = match name {
                     "-" => vec![val("type", "separator")],
-                    _ => vec![val("label", label), val("shortcut", keys)],
+                    _ => vec![val("label", tr_now!(label)), val("shortcut", keys)],
                 };
                 let name = if name == "-" { "line" } else { name };
                 page.put("menu-item", &id(&format!("menu_{name}")), &props);
@@ -85,7 +85,7 @@ pub fn window(n: u32, kind: Kind, page: &mut Page) {
 
 fn choices(n: u32, page: &mut Page) {
     form::card(&format!("choices-{n}"), "", page, |page| {
-        for (name, label) in [("kind", "Type"), ("about", "Related to")] {
+        for (name, label) in [("kind", tr!("Type")), ("about", tr!("Related to"))] {
             let id = format!("{name}-{n}");
             form::row(&id, label, "", page, |page| {
                 let props = [val("class", "w-52"), val("events", "change")];
@@ -118,22 +118,22 @@ fn fields(n: u32, page: &mut Page) {
             },
         );
     };
-    field("title", "Title", "", vec![flag("autofocus")]);
+    field("title", tr!("Title"), "", vec![flag("autofocus")]);
     let several = |rows: &str| vec![flag("multiline"), val("rows", rows)];
-    field("text", "Description", "", several("5"));
+    field("text", tr!("Description"), "", several("5"));
     let mut details = several("8");
     details.push(val("spelling", "off"));
     details.push(val("text-class", "font-mono text-xs"));
-    let note = "Included in the report. You can change or delete anything here.";
-    field("details", "Details", note, details);
+    let note = tr!("Included in the report. You can change or delete anything here.");
+    field("details", tr!("Details"), note, details);
 }
 
 /// What a description should have in it
 fn placeholder(kind: Kind) -> &'static str {
     match kind {
-        Kind::Crash => "What you were doing when it happened",
-        Kind::Problem => "What you did, what you expected, and what happened instead",
-        Kind::Suggestion => "What you want to do, and what could be better",
+        Kind::Crash => tr!("What you were doing when it happened"),
+        Kind::Problem => tr!("What you did, what you expected, and what happened instead"),
+        Kind::Suggestion => tr!("What you want to do, and what could be better"),
     }
 }
 
@@ -146,7 +146,12 @@ impl Drawn {
                 Kind::Suggestion => "suggestion",
                 Kind::Problem | Kind::Crash => "problem",
             };
-            self.patch("select", "kind", n, choice(KINDS, kind), page);
+            let kinds = format!(
+                "problem={}\nsuggestion={}",
+                tr!("Problem"),
+                tr!("Suggestion")
+            );
+            self.patch("select", "kind", n, choice(&kinds, kind), page);
             let apps = form::with_own(apps, &form.app, || form.name.clone());
             self.patch("select", "about", n, choice(&apps, &form.app), page);
         }
@@ -156,7 +161,7 @@ impl Drawn {
         let text = vec![val("placeholder", placeholder(form.kind))];
         self.patch("text-field", "text", n, text, page);
         let waiting = if form.is_waiting() {
-            "Collecting details…"
+            tr!("Collecting details…")
         } else {
             ""
         };
@@ -192,8 +197,8 @@ fn head(n: u32, form: &Form) -> Part {
         app => format!("app:{app} {TROUBLE}"),
     };
     let title = match form.is_service {
-        true => format!("The service “{}” quit unexpectedly", form.name),
-        false => format!("“{}” quit unexpectedly", form.name),
+        true => tr!("The service “{name}” quit unexpectedly", name = form.name),
+        false => tr!("“{app}” quit unexpectedly", app = form.name),
     };
     Part::new("view", format!("crash-{n}"), |id, page| {
         page.view(id, "w-full flex flex-row items-center gap-3", |page| {
@@ -207,7 +212,7 @@ fn head(n: u32, form: &Form) -> Part {
             page.view(&format!("crashtext-{n}"), class, |page| {
                 let class = "text-base font-semibold text-fg w-full";
                 page.text(&format!("crashtitle-{n}"), &title, class);
-                let text = "Describe what happened to help fix this problem.";
+                let text = tr!("Describe what happened to help fix this problem.");
                 page.text(
                     &format!("crashnote-{n}"),
                     text,
@@ -219,13 +224,13 @@ fn head(n: u32, form: &Form) -> Part {
 }
 
 fn picture(n: u32, form: &Form) -> Part {
-    let note = "Included only if you save the report to a file";
+    let note = tr!("Included only if you save the report to a file");
     Part::new("form-group", format!("picturecard-{n}"), |id, page| {
         form::card(id, "", page, |page| {
             let row = format!("shot-{n}");
             let Some(path) = &form.picture else {
-                form::row(&row, "Screenshot", note, page, |page| {
-                    page.put("button", &row, &[val("label", "Add…")]);
+                form::row(&row, tr!("Screenshot"), note, page, |page| {
+                    page.put("button", &row, &[val("label", tr!("Add…"))]);
                 });
                 return;
             };
@@ -233,7 +238,12 @@ fn picture(n: u32, form: &Form) -> Part {
             form::row(&row, &shorten(&name, 40), note, page, |page| {
                 let props = [val("path", path.to_string_lossy()), val("size", "40")];
                 page.put("thumbnail", &format!("shotpicture-{n}"), &props);
-                form::remove(&format!("unshot-{n}"), "Screenshot", false, page);
+                form::remove_as(
+                    &format!("unshot-{n}"),
+                    tr!("Remove Screenshot"),
+                    false,
+                    page,
+                );
             });
         });
     })
@@ -244,10 +254,12 @@ fn foot(n: u32, form: &Form) -> Vec<Part> {
     let excess = form.report().excess();
     let note = match excess {
         _ if !form.note.is_empty() => form.note.clone(),
-        Some(count) => format!(
-            "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+        Some(count) => trn!(
+            "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file.",
+            "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file.",
+            count
         ),
-        None => "Nothing is sent until you confirm.".to_owned(),
+        None => tr!("Nothing is sent until you confirm.").to_owned(),
     };
     let button = |name: &str, label: &str, more: Vec<Prop>, page: &mut Page| {
         let mut props = vec![val("label", label), val("class", "shrink-0")];
@@ -265,15 +277,15 @@ fn foot(n: u32, form: &Form) -> Vec<Part> {
                 if form.can_reopen() {
                     let mut props = Vec::new();
                     flag_if(&mut props, "disabled", form.is_reopened);
-                    button("reopen", "Reopen", props, page);
+                    button("reopen", tr!("Reopen"), props, page);
                 }
                 page.view(&format!("between-{n}"), "flex-1", |_| ());
                 let mut props = Vec::new();
                 flag_if(&mut props, "disabled", !form.has_title());
-                button("save", "Save to File…", props, page);
+                button("save", tr!("Save to File…"), props, page);
                 let mut props = vec![val("variant", "primary")];
                 flag_if(&mut props, "disabled", !can_report);
-                button("report", "Report on GitHub", props, page);
+                button("report", tr!("Report on GitHub"), props, page);
             });
         }),
     ]

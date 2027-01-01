@@ -3,9 +3,10 @@
 
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::devices;
 use crate::parts::{card, card_with_note, row, select, switch};
@@ -14,29 +15,33 @@ use crate::settings::Settings;
 pub const NAME: &str = "home";
 
 /// The layouts of the keyboard on the screen, see `services/keyboard/KEYBOARD.md`
-const LAYOUTS: [(&str, &str); 12] = [
-    ("en", "English (US)"),
-    ("en-gb", "English (UK)"),
-    ("da", "Danish"),
-    ("de", "German"),
-    ("es", "Spanish"),
-    ("fi", "Finnish"),
-    ("fr", "French"),
-    ("it", "Italian"),
-    ("no", "Norwegian"),
-    ("pt", "Portuguese"),
-    ("pt-br", "Portuguese (Brazil)"),
-    ("sv", "Swedish"),
+const LAYOUTS: [&str; 12] = [
+    "en", "en-gb", "da", "de", "es", "fi", "fr", "it", "no", "pt", "pt-br", "sv",
 ];
+
+fn name_of(layout: &str) -> String {
+    match layout {
+        "en" => tr!("English (US)").to_owned(),
+        "en-gb" => tr!("English (UK)").to_owned(),
+        "pt-br" => byo_kit::language::shown("pt-BR"),
+        other => byo_kit::language::shown(other),
+    }
+}
 
 const AUTO: &str = "auto";
 
 /// The page “Home Screen”
 pub fn draw(settings: &Settings, page: &mut Page) {
     card("home", "", page, |page| {
-        let note = "The first apps kept in the dock are shown";
-        row("home-dock-r", "Apps in the dock", note, page, |page| {
-            let options = "0=None\n1=1\n2=2\n3=3\n4=4";
+        let note = tr!("The first apps kept in the dock are shown");
+        row("home-dock-r", tr!("Apps in the dock"), note, page, |page| {
+            let options = &options(&[
+                ("0", tr!("None")),
+                ("1", "1"),
+                ("2", "2"),
+                ("3", "3"),
+                ("4", "4"),
+            ]);
             select(
                 "opt-home-dock-size",
                 options,
@@ -44,9 +49,9 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 page,
             );
         });
-        let note = "Moves all apps back and removes folders";
-        row("home-reset-r", "Default layout", note, page, |page| {
-            let mut props = vec![val("label", "Reset Home Screen"), val("size", "sm")];
+        let note = tr!("Moves all apps back and removes folders");
+        row("home-reset-r", tr!("Default layout"), note, page, |page| {
+            let mut props = vec![val("label", tr!("Reset Home Screen")), val("size", "sm")];
             flag_if(&mut props, "disabled", !is_arranged(settings));
             page.put("button", "home-reset", &props);
         });
@@ -66,57 +71,64 @@ fn layouts(settings: &Settings) -> Vec<&str> {
 
 /// The page “On-Screen Keyboard”
 pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
-    let note = "For phones and touchscreens";
+    let note = tr!("For phones and touchscreens");
     card_with_note("screen-keys", "", note, page, |page| {
         let shows = settings.get("keyboard-show");
         let note = match shows {
-            AUTO => "On phones, and elsewhere when you select a text field",
+            AUTO => tr!("On phones, and elsewhere when you select a text field"),
             _ => "",
         };
-        row("screen-keys-show-r", "Show", note, page, |page| {
-            let options = "auto=Automatic\nalways=Always\nnever=Never";
+        row("screen-keys-show-r", tr!("Show"), note, page, |page| {
+            let options = &options(&[
+                ("auto", tr!("Automatic")),
+                ("always", tr!("Always")),
+                ("never", tr!("Never")),
+            ]);
             select("opt-keyboard-show", options, shows, page);
         });
         let chosen = layouts(settings);
         for id in &chosen {
-            let found = LAYOUTS.iter().find(|(l, _)| l == id);
-            let name = found.map_or(*id, |(_, name)| name);
+            let name = &name_of(id);
             row(&format!("screen-layout-{id}"), name, "", page, |page| {
                 byo_kit::form::remove(&format!("screen-remove-{id}"), name, false, page);
             });
         }
         let (label, note) = match chosen.is_empty() {
             true => (
-                "Layout",
-                "Automatic follows the keyboard and language of the system",
+                tr!("Layout"),
+                tr!("Automatic follows the keyboard and language of the system"),
             ),
-            false => ("Add layout", ""),
+            false => (tr!("Add layout"), ""),
         };
         row("screen-keys-layout-r", label, note, page, |page| {
-            let rest = LAYOUTS.iter().filter(|(l, _)| !chosen.contains(l));
-            let mut options: Vec<_> = rest.map(|(l, name)| format!("{l}={name}")).collect();
+            let rest = LAYOUTS.iter().filter(|l| !chosen.contains(l));
+            let mut options: Vec<_> = rest.map(|l| format!("{l}={}", name_of(l))).collect();
             let value = match chosen.is_empty() {
                 true => {
-                    options.insert(0, "auto=Automatic".to_owned());
+                    options.insert(0, format!("{AUTO}={}", tr!("Automatic")));
                     AUTO
                 }
                 false => "",
             };
             select("screen-add", &options.join("\n"), value, page);
         });
-        row("screen-keys-size-r", "Key size", "", page, |page| {
-            let options = "small=Small\nnormal=Default\nlarge=Large";
+        row("screen-keys-size-r", tr!("Key size"), "", page, |page| {
+            let options = &options(&[
+                ("small", tr!("Small")),
+                ("normal", tr!("Default")),
+                ("large", tr!("Large")),
+            ]);
             let size = settings.get("keyboard-size");
             select("opt-keyboard-size", options, size, page);
         });
         for (key, label, note) in [
-            ("capitals", "Auto-capitalization", ""),
+            ("capitals", tr!("Auto-capitalization"), ""),
             (
                 "full-stops",
-                "Period shortcut",
-                "Press the space bar twice to insert a period",
+                tr!("Period shortcut"),
+                tr!("Press the space bar twice to insert a period"),
             ),
-            ("previews", "Character previews", ""),
+            ("previews", tr!("Character previews"), ""),
         ] {
             let name = format!("keyboard-{key}");
             row(&format!("screen-{key}-r"), label, note, page, |page| {
@@ -127,11 +139,11 @@ pub fn draw_keyboard(settings: &Settings, page: &mut Page) {
     if devices::on_phone() {
         return;
     }
-    let note = "A keyboard for the mouse, in a panel that you can move and resize";
-    card_with_note("screen-panel", "Desktop", note, page, |page| {
+    let note = tr!("A keyboard for the mouse, in a panel that you can move and resize");
+    card_with_note("screen-panel", tr!("Desktop"), note, page, |page| {
         for (key, label) in [
-            ("panel", "Show keyboard panel"),
-            ("function-keys", "Function keys"),
+            ("panel", tr!("Show keyboard panel")),
+            ("function-keys", tr!("Function keys")),
         ] {
             let name = format!("keyboard-{key}");
             row(&format!("screen-{key}-r"), label, "", page, |page| {
@@ -152,9 +164,9 @@ pub fn event(
     match (kind, id) {
         ("press", "home-reset") => {
             let mut page = Page::new(());
-            Alert::new("Reset the home screen?")
-                .text("All apps go back to where they were at first, and folders are removed. The apps stay installed.")
-                .danger("reset", "Reset")
+            Alert::new(tr!("Reset the home screen?"))
+                .text(tr!("All apps go back to where they were at first, and folders are removed. The apps stay installed."))
+                .danger("reset", tr!("Reset"))
                 .cancel()
                 .parent("settings")
                 .put("home-ask", &mut page);

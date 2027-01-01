@@ -5,6 +5,7 @@ use byo_kit::letters::Sections;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
+use byo_kit::tr;
 
 use super::board::At;
 use super::{Entry, Line, Style};
@@ -59,7 +60,7 @@ pub fn inside(launcher: &Launcher, page: &mut Page) {
 
 fn field(page: &mut Page) {
     let props = [
-        val("placeholder", "Search"),
+        val("placeholder", tr!("Search")),
         val("purpose", "search"),
         val("spelling", "off"),
         val("events", "input"),
@@ -122,8 +123,8 @@ fn views(page: &mut Page) {
 
 fn view_parts(launcher: &Launcher) -> Vec<Part> {
     let all = [
-        ("grid", "sf:square.grid.2x2 fd:view-grid", "Icons"),
-        ("list", "sf:list.bullet fd:view-list", "List"),
+        ("grid", "sf:square.grid.2x2 fd:view-grid", tr!("Icons")),
+        ("list", "sf:list.bullet fd:view-list", tr!("List")),
     ];
     let parts = all.map(|(name, icon, label)| {
         let is_chosen = (name == "list") == launcher.start.is_list;
@@ -176,7 +177,7 @@ fn menu(launcher: &Launcher, page: &mut Page) {
     page.view("start-foot", class, |page| {
         let props = [val("name", "sf:person.fill"), val("size", "20")];
         page.put("icon", "me-icon", &props);
-        page.text("me", &launcher.user, "text-sm text-fg pl-1");
+        page.text("me", &launcher.user, "text-sm text-fg ps-1");
         page.view("foot-space", "flex-1", |_| ());
         if launcher.system().is_some() {
             foot_button("settings", "sf:gearshape.fill", page);
@@ -272,8 +273,9 @@ pub fn full_screen(launcher: &Launcher, mut props: Vec<Prop>, page: &mut Page) {
                         field(page);
                         views(page);
                     });
+                    let options = format!("pinned={}\nall={}", tr!("Pinned"), tr!("All Apps"));
                     let props = [
-                        val("options", "pinned=Pinned\nall=All Apps"),
+                        val("options", options),
                         val("value", "pinned"),
                         val("events", "change"),
                         val("class", "w-60"),
@@ -388,15 +390,25 @@ fn row_parts(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
     let all = "sf:square.grid.2x2.fill fd:view-app-grid";
     if launcher.start.style == Style::TwoColumns {
         match launcher.start.is_all {
-            true => add("row-all", "Back", "sf:chevron.left fd:go-previous", false),
-            false => add("row-all", "All Apps", all, true),
+            true => add(
+                "row-all",
+                tr!("Back"),
+                "sf:chevron.left fd:go-previous",
+                false,
+            ),
+            false => add("row-all", tr!("All Apps"), all, true),
         }
         return parts;
     }
-    add("row-all", "All Apps", all, true);
-    add("row-places", "Folders", "fd:folder sf:folder.fill", true);
+    add("row-all", tr!("All Apps"), all, true);
+    add(
+        "row-places",
+        tr!("Folders"),
+        "fd:folder sf:folder.fill",
+        true,
+    );
     if launcher.system().is_some() {
-        add("foot-settings", "Settings", "sf:gearshape.fill", false);
+        add("foot-settings", tr!("Settings"), "sf:gearshape.fill", false);
     }
     parts
 }
@@ -520,7 +532,7 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
                 picture(launcher, &format!("{id}-icon"), tile, how.icon, page);
                 let mut apps = tile.apps().iter().filter_map(|a| launcher.app(a));
                 let app = apps.find(|a| draw::badge_of(Some(*a)).is_some());
-                let place = "absolute top-[-2px] right-[-2px]";
+                let place = "absolute top-[-2px] end-[-2px]";
                 draw::badge(&format!("{id}-badge"), app, place, page);
             });
             let color = match how {
@@ -571,14 +583,14 @@ fn head_part(at: At, name: &str) -> Part {
         page.view(id, &class, |page| {
             let props = [
                 val("icon", "sf:chevron.left fd:go-previous"),
-                val("label", "Back"),
+                val("label", tr!("Back")),
                 val("variant", "ghost"),
             ];
             page.put("button", &at.id("back"), &props);
             let props = [
                 val("value", name),
-                val("placeholder", "Folder"),
-                val("label", "Name"),
+                val("placeholder", tr!("Folder")),
+                val("label", tr!("Name")),
                 val("spelling", "off"),
                 val("variant", "plain"),
                 val("events", "input, change"),
@@ -662,7 +674,7 @@ impl Launcher {
             head.push(Part::new("view", at.id("none"), |id, page| {
                 page.view(id, "w-full p-6 flex-row justify-center", |page| {
                     let class = "text-sm text-fg-muted";
-                    page.text(&format!("{id}-text"), "No pinned apps", class);
+                    page.text(&format!("{id}-text"), tr!("No pinned apps"), class);
                 });
             }));
         }
@@ -736,7 +748,7 @@ impl Launcher {
         page.patch_with("view", "results", |page| {
             let class = format!("w-full p-6 {shown} flex-row justify-center");
             page.view("nothing", &class, |page| {
-                page.text("nothing-text", "No results", "text-sm text-fg-muted");
+                page.text("nothing-text", tr!("No results"), "text-sm text-fg-muted");
             });
         });
         let results = draw::results(self, found);

@@ -195,7 +195,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `components` | Installs and removes [what our apps use](../../services/COMPONENTS.md). Only for Settings |
 | `dictionaries` | Removes [dictionaries](../../services/dictionary/DICTIONARY.md), and says which count. Only for `byo-lexicon`. Everyone may look up words |
 | `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |
-| `translations` | Gets [translations](../../services/assistant/ASSISTANT.md#translations-in-an-app) and shows them itself. Only for `byo-translate` |
+| `translations` | Gets [translations](../../services/assistant/ASSISTANT.md#translations-in-an-app) and shows them itself. Only for `byo-translate` and `byo-translations` |
 | `dictation`  | Has someone [speak](../../services/dictation/DICTATION.md) instead of typing. Only for the browser |
 | `dictation-settings` | Opens the window for [online services](../../services/dictation/DICTATION.md#online-services) that hear what someone says. Only for Settings |
 | `contacts`   | Knows who is in address books, and changes them                                  |

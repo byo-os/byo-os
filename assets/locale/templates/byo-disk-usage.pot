@@ -1,0 +1,238 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr ""
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr ""
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr ""
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr ""
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr ""
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr ""
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr ""
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr ""
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr ""
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr ""
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr ""
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr ""
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr ""
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr ""
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr ""

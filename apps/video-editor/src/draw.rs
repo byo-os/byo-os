@@ -10,6 +10,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::{device, share};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use super::{APP, App, Held, Sheet};
 use crate::export::{self, CODECS, CONTAINERS, Container, PRESETS, Preset, SOUNDS, SoundKind};
@@ -35,88 +36,92 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub static MENUS: [(&str, &[Item]); 5] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Project", "Ctrl+N"),
-            ("open", "Open Project…", "Ctrl+O"),
-            ("save", "Save Project", "Ctrl+S"),
-            ("save-as", "Save Project As…", "Ctrl+Shift+S"),
+            ("new", tr_later!("New Project"), "Ctrl+N"),
+            ("open", tr_later!("Open Project…"), "Ctrl+O"),
+            ("save", tr_later!("Save Project"), "Ctrl+S"),
+            ("save-as", tr_later!("Save Project As…"), "Ctrl+Shift+S"),
             LINE,
-            ("add", "Add Videos or Audio…", "Ctrl+I"),
+            ("add", tr_later!("Add Videos or Audio…"), "Ctrl+I"),
             LINE,
-            ("export", "Export…", "Ctrl+E"),
-            ("export-sound", "Export Audio Only…", "Ctrl+Shift+E"),
-            ("share", "Share Last Export…", ""),
+            ("export", tr_later!("Export…"), "Ctrl+E"),
+            (
+                "export-sound",
+                tr_later!("Export Audio Only…"),
+                "Ctrl+Shift+E",
+            ),
+            ("share", tr_later!("Share Last Export…"), ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("split", "Split at Playhead", "Ctrl+B"),
-            ("begin-here", "Trim Start to Playhead", "I"),
-            ("end-here", "Trim End to Playhead", "O"),
-            ("duplicate", "Duplicate", "Ctrl+D"),
-            ("delete", "Delete", "Delete"),
+            ("split", tr_later!("Split at Playhead"), "Ctrl+B"),
+            ("begin-here", tr_later!("Trim Start to Playhead"), "I"),
+            ("end-here", tr_later!("Trim End to Playhead"), "O"),
+            ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
+            ("delete", tr_later!("Delete"), "Delete"),
         ],
     ),
     (
-        "Clip",
+        trc_later!("menu", "Clip"),
         &[
-            ("crop", "Crop", "Ctrl+Shift+C"),
-            ("left", "Rotate Left", "Ctrl+L"),
-            ("right", "Rotate Right", "Ctrl+R"),
-            ("mirror", "Flip Horizontally", "Ctrl+Shift+H"),
-            ("flip", "Flip Vertically", "Ctrl+Shift+V"),
+            ("crop", tr_later!("Crop"), "Ctrl+Shift+C"),
+            ("left", tr_later!("Rotate Left"), "Ctrl+L"),
+            ("right", tr_later!("Rotate Right"), "Ctrl+R"),
+            ("mirror", tr_later!("Flip Horizontally"), "Ctrl+Shift+H"),
+            ("flip", tr_later!("Flip Vertically"), "Ctrl+Shift+V"),
             LINE,
-            ("mute", "Mute", "M"),
-            ("find", "Locate Missing File…", ""),
+            ("mute", tr_later!("Mute"), "M"),
+            ("find", tr_later!("Locate Missing File…"), ""),
             LINE,
-            ("sound", "Add Audio…", ""),
-            ("no-sound", "Remove Added Audio", ""),
-            ("own-sound", "Original Audio", ""),
+            ("sound", tr_later!("Add Audio…"), ""),
+            ("no-sound", tr_later!("Remove Added Audio"), ""),
+            ("own-sound", tr_later!("Original Audio"), ""),
         ],
     ),
     (
-        "Playback",
+        trc_later!("menu", "Playback"),
         &[
-            ("play", "Play or Pause", "Space"),
-            ("backwards", "Rewind", "J"),
-            ("pause", "Pause", "K"),
-            ("faster", "Fast Forward", "L"),
+            ("play", tr_later!("Play or Pause"), "Space"),
+            ("backwards", tr_later!("Rewind"), "J"),
+            ("pause", tr_later!("Pause"), "K"),
+            ("faster", tr_later!("Fast Forward"), "L"),
             LINE,
-            ("frame-back", "Previous Frame", "Left"),
-            ("frame", "Next Frame", "Right"),
-            ("previous", "Previous Cut", "Up"),
-            ("next", "Next Cut", "Down"),
-            ("start", "Go to Start", "Home"),
-            ("end", "Go to End", "End"),
+            ("frame-back", tr_later!("Previous Frame"), "Left"),
+            ("frame", tr_later!("Next Frame"), "Right"),
+            ("previous", tr_later!("Previous Cut"), "Up"),
+            ("next", tr_later!("Next Cut"), "Down"),
+            ("start", tr_later!("Go to Start"), "Home"),
+            ("end", tr_later!("Go to End"), "End"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Zoom In", "Ctrl++"),
-            ("smaller", "Zoom Out", "Ctrl+-"),
-            ("all", "Zoom to Fit", "Ctrl+0"),
+            ("larger", tr_later!("Zoom In"), "Ctrl++"),
+            ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("all", tr_later!("Zoom to Fit"), "Ctrl+0"),
             LINE,
-            ("details", "Show Details", "Ctrl+Shift+D"),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("details", tr_later!("Show Details"), "Ctrl+Shift+D"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// Proportions to choose from, by name
 const RATIOS: [(&str, &str); 6] = [
-    ("free", "Free"),
-    ("original", "Original"),
-    ("16:9", "16:9 (widescreen)"),
-    ("9:16", "9:16 (portrait)"),
-    ("1:1", "1:1 (square)"),
+    ("free", tr_later!("Free")),
+    ("original", tr_later!("Original")),
+    ("16:9", tr_later!("16:9 (widescreen)")),
+    ("9:16", tr_later!("9:16 (portrait)")),
+    ("1:1", tr_later!("1:1 (square)")),
     ("4:3", "4:3"),
 ];
 
@@ -239,7 +244,7 @@ fn view_at(id: &str, class: &str, rect: Rect, page: &mut Page, inside: impl FnOn
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Video Editor"),
+        val("title", tr!("Video Editor")),
         val("app-id", APP),
         val("width", "1080"),
         val("height", "700"),
@@ -328,8 +333,8 @@ pub fn all(app: &mut App, page: &mut Page) {
             .unwrap_or_default()
             .to_string_lossy()
             .into_owned(),
-        None if app.project.is_empty() => "Video Editor".to_owned(),
-        None => "New Project".to_owned(),
+        None if app.project.is_empty() => tr!("Video Editor").to_owned(),
+        None => tr!("New Project").to_owned(),
     };
     let path = app.file.as_ref().map(|f| f.to_string_lossy());
     let path = val("path", path.unwrap_or_default());
@@ -341,7 +346,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     lower(app, &mut drawn, page);
     match app.sheet {
         Some(Sheet::Export) => {
-            let dialog = Dialog::new("sheet-dialog", "Export", export_actions(app));
+            let dialog = Dialog::new("sheet-dialog", tr!("Export"), export_actions(app));
             let parts = vec![dialog.part(export_rows(app))];
             drawn.sheet.update("sheet-body", parts, page);
         }
@@ -478,7 +483,7 @@ fn slider(
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("slider", id, &props);
-            let class = "w-11 shrink-0 text-xs text-fg-muted text-right tabular-nums";
+            let class = "w-11 shrink-0 text-xs text-fg-muted text-end tabular-nums";
             page.text(&format!("says-{id}"), says, class);
         });
     })
@@ -533,7 +538,7 @@ fn bar(app: &App) -> Vec<Part> {
     let space = match &app.file {
         Some(file) => Part::new("toolbar-item", "title", |id, page| {
             let props = [
-                val("label", "Title"),
+                val("label", tr!("Title")),
                 val("min-width", "90"),
                 flag("flexible"),
                 flag("always"),
@@ -549,38 +554,58 @@ fn bar(app: &App) -> Vec<Part> {
     };
     if app.is_narrow() && app.project.is_empty() && app.file.is_none() {
         // There is nothing to change yet, and hardly space for what one can do now.
-        let add = icon("add", "sf:plus fd:list-add", "Add Videos or Audio", false);
+        let add = icon(
+            "add",
+            "sf:plus fd:list-add",
+            tr!("Add Videos or Audio"),
+            false,
+        );
         return vec![space, add];
     }
     let details = "sf:slider.horizontal.3 fd:preferences-other";
     vec![
         space,
-        icon("add", "sf:plus fd:list-add", "Add Videos or Audio", false),
+        icon(
+            "add",
+            "sf:plus fd:list-add",
+            tr!("Add Videos or Audio"),
+            false,
+        ),
         icon(
             "undo",
             "sf:arrow.uturn.backward fd:edit-undo",
-            "Undo",
+            tr!("Undo"),
             false,
         ),
-        icon("redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo", false),
+        icon(
+            "redo",
+            "sf:arrow.uturn.forward fd:edit-redo",
+            tr!("Redo"),
+            false,
+        ),
         icon(
             "split",
             "sf:scissors fd:edit-cut",
-            "Split at Playhead",
+            tr!("Split at Playhead"),
             false,
         ),
-        icon("delete", "sf:trash fd:edit-delete", "Delete Clip", false),
+        icon(
+            "delete",
+            "sf:trash fd:edit-delete",
+            tr!("Delete Clip"),
+            false,
+        ),
         icon(
             "crop",
             "sf:crop fd:transform-crop",
-            "Crop",
+            tr!("Crop"),
             app.cropping.is_some(),
         ),
-        icon("details", details, "Details", app.has_details),
+        icon("details", details, tr!("Details"), app.has_details),
         icon(
             "export",
             "sf:arrow.up.doc fd:document-export fd:document-save-as",
-            "Export",
+            tr!("Export"),
             false,
         ),
         share::button("do-share", is_possible(app, "share")),
@@ -627,7 +652,7 @@ fn middle(app: &App, drawn: &mut Drawn, page: &mut Page) {
         (false, true, _) => (
             "w-full flex-1 min-h-0 flex-row",
             "relative flex-1 min-w-0 h-full overflow-clip",
-            "w-[290px] h-full shrink-0 border-l border-line-faint",
+            "w-[290px] h-full shrink-0 border-s border-line-faint",
         ),
         (_, false, _) => (
             "w-full flex-1 min-h-0 flex-row",
@@ -869,15 +894,20 @@ fn instead(app: &App, has_picture: bool) -> Option<Part> {
     let has_none = app.media(clip).is_some_and(|m| m.video.is_none());
     let (icon, title, note) = if is_missing && app.reading == 0 {
         let title = format!("“{}” can’t be found", shorten(&name_of(&clip.path), 40));
-        let note = "The file may have been moved, renamed or deleted, or can’t be read.".to_owned();
+        let note =
+            tr!("The file may have been moved, renamed or deleted, or can’t be read.").to_owned();
         ("sf:questionmark.folder fd:dialog-question", title, note)
     } else if !error.is_empty() {
-        let title = "Preview unavailable".to_owned();
-        let note = format!("{} You may still be able to export it.", ended(error));
+        let title = tr!("Preview unavailable").to_owned();
+        let note = format!(
+            "{} {}",
+            ended(error),
+            tr!("You may still be able to export it.")
+        );
         ("sf:exclamationmark.triangle fd:dialog-warning", title, note)
     } else if has_none && has_picture {
-        let title = "Audio only".to_owned();
-        let note = "The picture is black here.".to_owned();
+        let title = tr!("Audio only").to_owned();
+        let note = tr!("The picture is black here.").to_owned();
         ("sf:music.note fd:audio-x-generic", title, note)
     } else if has_none {
         let title = cut(&name_of(&clip.path), 60);
@@ -904,7 +934,7 @@ fn instead(app: &App, has_picture: bool) -> Option<Part> {
                 page.text("instead-note", &note, &class);
             }
             if is_missing {
-                button("find", "Locate…", "default", false).draw(page);
+                button("find", tr!("Locate…"), "default", false).draw(page);
             }
         });
     }))
@@ -931,19 +961,21 @@ fn empty(app: &App) -> Part {
             );
             page.view("empty-box", class.trim_end(), |page| {
                 let title = if is_reading {
-                    "Opening…"
+                    tr!("Opening…")
                 } else if device::is_phone("w") {
-                    "No Videos"
+                    tr!("No Videos")
                 } else {
-                    "Drop videos here"
+                    tr!("Drop videos here")
                 };
-                let note = "Cut, combine and crop videos, and convert them to other formats. \
-                            The original files aren’t changed.";
+                let note = tr!(
+                    "Cut, combine and crop videos, and convert them to other formats. \
+                            The original files aren’t changed."
+                );
                 Empty::new(title)
                     .icon("sf:film fd:video-x-generic")
                     .note(note)
-                    .button("do-add-first", "Add Videos…", "primary")
-                    .button("do-open", "Open Project…", "default")
+                    .button("do-add-first", tr!("Add Videos…"), "primary")
+                    .button("do-open", tr!("Open Project…"), "default")
                     .draw_inside("empty", page);
             });
         });
@@ -956,16 +988,20 @@ fn crop_rows(app: &App) -> Vec<Part> {
     let Some((cropping, size)) = app.cropping.as_ref().zip(app.crop_size()) else {
         return Vec::new();
     };
-    let ratios = options(RATIOS.map(|(name, label)| (name.to_owned(), label)));
+    let ratios = options(RATIOS.map(|(name, label)| (name.to_owned(), tr_now!(label))));
     let frame = cropping.frame.rounded(size);
-    let pixels = format!("{:.0} × {:.0} pixels", frame.w, frame.h);
+    let pixels = tr!(
+        "{width} × {height} pixels",
+        width = frame.w,
+        height = frame.h
+    );
     let mut rows = vec![
         text(
             "details-title",
-            "Crop",
+            tr!("Crop"),
             "text-sm font-semibold text-fg shrink-0",
         ),
-        select("ratio", "Aspect ratio", &ratios, &cropping.ratio),
+        select("ratio", tr!("Aspect ratio"), &ratios, &cropping.ratio),
         text(
             "crop-size",
             &pixels,
@@ -974,11 +1010,11 @@ fn crop_rows(app: &App) -> Vec<Part> {
     ];
     rows.push(Part::new("view", "crop-buttons", |id, page| {
         page.view(id, "w-full flex-row flex-wrap gap-2 shrink-0", |page| {
-            button("crop-done", "Done", "primary", false).draw(page);
-            button("crop-cancel", "Cancel", "default", false).draw(page);
-            button("crop-reset", "Reset", "default", false).draw(page);
+            button("crop-done", tr!("Done"), "primary", false).draw(page);
+            button("crop-cancel", tr!("Cancel"), "default", false).draw(page);
+            button("crop-reset", tr!("Reset"), "default", false).draw(page);
             if app.project.clips.len() > 1 {
-                button("crop-all", "Apply to All Clips", "default", false).draw(page);
+                button("crop-all", tr!("Apply to All Clips"), "default", false).draw(page);
             }
         });
     }));
@@ -1011,7 +1047,7 @@ fn about(app: &App, clip: &Clip) -> String {
     if let Some(video) = media.and_then(|m| m.video.as_ref()) {
         let (w, h) = clip.shown((f64::from(video.size.0), f64::from(video.size.1)));
         about.push(format!("{w:.0} × {h:.0}"));
-        about.push(format!("{} fps", video.rate.show()));
+        about.push(tr!("{rate} fps", rate = video.rate.show()));
     }
     about.join(" · ")
 }
@@ -1035,24 +1071,24 @@ fn clip_rows(app: &App, clip: &Clip) -> Vec<Part> {
                             (
                                 "left",
                                 "sf:rotate.left fd:object-rotate-left",
-                                "Rotate Left",
+                                tr!("Rotate Left"),
                             ),
                             (
                                 "right",
                                 "sf:rotate.right fd:object-rotate-right",
-                                "Rotate Right",
+                                tr!("Rotate Right"),
                             ),
                             (
                                 "mirror",
                                 "sf:arrow.left.and.right.righttriangle.left.righttriangle.right \
                              fd:object-flip-horizontal",
-                                "Flip Horizontally",
+                                tr!("Flip Horizontally"),
                             ),
                             (
                                 "flip",
                                 "sf:arrow.up.and.down.righttriangle.up.righttriangle.down \
                              fd:object-flip-vertical",
-                                "Flip Vertically",
+                                tr!("Flip Vertically"),
                             ),
                         ] {
                             let props = [val("icon", icon), val("label", label)];
@@ -1060,9 +1096,9 @@ fn clip_rows(app: &App, clip: &Clip) -> Vec<Part> {
                         }
                     });
                     let label = if clip.crop.is_some() {
-                        "Change Crop…"
+                        tr!("Change Crop…")
                     } else {
-                        "Crop…"
+                        tr!("Crop…")
                     };
                     // The one in the toolbar has the usual name.
                     page.put("button", "do-crop-here", &[val("label", label)]);
@@ -1072,14 +1108,14 @@ fn clip_rows(app: &App, clip: &Clip) -> Vec<Part> {
     }
     rows.push(speed(clip));
     if !audios.is_empty() {
-        rows.push(switch("mute", "Clip audio", !clip.is_mute));
+        rows.push(switch("mute", tr!("Clip audio"), !clip.is_mute));
     }
     if !audios.is_empty() && !clip.is_mute {
-        let says = format!("{}%", clip.volume);
+        let says = formats::percent(clip.volume as f64 / 100.0);
         let range = (0, LOUDEST.min(200).max(clip.volume), 5);
-        rows.push(slider("volume", "Volume", range, clip.volume, &says));
+        rows.push(slider("volume", tr!("Volume"), range, clip.volume, &says));
         if clip.volume > 100 {
-            let text = "Volume above 100% can only be heard in the exported file.";
+            let text = tr!("Volume above 100% can only be heard in the exported file.");
             rows.push(note("loud-note", text));
         }
     }
@@ -1090,13 +1126,13 @@ fn clip_rows(app: &App, clip: &Clip) -> Vec<Part> {
             .map(|(i, a)| (i.to_string(), &*a.label));
         rows.push(select(
             "track",
-            "Audio track",
+            tr!("Audio track"),
             &options(tracks),
             &clip.track.to_string(),
         ));
     }
-    rows.push(fade("fade-in", "Fade in", clip.fade_in, clip));
-    rows.push(fade("fade-out", "Fade out", clip.fade_out, clip));
+    rows.push(fade("fade-in", tr!("Fade in"), clip.fade_in, clip));
+    rows.push(fade("fade-out", tr!("Fade out"), clip.fade_out, clip));
     rows
 }
 
@@ -1107,12 +1143,17 @@ fn speed(clip: &Clip) -> Part {
         speeds.sort_unstable();
     }
     let label = |s: i64| match s {
-        100 => "Normal".to_owned(),
-        _ => format!("{} ×", s as f64 / 100.0),
+        100 => tr!("Normal").to_owned(),
+        _ => format!("{} ×", formats::number(s as f64 / 100.0, 2)),
     };
     let labels: Vec<_> = speeds.iter().map(|s| (s.to_string(), label(*s))).collect();
     let all = labels.iter().map(|(s, label)| (s.clone(), &**label));
-    select("speed", "Speed", &options(all), &clip.speed.to_string())
+    select(
+        "speed",
+        tr!("Speed"),
+        &options(all),
+        &clip.speed.to_string(),
+    )
 }
 
 fn fade(id: &str, label: &str, length: Time, clip: &Clip) -> Part {
@@ -1133,29 +1174,39 @@ fn fade(id: &str, label: &str, length: Time, clip: &Clip) -> Part {
 
 fn sound_rows(app: &App) -> Vec<Part> {
     let mut rows = vec![
-        title("sound-title", "Project audio"),
-        switch("own-sound", "Original Audio", app.project.has_own_sound),
+        title("sound-title", tr!("Project audio")),
+        switch(
+            "own-sound",
+            tr!("Original Audio"),
+            app.project.has_own_sound,
+        ),
     ];
     if let Some(sound) = &app.project.sound {
         rows.push(note("sound-name", &name_of(&sound.path)));
         let says = format!("{}%", sound.volume);
         let range = (0, LOUDEST.min(200).max(sound.volume), 5);
-        rows.push(slider("added-volume", "Volume", range, sound.volume, &says));
+        rows.push(slider(
+            "added-volume",
+            tr!("Volume"),
+            range,
+            sound.volume,
+            &says,
+        ));
     }
     let is_there = app.project.sound.is_some();
     let can_save = is_possible(app, "export-sound");
     rows.push(Part::new("view", "sound-buttons", |id, page| {
         page.view(id, "w-full flex-row flex-wrap gap-2 shrink-0", |page| {
             let label = if is_there {
-                "Replace…"
+                tr!("Replace…")
             } else {
-                "Add Audio…"
+                tr!("Add Audio…")
             };
             button("sound", label, "default", false).draw(page);
             if is_there {
-                button("no-sound", "Remove", "default", false).draw(page);
+                button("no-sound", tr!("Remove"), "default", false).draw(page);
             }
-            button("export-sound", "Export Audio…", "default", !can_save).draw(page);
+            button("export-sound", tr!("Export Audio…"), "default", !can_save).draw(page);
         });
     }));
     rows
@@ -1193,26 +1244,30 @@ fn notes(app: &App) -> Vec<Part> {
             page.view(id, class, |page| shown.draw("", page));
         }));
     } else if let Some(Err(e)) = &app.abilities {
-        let again = button("look-again", "Try Again", "default", false);
+        let again = button("look-again", tr!("Try Again"), "default", false);
         all.push(message("no-ffmpeg", WARNING, e, vec![again]));
     }
     if !app.problem.is_empty() {
-        let hide = button("hide-problem", "OK", "default", false);
+        let hide = button("hide-problem", tr!("OK"), "default", false);
         all.push(message("problem", WARNING, &app.problem, vec![hide]));
     }
     if app.reading > 0 && !app.project.is_empty() {
         let icon = "sf:hourglass fd:content-loading";
-        all.push(message("reading", icon, "Reading files…", Vec::new()));
+        all.push(message("reading", icon, tr!("Reading files…"), Vec::new()));
     }
     all.extend(progress(app));
     if let Some(finished) = &app.finished {
         let name = shorten(&name_of(&finished.path), 50);
-        let words = format!("Exported “{name}” ({})", formats::bytes(finished.bytes));
+        let words = tr!(
+            "Exported “{name}” ({size})",
+            name,
+            size = formats::bytes(finished.bytes)
+        );
         let buttons = vec![
-            button("watch", "Play", "default", false),
-            button("show", "Show in Files", "default", false),
+            button("watch", tr!("Play"), "default", false),
+            button("show", tr!("Show in Files"), "default", false),
             button("share-it", share::LABEL, "default", false),
-            button("hide-finished", "OK", "default", false),
+            button("hide-finished", tr!("OK"), "default", false),
         ];
         let icon = "sf:checkmark.circle fd:emblem-default";
         all.push(message("finished", icon, &words, buttons));
@@ -1222,7 +1277,10 @@ fn notes(app: &App) -> Vec<Part> {
 
 fn progress(app: &App) -> Option<Part> {
     let running = app.running.as_ref()?;
-    let label = format!("Exporting “{}”", shorten(&name_of(&running.to), 40));
+    let label = tr!(
+        "Exporting “{name}”",
+        name = shorten(&name_of(&running.to), 40)
+    );
     Some(Part::new("view", "progress", |id, page| {
         let class = "w-full flex-row items-center gap-3 px-3 py-2 shrink-0 bg-raised border-t \
                      border-line-faint";
@@ -1239,10 +1297,10 @@ fn progress(app: &App) -> Option<Part> {
             props.extend(running.is_paused.then(|| val("state", "paused")));
             page.put("progress-bar", "progress-bar", &props);
             match running.is_paused {
-                true => button("go-on", "Resume", "default", false).draw(page),
-                false => button("hold", "Pause", "default", false).draw(page),
+                true => button("go-on", tr!("Resume"), "default", false).draw(page),
+                false => button("hold", tr!("Pause"), "default", false).draw(page),
             }
-            button("cancel", "Cancel", "default", false).draw(page);
+            button("cancel", tr!("Cancel"), "default", false).draw(page);
         });
     }))
 }
@@ -1295,8 +1353,12 @@ fn lower(app: &mut App, drawn: &mut Drawn, page: &mut Page) {
 /// Buttons to play, and to show more or less of the timeline
 fn controls(app: &App) -> Vec<Part> {
     let play = match app.preview.is_playing {
-        true => ("play", "sf:pause.fill fd:media-playback-pause", "Pause"),
-        false => ("play", "sf:play.fill fd:media-playback-start", "Play"),
+        true => (
+            "play",
+            "sf:pause.fill fd:media-playback-pause",
+            tr!("Pause"),
+        ),
+        false => ("play", "sf:play.fill fd:media-playback-start", tr!("Play")),
     };
     let group = |id: &'static str, all: Vec<(&str, &str, &str)>| {
         Part::new("button-group", id, |id, page| {
@@ -1312,22 +1374,26 @@ fn controls(app: &App) -> Vec<Part> {
         (
             "previous",
             "sf:backward.end.fill fd:media-skip-backward",
-            "Previous Cut",
+            tr!("Previous Cut"),
         ),
         play,
         (
             "next",
             "sf:forward.end.fill fd:media-skip-forward",
-            "Next Cut",
+            tr!("Next Cut"),
         ),
     ];
     let zooming = vec![
         (
             "smaller",
             "sf:minus.magnifyingglass fd:zoom-out",
-            "Zoom Out",
+            tr!("Zoom Out"),
         ),
-        ("larger", "sf:plus.magnifyingglass fd:zoom-in", "Zoom In"),
+        (
+            "larger",
+            "sf:plus.magnifyingglass fd:zoom-in",
+            tr!("Zoom In"),
+        ),
     ];
     // How fast it goes, if someone looks for something
     let shuttle = app.preview.shuttle;
@@ -1560,17 +1626,17 @@ fn sound_piece(app: &App) -> Option<Part> {
 
 /// The one for the export
 pub fn sheet(page: &mut Page) {
-    byo_kit::page::Sheet::new(APP, "Export", 460).window(page, |_| ());
+    byo_kit::page::Sheet::new(APP, tr!("Export"), 460).window(page, |_| ());
 }
 
 pub fn unsaved(page: &mut Page) {
-    Alert::new("Do you want to save this project?")
-        .text(
+    Alert::new(tr!("Do you want to save this project?"))
+        .text(tr!(
             "Your edits will be lost if you don’t save them. The original videos aren’t \
-             changed.",
-        )
-        .danger("leave", "Don’t Save")
-        .button("go", "Save…")
+             changed."
+        ))
+        .danger("leave", tr!("Don’t Save"))
+        .button("go", tr!("Save…"))
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -1580,11 +1646,11 @@ pub fn unsaved(page: &mut Page) {
 fn export_actions(app: &App) -> Actions {
     let is_blocked = app.obstacle().is_some();
     let size = export::estimate(&app.project, &app.library, &app.options);
-    let size = format!("About {}", formats::bytes(size as u64));
+    let size = tr!("About {size}", size = formats::bytes(size as u64));
     Actions::new()
         .when(!is_blocked, |all| all.note("estimate", &size))
-        .cancel("sheet-no", "Cancel")
-        .confirm("sheet-go", "Export…")
+        .cancel("sheet-no", tr!("Cancel"))
+        .confirm("sheet-go", tr!("Export…"))
         .disabled_if(is_blocked)
 }
 
@@ -1594,7 +1660,7 @@ fn export_rows(app: &App) -> Vec<Part> {
     let presets = PRESETS
         .iter()
         .filter(|p| has_picture || p.0 == Preset::Sound)
-        .map(|(_, name, label)| (name.to_string(), *label));
+        .map(|(_, name, label)| (name.to_string(), tr_now!(label)));
     let presets = self::options(presets);
     let mut rows = vec![Part::new("radio-group", "x-preset", |id, page| {
         let props = [
@@ -1618,8 +1684,10 @@ fn export_rows(app: &App) -> Vec<Part> {
         rows.push(text("copy-note", &export::note(&copied), class));
     }
     if is_paler(app) {
-        let words = "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). \
-                     Colors will look paler.";
+        let words = tr!(
+            "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). \
+                     Colors will look paler."
+        );
         rows.push(note("hdr-note", words));
     }
     if options.preset == Preset::Copy {
@@ -1628,8 +1696,8 @@ fn export_rows(app: &App) -> Vec<Part> {
     let is_detailed = app.is_detailed;
     rows.push(Part::new("button", "sheet-more", |id, page| {
         let (label, icon) = match is_detailed {
-            true => ("Fewer Options", "sf:chevron.up fd:go-up"),
-            false => ("More Options", "sf:chevron.down fd:go-down"),
+            true => (tr!("Fewer Options"), "sf:chevron.up fd:go-up"),
+            false => (tr!("More Options"), "sf:chevron.down fd:go-down"),
         };
         let props = [
             val("label", label),
@@ -1667,15 +1735,17 @@ fn result(app: &App) -> String {
         return format!("{ending} · {length}");
     }
     let ((w, h), rate) = export::output(&app.project, &app.library, options);
-    format!("{ending} · {length} · {w} × {h} · {} fps", rate.show())
+    let rate = tr!("{rate} fps", rate = rate.show());
+    format!("{ending} · {length} · {w} × {h} · {rate}")
 }
 
 fn bits(app: &App) -> Part {
-    let all = [64, 96, 128, 160, 192, 256, 320].map(|b| (b.to_string(), format!("{b} kbit/s")));
+    let all =
+        [64, 96, 128, 160, 192, 256, 320].map(|b| (b.to_string(), tr!("{rate} kbit/s", rate = b)));
     let all = options(all.iter().map(|(b, label)| (b.clone(), &**label)));
     select(
         "x-bits",
-        "Audio bit rate",
+        tr!("Audio bit rate"),
         &all,
         &app.options.sound_bits.to_string(),
     )
@@ -1684,9 +1754,9 @@ fn bits(app: &App) -> Part {
 fn sound_options(app: &App) -> Vec<Part> {
     let can_stay = export::same_sound(&app.project, &app.library).is_ok();
     let kinds = SOUNDS.iter().filter(|s| s.0 != SoundKind::Same || can_stay);
-    let kinds = options(kinds.map(|s| (s.1.to_owned(), s.2)));
+    let kinds = options(kinds.map(|s| (s.1.to_owned(), tr_now!(s.2))));
     let kind = app.options.sound;
-    let mut rows = vec![select("x-sound", "Format", &kinds, kind.name())];
+    let mut rows = vec![select("x-sound", tr!("Format"), &kinds, kind.name())];
     if kind.has_loss() {
         rows.push(bits(app));
     }
@@ -1696,7 +1766,7 @@ fn sound_options(app: &App) -> Vec<Part> {
 fn picture_options(app: &App, sides: &[u32], rates: &[i64]) -> Vec<Part> {
     let options = &app.options;
     let (w, h) = app.project.canvas(&app.library);
-    let mut choices = vec![("0".to_owned(), "Original".to_owned())];
+    let mut choices = vec![("0".to_owned(), tr!("Original").to_owned())];
     let smaller = sides
         .iter()
         .filter(|s| **s < w.min(h) || options.side == Some(**s));
@@ -1705,13 +1775,17 @@ fn picture_options(app: &App, sides: &[u32], rates: &[i64]) -> Vec<Part> {
         self::options(all.iter().map(|(name, label)| (name.clone(), &**label)))
     };
     let side = options.side.unwrap_or(0).to_string();
-    let mut rows = vec![select("x-side", "Resolution", &names(&choices), &side)];
-    let mut choices = vec![("0".to_owned(), "Original".to_owned())];
-    choices.extend(rates.iter().map(|r| (r.to_string(), format!("{r} fps"))));
+    let mut rows = vec![select("x-side", tr!("Resolution"), &names(&choices), &side)];
+    let mut choices = vec![("0".to_owned(), tr!("Original").to_owned())];
+    choices.extend(
+        rates
+            .iter()
+            .map(|r| (r.to_string(), tr!("{rate} fps", rate = r))),
+    );
     let rate = options.rate.map_or(0, |r| r.value().round() as i64);
     rows.push(select(
         "x-rate",
-        "Frame rate",
+        tr!("Frame rate"),
         &names(&choices),
         &rate.to_string(),
     ));
@@ -1720,26 +1794,29 @@ fn picture_options(app: &App, sides: &[u32], rates: &[i64]) -> Vec<Part> {
 
 fn video_options(app: &App) -> Vec<Part> {
     let options = &app.options;
-    let containers = CONTAINERS.iter().map(|c| (c.1.to_owned(), c.2));
+    let containers = CONTAINERS.iter().map(|c| (c.1.to_owned(), tr_now!(c.2)));
     let can = |codec: &crate::export::Codec| match &app.abilities {
         Some(Ok(abilities)) => codec.is_there(abilities),
         _ => true,
     };
     let codecs = CODECS.iter().filter(|c| can(&c.0));
-    let codecs = self::options(codecs.map(|c| (c.1.to_owned(), c.2)));
+    let codecs = self::options(codecs.map(|c| (c.1.to_owned(), tr_now!(c.2))));
     let is_sized = options.megabytes.is_some();
     let mut rows = vec![
         select(
             "x-container",
-            "Format",
+            tr!("Format"),
             &self::options(containers),
             options.container.name(),
         ),
-        select("x-codec", "Codec", &codecs, options.codec.name()),
+        select("x-codec", tr!("Codec"), &codecs, options.codec.name()),
         Part::new("view", "row-x-mode", |_, page| {
-            row("x-mode", "Target", page, |page| {
+            row("x-mode", tr!("Target"), page, |page| {
                 let props = [
-                    val("options", "quality=Quality\nsize=File size"),
+                    val(
+                        "options",
+                        format!("quality={}\nsize={}", tr!("Quality"), tr!("File size")),
+                    ),
                     val("value", if is_sized { "size" } else { "quality" }),
                     val("class", "flex-1 min-w-0"),
                 ];
@@ -1749,7 +1826,7 @@ fn video_options(app: &App) -> Vec<Part> {
     ];
     match options.megabytes {
         Some(megabytes) => rows.push(Part::new("view", "row-x-size", |_, page| {
-            row("x-size", "File size", page, |page| {
+            row("x-size", tr!("File size"), page, |page| {
                 let props = [
                     val("min", "1"),
                     val("max", "1000000"),
@@ -1763,7 +1840,7 @@ fn video_options(app: &App) -> Vec<Part> {
             let says = options.quality.to_string();
             rows.push(slider(
                 "x-quality",
-                "Quality",
+                tr!("Quality"),
                 (0, 100, 1),
                 options.quality,
                 &says,
@@ -1779,16 +1856,16 @@ fn video_options(app: &App) -> Vec<Part> {
     if !is_sized {
         rows.push(switch(
             "x-hardware",
-            "Use hardware encoding if available",
+            tr!("Use hardware encoding if available"),
             options.uses_hardware,
         ));
         rows.push(note(
             "hardware-note",
-            "Much faster, but the file is slightly larger.",
+            tr!("Much faster, but the file is slightly larger."),
         ));
     }
     if options.container == Container::Webm {
-        rows.push(note("webm-note", "WebM uses Opus audio."));
+        rows.push(note("webm-note", tr!("WebM uses Opus audio.")));
     }
     rows
 }

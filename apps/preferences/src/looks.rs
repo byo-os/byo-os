@@ -1,27 +1,29 @@
 //! “Appearance”: what everything looks like. It is in the `appearance` object of `byo-settings`.
 
 use byo::Prop;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::formats;
+use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::devices;
 use crate::matching::{self, APP_ACCENTS, ICON_SHAPE, SYMBOLS};
-use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
+use crate::parts::{card, later, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
 
 /// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
 const ACCENTS: [(&str, &str); 9] = [
-    ("multicolor", "Multicolor"),
-    ("#3b82f6", "Blue"),
-    ("#8b5cf6", "Purple"),
-    ("#ec4899", "Pink"),
-    ("#ef4444", "Red"),
-    ("#f97316", "Orange"),
-    ("#eab308", "Yellow"),
-    ("#22c55e", "Green"),
-    ("#71717a", "Gray"),
+    ("multicolor", tr_later!("Multicolor")),
+    ("#3b82f6", tr_later!("Blue")),
+    ("#8b5cf6", tr_later!("Purple")),
+    ("#ec4899", tr_later!("Pink")),
+    ("#ef4444", tr_later!("Red")),
+    ("#f97316", tr_later!("Orange")),
+    ("#eab308", tr_later!("Yellow")),
+    ("#22c55e", tr_later!("Green")),
+    ("#71717a", tr_later!("Gray")),
 ];
 
 /// How large text can be
@@ -93,7 +95,7 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
 }
 
 pub fn percent(share: f64) -> String {
-    format!("{:.0}%", share * 100.0)
+    formats::percent(share)
 }
 
 /// How something is made: what that is called in the `appearance` object, its label, and its values with theirs.
@@ -106,49 +108,58 @@ pub type Made = (
 pub static MADE: [Made; 6] = [
     (
         "scroll-bars",
-        "Scroll bars",
-        &[("overlay", "When scrolling"), ("always", "Always")],
+        tr_later!("Scroll bars"),
+        &[
+            ("overlay", tr_later!("When scrolling")),
+            ("always", tr_later!("Always")),
+        ],
     ),
     (
         "overscroll",
-        "Overscroll",
+        tr_later!("Overscroll"),
         &[
-            ("on", "Bounce"),
-            ("stretch", "Stretch"),
-            ("glow", "Glow"),
-            ("off", "None"),
+            ("on", tr_later!("Bounce")),
+            ("stretch", tr_later!("Stretch")),
+            ("glow", tr_later!("Glow")),
+            ("off", tr_later!("None")),
         ],
     ),
     (
         "titlebars",
-        "Title bars",
-        &[("auto", "Only when needed"), ("always", "Always")],
+        tr_later!("Title bars"),
+        &[
+            ("auto", tr_later!("Only when needed")),
+            ("always", tr_later!("Always")),
+        ],
     ),
     (
         "toolbar-look",
-        "Toolbars",
-        &[("icons", "Icons only"), ("labels", "Icons and text")],
+        tr_later!("Toolbars"),
+        &[
+            ("icons", tr_later!("Icons only")),
+            ("labels", tr_later!("Icons and text")),
+        ],
     ),
     (
         "window-animation",
-        "Window animations",
+        tr_later!("Window animations"),
         &[
-            ("zoom", "Fade and zoom"),
-            ("fade", "Fade"),
-            ("glass", "Fade and tilt"),
-            ("outlines", "Outlines"),
-            ("minimize-outlines", "Outlines when minimizing"),
-            ("title", "Moving title bar"),
-            ("none", "None"),
+            ("zoom", tr_later!("Fade and zoom")),
+            ("fade", tr_later!("Fade")),
+            ("glass", tr_later!("Fade and tilt")),
+            ("outlines", tr_later!("Outlines")),
+            ("minimize-outlines", tr_later!("Outlines when minimizing")),
+            ("title", tr_later!("Moving title bar")),
+            ("none", tr_later!("None")),
         ],
     ),
     (
         "window-zoom",
-        "Maximize button",
+        tr_later!("Maximize button"),
         &[
-            ("full", "Full Screen"),
-            ("fill", "Maximize"),
-            ("fit", "Fit Content"),
+            ("full", tr_later!("Full Screen")),
+            ("fill", tr_later!("Maximize")),
+            ("fit", tr_later!("Fit Content")),
         ],
     ),
 ];
@@ -175,12 +186,8 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
             continue;
         }
         let chosen = matching::effective(name, theme, settings);
-        let options = values
-            .iter()
-            .map(|(value, label)| format!("{value}={label}"));
-        let options = options.collect::<Vec<_>>().join("\n");
-        row(&format!("{name}-r"), label, "", page, |page| {
-            select(name, &options, chosen, page);
+        row(&format!("{name}-r"), tr_now!(label), "", page, |page| {
+            select(name, &later(values), chosen, page);
         });
     }
 }
@@ -209,30 +216,34 @@ pub fn draw(
             crate::colors::draw(theme, themes.swatches(), page);
         }
         let note = only.map_or(String::new(), |only| {
-            format!("{name} only has a {only} appearance")
+            // Translators: {name} is a theme.
+            let light = tr!("{name} only has a light appearance", name);
+            // Translators: {name} is a theme.
+            let dark = tr!("{name} only has a dark appearance", name);
+            if only == "light" { light } else { dark }
         });
-        wide_row("scheme", "Appearance", &note, page, |page| {
+        wide_row("scheme", tr!("Appearance"), &note, page, |page| {
             if only.is_some() {
                 return;
             }
             let is_light = get("color-scheme") == "light";
             page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
-                preview("light", "Light", is_light, page);
-                preview("dark", "Dark", !is_light, page);
+                preview("light", tr!("Light"), is_light, page);
+                preview("dark", tr!("Dark"), !is_light, page);
             });
         });
         let accent = get("accent");
         let color = ACCENTS.iter().find(|(a, _)| *a == accent);
-        let color = color.map_or(accent, |(_, color)| color);
+        let color = color.map_or(accent, |(_, color)| tr_now!(color));
         let chosen = own.iter().position(|a| a[0] == get("theme-accent"));
         let is_multicolor = is_multicolor(theme, accent, get("theme-accent"));
         let note = match chosen.map(|i| own[i]) {
             Some([_, _, color]) => color.to_owned(),
-            None if !own.is_empty() => ACCENTS[0].1.to_owned(),
-            None if has_accent => format!("Set by {name}"),
+            None if !own.is_empty() => tr_now!(ACCENTS[0].1).to_owned(),
+            None if has_accent => tr!("Set by {name}", name),
             None => color.to_owned(),
         };
-        wide_row("accent", "Accent color", &note, page, |page| {
+        wide_row("accent", tr!("Accent color"), &note, page, |page| {
             if has_accent && own.is_empty() {
                 return;
             }
@@ -242,7 +253,7 @@ pub fn draw(
             page.view("accents", &class, |page| {
                 if !own.is_empty() {
                     let id = "theme-accent-multicolor";
-                    swatch(id, ACCENTS[0].1, "", is_multicolor, page, |page| {
+                    swatch(id, tr_now!(ACCENTS[0].1), "", is_multicolor, page, |page| {
                         multicolor(&format!("{id}-c"), page);
                     });
                 }
@@ -256,7 +267,7 @@ pub fn draw(
                 for (i, (color, name)) in ACCENTS.iter().enumerate() {
                     let fill = if *color == "multicolor" { "" } else { color };
                     let id = format!("accent-{i}");
-                    swatch(&id, name, fill, *color == accent, page, |page| {
+                    swatch(&id, tr_now!(name), fill, *color == accent, page, |page| {
                         multicolor(&format!("{id}-c"), page);
                     });
                 }
@@ -264,27 +275,29 @@ pub fn draw(
         });
         // With an accent color, all have that one.
         if is_multicolor && settings.chosen("appearance-app-accents") != Some("on") {
-            let options = matching::values(APP_ACCENTS).iter();
-            let options = options.map(|(id, name)| format!("{id}={name}"));
-            let options = options.collect::<Vec<_>>().join("\n");
-            row("app-accents-r", "App accent colors", "", page, |page| {
-                let chosen = matching::effective(APP_ACCENTS, theme, settings);
-                select(APP_ACCENTS, &options, chosen, page);
-            });
+            let options = later(matching::values(APP_ACCENTS));
+            row(
+                "app-accents-r",
+                tr!("App accent colors"),
+                "",
+                page,
+                |page| {
+                    let chosen = matching::effective(APP_ACCENTS, theme, settings);
+                    select(APP_ACCENTS, &options, chosen, page);
+                },
+            );
         }
         if !icons.is_empty() {
             let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
-            let note = "Reopen apps to see the new icons";
-            row("icons", "App and file icons", note, page, |page| {
+            let note = tr!("Reopen apps to see the new icons");
+            row("icons", tr!("App and file icons"), note, page, |page| {
                 select("icon-theme", &options, get("icon-theme"), page);
             });
         }
         draw_tiles(get("app-icon-background"), theme, settings, page);
-        let options = matching::values(SYMBOLS).iter();
-        let options = options.map(|(id, name)| format!("{id}={name}"));
-        let options = options.collect::<Vec<_>>().join("\n");
-        row("symbols", "Toolbar icons", "", page, |page| {
+        let options = later(matching::values(SYMBOLS));
+        row("symbols", tr!("Toolbar icons"), "", page, |page| {
             let chosen = matching::effective(SYMBOLS, theme, settings);
             select(SYMBOLS, &options, chosen, page);
         });
@@ -294,7 +307,7 @@ pub fn draw(
             let is_on = settings.get("appearance-icon-colors") == "own";
             row(
                 "icon-colors-r",
-                "Colorful toolbar icons",
+                tr!("Colorful toolbar icons"),
                 "",
                 page,
                 |page| {
@@ -309,50 +322,60 @@ pub fn draw(
 
 /// What is behind icons of apps, if anything is. `back` is the color, if someone has chosen one.
 fn draw_tiles(back: &str, theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
-    let options = matching::values(ICON_SHAPE).iter();
-    let options = options.map(|(id, name)| format!("{id}={name}"));
-    let options = options.collect::<Vec<_>>().join("\n");
+    let shapes = later(matching::values(ICON_SHAPE));
     let shape = matching::effective(ICON_SHAPE, theme, settings);
-    row("icon-shape-r", "App icon shape", "", page, |page| {
-        select(ICON_SHAPE, &options, shape, page);
+    row("icon-shape-r", tr!("App icon shape"), "", page, |page| {
+        select(ICON_SHAPE, &shapes, shape, page);
     });
     if shape == "none" {
         return;
     }
     let is_color = back.starts_with('#');
-    row("icon-back-r", "App icon background", "", page, |page| {
-        if is_color && !BACKS.iter().any(|(color, _)| *color == back) {
-            let props = [
-                val("label", "App icon background"),
-                val("value", back),
-                val("size", "sm"),
-                flag("popover"),
-            ];
-            page.put("color-well", "icon-back-well", &props);
-        }
-        let known = BACKS.iter().find(|(color, _)| *color == back);
-        let chosen = known.map_or(if is_color { CUSTOM } else { "auto" }, |(color, _)| *color);
-        let options = BACKS
-            .iter()
-            .map(|(color, name)| format!("{color}={name}"))
-            .collect::<Vec<_>>();
-        let options = format!(
-            "auto=Based on icon\n-\n{}\n-\n{CUSTOM}=Custom",
-            options.join("\n")
-        );
-        select("icon-back", &options, chosen, page);
-    });
+    row(
+        "icon-back-r",
+        tr!("App icon background"),
+        "",
+        page,
+        |page| {
+            if is_color && !BACKS.iter().any(|(color, _)| *color == back) {
+                let props = [
+                    val("label", tr!("App icon background")),
+                    val("value", back),
+                    val("size", "sm"),
+                    flag("popover"),
+                ];
+                page.put("color-well", "icon-back-well", &props);
+            }
+            let known = BACKS.iter().find(|(color, _)| *color == back);
+            let chosen = known.map_or(if is_color { CUSTOM } else { "auto" }, |(color, _)| *color);
+            let line = ("-", "");
+            let mut all = vec![("auto", tr!("Based on icon")), line];
+            all.extend(BACKS.iter().map(|(color, name)| (*color, tr_now!(name))));
+            all.extend([line, (CUSTOM, tr!("Custom"))]);
+            let options = options(&all);
+            select("icon-back", &options, chosen, page);
+        },
+    );
     let of_theme = theme.and_then(|t| get(t, "app-icon-shading"));
     let own = settings.chosen("appearance-app-icon-shading");
     let is_on = own.or(of_theme) != Some("off");
-    let note = "Adds light and shadows";
-    row("icon-shading-r", "App icon shading", note, page, |page| {
-        switch("icon-shading", is_on, page);
-    });
+    let note = tr!("Adds light and shadows");
+    row(
+        "icon-shading-r",
+        tr!("App icon shading"),
+        note,
+        page,
+        |page| {
+            switch("icon-shading", is_on, page);
+        },
+    );
 }
 
 /// Backgrounds for icons of apps that need no picker
-const BACKS: [(&str, &str); 2] = [("#ffffff", "White"), ("#1c1c1e", "Black")];
+const BACKS: [(&str, &str); 2] = [
+    ("#ffffff", tr_later!("White")),
+    ("#1c1c1e", tr_later!("Black")),
+];
 const CUSTOM: &str = "custom";
 /// The one to begin with
 const FIRST_BACK: &str = "#3b82f6";
@@ -360,16 +383,20 @@ const FIRST_BACK: &str = "#3b82f6";
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
-    card("reading", "Accessibility", page, |page| {
+    card("reading", tr!("Accessibility"), page, |page| {
         let scale = get("text-scale").parse().unwrap_or(1.0);
-        row("scale", "Text size", &percent(scale), page, |page| {
+        row("scale", tr!("Text size"), &percent(scale), page, |page| {
             slider("text-scale", SCALES, scale, page);
         });
         let boxes = [
-            ("contrast", "Increase contrast", get("contrast") == "high"),
+            (
+                "contrast",
+                tr!("Increase contrast"),
+                get("contrast") == "high",
+            ),
             (
                 "reduced-motion",
-                "Reduce motion",
+                tr!("Reduce motion"),
                 has(look, "reduced-motion"),
             ),
         ];

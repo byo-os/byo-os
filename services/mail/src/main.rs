@@ -39,6 +39,7 @@ use byo_kit::out::{SharedOut, flag, lines, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has, number};
 use byo_kit::task::Task;
+use byo_kit::{tr, trn};
 
 use accounts::{Ask, Checked};
 use drafts::Drafts;
@@ -182,7 +183,12 @@ impl Mailer {
             }
         }
         Self {
-            findable: Findable::new(out.clone(), "Mail", "byo-mailbox"),
+            findable: Findable::new(
+                out.clone(),
+                byo_kit::here!(),
+                byo_kit::tr_later!("Mail"),
+                "byo-mailbox",
+            ),
             offered: None,
             is_new: true,
             out,
@@ -211,6 +217,7 @@ impl Mailer {
     }
 
     fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.upsert("mail", ALL, &[val("version", "0"), val("unread", "0")])?;
             for (key, default) in [
@@ -303,7 +310,7 @@ impl Mailer {
                 let depth = folder.separator.map_or(0, |s| name.matches(s).count());
                 let mut props = vec![
                     val("account", &**id),
-                    val("label", &*folder.label),
+                    val("label", folder.shown()),
                     val("order", order.to_string()),
                     val("depth", depth.to_string()),
                     val("total", total.to_string()),
@@ -370,7 +377,7 @@ impl Mailer {
             Item {
                 kind: "mail",
                 title: if m.subject.is_empty() {
-                    "(No Subject)".into()
+                    tr!("(No Subject)").into()
                 } else {
                     m.subject.clone()
                 },
@@ -515,7 +522,8 @@ impl Mailer {
                 Outcome::Coming(key, done, total) => {
                     let id = format!("{account}-{key}");
                     let subject = self.mail(&id).map(|(_, m)| m.subject.clone());
-                    let title = format!("Downloading “{}”", subject.unwrap_or_default());
+                    let subject = subject.unwrap_or_default();
+                    let title = tr!("Downloading “{subject}”", subject);
                     self.progress(&format!("get-{id}"), &title, done, total);
                 }
                 Outcome::Found(search, result) => {
@@ -527,7 +535,7 @@ impl Mailer {
                 }
                 Outcome::Kept(draft, result) => self.kept(&draft, result),
                 Outcome::Undone(why) => {
-                    self.complain("A change couldn’t be made on the server", &why)
+                    self.complain(tr!("A change couldn’t be made on the server"), &why)
                 }
                 Outcome::Read(_) => {}
             }
@@ -564,7 +572,10 @@ impl Mailer {
         if ids.len() > 3 {
             let label = self.accounts.get(account);
             let label = label.map_or("", |l| &*l.mailbox.account.label);
-            let mut props = notification(&format!("{} new messages", ids.len()), label);
+            let mut props = notification(
+                &trn!("{count} new message", "{count} new messages", ids.len()),
+                label,
+            );
             props.push(flag("default"));
             let id = format!("news-{account}");
             self.out.batch(|em| em.upsert("notification", &id, &props));
@@ -587,9 +598,13 @@ impl Mailer {
                     em.upsert(
                         "action",
                         &format!("archive-{id}"),
-                        &[val("label", "Archive")],
+                        &[val("label", tr!("Archive"))],
                     )?;
-                    em.upsert("action", &format!("reply-{id}"), &[val("label", "Reply")])
+                    em.upsert(
+                        "action",
+                        &format!("reply-{id}"),
+                        &[val("label", tr!("Reply"))],
+                    )
                 })
             });
             self.shown.insert(name, vec![id]);
@@ -649,7 +664,7 @@ impl Mailer {
             } else if let Some(mail) = id.strip_prefix("archive-") {
                 let props = [val("ids", mail), val("role", "archive")];
                 if let Err(why) = self.move_to(&props) {
-                    self.complain("The message couldn’t be archived", &why);
+                    self.complain(tr!("The message couldn’t be archived"), &why);
                 }
             } else if id.starts_with("problem-") {
                 self.open("byo-mail:outbox", props);
@@ -751,13 +766,20 @@ impl Mailer {
     /// Something other than a command
     fn take(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                // The names of folders, and what is wrong
+                if byo_kit::formats::is_new(&commands) {
+                    self.tell();
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Event(id, run, event) => self.event(&id, run, event),
             Input::Found(seq, found) => self.settings_found(seq, found),
             Input::Checked(checked) => self.checked(*checked),
             Input::Going(draft, done, total) => {
                 let subject = self.drafts.get(&draft).map(|d| d.subject.clone());
-                let title = format!("Sending “{}”", subject.unwrap_or_default());
+                let subject = subject.unwrap_or_default();
+                let title = tr!("Sending “{subject}”", subject);
                 self.progress(&format!("send-{draft}"), &title, done, total);
             }
             Input::Sent(draft, result) => self.sent(&draft, result),
@@ -790,7 +812,7 @@ const APP: &str = "org.byo.Mail";
 
 fn notification(summary: &str, body: &str) -> Vec<Prop> {
     vec![
-        val("app", "Mail"),
+        val("app", tr!("Mail")),
         val("app-id", APP),
         val("summary", codec::line(summary, 200)),
         val("body", body),

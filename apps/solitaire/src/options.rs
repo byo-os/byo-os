@@ -59,7 +59,13 @@ mod tests {
 
     #[test]
     fn the_same_defaults() {
-        let all = byo_kit::settings::Settings::new(DOMAIN, "", "", &crate::settings::CARDS);
+        let all = byo_kit::settings::Settings::new(
+            byo_kit::here!(),
+            DOMAIN,
+            "",
+            "",
+            &crate::settings::CARDS,
+        );
         let mut options = Options {
             rules: Rules {
                 draws_three: false,

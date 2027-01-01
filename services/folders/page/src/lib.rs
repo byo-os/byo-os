@@ -29,6 +29,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Part;
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use model::{Kind, Model, clean, id_of};
 
@@ -314,14 +315,14 @@ impl SharedFolders {
             // The switches show how it still is.
             self.has_changed = true;
             let title = match &asked {
-                Asked::Shared => "The folder couldn’t be shared",
-                Asked::Kept => "The folder can’t be kept on this device",
-                Asked::Listed(..) => "The files can’t be shown",
-                Asked::Recovery(_) => "The recovery sheet can’t be shown",
+                Asked::Shared => tr!("The folder couldn’t be shared"),
+                Asked::Kept => tr!("The folder can’t be kept on this device"),
+                Asked::Listed(..) => tr!("The files can’t be shown"),
+                Asked::Recovery(_) => tr!("The recovery sheet can’t be shown"),
                 Asked::Other(title) => *title,
             };
             let text = match get(props, "error") {
-                Some("unhandled") => "The service for shared folders isn’t running.",
+                Some("unhandled") => tr!("The service for shared folders isn’t running."),
                 _ => get(props, "text").unwrap_or_default(),
             };
             return self.tell(title, text);
@@ -344,10 +345,10 @@ impl SharedFolders {
             }
             Asked::Recovery(name) => {
                 let text = get(props, "text").unwrap_or_default().to_owned();
-                let alert = Alert::new(&format!("Recovery sheet for “{name}”"))
+                let alert = Alert::new(&tr!("Recovery sheet for “{name}”", name))
                     .text(&text)
-                    .button("yes", "Save…")
-                    .button("cancel", "Done")
+                    .button("yes", tr!("Save…"))
+                    .button("cancel", tr!("Done"))
                     .with("only-people", "true");
                 self.ask(Question::Recovery { name, text }, alert);
             }
@@ -382,23 +383,27 @@ impl SharedFolders {
                     &id,
                     "unshare",
                     &[],
-                    Asked::Other("The folder is still shared"),
+                    Asked::Other(tr!("The folder is still shared")),
                 );
             }
             Question::Release(id) | Question::Drop(id) => {
-                let failed = Asked::Other("The folder is still kept on this device");
+                let failed = Asked::Other(tr!("The folder is still kept on this device"));
                 self.about_one(&id, "release", &[], failed);
             }
             Question::Unstore(id, device) => {
-                let failed = Asked::Other("The encrypted copy couldn’t be removed");
+                let failed = Asked::Other(tr!("The encrypted copy couldn’t be removed"));
                 self.about_one(&id, "unstore", &[("device", &device)], failed);
             }
             Question::StopLink(id) => self.link("stop-link", &id, ""),
             Question::Recovery { name, text } => {
-                let name = format!("Recovery Sheet for {}.txt", name.replace('/', "-"));
+                // Translators: The name of a file
+                let name = tr!(
+                    "Recovery Sheet for {name}.txt",
+                    name = name.replace('/', "-")
+                );
                 let props = [
                     val("mode", "save"),
-                    val("title", "Save Recovery Sheet"),
+                    val("title", tr!("Save Recovery Sheet")),
                     val("name", name),
                     val("parent", &*self.window),
                 ];
@@ -456,7 +461,10 @@ impl SharedFolders {
             // Only this user can read it, as it has a password in it.
             Some(Choosing::Sheet(text)) => {
                 if let Err(e) = byo_kit::files::store(path, text) {
-                    self.tell("The recovery sheet couldn’t be saved", &format!("{e}."));
+                    self.tell(
+                        tr!("The recovery sheet couldn’t be saved"),
+                        &format!("{e}."),
+                    );
                 }
             }
             None => {}
@@ -485,11 +493,11 @@ impl SharedFolders {
                 self.about(
                     "pause",
                     &[("on", on)],
-                    Asked::Other("The folder couldn’t be paused"),
+                    Asked::Other(tr!("The folder couldn’t be paused")),
                 );
             }
             "fp-repositories" => {
-                let failed = Asked::Other("This couldn’t be changed");
+                let failed = Asked::Other(tr!("This couldn’t be changed"));
                 self.about("repositories", &[("on", on)], failed);
             }
             _ => {
@@ -535,13 +543,13 @@ impl SharedFolders {
             else {
                 return;
             };
-            let title = format!("Stop sharing {name} with a link?");
-            let text = "The link no longer works, also for people who have it already.";
+            let title = tr!("Stop sharing {name} with a link?", name);
+            let text = tr!("The link no longer works, also for people who have it already.");
             return self.ask_first(
                 Question::StopLink(link.to_owned()),
                 &title,
                 text,
-                "Stop Sharing",
+                tr!("Stop Sharing"),
             );
         }
         match id {
@@ -549,8 +557,8 @@ impl SharedFolders {
             "fp-new" => {
                 let props = [
                     val("mode", "folder"),
-                    val("title", "Share a Folder"),
-                    val("accept", "Choose"),
+                    val("title", tr!("Share a Folder")),
+                    val("accept", tr!("Choose")),
                     val("parent", &*self.window),
                 ];
                 self.choose(Choosing::Folder, &props);
@@ -575,7 +583,7 @@ impl SharedFolders {
             "fp-store" => {
                 let device = self.host.clone();
                 if !device.is_empty() {
-                    let failed = Asked::Other("The encrypted copy couldn’t be added");
+                    let failed = Asked::Other(tr!("The encrypted copy couldn’t be added"));
                     self.about("store", &[("device", &device)], failed);
                 }
             }
@@ -599,7 +607,7 @@ impl SharedFolders {
             if folder.with.len() == 1 {
                 return self.end();
             }
-            let failed = Asked::Other("The folder is still shared");
+            let failed = Asked::Other(tr!("The folder is still shared"));
             self.about("unshare", &[("to", to)], failed);
         } else if let Some(at) = number(id, "fp-sheet-") {
             if let Some(device) = folder.stored.get(at) {
@@ -608,13 +616,15 @@ impl SharedFolders {
             }
         } else if let Some(at) = number(id, "fp-unstore-") {
             if let Some(device) = folder.stored.get(at) {
-                let title = format!(
-                    "Remove the encrypted copy on “{}”?",
-                    self.model.device(device)
+                let title = tr!(
+                    "Remove the encrypted copy on “{device}”?",
+                    device = self.model.device(device)
                 );
-                let text = "This folder can no longer be recovered from there. Its files on your devices stay.";
+                let text = tr!(
+                    "This folder can no longer be recovered from there. Its files on your devices stay."
+                );
                 let question = Question::Unstore(folder.id.clone(), device.clone());
-                self.ask_first(question, &title, text, "Remove");
+                self.ask_first(question, &title, text, tr!("Remove"));
             }
         } else if let Some(at) = number(id, "fp-file-") {
             let file = self.list.as_ref().and_then(|(_, all)| all.get(at));
@@ -650,20 +660,24 @@ impl SharedFolders {
         let (id, name) = (folder.id, folder.name);
         match folder.kind {
             Kind::Mine => {
-                let title = format!("Stop sharing “{name}”?");
-                let text = "The folder stays on this device. Copies on other devices stay there, but are no longer updated.";
-                self.ask_first(Question::End(id), &title, text, "Stop Sharing");
+                let title = tr!("Stop sharing “{name}”?", name);
+                let text = tr!(
+                    "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+                );
+                self.ask_first(Question::End(id), &title, text, tr!("Stop Sharing"));
             }
             Kind::Kept => {
-                let title = format!("Stop updating “{name}” on this device?");
-                let text = "The files stay on this device, but are no longer updated.";
-                self.ask_first(Question::Release(id), &title, text, "Stop Updating");
+                let title = tr!("Stop updating “{name}” on this device?", name);
+                let text = tr!("The files stay on this device, but are no longer updated.");
+                self.ask_first(Question::Release(id), &title, text, tr!("Stop Updating"));
             }
             Kind::Hosted => {
                 let who = self.model.device(&folder.device);
-                let title = format!("Delete the encrypted copy for “{who}”?");
-                let text = "If its owner has no other copy, the files are lost. You can’t undo this action.";
-                self.ask_first(Question::Drop(id), &title, text, "Delete");
+                let title = tr!("Delete the encrypted copy for “{name}”?", name = who);
+                let text = tr!(
+                    "If its owner has no other copy, the files are lost. You can’t undo this action."
+                );
+                self.ask_first(Question::Drop(id), &title, text, tr!("Delete"));
             }
             Kind::Afar => {}
         }
@@ -679,7 +693,7 @@ impl SharedFolders {
             "apps:opener",
             "open",
             &props,
-            Asked::Other("The folder couldn’t be opened"),
+            Asked::Other(tr!("The folder couldn’t be opened")),
         );
     }
 }

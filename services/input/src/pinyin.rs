@@ -3,11 +3,12 @@
 use crate::engine::{Choices, Composition, Engine, Item, Key, Kind, Mode, Options, turn};
 use crate::punctuation::Punctuation;
 use crate::words::{Candidate, ChineseWords, Words};
+use byo_kit::tr_later;
 
 static SIMPLIFIED: [Mode; 2] = [
     Mode {
         id: "chinese",
-        name: "Chinese",
+        name: tr_later!("Chinese"),
         mark: "简",
     },
     ENGLISH,
@@ -16,7 +17,7 @@ static SIMPLIFIED: [Mode; 2] = [
 static TRADITIONAL: [Mode; 2] = [
     Mode {
         id: "chinese",
-        name: "Chinese",
+        name: tr_later!("Chinese"),
         mark: "繁",
     },
     ENGLISH,
@@ -24,7 +25,7 @@ static TRADITIONAL: [Mode; 2] = [
 
 pub const ENGLISH: Mode = Mode {
     id: "english",
-    name: "English",
+    name: tr_later!("English"),
     mark: "英",
 };
 

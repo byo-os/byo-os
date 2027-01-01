@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
+use byo_kit::{tr, trn};
 use byo_peers::Asker;
 
 use crate::id::Id;
@@ -107,10 +108,11 @@ pub fn look_at(paths: &[PathBuf]) -> Result<Vec<File>, String> {
     let look = |path: &PathBuf| {
         let name = path.file_name().unwrap_or_default().to_string_lossy();
         let name = file_name(&name);
-        let found = std::fs::metadata(path).map_err(|_| format!("“{name}” can’t be read."))?;
+        let found = std::fs::metadata(path).map_err(|_| tr!("“{name}” can’t be read.", name))?;
         if !found.is_file() || !path.is_absolute() {
-            return Err(format!(
-                "“{name}” isn’t a file. Compress folders to send them."
+            return Err(tr!(
+                "“{name}” isn’t a file. Compress folders to send them.",
+                name
             ));
         }
         let kind = byo_kit::types::by_name(&name)
@@ -120,7 +122,11 @@ pub fn look_at(paths: &[PathBuf]) -> Result<Vec<File>, String> {
         Ok(File { name, size, kind })
     };
     if paths.len() > MOST_FILES {
-        return Err(format!("A message can have up to {MOST_FILES} files."));
+        return Err(trn!(
+            "A message can have up to {count} file.",
+            "A message can have up to {count} files.",
+            MOST_FILES
+        ));
     }
     paths.iter().map(look).collect()
 }

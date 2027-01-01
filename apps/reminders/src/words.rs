@@ -1,46 +1,50 @@
 //! Dates, rules and so on, as people say them.
 
 use byo_kit::dates::{self, days_between};
+use byo_kit::{tr, tr_later, trn};
 use jiff::civil::{Date, DateTime};
 
 /// How often something can be, in the menu
 pub const RULES: [(&str, &str); 7] = [
-    ("", "Never"),
-    ("FREQ=DAILY", "Every day"),
-    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
-    ("FREQ=WEEKLY", "Every week"),
-    ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
-    ("FREQ=MONTHLY", "Every month"),
-    ("FREQ=YEARLY", "Every year"),
+    ("", tr_later!("Never")),
+    ("FREQ=DAILY", tr_later!("Every day")),
+    (
+        "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+        tr_later!("Every weekday"),
+    ),
+    ("FREQ=WEEKLY", tr_later!("Every week")),
+    ("FREQ=WEEKLY;INTERVAL=2", tr_later!("Every 2 weeks")),
+    ("FREQ=MONTHLY", tr_later!("Every month")),
+    ("FREQ=YEARLY", tr_later!("Every year")),
 ];
 
 /// When there is a notification, in minutes before it is due. `is_all_day` counts from midnight.
 pub fn alarms(is_all_day: bool) -> &'static [(&'static str, &'static str)] {
     match is_all_day {
         true => &[
-            ("", "Never"),
-            ("-540", "On the day at 9:00"),
-            ("-1080", "On the day at 18:00"),
-            ("900", "1 day before at 9:00"),
-            ("9540", "1 week before at 9:00"),
+            ("", tr_later!("Never")),
+            ("-540", tr_later!("On the day at 9:00")),
+            ("-1080", tr_later!("On the day at 18:00")),
+            ("900", tr_later!("1 day before at 9:00")),
+            ("9540", tr_later!("1 week before at 9:00")),
         ],
         false => &[
-            ("", "Never"),
-            ("0", "When due"),
-            ("5", "5 minutes before"),
-            ("15", "15 minutes before"),
-            ("30", "30 minutes before"),
-            ("60", "1 hour before"),
-            ("1440", "1 day before"),
+            ("", tr_later!("Never")),
+            ("0", tr_later!("When due")),
+            ("5", tr_later!("5 minutes before")),
+            ("15", tr_later!("15 minutes before")),
+            ("30", tr_later!("30 minutes before")),
+            ("60", tr_later!("1 hour before")),
+            ("1440", tr_later!("1 day before")),
         ],
     }
 }
 
 pub const PRIORITIES: [(&str, &str, &str); 4] = [
-    ("none", "None", ""),
-    ("low", "Low", "!"),
-    ("medium", "Medium", "!!"),
-    ("high", "High", "!!!"),
+    ("none", tr_later!("None"), ""),
+    ("low", tr_later!("Low"), "!"),
+    ("medium", tr_later!("Medium"), "!!"),
+    ("high", tr_later!("High"), "!!!"),
 ];
 
 /// Such as `!!`
@@ -61,11 +65,9 @@ pub fn write_time(time: DateTime, is_all_day: bool) -> String {
 
 pub fn day(day: Date, today: Date) -> String {
     match days_between(today, day) {
-        2..=6 => day.strftime("%A").to_string(),
+        2..=6 => byo_kit::formats::time(day, "%A"),
         // The weekday helps with those that are not so far away.
-        7.. | ..=-2 if day.year() == today.year() => day
-            .strftime(&byo_kit::formats::shown("%a, %-d %b"))
-            .to_string(),
+        7.. | ..=-2 if day.year() == today.year() => byo_kit::formats::time(day, "%a, %-d %b"),
         _ => dates::day(day, today),
     }
 }
@@ -74,17 +76,24 @@ pub fn due((due, is_all_day): (DateTime, bool), today: Date) -> String {
     let day = day(due.date(), today);
     match is_all_day {
         true => day,
-        false => format!(
-            "{day} at {}",
-            due.strftime(&byo_kit::formats::shown("%H:%M"))
+        // Translators: {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+        false => tr!(
+            "{day} at {time}",
+            day,
+            time = byo_kit::formats::time(due, "%H:%M")
         ),
     }
 }
 
 /// For a field, which has space for all of it
 pub fn long_day(day: Date) -> String {
-    day.strftime(&byo_kit::formats::shown("%-d %b %Y"))
-        .to_string()
+    byo_kit::formats::time(day, "%-d %b %Y")
+}
+
+/// The day that someone has written in a field, in their language or in English
+pub fn read_day(text: &str, now: DateTime) -> Option<Date> {
+    let today = now.date();
+    dates::read_day(text, today, today).or_else(|| crate::quick::read_day(text, now))
 }
 
 /// How often something is, without when it ends
@@ -101,42 +110,39 @@ pub fn rule(rule: &str) -> String {
             Some(("BYMONTHDAY", value)) => month_day = value.parse::<i32>().ok(),
             Some(("UNTIL" | "COUNT" | "WKST" | "BYMONTH", _)) | None => {}
             // Whatever it is, it isn't as simple as what is below.
-            Some(_) => return "Repeats".to_owned(),
+            Some(_) => return tr!("Repeats").to_owned(),
         }
     }
-    let unit = match frequency {
-        "DAILY" => "day",
-        "WEEKLY" => "week",
-        "MONTHLY" => "month",
-        "YEARLY" => "year",
-        _ => return "Repeats".to_owned(),
+    let every = match frequency {
+        "DAILY" => trn!("Every day", "Every {count} days", interval.max(1)),
+        "WEEKLY" => trn!("Every week", "Every {count} weeks", interval.max(1)),
+        "MONTHLY" => trn!("Every month", "Every {count} months", interval.max(1)),
+        "YEARLY" => trn!("Every year", "Every {count} years", interval.max(1)),
+        _ => return tr!("Repeats").to_owned(),
     };
-    let every = match interval {
-        0 | 1 => format!("Every {unit}"),
-        2 => format!("Every 2 {unit}s"),
-        n => format!("Every {n} {unit}s"),
-    };
-    let name = |day: &&str| match *day {
-        "MO" => Some("Mon"),
-        "TU" => Some("Tue"),
-        "WE" => Some("Wed"),
-        "TH" => Some("Thu"),
-        "FR" => Some("Fri"),
-        "SA" => Some("Sat"),
-        "SU" => Some("Sun"),
-        _ => None,
+    let known = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+    let name = |day: &&str| {
+        let at = known.iter().position(|d| d == day)?;
+        Some(byo_kit::formats::short_day_names()[at])
     };
     let names: Option<Vec<_>> = days.iter().map(name).collect();
     match (names, month_day) {
-        (None, _) => "Repeats".to_owned(),
+        (None, _) => tr!("Repeats").to_owned(),
         (Some(names), None) if names.is_empty() => every,
-        (Some(names), _) if !names.is_empty() => match (&days[..], interval) {
-            (["MO", "TU", "WE", "TH", "FR"], 1) => "Every weekday".to_owned(),
-            (_, 1) if unit == "week" => format!("Every {}", names.join(", ")),
-            _ => format!("{every} on {}", names.join(", ")),
-        },
-        (_, Some(-1)) => format!("{every} on the last day"),
-        (_, Some(day)) => format!("{every} on day {day}"),
+        (Some(names), _) if !names.is_empty() => {
+            let names = byo_kit::formats::list(&names);
+            match (&days[..], interval) {
+                (["MO", "TU", "WE", "TH", "FR"], 1) => tr!("Every weekday").to_owned(),
+                // Translators: {days} are days of the week, such as “Mon and Thu”.
+                (_, 1) if frequency == "WEEKLY" => tr!("Every {days}", days = names),
+                // Translators: {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+                _ => tr!("{every} on {days}", every, days = names),
+            }
+        }
+        // Translators: {every} is how often, such as “Every month”.
+        (_, Some(-1)) => tr!("{every} on the last day", every),
+        // Translators: {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+        (_, Some(day)) => tr!("{every} on day {day}", every, day),
         _ => every,
     }
 }
@@ -152,7 +158,7 @@ pub fn split_rule(rule: &str) -> (String, String) {
                 let date = date.and_then(|d| Date::strptime("%Y%m%d", d).ok());
                 end = date.map(long_day).unwrap_or_default();
             }
-            Some(("COUNT", count)) => end = format!("{count} times"),
+            Some(("COUNT", count)) => end = count.parse().map(dates::times).unwrap_or_default(),
             _ => every.push(part),
         }
     }
@@ -165,11 +171,10 @@ pub fn with_end(every: &str, end: &str, now: DateTime) -> Option<String> {
     if every.is_empty() || end.is_empty() {
         return Some(every.to_owned());
     }
-    if let Some(count) = end.strip_suffix("times").or(end.strip_suffix('x')) {
-        let count: u32 = count.trim().parse().ok().filter(|c| *c > 0)?;
+    if let Some(count) = dates::read_times(end) {
         return Some(format!("{every};COUNT={count}"));
     }
-    let day = crate::quick::read_day(end, now)?;
+    let day = read_day(end, now)?;
     Some(format!("{every};UNTIL={}", day.strftime("%Y%m%d")))
 }
 
@@ -199,7 +204,7 @@ mod tests {
             ("FREQ=DAILY", "Every day"),
             ("FREQ=DAILY;COUNT=5", "Every day"),
             ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
-            ("FREQ=WEEKLY;BYDAY=MO,TH", "Every Mon, Thu"),
+            ("FREQ=WEEKLY;BYDAY=MO,TH", "Every Mon and Thu"),
             ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
             ("FREQ=WEEKLY;INTERVAL=3;BYDAY=MO", "Every 3 weeks on Mon"),
             ("FREQ=MONTHLY;BYMONTHDAY=-1", "Every month on the last day"),

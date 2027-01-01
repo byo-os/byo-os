@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr ""
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr ""
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr ""
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr ""
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr ""
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr ""
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr ""
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr ""
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr ""
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr ""

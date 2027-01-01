@@ -13,6 +13,7 @@ use rustix::fs::RawMode;
 use crate::formats::{Each, MAX_ENTRIES, Raw, Raws, What, too_many};
 use crate::names::parts_of;
 use crate::trouble::{Result, Trouble};
+use byo_kit::tr;
 
 const NAMES: [&str; 6] = [
     "libarchive.so.13",
@@ -118,7 +119,9 @@ impl Drop for Reader {
 impl Reader {
     fn open(path: &Path) -> Result<Self> {
         let functions = Functions::get().ok_or_else(|| {
-            Trouble::unsupported("This type of archive requires libarchive, which isn’t installed")
+            Trouble::unsupported(tr!(
+                "This type of archive requires libarchive, which isn’t installed"
+            ))
         })?;
         let name = CString::new(path.as_os_str().as_bytes()).map_err(io::Error::from)?;
         // SAFETY: It is freed by `drop`.
@@ -147,7 +150,9 @@ impl Reader {
         let text = text.unwrap_or_default().to_lowercase();
         Err(
             match text.contains("encrypt") || text.contains("passphrase") {
-                true => Trouble::unsupported("Password-protected RAR archives aren’t supported"),
+                true => {
+                    Trouble::unsupported(tr!("Password-protected RAR archives aren’t supported"))
+                }
                 false => Trouble::damaged(),
             },
         )
@@ -244,7 +249,7 @@ pub fn each(path: &Path, wanted: &dyn Fn(usize) -> bool, f: &mut Each) -> Result
     while let Some(entry) = reader.next()? {
         if wanted(number) {
             if reader.describe(entry).is_some_and(|raw| raw.is_locked) {
-                let text = "Password-protected RAR archives aren’t supported";
+                let text = tr!("Password-protected RAR archives aren’t supported");
                 return Err(Trouble::unsupported(text));
             }
             f(number, &mut reader)?;

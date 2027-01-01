@@ -12,6 +12,7 @@ use byo::protocol::Prop;
 use byo_kit::device;
 use byo_kit::motion::Point;
 use byo_kit::native::Native;
+use byo_kit::tr;
 
 use crate::bars::{Answer, Em, Head, Out};
 use crate::bottom::{Compact, Tabs, Target};
@@ -373,8 +374,8 @@ impl Side {
         let moves = if self.moves { MOVES } else { "" };
         // What is in it doesn't get narrower while it closes. It moves out of sight at its side.
         let (end, line) = match self.is_right() {
-            true => ("justify-start", "border-l"),
-            false => ("justify-end", "border-r"),
+            true => ("justify-start", "border-s"),
+            false => ("justify-end", "border-e"),
         };
         // The content may be what has a width, and the sidebar gets the rest.
         let rest = self.length("content-width");
@@ -623,7 +624,7 @@ impl Side {
                 em.upsert_with("view", &self.part("bar"), &[bar], |em| {
                     let mut props = vec![
                         Prop::val("icon", "sf:arrow.left fd:go-previous"),
-                        Prop::val("label", "Back"),
+                        Prop::val("label", tr!("Back")),
                         Prop::val("variant", "bubble"),
                     ];
                     props.extend(self.tabs.as_ref().map(|_| back));

@@ -12,6 +12,8 @@ use crate::merge::{Memory, merge};
 pub const COMMON: &str = "common";
 /// What is in the `app.toml` files: names of apps and so on
 pub const APPS: &str = "apps";
+/// What is in `services/components/list`
+pub const COMPONENTS: &str = "components";
 
 pub struct Project {
     pub root: PathBuf,
@@ -172,6 +174,67 @@ impl Project {
         Ok(program)
     }
 
+    /// What is said about components. `byo_kit::component` shows it.
+    pub fn extract_components(&self, common: &Document) -> Document {
+        let mut document = Document::default();
+        let folder = self.root.join("services/components/list");
+        let files = std::fs::read_dir(&folder).into_iter().flatten().flatten();
+        let mut files: Vec<_> = files.map(|f| f.path()).collect();
+        files.sort();
+        for path in files {
+            let all = self.toml(&path);
+            let Some(all) = all.as_ref().and_then(|a| a.as_table()) else {
+                continue;
+            };
+            let place = path.strip_prefix(&self.root).unwrap_or(&path);
+            let place = place.to_string_lossy().into_owned();
+            let mut pending = vec![all];
+            while let Some(table) = pending.pop() {
+                for (key, value) in table {
+                    match (key.as_str(), value) {
+                        // Names of packages and files aren't for people.
+                        ("packages" | "files", toml::Value::Table(inside)) => {
+                            let notes = inside.values().filter_map(|v| v.as_table());
+                            pending.extend(notes);
+                        }
+                        ("files", toml::Value::Array(_)) => {}
+                        (_, toml::Value::Table(inside)) => pending.push(inside),
+                        (_, toml::Value::Array(several)) => {
+                            pending.extend(several.iter().filter_map(|v| v.as_table()));
+                        }
+                        (key, toml::Value::String(text)) => {
+                            let is_package = table.len() <= 2 && table.contains_key("note");
+                            let comment = match key {
+                                "name" if !is_package => "The name of a program or a dictionary",
+                                "to" if table.contains_key("license")
+                                    || table.contains_key("name") =>
+                                {
+                                    "Comes after “Install ffmpeg to …”, and says what one can do then"
+                                }
+                                "why" => "More about a program or a dictionary",
+                                "license" => "The license",
+                                "note" => "About a package",
+                                _ => continue,
+                            };
+                            let entry = Entry {
+                                id: text.clone(),
+                                comments: vec![comment.to_owned()],
+                                places: vec![place.clone()],
+                                ..Entry::default()
+                            };
+                            let is_common = common.entries.iter().any(|c| c.key() == entry.key());
+                            if !text.is_empty() && !is_common {
+                                add(&mut document, entry);
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
+        document
+    }
+
     /// The names of apps and their actions, from the files that the `.desktop` files are made from
     pub fn extract_apps(&self, common: &Document) -> Document {
         let mut document = Document::default();
@@ -238,6 +301,7 @@ impl Project {
             }
         }
         all.insert(APPS.to_owned(), self.extract_apps(&common));
+        all.insert(COMPONENTS.to_owned(), self.extract_components(&common));
         for document in all.values_mut() {
             let fields = [
                 ("Project-Id-Version", "BYO/OS"),

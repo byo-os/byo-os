@@ -1,5 +1,6 @@
 //! Puts files into the folder of an app.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use crate::Result;
@@ -37,6 +38,16 @@ pub fn matching(root: &Path, from: &str, to: &str) -> Vec<(PathBuf, String)> {
         };
         path.exists().then(|| (path, to.replace('*', name)))
     });
+    found.collect()
+}
+
+/// The files with translations of these crates, and where they belong
+pub fn translations(root: &Path, crates: &BTreeSet<String>) -> Vec<(PathBuf, String)> {
+    let of_all = ["common", "apps", "components"].map(str::to_owned);
+    let all = crates.iter().chain(&of_all);
+    let files = all.map(|name| format!("assets/locale/*/{name}.po"));
+    let files = files.chain(["assets/locale/names".to_owned()]);
+    let found = files.flat_map(|from| matching(root, &from, &format!("byo-os/{from}")));
     found.collect()
 }
 

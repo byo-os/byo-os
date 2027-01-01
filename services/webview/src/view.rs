@@ -9,6 +9,7 @@ use byo_kit::component;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::asks::Ask;
 use crate::cards;
@@ -547,12 +548,12 @@ impl View {
                 let class = "text-base font-semibold text-fg text-center";
                 page.text(
                     &format!("trouble-title-{n}"),
-                    "This page can’t be displayed",
+                    tr!("This page can’t be displayed"),
                     class,
                 );
                 let class = "text-sm text-fg-muted text-center max-w-md";
                 page.text(&format!("trouble-text-{n}"), error, class);
-                let props = [val("label", "Try Again")];
+                let props = [val("label", tr!("Try Again"))];
                 page.put("button", &format!("do-again-{n}"), &props);
             });
         })

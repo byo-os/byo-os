@@ -9,6 +9,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
+use byo_kit::tr;
 
 use crate::cards::{Stage, View};
 use crate::overview::overview_focus;
@@ -381,17 +382,17 @@ impl Daemon {
         let window = &self.windows[id];
         let is = |mode| window.mode == mode;
         let line = ("", "", false);
-        let mut all = vec![("fullscreen", "Full Screen", is(Mode::Fullscreen))];
+        let mut all = vec![("fullscreen", tr!("Full Screen"), is(Mode::Fullscreen))];
         if window.resizable {
             if !at_button || window.size_button() != Zoom::Fill {
-                all.push(("maximize", "Maximized", is(Mode::Maximized)));
+                all.push(("maximize", tr!("Maximized"), is(Mode::Maximized)));
             }
             all.push(line);
             let tiles = [
-                ("left", "Left Half"),
-                ("right", "Right Half"),
-                ("top", "Top Half"),
-                ("bottom", "Bottom Half"),
+                ("left", tr!("Left Half")),
+                ("right", tr!("Right Half")),
+                ("top", tr!("Top Half")),
+                ("bottom", tr!("Bottom Half")),
             ];
             let is_there = |name| Tile::parse(name).is_some_and(|t| is(Mode::Tile(t)));
             all.extend(tiles.map(|(name, label)| (name, label, is_there(name))));
@@ -400,19 +401,19 @@ impl Daemon {
             all.push(line);
             let desktops = self.spaces.desktops(window.space);
             if desktops.first() != Some(&window.space) {
-                all.push(("space-previous", "Move to Previous Space", false));
+                all.push(("space-previous", tr!("Move to Previous Space"), false));
             }
             if desktops.last() != Some(&window.space) {
-                all.push(("space-next", "Move to Next Space", false));
+                all.push(("space-next", tr!("Move to Next Space"), false));
             }
-            all.push(("space-new", "Move to New Space", false));
+            all.push(("space-new", tr!("Move to New Space"), false));
         }
-        all.extend([line, ("windows", "Show All Windows", false)]);
+        all.extend([line, ("windows", tr!("Show All Windows"), false)]);
         if !at_button {
             all.extend([
                 line,
-                ("minimize", "Minimize", false),
-                ("close", "Close", false),
+                ("minimize", tr!("Minimize"), false),
+                ("close", tr!("Close"), false),
             ]);
         }
         all

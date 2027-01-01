@@ -9,6 +9,7 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::page::cut;
+use byo_kit::tr;
 
 use crate::Daemon;
 use crate::window::{Mode, Window, length};
@@ -68,7 +69,7 @@ impl Remote {
 
     fn label(&self) -> String {
         let name = match &*self.computer {
-            "" => "Remote",
+            "" => tr!("Remote"),
             name => name,
         };
         cut(name, LETTERS)
@@ -86,17 +87,17 @@ impl Remote {
             State::On => None,
             State::Lost => {
                 let more = match (self.is_trying, self.can_wait) {
-                    (true, _) => "Reconnecting…",
-                    (false, true) => "The app is still running on that computer.",
+                    (true, _) => tr!("Reconnecting…"),
+                    (false, true) => tr!("The app is still running on that computer."),
                     (false, false) => "",
                 };
-                let buttons = vec![("endremote", "Close"), ("reconnect", "Reconnect")];
-                Some((format!("Connection to “{name}” lost"), more, buttons))
+                let buttons = vec![("endremote", tr!("Close")), ("reconnect", tr!("Reconnect"))];
+                Some((tr!("Connection to “{name}” lost", name), more, buttons))
             }
             State::Gone => {
-                let buttons = vec![("endremote", "Close"), ("reopen", "Open Again")];
+                let buttons = vec![("endremote", tr!("Close")), ("reopen", tr!("Open Again"))];
                 Some((
-                    format!("The app is no longer running on “{name}”"),
+                    tr!("The app is no longer running on “{name}”", name),
                     "",
                     buttons,
                 ))

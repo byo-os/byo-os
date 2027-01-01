@@ -3,6 +3,7 @@
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::formats;
+use byo_kit::{tr, tr_later, trn};
 use serde_json::Value;
 
 /// What is asked for all of them, again and again
@@ -194,27 +195,44 @@ impl Torrent {
             return self.error.clone();
         }
         match (self.state, self.is_done()) {
-            (State::Checking, _) => format!("Verifying, {}", percent(self.checked)),
-            (State::Paused, true) => format!("Completed, {}", formats::bytes(self.size)),
-            (State::Paused, false) if !self.has_files() => "Paused".to_owned(),
+            (State::Checking, _) => tr!("Verifying, {progress}", progress = percent(self.checked)),
+            (State::Paused, true) => tr!("Completed, {size}", size = formats::bytes(self.size)),
+            (State::Paused, false) if !self.has_files() => tr!("Paused").to_owned(),
             (State::Paused, false) => {
-                format!("Paused, {}", formats::part(self.have(), self.size))
+                // Translators: {progress} is such as “1.2 of 3 GB”
+                tr!(
+                    "Paused, {progress}",
+                    progress = formats::part(self.have(), self.size)
+                )
             }
-            (State::Waiting, true) => "Waiting to seed".to_owned(),
-            (State::Waiting, false) => "Waiting in queue".to_owned(),
+            (State::Waiting, true) => tr!("Waiting to seed").to_owned(),
+            (State::Waiting, false) => tr!("Waiting in queue").to_owned(),
             (_, true) => match self.up {
-                0 => format!("Seeding, ratio {:.2}", self.ratio),
-                up => format!("Seeding, {} to {}", speed(up), people(self.getting)),
+                0 => tr!(
+                    "Seeding, ratio {ratio}",
+                    ratio = formats::fixed(self.ratio, 2)
+                ),
+                up => trn!(
+                    "Seeding, {speed} to {count} peer",
+                    "Seeding, {speed} to {count} peers",
+                    self.getting,
+                    speed = speed(up)
+                ),
             },
             (_, false) if !self.has_files() => {
-                format!("Getting the file list from {}", people(self.peers))
+                trn!(
+                    "Getting the file list from {count} peer",
+                    "Getting the file list from {count} peers",
+                    self.peers
+                )
             }
             (_, false) => {
                 let mut all = formats::part(self.have(), self.size);
                 if self.down > 0 {
                     all += &format!(" · {}", speed(self.down));
                 } else if self.peers == 0 {
-                    all += " · No peers available";
+                    all += " · ";
+                    all += tr!("No peers available");
                 }
                 if let Some(left) = self.eta.and_then(|eta| formats::left(eta as f64)) {
                     all += &format!(" · {left}");
@@ -239,12 +257,12 @@ pub enum Filter {
 
 impl Filter {
     pub const ALL: [(Self, &'static str, &'static str); 6] = [
-        (Self::All, "all", "All"),
-        (Self::Loading, "loading", "Downloading"),
-        (Self::Seeding, "seeding", "Seeding"),
-        (Self::Paused, "paused", "Paused"),
-        (Self::Done, "done", "Completed"),
-        (Self::Failed, "failed", "Errors"),
+        (Self::All, "all", tr_later!("All")),
+        (Self::Loading, "loading", tr_later!("Downloading")),
+        (Self::Seeding, "seeding", tr_later!("Seeding")),
+        (Self::Paused, "paused", tr_later!("Paused")),
+        (Self::Done, "done", tr_later!("Completed")),
+        (Self::Failed, "failed", tr_later!("Errors")),
     ];
 
     pub fn from_name(name: &str) -> Self {
@@ -379,20 +397,12 @@ fn shares(bits: &[u8], count: usize) -> Vec<f64> {
 }
 
 pub fn speed(bytes: u64) -> String {
-    format!("{}/s", formats::bytes(bytes))
+    tr!("{size}/s", size = formats::bytes(bytes))
 }
 
 pub fn percent(share: f64) -> String {
     // Only what is complete is 100 %.
-    let value = (share * 100.0).floor() as u32;
-    format!("{value}%")
-}
-
-fn people(count: u64) -> String {
-    match count {
-        1 => "1 peer".to_owned(),
-        count => format!("{count} peers"),
-    }
+    formats::percent((share * 100.0).floor() / 100.0)
 }
 
 #[cfg(test)]

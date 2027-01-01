@@ -8,6 +8,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::flag_if;
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_link::elevation::{By, Did, For, LONGEST, PATIENCE, Session};
 use byo_link::grants::{Answer, Feature, Who};
 use byo_link::people::PersonState;
@@ -221,9 +222,13 @@ impl Service {
 
     fn nobody_helps(&mut self, person: &AccountId) {
         let name = self.name_of_person(person);
-        let name = name.unwrap_or_else(|| "Unknown".into());
-        let title = format!("“{name}” can’t help now");
-        self.notify_about(&settings("people"), &title, "You can ask someone else.");
+        let name = name.unwrap_or_else(|| tr!("Unknown").into());
+        let title = tr!("“{name}” can’t help now", name);
+        self.notify_about(
+            &settings("people"),
+            &title,
+            tr!("You can ask someone else."),
+        );
     }
 
     /// Both have the same code, and someone who needs help has agreed. `is_new`: they only know each other for this.

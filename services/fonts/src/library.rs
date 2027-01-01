@@ -12,6 +12,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use byo_kit::find::compare_names;
 use byo_kit::folders::{self, home};
+use byo_kit::tr;
 use byo_kit::{files, trash};
 
 use crate::face::{self, Style};
@@ -338,11 +339,11 @@ impl Scanner {
 pub fn open(path: &Path) -> Result<BufReader<File>, String> {
     let path = path
         .to_str()
-        .ok_or("The file name has unsupported characters")?;
+        .ok_or(tr!("The file name has unsupported characters"))?;
     let file = byo::memory::open(path).map_err(|e| e.to_string())?;
     let size = file.metadata().map_err(|e| e.to_string())?.len();
     match size > face::MAX_FILE {
-        true => Err("The file is too large".into()),
+        true => Err(tr!("The file is too large").into()),
         false => Ok(BufReader::new(file)),
     }
 }
@@ -367,10 +368,10 @@ fn take_back(trashed: &Path, path: &Path) -> Result<(), String> {
     let name = path.file_name().unwrap_or_default();
     let shown = name.to_string_lossy();
     if fs::symlink_metadata(path).is_ok() {
-        return Err(format!("“{shown}” already exists"));
+        return Err(tr!("“{name}” already exists", name = shown));
     }
     if fs::symlink_metadata(trashed).is_err() {
-        return Err(format!("“{shown}” is no longer in the Trash"));
+        return Err(tr!("“{name}” is no longer in the Trash", name = shown));
     }
     let folder = path.parent().unwrap_or(Path::new("/"));
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
@@ -383,16 +384,16 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
     let text = |e: io::Error| e.to_string();
     let source = path
         .to_str()
-        .ok_or("The file name has unsupported characters")?;
+        .ok_or(tr!("The file name has unsupported characters"))?;
     if source.contains(char::is_control) {
-        return Err("The file name has unsupported characters".into());
+        return Err(tr!("The file name has unsupported characters").into());
     }
     let data = byo::memory::read(source, face::MAX_FILE).map_err(text)?;
     let styles = face::check(&data)?;
     let mut families: Vec<_> = styles.iter().map(|(_, s)| s.family.clone()).collect();
     families.dedup();
 
-    let name = path.file_name().ok_or("The file has no name")?;
+    let name = path.file_name().ok_or(tr!("The file has no name"))?;
     let mut name = name.to_owned();
     if !is_font(Path::new(&name)) {
         let ending = match &data[..4] {
@@ -403,7 +404,7 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
         name.push(ending);
     }
     if name.as_encoded_bytes().starts_with(b".") {
-        return Err("Files with names that start with a dot can’t be installed".into());
+        return Err(tr!("Files with names that start with a dot can’t be installed").into());
     }
     fs::create_dir_all(&folders.user).map_err(text)?;
     let mut new = folders.user.join(&name);
@@ -436,9 +437,9 @@ fn files_of(family: &Family, is_disabled: Option<bool>) -> Result<Vec<&Path>, St
     files.sort();
     match family.from() == Owner::User {
         true => Ok(files),
-        false => Err(format!(
-            "“{}” is a system font and can’t be changed",
-            family.name
+        false => Err(tr!(
+            "“{font}” is a system font and can’t be changed",
+            font = family.name
         )),
     }
 }
@@ -469,7 +470,7 @@ pub fn remove(family: &Family, folders: &Folders, removed: &mut Removed) -> Resu
 /// Bring back what was removed last by this name.
 pub fn restore(name: &str, removed: &mut Removed) -> Result<(), String> {
     let at = removed.0.iter().rposition(|(n, _)| n == name);
-    let at = at.ok_or_else(|| format!("“{name}” wasn’t moved to the Trash"))?;
+    let at = at.ok_or_else(|| tr!("“{name}” wasn’t moved to the Trash", name))?;
     let (_, files) = removed.0.remove(at);
     let mut result = Ok(());
     // One that is in the way doesn't matter to the others.
@@ -489,9 +490,9 @@ pub fn set_enabled(family: &Family, folders: &Folders, is_enabled: bool) -> Resu
         let is_link = fs::read_link(file).is_ok_and(|to| to.is_relative());
         if is_link {
             // It would point to somewhere else.
-            return Err(format!(
-                "“{}” is a symbolic link and can’t be moved",
-                file.display()
+            return Err(tr!(
+                "“{file}” is a symbolic link and can’t be moved",
+                file = file.display()
             ));
         }
         // Those from other folders of the user go where the rest is.

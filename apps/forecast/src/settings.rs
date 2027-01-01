@@ -1,34 +1,44 @@
 //! What can be set, in the domain `weather`. `WEATHER.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "weather";
 
 /// What a permission is if nobody has given it
 const ASK: &str = "ask";
 
-const TEMPERATURES: Control =
-    Control::Select(&[("auto", "Automatic"), ("c", "Celsius"), ("f", "Fahrenheit")]);
+const TEMPERATURES: Control = Control::Select(&[
+    ("auto", tr_later!("Automatic")),
+    ("c", tr_later!("Celsius")),
+    ("f", tr_later!("Fahrenheit")),
+]);
 
 const WINDS: Control = Control::Select(&[
-    ("auto", "Automatic"),
+    ("auto", tr_later!("Automatic")),
     ("kmh", "km/h"),
     ("mph", "mph"),
     ("ms", "m/s"),
-    ("kn", "Knots"),
+    ("kn", tr_later!("Knots")),
 ]);
 
 const PROVIDERS: Control = Control::Select(&[("met-norway", "MET Norway")]);
 
 /// The other choice is the name of the server, which isn't always the same.
-const ONLINE: Control = Control::Select(&[(ASK, "Ask first")]);
+const ONLINE: Control = Control::Select(&[(ASK, tr_later!("Ask first"))]);
 
 pub static CARDS: [Card; 3] = [
     Card {
-        title: "Units",
+        title: tr_later!("Units"),
         settings: &[
-            setting("temperature", "auto", "Temperature", "", TEMPERATURES),
-            setting("wind", "auto", "Wind", "", WINDS),
+            setting(
+                "temperature",
+                "auto",
+                tr_later!("Temperature"),
+                "",
+                TEMPERATURES,
+            ),
+            setting("wind", "auto", tr_later!("Wind"), "", WINDS),
         ],
     },
     Card {
@@ -38,29 +48,35 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "weather",
                 "true",
-                "Show weather in the menu bar",
-                "After you’ve added a place",
+                tr_later!("Show weather in the menu bar"),
+                tr_later!("After you’ve added a place"),
                 Control::Switch,
             )
             .of("panel"),
-            setting("provider", "met-norway", "Forecast provider", "", PROVIDERS),
+            setting(
+                "provider",
+                "met-norway",
+                tr_later!("Forecast provider"),
+                "",
+                PROVIDERS,
+            ),
         ],
     },
     Card {
-        title: "Privacy",
+        title: tr_later!("Privacy"),
         settings: &[
             setting(
                 "forecast-allowed",
                 ASK,
-                "Get forecasts online",
-                "Sends the approximate location of your places to a server",
+                tr_later!("Get forecasts online"),
+                tr_later!("Sends the approximate location of your places to a server"),
                 ONLINE,
             ),
             setting(
                 "search-allowed",
                 ASK,
-                "Search for places online",
-                "Sends your search text to a server",
+                tr_later!("Search for places online"),
+                tr_later!("Sends your search text to a server"),
                 ONLINE,
             ),
         ],

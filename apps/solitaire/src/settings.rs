@@ -1,30 +1,40 @@
 //! What the window with the settings has, apart from the backs of the cards. What it means is in `options.rs`.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub static CARDS: [Card; 2] = [
     Card {
-        title: "Starting with the next game",
+        title: tr_later!("Starting with the next game"),
         settings: &[
             setting(
                 "draw",
                 "3",
-                "Draw from stock",
+                tr_later!("Draw from stock"),
                 "",
-                Control::Select(&[("1", "One card"), ("3", "Three cards")]),
+                Control::Select(&[
+                    ("1", tr_later!("One card")),
+                    ("3", tr_later!("Three cards")),
+                ]),
             ),
             setting(
                 "scoring",
                 "standard",
-                "Scoring",
+                tr_later!("Scoring"),
                 "",
                 Control::Select(&[
-                    ("standard", "Standard"),
-                    ("vegas", "Vegas"),
-                    ("none", "None"),
+                    ("standard", tr_later!("Standard")),
+                    ("vegas", tr_later!("Vegas")),
+                    ("none", tr_later!("None")),
                 ]),
             ),
-            setting("timed", "true", "Timed game", "", Control::Switch),
+            setting(
+                "timed",
+                "true",
+                tr_later!("Timed game"),
+                "",
+                Control::Switch,
+            ),
         ],
     },
     Card {
@@ -33,25 +43,31 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "cumulative",
                 "false",
-                "Cumulative Vegas score",
-                "Carries over from game to game",
+                tr_later!("Cumulative Vegas score"),
+                tr_later!("Carries over from game to game"),
                 Control::Switch,
             ),
             setting(
                 "turn",
                 "true",
-                "Turn over cards automatically",
-                "When they’re uncovered",
+                tr_later!("Turn over cards automatically"),
+                tr_later!("When they’re uncovered"),
                 Control::Switch,
             ),
             setting(
                 "status-bar",
                 "true",
-                "Show the status bar",
+                tr_later!("Show the status bar"),
                 "",
                 Control::Switch,
             ),
-            setting("outline", "false", "Outline dragging", "", Control::Switch),
+            setting(
+                "outline",
+                "false",
+                tr_later!("Outline dragging"),
+                "",
+                Control::Switch,
+            ),
         ],
     },
 ];

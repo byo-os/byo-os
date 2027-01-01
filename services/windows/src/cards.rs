@@ -1613,7 +1613,7 @@ pub fn app_icon(id: &str, icon: Option<String>, size: u32, sign: &str, page: &mu
         if let Some(icon) = icon {
             page.any_icon(&format!("{id}-own"), &icon, f64::from(size), "");
         }
-        let class = format!("absolute right-[-7px] bottom-[-3px] w-[{small}px] h-[{small}px]");
+        let class = format!("absolute end-[-7px] bottom-[-3px] w-[{small}px] h-[{small}px]");
         let props = [
             val("name", sign),
             val("size", small.to_string()),

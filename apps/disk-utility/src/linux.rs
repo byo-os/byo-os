@@ -10,6 +10,7 @@ use std::sync::{LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use byo_kit::component::{Component, list};
+use byo_kit::{tr, trn};
 use futures_util::StreamExt as _;
 use rustix::fs::OFlags;
 use tokio::runtime::{Builder, Runtime};
@@ -17,7 +18,9 @@ use zbus::message::Type;
 use zbus::{Connection, MatchRule, Message, MessageStream, OwnedObjectPath, OwnedVariant, Variant};
 
 use crate::around::{self, Around};
-use crate::model::{Abilities, Disk, FORMATS, Format, Health, Lock, MIB, Place, Scheme, Volume};
+use crate::model::{
+    Abilities, Disk, FORMATS, Format, Health, Lock, MIB, Place, Scheme, Taken, Volume,
+};
 use crate::work::{Secret, Sink, System, Trouble};
 
 pub static COMPONENT: LazyLock<&Component> = LazyLock::new(|| list::component("udisks"));
@@ -134,12 +137,14 @@ struct Reader<'a> {
 /// What some kinds of partitions are for, by their number in either kind of table
 fn purpose(kind: &str) -> Option<(&'static str, bool)> {
     Some(match &*kind.to_lowercase() {
-        "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" | "0xef" => ("EFI System Partition", true),
-        "21686148-6449-6e6f-744e-656564454649" => ("BIOS Boot Partition", true),
-        "e3c9e316-0b5c-4db8-817d-f92df00215ae" => ("Microsoft Reserved Partition", true),
-        "de94bba4-06d1-4d40-a16a-bfd50179d6ac" | "0x27" => ("Windows Recovery Partition", true),
-        "bc13c2ff-59e6-4262-a352-b275fd6f7172" => ("Boot Loader Partition", true),
-        "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f" | "0x82" => ("Swap", false),
+        "c12a7328-f81f-11d2-ba4b-00a0c93ec93b" | "0xef" => (tr!("EFI System Partition"), true),
+        "21686148-6449-6e6f-744e-656564454649" => (tr!("BIOS Boot Partition"), true),
+        "e3c9e316-0b5c-4db8-817d-f92df00215ae" => (tr!("Microsoft Reserved Partition"), true),
+        "de94bba4-06d1-4d40-a16a-bfd50179d6ac" | "0x27" => {
+            (tr!("Windows Recovery Partition"), true)
+        }
+        "bc13c2ff-59e6-4262-a352-b275fd6f7172" => (tr!("Boot Loader Partition"), true),
+        "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f" | "0x82" => (tr!("Swap"), false),
         _ => return None,
     })
 }
@@ -199,7 +204,7 @@ impl<'a> Reader<'a> {
                 }
                 let count = used.iter().filter(|u| **u == volume.content_uuid).count();
                 if !volume.is_system && (count > 1 || !volume.is_mounted()) {
-                    "a Btrfs file system on several disks".clone_into(&mut volume.taken);
+                    volume.taken = Taken::Btrfs;
                 }
             }
         }
@@ -254,10 +259,10 @@ impl<'a> Reader<'a> {
             size: bytes(block, "Size"),
             bus: match &*bus {
                 "usb" => "USB".to_owned(),
-                "sdio" => "SD card".to_owned(),
+                "sdio" => tr!("SD card").to_owned(),
                 "ieee1394" => "FireWire".to_owned(),
                 _ if drive_path.contains("NVMe") || device_is_nvme(block) => "NVMe".to_owned(),
-                "" if all.contains_key(LOOP) => "Disk image".to_owned(),
+                "" if all.contains_key(LOOP) => tr!("Disk image").to_owned(),
                 "" if self.get(&drive_path, ATA).is_some() => "SATA".to_owned(),
                 other => other.to_uppercase(),
             },
@@ -305,7 +310,7 @@ impl<'a> Reader<'a> {
         } else {
             let whole = self.volume(path, None);
             // Without anything on it, there is no volume.
-            let is_used = |v: &Volume| !v.format.is_empty() || !v.taken.is_empty();
+            let is_used = |v: &Volume| !v.format.is_empty() || v.taken != Taken::No;
             disk.volumes.extend(whole.filter(is_used));
         }
         disk.volumes.sort_by_key(|v| v.offset);
@@ -358,26 +363,26 @@ impl<'a> Reader<'a> {
         // The device itself being held is what unlocking it means.
         let is_held = self.around.held.contains(kernel_name(&names[1]));
         let taken = if inner.get(SWAP).is_some_and(|s| is(s, "Active")) {
-            "the system as swap space"
+            Taken::Swap
         } else {
             match &*format {
                 // Pools don't say whether they are used.
-                "zfs_member" => "a ZFS pool",
-                "LVM2_member" if is_held => "a volume group",
-                "linux_raid_member" if is_held => "a RAID",
-                _ if is_held => "another device",
-                _ => "",
+                "zfs_member" => Taken::Pool,
+                "LVM2_member" if is_held => Taken::Group,
+                "linux_raid_member" if is_held => Taken::Raid,
+                _ if is_held => Taken::Device,
+                _ => Taken::No,
             }
         };
         let type_name = partition.map(|p| text(p, "Type")).unwrap_or_default();
         let purpose = purpose(&type_name).filter(|_| partition.is_some());
         let kind = match (purpose, lock, &*format) {
             (Some((name, _)), ..) => name.to_owned(),
-            (_, Lock::Locked, _) => "Encrypted Volume".to_owned(),
-            (.., "") => "Unknown".to_owned(),
-            (.., "swap") => "Swap".to_owned(),
-            (.., "LVM2_member") => "LVM Volume".to_owned(),
-            (.., "linux_raid_member") => "RAID Volume".to_owned(),
+            (_, Lock::Locked, _) => tr!("Encrypted Volume").to_owned(),
+            (.., "") => tr!("Unknown").to_owned(),
+            (.., "swap") => tr!("Swap").to_owned(),
+            (.., "LVM2_member") => tr!("LVM Volume").to_owned(),
+            (.., "linux_raid_member") => tr!("RAID Volume").to_owned(),
             _ => String::new(),
         };
         // Whoever has partitioned it may have given it a name.
@@ -401,7 +406,7 @@ impl<'a> Reader<'a> {
                 .first()
                 .and_then(|m| self.around.used.get(m).copied()),
             lock,
-            taken: taken.to_owned(),
+            taken,
             is_system: is_any(&self.around.system),
             is_partition: partition.is_some(),
             is_minor: purpose.is_some_and(|(_, is_minor)| is_minor),
@@ -435,7 +440,7 @@ impl<'a> Reader<'a> {
                 };
                 let bad = number(ata, "SmartNumBadSectors");
                 if bad > 0.0 {
-                    add("Bad sectors", format!("{bad:.0}"));
+                    add(tr!("Bad sectors"), format!("{bad:.0}"));
                 }
                 hours = number(ata, "SmartPowerOnSeconds") / 3600.0;
                 kelvin = number(ata, "SmartTemperature");
@@ -451,11 +456,11 @@ impl<'a> Reader<'a> {
             kelvin = number(nvme, "SmartTemperature");
         }
         if kelvin > 200.0 {
-            add("Temperature", format!("{:.0} °C", kelvin - 273.15));
+            add(tr!("Temperature"), format!("{:.0} °C", kelvin - 273.15));
         }
         if hours >= 1.0 {
-            let unit = if hours < 1.5 { "hour" } else { "hours" };
-            add("Power-on time", format!("{hours:.0} {unit}"));
+            let time = trn!("{count} hour", "{count} hours", hours.round());
+            add(tr!("Power-on time"), time);
         }
         (health, facts)
     }
@@ -486,21 +491,21 @@ fn explain(error: &zbus::Error) -> String {
             tracing::warn!("the disk service: {text}");
             *said = text;
         }
-        return "The disk service isn’t running.".to_owned();
+        return tr!("The disk service isn’t running.").to_owned();
     };
     let name = name.as_str();
     let end = name.rsplit('.').next().unwrap_or_default();
     match end {
-        "NotAuthorizedDismissed" => "The password wasn’t entered.".to_owned(),
+        "NotAuthorizedDismissed" => tr!("The password wasn’t entered.").to_owned(),
         "NotAuthorized" | "NotAuthorizedCanObtain" => {
-            "You don’t have permission to do this.".to_owned()
+            tr!("You don’t have permission to do this.").to_owned()
         }
         "DeviceBusy" => {
-            "It is in use. Quit apps that have files open on it, then try again.".to_owned()
+            tr!("It is in use. Quit apps that have files open on it, then try again.").to_owned()
         }
-        "AlreadyMounted" => "It is already mounted.".to_owned(),
-        "NotMounted" => "It isn’t mounted.".to_owned(),
-        "Timedout" => "The disk isn’t responding.".to_owned(),
+        "AlreadyMounted" => tr!("It is already mounted.").to_owned(),
+        "NotMounted" => tr!("It isn’t mounted.").to_owned(),
+        "Timedout" => tr!("The disk isn’t responding.").to_owned(),
         _ => text.as_deref().unwrap_or(name).trim().to_owned(),
     }
 }
@@ -639,14 +644,15 @@ impl Linux {
         let options = Options::from([("flags", Variant::from(flags))]);
         let answer = self.call(id, BLOCK, "OpenDevice", &(mode, options))?;
         let fd: zbus::Result<zbus::OwnedFd> = answer.body().deserialize();
-        let fd = fd.map_err(|e| format!("The disk service didn’t open the disk: {e}"))?;
+        let fd =
+            fd.map_err(|e| tr!("The disk service didn’t open the disk: {error}", error = e))?;
         Ok(File::from(OwnedFd::from(fd)))
     }
 
     fn drive_of(&self, disk: &Disk) -> Result<(String, bool), String> {
         let objects = self.objects().map_err(|e| explain(&e))?;
         let get = |path: &str, interface: &str| objects.get(path)?.get(interface);
-        let block = get(&disk.id, BLOCK).ok_or("The disk was disconnected.")?;
+        let block = get(&disk.id, BLOCK).ok_or(tr!("The disk was disconnected."))?;
         let path = text(block, "Drive");
         let powers_off = get(&path, DRIVE).is_some_and(|d| is(d, "CanPowerOff"));
         Ok((path, powers_off))
@@ -693,7 +699,7 @@ impl Write for Device {
 impl Sink for Device {
     fn finish(self: Box<Self>) -> Result<(), String> {
         let end = self.0.sync_all();
-        end.map_err(|e| format!("Writing failed: {e}"))
+        end.map_err(|e| tr!("Writing failed: {error}", error = e))
     }
 }
 
@@ -762,7 +768,7 @@ impl System for Linux {
         let wrong = |e: zbus::Error| match &e {
             // It doesn't say why, only that activating it failed.
             zbus::Error::MethodError(name, ..) if name.as_str().ends_with(".Failed") => {
-                "The password may be incorrect.".to_owned()
+                tr!("The password may be incorrect.").to_owned()
             }
             _ => explain(&e),
         };
@@ -842,7 +848,7 @@ impl System for Linux {
         format: &Format,
         name: &str,
     ) -> Result<(), String> {
-        let scheme = disk.scheme.ok_or("This disk has no partition map.")?;
+        let scheme = disk.scheme.ok_or(tr!("This disk has no partition map."))?;
         self.add_with(&disk.id, scheme, offset, size, format, name)
     }
 
@@ -852,9 +858,10 @@ impl System for Linux {
                 .map(drop)
         };
         if !self.repair(volume)? {
-            return Err(
-                "The file system has errors that couldn’t be repaired. Nothing was resized.".into(),
-            );
+            return Err(tr!(
+                "The file system has errors that couldn’t be repaired. Nothing was resized."
+            )
+            .into());
         }
         if size >= volume.size {
             resize(PARTITION, size)?;
@@ -880,7 +887,8 @@ impl System for Linux {
     }
 
     fn attach(&self, path: &Path) -> Result<String, String> {
-        let file = File::open(path).map_err(|e| format!("The file couldn’t be read: {e}"))?;
+        let file =
+            File::open(path).map_err(|e| tr!("The file couldn’t be read: {error}", error = e))?;
         let options = Options::from([("read-only", Variant::from(true))]);
         let body = (zbus::Fd::from(&file), options);
         let manager = "org.freedesktop.UDisks2.Manager";
@@ -1147,7 +1155,7 @@ mod tests {
         assert_eq!(secret.lock, Lock::Unlocked);
         assert_eq!((&*secret.inner, &*secret.format), (&*id("dm_2d0"), "ext4"));
         assert_eq!(secret.content_uuid, "uuid sdb1");
-        assert_eq!((&*secret.taken, secret.can_shrink), ("", false));
+        assert_eq!((secret.taken, secret.can_shrink), (Taken::No, false));
     }
 
     #[test]
@@ -1182,7 +1190,7 @@ mod tests {
         let mut around = around();
         around.held.clear();
         let disks = read(&objects, &around);
-        assert!(disks[1].volumes[0].taken.contains("Btrfs"));
+        assert_eq!(disks[1].volumes[0].taken, Taken::Btrfs);
         assert!(disks[0].volumes[1].is_system);
     }
 

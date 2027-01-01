@@ -1,5 +1,6 @@
 //! Reports as files: Markdown, or a zip archive with that and a screenshot.
 
+use byo_kit::tr;
 use std::fs::File;
 use std::io::{self, ErrorKind, Read, Write};
 use std::path::Path;
@@ -20,11 +21,11 @@ pub const PICTURES: [&str; 5] = ["png", "jpg", "jpeg", "webp", "gif"];
 pub fn write(path: &Path, text: &str, picture: Option<&Path>) -> Result<(), String> {
     let data = match picture {
         Some(picture) => {
-            let kind = kind_of(picture).ok_or("The screenshot isn’t an image.")?;
+            let kind = kind_of(picture).ok_or(tr!("The screenshot isn’t an image."))?;
             let data = read(picture).map_err(|e| match e.kind() {
-                ErrorKind::NotFound => "The screenshot no longer exists.",
-                ErrorKind::FileTooLarge => "The screenshot is too large.",
-                _ => "The screenshot can’t be opened.",
+                ErrorKind::NotFound => tr!("The screenshot no longer exists."),
+                ErrorKind::FileTooLarge => tr!("The screenshot is too large."),
+                _ => tr!("The screenshot can’t be opened."),
             })?;
             let name = format!("Screenshot.{kind}");
             let files = [("Feedback.md", text.as_bytes()), (name.as_str(), &data[..])];
@@ -34,9 +35,11 @@ pub fn write(path: &Path, text: &str, picture: Option<&Path>) -> Result<(), Stri
     };
     let result = File::create(path).and_then(|mut file| file.write_all(&data));
     result.map_err(|e| match e.kind() {
-        ErrorKind::PermissionDenied => "You don’t have permission to save in this folder.".into(),
-        ErrorKind::StorageFull => "There isn’t enough space to save the report.".into(),
-        _ => format!("The report couldn’t be saved: {e}"),
+        ErrorKind::PermissionDenied => {
+            tr!("You don’t have permission to save in this folder.").into()
+        }
+        ErrorKind::StorageFull => tr!("There isn’t enough space to save the report.").into(),
+        _ => tr!("The report couldn’t be saved: {error}", error = e),
     })
 }
 

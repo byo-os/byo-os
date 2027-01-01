@@ -695,7 +695,12 @@ menus, buttons and sidebars, sentence case for the rest, hints only if they help
 
 ### Languages
 
-`byo-localization` translates what apps say. An app ships `.po` files (`+catalog main path=…`), makes a `t` for each text, such as `+t left message="{count} note" plural="{count} notes" arg-count=3`, and shows it with
+Our programs in Rust translate what they say with macros of the kit, such as `tr!("Delete “{name}”?", name)` and `trn!("{count} note", "{count} notes", n)`, from `assets/locale/<language>/<crate>.po`. Every text for
+people goes through one of them, and dates, numbers and money through `byo_kit::formats`. Run `cargo run -p byo-strings update` after changing texts, and translate what is new with the words of
+`assets/locale/glossary`. CI checks that nothing is missing. See [`libs/strings/STRINGS.md`](libs/strings/STRINGS.md). `byo-translations` is an app for these files, see
+[`apps/translations/TRANSLATIONS.md`](apps/translations/TRANSLATIONS.md).
+
+For other programs, `byo-localization` translates what they say. An app ships `.po` files (`+catalog main path=…`), makes a `t` for each text, such as `+t left message="{count} note" plural="{count} notes" arg-count=3`, and shows it with
 `content=$t(left)` (`Prop::refer` in Rust). If the language changes, so do all texts, without the app. Words such as “Cancel” are translated already. Never put sentences together from parts, and give what people have
 written as an argument. Arabic and Hebrew go from right to left: views with `dir-auto` are turned around, if they use `ps-4`, `me-2`, `start-0` and `border-s` instead of `pl-4` and so on. See
 [`services/localization/LOCALIZATION.md`](services/localization/LOCALIZATION.md).

@@ -5,9 +5,10 @@ use std::time::Instant;
 
 use byo_kit::find::{compare_names, simplify};
 use byo_kit::formats;
-pub use byo_kit::formats::count;
+
 /// What others wrote, without what can't be seen, or turns the text around
 pub use byo_kit::plain::marked as shown;
+use byo_kit::{tr, trc};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum State {
@@ -192,23 +193,23 @@ impl Container {
     pub fn state_label(&self) -> String {
         let health = |usual: &str| {
             if self.status.contains("(unhealthy)") {
-                "Unhealthy".to_owned()
+                tr!("Unhealthy").to_owned()
             } else if self.status.contains("(health: starting)") {
-                "Starting".to_owned()
+                trc!("state", "Starting").to_owned()
             } else {
                 usual.to_owned()
             }
         };
         match self.state {
-            State::Running => health("Running"),
-            State::Paused => "Paused".to_owned(),
-            State::Restarting => "Restarting".to_owned(),
-            State::Created => "Created".to_owned(),
-            State::Leaving => "Deleting…".to_owned(),
-            State::Dead => "Failed".to_owned(),
+            State::Running => health(tr!("Running")),
+            State::Paused => tr!("Paused").to_owned(),
+            State::Restarting => tr!("Restarting").to_owned(),
+            State::Created => trc!("state", "Created").to_owned(),
+            State::Leaving => tr!("Deleting…").to_owned(),
+            State::Dead => tr!("Failed").to_owned(),
             State::Stopped => match self.code() {
-                Some(code) if self.has_failed() => format!("Exited ({code})"),
-                _ => "Stopped".to_owned(),
+                Some(code) if self.has_failed() => tr!("Exited ({code})", code),
+                _ => tr!("Stopped").to_owned(),
             },
         }
     }
@@ -246,7 +247,7 @@ impl Image {
     pub fn name(&self) -> String {
         match self.names.first() {
             Some(name) => name.clone(),
-            None => format!("Untagged ({})", short(&self.id)),
+            None => tr!("Untagged ({id})", id = short(&self.id)),
         }
     }
 
@@ -526,7 +527,7 @@ pub fn unused(
     all.insert(Heap::Networks, networks.collect());
     let cache = (sizes.cache > 0).then(|| Unused {
         id: String::new(),
-        name: "Build cache".to_owned(),
+        name: tr!("Build cache").to_owned(),
         size: Some(sizes.cache),
     });
     all.insert(Heap::Cache, cache.into_iter().collect());
@@ -783,7 +784,6 @@ pub mod tests {
 
     #[test]
     fn words() {
-        assert_eq!(count(1, "image") + &count(0, "image"), "1 image0 images");
         assert_eq!(ago(100, 130), "Just now");
         assert_eq!(ago(100, 100 + 7200), "2 hours ago");
         assert_eq!(ago(0, 5), "");

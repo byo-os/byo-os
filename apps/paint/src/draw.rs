@@ -3,9 +3,11 @@
 use byo::Prop;
 use byo_kit::alert::Alert;
 use byo_kit::dialog::{Actions, Dialog};
+use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Sheet, flag_if};
 use byo_kit::share;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::board::Writing;
 use crate::brush::Brush;
@@ -112,7 +114,7 @@ fn inside(n: u64, page: &mut Page) {
     });
 }
 
-const SIDE: &str = "w-[88px] h-full shrink-0 flex-col items-center gap-2 py-2 border-r border-line-faint \
+const SIDE: &str = "w-[88px] h-full shrink-0 flex-col items-center gap-2 py-2 border-e border-line-faint \
                     overflow-y-scroll";
 const TOOLBOX: &str = "w-[68px] flex-row flex-wrap gap-1 shrink-0";
 const SIDE_LINE: &str = "w-[68px] h-px shrink-0 bg-line-faint";
@@ -296,10 +298,10 @@ fn menus(n: u64, window: &Window, common: &Common) -> Vec<Part> {
                             continue;
                         }
                         if *name == "recent" {
-                            recents(n, label, common.recent, page);
+                            recents(n, tr_now!(label), common.recent, page);
                             continue;
                         }
-                        let mut props = vec![val("label", *label)];
+                        let mut props = vec![val("label", tr_now!(label))];
                         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                         props.extend(standard);
                         flag_if(&mut props, "disabled", !is_possible(name));
@@ -335,7 +337,7 @@ fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
         if !recent.is_empty() {
             let line = [val("type", "separator")];
             page.put("menu-item", &format!("line{n}-recent"), &line);
-            let forget = [val("label", "Clear Menu")];
+            let forget = [val("label", tr!("Clear Menu"))];
             page.put("menu-item", &format!("do{n}-forget-m"), &forget);
         }
     });
@@ -351,20 +353,28 @@ type Tip = (&'static str, &'static str, &'static str);
 
 /// For those who want them in the toolbar
 const MORE: [Tip; 7] = [
-    ("new", "sf:doc.badge.plus fd:document-new", "New"),
-    ("open", "sf:folder fd:document-open", "Open…"),
-    ("save", "sf:square.and.arrow.down fd:document-save", "Save"),
-    ("copy", "sf:doc.on.doc fd:edit-copy", "Copy"),
-    ("paste", "sf:doc.on.clipboard fd:edit-paste", "Paste"),
+    ("new", "sf:doc.badge.plus fd:document-new", tr_later!("New")),
+    ("open", "sf:folder fd:document-open", tr_later!("Open…")),
+    (
+        "save",
+        "sf:square.and.arrow.down fd:document-save",
+        tr_later!("Save"),
+    ),
+    ("copy", "sf:doc.on.doc fd:edit-copy", tr_later!("Copy")),
+    (
+        "paste",
+        "sf:doc.on.clipboard fd:edit-paste",
+        tr_later!("Paste"),
+    ),
     (
         "turn-left",
         "sf:rotate.left fd:object-rotate-left",
-        "Rotate Left",
+        tr_later!("Rotate Left"),
     ),
     (
         "resize",
         "sf:arrow.up.left.and.arrow.down.right fd:transform-scale",
-        "Resize…",
+        tr_later!("Resize…"),
     ),
 ];
 
@@ -384,17 +394,23 @@ fn toolbar(n: u64, window: &Window) -> Vec<Part> {
     let zoom = window.lens.zoom;
     let mut parts = vec![
         Part::new("button-group", format!("past{n}"), |id, page| {
-            page.put_with("button-group", id, &group("past", "Undo"), |page| {
+            page.put_with("button-group", id, &group("past", tr!("Undo")), |page| {
                 let can_undo =
                     board.sheet.can_undo() || board.has_shape() || board.writing.is_some();
-                button(n, ("undo", UNDO, "Undo"), can_undo, &[], page);
-                button(n, ("redo", REDO, "Redo"), board.sheet.can_redo(), &[], page);
+                button(n, ("undo", UNDO, tr!("Undo")), can_undo, &[], page);
+                button(
+                    n,
+                    ("redo", REDO, tr!("Redo")),
+                    board.sheet.can_redo(),
+                    &[],
+                    page,
+                );
             });
         }),
         Part::new("toolbar-item", format!("names{n}"), |id, page| {
             let item = [
                 val("name", "title"),
-                val("label", "Title"),
+                val("label", tr!("Title")),
                 val("min-width", "100"),
                 flag("flexible"),
                 flag("always"),
@@ -412,22 +428,32 @@ fn toolbar(n: u64, window: &Window) -> Vec<Part> {
             });
         }),
         Part::new("button-group", format!("zooms{n}"), |id, page| {
-            page.put_with("button-group", id, &group("zoom", "Zoom"), |page| {
+            page.put_with("button-group", id, &group("zoom", tr!("Zoom")), |page| {
                 let can = zoom > ZOOMS[0];
-                button(n, ("zoom-out", SMALLER, "Zoom Out"), can, &[], page);
+                button(n, ("zoom-out", SMALLER, tr!("Zoom Out")), can, &[], page);
                 let can = zoom < ZOOMS[ZOOMS.len() - 1];
-                button(n, ("zoom-in", LARGER, "Zoom In"), can, &[], page);
+                button(n, ("zoom-in", LARGER, tr!("Zoom In")), can, &[], page);
             });
         }),
         Part::new("button", format!("do{n}-crop"), |_, page| {
-            let tip = ("crop", "sf:crop fd:transform-crop", "Crop to Selection");
+            let tip = (
+                "crop",
+                "sf:crop fd:transform-crop",
+                tr!("Crop to Selection"),
+            );
             let can = board.selection.is_some();
             button(n, tip, can, &[val("name", "crop")], page);
         }),
         Part::new("button", format!("do{n}-turn-right"), |_, page| {
             let icon = "sf:rotate.right fd:object-rotate-right";
             let name = [val("name", "turn-right")];
-            button(n, ("turn-right", icon, "Rotate Right"), true, &name, page);
+            button(
+                n,
+                ("turn-right", icon, tr!("Rotate Right")),
+                true,
+                &name,
+                page,
+            );
         }),
         share::button(&format!("do{n}-share"), true),
     ];
@@ -471,6 +497,7 @@ fn cell(
 
 fn toolbox(n: u64, tools: &Tools) -> Vec<Part> {
     let cells = TOOLS.iter().map(|(tool, name, icon, label)| {
+        let label = tr_now!(label);
         Part::new("view", format!("tool{n}-{name}"), |id, page| {
             let is_on = tools.tool == *tool;
             cell(id, SQUARE, label, is_on, page, |page| {
@@ -502,16 +529,16 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
         Tool::Lasso | Tool::Select => {
             parts.push(row(
                 "opaque".into(),
-                "Move everything",
+                tr!("Move everything"),
                 !tools.leaves_out,
-                &words("Opaque"),
+                &words(tr!("Opaque")),
             ));
-            let label = "Leave out Color 2";
+            let label = tr!("Leave out Color 2");
             parts.push(row(
                 "through".into(),
                 label,
                 tools.leaves_out,
-                &words("Transparent"),
+                &words(tr!("Transparent")),
             ));
         }
         Tool::Bucket => {
@@ -519,21 +546,21 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
                 let is_on = tools.tolerance == tolerance;
                 let name = format!("tolerance-{tolerance}");
                 let about = match tolerance {
-                    0 => "Fill only this color",
-                    _ => "Fill similar colors, too",
+                    0 => tr!("Fill only this color"),
+                    _ => tr!("Fill similar colors, too"),
                 };
-                parts.push(row(name, about, is_on, &words(label)));
+                parts.push(row(name, about, is_on, &words(tr_now!(label))));
             }
         }
         Tool::Magnifier => {
             for zoom in [1, 2, 4, 8, 20] {
                 let is_on = window.lens.zoom == f64::from(zoom);
-                let label = format!("{zoom}00%");
+                let label = formats::percent(f64::from(zoom));
                 parts.push(row(format!("zoom-{zoom}"), &label, is_on, &words(&label)));
             }
         }
         Tool::Text => parts.push(Part::new("button", format!("opt{n}-font"), |id, page| {
-            let props = [val("label", "Font…"), val("size", "sm")];
+            let props = [val("label", tr!("Font…")), val("size", "sm")];
             page.put("button", id, &props);
         })),
         _ => {}
@@ -543,6 +570,7 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
         parts.push(Part::new("view", format!("brushes{n}"), |id, page| {
             page.view(id, several, |page| {
                 for (brush, name, label) in Brush::ALL {
+                    let label = tr_now!(label);
                     let icon = match brush {
                         Brush::Round => "sf:paintbrush fd:draw-brush",
                         Brush::Pen => "sf:pencil.tip fd:draw-calligraphic",
@@ -561,6 +589,7 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
     let is_open = matches!(tools.tool, Tool::Line | Tool::Curve);
     if tools.tool.shape().is_some() && !is_open {
         for (fill, name, label) in Fill::ALL {
+            let label = tr_now!(label);
             let look = match fill {
                 Fill::Outline => "border-2 border-fg",
                 Fill::Both => "border-2 border-fg bg-fg-muted",
@@ -604,7 +633,7 @@ fn sizes(n: u64, several: &'static str, tools: &Tools) -> Option<Part> {
         page.view(id, several, |page| {
             for size in sizes {
                 let id = format!("opt{n}-size-{size}");
-                let label = format!("{size} px");
+                let label = tr!("{size, number} px", size);
                 // Large ones are only a bit larger here.
                 let side = match size {
                     ..=12 => *size,
@@ -627,7 +656,7 @@ fn sizes(n: u64, several: &'static str, tools: &Tools) -> Option<Part> {
 fn colors(n: u64, is_narrow: bool, tools: &Tools) -> Vec<Part> {
     let well = |which: usize| {
         Part::new("color-well", format!("ink{n}-{which}"), move |id, page| {
-            let label = format!("Color {}", which + 1);
+            let label = tr!("Color {number}", number = which + 1);
             let props = [
                 val("value", hex(tools.colors[which])),
                 val("label", &*label),
@@ -642,7 +671,7 @@ fn colors(n: u64, is_narrow: bool, tools: &Tools) -> Vec<Part> {
                 "icon",
                 "sf:arrow.left.arrow.right fd:object-flip-horizontal",
             ),
-            val("label", "Swap Colors"),
+            val("label", tr!("Swap Colors")),
             val("variant", "bubble"),
             val("size", "sm"),
         ];
@@ -703,7 +732,10 @@ fn foot(n: u64, window: &Window) -> Vec<Part> {
                 .measure()
                 .map_or(String::new(), |(w, h)| format!("{w} × {h}")),
         ),
-        ("size", format!("{} × {} pixels", size.0, size.1)),
+        (
+            "size",
+            tr!("{width} × {height} pixels", width = size.0, height = size.1),
+        ),
         ("zoom", percent(window.lens.zoom)),
     ];
     // There is only space for two, and fingers aren't over anything.
@@ -872,7 +904,7 @@ fn field(n: u64, round: u64, writing: &Writing, lens: &Lens, tools: &Tools) -> P
 pub fn fonts(n: u64, tools: &Tools, page: &mut Page) {
     let font = &tools.font;
     let mut props = vec![
-        val("title", "Font"),
+        val("title", tr!("Font")),
         val("parent", format!("w{n}")),
         val("family", &*font.family),
         val("size", font.size.to_string()),
@@ -893,28 +925,28 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
     let name = &window.name;
     let (title, note) = match ask {
         Ask::Unsaved => (
-            format!("Save changes to “{name}”?"),
-            "Your changes will be lost if you don’t save them.".to_owned(),
+            tr!("Save changes to “{name}”?", name),
+            tr!("Your changes will be lost if you don’t save them.").to_owned(),
         ),
         Ask::Changed(_) => (
-            format!("“{name}” was changed by another app"),
+            tr!("“{name}” was changed by another app", name),
             match window.is_changed() {
-                true => "If you load the new version, your changes will be lost.",
-                false => "You can load the new version or keep yours.",
+                true => tr!("If you load the new version, your changes will be lost."),
+                false => tr!("You can load the new version or keep yours."),
             }
             .to_owned(),
         ),
         Ask::Conflict => (
-            format!("“{name}” was changed by another app"),
-            "Do you want to replace the file with your version?".to_owned(),
+            tr!("“{name}” was changed by another app", name),
+            tr!("Do you want to replace the file with your version?").to_owned(),
         ),
         Ask::Exists => (
             format!("“{}” already exists", target_name(window)),
-            "Do you want to replace it?".to_owned(),
+            tr!("Do you want to replace it?").to_owned(),
         ),
         Ask::Revert => (
-            format!("Revert “{name}” to the saved version?"),
-            "Changes you made since you last saved will be lost.".to_owned(),
+            tr!("Revert “{name}” to the saved version?", name),
+            tr!("Changes you made since you last saved will be lost.").to_owned(),
         ),
         Ask::Error(title, why) => (title.clone(), why.clone()),
     };
@@ -924,20 +956,20 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
         .parent(&format!("w{n}"));
     let alert = match ask {
         Ask::Unsaved => alert
-            .danger("discard", "Don’t Save")
-            .button("save", "Save")
+            .danger("discard", tr!("Don’t Save"))
+            .button("save", tr!("Save"))
             .cancel(),
         Ask::Changed(_) => alert
-            .button("keep", "Keep My Version")
-            .button("load", "Load New Version"),
+            .button("keep", tr!("Keep My Version"))
+            .button("load", tr!("Load New Version")),
         Ask::Conflict => alert
-            .danger("yes", "Replace")
-            .button("load", "Load New Version")
+            .danger("yes", tr!("Replace"))
+            .button("load", tr!("Load New Version"))
             .cancel()
             // Both of the others lose something.
             .with("default", "cancel"),
-        Ask::Exists => alert.danger("yes", "Replace").cancel(),
-        Ask::Revert => alert.danger("load", "Revert").cancel(),
+        Ask::Exists => alert.danger("yes", tr!("Replace")).cancel(),
+        Ask::Revert => alert.danger("load", tr!("Revert")).cancel(),
         Ask::Error(..) => alert,
     };
     alert.put(&format!("ask{n}-{}", window.asked), page);
@@ -958,8 +990,8 @@ pub fn sheet(n: u64, sizing: &Sizing, page: &mut Page) {
 
 fn sheet_title(sizing: &Sizing) -> &'static str {
     match sizing.is_canvas {
-        true => "Canvas Size",
-        false => "Resize Image",
+        true => tr!("Canvas Size"),
+        false => tr!("Resize Image"),
     }
 }
 
@@ -969,11 +1001,11 @@ fn sheet_parts(window: &Window) -> Vec<Part> {
     };
     let n = window.number;
     let action = match sizing.is_canvas {
-        true => "Change",
-        false => "Resize",
+        true => tr!("Change"),
+        false => tr!("Resize"),
     };
     let actions = Actions::new()
-        .cancel(&format!("size{n}-no"), "Cancel")
+        .cancel(&format!("size{n}-no"), tr!("Cancel"))
         .confirm(&format!("size{n}-yes"), action);
     let id = format!("size{n}-dialog");
     vec![Dialog::new(&id, sheet_title(sizing), actions).part(sheet_rows(n, sizing))]
@@ -984,8 +1016,8 @@ fn sheet_rows(n: u64, sizing: &Sizing) -> Vec<Part> {
     let unit = if sizing.is_percent { "%" } else { "px" };
     let mut parts = Vec::new();
     let sides = [
-        ("width", "Width", &sizing.told.0),
-        ("height", "Height", &sizing.told.1),
+        ("width", tr!("Width"), &sizing.told.0),
+        ("height", tr!("Height"), &sizing.told.1),
     ];
     for (name, label, value) in sides {
         parts.push(Part::new(
@@ -1016,7 +1048,10 @@ fn sheet_rows(n: u64, sizing: &Sizing) -> Vec<Part> {
             format!("size{n}-unit"),
             |id, page| {
                 let props = [
-                    val("options", "pixels=Pixels\npercent=Percent"),
+                    val(
+                        "options",
+                        format!("pixels={}\npercent={}", tr!("Pixels"), tr!("Percent")),
+                    ),
                     val(
                         "value",
                         if sizing.is_percent {
@@ -1035,7 +1070,7 @@ fn sheet_rows(n: u64, sizing: &Sizing) -> Vec<Part> {
             format!("size{n}-keeps"),
             |id, page| {
                 let props = [
-                    val("label", "Keep proportions"),
+                    val("label", tr!("Keep proportions")),
                     val("checked", sizing.keeps_shape.to_string()),
                 ];
                 page.put("checkbox", id, &props);
