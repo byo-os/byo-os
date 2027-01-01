@@ -54,7 +54,13 @@ jobs:
           if-no-files-found: error
 
   macos:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The first one is from before there was glass, and the second one has it.
+        system: [macos-15, macos-26]
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
     steps:
       - uses: actions/checkout@v4
       # Icons and symbols. Without them, there would be simpler ones.
@@ -68,23 +74,26 @@ jobs:
           for name in $APPS; do
             app=$(find target/native/macos/$name -name '*.app' -maxdepth 1 | head -1)
             program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
-            BYO_HOST_SHOT=$PWD/shots/$name.png "$program" & pid=$!
+            RUST_LOG=info,byo_messages=trace BYO_HOST_SHOT=$PWD/shots/$name.png "$program" 2> shots/$name.log & pid=$!
             for i in $(seq 60); do [ -s shots/$name.png ] && break; kill -0 $pid || break; sleep 1; done
             # If there is none, what it does instead says why.
             [ -s shots/$name.png ] || sample $pid 2 -file shots/$name.txt || true
             # The whole screen also has the menu bar.
             sleep 2; screencapture -x shots/$name-screen.png || true
             kill $pid || true; wait $pid || true
-            [ -s shots/$name.png ]
+            # It can be very long, and what it says at the end is what it never stops with.
+            tail -c 2000000 shots/$name.log > shots/log && mv shots/log shots/$name.log
+            [ -s shots/$name.png ] || { tail -n 40 shots/$name.log | cut -c1-1500; is_bad=1; }
           done
+          [ -z "${is_bad:-}" ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: macos
+          name: ${{ matrix.system }}
           path: shots
 
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       # Icons and symbols. Without them, there would be simpler ones.
