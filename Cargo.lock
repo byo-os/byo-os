@@ -3391,6 +3391,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-localization"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-lock"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,118 @@
+# Words that are the same in all programs. See LOCALIZATION.md.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "OK"
+msgstr "موافق"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Save As…"
+msgstr "حفظ باسم…"
+
+msgid "Don't Save"
+msgstr "عدم الحفظ"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "Try Again"
+msgstr "إعادة المحاولة"
+
+msgid "Allow"
+msgstr "السماح"
+
+msgid "Don't Allow"
+msgstr "عدم السماح"
+
+msgid "More Info"
+msgstr "مزيد من المعلومات"
+
+msgid "Restore Defaults"
+msgstr "استعادة الإعدادات الافتراضية"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Print…"
+msgstr "طباعة…"
+
+msgid "Share…"
+msgstr "مشاركة…"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Quit"
+msgstr "إنهاء"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgctxt "menu"
+msgid "File"
+msgstr "ملف"
+
+msgctxt "menu"
+msgid "Edit"
+msgstr "تحرير"
+
+msgctxt "menu"
+msgid "View"
+msgstr "عرض"
+
+msgctxt "menu"
+msgid "Window"
+msgstr "نافذة"
+
+msgctxt "button"
+msgid "Close"
+msgstr "إغلاق"
+
+msgctxt "button"
+msgid "Open"
+msgstr "فتح"
+
+msgctxt "button"
+msgid "Back"
+msgstr "رجوع"

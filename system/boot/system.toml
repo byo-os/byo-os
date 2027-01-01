@@ -188,6 +188,12 @@ name = "capture"
 command = "byo-capture"
 profile = "screen"
 
+# Translates what apps say
+[[process]]
+name = "localization"
+command = "byo-localization"
+rules = ["allow claim t,catalog", "allow handle t?text"]
+
 # Emoji, symbols and all other characters, also where someone types
 [[process]]
 name = "characters"

@@ -1,0 +1,184 @@
+# Apps in several languages
+
+`byo-localization` translates what apps say, so that they don't have to do it themselves. An app ships `.po` files, makes a `t` for each text, and
+shows that or refers to it. The daemon finds the translation, puts in numbers and names, and takes care of plurals. If someone chooses another
+language, everything changes while apps run, and they don't even hear of it.
+
+```
++catalog main path=/usr/share/locale/org.byo.Notes source=en
++t left message="{count} note" plural="{count} notes" arg-count=3
++t ask message="Delete “{name}”?" arg-name="Plan"
+
++view footer { +text status content=$t(left) class="text-sm" }
++button ok label=$t(ask)
+```
+
+`@t left arg-count=4` changes it wherever it is shown.
+
+This is a plan, of which a part is there. [What is there](#what-is-there) says which.
+
+## Texts
+
+| Prop of a `t` | |
+|---|---|
+| `message` | The text in the language of the source, which is also what it is looked up by. Without a translation, it is shown |
+| `plural` | The same for other numbers than 1, as in gettext. `arg-count` decides |
+| `context` | Tells texts apart that are the same in the source: “Open” as a verb, or what a door is. It is `msgctxt` |
+| `comment` | For translators. It is never shown |
+| `arg-<name>` | What is put in for `{<name>}` |
+
+A `t` in a `view` is drawn there, as a `text` with its `class`. At the top level, it is only there to be referred to, and nothing is drawn. A `t` must
+not be used for what people have written: that isn't in any catalog, and `{` has a meaning in it. Give it as an argument.
+
+### References
+
+`label=$t(left)` is a reference. It has to be written **without quotes**: `label="$t(left)"` is the text `$t(left)`, which someone may have typed.
+Programs that write a value have to quote it if it starts with `$t(`. The emitter of `byo` does that by itself, and `Prop::refer` makes references.
+
+The orchestrator puts the text in its place, in what observers get, and in what daemons get with `?expand`. So nobody else has to know about `t`, not
+even the controls daemon. If a text changes, those that show it are told, or asked to draw again. For one batch that has both a `t` and a button with it,
+nobody sees anything before both are done.
+
+- They only count in props for text, whose name is or ends in `body`, `caption`, `content`, `description`, `detail`, `hint`, `label`, `message`, `note`,
+  `placeholder`, `subtitle`, `summary`, `text`, `title` or `tooltip` (`byo::vars::may_be_text`). Otherwise `class=$t(x)` or `background-image=$t(x)` could get
+  around what the orchestrator doesn't allow in these, and `path=$t(x)` around what `byo-remote-run` takes out.
+- A program can only refer to its own texts. Others are empty.
+- Without the daemon, or as long as it hasn't answered, it is `message` with the arguments put in.
+
+### What can be in a message
+
+| | |
+|---|---|
+| `{name}` | The argument as it is. A number gets the separators of the language: `1.234,5` |
+| `{size, bytes}` | “1.5 MB” |
+| `{share, percent}` | “50%”, from 0.5 |
+| `{count, plural, =0 {nothing} one {# item} other {# items}}` | By the number, with the forms of the language |
+| `{who, select, female {…} male {…} other {…}}` | By a word |
+
+That is a part of ICU MessageFormat, so editors for translations know it (the flag is `icu-message-format`). Most messages only need `{name}`, and plurals are easier with
+`plural` and `msgstr[0]`. The rest is for what gettext can't do: two numbers in a sentence, or the gender of a person. A translation may use it even if the source doesn't:
+
+```po
+msgid "{name} shared {count} photo"
+msgid_plural "{name} shared {count} photos"
+msgstr[0] "{gender, select, female {{name} compartilhou} other {{name} compartilhou}} {count} foto"
+```
+
+A single `'` is an apostrophe, except before `{` and `}`, where it makes that an ordinary character: `'{'`.
+
+**Agreement with a word** that is put in, such as “a new *photo*” or “ein neues *Foto*”, isn't there yet. An argument can be another text, `arg-what=$t(photo)`, and
+translators give that attributes, such as its gender, which `select` can ask for. Fluent does this with terms.
+
+### Parts in other styles
+
+`spans` of a `text` are numbers of characters, which are others in each language. So a message will have tags, `Read the <b>license</b>`, and the `t` says what they
+look like, with `style-b="font-bold"`. The daemon makes `spans` of them. In references, they are left out.
+
+### Lists
+
+`buttons="delete=Delete\ncancel=Cancel"` of an `alert` and `options` of a `select` have several texts in one prop. For these, a `t` can be made of others:
+`+t both list="delete=remove\ncancel=no"` with the IDs of two others, and `buttons=$t(both)`. (Not there yet.)
+
+## Catalogs
+
+A `catalog` says where the translations of a program are. It counts for all `t` of that program, and there can be several.
+
+| Prop | |
+|---|---|
+| `path` | A folder with a file for each language: `pt-BR.po`, `pt_BR.po` or `pt.po` |
+| `source` | The language that messages are written in, `en` without it |
+| `language`, `text` | Instead of `path`: the content of one `.po` file, for programs that are one file, or on another computer |
+
+Put it before the `t` objects in the first batch.
+
+**Common words.** Nobody has to translate “Cancel” again. We have words that are the same in all programs in [`common`](common), such as OK, Cancel, Save and Delete, and with a `context` `File`, `Edit`, `View` and `Window`
+(`menu`), and `Close`, `Open` and `Back` (`button`). A program just has a `t` of its own with that message, `+t no message=Cancel`. It can't refer to texts of ours, and doesn't have to know which words we have: what
+it has in its own catalog comes first. They only count in a language that the program is translated to as well, or if it has no `catalog`. Otherwise, there would be one Japanese button in an English window. The words are those
+that people know from their system, so look there before changing one.
+
+ Of `.po` files, `Plural-Forms`, `msgctxt` and plurals count, and entries that are `fuzzy` are left out. We don't read `.mo`, so nothing has
+to be built. Files of more than 8 MB aren't read. What is in them comes from others, so reading it must never end the daemon, nor take long: expressions for plurals are
+limited in size and depth.
+
+**Which language.** `region` of `settings` has `language`, a list such as `pt-BR en`. It comes from the key `language` in the domain `region`, or else from the
+system. For each text, the first of them counts that has it, where `pt-BR` also means `pt`, and the other way around if there is nothing closer. If the language of the source comes first, the search ends there.
+
+`appearance` has `direction=rtl` if the first one is written from right to left.
+
+## Text from right to left
+
+Arabic and Hebrew go from right to left, with numbers and Latin names in them from left to right.
+
+- **In a line**, the compositor does that, with the algorithm of Unicode. What it can't know is what belongs together. So arguments are put between the invisible characters U+2068 and
+  U+2069 if their direction could be another one: “Ana (2)” stays in one piece in a Hebrew sentence. Apps don't have to do anything.
+- **Paragraphs** begin at the side that their first letter belongs to. That is so without a class for where text is.
+- **The layout** has to be mirrored as well: the sidebar at the right, the arrow for “back” to the right, sliders filling from the right. That is
+  [a part of its own](#layout-from-right-to-left).
+
+### Layout from right to left
+
+Views with the class `dir-auto`, and all that is inside, go in the direction of the language. It is a class, and not for everyone at once, as what isn't ready for it would look broken.
+
+| Class | |
+|---|---|
+| `dir-auto` | From right to left if `appearance` says `direction=rtl` |
+| `dir-rtl`, `dir-ltr` | Always so. The latter is for what must not be turned around inside of something else: players, maps, code, a calculator |
+| `ps-4`, `pe-4`, `ms-4`, `me-4` | Padding and margins at the start and the end |
+| `start-0`, `end-0` | Places |
+| `border-s`, `border-e`, `rounded-s`, `rounded-ss` and so on | Borders and corners |
+| `text-start`, `text-end` | Text |
+| `rtl:` and `ltr:` | Only in this direction, such as `rtl:hidden` |
+
+`flex-row` begins at the right there, `items-start` in a `flex-col` is at the right, and text is at the right unless it says something else, also if it is a time or an untranslated word. `pl-4`,
+`left-0` and `text-left` stay as they are, as these are often about places that someone has computed. That is what CSS does, too.
+
+What is missing:
+
+1. Our controls, windows and apps have to move from `pl-4` to `ps-4` and so on, and get `dir-auto` after that. That is the larger part of the work, and can be done one by one.
+2. `byo-icons` should mirror symbols that mean a direction, such as `sf:chevron.left`, but not a clock or a logo.
+3. What daemons compute themselves: where menus open, which side swipes go back from, `list-view`, `slider`, `split`, views that scroll sideways, and arrows on the keyboard.
+
+Try it with Hebrew first: the script is simple, so only the direction can be wrong. Arabic also needs its letters joined, and lines that are higher.
+
+## Apps on other computers
+
+With [Remote Apps](../remote/REMOTE.md), all daemons are here and only the app is there. So a `t` is translated here, into the language of whoever sees it. Only the catalog is there. `byo-remote-run` must not
+pass on its `path`, as that would be a file of this computer. Instead, the helper reads the file for the language that `region` here says, and sends it as `text`, in parts if it has to, and only once for each version.
+Until then, the source is shown. What comes that way is as untrusted as the rest: a catalog is only text, and can't name files or objects.
+
+A session of its own in [Remote Desktop](../../apps/remote-desktop/REMOTE-DESKTOP.md) has its own daemons, and its own language. As the orchestrator there puts texts in their place before its compositor gets them, nothing has to change, and
+viewers don't have to know about `t` (`VERSION` of `byo-remote-objects` stays).
+
+Apps that run [on their own](../../platforms/PLATFORMS.md) have this daemon with them, with the language of the platform.
+
+## What apps can't do with objects
+
+- Names of files, text that is copied, and so on: `?text 0 left` gives the text. `.text 0 text="3 notas"`. It is true for the moment when it was asked.
+- `name`, `comment` and actions in `app.toml` need translations of their own, which `byo-native entries` writes into `.desktop` files as `Name[pt_BR]`.
+- Times and dates: `byo_kit::formats` has English names of months, and `count`, `ago`, `names` and `left` make English sentences. These need messages, which the kit brings along in a catalog.
+
+## Order of the work
+
+1. ✓ `language` and `direction` in `region`. The daemon, with `.po` files, plurals, arguments, and `t` in views
+2. ✓ References in the orchestrator, and `?text`
+3. ✓ An example in Brazilian Portuguese, Japanese, Arabic and Hebrew ([`example`](example/example.sh), in 50 lines of bash)
+4. Lists and styles. `byo_kit::t`, and a program that finds messages in source code and writes a `.pot`
+5. Notes, as the first app with all of it, and the texts of the controls, text and popups daemons
+6. Catalogs of remote apps
+7. Layout from right to left. ✓ The classes for it. Then controls, symbols and apps
+8. Agreement with words
+
+## What is there
+
+Steps 1 to 3, and the classes of step 7. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
+
+[The example](example/example.sh) was tried in all of these languages, which were changed while it ran. What that has shown:
+
+- Plurals, gender, numbers, and Latin names in Arabic and Hebrew sentences are right, and so is the layout with `dir-auto`, also of our buttons. Nothing of an older language stays.
+- The title bar isn't turned around, as `byo-windows` draws it. On a Mac, the buttons of windows are at the right in Hebrew.
+- Chinese characters look different in Japanese. Labels with only such characters, such as 削除, don't say which they are, so `appearance` has the `language`, too.
+- Bold Japanese needs the fonts of `assets/fonts/fetch.sh`. Those that Linux distributions have are called something else, and then only the ordinary weight is found.
+- The text engine has no dictionary for where Japanese and Chinese words end (it says “No segmentation model” in the log), so lines break between any two characters. That is how it is mostly done in Japanese, but ⌥→ in a text field
+  doesn't stop at words.
+- If the daemon ends, texts are in the language of the source until it is there again.
+- The translations in `common` and of the example should be looked at by people who speak these languages.

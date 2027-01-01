@@ -129,6 +129,7 @@ members = [
     "services/hardware",
     "services/search",
     "services/icons",
+    "services/localization",
     "services/menus",
     "services/popups",
     "services/settings",

@@ -1,0 +1,118 @@
+# Words that are the same in all programs. See LOCALIZATION.md.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save As…"
+msgstr "別名で保存…"
+
+msgid "Don't Save"
+msgstr "保存しない"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Remove"
+msgstr "取り除く"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "Try Again"
+msgstr "再試行"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Don't Allow"
+msgstr "許可しない"
+
+msgid "More Info"
+msgstr "詳しい情報"
+
+msgid "Restore Defaults"
+msgstr "デフォルトに戻す"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Print…"
+msgstr "プリント…"
+
+msgid "Share…"
+msgstr "共有…"
+
+msgid "Undo"
+msgstr "取り消す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Cut"
+msgstr "カット"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Paste"
+msgstr "ペースト"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgctxt "menu"
+msgid "File"
+msgstr "ファイル"
+
+msgctxt "menu"
+msgid "Edit"
+msgstr "編集"
+
+msgctxt "menu"
+msgid "View"
+msgstr "表示"
+
+msgctxt "menu"
+msgid "Window"
+msgstr "ウインドウ"
+
+msgctxt "button"
+msgid "Close"
+msgstr "閉じる"
+
+msgctxt "button"
+msgid "Open"
+msgstr "開く"
+
+msgctxt "button"
+msgid "Back"
+msgstr "戻る"

@@ -117,6 +117,9 @@ Daemon-owned types like controls use semantic props (e.g. `label`,
 References such as `$img(1)`, `$buf(id)`, `$view(id)` and `$font(id)` only count in `font-family`, and in props whose name is or ends in `cursor`, `icon`,
 `icons` or `image` (`byo::vars::may_refer`). Everywhere else they are text, which the orchestrator never changes.
 
+`label=$t(save)` **without quotes** is the text of a `t` object of the same client, in props for text (`byo::vars::may_be_text`). The orchestrator puts that in its place, so nobody else ever sees
+one. In quotes, it is only text. See [`LOCALIZATION.md`](services/localization/LOCALIZATION.md).
+
 #### Slot blocks (content projection)
 
 Slot blocks use CSS pseudo-element syntax (`::name { ... }`) to
@@ -689,6 +692,13 @@ computer, and in a bar at the top on a phone, so never draw that row yourself. I
 
 All text for people follows [`services/WORDING.md`](services/WORDING.md): standard terms as on macOS (“Restore Defaults”, not “As usual”), Title Case for
 menus, buttons and sidebars, sentence case for the rest, hints only if they help, errors that say what failed and why.
+
+### Languages
+
+`byo-localization` translates what apps say. An app ships `.po` files (`+catalog main path=…`), makes a `t` for each text, such as `+t left message="{count} note" plural="{count} notes" arg-count=3`, and shows it with
+`content=$t(left)` (`Prop::refer` in Rust). If the language changes, so do all texts, without the app. Words such as “Cancel” are translated already. Never put sentences together from parts, and give what people have
+written as an argument. Arabic and Hebrew go from right to left: views with `dir-auto` are turned around, if they use `ps-4`, `me-2`, `start-0` and `border-s` instead of `pl-4` and so on. See
+[`services/localization/LOCALIZATION.md`](services/localization/LOCALIZATION.md).
 
 ### Lists
 
