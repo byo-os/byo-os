@@ -439,6 +439,7 @@ fn corners_that_are_cut_off_show_what_is_behind() {
             max: size / 2.0,
             corners: Corners::all(10.0),
         },
+        cross: 0.0,
         opacity: 1.0,
         clips_corners,
         emerge: 1.0,
