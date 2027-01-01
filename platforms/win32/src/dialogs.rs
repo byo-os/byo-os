@@ -1,4 +1,4 @@
-//! Questions and dialogs for files, which are those of Windows.
+//! Questions and dialogs for files, colors and fonts, which are those of Windows.
 //!
 //! Its functions for them only come back with an answer. So each dialog has a thread of its own, and the loop of the host goes
 //! on as always. Windows itself keeps the owner from being used, and lets go of it right before the dialog closes, so that it
@@ -7,6 +7,7 @@
 mod alert;
 mod field;
 mod files;
+mod pickers;
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -32,7 +33,7 @@ pub fn types() -> Vec<String> {
     let alert = alert::is_there().then_some("alert");
     alert
         .into_iter()
-        .chain(["file-dialog"])
+        .chain(["file-dialog", "color-dialog", "no-alpha", "font-dialog"])
         .map(str::to_owned)
         .collect()
 }
@@ -42,6 +43,8 @@ pub fn types() -> Vec<String> {
 enum Asked {
     Alert(Alert),
     Files(Files),
+    Color(pickers::Color),
+    Font(pickers::Font),
 }
 
 impl Asked {
@@ -49,6 +52,8 @@ impl Asked {
         let props = Props(&dialog.props);
         match dialog.kind.as_str() {
             "files" => Self::Files(Files::of(props)),
+            "color" => Self::Color(pickers::Color::of(props)),
+            "font" => Self::Font(pickers::Font::of(props)),
             _ => Self::Alert(Alert::of(props, &dialog.items)),
         }
     }
@@ -78,6 +83,8 @@ enum Answer {
         paths: Vec<String>,
         filter: Option<String>,
     },
+    /// A color or a font, as props
+    Picked(Vec<(&'static str, String)>),
     #[default]
     Close,
 }
@@ -106,6 +113,10 @@ impl Answer {
                 if let Some(filter) = filter {
                     put("filter", filter);
                 }
+                (dialog, "select")
+            }
+            Self::Picked(all) => {
+                all.into_iter().for_each(|(name, value)| put(name, value));
                 (dialog, "select")
             }
             Self::Close => (dialog, "close"),
@@ -281,6 +292,8 @@ fn show(asked: &Asked, owner: Option<HWND>, name: &str, link: &Arc<Link>) -> Ans
             Asked::Alert(alert) if alert.field.is_some() => field::show(alert, owner, name, link),
             Asked::Alert(alert) => alert::show(alert, owner, name, link),
             Asked::Files(files) => files::show(files, owner, link),
+            Asked::Color(color) => pickers::show_color(color, owner, link),
+            Asked::Font(font) => pickers::show_font(font, owner, link),
         };
         drop(EAR.take());
         if is_ready {
