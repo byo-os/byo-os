@@ -1028,6 +1028,36 @@ fn what_an_app_offers() {
 }
 
 #[test]
+fn a_trackpad_with_a_pointer_of_its_own() {
+    let mut t = start();
+    t.set("trackpad", "true");
+    t.focus("");
+    let out = t.tap("track");
+    has(&out, "+pointer track-pointer seat=compositor:seat");
+    has(&out, ".point track-pointer x=195 ");
+    // The mouse is a finger in a window with a phone.
+    let at = |kind: &str, x: f64, more: &str| {
+        format!("!{kind} 0 track x={x} y=50 pointer-type=mouse pointer-id=1 {more}")
+    };
+    has(&t.send(&at("pointerdown", 50.0, "")), "capture");
+    let out = t.send(&at("pointermove", 80.0, ""));
+    has(&out, ".point track-pointer dx=");
+    lacks(&out, "compositor:pointer");
+    t.send(&at("pointerup", 80.0, ""));
+    t.send(&at("pointerdown", 50.0, ""));
+    has(
+        &t.send(&at("pointerup", 50.0, "")),
+        ".press track-pointer button=left",
+    );
+    // It can't move itself.
+    let own = "x=50 y=50 pointer-type=mouse pointer-id=7";
+    t.send(&format!("!pointerdown 0 track {own}"));
+    let own = "x=90 y=50 pointer-type=mouse pointer-id=7";
+    lacks(&t.send(&format!("!pointermove 0 track {own}")), ".point");
+    has(&t.tap("letters"), "-pointer track-pointer");
+}
+
+#[test]
 fn pulling_it_down() {
     let mut t = start();
     t.focus("");

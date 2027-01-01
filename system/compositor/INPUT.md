@@ -551,7 +551,7 @@ Remote desktops and so on can use the pointer that people have at the computer. 
 is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
 also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
 
-With the flag `shown`, `.point` has the compositor draw a pointer there until a mouse moves it again, as that of the system stays where it is. The trackpad of the
+With the flag `shown`, `.point` has the compositor draw a pointer there until a mouse moves it again, as that of the system stays where it is. The trackpad in the panel of the
 [keyboard on the screen](../../services/keyboard/KEYBOARD.md) uses that. Those who show this screen elsewhere draw one themselves.
 
 With the flag `remote`, in these messages or on a `keyboard`, it is a hand at another device, which people here haven't let in completely, such as a
@@ -575,7 +575,9 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 `.point`. It is over something, presses, clicks, captures and drags by itself, and what it presses gets the focus of its seat. Its events have that `seat`, and always a
 `pointer-id`, which is from 2 to 99.
 
-- `seat` has to be one of the same client. Without one, there is no pointer.
+- `seat` has to be one of the same client, or `compositor:seat`. Without one, there is no pointer.
+- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. A trackpad on the screen of a phone has one,
+  so that it can be moved with a mouse, too, if that is the finger.
 - Shift, Ctrl, Alt and Meta are those that are held on the keyboards of that seat, not on the one here. Escape there cancels what it drags.
 - It is gone with its object, its seat or its client, and with `disabled`. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
 - While the screen is locked, there are none.

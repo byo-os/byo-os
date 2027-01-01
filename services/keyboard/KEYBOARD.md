@@ -147,7 +147,7 @@ What the keys are depends on the `input-purpose` of the field, or `inputmode` of
 | `modifiers` | Ctrl, Alt and so on above the letters: `auto` (for `terminal` and `code`), `always` or `never`. They stay for the next key, which then does what it does with a real keyboard, as a shortcut, too |
 | `arrows` | Arrows between the space bar and the return key, with up and down sharing a key as on a Mac |
 | `writing-tools` | A key for the [writing tools](../assistant/ASSISTANT.md#writing-tools), if a provider was chosen |
-| `trackpad` | A page that moves a pointer on this device. Two fingers scroll |
+| `trackpad` | A page that moves a pointer on this device, which is there as long as the page. Two fingers scroll |
 | `stickers` | A page with the pictures in `~/.local/share/byo-os/stickers`. They are pasted, and say with `sticker` in the `clipboard` that they are some |
 
 ## Languages

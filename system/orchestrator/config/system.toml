@@ -219,9 +219,9 @@ profile = "input"
 name = "keyboard"
 command = "cargo run -p byo-keyboard"
 rules = [
-  "allow make   ime,keyboard",
+  "allow make   ime,keyboard,pointer",
   "allow ask    view,text,layer,tty?text,compose,focus,text-context,move,select,reveal,paste",
-  # Its trackpad is the mouse of this computer.
+  # Its trackpad is the mouse of this computer, or has a pointer of its own.
   "allow ask    pointer?point,press,release,scroll to compositor",
   "allow ask    writing-tools?write",
   "allow ask    dictation?start,stop",

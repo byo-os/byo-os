@@ -17,6 +17,8 @@ pub struct Track {
     start: Instant,
     /// The compositor draws a pointer, as that of the system stays where it is.
     is_drawn: bool,
+    /// It has a pointer of its own, which is there as long as the trackpad. So the mouse can be a finger on it.
+    has_own: bool,
 }
 
 impl Default for Track {
@@ -25,9 +27,15 @@ impl Default for Track {
             gestures: Gestures::default(),
             start: Instant::now(),
             is_drawn: false,
+            has_own: false,
         }
     }
 }
+
+/// The pointer that one on a phone has
+const OWN: &str = "track-pointer";
+/// The IDs of pointers that programs have made, such as that
+const OTHERS: std::ops::RangeInclusive<i64> = 2..=99;
 
 /// What a view needs to be one
 pub fn props(class: String) -> [Prop; 3] {
@@ -43,6 +51,34 @@ pub fn props(class: String) -> [Prop; 3] {
 }
 
 impl Track {
+    /// Have a pointer of its own, which begins at `at` of a screen, or have none any more.
+    pub fn show(&mut self, at: Option<Point>, screen: Option<&str>, out: &SharedOut) {
+        if at.is_some() == self.has_own {
+            return;
+        }
+        if at.is_none() {
+            self.stop(out);
+        }
+        self.has_own = at.is_some();
+        out.batch(|em| {
+            let Some(at) = at else {
+                return em.destroy("pointer", OWN);
+            };
+            let props = [val("seat", "compositor:seat"), val("color", "#17171c")];
+            em.upsert("pointer", OWN, &props)?;
+            let mut to = vec![
+                val("x", format!("{:.0}", at.x)),
+                val("y", format!("{:.0}", at.y)),
+            ];
+            to.extend(screen.map(|id| val("screen", id)));
+            em.message("point", OWN, &to)
+        });
+    }
+
+    fn send(&self, acts: &[Do], out: &SharedOut) {
+        send(acts, if self.has_own { OWN } else { POINTER }, out);
+    }
+
     fn millis(&self, now: Instant) -> u64 {
         now.saturating_duration_since(self.start).as_millis() as u64
     }
@@ -55,8 +91,10 @@ impl Track {
             x: number(props, "x").unwrap_or(0.0),
             y: number(props, "y").unwrap_or(0.0),
         };
-        // A mouse is what it would move.
-        let is_finger = matches!(get(props, "pointer-type"), Some("touch" | "pen"));
+        // A mouse is what it would move, unless it moves its own. That one can't move itself.
+        let is_other = || !OTHERS.contains(&id.parse().unwrap_or(1));
+        let is_finger = matches!(get(props, "pointer-type"), Some("touch" | "pen"))
+            || self.has_own && is_other();
         let mut acts = Vec::new();
         match kind {
             "pointerdown" if is_finger => self.gestures.down(id, at, false, time, &mut acts),
@@ -65,8 +103,8 @@ impl Track {
             "pointercancel" | "lostpointercapture" => self.gestures.stop(&mut acts),
             _ => {}
         }
-        self.is_drawn |= acts.iter().any(|a| matches!(a, Do::Move(_)));
-        send(&acts, out);
+        self.is_drawn |= !self.has_own && acts.iter().any(|a| matches!(a, Do::Move(_)));
+        self.send(&acts, out);
         kind == "pointerdown" && is_finger
     }
 
@@ -74,7 +112,7 @@ impl Track {
     pub fn stop(&mut self, out: &SharedOut) {
         let mut acts = Vec::new();
         self.gestures.stop(&mut acts);
-        send(&acts, out);
+        self.send(&acts, out);
         if std::mem::take(&mut self.is_drawn) {
             let still = [val("dx", "0"), val("dy", "0")];
             out.batch(|em| em.message("point", POINTER, &still));
@@ -91,12 +129,12 @@ impl Track {
         if self.gestures.next().is_some_and(|at| at <= time) {
             let mut acts = Vec::new();
             self.gestures.tick(time, &mut acts);
-            send(&acts, out);
+            self.send(&acts, out);
         }
     }
 }
 
-fn send(acts: &[Do], out: &SharedOut) {
+fn send(acts: &[Do], pointer: &str, out: &SharedOut) {
     let by = |by: &Point| {
         vec![
             val("dx", format!("{:.2}", by.x)),
@@ -124,6 +162,6 @@ fn send(acts: &[Do], out: &SharedOut) {
             // Those with three fingers are about the desktop, which has shortcuts for that.
             Do::Desk(_) => continue,
         };
-        out.batch(|em| em.message(kind, POINTER, &props));
+        out.batch(|em| em.message(kind, pointer, &props));
     }
 }

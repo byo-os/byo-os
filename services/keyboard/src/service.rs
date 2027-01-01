@@ -11,6 +11,7 @@ use byo::protocol::Command;
 use byo::screens::{Place, Screen, Screens};
 use byo_kit::device;
 use byo_kit::keys::KeyStyle;
+use byo_kit::motion::Point;
 use byo_kit::objects;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
@@ -461,6 +462,7 @@ impl Service {
         self.desk.close(&self.out);
         self.fields.clear();
         self.fingers.clear();
+        self.track.show(None, None, &self.out);
         self.is_shown = false;
         self.has_board = false;
         self.keys.iter_mut().for_each(Parts::clear);
@@ -1496,6 +1498,13 @@ impl Service {
             self.desk.close(&self.out);
         }
         self.reserve();
+        // One sees at once where it is: in the middle of what isn't covered.
+        let is_track = self.is_shown && self.page == Page::Track;
+        let middle = is_track.then_some(Point {
+            x: self.screen.0 / 2.0,
+            y: self.board.y / 2.0,
+        });
+        self.track.show(middle, self.on.as_deref(), &self.out);
         let mut page = Out::new(());
         if self.on != self.placed_on {
             let screen = match &self.on {

@@ -22,7 +22,7 @@ use crate::events::gesture;
 use crate::events::observers::{
     Dispatcher, GUESTS, PointerEnterState, SCROLL_LINE_HEIGHT, guest_pointer,
 };
-use crate::events::seat::{POINTER, SeatMember, Seats, relative_to};
+use crate::events::seat::{POINTER, SEAT, SeatMember, Seats, relative_to};
 use crate::events::shortcut::client_of;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -195,7 +195,8 @@ pub fn is_one(world: &World, entity: Entity) -> bool {
     world.get::<GuestProps>(entity).is_some()
 }
 
-/// Which seat a pointer is for. It has to be one of the same client: nobody gets the focus of someone else that way.
+/// Which seat a pointer is for. It has to be one of the same client, or the one of whoever is here, who can have another one
+/// for a trackpad on the screen. Whoever may make pointers may move the mouse as well.
 fn seat_of(
     node: &ByoNode,
     member: &SeatMember,
@@ -210,7 +211,8 @@ fn seat_of(
     let seat = relative_to(id, member.seat.as_deref()?);
     let is_seat = |e| nodes.get(e).is_ok_and(|n| n.kind == "seat");
     let is_there = ids.get_entity(&seat).is_some_and(is_seat);
-    (is_there && client_of(&seat) == client_of(id)).then_some(seat)
+    let is_ours = client_of(&seat) == client_of(id) || seat == seats.own(SEAT);
+    (is_there && is_ours).then_some(seat)
 }
 
 /// One that is there after this frame

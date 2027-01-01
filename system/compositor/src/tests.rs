@@ -5779,7 +5779,7 @@ fn nobody_gets_a_pointer_with_the_seat_of_another() {
         &mut app,
         "+seat b:ana +seat c:eve
          +pointer b:none name=\"x\"
-         +pointer b:ours seat=compositor:seat +pointer b:theirs seat=c:eve +pointer b:gone seat=no",
+         +pointer b:theirs seat=c:eve +pointer b:gone seat=no",
     );
     assert!(guests(&mut app).is_empty());
     send(&mut app, "@pointer b:none seat=ana");
@@ -5791,6 +5791,26 @@ fn nobody_gets_a_pointer_with_the_seat_of_another() {
     // Whoever isn't here can't do anything while the screen is locked.
     send(&mut app, "+lock compositor:l");
     assert!(guests(&mut app).is_empty());
+}
+
+/// A trackpad on a screen has one, while the mouse is the finger on it.
+#[test]
+fn another_pointer_of_whoever_is_here() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(&mut app, "+pointer b:p seat=compositor:seat");
+    assert_eq!(guests(&mut app).len(), 1);
+    output.take_now();
+    for step in [".point b:p x=25 y=25", ".press b:p", ".release b:p"] {
+        send(&mut app, step);
+        app.update();
+    }
+    let out = output.take_now();
+    let focus = out.split('!').find(|e| e.starts_with("focus"));
+    assert!(
+        focus.is_some_and(|e| e.contains("seat=compositor:seat")),
+        "{out}"
+    );
 }
 
 #[test]
