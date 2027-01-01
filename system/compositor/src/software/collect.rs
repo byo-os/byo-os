@@ -519,11 +519,13 @@ impl NodeItems<'_, '_, '_> {
                 all.rect = all.rect.intersect(&IRect::of_middles(min - at, max - at));
                 continue;
             }
+            // What is only cut off at two sides goes on without an end at the others, which has no middle to measure from.
+            let end = Vec2::splat(ENDLESS);
             all.shapes.push(ClipShape {
                 to_local,
                 shape: RoundBox {
-                    min: rect.rect.min,
-                    max: rect.rect.max,
+                    min: rect.rect.min.clamp(-end, end),
+                    max: rect.rect.max.clamp(-end, end),
                     corners: Corners::default(),
                 },
             });
@@ -1141,6 +1143,9 @@ fn mask(
 fn multiplied(color: Vec4) -> Vec4 {
     (color.truncate() * color.w).extend(color.w)
 }
+
+/// Farther than anything that can be seen, but still exact to a part of a pixel
+const ENDLESS: f32 = 1e5;
 
 /// How far away something can be that bubbles mirror, in logical pixels
 const MOST_MIRRORED: f32 = 40.0;

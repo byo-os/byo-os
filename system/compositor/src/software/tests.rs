@@ -129,6 +129,24 @@ fn without_effects_both_ways_are_the_same() {
 }
 
 #[test]
+fn what_is_only_cut_off_at_two_sides_is_there_if_it_is_scaled() {
+    for (side, scale) in [("x", 90), ("y", 90), ("x", 50)] {
+        let mut app = drawing(Software::default());
+        let scene = format!(
+            "+view a class=\"absolute left-0 top-0 w-40 h-40 scale-{scale}\" {{
+               +view b class=\"w-20 h-20 overflow-{side}-hidden\" {{ +view c class=\"w-40 h-40 bg-white shrink-0\" }} }}"
+        );
+        send(&mut app, &scene);
+        app.update();
+        let picture = picture(&mut app);
+        let white = picture.pixels.iter().filter(|p| **p == 0xffff_ffff).count();
+        // At least what isn't cut off in any case, without its edges
+        let least = (78 * scale / 100) * (78 * scale / 100);
+        assert!(white >= least, "{side} {scale}: {white} instead of {least}");
+    }
+}
+
+#[test]
 fn flags() {
     let parse = |flags: &str, has_gpu: bool| {
         let args: Vec<String> = flags.split_whitespace().map(str::to_owned).collect();
