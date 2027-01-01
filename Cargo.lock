@@ -4191,7 +4191,6 @@ dependencies = [
  "byo",
  "byo-capture",
  "byo-kit",
- "libc",
  "serde_json",
  "tracing",
  "tracing-subscriber",

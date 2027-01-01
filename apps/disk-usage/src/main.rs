@@ -5,6 +5,7 @@
 //! (`painter.rs`). All else happens here, in one loop.
 
 mod draw;
+mod facts;
 mod history;
 mod kinds;
 mod layout;

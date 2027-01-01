@@ -101,8 +101,10 @@ jobs:
             fi
             # The panels of the system for colors and fonts. These are about where their wells are.
             if [ "$name" = gallery-fields ]; then
-              press 871 581; sleep 4; screencapture -x shots/$name-color.png || true
-              press 861 630; sleep 6; screencapture -x shots/$name-font.png || true
+              # Title bars are higher before macOS 26, and the window is further down.
+              down=$([ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || echo 22)
+              press 871 $((581 + ${down:-0})); sleep 4; screencapture -x shots/$name-color.png || true
+              press 861 $((630 + ${down:-0})); sleep 6; screencapture -x shots/$name-font.png || true
             fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.

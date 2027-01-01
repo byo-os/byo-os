@@ -5,7 +5,6 @@
 
 use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
-use std::os::unix::fs::FileExt as _;
 use std::path::Path;
 
 /// What comes before the samples in files that we write
@@ -95,7 +94,9 @@ impl Writer {
     /// Say how long it is by now, and have all of it on the disk.
     pub fn sync(&mut self) -> io::Result<()> {
         let header = self.format.header(self.length);
-        self.file.write_all_at(&header, 0)?;
+        self.file.rewind()?;
+        self.file.write_all(&header)?;
+        self.file.seek(SeekFrom::End(0))?;
         self.file.sync_data()
     }
 
@@ -189,11 +190,11 @@ pub fn repair(path: &Path) -> io::Result<Info> {
     if known.start != HEADER {
         return Err(wrong("not recorded with this app"));
     }
-    let file = File::options().write(true).open(path)?;
+    let mut file = File::options().write(true).open(path)?;
     let size = file.metadata()?.len();
     let length = size.saturating_sub(HEADER);
     let length = length - length % known.format.frame();
-    file.write_all_at(&known.format.header(length), 0)?;
+    file.write_all(&known.format.header(length))?;
     file.set_len(HEADER + length)?;
     file.sync_all()?;
     Ok(Info { length, ..known })
