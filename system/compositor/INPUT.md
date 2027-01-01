@@ -135,7 +135,9 @@ can be clicked, also if Tab doesn't stop there, unless it is `focusable=never`, 
 - If an app has the focus as a whole, to hear of all keys, they go to what is in it. Once something in it has the focus, the app doesn't hear of the arrows any more.
 - In a text field, left and right move the caret, and leave the field at either end.
 - Escape goes back if nobody handles it, as the button at the side of a mouse does.
-- Whatever doesn't show by itself that it has the focus gets a ring around it, for as long as such a keyboard is used.
+- Whatever doesn't show by itself that it has the focus gets a bubble around it, for as long as such a keyboard is used, which glides from one thing to the next (`src/directed.rs`).
+  Themes have their own look for it, the skin `controller-focus`. What has the flag `focus-mark` in the object with the focus, such as the current row of a sidebar, gets it instead of all of that.
+  `!focus` has the flag `directional` then, so that controls don't show their own ring as well.
 
 Events of its keys have the flag `directional`, too. `.scroll-by <keyboard> dx=0 dy=40` scrolls what is around the focus, or the largest thing that scrolls in the active window.
 

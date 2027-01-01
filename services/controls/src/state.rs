@@ -142,6 +142,8 @@ pub struct ControlState {
     pub disabled: bool,
     /// It gets the keys of someone.
     pub has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    pub is_directed: bool,
     /// It is pressed with the space bar, and not with a pointer.
     is_held: bool,
     /// It is a widget of the platform instead of a drawing of ours, see `native.rs`.
@@ -248,6 +250,7 @@ impl ControlState {
             app_events,
             disabled,
             has_focus: false,
+            is_directed: false,
             is_held: false,
             is_native: false,
             drawn_icon: None,
@@ -419,7 +422,7 @@ impl ControlState {
 
     /// Whether something shows that keys go there
     pub fn shows_focus(&self) -> bool {
-        self.has_focus && !self.disabled
+        self.has_focus && !self.is_directed && !self.disabled
     }
 
     /// Forget hover and press. A disabled control isn't told when they end.

@@ -768,7 +768,10 @@ impl StdinHandler {
             }
             EventKind::KeyDown => self.on_key_down(seq, &source_qid, props)?,
             EventKind::KeyUp => self.on_key_up(seq, &source_qid, props)?,
-            EventKind::Focus | EventKind::Blur => self.on_focus(ack_kind, seq, &source_qid)?,
+            EventKind::Focus | EventKind::Blur => {
+                let is_directed = props.iter().any(|p| p.key() == "directional");
+                self.on_focus(ack_kind, seq, &source_qid, is_directed)?;
+            }
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
                 self.on_list_moved(&source_qid, props, true)?;

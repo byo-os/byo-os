@@ -269,6 +269,8 @@ struct View {
     is_old: bool,
     /// The bar gets the keys of someone.
     has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    is_directed: bool,
     /// Tabs look like folders in the theme, and nothing about them moves.
     is_folders: bool,
     /// How wide the part of the bar with the tabs is
@@ -833,6 +835,7 @@ impl Tabs {
             is_pulsing: false,
             is_old: false,
             has_focus: false,
+            is_directed: false,
             is_folders,
             strip: 0.0,
             glides: false,
@@ -1723,6 +1726,7 @@ impl Tabs {
             }
             ("focus" | "blur", "tabs") => {
                 view.has_focus = kind == "focus";
+                view.is_directed = byo_kit::props::has(props, "directional");
                 frame(out, |em| view.draw_bar(em))?;
             }
             ("keydown", _) => {

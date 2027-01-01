@@ -32,6 +32,8 @@ struct Relief {
     film: f32,
     // How far from the edge it looks like a bubble
     depth: f32,
+    // How wide the arms are if it is a cross, as a part of all of it
+    cross: f32,
 }
 
 @group(1) @binding(0) var<uniform> relief: Relief;
@@ -59,11 +61,26 @@ const GLINT: f32 = 0.05;
 const LINE: f32 = 0.09;
 const LINE_COVER: f32 = 0.8;
 
-fn distance_to_edge(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
+fn distance_to_box(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
     let side = select(radii.xw, radii.yz, at.x > 0.0);
     let radius = min(select(side.x, side.y, at.y > 0.0), min(half.x, half.y));
     let corner = abs(at) - half + radius;
     return min(max(corner.x, corner.y), 0.0) + length(max(corner, vec2<f32>(0.0))) - radius;
+}
+
+fn distance_to_edge(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
+    if relief.cross <= 0.0 {
+        return distance_to_box(at, half, radii);
+    }
+    // Two bars. Where they meet, what is inside is as far from the edge as from the corner between them.
+    let arm = half * relief.cross;
+    let flat = distance_to_box(at, vec2<f32>(half.x, arm.y), radii);
+    let tall = distance_to_box(at, vec2<f32>(arm.x, half.y), radii);
+    let inner = arm - abs(at);
+    if inner.x > 0.0 && inner.y > 0.0 {
+        return -length(inner);
+    }
+    return min(flat, tall);
 }
 
 @fragment
@@ -77,6 +94,11 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     var below = vec4<f32>(0.0);
     if relief.height != 0.0 {
         below = raised(at, half, radii, distance);
+    }
+    // Nobody else draws the background of a cross.
+    if relief.cross > 0.0 {
+        let fill = vec4<f32>(relief.color.rgb * relief.color.a, relief.color.a);
+        below = below + fill * (1.0 - below.a);
     }
     if relief.bubble <= 0.0 {
         return below * coverage;

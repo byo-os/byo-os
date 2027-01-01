@@ -86,7 +86,7 @@ pub fn controls(layout: &Layout, wants: &Wants, hands: &Hands, look: &Look) -> V
             };
             let inside = |page: &mut Page| match control.shape {
                 Shape::Button => button(id, control, inner, is_on, look, page),
-                Shape::Dpad => cross(id, inner, is_on, moved, look, page),
+                Shape::Dpad => cross(id, inner, moved, look, page),
                 Shape::Buttons => four(id, control, inner, moved, look, page),
                 Shape::Slider => slider(id, control, inner, moved, look, page),
                 Shape::Stick | Shape::Ball => knob(id, control, inner, is_on, moved, look, page),
@@ -111,29 +111,29 @@ pub fn controls(layout: &Layout, wants: &Wants, hands: &Hands, look: &Look) -> V
     all.collect()
 }
 
-/// What something that can be pressed is made of
-fn material(is_on: bool, look: &Look) -> &'static str {
-    match (look.is_over, is_on) {
-        (true, false) => "bubble mirror-50 bg-black/30 border border-white/25",
-        (true, true) => "bubble mirror-50 bg-white/50 border border-white/60 scale-95",
-        (false, false) => "bubble bg-control",
-        (false, true) => "bubble bg-control-pressed scale-95",
+/// The skin of a part, and what comes on top of it while it is pressed, or if all is on top of a game. Themes have their own.
+fn skin(part: &str, is_on: bool, look: &Look) -> String {
+    let mut all = format!("skin-controller-{part}");
+    let mut more = |what: &str| all += &format!(" skin-controller-{part}-{what}");
+    if is_on {
+        more("pressed");
     }
+    if look.is_over {
+        more("over");
+    }
+    if is_on && look.is_over {
+        more("over-pressed");
+    }
+    all
 }
 
-/// What something lies in that can be moved
-fn well(look: &Look) -> &'static str {
-    match look.is_over {
-        true => "bg-black/20 border border-white/25",
-        false => "bg-black/10 dark:bg-black/30 border border-line-faint",
-    }
-}
+/// Round in all themes, as fingers and games count on that
+const ROUND: &str = "rounded-full rounded-always";
 
 fn text_color(look: &Look) -> &'static str {
-    if look.is_over {
-        "text-white"
-    } else {
-        "text-fg"
+    match look.is_over {
+        true => "text-fg skin-controller-label-over",
+        false => "text-fg",
     }
 }
 
@@ -144,8 +144,8 @@ fn view(id: &str, at: Rect, class: &str, page: &mut Page, inside: impl FnOnce(&m
 
 fn button(id: &str, control: &Control, at: Rect, is_on: bool, look: &Look, page: &mut Page) {
     let class = format!(
-        "rounded-full items-center justify-center {}",
-        material(is_on, look)
+        "{ROUND} items-center justify-center {}",
+        skin("button", is_on, look)
     );
     let text = label(control, look);
     let of = match control.on.first() {
@@ -156,7 +156,7 @@ fn button(id: &str, control: &Control, at: Rect, is_on: bool, look: &Look, page:
     let color = own.and_then(|b| look.brand.color(b));
     // On a light one, these colors can't be read.
     let color = match color {
-        Some(color) if look.is_over => color.to_owned(),
+        Some(color) if look.is_over => format!("{color} skin-controller-label-over"),
         Some(color) => format!("text-fg dark:{color}"),
         None => text_color(look).to_owned(),
     };
@@ -203,7 +203,7 @@ fn knob(
 ) {
     let size = at.w;
     let is_ball = control.shape == Shape::Ball;
-    let class = format!("rounded-full {}", well(look));
+    let class = format!("{ROUND} {}", skin("well", false, look));
     let text = label(control, look);
     view(&format!("{id}-it"), at, &class, page, |page| {
         let inner = if is_ball { size * 0.86 } else { size * 0.5 };
@@ -216,9 +216,9 @@ fn knob(
             h: inner,
         };
         let class = format!(
-            "{} pointer-events-none rounded-full overflow-clip items-center justify-center {}",
+            "{} pointer-events-none {ROUND} overflow-clip items-center justify-center {} scale-100",
             within(place),
-            material(is_on, look).replace(" scale-95", "")
+            skin("button", is_on, look)
         );
         let props = [
             val("class", class),
@@ -227,7 +227,7 @@ fn knob(
         ];
         page.put_with("view", &format!("{id}-knob"), &props, |page| {
             if is_ball {
-                return dots(id, inner, (x, y), look, page);
+                return dots(id, inner, (x, y), page);
             }
             text_in(id, &text, place, text_color(look), page);
         });
@@ -235,13 +235,8 @@ fn knob(
 }
 
 /// One sees by them how a ball rolls.
-fn dots(id: &str, size: f64, (x, y): (f64, f64), look: &Look, page: &mut Page) {
+fn dots(id: &str, size: f64, (x, y): (f64, f64), page: &mut Page) {
     let step = size / 2.0;
-    let color = if look.is_over {
-        "bg-white/35"
-    } else {
-        "bg-fg-faint"
-    };
     for (i, (column, row)) in [
         (0, 0),
         (1, 0),
@@ -271,7 +266,7 @@ fn dots(id: &str, size: f64, (x, y): (f64, f64), look: &Look, page: &mut Page) {
             w: dot,
             h: dot,
         };
-        let class = format!("rounded-full {color}");
+        let class = format!("{ROUND} bg-fg-faint");
         view(&format!("{id}-dot{i}"), place, &class, page, |_| ());
     }
 }
@@ -288,60 +283,61 @@ fn is_way((x, y): (f64, f64), (_, dx, dy): (&str, f64, f64)) -> bool {
     dx * x > 0.3 || dy * y > 0.3
 }
 
-fn cross(id: &str, at: Rect, is_on: bool, moved: (f64, f64), look: &Look, page: &mut Page) {
+/// The cross is one bubble, with four arms and a middle in it, of which one sees nothing unless they are pressed. In themes
+/// without bubbles, they are all that one sees.
+fn cross(id: &str, at: Rect, moved: (f64, f64), look: &Look, page: &mut Page) {
     let size = at.w;
-    let class = format!("rounded-full {}", well(look));
-    view(&format!("{id}-it"), at, &class, page, |page| {
-        let (wide, long) = (size * 0.3, size * 0.86);
-        let (edge, side) = ((size - long) / 2.0, (size - wide) / 2.0);
-        let color = match (look.is_over, is_on) {
-            (true, _) => "bg-white/25",
-            (false, _) => "bg-control",
-        };
-        let bar = |x, y, w, h| Rect { x, y, w, h };
-        let arm = (long - wide) / 2.0;
-        // Three pieces, so that nothing is on top of itself, as one sees through it.
-        let class = format!("rounded-[8px] {color}");
+    let bar = |x, y, w, h| Rect { x, y, w, h };
+    // In whole pixels, so that there are no gaps between the arms
+    let arm = (size * CROSS * (1.0 - ARM) / 2.0).round();
+    let wide = (size * CROSS * ARM).round();
+    let long = 2.0 * arm + wide;
+    let edge = ((size - long) / 2.0).round();
+    let corner = (wide * 0.3).round();
+    let class = format!("{ROUND} {}", skin("well", false, look));
+    let inside = |page: &mut Page| {
+        let far = arm + wide;
+        let arms = [
+            (bar(arm, 0.0, wide, arm), "rounded-t"),
+            (bar(arm, far, wide, arm), "rounded-b"),
+            (bar(0.0, arm, arm, wide), "rounded-l"),
+            (bar(far, arm, arm, wide), "rounded-r"),
+        ];
+        let class = skin("middle", false, look);
         view(
-            &format!("{id}-row"),
-            bar(edge, side, long, wide),
+            &format!("{id}-middle"),
+            bar(arm, arm, wide, wide),
             &class,
             page,
             |_| (),
         );
-        let up = format!("rounded-t-[8px] {color}");
-        view(
-            &format!("{id}-up"),
-            bar(side, edge, wide, arm),
-            &up,
-            page,
-            |_| (),
-        );
-        let down = format!("rounded-b-[8px] {color}");
-        let y = side + wide;
-        view(
-            &format!("{id}-down"),
-            bar(side, y, wide, arm),
-            &down,
-            page,
-            |_| (),
-        );
-        for (i, way) in WAYS.into_iter().enumerate() {
-            let far = (long - wide) / 2.0;
-            let place = bar(side + way.1 * far, side + way.2 * far, wide, wide);
-            let color = match is_way(moved, way) {
-                true => "text-accent",
-                false if look.is_over => "text-white/80",
-                false => "text-fg-muted",
-            };
-            let class = "items-center justify-center";
-            view(&format!("{id}-way{i}"), place, class, page, |page| {
-                let class = format!("text-[{:.0}px] select-none {color}", wide * 0.6);
+        for (i, (way, (place, ends))) in WAYS.into_iter().zip(arms).enumerate() {
+            let class = format!(
+                "{ends}-[{corner}px] items-center justify-center {}",
+                skin("arm", is_way(moved, way), look)
+            );
+            view(&format!("{id}-way{i}"), place, &class, page, |page| {
+                let size = wide * 0.6;
+                let color = text_color(look);
+                let class = format!("text-[{size:.0}px] select-none {color}");
                 page.text(&format!("{id}-arrow{i}"), way.0, &class);
             });
         }
+    };
+    view(&format!("{id}-it"), at, &class, page, |page| {
+        let class = format!(
+            "rounded-[{corner}px] cross-{:.2} {}",
+            wide / long * 100.0,
+            skin("cross", false, look)
+        );
+        let all = bar(edge, edge, long, long);
+        view(&format!("{id}-cross"), all, &class, page, inside);
     });
 }
+
+/// How much of its well a cross is, and how much of that an arm is wide
+const CROSS: f64 = 0.86;
+const ARM: f64 = 0.35;
 
 /// A button for each direction
 fn four(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look, page: &mut Page) {
@@ -356,8 +352,8 @@ fn four(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look, p
                 h: size,
             };
             let class = format!(
-                "rounded-full items-center justify-center {}",
-                material(is_way(moved, way), look)
+                "{ROUND} items-center justify-center {}",
+                skin("button", is_way(moved, way), look)
             );
             view(&format!("{id}-way{i}"), place, &class, page, |page| {
                 let class = format!(
@@ -385,7 +381,7 @@ fn four(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look, p
 }
 
 fn slider(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look, page: &mut Page) {
-    let class = format!("rounded-full {}", well(look));
+    let class = format!("{ROUND} {}", skin("well", false, look));
     view(&format!("{id}-it"), at, &class, page, |page| {
         let size = at.w.min(at.h);
         let (x, y) = match at.w > at.h {
@@ -393,14 +389,14 @@ fn slider(id: &str, control: &Control, at: Rect, moved: (f64, f64), look: &Look,
             false => (0.0, (moved.1 + 1.0) / 2.0 * (at.h - size)),
         };
         let class = format!(
-            "{} pointer-events-none rounded-full items-center justify-center {}",
+            "{} pointer-events-none {ROUND} items-center justify-center {}",
             within(Rect {
                 x: 3.0,
                 y: 3.0,
                 w: size - 6.0,
                 h: size - 6.0,
             }),
-            material(false, look)
+            skin("button", false, look)
         );
         let props = [
             val("class", class),

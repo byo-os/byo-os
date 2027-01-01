@@ -231,7 +231,7 @@ impl View {
                 false => "flex-1 min-w-0 h-document-tab flex-row gap-1 overflow-x-scroll",
             };
             // It cuts off what is around a tab, so this is around all of them.
-            let ring = match (self.has_focus, self.is_bubble()) {
+            let ring = match (self.has_focus && !self.is_directed, self.is_bubble()) {
                 (true, true) => "rounded-full skin-focus-ring",
                 (true, false) => "rounded-lg skin-focus-ring",
                 _ => "",

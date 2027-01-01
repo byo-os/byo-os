@@ -491,7 +491,7 @@ impl Launcher {
 
     /// Someone with a controller or keys is at an icon.
     fn tile_event(&mut self, kind: &str, view: &str, props: &[Prop]) -> Option<bool> {
-        let (row, number) = view.strip_prefix("home-")?.split_once('-')?;
+        let (row, number) = (view.strip_prefix("home-")?.strip_suffix("-seen")?).split_once('-')?;
         let row = match row {
             "app" | "folder" => Row::Page,
             "dock" => Row::Dock,

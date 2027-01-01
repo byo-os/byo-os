@@ -19,6 +19,7 @@ don't use it for more without a reason.
 | `bubble` | `bubble`, `bubble-40` | how much a view looks like a soap bubble, up to 1 (100 in the class) |
 | `ripple` | `ripple`, `ripple-50` | how much what is behind a view is bent by [ripples](#ripples), up to 1 (100 in the class) |
 | `film` | `film-60` | how strong the colors of a bubble are, up to 1 (100 in the class) |
+| `cross` | `cross-35` | the background, relief and bubble are a [cross](#crosses), whose arms are as wide as this part of the view, up to 1 (100 in the class) |
 | `surface` | | `chrome` or `content`: what everything in a view belongs to, until one in it says otherwise |
 | | `chrome:relief-2` | any class, only in `chrome` |
 
@@ -74,6 +75,12 @@ captured once for them.
 
 With `matte=true`, nothing in an object mirrors, unless something in between has `matte=false`. The film of bubbles is also fainter there, and only at their very edge. The window daemon does
 that to all windows but the active one.
+
+## Crosses
+
+With `cross`, a view looks like a cross instead of a box, such as the one for directions on a [controller](../../services/controllers/CONTROLLERS.md): its
+background, `relief`, `bubble` and `mirror`. Round corners are those of the arms. Borders, edges, gradients and shadows are still those of a box, and
+what is in it isn't cut off. The color of its background doesn't change smoothly.
 
 ## Ripples
 

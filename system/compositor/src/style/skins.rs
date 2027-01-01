@@ -168,6 +168,49 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     // Around a picture or page that one looks at or works on
     ("canvas", "bg-control/30"),
+    // Controllers of games on the screen: round buttons and sticks, what sticks and so on lie in, and the cross with its four arms
+    // and its middle. Those with `over` come on top of these if it is on top of a game.
+    (
+        "controller-button",
+        "bubble mirror-100 film-80 bg-control inside-fg-normal",
+    ),
+    ("controller-button-pressed", "bg-control-pressed scale-95"),
+    (
+        "controller-button-over",
+        "mirror-50 film-100 bg-black/30 border border-white/25 inside-fg-white",
+    ),
+    (
+        "controller-button-over-pressed",
+        "bg-white/75 border-white/80 scale-95 inside-fg-black",
+    ),
+    ("controller-label-over", ""),
+    (
+        "controller-well",
+        "bg-black/10 dark:bg-black/30 border border-line-faint",
+    ),
+    (
+        "controller-well-over",
+        "bg-black/20 dark:bg-black/20 border-white/25",
+    ),
+    (
+        "controller-cross",
+        "bubble mirror-100 film-80 bg-control inside-fg-normal",
+    ),
+    (
+        "controller-cross-over",
+        "mirror-50 film-100 bg-black/30 inside-fg-white",
+    ),
+    ("controller-arm", ""),
+    ("controller-arm-pressed", "bg-fg/20"),
+    ("controller-arm-over", ""),
+    ("controller-arm-over-pressed", "bg-white/75 inside-fg-black"),
+    ("controller-middle", ""),
+    ("controller-middle-over", ""),
+    // Around what has the focus while someone uses a controller without a game
+    (
+        "controller-focus",
+        "border-2 border-accent bubble-200 dark:bubble-250 drop-shadow-[0px_0px_8px_accent]",
+    ),
     // The keyboard on the screen, its keys, those that type nothing, the one that does what the field is for, and the letter
     // above a finger
     (

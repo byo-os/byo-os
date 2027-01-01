@@ -476,6 +476,24 @@ keyboard-key-primary = "border-accent-pressed bg-[linear-gradient(to_bottom,acce
 keyboard-key-primary-pressed = "border-accent-pressed bg-[linear-gradient(to_bottom,accent-pressed_0%,accent_100%)] edge-none"
 keyboard-preview = "rounded-menu bg-raised border border-line shadow-md inside-fg-normal"
 
+# Controllers of games on the screen, and what shows where one is with a real one
+controller-button = "border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+controller-button-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+controller-button-over = "opacity-80"
+controller-button-over-pressed = ""
+controller-label-over = ""
+controller-well = "border border-[#7f9db9] bg-[#f3f3ef]"
+controller-well-over = "opacity-80"
+controller-cross = "bg-transparent"
+controller-cross-over = ""
+controller-arm = "border border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#ffffff_#d8d0c4] inside-fg-normal"
+controller-arm-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#cdcac3_0%,#e3e3db_8%,#e5e5de_94%,#f2f2f1_100%)] edge-none"
+controller-arm-over = ""
+controller-arm-over-pressed = ""
+controller-middle = ""
+controller-middle-over = ""
+controller-focus = "border-2 border-[#e68b2c]"
+
 # Images that are there instead of the background, borders and edges of these skins, if there are files such as
 # `redmond-blue/button.png`, `button@2x.png` and `button@3x.png` next to this one. Without them, the classes count.
 # How large they are, and what is on them, is in THEMES.md.

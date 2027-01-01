@@ -87,6 +87,11 @@ pub struct ViewFields {
     pub bubble: Option<f32>,
     // How strong the colors of its film are, up to 1
     pub film: Option<f32>,
+    // All of that and the background are a cross, whose arms are as wide as this part of it
+    pub cross: Option<f32>,
+    // The color of that background
+    #[prop(skip)]
+    pub cross_color: Option<Color>,
     // How much what is behind is bent by ripples, up to 1
     pub ripple: Option<f32>,
     // How much it looks like a pane of glass, up to 1, and what color that has (see LAYERS.md)
@@ -161,6 +166,8 @@ pub struct ViewFields {
     pub focusable: Focusable,
     // Tab goes to only one of the controls in it, and arrows to the others
     pub focus_group: bool,
+    // It is what shows that something around it has the focus, such as the row of a list where one is
+    pub focus_mark: bool,
     pub focus_over: bool,
     // Nothing in the view with that ID gets the focus as long as this is there
     pub focus_instead: Option<String>,

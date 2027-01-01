@@ -244,12 +244,13 @@ impl Seats {
         seats.any(|seat| seat.focus.last().is_some_and(|f| f.target == id))
     }
 
-    /// What has the focus of a seat
-    /// What has the focus while someone goes from one thing to the next with a controller
-    pub fn directed(&self) -> impl Iterator<Item = &str> {
-        let all = self.seats.values().filter(|s| s.is_directed);
-        all.filter_map(|s| s.focus.last().map(|f| &*f.target))
+    /// What has the focus while someone goes from one thing to the next with a controller, for each seat where that is so
+    pub fn directed(&self) -> impl Iterator<Item = (&str, &str)> {
+        let all = self.seats.iter().filter(|(_, s)| s.is_directed);
+        all.filter_map(|(name, s)| s.focus.last().map(|f| (&**name, &*f.target)))
     }
+
+    /// What has the focus of a seat
 
     pub fn focus_of(&self, seat: &str) -> Option<&str> {
         Some(&self.seats.get(seat)?.focus.last()?.target)
@@ -575,6 +576,11 @@ impl Run<'_> {
         let is_touched = self.seats.seats.get(seat).is_some_and(|s| s.is_touched);
         if kind == EventKind::Focus && is_touched {
             props.push(Prop::flag("touch"));
+        }
+        // The compositor draws something around it, so it doesn't have to show that itself.
+        let is_directed = self.seats.seats.get(seat).is_some_and(|s| s.is_directed);
+        if kind == EventKind::Focus && is_directed {
+            props.push(Prop::flag("directional"));
         }
         self.send_to_engine(EngineInput::Key(KeyEvent {
             kind,

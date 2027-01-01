@@ -91,6 +91,9 @@ on top of it. On a phone that is upright, `split` is the same as `docked`.
 
 Several fingers can be on it, and slide from one button to the next. A stick follows the finger that touches it. Tapping a stick twice and holding it is pressing it.
 
+Themes have their own look for it, with the [skins](../../assets/themes/THEMES.md) `controller-button`, `controller-well`, `controller-cross` and so on, and others for
+when it is on top of the game (`-over`). Ours has a D-pad that is one bubble in the shape of a [cross](../../system/compositor/RELIEF.md#crosses).
+
 ## Real ones
 
 On Linux, they are read from `/dev/input`, with the buttons that the [SDL database](https://github.com/mdqinc/SDL_GameControllerDB) knows

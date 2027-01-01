@@ -47,6 +47,7 @@ struct Params {
     is_matte: f32,
     film: f32,
     depth: f32,
+    cross: f32,
 }
 
 impl ReliefMaterial {
@@ -64,6 +65,7 @@ impl ReliefMaterial {
             is_matte: p.is_matte,
             film: p.film,
             depth: p.depth,
+            cross: p.cross,
             kept: std::sync::OnceLock::new(),
         }
     }
@@ -167,8 +169,13 @@ pub fn draw_reliefs(
     };
     for (entity, effects, background, node, transform, old) in &nodes {
         let bubble = bubble_strength(effects.bubble);
-        let is_raised = effects.relief.abs() >= 0.01 && !background.0.is_fully_transparent();
-        let is_flat = !is_raised && bubble < 0.01;
+        let color = match effects.cross > 0.0 {
+            true => effects.cross_color,
+            false => background.0,
+        };
+        let is_raised = effects.relief.abs() >= 0.01 && !color.is_fully_transparent();
+        let is_cross = effects.cross > 0.0 && !color.is_fully_transparent();
+        let is_flat = !is_raised && !is_cross && bubble < 0.01;
         if is_flat {
             if old.is_some() {
                 commands
@@ -181,13 +188,14 @@ pub fn draw_reliefs(
         let height = effects.relief * scale;
         let half = node.size.min_element() / 2.0;
         let params = Params {
-            color: background.0.to_linear().to_vec4(),
+            color: color.to_linear().to_vec4(),
             lean: lean(transform.translation, pointer, scale),
             height,
             edge: edge(height).clamp(1.0, half.max(1.0)),
             bubble,
             film: effects.film.clamp(0.0, 1.0) * if effects.is_matte { MATTE_FILM } else { 1.0 },
-            depth: bubble_depth(node.size, scale),
+            depth: bubble_depth(node.size * effects.arms(), scale),
+            cross: effects.cross,
             is_light: f32::from(u8::from(theme::current().is_light)),
             is_matte: f32::from(u8::from(effects.is_matte)),
         };

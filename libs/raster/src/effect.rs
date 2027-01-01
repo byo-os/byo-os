@@ -28,6 +28,8 @@ pub struct Relief {
     pub is_matte: f32,
     pub film: f32,
     pub depth: f32,
+    /// How wide the arms are if it is a cross, as a part of all of it, or else 0
+    pub cross: f32,
     /// It takes a while to calculate, and hardly ever changes.
     pub kept: OnceLock<Vec<Vec4>>,
 }
@@ -36,7 +38,7 @@ impl PartialEq for Relief {
     fn eq(&self, other: &Self) -> bool {
         let all = |r: &Self| {
             let numbers = [r.height, r.edge, r.bubble, r.is_light, r.is_matte, r.film];
-            (r.shape, r.color, r.lean, numbers, r.depth)
+            (r.shape, r.color, r.lean, numbers, (r.depth, r.cross))
         };
         all(self) == all(other)
     }
@@ -112,6 +114,14 @@ impl Relief {
     /// How far it is to the edge, with the same radius in both directions
     fn distance(&self, at: Vec2) -> f32 {
         let half = self.shape.size() * 0.5;
+        let to_box = |at, half| self.distance_to_box(at, half);
+        match self.cross > 0.0 {
+            true => RoundBox::distance_to_cross(half, at, self.cross, to_box),
+            false => to_box(at, half),
+        }
+    }
+
+    fn distance_to_box(&self, at: Vec2, half: Vec2) -> f32 {
         let c = &self.shape.corners.0;
         let radius = match (at.y > 0.0, at.x > 0.0) {
             (false, false) => c[0].x,
@@ -259,6 +269,14 @@ impl Relief {
         let below = match self.height != 0.0 {
             true => self.raised(at, distance, paints),
             false => Vec4::ZERO,
+        };
+        // Nobody else draws the background of a cross.
+        let below = match self.cross > 0.0 {
+            true => {
+                below
+                    + (self.color.truncate() * self.color.w).extend(self.color.w) * (1.0 - below.w)
+            }
+            false => below,
         };
         if self.bubble <= 0.0 {
             return below * coverage;
@@ -537,6 +555,25 @@ mod tests {
             depth: 15.0,
             film: 1.0,
             ..Relief::default()
+        }
+    }
+
+    #[test]
+    fn a_cross_has_nothing_in_its_corners() {
+        let cross = Relief {
+            shape: RoundBox::new(Vec2::splat(40.0), Corners::all(3.0)),
+            color: Vec4::new(1.0, 0.0, 0.0, 1.0),
+            bubble: 1.0,
+            depth: 7.0,
+            cross: 0.35,
+            ..Relief::default()
+        };
+        let covers = |x, y| cross.at(vec2(x, y)).w;
+        for (x, y) in [(5.5, 5.5), (34.5, 5.5), (5.5, 34.5), (34.5, 34.5)] {
+            assert_eq!(covers(x, y), 0.0);
+        }
+        for (x, y) in [(20.5, 3.5), (20.5, 20.5), (3.5, 20.5), (36.5, 20.5)] {
+            assert!(covers(x, y) > 0.99, "{x} {y}");
         }
     }
 

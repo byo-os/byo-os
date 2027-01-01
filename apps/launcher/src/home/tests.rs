@@ -451,15 +451,15 @@ fn a_controller_goes_through_the_icons() {
     let mut t = start();
     let (game, tool, mail) = (t.id("game"), t.id("tool"), t.id("mail"));
     assert_eq!(t.launcher.home.page, 0);
-    t.send(&format!("!focus 0 home-app-{tool}"));
+    t.send(&format!("!focus 0 home-app-{tool}-seen"));
     assert_eq!(t.launcher.home.page, 1);
-    t.send(&format!("!focus 1 home-app-{game}"));
+    t.send(&format!("!focus 1 home-app-{game}-seen"));
     assert_eq!(t.launcher.home.page, 0);
-    let out = t.send(&format!("!click 0 home-app-{game} seat=c:s"));
+    let out = t.send(&format!("!click 0 home-app-{game}-seen seat=c:s"));
     has(&out, "?launch 0 apps:game");
-    let out = t.send(&format!("!keydown 0 home-dock-{mail} key=ContextMenu"));
+    let out = t.send(&format!("!keydown 0 home-dock-{mail}-seen key=ContextMenu"));
     has(&out, "+popup menu at=home-dock-");
     // Nobody is there any more once something else is on top.
-    let out = t.send(&format!("!keydown 1 home-dock-{mail} key=Escape"));
+    let out = t.send(&format!("!keydown 1 home-dock-{mail}-seen key=Escape"));
     has(&out, "!ack keydown 1 handled=false");
 }

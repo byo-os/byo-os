@@ -155,19 +155,32 @@ fn tile(launcher: &Launcher, id: String, tile: &Tile, area: Area, how: How) -> P
         let class = format!("absolute flex-col items-center gap-1.5 pt-[{above}px] {STILL}");
         let mut props = vec![val("class", class)];
         props.extend(at(area));
-        if !how.is_below {
-            // Fingers are for the whole screen. This is for whoever has none there.
-            props.extend([
-                val("events", "click, focus, keydown"),
-                val("focusable", "controls"),
-            ]);
-        }
         let moves = match how.is_still {
             true => "none",
             false => "left 220ms ease-out, top 220ms ease-out",
         };
         props.push(val("transition", moves));
-        page.put_with("view", id, &props, |page| {
+        // What is seen of it has the focus, not all of its place. Fingers are for the whole screen, so this is only for whoever
+        // has none there.
+        let round = if how.is_bare {
+            "rounded-2xl"
+        } else {
+            "w-full rounded-lg"
+        };
+        let class = format!("flex-col items-center gap-1.5 {round} {STILL}");
+        let mut seen = vec![val("class", class)];
+        if !how.is_below {
+            seen.extend([
+                val("events", "click, focus, keydown"),
+                val("focusable", "controls"),
+            ]);
+        }
+        let around = |page: &mut Page, inside: &mut dyn FnMut(&mut Page)| {
+            page.put_with("view", id, &props, |page| {
+                page.put_with("view", &format!("{id}-seen"), &seen, |page| inside(page));
+            });
+        };
+        around(page, &mut |page| {
             let scale = match how {
                 How {
                     is_joined: true, ..
