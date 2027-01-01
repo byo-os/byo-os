@@ -30,6 +30,7 @@ pub struct Ring {
 
 /// What `render/edges.rs` draws for a node that has it
 #[derive(Component, Debug, Clone, Default, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Edges {
     /// From the outside in
     pub rings: Vec<Ring>,

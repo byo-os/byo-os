@@ -1297,7 +1297,7 @@ fn order_at_the_top_level_decides_what_is_on_top() {
     // In a parent, siblings are sorted instead.
     send(&mut app, "@view p { +view a order=10 +view d order=20 }");
     let a = app.world().resource::<IdMap>().get_entity("a").unwrap();
-    assert!(!app.world().entity(a).contains::<ZIndex>());
+    assert_eq!(app.world().entity(a).get::<ZIndex>().map(|z| z.0), Some(0));
 }
 
 #[test]
@@ -1308,11 +1308,11 @@ fn in_front_of_siblings() {
         let entity = app.world().resource::<IdMap>().get_entity(id).unwrap();
         app.world().get::<ZIndex>(entity).map(|z| z.0)
     };
-    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), None));
+    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), Some(0)));
     // It is still the first one in the layout.
     assert_eq!(show(&app, "p"), "p(a b l)");
     send(&mut app, "@view a ~z");
-    assert_eq!(z(&app, "a"), None);
+    assert_eq!(z(&app, "a"), Some(0));
     send(&mut app, "@view a z=3 +view q { +view a z=3 }");
     assert_eq!(z(&app, "a"), Some(3));
 }
@@ -1399,7 +1399,7 @@ fn pointer_events_are_inherited() {
     );
     let ignored = |app: &App| {
         let ids = ["a", "b", "c", "d", "e"];
-        ids.map(|id| has::<Pickable>(app, id))
+        ids.map(|id| !get::<Pickable>(app, id).is_hoverable)
     };
     assert_eq!(ignored(&app), [true, true, true, false, false]);
     // Into it, out of it, and changed.

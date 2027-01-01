@@ -335,11 +335,13 @@ pub struct DrawnMarks(pub Vec<Drawn>);
 
 /// Text that ends with an ellipsis if there isn't enough space, with `truncate`
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 #[require(Dots)]
 pub struct Cut;
 
 /// The ellipsis, which isn't there if it fits
 #[derive(Component, Default, Debug)]
+#[component(storage = "SparseSet")]
 pub struct Dots(pub Vec<Drawn>);
 
 /// PostUpdate system: leave out letters that don't fit, and draw three dots instead.

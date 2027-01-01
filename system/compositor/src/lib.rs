@@ -29,6 +29,7 @@ mod measure;
 #[cfg(target_os = "macos")]
 mod menu_mac;
 mod native;
+mod parts;
 mod plugin;
 mod pointer;
 mod props;
@@ -106,6 +107,7 @@ pub fn main() {
     };
     let fonts = font::system_fonts();
     let mut app = App::new();
+    parts::register(app.world_mut());
     #[cfg(target_os = "macos")]
     app.add_systems(Update, menu_mac::free_keys);
     // On its own screen, there is nobody else. On a Mac, there always is.

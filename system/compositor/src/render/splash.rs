@@ -34,6 +34,7 @@ const LONGEST: f32 = 1.0 / 30.0;
 
 /// The color of the ink, on views that have some
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Splash(pub Color);
 
 /// Something was pressed, and it is clear that it isn't about to be scrolled.
@@ -51,6 +52,7 @@ pub enum Press {
 
 /// On a view while there is ink on it
 #[derive(Component, Debug, Clone, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Spreading {
     pointer: PointerId,
     /// Where it was pressed, from 0 to 1 in both directions

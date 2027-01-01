@@ -42,6 +42,7 @@ impl SkinImage {
 
 /// On a view that shows the image of a skin
 #[derive(Component, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Skinned(pub Arc<SkinImage>);
 
 /// The image is there instead of all that the classes before it have drawn.

@@ -313,11 +313,12 @@ const EARLIER: isize = 10_000;
 
 /// A layer that takes part in the layout of what it is in. It always has a group.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct NestedLayer;
 
 /// The entities and assets that draw a group. They go away with it.
 #[derive(Component)]
-#[component(on_remove = despawn_group)]
+#[component(storage = "SparseSet", on_remove = despawn_group)]
 pub struct Group {
     pub camera: Entity,
     /// What stands in for the group where its parent is drawn. It isn't in the

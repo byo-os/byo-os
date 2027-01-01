@@ -40,6 +40,7 @@ const KEPT: usize = 4;
 /// On what is drawn into a texture of its own for a moment, so that there is a picture of only
 /// that. It gets a [`Group`], as if it had an effect.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Alone;
 
 /// Those who want such pictures. One gets them after the other.

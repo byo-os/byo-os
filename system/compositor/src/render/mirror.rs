@@ -31,10 +31,12 @@ const FORMAT: TextureFormat = TextureFormat::Rgba8UnormSrgb;
 
 /// On what is shown by another view. Also what isn't on the screen is drawn then.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Mirrored;
 
 /// On a view that shows another one, or a `screen-copy` of one
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Mirror {
     target: Entity,
     pub image: Handle<Image>,

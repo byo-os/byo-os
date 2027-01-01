@@ -1004,9 +1004,9 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
 pub struct SpanPart;
 
 /// What the parts of a text were made from. They are laid out again if they are made again, which takes long in long
-/// paragraphs, and isn't needed for carets and selections.
-#[derive(Component, PartialEq)]
-pub struct Drawn(Vec<Part>);
+/// paragraphs, and isn't needed for carets and selections. There is nothing before that.
+#[derive(Component, Default, PartialEq)]
+pub struct Drawn(Option<Vec<Part>>);
 
 #[derive(PartialEq)]
 struct Part {
@@ -1162,8 +1162,8 @@ pub fn reconcile_text(
             &mut Node,
             &mut UiTransform,
             Option<&Children>,
-            Option<&Marks>,
-            Option<&Drawn>,
+            &mut Marks,
+            &mut Drawn,
             Has<Cut>,
         ),
         Changed<TextProps>,
@@ -1184,8 +1184,8 @@ pub fn reconcile_text(
         mut node,
         mut transform,
         children,
-        marks,
-        drawn,
+        mut marks,
+        mut drawn,
         was_cut,
     ) in &mut query
     {
@@ -1222,8 +1222,8 @@ pub fn reconcile_text(
         }
 
         let new = Marks::new(props);
-        if marks.map_or(new != Marks::default(), |old| *old != new) {
-            commands.entity(entity).insert(new);
+        if *marks != new {
+            *marks = new;
         }
 
         let content = resolved.content.as_deref().unwrap_or_default();
@@ -1246,8 +1246,8 @@ pub fn reconcile_text(
                 lines: (resolved.underline, resolved.line_through),
             }
         });
-        let new = Drawn(new.collect());
-        if drawn == Some(&new) {
+        let new = Drawn(Some(new.collect()));
+        if *drawn == new {
             continue;
         }
         for child in children.into_iter().flatten() {
@@ -1255,7 +1255,7 @@ pub fn reconcile_text(
                 commands.entity(*child).despawn();
             }
         }
-        for (i, part) in new.0.iter().enumerate() {
+        for (i, part) in new.0.iter().flatten().enumerate() {
             let (new_font, new_color, new_height) = part.style.clone();
             if i == 0 {
                 if text.0 != part.text {
@@ -1272,7 +1272,7 @@ pub fn reconcile_text(
                 decorate(part.lines, commands.entity(span));
             }
         }
-        commands.entity(entity).insert(new);
+        *drawn = new;
     }
 }
 
@@ -1816,35 +1816,45 @@ fn apply_pbr_props(
 }
 
 /// An object's own `pointer-events`, if it has any. Otherwise it inherits them.
-#[derive(Component, PartialEq)]
-pub struct OwnPointerEvents(ByoPointerEvents);
+#[derive(Component, Default, PartialEq)]
+pub struct OwnPointerEvents(Option<ByoPointerEvents>);
 
 impl OwnPointerEvents {
-    pub const NONE: Self = Self(ByoPointerEvents::None);
+    pub const NONE: Self = Self(Some(ByoPointerEvents::None));
 }
+
+type Picking<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static mut EventSubscriptions,
+        &'static mut OwnPointerEvents,
+    ),
+>;
 
 fn set_picking(
     commands: &mut Commands,
+    picking: &mut Picking,
     entity: Entity,
     events: Option<&str>,
     pointer_events: Option<&ByoPointerEvents>,
 ) {
-    let mut entity = commands.entity(entity);
-    let events = events.map(EventSubscriptions::parse);
-    let is_fit = |events: &EventSubscriptions| events.contains(&EventKind::from_wire("fit"));
-    match events.as_ref().is_some_and(is_fit) {
+    let events = events.map(EventSubscriptions::parse).unwrap_or_default();
+    match events.contains(&EventKind::from_wire("fit")) {
         // What it has heard still counts.
-        true => entity.insert_if_new(FitWatch::default()),
-        false => entity.remove::<FitWatch>(),
+        true => drop(commands.entity(entity).insert_if_new(FitWatch::default())),
+        false => drop(commands.entity(entity).remove::<FitWatch>()),
+    }
+    let own = OwnPointerEvents(pointer_events.cloned());
+    let Ok((mut old_events, mut old_own)) = picking.get_mut(entity) else {
+        commands.entity(entity).insert((events, own));
+        return;
     };
-    match events {
-        Some(events) => entity.insert(events),
-        None => entity.remove::<EventSubscriptions>(),
-    };
-    match pointer_events {
-        Some(value) => entity.insert(OwnPointerEvents(value.clone())),
-        None => entity.remove::<OwnPointerEvents>(),
-    };
+    if !(events.is_empty() && old_events.is_empty()) {
+        *old_events = events;
+    }
+    // If one has others, all are looked at again.
+    old_own.set_if_neq(own);
 }
 
 /// Reconcile `events` and `pointer-events` props onto `EventSubscriptions` and
@@ -1852,6 +1862,7 @@ fn set_picking(
 #[allow(clippy::type_complexity)]
 pub fn reconcile_picking(
     mut commands: Commands,
+    mut picking: Picking,
     views: Query<(Entity, &ViewProps), (With<Node>, Changed<ViewProps>)>,
     texts: Query<(Entity, &TextProps), Changed<TextProps>>,
     // Nested layers count as views.
@@ -1864,22 +1875,22 @@ pub fn reconcile_picking(
     >,
     windows: Query<(Entity, &WindowProps), Changed<WindowProps>>,
 ) {
+    let mut set = |entity, events: &Option<String>, pointer_events: &Option<ByoPointerEvents>| {
+        let (events, pointer_events) = (events.as_deref(), pointer_events.as_ref());
+        set_picking(&mut commands, &mut picking, entity, events, pointer_events);
+    };
     for (entity, props) in &views {
         let r = resolve_view_props(props);
-        let events = r.events.as_deref();
-        set_picking(&mut commands, entity, events, r.pointer_events.as_ref());
+        set(entity, &r.events, &r.pointer_events);
     }
     for (entity, props) in &texts {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
     for (entity, props) in &layers {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
     for (entity, props) in &windows {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
 }
 
@@ -1889,29 +1900,31 @@ pub fn reconcile_picking(
 pub fn inherit_pointer_events(
     mut commands: Commands,
     changed: Query<(), Or<(Changed<ByoNode>, Changed<OwnPointerEvents>)>>,
-    mut removed: RemovedComponents<OwnPointerEvents>,
-    objects: Query<(Entity, &ByoNode, Option<&OwnPointerEvents>, Has<Pickable>)>,
+    roots: Query<(Entity, &ByoNode)>,
+    mut objects: Query<(&ByoNode, Option<&OwnPointerEvents>, Option<&mut Pickable>)>,
 ) {
-    // Always read these, so that old ones don't come up later.
-    if removed.read().count() == 0 && changed.is_empty() {
+    if changed.is_empty() {
         return;
     }
-    let mut todo: Vec<(Entity, bool)> = objects
-        .iter()
-        .filter(|(_, node, ..)| node.parent.is_none())
-        .map(|(entity, ..)| (entity, true))
-        .collect();
+    let roots = roots.iter().filter(|(_, node)| node.parent.is_none());
+    let mut todo: Vec<(Entity, bool)> = roots.map(|(entity, _)| (entity, true)).collect();
     while let Some((entity, inherited)) = todo.pop() {
-        let Ok((_, node, own, ignored)) = objects.get(entity) else {
+        let Ok((node, own, pickable)) = objects.get_mut(entity) else {
             continue;
         };
-        let pickable = own.map_or(inherited, |o| o.0 == ByoPointerEvents::Auto);
-        if pickable && ignored {
-            commands.entity(entity).remove::<Pickable>();
-        } else if !pickable && !ignored {
-            commands.entity(entity).insert(Pickable::IGNORE);
+        let own = own.and_then(|o| o.0.as_ref());
+        let is_pickable = own.map_or(inherited, |o| *o == ByoPointerEvents::Auto);
+        let new = match is_pickable {
+            true => Pickable::default(),
+            false => Pickable::IGNORE,
+        };
+        match pickable {
+            Some(mut pickable) => drop(pickable.set_if_neq(new)),
+            // That is the same as the default.
+            None if is_pickable => {}
+            None => drop(commands.entity(entity).insert(new)),
         }
-        todo.extend(node.children.iter().map(|c| (*c, pickable)));
+        todo.extend(node.children.iter().map(|c| (*c, is_pickable)));
     }
 }
 

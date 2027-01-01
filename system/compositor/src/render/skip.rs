@@ -232,9 +232,25 @@ impl Last {
             archetype.is_empty() || skipped.any(|id| archetype.contains(*id))
         };
         let tables = &world.storages().tables;
+        let is_new = |tick: &UnsafeCell<Tick>| {
+            // SAFETY: Nothing else uses the world.
+            unsafe { *tick.get() }.is_newer_than(last, this)
+        };
         // Several archetypes can share one.
         let mut seen = HashSet::new();
         for archetype in world.archetypes().iter().filter(|a| !is_skipped(a)) {
+            // Rare components aren't in tables.
+            for id in archetype.sparse_set_components() {
+                let Some(set) = world.storages().sparse_sets.get(id) else {
+                    continue;
+                };
+                if self.ignored.contains(&id) {
+                    continue;
+                }
+                let entities = archetype.entities().iter().map(|e| e.id());
+                let new = entities.filter(|e| set.get_changed_tick(*e).is_some_and(is_new));
+                changes.entities.extend(new);
+            }
             let Some(table) = tables.get(archetype.table_id()) else {
                 continue;
             };
@@ -245,10 +261,6 @@ impl Last {
                 if self.ignored.contains(&id) {
                     continue;
                 }
-                let is_new = |tick: &UnsafeCell<Tick>| {
-                    // SAFETY: Nothing else uses the world.
-                    unsafe { *tick.get() }.is_newer_than(last, this)
-                };
                 let ticks = table.get_changed_ticks_slice_for(id).unwrap_or_default();
                 let new = ticks.iter().enumerate().filter(|(_, tick)| is_new(tick));
                 changes
