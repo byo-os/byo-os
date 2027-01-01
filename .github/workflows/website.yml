@@ -54,8 +54,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: live
-          path: website/public/live
+          path: live
       - run: npm ci --prefix website
+      - run: node website/scripts/live.mjs live
       - run: npm run build --prefix website
       - run: npm run check --prefix website
       - name: Try the playground

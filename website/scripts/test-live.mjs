@@ -20,10 +20,11 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1300, height: 950 } });
   page.on("pageerror", (e) => console.error(e.message));
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && console.error(m.text()));
   await page.goto(`http://127.0.0.1:${server.address().port}/try/`);
   await page.locator("[data-start]").click();
   const inside = page.frameLocator("byo-live iframe");
-  await inside.getByText("Counter").first().waitFor({ timeout: 90000 });
+  await inside.getByRole("button", { name: "Add One" }).waitFor({ timeout: 90000 }).catch(async (e) => { await page.screenshot({ path: join(dist, "../live.png") }); throw e; });
   await inside.getByRole("button", { name: "Add One" }).click();
   await page.waitForFunction(() => /^!press \d+ add/.test(document.querySelector("[data-event]").textContent), null, { timeout: 10000 });
   await page.locator("textarea").fill("+view a {");

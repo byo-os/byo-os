@@ -68,7 +68,7 @@ Photos in there have no children, no faces with masks, and nobody whom it could 
 
 ```sh
 cargo run -p byo-native -- build web playground calculator notes solitaire minefield gallery --release
-for a in playground calculator notes solitaire minefield gallery; do cp -R ../target/native/web/$a public/live/; done
+node scripts/live.mjs ../target/native/web   # all apps there, in one folder, without what a page doesn't need
 npm run build && node scripts/test-live.mjs
 ```
 

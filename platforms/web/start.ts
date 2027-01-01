@@ -25,7 +25,7 @@ const bytes = async (file: string) => new Uint8Array(await (await fetched(file))
 const isRead = (file: string) => file.startsWith("share/byo-os/") && !/\/assets\/|\.(?:png|svg|webp|ttf|otf)$/.test(file);
 
 async function run(root: HTMLElement) {
-    const app = await (await fetched("app.json")).json() as App;
+    const app = await (await fetched(root.dataset.app ?? "app.json")).json() as App;
     document.title = app.name;
     const files = app.files.filter(isRead);
     const [wasmer, program, ...contents] = await Promise.all([

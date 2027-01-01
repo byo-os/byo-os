@@ -155,13 +155,15 @@ class Desk:
 
     def windows(self):
         """The view of each window, by the ID of its app"""
+        self.ids = {}
         self.send("#unobserve window-info")
         self.send("#observe window-info")
         found = {}
         for one in self.hear(0.5):
             for props in re.findall(r"\+window-info (.*?)(?=\n\s*[-+@}]|$)", one, re.S):
-                app, view = re.search(r'app-id="?([^"\s]+)', props), re.search(r'view="?([^"\s]+)', props)
+                app, view, window = (re.search(rf'(?<![\w-]){name}="?([^"\s]+)', props) for name in ("app-id", "view", "window"))
                 if app and view:
+                    self.ids[app[1]] = window and window[1]
                     found[app[1]] = view[1] if ":" in view[1] else f"windows:{view[1]}"
         return found
 
@@ -181,6 +183,10 @@ class Desk:
             if view:
                 break
             time.sleep(1)
+        # It may be below others
+        if self.ids.get(app):
+            self.send(f".activate {self.ids[app]}")
+            time.sleep(0.6)
         # It comes out of its icon.
         last = None
         while view and last != (last := self.measure(view)):

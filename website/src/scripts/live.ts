@@ -1,6 +1,6 @@
 // The apps that run in this page. Each is in a frame of its own, and begins only when someone asks for it, as it is a few megabytes.
 interface Item { id: string; props: Record<string, string | true | undefined> }
-interface Inside extends Window { byo?: { send(text: string): void; tree: { items: Map<string, Item> } } }
+interface Inside extends Window { byo?: { send(text: string): void; tree?: { items: Map<string, Item> } } }
 
 const PAD = "playground-pad";
 
@@ -47,7 +47,7 @@ class Live extends HTMLElement {
     this.frame?.remove();
     const frame = this.frame = document.createElement("iframe");
     frame.title = button?.textContent ?? app;
-    frame.src = `${this.dataset.at}${app}/index.html`;
+    frame.src = `${this.dataset.at}${app}.html`;
     this.querySelector(".screen")!.append(frame);
     this.classList.add("loading");
     this.count = 0;
@@ -56,7 +56,7 @@ class Live extends HTMLElement {
       if (this.frame !== frame) return clearInterval(look);
       const inside = frame.contentWindow as Inside, root = frame.contentDocument?.querySelector<HTMLElement>("#byo");
       if (root?.dataset.process === "failed") { this.classList.remove("loading"); return clearInterval(look); }
-      const items = inside.byo && [...inside.byo.tree.items.values()];
+      const items = inside.byo?.tree && [...inside.byo.tree.items.values()]; // Before, `byo` is the element with that ID
       if (!items?.length) return;
       const pad = items.find((i) => i.id.endsWith(":" + PAD));
       if (this.classList.contains("loading")) {
@@ -74,7 +74,7 @@ class Live extends HTMLElement {
 
   draw() {
     const byo = (this.frame?.contentWindow as Inside | undefined)?.byo;
-    const pad = byo && [...byo.tree.items.values()].find((i) => i.id.endsWith(":" + PAD));
+    const pad = byo?.tree && [...byo.tree.items.values()].find((i) => i.id.endsWith(":" + PAD));
     if (!pad) return;
     const text = this.querySelector("textarea")!.value.replace(/[\x00-\x08\x0b-\x1f\x7f]/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
     byo.send(`!run ${this.count++} ${pad.id} text="${text}"`);

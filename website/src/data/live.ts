@@ -1,5 +1,5 @@
-// What runs in the browser. Each is built with `byo-native build web <id>`, and is in public/live/<id>, see README.md.
-import { existsSync, statSync, readdirSync } from "node:fs";
+// What runs in the browser. Each is built with `byo-native build web <id>`, and scripts/live.mjs puts them into public/live, see README.md.
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const folder = join(process.cwd(), "public/live");
@@ -11,8 +11,12 @@ export const live = [
   { id: "solitaire", name: "Solitaire", about: "You know this one." },
   { id: "minefield", name: "Minefield", about: "And this one." },
   { id: "gallery", name: "Control Gallery", about: "All our controls on a few pages." },
-].filter(({ id }) => existsSync(join(folder, id, "index.html")))
-  .map((app) => ({ ...app, megabytes: Math.max(1, Math.round(readdirSync(join(folder, app.id)).filter((f) => f.endsWith(".wasm")).reduce((all, f) => all + statSync(join(folder, app.id, f)).size, 0) / 1e6)) }));
+].filter(({ id }) => existsSync(join(folder, `${id}.html`)))
+  .map((app) => {
+    // The program, and what runs it
+    const files = [JSON.parse(readFileSync(join(folder, `${app.id}.json`), "utf8")).program, "sdk/pkg/wasmer_sdk_js_bg.wasm"];
+    return { ...app, megabytes: Math.round(files.reduce((all, file) => all + statSync(join(folder, file)).size, 0) / 1e6) };
+  });
 
 export const samples = [
   { name: "Counter", code: `+app-window main title="Counter" width=280 height=170 {

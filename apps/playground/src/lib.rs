@@ -13,17 +13,33 @@ const PAD: &str = "playground-pad";
 
 struct Playground {
     out: SharedOut,
-    /// What the last text has made at the top level, and has to go before the next one
-    made: Vec<(String, String)>,
+    /// What the last text has made
+    made: Made,
     /// How much was said, so that the same thing twice is something new
     count: u64,
 }
 
-/// What a text makes at the top level, or why it can't be used
-fn tops(text: &str) -> Result<Vec<(String, String)>, String> {
+/// The objects of a text, with their type and ID
+#[derive(Default)]
+struct Made {
+    named: Vec<(String, String)>,
+    /// Those at the top level if anything in them has no name, as that can only go with them
+    whole: Vec<(String, String)>,
+}
+
+impl Made {
+    /// What has to go before the next text. Those that it has, too, only change, so that they move from what they were.
+    fn old<'a>(&'a self, next: &'a Made) -> impl Iterator<Item = &'a (String, String)> {
+        let gone = self.named.iter().filter(|m| !next.named.contains(m));
+        self.whole.iter().chain(gone)
+    }
+}
+
+/// What a text makes, or why it can't be used
+fn made_by(text: &str) -> Result<Made, String> {
     let commands = parse(text).map_err(|e| e.to_string())?;
     let mut depth = 0;
-    let mut made = Vec::new();
+    let (mut named, mut tops, mut is_whole) = (Vec::new(), Vec::new(), false);
     for command in &commands {
         match command {
             Command::Push { .. } => depth += 1,
@@ -31,17 +47,25 @@ fn tops(text: &str) -> Result<Vec<(String, String)>, String> {
             Command::Upsert { id, .. } | Command::Patch { id, .. } if id == PAD => {
                 return Err(format!("{PAD} is taken"));
             }
-            Command::Upsert { kind, id, .. } if depth == 0 => {
-                if id == "_" {
+            Command::Upsert { id, .. } if id == "_" => {
+                if depth == 0 {
                     return Err("objects at the top level need a name here".to_owned());
                 }
-                made.push((kind.to_string(), id.to_string()));
+                is_whole = true;
             }
-            Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. } => {}
+            Command::Upsert { kind, id, .. } => {
+                let one = (kind.to_string(), id.to_string());
+                if depth == 0 {
+                    tops.push(one.clone());
+                }
+                named.push(one);
+            }
+            Command::Patch { .. } | Command::Destroy { .. } => {}
             _ => return Err("only +, @ and - work here".to_owned()),
         }
     }
-    Ok(made)
+    let whole = if is_whole { tops } else { Vec::new() };
+    Ok(Made { named, whole })
 }
 
 impl Playground {
@@ -50,13 +74,12 @@ impl Playground {
     }
 
     fn run(&mut self, text: &str) {
-        let made = match tops(text) {
+        let made = match made_by(text) {
             Ok(made) => made,
             Err(why) => return self.say(vec![val("error", why)]),
         };
         let mut all = String::new();
-        // Those that are still there only change, so that they move from what they were.
-        for (kind, id) in self.made.iter().filter(|m| !made.contains(m)) {
+        for (kind, id) in self.made.old(&made) {
             all += &format!("-{kind} {id}\n");
         }
         self.made = made;
@@ -103,7 +126,7 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
     out.batch(|em| byo_write!(em, +view {PAD} class="hidden" events="run"));
     let mut all = Playground {
         out,
-        made: Vec::new(),
+        made: Made::default(),
         count: 0,
     };
     byo_kit::input::read_from(io.input, |commands| {
@@ -118,9 +141,9 @@ mod tests {
 
     #[test]
     fn only_objects_are_taken() {
-        let found = tops("+view a { +button b label=Hi } +view c").unwrap();
-        let names: Vec<_> = found.iter().map(|(_, id)| id.as_str()).collect();
-        assert_eq!(names, ["a", "c"]);
+        let found = made_by("+view a { +button b label=Hi } +view c").unwrap();
+        let names: Vec<_> = found.named.iter().map(|(_, id)| id.as_str()).collect();
+        assert_eq!(names, ["a", "b", "c"]);
         for wrong in [
             "#claim button",
             "+view a {",
@@ -128,7 +151,24 @@ mod tests {
             "+view playground-pad",
             "!click 0 a",
         ] {
-            assert!(tops(wrong).is_err(), "{wrong}");
+            assert!(made_by(wrong).is_err(), "{wrong}");
         }
+    }
+
+    #[test]
+    fn what_is_not_in_the_next_text_goes() {
+        let gone = |before: &str, after: &str| {
+            let (before, after) = (made_by(before).unwrap(), made_by(after).unwrap());
+            before
+                .old(&after)
+                .map(|(_, id)| id.clone())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            gone("+view a { +text b +text c }", "+view a { +text c +text d }"),
+            ["b"]
+        );
+        assert_eq!(gone("+view a { +text b }", "+view a { +button b }"), ["b"]);
+        assert_eq!(gone("+view a { +text _ }", "+view a { +text _ }"), ["a"]);
     }
 }
