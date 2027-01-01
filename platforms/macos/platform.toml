@@ -2,6 +2,7 @@ title = "macOS"
 builds-on = ["macos"]
 runs-on = ["macos"]
 bundle = "app-bundle"
+icon = "Contents/Resources/app.icns"
 programs = "processes"
 looks = ["native", "byo"]
 provides = ["own-files", "system-files", "web", "network", "other-programs", "camera", "microphone", "hardware", "disks", "other-devices"]
@@ -18,6 +19,7 @@ program = "byo-apple"
 MACOSX_DEPLOYMENT_TARGET = "14.0"
 
 [info]
+CFBundleIconFile = "app"
 # The Dock would wait for the orchestrator, which macOS starts. The host puts itself there.
 LSUIElement = true
 LSMinimumSystemVersion = "14.0"

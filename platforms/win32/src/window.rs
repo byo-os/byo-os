@@ -2,6 +2,7 @@
 //!
 //! Nearly all calls here send messages to the window before they return. So nothing of the host may be borrowed then.
 
+use std::sync::OnceLock;
 use std::time::Instant;
 
 use byo_compositor::engine::{NodeId, WindowAsk, WindowState};
@@ -171,11 +172,43 @@ fn around(shape: Shape, dpi: u32) -> [i32; 4] {
     [-rect.left, top, rect.right, rect.bottom]
 }
 
+/// The icon of the app, in a size that the system says, from the file that `byo-native` puts next to the assets
+fn icon(width: SYSTEM_METRICS_INDEX, dpi: u32) -> Option<isize> {
+    let assets = std::env::var_os("BYO_ASSETS")?;
+    let file = std::path::Path::new(&assets).parent()?.join("app.ico");
+    let file = wide(file.to_str()?);
+    // SAFETY: the text lives as long as the call.
+    let icon = unsafe {
+        let side = GetSystemMetricsForDpi(width, dpi);
+        let file = PCWSTR(file.as_ptr());
+        LoadImageW(None, file, IMAGE_ICON, side, side, LR_LOADFROMFILE)
+    };
+    icon.ok().map(|icon| icon.0 as isize)
+}
+
+/// Show the icon of the app in the title bar and the taskbar, instead of that for programs without one.
+pub fn set_icon(window: HWND) {
+    static ICONS: OnceLock<[Option<isize>; 2]> = OnceLock::new();
+    let icons = ICONS.get_or_init(|| {
+        // SAFETY: only a call
+        let dpi = unsafe { GetDpiForWindow(window) }.max(96);
+        [SM_CXSMICON, SM_CXICON].map(|width| icon(width, dpi))
+    });
+    for (kind, icon) in [ICON_SMALL, ICON_BIG].into_iter().zip(icons) {
+        let Some(icon) = icon else {
+            continue;
+        };
+        let (kind, icon) = (WPARAM(kind as usize), LPARAM(*icon));
+        // SAFETY: the icon is never destroyed.
+        unsafe { SendMessageW(window, WM_SETICON, Some(kind), Some(icon)) };
+    }
+}
+
 /// Make a window, which isn't shown yet.
 pub fn make(state: &WindowState, owner: Option<HWND>) -> Result<HWND> {
     let title = wide(&state.title);
     // SAFETY: the texts live as long as the call.
-    unsafe {
+    let window = unsafe {
         CreateWindowExW(
             more_style(state),
             CLASS,
@@ -189,8 +222,12 @@ pub fn make(state: &WindowState, owner: Option<HWND>) -> Result<HWND> {
             None,
             None,
             None,
-        )
+        )?
+    };
+    if state.parent.is_none() {
+        set_icon(window);
     }
+    Ok(window)
 }
 
 /// Take in what is around the content, now that the host knows the window.

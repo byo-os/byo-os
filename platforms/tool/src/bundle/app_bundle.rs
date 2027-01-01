@@ -1,7 +1,6 @@
 //! `Notes.app`, for macOS and iOS.
 //!
-//! Its `Info.plist` doesn't say which files and addresses it opens, as no host passes them on yet. It has no icon either, as that would have
-//! to be made for each app.
+//! Its `Info.plist` doesn't say which files and addresses it opens, as no host passes them on yet.
 
 use std::path::Path;
 

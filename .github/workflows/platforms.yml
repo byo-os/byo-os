@@ -228,7 +228,7 @@ jobs:
       - uses: actions/checkout@v4
       # Icons and symbols. Without them, there would be simpler ones.
       - run: assets/nudge/fetch.sh
-      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 lld pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
       - run: cargo run -p byo-native -- build winui $APPS

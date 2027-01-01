@@ -2,8 +2,8 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::Result;
 use crate::apps::{folders, name_of};
+use crate::{Result, relocations};
 
 /// How files get to another place
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -105,5 +105,12 @@ pub fn put_program(from: &Path, to: &Path, way: Way) -> Result<()> {
     if way == Way::Link && std::fs::hard_link(from, to).is_ok() {
         return Ok(());
     }
-    put(from, to, Way::Copy)
+    put(from, to, Way::Copy)?;
+    if to.extension().is_some_and(|e| e == "exe") {
+        let mut data = std::fs::read(to).map_err(|e| format!("{}: {e}", to.display()))?;
+        if relocations::repair(&mut data) > 0 {
+            crate::write(to, data)?;
+        }
+    }
+    Ok(())
 }

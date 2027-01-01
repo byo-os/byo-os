@@ -168,6 +168,9 @@ impl Window {
             _events: events,
         };
         new.set_title();
+        if new.state.parent.is_none() {
+            win32::set_icon(handle);
+        }
         new.set_frame();
         new.set_owner(owner);
         new.set_size(owner);

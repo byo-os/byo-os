@@ -48,6 +48,7 @@ So end it before you start an app that has one of them.
 | `start` | Commands of `run` where it doesn't run by itself, such as in a simulator |
 | `target`, `toolchain`, `[env]` | For cargo |
 | `bundle` | `folder`, `app-bundle` or `web`, each is a file in [`src/bundle`](src/bundle) |
+| `icon` | Where the icon of the app goes, as an `.ico` or `.icns`, which is made from ours |
 | `programs` | `processes`, or `threads` of one program |
 | `looks` | `native`, `byo`, the usual one first |
 | `provides`, `[lacks]` | See [`APPS.md`](APPS.md#needs) |
