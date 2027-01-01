@@ -31,12 +31,6 @@ struct Action : QAction {
 
 namespace {
 
-bool is(const Props &props, const char *flag)
-{
-    const QString value = props.value(QLatin1String(flag));
-    return !value.isNull() && value != QLatin1String("false");
-}
-
 /// What comes after a tab would be at the right.
 QString line(const QString &label)
 {
@@ -130,7 +124,7 @@ void Menus::open(QMenu &menu, const Menu &look, Window &window)
 {
     m_open = look.id;
     m_pressed.reset();
-    window.menuOpens();
+    window.losesInput();
 
     QPoint at = QCursor::pos();
     if (!is(look.props, "at-pointer")) {

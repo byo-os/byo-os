@@ -41,8 +41,8 @@ public:
     int above() const { return m_above; }
     QSize contentSize() const { return {width(), height() - m_above}; }
     QPointF toContent(QPointF at) const { return at - QPointF(0, m_above); }
-    /// From now on, a menu gets all that people do.
-    void menuOpens();
+    /// From now on, a menu or dialog gets all that people do.
+    void losesInput();
 
 protected:
     void paintEvent(QPaintEvent *event) override;

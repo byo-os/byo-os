@@ -17,6 +17,12 @@ QColor Rgba::color() const
     return QColor::fromRgbF(part(r), part(g), part(b), isBlack ? asLight(a) : part(a));
 }
 
+bool is(const Props &props, const char *flag)
+{
+    const QString value = props.value(QLatin1String(flag));
+    return !value.isNull() && value != QLatin1String("false");
+}
+
 namespace {
 
 // Limits what a wrong number can do, as painters don't check any.
@@ -189,6 +195,11 @@ Menu menu(const QJsonValue &v)
     return {id(v["id"]), id(v["window"]), v["is_bar"].toBool(), rect(v["at"]), props(v["props"]), list(v["items"], item)};
 }
 
+Dialog dialog(const QJsonValue &v)
+{
+    return {id(v["id"]), maybeId(v["window"]), v["kind"].toString(), props(v["props"]), list(v["items"], item)};
+}
+
 WindowState window(const QJsonValue &v)
 {
     WindowState w;
@@ -346,7 +357,8 @@ bool Element::isSamePlace(const Element &other) const
 bool Frame::isEmpty() const
 {
     return windows.empty() && closed.empty() && asked.empty() && changed.empty() && removed.empty()
-        && !cursor && !isDark && !typing && keys.empty() && menus.empty() && menusGone.empty();
+        && !cursor && !isDark && !typing && keys.empty() && menus.empty() && menusGone.empty()
+        && dialogs.empty() && dialogsGone.empty();
 }
 
 Frame Frame::parse(const QJsonObject &json)
@@ -369,6 +381,8 @@ Frame Frame::parse(const QJsonObject &json)
             f.keys.push_back(key["key"].toString());
     f.menus = list(json["menus"], ::menu);
     f.menusGone = list(json["menus_gone"], ::id);
+    f.dialogs = list(json["dialogs"], ::dialog);
+    f.dialogsGone = list(json["dialogs_gone"], ::id);
     f.isMoving = json["is_moving"].toBool();
     return f;
 }

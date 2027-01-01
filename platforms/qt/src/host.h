@@ -2,6 +2,7 @@
 #pragma once
 
 #include "appearance.h"
+#include "dialogs.h"
 #include "drawing.h"
 #include "engine.h"
 #include "menus.h"
@@ -62,6 +63,7 @@ private:
     std::map<NodeId, std::unique_ptr<Window>> m_windows;
     Tree m_tree;
     Menus m_menus{*this};
+    Dialogs m_dialogs{*this};
     QTimer m_timer, m_pictureTimer;
     QElapsedTimer m_last;
     std::atomic<bool> m_isWoken = false;

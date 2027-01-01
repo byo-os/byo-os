@@ -486,9 +486,9 @@ void Window::releaseAll()
     pointerLeaves();
 }
 
-void Window::menuOpens()
+void Window::losesInput()
 {
-    // The button that opens it was pressed, and the menu gets the release.
+    // The button that opens a menu was pressed, and the menu gets the release.
     for (const NodeId id : {std::exchange(m_pressed, 0), std::exchange(m_finger, {}).widget})
         if (Widget *widget = m_host.tree().widget(id))
             widget->cancel();

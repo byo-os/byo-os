@@ -250,12 +250,14 @@ void Host::apply(Frame &&frame)
         const auto it = m_windows.find(id);
         if (it == m_windows.end())
             continue;
+        m_dialogs.windowCloses(id);
         // Qt would delete those that belong to it.
         for (const auto &[other, window] : m_windows)
             if (window->parentWidget() == it->second.get())
                 window->leaveParent();
         m_windows.erase(it);
     }
+    m_dialogs.apply(frame.dialogs, frame.dialogsGone);
     for (const ImageId id : frame.unused)
         m_drawing.pictures.remove(id);
     for (const WindowAsk &ask : frame.asked)

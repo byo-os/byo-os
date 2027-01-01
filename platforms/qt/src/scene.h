@@ -104,6 +104,8 @@ struct TextLook {
 };
 
 using Props = QMap<QString, QString>;
+/// Whether a flag is there, and not `false`
+bool is(const Props &props, const char *flag);
 
 struct WidgetLook {
     QString name;
@@ -171,6 +173,18 @@ struct Menu {
     std::vector<MenuItem> items;
 };
 
+/// A question, or a dialog for choosing files
+struct Dialog {
+    NodeId id = 0;
+    /// The one that it is about, if there is one
+    std::optional<NodeId> window;
+    /// `alert` or `files`
+    QString kind;
+    Props props;
+    /// The buttons of a question
+    std::vector<MenuItem> items;
+};
+
 struct WindowAsk {
     NodeId window = 0;
     QString what;
@@ -210,6 +224,8 @@ struct Frame {
     /// Those that are new or different, each with all that is in it
     std::vector<Menu> menus;
     std::vector<NodeId> menusGone;
+    std::vector<Dialog> dialogs;
+    std::vector<NodeId> dialogsGone;
     bool isMoving = false;
 
     bool isEmpty() const;

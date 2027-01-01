@@ -20,7 +20,7 @@ less, and nothing else to install.
 There is only one `QWidget` for each window, and no others in it but its menu bar. Everything is drawn into it from the back to the front, and a widget is just one of the things that are drawn, with `QStyle::drawControl`. So between any two of our own
 views, there can be a widget of the platform, and it is cut off, scrolled, covered and faded like everything else. Real child widgets are always above all that their window draws, so a menu of ours couldn't be on top of a button.
 
-The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. Only menus are real ones: `QMenu`, also for a `select`, and a `QMenuBar` above the content.
+The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. Only menus and dialogs are real ones: `QMenu`, also for a `select`, a `QMenuBar` above the content, and `QMessageBox` and `QFileDialog`.
 
 ## Files
 
@@ -34,6 +34,7 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 | `drawing`, `lines`, `shadows`, `pictures`, `glyphs` | Draw everything |
 | `widgets/` | A file for each kind of widget |
 | `menus` | Menus and menu bars |
+| `dialogs` | Questions, and dialogs for choosing files |
 | `appearance` | Dark or light |
 | `access` | Screen readers |
 
@@ -46,10 +47,16 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 - **Toolbars and rows of sidebars** are only drawn behind what is in them (`isBehind`), where our layout has them. What someone does there goes to the engine, and the widget only knows whether the pointer is on it. How high toolbars are
   is told to the themes with the colors, so what we draw in them fits, too. Each toolbar is below the title bar, also the one of a window with `decorations=overlay`.
 - **Names in toolbars** are next to the icons if people have chosen that in KDE, except for buttons in groups. If there is less space, only the icon is drawn.
-- **Dialogs**: a window with `parent` is a `Qt::Dialog`, which desktops put in the middle of that, and blocks it with `modal`. If it gets another size before someone has used it, its middle stays where it is. On Wayland, the desktop decides
+- **Windows with `parent`**: such a window is a `Qt::Dialog`, which desktops put in the middle of that, and blocks it with `modal`. If it gets another size before someone has used it, its middle stays where it is. On Wayland, the desktop decides
   about that.
 - **Menus**: what changes in one is changed in its `QAction`s, so it stays open. Their keys are only text, as the engine has all shortcuts. While one is open, the engine hears that all keys and buttons are up. Someone who presses next to it
   only closes it, and the window doesn't get that press, as with our own.
+- **Questions** are a `QMessageBox`, or a dialog that looks like one if there is a field. Their order and looks come from the role of each button (`AcceptRole`, `RejectRole`, `DestructiveRole` or `ActionRole`). The icon is the one that the
+  app wants if the theme has it (`fd:`), or else the one of Qt: a warning if something can be destroyed, a question if there are several buttons, or else information. As everywhere in Qt, `title` isn't bold.
+- **Files** are chosen in a `QFileDialog`, which is the one of KDE, GTK or the portal if Qt has a plugin for that. If the name has no ending of the filter, we add one. Whether to replace a file is only asked by us if nobody has
+  asked about exactly that name: the dialog closes for this, and opens again at “Cancel”. For one for files that changes while it is open, another one opens.
+- **Dialogs never stop us**: they open with `open()` or `show()`, which don't wait. Only the file dialog of Qt itself shows some errors in a loop of its own, and ours goes on in that, too, as it is made of timers of Qt. So such a dialog
+  is only deleted once that loop has ended (`dispose`), even if its window is gone.
 - **Menu bars** are a child of the window, and the engine only knows what is below them (`Window::above`). If the desktop has one bar for all windows, Qt puts it there, and it takes no space. Alt goes there as in all programs with Qt, if
   the style wants that, but no letters with Alt do: they are for the engine.
 - **Dark or light** is what the engine says. If the colors of the platform fit, they are used as they are. Otherwise, there are those of Breeze, with the accent of the platform. Before Qt 6.8, title bars can't be told.
@@ -59,6 +66,7 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 - `switch`: Qt has none, so we draw it.
 - `variant=danger` looks like an ordinary button, and `from` of a slider and `size` do nothing, as no style has anything for these.
 - `tone` of a button in a toolbar does nothing, as no style has anything for it. With `solid`, it has a frame, and the toolbar has no background.
+- `multiple` does nothing in dialogs for folders, as Qt can only choose one.
 - `danger` and pictures such as `$img(3)` in menus do nothing. In a menu bar outside of the window, items don't show their keys.
 - Lines between things in a toolbar are ours, as they aren't widgets.
 - `decorations=overlay` has an ordinary title bar above the content, as Qt 6.4 can't put anything below it. So nothing ever covers the content, and `Covered` isn't sent.
