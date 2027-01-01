@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Xóa sạch “{name}” và cài đặt {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Mọi tệp và hệ thống trên đĩa này sẽ bị xóa. Bạn không thể hoàn tác thao tác này."
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Khởi động máy tính từ đĩa quang hoặc ổ USB để cài đặt hệ thống."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Mọi tệp và hệ thống trên đĩa này sẽ bị xóa. Bạn không thể hoàn tác thao tác này."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "Bạn có thể dùng thử {system} mà không thay đổi gì trên máy tính này, hoặc cài đặt vào đĩa. Mọi việc bạn làm khi dùng thử sẽ mất khi khởi động lại."

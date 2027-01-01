@@ -453,7 +453,7 @@ msgid "Erase “{name}” and install {system}?"
 msgstr ""
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgid "You can’t undo this action."
 msgstr ""
 
 #: apps/installer/src/window.rs

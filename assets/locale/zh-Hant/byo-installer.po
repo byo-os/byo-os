@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "要清除「{name}」並安裝 {system} 嗎？"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "此磁碟上的所有檔案和系統都會被刪除。此動作無法復原。"
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "從光碟或 USB 隨身碟啟動電腦以安裝系統。"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "此磁碟上的所有檔案和系統都會被刪除。此動作無法復原。"
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "你可以試用 {system}，不更改這部電腦上的任何內容，也可以將它安裝到磁碟上。試用期間所做的一切都會在重新啟動後遺失。"

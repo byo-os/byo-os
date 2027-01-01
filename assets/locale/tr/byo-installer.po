@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "“{name}” silinip {system} yüklensin mi?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Bu diskteki tüm dosyalar ve sistemler silinecek. Bu işlemi geri alamazsınız."
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Sistemi yüklemek için bilgisayarı bir diskten veya USB sürücüsünden başlatın."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Bu diskteki tüm dosyalar ve sistemler silinecek. Bu işlemi geri alamazsınız."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "Bu bilgisayarda hiçbir şeyi değiştirmeden {system} sistemini deneyebilir veya bir diske yükleyebilirsiniz. Denerken yaptığınız her şey yeniden başlattığınızda kaybolur."

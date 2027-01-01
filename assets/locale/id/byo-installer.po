@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Hapus “{name}” dan instal {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Semua file dan sistem di disk ini akan dihapus. Anda tidak dapat mengurungkan tindakan ini."
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Nyalakan komputer dari disk atau drive USB untuk menginstal sistem."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Semua file dan sistem di disk ini akan dihapus. Anda tidak dapat mengurungkan tindakan ini."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "Anda dapat mencoba {system} tanpa mengubah apa pun di komputer ini, atau menginstalnya di disk. Semua yang Anda lakukan saat mencoba akan hilang saat komputer dimulai ulang."

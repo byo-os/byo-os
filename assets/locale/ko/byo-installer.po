@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "‘{name}’ 디스크를 지우고 {system} 시스템을 설치하겠습니까?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "이 디스크의 모든 파일과 시스템이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "시스템을 설치하려면 광학 디스크 또는 USB 드라이브로 컴퓨터를 시동하세요."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "이 디스크의 모든 파일과 시스템이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "이 컴퓨터를 변경하지 않고 {system} 시스템을 체험하거나 디스크에 설치할 수 있습니다. 체험하는 동안 작업한 내용은 다시 시작하면 모두 사라집니다."

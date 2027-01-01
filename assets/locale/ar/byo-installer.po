@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "هل تريد مسح \"{name}\" وتثبيت {system}؟"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "ستُحذف جميع الملفات والأنظمة على هذا القرص. لا يمكنك التراجع عن هذا الإجراء."
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "ابدأ تشغيل الكمبيوتر من أسطوانة أو محرك USB لتثبيت النظام."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "ستُحذف جميع الملفات والأنظمة على هذا القرص. لا يمكنك التراجع عن هذا الإجراء."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "يمكنك تجربة {system} دون تغيير أي شيء على هذا الكمبيوتر، أو تثبيته على قرص. كل ما تفعله أثناء التجربة سيُفقد عند إعادة التشغيل."

@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "「{name}」を消去して{system}をインストールしますか？"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "このディスクにあるすべてのファイルとシステムが削除されます。この操作は取り消せません。"
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "システムをインストールするには、光学ディスクまたはUSBドライブからコンピューターを起動してください。"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "このディスクにあるすべてのファイルとシステムが削除されます。この操作は取り消せません。"
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "このコンピューターを何も変更せずに{system}を試すことも、ディスクにインストールすることもできます。試用中に行ったことは、再起動するとすべて失われます。"

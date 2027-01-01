@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "למחוק את ״{name}״ ולהתקין את {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "כל הקבצים והמערכות בדיסק הזה יימחקו. לא ניתן לבטל את הפעולה הזו."
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "הפעילו את המחשב מדיסק או מכונן USB כדי להתקין את המערכת."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "כל הקבצים והמערכות בדיסק הזה יימחקו. לא ניתן לבטל את הפעולה הזו."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "אפשר להתנסות ב-{system} בלי לשנות דבר במחשב הזה, או להתקין אותה בדיסק. כל מה שתעשו בזמן ההתנסות יאבד בהפעלה מחדש."

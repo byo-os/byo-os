@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "«{name}» پاک و {system} نصب شود؟"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "همهٔ پرونده‌ها و سامانه‌های روی این دیسک حذف می‌شوند. این کار قابل واگرد نیست."
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "برای نصب سامانه، رایانه را از دیسک نوری یا درایو USB راه‌اندازی کنید."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "همهٔ پرونده‌ها و سامانه‌های روی این دیسک حذف می‌شوند. این کار قابل واگرد نیست."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "می‌توانید {system} را بدون تغییر چیزی در این رایانه امتحان کنید، یا آن را روی دیسکی نصب کنید. هر کاری که هنگام امتحان انجام دهید با راه‌اندازی دوباره از دست می‌رود."

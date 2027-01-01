@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "“{name}” को मिटाकर {system} इंस्टॉल करें?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "इस डिस्क की सभी फ़ाइलें और सिस्टम डिलीट हो जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "सिस्टम इंस्टॉल करने के लिए कंप्यूटर को डिस्क या USB ड्राइव से स्टार्ट करें।"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "इस डिस्क की सभी फ़ाइलें और सिस्टम डिलीट हो जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "आप इस कंप्यूटर पर कुछ भी बदले बिना {system} आज़मा सकते हैं, या उसे किसी डिस्क पर इंस्टॉल कर सकते हैं। आज़माते समय आप जो भी करते हैं, वह रीस्टार्ट करने पर खो जाता है।"

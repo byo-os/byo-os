@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Apagar “{name}” e instalar {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Todos os ficheiros e sistemas neste disco serão eliminados. Não é possível anular esta ação."
+msgid "You can’t undo this action."
+msgstr "Não é possível anular esta ação."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Arranque o computador a partir de um disco ou de uma unidade USB para instalar o sistema."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Todos os ficheiros e sistemas neste disco serão eliminados. Não é possível anular esta ação."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "Pode experimentar {system} sem alterar nada neste computador ou instalá-lo num disco. Tudo o que fizer durante a experiência perde-se ao reiniciar."

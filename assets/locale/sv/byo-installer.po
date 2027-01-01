@@ -455,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "Vill du radera ”{name}” och installera {system}?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Alla filer och system på skivan raderas. Du kan inte ångra den här åtgärden."
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -489,6 +489,9 @@ msgstr ""
 #: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Starta datorn från en skiva eller USB-enhet för att installera systemet."
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Alla filer och system på skivan raderas. Du kan inte ångra den här åtgärden."
 
 #~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
 #~ msgstr "Du kan prova {system} utan att ändra något på den här datorn, eller installera det på en skiva. Allt du gör medan du provar går förlorat när du startar om."
