@@ -62,6 +62,9 @@ in
 
   # What the installer puts into the new system
   environment.etc."byo-os-source".source = source;
+  environment.etc."byo-os/install-nixos".source = pkgs.writeShellScript "install-nixos" (
+    builtins.readFile ./install-nixos
+  );
 
   networking.hostName = brand.COMPUTER;
   image.baseName = lib.mkForce "byo-os-nixos-${pkgs.stdenv.hostPlatform.linuxArch}";

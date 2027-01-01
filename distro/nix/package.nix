@@ -40,14 +40,17 @@ let
         impureEnvVars = lib.fetchers.proxyImpureEnvVars;
         SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
         outputHashMode = "recursive";
-        outputHash = "sha256-pKpsCwVe2IzYcZwiDP6SdNDpE5bJsvK7WfF6JcE6IP0=";
+        outputHash = "sha256-bJFELbdwHfxD4lNtBeSFVHib+cBzmmTJTXJ0+a2eeKk=";
       }
       ''
         cp -r ${../../assets/fonts/fetch.sh} fonts.sh
+        cp ${../../assets/fonts/fetch-tuned.sh} tuned.sh
         cp -r ${../../assets/nudge} nudge
         chmod -R u+w nudge
         mkdir -p $out
         sh fonts.sh $out/noto
+        sh tuned.sh
+        mv tuned $out/tuned
         sh nudge/fetch.sh
         mv nudge $out/nudge
       '';
@@ -108,7 +111,7 @@ rustPlatform.buildRustPackage {
 
   # Its cargo doesn't care about the version in rust-toolchain.toml, which byo-remote reads.
   postPatch = ''
-    cp -r ${assets}/noto assets/fonts/noto
+    cp -r ${assets}/noto ${assets}/tuned assets/fonts/
     chmod -R u+w assets
     cp -r --no-preserve=mode ${assets}/nudge/. assets/nudge/
   '';
@@ -123,9 +126,7 @@ rustPlatform.buildRustPackage {
     PREFIX=$out SYSCONFDIR=$out/etc UNITDIR=$out/lib/systemd/system QT_PLUGINS=${qt6.qtbase.qtPluginPrefix} \
       BUILD=no FETCH=no PROFILE=${stdenv.hostPlatform.rust.rustcTarget}/release REVISION=${revision} \
       system/boot/install.sh
-    install -Dm755 ${./install-nixos} $out/lib/byo-os/install-nixos
-    mkdir -p $out/share/byo-os/installer
-    substitute ${./flavor.toml} $out/share/byo-os/installer/flavor.toml --subst-var out
+    install -Dm644 ${./flavor.toml} $out/share/byo-os/installer/flavor.toml
     runHook postInstall
   '';
   postFixup = ''
