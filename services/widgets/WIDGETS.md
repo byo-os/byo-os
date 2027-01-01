@@ -42,6 +42,10 @@ live = true                       # the provider runs for as long as someone see
 app = "byo-agenda"                # the ID of the `application`
 widget = "day-icon"
 while-running = true              # only while the app runs. Otherwise always
+
+[[badge]]
+app = "byo-notes"                 # how much is new in it, see below
+widget = "count"
 ```
 
 `service` is like `app`, for a daemon in `system.toml`.
@@ -184,6 +188,18 @@ the app doesn't run. An app that runs can have another one meanwhile:
 
 An app can only do that for itself. Settings > Appearance can turn all of them off, which is `live-icons` in the domain [`widgets`](../settings/SETTINGS.md).
 There are icons for Calendar, Weather, Task Manager (while it runs), and the clocks of GNOME and KDE.
+
+## Badges of apps
+
+With a `[[badge]]`, a provider says how much is new in an app, so that its [badge](../apps/APPS.md#badges) is also right while the app is
+closed. It gets `?timeline` with `size=badge`, and answers with entries that have nothing but a `badge`, also for later:
+
+```
++entry a at=1798761600 badge=2 +entry b at=1798790400 badge=3
+```
+
+In Rust, that is `Timeline::badge`. It is asked again at `reload`, but not more often than every 15 minutes, and at once if its `version`
+changes. An empty `badge`, or none at that time, is 0. As long as the app runs, what it says itself counts.
 
 ## Live activities
 

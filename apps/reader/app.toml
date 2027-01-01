@@ -14,6 +14,7 @@ arguments = "%U"
 types = ["application/epub+zip", "text/x-opml", "text/x-opml+xml", "application/rss+xml", "application/atom+xml"]
 schemes = ["feed"]
 continues = ["org.byo.Reader.article"]
+background = 30
 
 services = ["assistant", "dictation", "dictionary", "files", "fonts", "share", "speech"]
 needs = ["web"]

@@ -11,6 +11,7 @@ Categories=Office;Network;News;Feed;Viewer;
 MimeType=application/epub+zip;text/x-opml;text/x-opml+xml;application/rss+xml;application/atom+xml;x-scheme-handler/feed;
 StartupWMClass=org.byo.Reader
 X-BYO-Protocol=true
+X-BYO-Background=30
 X-BYO-Continue=org.byo.Reader.article;
 OnlyShowIn=BYO;
 Actions=settings;

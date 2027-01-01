@@ -10,6 +10,7 @@ accent = "#a855f7"
 arguments = "%U"
 types = ["audio/x-m4b"]
 schemes = ["podcast", "itpc"]
+background = 30
 
 services = ["files", "media", "preview", "share"]
 needs = ["web"]

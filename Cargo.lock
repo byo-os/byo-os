@@ -2268,6 +2268,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-background"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-backup"
 version = "0.1.0"
 dependencies = [

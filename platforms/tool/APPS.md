@@ -34,6 +34,7 @@ arguments = "--settings"
 | `own-icon`, `accent` | `X-BYO-Icon`, `X-BYO-Accent` | |
 | `types`, `schemes` | `MimeType` | Schemes without `x-scheme-handler/` |
 | `shares`, `continues` | `X-BYO-Share`, `X-BYO-Continue` | |
+| `background` | `X-BYO-Background` | Minutes, see [`BACKGROUND.md`](../../services/background/BACKGROUND.md) |
 | `hidden` | `NoDisplay` | |
 | `action` | `Actions` | With `program` if it isn't that of the app |
 | `entry = false` | | It has no entry. |

@@ -75,6 +75,9 @@ It is missing for messages that were written on another own device, as only that
 In the domain `chat`: `receipts` and `writing` (whether others are told, and one is told), `notify`, and `download` for pictures up to 20 MB, which come by
 themselves then.
 
+How many messages are unread, without those of muted conversations, is the [badge](../apps/APPS.md#badges) of `byo-chat`, also while it is
+closed. That is in Settings > Notifications, as for all apps.
+
 ## How it works
 
 **Events.** Everything is an event that never changes: a text, an edit, a deletion or a reaction. Its ID is the device and a number, which is never lower than
