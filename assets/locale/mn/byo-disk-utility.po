@@ -1,0 +1,1019 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Дискийн имиж нээх…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Сонгосноос шинэ имиж үүсгэх…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Диск"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Залгах"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Түгжээг тайлах…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Гаргах"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Анхны тусламж"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Хуваах"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Арилгах…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Имижээс сэргээх…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Дискийн хэрэгсэл"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Түгжээг тайлах"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Салгах"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Арилгах"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Сэргээх"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Энэ диск эвдэрч байна. Файлаа өөр диск рүү хуулаад энэ дискийг солино уу."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Дискүүдийг уншиж чадсангүй"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Диск алга"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "{disk} дээр"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Систем ашиглаж байна. Арилгах боломжгүй."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Үүнийг ашиглаж буй нь: {by, select, swap {систем (swap зай)} pool {ZFS пүүл} group {ботийн бүлэг} raid {RAID массив} btrfs {хэд хэдэн диск дээрх Btrfs файлын систем} other {өөр төхөөрөмж}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Шифрлэсэн"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, шифрлэсэн"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Энэ дискэнд хуваалт үүсгэх зай алга."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Энэ диск хоосон эсвэл тодорхойгүй форматтай байна. Ашиглахын тулд дискийг арилгана уу."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Сул зай"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Ашигласан"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Сул"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "SSD диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Хатуу диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Боломжгүй"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "Хэвийн"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Эвдэрч байна"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Багтаамж"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Хуваалтын хүснэгт"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Хуваалт"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Холболт"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART төлөв"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Серийн дугаар"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Залгаагүй"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Залгах цэг"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Формат"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Өөрчлөх хуваалт эсвэл сул зайг сонгоно уу."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "“Хэрэгжүүлэх” товчийг дарах хүртэл юу ч өөрчлөгдөхгүй."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Төлөвлөсөн өөрчлөлт"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Сүүлийн өөрчлөлтийг буцаах"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Хуваалт нэмэх…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Хэмжээг өөрчлөх…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Дискийг арилгах"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Ботийг арилгах"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Хуваалт нэмэх"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "“{name}” дискийг арилгах"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "Нэргүй"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "{size} хүртэл"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Түгжээг тайлах: “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Энэ ботийн нууц үгийг оруулна уу."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "“{name}” гэсэн нэрийг өөрчлөх"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Хэмжээг оруулна уу. Хамгийн бага нь {least}, хамгийн их нь {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "“{name}” хуваалтын хэмжээг өөрчлөх"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Хэмжээг өөрчлөх"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Энэ хооронд диск салсан эсвэл өөрчлөгдсөн байна. Юу ч өөрчлөөгүй. Дискийг шалгаад дахин оролдоно уу."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Таны компьютер энэ дискээс ажиллаж байна."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Энэ боть системд шаардлагатай."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Энэ диск зөвхөн уншигдана."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Эхлээд боть сонгоно уу."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Энэ ботид үүнийг дэмждэггүй."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Энэ дискийг гаргах боломжгүй."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Энэ диск хуваалтын хүснэгтгүй байна. Үүсгэхийн тулд дискийг арилгана уу."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Эхлээд энэ ботийн түгжээг тайлна уу."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Энэ ботид залгаж болох файлын систем алга."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Энэ ботийг аль хэдийн залгасан байна."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Энэ ботийг залгаагүй байна."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Энэ боть түгжээгүй байна."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Эхлээд диск эсвэл хуваалт сонгоно уу."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "“{disk}” дискийн имижийг тэр диск дээр нь хадгалах боломжгүй. Өөр диск дээрх файлыг сонгоно уу."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” байхгүй болсон байна."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Танд “{name}” файлыг нээх зөвшөөрөл байхгүй."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "“{name}” файлыг уншиж чадсангүй: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” нь файл биш байна."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” хоосон байна."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” шахагдсан байна. Эхлээд задлаад дараа нь имижийг сэргээнэ үү."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” бол {program} программын виртуал диск байна. Зөвхөн .iso, .img зэрэг түүхий имижийг сэргээх боломжтой."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” бол Apple-ийн дискийн имиж байна. Зөвхөн .iso, .img зэрэг түүхий имижийг сэргээх боломжтой."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Нийт {total} өгөгдлөөс {done} уншаад зогслоо."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done} уншсаны дараа алдаа гарлаа: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Дискийн имижид хүрэлцэх сул зай алга."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Бичиж чадсангүй: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI системийн хуваалт"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS ачаалах хуваалт"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft-ын нөөцөлсөн хуваалт"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows сэргээх хуваалт"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Ачаалагчийн хуваалт"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Swap зай"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD карт"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Дискийн имиж"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Шифрлэсэн боть"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM боть"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID боть"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Гэмтсэн сектор"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Температур"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} цаг"
+msgstr[1] "{count} цаг"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Ажилласан хугацаа"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Дискийн үйлчилгээ ажиллахгүй байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Нууц үг оруулаагүй байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Танд үүнийг хийх зөвшөөрөл байхгүй."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Ашиглагдаж байна. Үүн дээрх файлыг нээсэн аппуудаас гараад дахин оролдоно уу."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Аль хэдийн залгасан байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Залгаагүй байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Диск хариу өгөхгүй байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Дискийн үйлчилгээ дискийг нээсэнгүй: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Диск салсан байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Нууц үг буруу байж магадгүй."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Энэ диск хуваалтын хүснэгтгүй байна."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Файлын системд засаж чадаагүй алдаа байна. Хэмжээг өөрчлөөгүй."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Файлыг уншиж чадсангүй: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS контейнер"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot системийн контейнер"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Сэргээх контейнер"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Ачаалах хуваалт"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Хуваалтын хүснэгт"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "“{name}” программыг эхлүүлж чадсангүй: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” гэнэт зогслоо."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "“{name}” программын хариултыг уншиж чадсангүй."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” гаралтгүй байна."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” оролтгүй байна."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Энэ имижид нээж болох зүйл алга."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS бүх өгөгдлийг диск рүү бичээгүй байна."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Цуцалж байна…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Эхлээд төлөвлөсөн өөрчлөлтийг хэрэгжүүлэх эсвэл цуцална уу."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Диск өөрчлөгдсөн тул төлөвлөсөн өөрчлөлтийг хүчингүй болголоо."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Анхны тусламж “{name}” дискээс алдаа илрүүллээ."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Дискийн имижийг нээж чадсангүй. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Энэ диск дээрх одоогийн үйлдэл дуустал хүлээнэ үү."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” файлыг нээж байна"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Файлын систем үүсгэх программууд суугаагүй байна."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Хэмжээг оруулна уу, жишээ нь 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Энэ нь хэмжээ биш байна."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Ийм хэмжээ байх боломжгүй."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Дискийн имиж"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Дискийн имиж нээх"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Имижээс сэргээх"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Дискийн имиж үүсгэх"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Шинэ имиж…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID хуваалтын хүснэгт"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} форматад нэр хамгийн ихдээ {count} тэмдэгттэй байж болно."
+msgstr[1] "{format} форматад нэр хамгийн ихдээ {count} тэмдэгттэй байж болно."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} форматад нэр “{character}” тэмдэгт агуулж болохгүй."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Нэр “-” эсвэл “%” тэмдэгтээр эхэлж болохгүй."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” хуваалтыг ашиглаж буй нь: {by, select, swap {систем (swap зай)} pool {ZFS пүүл} group {ботийн бүлэг} raid {RAID массив} btrfs {хэд хэдэн диск дээрх Btrfs файлын систем} other {өөр төхөөрөмж}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Дотоод"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Гадаад"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Дискийн имиж"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Виртуал"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Энэ хуваалт байхгүй болсон байна."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Энэ шинэ хуваалтыг устгаад өөр хэмжээтэй хуваалт нэмнэ үү."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Зөвхөн файлын системтэй хуваалтын хэмжээг өөрчлөх боломжтой."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Энэ компьютер дээр {format} хуваалтын хэмжээг өөрчлөх боломжгүй."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Хэр хэмжээнд хүртэл багасгаж болохыг мэдэхийн тулд эхлээд энэ ботийг залгана уу."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Энэ хуваалтын хэмжээг өөрчлөх сул зай алга."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Зөвхөн хуваалтыг устгах боломжтой."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Хэмжээ нь хамгийн багадаа {least}, хамгийн ихдээ {most} байна."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Master Boot Record хүснэгттэй диск хамгийн ихдээ 4 хуваалттай байж болно."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Энэ хуваалтад хүрэлцэх сул зай алга."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Энэ диск өргөтгөсөн хуваалттай бөгөөд үүнийг одоогоор дэмждэггүй."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} форматад GUID хуваалтын хүснэгт шаардлагатай."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} форматад хамгийн багадаа {size} шаардлагатай."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} хамгийн ихдээ {size} байж болно."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "“{name}” системд шаардлагатай."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "серийн дугаар {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "шифрлэсэн"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} ашигласан"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "болон өөр {count} боть"
+msgstr[1] "болон өөр {count} боть"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Диск: {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Залгасан ботийг эхлээд салгана."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Үүн дээрх бүх зүйл устна."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Үүнийг доторх бүх файлын хамт устгана:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "“{title}” дискийг арилгах уу?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "“{title}” диск дээрх бүх зүйлийг “{image}” имижээр орлуулах уу?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Устгасан хуваалт дээрх бүх файл алга болно."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Эхлээд файлаа нөөцөлнө үү. Дуусах хүртэл дискийг салгах юм уу компьютерийг унтрааж болохгүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "“{title}” дискэнд өөрчлөлтийг хэрэгжүүлэх үү?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Анхны тусламж файлын системийн алдааг шалгана. Дуусах хүртэл ботийг ашиглах боломжгүй байж магадгүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Анхны тусламж файлын системийн алдааг шалгана."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "“{title}” дискэнд анхны тусламж ажиллуулах уу?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Ажиллуулах"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Анхны тусламж файлын системээс алдаа илрүүллээ. Засах явцад гэмтсэн файл устаж болзошгүй. Энэ боть дээрх файл хэрэгтэй бол эхлээд өөр диск рүү хуулна уу."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "“{title}” дискийг засах уу?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Засах"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "“{name}” хуваалтыг устгах ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Хуваалт нэмэх ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "“{name}” хуваалтыг нэмэх ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "“{name}” хуваалтын хэмжээг өөрчлөх: {old} → {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "“{name}” гэснийг устгаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Хуваалт нэмж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "“{name}” хуваалтыг нэмж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "“{name}” хуваалтын хэмжээг өөрчилж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "“{title}” дискийг залгаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "“{title}” дискийг салгаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "“{title}” дискийн түгжээг тайлж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "“{title}” дискийг гаргаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "“{title}” дискийг шалгаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "“{title}” дискийг засаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "“{title}” дискийн нэрийг өөрчилж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "“{title}” дискийг арилгаж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "“{title}” дискийг хувааж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "“{title}” дискийн имижийг үүсгэж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "“{title}” дискийг сэргээж байна"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "“{title}” дискийг сэргээхийг цуцаллаа. Дискийг ашиглахын өмнө арилгах шаардлагатай."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}” дискийг заслаа."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” диск хэвийн байна."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "“{title}” дискийг засаж чадсангүй. Файлаа өөр диск рүү хуулаад ботийг арилгана уу."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "“{title}” дискийн имижийг үүсгэлээ."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}” дискийг сэргээлээ."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "“{title}” дискийг залгаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "“{title}” дискийг салгаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "“{title}” дискийн түгжээг тайлж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "“{title}” дискийг гаргаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "“{title}” дискийг шалгаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "“{title}” дискийг засаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "“{title}” дискийн нэрийг өөрчилж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "“{title}” дискийг арилгаж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "“{title}” дискийг хувааж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "“{title}” дискийн имижийг үүсгэж чадсангүй."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "“{title}” дискийг сэргээж чадсангүй."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Диск удирдах үйлчилгээ суугаагүй байна."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "“{name}” ботийг салгаж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” ашиглагдсаар байна. Үүнийг ашиглаж буй аппуудаас гараад дахин оролдоно уу."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Файлын системийг шалгаж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Файлын системийг засаж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Арилгаж байна"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "Уншиж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Имижийн хэмжээ {size} байгаа нь “{name}” дискийн хэмжээнээс ({space}) том байна."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "Бичиж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Дуусгаж байна"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "{count} өөрчлөлтөөс зөвхөн {done} нь хийгдлээ."
+msgstr[1] "{count} өөрчлөлтөөс зөвхөн {done} нь хийгдлээ."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Нээж байна"

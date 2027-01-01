@@ -1,0 +1,181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Энэ компьютер дээрх серверийг ашиглах уу?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Таны хэлсэн үгийг {name} үйлчилгээ рүү илгээх үү?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Яриагаар бичихэд онлайн үйлчилгээ ашиглах уу?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "OpenAI-ийн яриаг текст болгох API-г дэмждэг серверийн хаягийг оруулна уу."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "Таны хэлсэн үгийг энэ сервер лүү илгээнэ. Сервер энэ компьютер дээр ажилладаг ч бичлэгийг цааш бусдад илгээж болзошгүй."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Таныг яриагаар бичиж байх үед дуу хоолойн бичлэгийг шифрлэсэн холболтоор {name} үйлчилгээ рүү илгээнэ. Бичлэгт тухайн үйлчилгээний нөхцөл үйлчлэх бөгөөд төлбөр авч болзошгүй. Яриагаар бичээгүй үед юу ч илгээхгүй."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Таныг яриагаар бичиж байх үед дуу хоолойн бичлэгийг {name} үйлчилгээ рүү шифрлэлтгүй илгээх тул сүлжээнд байгаа бусад хүн сонсож чадна. Бичлэгт тухайн үйлчилгээний нөхцөл үйлчлэх бөгөөд төлбөр авч болзошгүй. Яриагаар бичээгүй үед юу ч илгээхгүй."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Серверийн хаягийг оруулна уу, жишээ нь api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Моделийн нэрийг оруулна уу."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "Түлхүүрт зөвхөн үсэг, тоо, тэмдэг байж болох ба хоосон зай байж болохгүй."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Онлайнаар яриагаар бичих"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Модель"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Түлхүүр"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Түлхүүр хадгалагдсан байна. Хэвээр үлдээх бол талбарыг хоосон орхино уу."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Түлхүүрийг энэ компьютер дээр зөвхөн та унших боломжтой файлд хадгална."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Цаашид зөвшөөрөхгүй"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Яриагаар бичих"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Хүлээн авагч: {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "Яриа таних программыг эхлүүлэх боломжгүй."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "Яриа таних программ гэнэт зогслоо."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} хариу өгөхгүй байна."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} түлхүүрийг хүлээж авсангүй. Яриагаар бичих тохиргооноос шалгана уу."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} үйлчилгээнд “{model}” модель байхгүй."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} одоогоор танаас дахин хүсэлт хүлээж авахгүй байна."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} мэдэгдэж байна: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} {status} төлөвөөр хариуллаа."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Үүнд curl хэрэгтэй, гэвч суулгаагүй байна."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "{name} өгсөн хариулт нь бичлэгийн текст биш байна."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "Таны хэлсэн үгийг энэ компьютер дээр текст болгоно. Бичиж хадгалахгүй, хаашаа ч илгээхгүй."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "Таны хэлсэн үгийг {who} үйлчилгээ рүү илгээж, тэнд текст болгоно."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Яриагаар бичихэд микрофон ашиглахыг зөвшөөрөх үү?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "Яриа таних программ олдсонгүй."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "Түлхүүрийг хадгалах боломжгүй: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "Түлхүүрийг хасах боломжгүй: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "Яриагаар бичих боломжгүй"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "Микрофоноос дуу ирэхгүй байна. Холбогдсон эсэх, дууг нь хаагаагүй эсэхийг шалгана уу."
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "Бичиж байна…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Текстийн талбар сонгоно уу"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "Эхлүүлж байна…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "Сонсож байна"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Яриа таних моделийг нээх боломжгүй."

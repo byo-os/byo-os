@@ -1,0 +1,703 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "Шинэ төсөл"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "Төсөл нээх…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "Төслийг хадгалах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "Төслийг өөр нэрээр хадгалах…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "Видео эсвэл аудио нэмэх…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "Зөвхөн аудиог экспортлох…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "Сүүлд экспортолсныг хуваалцах…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "Тоглуулах заагчаар хуваах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "Эхнээс нь тоглуулах заагч хүртэл тайрах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "Тоглуулах заагчаас төгсгөл хүртэл тайрах"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "Клип"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "Тайрах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "Хэвтээ толин эргүүлэх"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "Босоо толин эргүүлэх"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "Алга болсон файлыг заах…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "Аудио нэмэх…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "Нэмсэн аудиог хасах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "Эх аудио"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Тоглуулалт"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "Тоглуулах эсвэл түр зогсоох"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "Ухрааж тоглуулах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "Хурдан урагшлуулах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "Өмнөх кадр"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "Дараагийн кадр"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "Өмнөх таслалт"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "Дараагийн таслалт"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "Эхлэл рүү очих"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "Төгсгөл рүү очих"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "Дэлгэрэнгүйг харуулах"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "Чөлөөт"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Эх хэлбэр"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (өргөн дэлгэц)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (босоо)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (дөрвөлжин)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "Видео засагч"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "Экспортлох"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "Видео эсвэл аудио нэмэх"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "Клипийг устгах"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "Файлыг зөөсөн, нэрийг нь өөрчилсөн эсвэл устгасан, эсвэл унших боломжгүй байж магадгүй."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "Урьдчилан харах боломжгүй"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "Экспортлох боломжтой хэвээр байж магадгүй."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "Зөвхөн аудио"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "Энд дүрс нь хар байна."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "Файлыг заах…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "Нээж байна…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "Видео алга"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "Видеогоо энд тавина уу"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "Видеог таслах, нэгтгэх, тайрах болон өөр формат руу хөрвүүлэх боломжтой. Эх файл өөрчлөгдөхгүй."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "Видео нэмэх…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} пиксел"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "Талын харьцаа"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "Бүх клипэд хэрэгжүүлэх"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} кадр/сек"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "Тайралтыг өөрчлөх…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "Тайрах…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "Клипийн аудио"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "Дууны түвшин"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "100%-аас дээш дууны түвшин зөвхөн экспортолсон файлд сонсогдоно."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "Аудио зам"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "Аажмаар тодрох"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "Аажмаар бүдгэрэх"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "Хэвийн"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "Хурд"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "Төслийн аудио"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "Аудиог экспортлох…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "Файлуудыг уншиж байна…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "“{name}” файлыг экспортолсон ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "“{name}” экспортолж байна"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "Энэ төслийг хадгалах уу?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "Хадгалахгүй бол таны хийсэн засвар устана. Эх видео өөрчлөгдөхгүй."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "Ойролцоогоор {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "Зарим клип HDR байгаа бөгөөд ffmpeg-ийн энэ хувилбар үүнийг сайн хөрвүүлж чадахгүй (zscale алга). Өнгө нь бүдэг харагдана."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "Цөөн сонголт"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "Бусад сонголт"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} кбит/с"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "Аудионы битийн хурд"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "Формат"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "Эх хэмжээ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "Нягтрал"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "Эх хурд"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "Кадрын хурд"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "Кодек"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "Зорилтот үзүүлэлт"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "Чанар"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "Файлын хэмжээ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "Боломжтой бол техник хангамжийн кодчиллыг ашиглах"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "Хамаагүй хурдан боловч файл арай том болно."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM нь Opus аудио ашигладаг."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "Өндөр чанар, бараг мэдэгдэхүйц алдагдалгүй"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "Вебд зориулсан, хаана ч тоглоно"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "Хамгийн бага хэмжээтэй файл"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "Хөдөлгөөнт GIF, дуугүй"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "Кодчилолгүй, хурдан бөгөөд алдагдалгүй"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (хамгийн нийцтэй)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (хагас орчим хэмжээтэй)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (бүр бага, гэхдээ удаан)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (алдагдалгүй)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (алдагдалгүй)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "Эх файлынхтай ижил"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "Экспортлох зүйл алга."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "Өөр өөр файлын клипийг нэгтгэхийн тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "Клипүүд өөр өөр аудио зам ашигладаг."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "Тайрах, эргүүлэх, аажмаар тодруулах эсвэл бүдгэрүүлэх, хурд эсвэл дууны түвшнийг өөрчлөхийн тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "Нэмсэн аудиотой бол кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "Энэ төсөлд дүрс алга. Оронд нь “Зөвхөн аудио” гэснийг сонгоно уу."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "Энэ форматыг кодчилохгүйгээр нарийн таслах боломжгүй."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "Эргүүлсэн видеоны клипүүдийг нэгтгэхийн тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "Энэ видеог хаана таслах боломжтойг шалгаж байна."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "Бүх таслалт яг таарсан."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Видео {much} секундээр {way, select, earlier {эрт} other {хожуу}} эхэлнэ: {wanted} биш, {there}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Нэг клип {much} секундээр {way, select, earlier {эрт} other {хожуу}} эхэлнэ: {wanted} биш, {there}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} клип таны тасалсан газраас эхлэхгүй. Эхнийх нь {much} секундээр {way, select, earlier {эрт} other {хожуу}} эхэлнэ: {wanted} биш, {there}."
+msgstr[1] "{count} клип таны тасалсан газраас эхлэхгүй. Эхнийх нь {much} секундээр {way, select, earlier {эрт} other {хожуу}} эхэлнэ: {wanted} биш, {there}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "Яг таг таслахын тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "Хэд хэдэн клипийг нэгтгэхийн тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "Аажмаар тодруулах эсвэл бүдгэрүүлэх, хурд эсвэл дууны түвшнийг өөрчлөхийн тулд кодчилох шаардлагатай."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "Төслийн аудио файлын аудионоос өөр байна."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "Энэ клипэд аудио алга."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "{codec} кодекийг дэмждэг аудио формат алга."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” байхгүй болсон байна."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "Нэг удаад {most} хүртэлх клип экспортлох боломжтой. Төслийг хэсэгчлэн экспортлоод дараа нь нэгтгэнэ үү."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "Энэ хавтасны нэрэнд дэмжигддэггүй тэмдэгт байна."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "Энэ аудиог дэмждэг файлын формат алга."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "Энэ төсөлд аудио алга."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "ffmpeg-ийн энэ хувилбарт “{encoder}” алга."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{length} үргэлжлэх видеонд {size} МБ хэт бага байна."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "Энэ файлыг төсөлд ашиглаж байна. Өөр нэр сонгоно уу."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "ffmpeg-ийн энэ хувилбар {codec} видеог кодчилох боломжгүй."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "Тохирох кодчилогч алга."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "Файлыг бичих боломжгүй: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "Төслийг хадгалж чадсангүй: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "“{name}” файлыг нээж чадсангүй. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "“{name}” файлыг нэмж чадсангүй. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "Өөр {count} файл бас амжилтгүй болсон."
+msgstr[1] "Өөр {count} файл бас амжилтгүй болсон."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "Видео"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "Видео ба аудио"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "Төсөл нээх"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "Төсөл"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "Аудио нэмэх"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "Аудио"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (зассан)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "“{name}” файлыг заах"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "ffmpeg-ийг шалгаж байна…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "“{name}” файлыг экспортолсон"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "“{name}” гэснийг экспортолж чадсангүй. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "Экспортолж чадсангүй"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "Өөр аппыг нээж чадсангүй: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "Энэ файлд видео ч, аудио ч алга."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "Үргэлжлэх хугацаа нь тодорхойгүй байна. Файл дутуу эсвэл бичиж дуусаагүй байж магадгүй."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "Зам {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "Энэ төслийг “Видео засагч” аппын илүү шинэ хувилбараар үүсгэсэн."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "Энэ нь “Видео засагч” аппын төсөл биш байна."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg суулгаагүй байна"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Homebrew хувилбарыг суулгана уу: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "Зарим Linux түгээлтэд үүнийг оруулдаггүй. RPM Fusion (Fedora) болон Packman (openSUSE) репозиторийн хувилбарт байдаг."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg суулгасан боловч ажиллахгүй байна. Дахин суулгаж үзнэ үү."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "ffmpeg-ийг эхлүүлж чадсангүй: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "Файл олдсонгүй."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "Файлыг уншихад хэт удсан."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "Диск дүүрсэн байна."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "Файлуудын аль нэгийг унших эсвэл бичих зөвшөөрөл танд алга."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "ffmpeg-ийн энэ хувилбар үүнийг дэмждэггүй."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "Файлуудын аль нэг нь гэмтсэн эсвэл дутуу байна."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg-ийн мэдээлсэн алдаа: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg алдааны мэдээлэлгүйгээр зогслоо."

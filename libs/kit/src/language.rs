@@ -4,7 +4,7 @@ use crate::formats::capital;
 use crate::localized::names;
 
 /// Those that voices and dictation know, by what they are called
-pub const LANGUAGES: [(&str, &str); 54] = [
+pub const LANGUAGES: [(&str, &str); 55] = [
     ("af", "Afrikaans"),
     ("ar", "Arabic"),
     ("bg", "Bulgarian"),
@@ -39,6 +39,7 @@ pub const LANGUAGES: [(&str, &str); 54] = [
     ("lt", "Lithuanian"),
     ("lv", "Latvian"),
     ("mk", "Macedonian"),
+    ("mn", "Mongolian"),
     ("ms", "Malay"),
     ("ne", "Nepali"),
     ("nl", "Dutch"),

@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Бэхлээгүй зүйлийг устгах"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Түүхийг арилгах…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Энгийн текстээр хуулах"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Түр санах ой"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Бүх зүйл"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "Түр санах ойн түүх унтраалттай байна. Тохиргоонд асааж болно."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Түр зогссон. Шинэ зүйл нэмэгдэхгүй."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "Түр санах ойн түүхийг ашиглах боломжгүй"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard ажиллаагүй байна."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Сонголт алга"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Таны хуулсан зүйл энд харагдана. Буулгахын тулд дурын аппад {keys} дарна уу."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Зүйл алга"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Түр санах ойн түүхийг арилгах уу?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Бэхэлсэн зүйлийг оролцуулаад бүх зүйлийг устгана. Энэ үйлдлийг буцаах боломжгүй."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Түүхийг арилгах"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Түр санах ойн түүхийг хадгалах"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Үүнийг унтраавал бэхэлсэн зүйлийг оролцуулаад түүхийг устгана"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Сонгосон зүйлийг шууд буулгах"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Унтраалттай үед таны сонгосон зүйлийг зөвхөн хуулна"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Гарын товчлол"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Жишээ: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Хязгаар"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Дээд тоо"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Бэхэлсэн зүйлийг тоолохгүй"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Хадгалах хугацаа"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 хоног"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 хоног"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 хоног"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 жил"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Үргэлж"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Нийт хэмжээний дээд хязгаар"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Нэг зүйлийн дээд хэмжээ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 МБ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Зургийг оруулах"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Түүхийг дискэнд хадгалах"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Файлуудыг шифрлэдэггүй. Унтраалттай үед системээс гарахад түүхийг устгана."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Үл тоох аппууд"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "Аппын ID-г зайгаар тусгаарлана. Нууц үгийн менежерийг үргэлж үл тооно."

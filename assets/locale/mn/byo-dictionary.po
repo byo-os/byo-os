@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "Ойролцоо үгийн толь ({language})"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "Толь бичиг"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "Толь бичиг байхгүй байна."
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "Энэ толь бичгийг системийн багц удирдагч суулгасан."
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "Толь бичгийг хасаж чадсангүй: {error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "Суулгасан толь бичиг алга"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "Толь бичиг татах"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "Толь бичигт нээх"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"

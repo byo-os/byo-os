@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Инээмсэглэл ба сэтгэл хөдлөл"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Хүн ба бие"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Амьтан ба байгаль"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Хоол ба ундаа"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Аялал ба газар"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Үйл ажиллагаа"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Эд зүйл"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Тэмдэг ба тэмдэглэгээ"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Туг"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Сум"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Математик"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "Валютын тэмдэг"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Цэг таслал"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Тоо"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Үсэг төст тэмдэг"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Дүрс"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Од ба чимэглэл"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Техникийн"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Шугам ба блок"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Тоглоом"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Брайль"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Авиа зүй"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Нийлдэг өргөлт"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Зай ба үл харагдах тэмдэгт"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Саяхан ашигласан"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Түгээмэл тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Удирдлагын тэмдэгт"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Хувийн хэрэглээ"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Суррогат (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Тэмдэгт биш"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Оноогоогүй"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Том үсэг"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Жижиг үсэг"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Гарчгийн том үсэг"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Хувиргагч үсэг"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Үсэг"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Зай эзэлдэггүй тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Зай эзэлдэг тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Хүрээлдэг тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Цифр"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Үсгэн тоо"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Бусад тоо"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Холбогч цэг таслал"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Зураас"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Нээх хаалт"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Хаах хаалт"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Нээх хашилт"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Хаах хашилт"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Математик тэмдэг"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Валютын тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Хувиргагч тэмдэг"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Тэмдэг"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "Зай"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Мөр тусгаарлагч"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Догол мөр тусгаарлагч"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Форматын тэмдэгт"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Эможи: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Тэмдэгт"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Тэмдэгтийн хүснэгт аппаар нээх"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Шар"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Цайвар"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Цайвардуу"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Дунд"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Бараавтар"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Бараан"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Таны дуртай тэмдэгт энд харагдана"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Таны ашигласан тэмдэгт энд харагдана"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Дуртай зүйлсээс хасах"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Дуртай зүйлст нэмэх"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Арьсны өнгө"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Блокт нь харуулах"

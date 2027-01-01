@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Зам нь үнэмлэхүй байх шаардлагатай"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "Фонт заагаагүй байна"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "Энэ фонт суугаагүй байна"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Сериф бус"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Серифтэй"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Тогтмол өргөнтэй"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Гар бичмэл"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "Чимэглэлийн"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Тэмдэг"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Эможи"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Системийн фонт"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Системийн тогтмол өргөнтэй фонт"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Бүх фонт"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Саяхан ашигласан"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} налуу"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Энгийн"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Налуу"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Тод"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Тод налуу"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Фонт алга"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Файл дутуу байна"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Энэ файл фонт биш байна"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Файлд фонт алга эсвэл хэт олон байна"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Веб фонтыг (WOFF) суулгах боломжгүй. Энэ фонтын TTF эсвэл OTF хувилбарыг ашиглана уу"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Файл хэт том байна"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Фонт гэмтсэн эсвэл дэмжигддэггүй байна"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Фонтод тэмдэгт алга"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Фонтод бичиж болох тэмдэгт алга"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Фонт нэргүй байна"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Энэ файл доторх нэг фонт гэмтсэн байна"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Файлд энэ фонт алга"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Фонтуудыг ачаалсаар байна"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Нэг дор хэт олон хүсэлт ирлээ. Түр хүлээгээд дахин оролдоно уу"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Файл заагаагүй байна"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Замууд нь үнэмлэхүй байх шаардлагатай"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Нэг удаад зөвхөн {count} файл суулгах боломжтой"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Фонт суулгаж байна"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Файлын нэрэнд дэмжигддэггүй тэмдэгт байна"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” аль хэдийн байна"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” хогийн саванд байхгүй болсон байна"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Файл нэргүй байна"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Цэгээр эхэлсэн нэртэй файлыг суулгах боломжгүй"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” нь системийн фонт тул өөрчлөх боломжгүй"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}” фонтыг хогийн саванд хийгээгүй"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” нь симбол холбоос тул зөөх боломжгүй"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Фонт"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Сонгох"

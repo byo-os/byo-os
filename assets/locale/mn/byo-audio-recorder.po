@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Шинэ бичлэг"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Тайрах"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Тоглуулалт"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Тоглуулах эсвэл түр зогсоох"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 секунд ухраах"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 секунд урагшлуулах"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Эхлэл рүү очих"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Дуу хураагуур"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Экспортлох"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "Дуу бичих"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Өгөгдмөл микрофон"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Яриа (моно, 16 бит)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Хөгжим (стерео, 24 бит)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Бичлэг алга"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Эхлэхийн тулд улаан товчийг дарна уу. Бичлэг явцдаа хадгалагдана."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Эхлэхийн тулд “Дуу бичих” гэснийг сонгоно уу. Бичлэг явцдаа хадгалагдана."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Бичлэг сонгоогүй байна"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Хадгалж байна…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Микрофоныг хүлээж байна…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "Бичиж байна"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Микрофоноос дуу ирэхгүй байна."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Микрофоноос дуу ирэхгүй байна. Дууг нь хаасан эсвэл өөр микрофон сонгосон байж магадгүй."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Үлдээх хэсгээ сонгохын тулд бариулыг чирнэ үү."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} үлдэнэ."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Тайрч байна…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "Дуу бичихийг зогсоох"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (эх хувь)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "“.{kind}” форматыг дэмждэггүй."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Үүнгүйгээр WAV файл экспортлох боломжтой."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg-ийг эхлүүлж чадсангүй: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg алдааны мэдээлэлгүйгээр зогслоо."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Энэ бичлэг тасалдсан боловч сэргээгдсэн. Тасалдах хүртэлх бүх зүйл байгаа."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Бичлэгийн нэрийг өөрчилж чадсангүй: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Бичлэгийг хогийн саванд хийж чадсангүй: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Бичлэгийг экспортлох"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "“{name}” гэснийг экспортолж чадсангүй. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Бичлэг {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Бичлэгийг эхлүүлж чадсангүй: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "“Файл” аппыг нээж чадсангүй: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Бичлэгийг тайрч чадсангүй: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "“{name}” экспортолж байна"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Яриа"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Аппын хавтас"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Микрофон"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Чанар"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Бичлэг хадгалах газар"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Хогийн саванд хийснийг буцаах"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Тайрсныг буцаах"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Дахин хогийн саванд хийх"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Дахин тайрах"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Хогийн саванд байхгүй болсон."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "“{name}” гэснийг сэргээж чадсангүй. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "WAV файлын дээд уртад хүрсэн"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "WAV файл биш"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "энэ аппаар бичээгүй"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "юу ч үлдэхгүй"

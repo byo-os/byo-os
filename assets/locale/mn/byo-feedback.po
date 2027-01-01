@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "Шинэ санал хүсэлт"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "Файлд хадгалах…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "Асуудлын тайлан"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "Санал хүсэлтийн туслах"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "Холбогдох зүйл"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "Тайланд орно. Та эндээс юуг ч өөрчилж эсвэл устгаж болно."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "Энэ үед та юу хийж байсан"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "Юу хийсэн, юу болно гэж бодсон, оронд нь юу болсон"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "Юу хийхийг хүсэж байна, юуг сайжруулж болох вэ"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "Асуудал"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "Санал"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "Дэлгэрэнгүй мэдээлэл цуглуулж байна…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "“{name}” үйлчилгээ гэнэт зогслоо"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "“{app}” гэнэт зогслоо"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "Энэ асуудлыг засахад туслахын тулд юу болсныг бичнэ үү."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "Зөвхөн тайланг файлд хадгалсан үед орно"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "Дэлгэцийн агшин"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "Дэлгэцийн агшныг хасах"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "Энэ тайлан GitHub-д хэт урт байна. Ойролцоогоор {count} тэмдэгтээр богиносгох эсвэл файлд хадгална уу."
+msgstr[1] "Энэ тайлан GitHub-д хэт урт байна. Ойролцоогоор {count} тэмдэгтээр богиносгох эсвэл файлд хадгална уу."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "Таныг баталгаажуулах хүртэл юу ч илгээхгүй."
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "Дахин нээх"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "GitHub-д мэдэгдэх"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "Энэ тайланг хаях уу?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "Таны өөрчлөлт алга болно."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "Хаях"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "Аппыг нээж чадсангүй."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "Хуудсыг нээж чадсангүй. Оронд нь тайланг файлд хадгална уу."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "Хөтчид нээлээ. Тайлангаа тэндээс илгээнэ үү."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "“{name}” нэрээр хадгаллаа."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "Хуудас таны хөтчид нээгдэх үед гарчиг, тайлбар болон дэлгэрэнгүй мэдээллийг GitHub руу илгээнэ. Таныг тэндээс илгээхэд тайлан нийтэд ил болох бөгөөд үүнд GitHub бүртгэл шаардлагатай."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "Дэлгэцийн агшин ороогүй."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "Энэ тайланг GitHub дээр нээх үү?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "Вебсайт нээх апп алга. Оронд нь тайланг файлд хадгална уу."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "Тайлан хадгалах"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "Дэлгэцийн агшин нэмэх"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "Зөвхөн зураг нэмэх боломжтой."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "Дэлгэцийн агшин нь зураг биш байна."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "Дэлгэцийн агшин байхгүй болсон байна."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "Дэлгэцийн агшин хэт том байна."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "Дэлгэцийн агшныг нээх боломжгүй."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "Танд энэ хавтаст хадгалах зөвшөөрөл байхгүй."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "Тайланг хадгалах зай хүрэлцэхгүй байна."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "Тайланг хадгалж чадсангүй: {error}"

@@ -1,0 +1,1051 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "энэ компьютер дээр нууц үг шалгах боломжгүй"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "холболт үүсгэх боломжгүй: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "үүнийг бүртгэлийн эзэн хэрэглэгчээр нэвтэрч, sudo ашиглан ажиллуулна уу"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "холбогдсон төхөөрөмжийн үйлчилгээ хариу өгөхгүй байна: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "холбогдсон төхөөрөмжийн үйлчилгээ зогссон"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Ийм ID эсвэл нэртэй, үүнийг хүлээж буй төхөөрөмж алга эсвэл хэд хэд байна. ID-г нь ашиглана уу."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Үүнийг зөвшөөрөхгүй. Сүлжээгээр биш, яг энэ компьютерийн терминалыг ашиглаж, нууц үгээ шалгана уу."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Алдаа гарлаа."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "төхөөрөмж заагаагүй байна"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} төхөөрөмж дээр амжилтгүй боллоо"
+msgstr[1] "{count} төхөөрөмж дээр амжилтгүй боллоо"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Төхөөрөмж үүнийг зөвшөөрөхгүй байна, эсвэл ийм ID, нэртэй төхөөрөмж алга, эсвэл хэд хэд байна."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Ийм ажил алга, эсвэл аппын ID шаардлагатай."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Төхөөрөмж холбогдоогүй байна."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Эхлээд “Тохиргоо” хэсэгт алсаас хандах нууц хэллэг сонгоно уу."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Төхөөрөмж өөр зүйл хийж байна."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Хэн ч нууц хэллэг оруулаагүй."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Холболт тасарлаа."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Төхөөрөмжийг алдсан гэж мэдэгдсэн."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Хэт удаж байна."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Амжилтгүй боллоо."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "Энэ хэрэглэгчийн byo-devices ажиллахгүй байна."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Нууц үгийг зөвхөн терминалд бичих боломжтой."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Үүнийг таны өөр төхөөрөмж хийсэн. Энэ төхөөрөмжийг дахин нэмж болно."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Энэ төхөөрөмж бүртгэлээс гарсан"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Энэ нь хуучин сэргээх түлхүүрийнх байсан. Шинэ нууц үг сонгоно уу."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Нууц үгээр сэргээх нь унтраалттай байна"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Бүртгэлийн аль нэг төхөөрөмжийг ашигладаг хүн татгалзсан."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Та бүртгэлдээ буцаж нэвтрэх боломжгүй"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Бусад төхөөрөмжөө нэг нэгээр нь дахин нэгдүүлэх шаардлагатай. Төхөөрөмж бүр дээр нь зөвшөөрөл өгнө."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Та бүртгэлдээ буцаж нэвтэрлээ"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "“{name}” гэдэг хүнд бүртгэлдээ буцаж нэвтрэхэд тусламж хэрэгтэй байна"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Түүн рүү залгана уу. Үнэхээр тэр мөн бол хэлсэн цифрийг нь оруулна уу."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "“{name}” гэдэг хүнд тусламж хэрэггүй болсон"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Төхөөрөмжүүдийнх нь нэг дээр хэн нэгэн татгалзсан тул шинэ төхөөрөмжид юу ч өгөөгүй."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "“{device}” таны бүртгэлд буцаж нэвтрэхийг оролдож байна"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Хэрэв энэ та биш бол татгалзана уу."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Тэр төхөөрөмж дээр бүртгэлээс гараад, шинэ төхөөрөмж шиг дахин нэмнэ үү."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Энэ төхөөрөмж таны бүртгэлд дахин нэгдэх боломжгүй"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Энэ төхөөрөмж таны бүртгэлд дахин нэгдлээ"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Тэр төхөөрөмж эндээс юу ч авахгүй. Бүртгэл нууц үгтэй байсан бол шинээр сонгож, төхөөрөмжүүдээ шалгана уу."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Нөгөө төхөөрөмжөөс татгалзлаа"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Хэрэв та бүх төхөөрөмжөө алдаж, бүртгэлээ сэргээвэл шинэ төхөөрөмж энд байгаа нөөц хуулбарыг тань шууд унших боломжтой."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Хэрэв та бүх төхөөрөмжөө алдаж, бүртгэлээ сэргээвэл шинэ төхөөрөмж энд байгаа нөөц хуулбарыг тань {count} хоногийн дараа унших боломжтой."
+msgstr[1] "Хэрэв та бүх төхөөрөмжөө алдаж, бүртгэлээ сэргээвэл шинэ төхөөрөмж энд байгаа нөөц хуулбарыг тань {count} хоногийн дараа унших боломжтой."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Сэргээсэн бүртгэл нөөц хуулбарыг тань уншихаас өмнө хэн нэгэн түүнийг энд баталгаажуулах шаардлагатай."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "“{name}” бүртгэл сэргээсний дараа юу хийж болохыг өөрчилсөн"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Тэр төхөөрөмж таны бүртгэлийг сэргээлээ."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Тэр төхөөрөмж таны бүртгэлийг сэргээлээ. Төхөөрөмжүүдийн тань аль нь ч татгалзахгүй бол {count} хоногийн дараа энд байгаа нөөц хуулбарыг тань унших боломжтой болно."
+msgstr[1] "Тэр төхөөрөмж таны бүртгэлийг сэргээлээ. Төхөөрөмжүүдийн тань аль нь ч татгалзахгүй бол {count} хоногийн дараа энд байгаа нөөц хуулбарыг тань унших боломжтой болно."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "“{name}” таны нөөц хуулбарыг уншихыг хүсэж байна"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Сэргээсэн бүртгэл таны нөөц хуулбарыг унших боломжгүй"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "“{name}” төхөөрөмж дээр хэн нэгэн үүнээс татгалзсан."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Энэ төхөөрөмжийг хүүхдэд зориулж тохируулсангүй"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Гэр бүлээс хариу ирсэнгүй. Дахин оролдоно уу."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Та гэр бүлдээ хүүхдийн эрхтэй байхаа больсон"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Бүртгэл одоо зөвхөн таных боллоо."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Хэн нэгэн"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "“{by}” таны “{name}” бүлэг дэх үүргийг өөрчлөхийг хүсэж байна"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "“{by}” таныг “{name}” бүлэгт урьлаа"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Хүлээн авах эсвэл татгалзахаа сонгоно уу."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Та “{name}” бүлгээс гарсан"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Хүүхэд"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "“{child}” дараах хүнтэй холбогдохыг хүсэж байна: “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "“{child}” “{about}” бүлэгт нэгдэхийг хүсэж байна"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” “{name}” бүлгээс гарахыг хүсэж байна"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "“{child}” ямар нэг зүйл хүссэн байна"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Зөвшөөрөх эсвэл татгалзахаа сонгоно уу."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Насанд хүрсэн хүн таны хүсэлтийг зөвшөөрлөө: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Насанд хүрсэн хүн таны хүсэлтийг зөвшөөрсөнгүй: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Одоо дахин оролдоно уу."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "“{child}” гэдэг хүүхдийн хязгаарлалтыг өөрчлөх үү?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "Та хоёрын хамт байгаа бүх гэр бүлд үйлчилнэ."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Өөрчлөх"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "“{group}” бүлэгт хүүхдийн эрхээр нэгдэх үү?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Ингэснээр таныг хэнтэй холбогдож, аль бүлэгт нэгдэж, алинаас гарч болохыг бүлгийн насанд хүрэгчид шийднэ. Тэд мөн бүртгэлдээ буцаж нэвтрэхэд тань туслах боломжтой."
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Нэгдэх"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "“{person}” гэдэг хүнийг “{group}” бүлгээс хасах уу?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Тэр хүн бүлгийн гишүүдийн төхөөрөмж дээр бүлэгт нээлттэй бүх зүйлийг ашиглах боломжгүй болно."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "“{person}” гэдэг хүнийг “{group}” бүлгийн зохион байгуулагч болгох уу?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Зохион байгуулагч хэнийг ч урьж, хасаж, үүргийг нь өөрчлөх боломжтой."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "“{person}” гэдэг хүнийг “{group}” бүлгийн админ болгох уу?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Админ нь зөвшөөрсөн гишүүдийн төхөөрөмжийг удирдах эрх авах боломжтой."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "“{person}” гэдэг хүнд “{group}” бүлэгт насанд хүрсэн хүний эрх өгөх үү?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Хүүхдүүд юу хийж болохыг насанд хүрэгчид шийднэ."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "“{person}” гэдэг хүнийг “{group}” бүлэгт хүүхдийн эрхтэй болгох уу?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Хүүхдүүд хэнтэй холбогдож болохыг насанд хүрэгчид шийднэ. Тэр хүн эхлээд үүнийг зөвшөөрөх ёстой."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "“{person}” гэдэг хүнийг “{group}” бүлгийн гишүүн болгох уу?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Гишүүн бүлгийг өөрчлөх боломжгүй."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Нэргүй төхөөрөмж"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "Тодорхойгүй"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "“{name}” одоо туслах боломжгүй байна"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Өөр хүнээс хүсэж болно."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "“{name}” тантай холбогдохыг хүсэж байна"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Хүсэлтийг хүлээн авах эсвэл татгалзахаа сонгоно уу."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Та “{name}” гэдэг хүнтэй холбогдлоо"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Админы эрх авсан"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Админы эрхийн хүсэлтээс нь татгалзсан"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Төлөвийг харсан"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Логийг харсан"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Шинэчлэлт суулгасан"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "“{about}” аппыг суулгасан"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Дэлгэцийг түгжсэн"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "Дахин эхлүүлсэн"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "Ажиллуулсан: “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "Дарсан: “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Таны бусад төхөөрөмж"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "“{team}” бүлгийн админууд"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Бусад төхөөрөмж тань энэ төхөөрөмжийг удирдахыг зогсоох уу?} team {“{name}” бүлгийн админууд энэ төхөөрөмжийг удирдахыг зогсоох уу?} other {“{name}” энэ төхөөрөмжийг удирдахыг зогсоох уу?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Таны танихаа больсон хүн энэ төхөөрөмжийг удирдахыг зогсоох уу?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Тэд админы эрх шаарддаг юуг ч энд хийх боломжгүй болно."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Энд хэн ч байхгүй үед ч тэд төхөөрөмжийг удирдах, апп суулгах, логийг унших, дахин эхлүүлэх боломжтой. Скрипт хэдийд ч төлөвийг нь харж, шинэчлэлт суулгах боломжтой."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Энд хэн ч байхгүй үед ч тэд төхөөрөмжийг удирдах, апп, шинэчлэлт суулгах, логийг унших, дахин эхлүүлэх боломжтой."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Бусад төхөөрөмж тань энэ төхөөрөмжийг удирдахыг зөвшөөрөх үү?} team {“{name}” бүлгийн админууд энэ төхөөрөмжийг удирдахыг зөвшөөрөх үү?} other {“{name}” энэ төхөөрөмжийг удирдахыг зөвшөөрөх үү?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Энэ төхөөрөмжийг удирдаж байна"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Удирдаж буй: “{name}”. Үүнийг Тохиргоо > Тусламж ба удирдлага хэсэгт зогсоож болно."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Энэ төхөөрөмжийг удирддаг хүнд"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "“{device}” төхөөрөмжийг удирдах уу?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "{count} төхөөрөмжийг удирдах уу?"
+msgstr[1] "{count} төхөөрөмжийг удирдах уу?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Нууц хэллэг буруу эсвэл хэт олон удаа буруу оруулсан байна."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "“{name}” төхөөрөмжийн лог өөрчлөгдсөн"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Энэ логт тухайн төхөөрөмжийг хэн удирдсаныг бичдэг. Тэнд хэн нэгэн ямар нэг зүйлийг хассан байж магадгүй."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Энэ төхөөрөмжийг хэн удирдсан тухай лог өөрчлөгдсөн"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Хэн нэгэн ямар нэг зүйлийг хассан байж магадгүй. Шинэ лог эхлүүлж, хуучныг үлдээсэн."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "“{name}” таны түр санах ойг ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "“{name}” танд ямар нэг зүйл илгээхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "“{name}” таны хийж байгаа зүйлийг үргэлжлүүлэхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "“{name}” таны мэдэгдлийг харахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "“{name}” ижил тохиргоо ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "“{name}” энд хэвлэхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "“{name}” таны хуваалцсан хавтсыг ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "“{name}” энэ төхөөрөмжтэй хавтас синк хийхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "“{name}” тоглуулж байгаа зүйлийг удирдахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "“{name}” энд ямар нэг зүйл тоглуулахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "“{name}” таны дэлгэцийг харахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "“{name}” энэ төхөөрөмжийг удирдахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "“{name}” аппыг хамт ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "“{name}” таны файл, апп, терминалыг ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "“{name}” таны агентуудыг ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "“{name}” таны файлаас хайхыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "“{name}” энд нөөц хуулбар хадгалахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "“{name}” танд мессеж илгээхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "“{name}” таныг хэзээ онлайн байгааг харахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "“{name}” энэ төхөөрөмжийг ашиглахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Энэ асуултын улмаас дэлгэц хуваалцахыг зогсоолоо."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Энэ бол таны төхөөрөмжүүдийн нэг."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "“{device}” төхөөрөмжөөс."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "Энэ сүлжээ датаны төлбөртэй байж магадгүй."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Тэр хүн таны кодыг оруулсан. Зөвхөн таньдаг бол зөвшөөрнө үү."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Зөвхөн хоёр төхөөрөмж дээр ижил тоо харагдаж байвал зөвшөөрнө үү."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Алсаас хандах нууц хэллэгээ оруулна уу. Үүнийг нөгөө төхөөрөмж рүү илгээхгүй. Та нөгөө төхөөрөмж дээрээ ч зөвшөөрч болно."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "“{name}” төхөөрөмжийг эндээс ашиглах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Нууц хэллэг"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Нөгөө төхөөрөмж дээр асуух"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Таны нэг төхөөрөмж нөгөөгөө алсаас удирдах үед үүнийг асууна. Бүртгэлийн нууц үгээ бүү ашиглаарай."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Алсаас хандах нууц хэллэг сонгох"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Нууц хэллэгийг дахин оруулах"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Нууц хэллэг тохируулах"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "“{device}” төхөөрөмжийг “{name}” гэдэг хүнд зориулж тохируулах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Тохируулах"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Энэ төхөөрөмжийг “{name}” бүлгийн хүүхдэд зориулж тохируулах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "“{name}” гэдэг хүнтэй холбогдох уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "“{device}” төхөөрөмжийг өөрийн төхөөрөмжүүдэд нэмэх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Төхөөрөмж нэмэх"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "Хоёр төхөөрөмж дээр ижил тоо харагдах ёстой."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Тэнд ижил тоо харагдах ёстой. Хэрэв та төхөөрөмж нэмээгүй бол өөр хүн нууц үгийг тань мэддэг байж магадгүй."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Тоо таарч байна"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Тоо таарахгүй байна"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Алсаас хандах нууц хэллэгээ оруулна уу. Таны хийсэн зүйлийг тэндхийн логт бичнэ."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Та хоёрын аль нэг нь зогсоох хүртэл та төхөөрөмжийнх нь дэлгэцийг харах боломжтой. Бас удирдах шаардлагатай бол эхлээд түүнээс асууна."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "“{name}” гэдэг хүнд туслах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "“{name}” админы өөрчлөлт хийхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Ингэснээр тэр хүн зөвхөн энэ төхөөрөмжийн дэргэд байгаа хүн дарж болдог бүх зүйлийг дарах боломжтой болно. Харин төхөөрөмжид хэн нэвтэрч болохыг өөрчилж чадахгүй."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Үргэлжлүүлэхийн тулд энэ компьютерийн нууц үгийг оруулна уу."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Зөвхөн энэ удаа"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Энэ сессийн турш"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "“{name}” энэ төхөөрөмжийг удирдахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Энд хэн ч байхгүй үед ч админууд нь апп, шинэчлэлт суулгах, логийг унших, энэ төхөөрөмжийг дахин эхлүүлэх боломжтой."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Энд хэн ч байхгүй үед ч тэд төхөөрөмжийг удирдах, апп, шинэчлэлт суулгах, логийг унших, дахин эхлүүлэх боломжтой. Хүүхдийн төхөөрөмжид үүнийг санал болгодог."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "“{device}” таны төхөөрөмж мөн үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Ингэснээр тэр төхөөрөмж таны өөрийн төхөөрөмжүүдэд зөвшөөрсөн бүхнийг энд ашиглах боломжтой болно."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Баталгаажуулах"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Сэргээх иж бүрдэл үүсгэх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Үүнийг олж авсан хэн ч таны бүртгэлд нэвтрэх боломжтой."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Бүртгэлдээ дахин нэгдэх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Энэ төхөөрөмж болон бүртгэлийг сэргээсэн төхөөрөмж бие биеэ дахин ашиглах боломжтой болно."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Дахин нэгдэх"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "{name} гэдэг хүний бүртгэлийг “{device}” төхөөрөмж дээр сэргээсэн"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Дахин нэгдэх хүртлээ энэ төхөөрөмж нөгөөд нь юу ч өгөхгүй. Хэрэв үүнийг та хийгээгүй бол өөр хүн таны бүртгэлд нэвтэрсэн байж магадгүй."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Дахин нэгдэх…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Энэ би биш"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "“{name}” таны бүртгэлд дахин нэгдэхийг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Тэр төхөөрөмж таныг бүртгэлээ сэргээхээс өмнө бүртгэлд байсан. Хэрэв та тэр төхөөрөмжийг алдсан бол бүү зөвшөөрөөрэй."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Таны бүртгэлийг “{name}” төхөөрөмж дээр сэргээсэн. Тэр төхөөрөмж одоо нөөц хуулбарыг тань унших боломжтой, гэхдээ өөрчлөх боломжгүй. Хэрэв энэ та биш байсан бол бүү зөвшөөрөөрэй."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Таны бүртгэлийг “{name}” төхөөрөмж дээр сэргээсэн. Тэр төхөөрөмж {count} хоногийн дараа нөөц хуулбарыг тань унших боломжтой болно, гэхдээ өөрчлөх боломжгүй. Хэрэв энэ та биш байсан бол бүү зөвшөөрөөрэй."
+msgstr[1] "Таны бүртгэлийг “{name}” төхөөрөмж дээр сэргээсэн. Тэр төхөөрөмж {count} хоногийн дараа нөөц хуулбарыг тань унших боломжтой болно, гэхдээ өөрчлөх боломжгүй. Хэрэв энэ та биш байсан бол бүү зөвшөөрөөрэй."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "“{name}” таны “{there}” дээрх нөөц хуулбарыг уншихыг хүсэж байна"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "“{device}” төхөөрөмжийг алдсан төхөөрөмж болгож түгжих үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Онлайн болмогц түгжигдэх бөгөөд олдсон гэж мэдэгдэх хүртэл таны бусад төхөөрөмж түүнд юу ч өгөхгүй."
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Түгжих"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "“{device}” төхөөрөмж олдсон уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Энэ нь таны бусад төхөөрөмжийг дахин ашиглах боломжтой болно."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Олдсон гэж тэмдэглэх"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Бүртгэлээ устгах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Таны бүх төхөөрөмж бүртгэлээс гарч, бусад төхөөрөмжөөс нь тэдгээрт синк хийсэн зүйл тэндээс устна. Үүнийг буцаах боломжгүй."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Бүртгэлийг устгах"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "“{device}” төхөөрөмжийг бүртгэлээсээ хасах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Энэ нь таны бусад төхөөрөмжөөс цаашид юу ч авахгүй бөгөөд тэнд синк хийсэн зүйл устна."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Бүртгэлдээ эргэн нэвтрэхэд “{name}” гэдэг хүн туслахыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Энэ хүн таны сервер эсвэл таны итгэдэг өөр хүнтэй хамт таны бүртгэлд нэвтрэх боломжтой болно."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Бүртгэлдээ эргэн нэвтрэх нууц үг тохируулах уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Төхөөрөмжүүдийн тань аль нь ч татгалзахгүй бол энэ нууц үгийг мэддэг, имэйлийг тань унших боломжтой хүн таны бүртгэлд нэвтэрч чадна."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Нууц үг тохируулах"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Бүртгэлийг сэргээсний дараа нөөц хуулбарыг уншихыг зөвшөөрөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Та бүх төхөөрөмжөө алдвал таны бүртгэлд нэвтэрсэн хүн хугацаа дуусаж, төхөөрөмжүүдийн тань аль нь ч татгалзаагүй үед эдгээр нөөц хуулбарыг уншиж чадна."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Бүртгэл сэргээх хугацааг өөрчлөх үү?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "Тэр хүртэл таны төхөөрөмжүүд татгалзаж болно. Богино хугацаа нь одоогийн хугацаа дууссаны дараа л хүчинтэй болох бөгөөд бусад төхөөрөмжид тань мэдэгдэнэ."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Алсаас хандах нууц хэллэг сонгох уу?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Үүгээр таны бусад төхөөрөмж энэ төхөөрөмжийг алсаас удирдах боломжтой."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Нууц хэллэгүүд таарсангүй."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Нууц үг буруу байна."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Хэн нэгэн энэ төхөөрөмжийг хайж байна"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Илгээгч: “{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Энэ бол таны хайж буй төхөөрөмж. {from} дуудаж байна."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Энэ төхөөрөмжийг алдсан гэж мэдэгдсэн"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "“{device}” төхөөрөмжид буруу нууц хэллэг оруулсан"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "“{device}” төхөөрөмжөөс ирсэн. Хэрэв та биш байсан бол тэр төхөөрөмжийг хасна уу."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "“{name}” таны бүртгэлд нэмэгдсэн"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Хэрэв та биш байсан бол үүнийг хасна уу."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Таны бүртгэлийг сэргээгээгүй гэж хэн нэгэн мэдэгдлээ"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Таны өөр нэг төхөөрөмж дахин нэгдэхээс татгалзаж байна. Үүнийг хийхээсээ өмнө төхөөрөмжүүдээ шалгана уу."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "“{device}” хуучин сэргээх түлхүүр ашигласан"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Тэр түлхүүрийг сольсон тул өөр хүнд байж болзошгүй. Тухайн төхөөрөмж энэ төхөөрөмжөөс юу ч авахгүй."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "{name} бүртгэлээ сэргээсэн"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "{name} өөрөө мөн эсэхийг шалгаж, тоонуудыг дахин тулгана уу."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} хоног"
+msgstr[1] "{count} хоног"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Хугацаа {old} байсан нь {new} болж өөрчлөгдөнө. Үлдсэн хугацаа: {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Одоо {count} хоног байна."
+msgstr[1] "Одоо {count} хоног байна."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Хэрэв та биш байсан бол Тохиргоонд буцааж өөрчлөөд, төхөөрөмжүүдээ шалгана уу."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Өөр төхөөрөмж"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "“{name}” таны бүртгэл сэргээх хугацааг өөрчилсөн"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Шинэчлэлт суулгаж байна"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "“{app}” аппыг суулгаж байна"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Лог алга."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Шинэчлэлтийн программ алга."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Аппын программ алга."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Дэлгэцийг түгжих боломжгүй."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} ажиллахгүй байна: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Асаалттай байгаа хугацаа: {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "Сул: {free} / {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} цаг"
+msgstr[1] "{count} цаг"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} минут"
+msgstr[1] "{count} минут"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "нэг минутаас бага"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Систем үүнийг зөвшөөрөхгүй байна: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Систем хариу өгөхгүй байна."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Энэ компьютерийг өөр газраас дахин эхлүүлэх боломжгүй."

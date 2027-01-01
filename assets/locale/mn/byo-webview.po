@@ -1,0 +1,190 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site} сайтад камер ашиглахыг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site} сайтад микрофон ашиглахыг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site} сайтад таны байршлыг ашиглахыг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site} сайтад мэдэгдэл харуулахыг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site} сайтад хязгаарлагдмал боломж ашиглахыг зөвшөөрөх үү?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} сайтын мессеж"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site} сайтад нэвтрэх"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Энэ хуудаснаас гарах уу?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site} сайтад өөр апп нээхийг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site} сайтад түр санах ойг уншихыг зөвшөөрөх үү?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Өнгө сонгох"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Цаг сонгох"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Сар сонгох"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Долоо хоног сонгох"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Огноо сонгох"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Энэ хуудас гэнэт зогслоо"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Нууц үг"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Таны оруулсан зүйл шифрлэгдэхгүй. Сүлжээнд байгаа бусад хүн унших боломжтой."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Таны хийсэн өөрчлөлт хадгалагдахгүй байж магадгүй."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Бусад хуудсанд нөлөөлөхгүй."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Үлдэх"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "Гарах"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "{site} сайтаас татсан"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Эх сурвалж: {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Дэмжигддэг файл"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Веб хөдөлгүүр гэнэт зогслоо."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Энэ хуудсыг харуулах боломжгүй"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Энэ вебсайт {site} руу чиглүүлж байгаа бөгөөд түүнийг энд нээх боломжгүй."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” гэж вебээс хайх"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Хөтчийн хөдөлгүүр хэд хэдэн удаа гэнэт зогслоо."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Энэ хаягийг энд нээх боломжгүй."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Холбоосыг хөтчид нээх"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Холбоосыг хуулах"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Холбоосыг өөр нэрээр хадгалах…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Зургийг өөр нэрээр хадгалах…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Зургийг хуулах"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Таамаг олдсонгүй"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Зөв бичгийг сурах"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Зөв бичгийн алдааг үл тоох"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Бичих хэрэгсэл ашиглах текстээ сонгоно уу."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Текст сонгоогүй байна"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Шинэ текстийг хуулах"
