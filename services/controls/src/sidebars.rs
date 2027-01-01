@@ -614,7 +614,7 @@ impl Side {
             shield.push(Prop::val("events", "scroll"));
             em.upsert("view", &self.part("shield"), &shield)?;
             match &self.tabs {
-                Some(tabs) => tabs.draw(em, &self.prefix, false),
+                Some(tabs) => tabs.draw(em, &self.prefix, self.native.tabs),
                 None => Ok(()),
             }
         })

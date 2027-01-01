@@ -1950,7 +1950,7 @@ mod tests {
     fn pictures_fit() {
         for (width, count) in [(300.0, 1), (800.0, 3), (1600.0, 40), (0.0, 2)] {
             let (wide, high) = picture((width, 600.0), count);
-            assert!(wide >= 1.0 && wide <= MOST, "{wide}");
+            assert!((1.0..=MOST).contains(&wide), "{wide}");
             assert!(wide <= width.max(1.0) && high.is_finite());
         }
         assert_eq!(
