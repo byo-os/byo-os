@@ -531,12 +531,12 @@ fn shadows_are_crisp_with_few_colors() {
 }
 
 #[test]
-fn bubbles_have_a_line_of_dots_below() {
-    bubbles_have_dots(true);
-    bubbles_have_dots(false);
+fn bubbles_have_a_line_below() {
+    bubbles_have_a_line(true);
+    bubbles_have_a_line(false);
 }
 
-fn bubbles_have_dots(is_plain: bool) {
+fn bubbles_have_a_line(is_plain: bool) {
     let mut app = drawing(Software {
         paper: Some(Screen::Mono),
         is_plain,
@@ -548,7 +548,7 @@ fn bubbles_have_dots(is_plain: bool) {
              +view a class=\"absolute left-10 top-10 w-20 h-20 bg-white {class}\""
         )
     };
-    for (class, dots) in [("bubble", 1), ("bubble-0", 0)] {
+    for (class, line) in [("bubble", 2), ("bubble-0", 0)] {
         send(&mut app, &view(class));
         app.update();
         let picture = picture(&mut app);
@@ -557,12 +557,35 @@ fn bubbles_have_dots(is_plain: bool) {
             found.into_iter().filter(|is_black| *is_black).count()
         };
         // The box ends at 120, 120.
-        assert_eq!(black([(120, 80), (120, 81)]), dots, "{class}: right");
-        assert_eq!(black([(80, 120), (81, 120)]), dots, "{class}: below");
+        assert_eq!(black([(120, 80), (120, 81)]), line, "{class}: right");
+        assert_eq!(black([(80, 120), (81, 120)]), line, "{class}: below");
         assert_eq!(black([(121, 80), (121, 81)]), 0, "{class}: farther right");
         assert_eq!(black([(39, 80), (39, 81)]), 0, "{class}: left");
         check(&mut app, class);
     }
+}
+
+/// A faint outline would be a few dots, or nothing.
+#[test]
+fn dark_bubbles_have_an_outline() {
+    let mut app = drawing(Software {
+        paper: Some(Screen::Mono),
+        ..default()
+    });
+    send(
+        &mut app,
+        "+appearance look color-scheme=dark
+         +view w class=\"absolute left-0 top-0 w-full h-full bg-black\"
+         +view a class=\"absolute left-10 top-10 w-20 h-20 bg-zinc-900 border border-white/5 bubble\"",
+    );
+    app.update();
+    app.update();
+    let picture = picture(&mut app);
+    let is_white = |x: u32, y: u32| picture.row(y)[x as usize] == 0xffff_ffff;
+    let along = (50..110).filter(|y| is_white(40, *y)).count();
+    assert!(along >= 30, "{along}");
+    let inside = (45..115).flat_map(|y| (45..115).map(move |x| (x, y)));
+    assert_eq!(inside.filter(|(x, y)| is_white(*x, *y)).count(), 0);
 }
 
 #[test]

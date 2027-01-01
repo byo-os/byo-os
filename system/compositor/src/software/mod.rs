@@ -7,6 +7,9 @@ mod areas;
 #[cfg(not(feature = "gpu"))]
 mod cameras;
 pub mod collect;
+#[cfg(feature = "gpu")]
+pub mod gpu;
+pub mod live;
 pub mod output;
 pub mod painter;
 pub mod pictures;
@@ -101,10 +104,14 @@ impl Software {
             found = Some(Self::default());
         }
         if let Some(found) = &mut found {
-            // What is seen through glass would only be dirt, and nobody could say what letters on it look good in.
-            found.is_plain |= found.paper.is_some_and(|p| !p.is_smooth());
+            found.settle();
         }
         Ok(found)
+    }
+
+    /// With few colors, what is seen through glass would only be dirt, and nobody could say what letters on it look good in.
+    fn settle(&mut self) {
+        self.is_plain |= self.paper.is_some_and(|p| !p.is_smooth());
     }
 
     /// The renderer of Bevy, which doesn't look for a GPU then
@@ -127,9 +134,20 @@ impl Software {
         // Nobody would draw the picture that hides a change of the theme.
         app.world_mut().get_resource_or_init::<Cover>().is_off = true;
         crate::font::use_tuned(app.world_mut());
+        app.insert_resource(live::Started {
+            software: Some(self.clone()),
+        });
         app.insert_resource(self)
             .insert_non_send(painter)
             .add_systems(Last, painter::draw);
+    }
+
+    /// Have a GPU draw, from which all can be changed to this while it runs.
+    #[cfg(feature = "gpu")]
+    pub fn build_later(app: &mut App) {
+        app.init_resource::<live::Started>()
+            .add_systems(Last, painter::draw);
+        gpu::build(app);
     }
 }
 
@@ -151,6 +169,8 @@ pub fn screen(name: &str) -> Option<Option<Screen>> {
         "444" => Screen::Bits(4, 4, 4),
         "555" => Screen::Bits(5, 5, 5),
         "565" => Screen::Bits(5, 6, 5),
+        "color16" => Screen::Color(16),
+        "inks" => Screen::Inks(Inks::six()),
         _ => Screen::Inks(name.strip_prefix("inks:").and_then(Inks::parse)?),
     }))
 }

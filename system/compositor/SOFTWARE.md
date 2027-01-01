@@ -20,6 +20,30 @@ They work with `--headless`, screenshots, `virtual-screen` and `screen-copy`, to
 
 The compositor can also be built without any support for GPUs, and needs about half of the memory then, see [`MEMORY.md`](MEMORY.md).
 
+## While it runs
+
+Both what draws and the colors can be changed at any time, without starting anything again:
+
+```
+byo-settings write display renderer software
+byo-settings write display colors -string 256
+```
+
+`renderer` is `gpu`, `software`, `plain`, `direct` or `simple`, and `colors` is anything that `--colors` takes, or `all`. With `auto`, or without
+them, it is what the compositor was started with. Settings > Display has both. Fewer than 256 colors also turn off glass and blur.
+
+If it was started with a GPU, that stays open, and only shows the finished picture of the software. So every mode can be tried on any computer. Images
+and buffers that only the GPU has are read back once, or each time a program draws into them, which is slow for videos. Nothing shows HDR then. If it was
+started without a GPU, or has none, `gpu` is ignored.
+
+On a screen of our own that has a palette, [`--kms`](KMS.md) sets that to exactly the colors that the picture has.
+
+### What programs hear about it
+
+Each [`screen`](SCREENS.md) has `renderer` and `colors`, and changes when they do. Most programs only need
+[classes](THEME.md#classes-for-some-appearances-only) for it, such as `few-colors:border` or `software:shadow-none`, which follow by themselves. Those that
+draw their own pictures can ask `byo_kit::device::drawn()`.
+
 ## Composited or direct
 
 Usually, a view with opacity, a layer and so on has a picture of its own, which is then put into that of the screen. So it can have
@@ -78,7 +102,7 @@ without any, and what is different from what it is on stays so. With four grays 
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
 
 - Shadows aren't soft, as they would only be dirt. Things that are above others have one of every other pixel at the right and below, 4 pixels wide for
-  the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a single line of dots, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
+  the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a line of one pixel, which is gray if there is a gray and the appearance is light, or else black, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
 
 Gradients have all patterns, as one would see where they go from one to another otherwise. [Photos](#photos-and-videos) have none.
 

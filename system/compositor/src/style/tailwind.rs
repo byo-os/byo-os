@@ -65,6 +65,13 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "motion-safe" => !theme.has_reduced_motion,
             "phone" => theme.is_phone,
             "desktop" => !theme.is_phone,
+            "gpu" => !theme.drawn.is_software,
+            "software" => theme.drawn.is_software,
+            "flat" => theme.drawn.is_flat,
+            "eink" => theme.drawn.is_eink,
+            "few-colors" => theme.is_hard,
+            "gray" => theme.drawn.is_gray,
+            "mono" => theme.drawn.is_mono,
             _ => match around.applies(variant) {
                 Some(applies) => applies,
                 None => break,

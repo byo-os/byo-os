@@ -10,7 +10,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 use crate::looks::percent;
-use crate::parts::{card, select, slider_with_mark, wide_row};
+use crate::parts::{card, row, select, slider_with_mark, wide_row};
 use crate::screens::Displays;
 use crate::settings::Settings;
 
@@ -171,7 +171,63 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
             },
         );
         screens.draw_modes(settings, page);
+        draw_renderer(screens, settings, page);
         screens.draw_hdr(settings, page);
+    });
+}
+
+/// The names of what can draw, and of colors, as they are kept
+const RENDERERS: [(&str, &str); 5] = [
+    ("gpu", "Graphics Processor"),
+    ("software", "Software"),
+    ("plain", "Software, without Transparency"),
+    ("direct", "Software, without Compositing"),
+    ("simple", "Software, Simplified"),
+];
+const COLORS: [(&str, &str); 9] = [
+    ("auto", "Automatic"),
+    ("all", "Millions"),
+    ("565", "Thousands"),
+    ("256", "256"),
+    ("16", "16"),
+    ("cga", "4"),
+    ("gray16", "16 Grays"),
+    ("gray4", "4 Grays"),
+    ("mono", "Black and White"),
+];
+
+/// What draws everything, and how many colors it has. Both change at once.
+fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
+    let possible = screens.renderers();
+    if possible.is_empty() {
+        // The compositor doesn't know about it.
+        return;
+    }
+    let list = |all: &[(&str, &str)]| {
+        let lines: Vec<_> = all
+            .iter()
+            .map(|(key, name)| format!("{key}={name}"))
+            .collect();
+        lines.join("\n")
+    };
+    let mut all = vec![("auto", "Automatic")];
+    let known = RENDERERS
+        .iter()
+        .filter(|(key, _)| possible.iter().any(|p| p == key));
+    all.extend(known);
+    let chosen = |key: &str, all: &[(&str, &str)]| {
+        let own = settings.get(key);
+        let known = all.iter().find(|(key, _)| *key == own);
+        known.map_or("auto".to_owned(), |(key, _)| (*key).to_owned())
+    };
+    let now = chosen("display-renderer", &all);
+    row("display-renderer-r", "Rendering", "", page, |page| {
+        select("opt-display-renderer", &list(&all), &now, page);
+    });
+    let now = chosen("display-colors", &COLORS);
+    let about = "Show everything with fewer colors";
+    row("display-colors-r", "Limit colors", about, page, |page| {
+        select("opt-display-colors", &list(&COLORS), &now, page);
     });
 }
 

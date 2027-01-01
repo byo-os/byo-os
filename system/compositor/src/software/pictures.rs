@@ -1,6 +1,6 @@
 //! The pictures that are drawn, and the numbers of those that are drawn into.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use bevy::asset::AssetId;
@@ -21,6 +21,8 @@ pub struct Pictures {
     made: HashMap<AssetId<Image>, Pixels>,
     /// What is in one color, with pixels that are all or nothing, by how wide and high it is
     symbols: HashMap<(AssetId<Image>, UVec2), Option<Symbol>>,
+    /// Images that were asked for, but only a GPU has their pixels
+    pub missing: HashSet<AssetId<Image>>,
 }
 
 /// A symbol such as a magnifying glass, and where it is from the corner of its picture
@@ -49,8 +51,25 @@ impl Pictures {
         if let Some(made) = self.made.get(&image) {
             return Some(made.clone());
         }
+        let missing = &mut self.missing;
         let known = self.converted.entry(image);
-        known.or_insert_with(|| convert(images.get(image)?)).clone()
+        let found = known.or_insert_with(|| {
+            let source = images.get(image)?;
+            if source.data.is_none() {
+                missing.insert(image);
+            }
+            convert(source)
+        });
+        found.clone()
+    }
+
+    /// Someone else has its pixels now.
+    #[cfg(feature = "gpu")]
+    pub fn found(&mut self, image: AssetId<Image>, pixels: Pixmap) {
+        self.is_other(image);
+        let is_opaque = pixels.is_opaque();
+        let pixels = Some((Arc::new(pixels), is_opaque));
+        self.converted.insert(image, pixels);
     }
 
     /// A picture in one color as whole pixels, if it is small and has only one. Smooth edges would be dots with few colors.

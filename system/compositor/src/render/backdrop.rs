@@ -17,6 +17,7 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;
 
 use bevy::asset::{embedded_asset, load_embedded_asset};
+use bevy::camera::NormalizedRenderTarget;
 use bevy::core_pipeline::FullscreenShader;
 use bevy::core_pipeline::{Core2d, Core2dSystems, Core3d, Core3dSystems, upscaling::upscaling};
 use bevy::ecs::schedule::ScheduleCleanupPolicy;
@@ -45,6 +46,7 @@ use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
 use super::turn::{self, TurnPipeline};
 use crate::screens::{Shows, ShowsPart};
+use crate::software::gpu::{Shown, upload};
 
 pub struct GroupPlugin;
 
@@ -100,7 +102,11 @@ impl Plugin for GroupPlugin {
                 Render,
                 (
                     move_group_views.in_set(RenderSystems::CreateViews),
-                    (prepare_blurs, prepare_reductions, mirror::prepare)
+                    (
+                        prepare_blurs,
+                        prepare_reductions.after(upload),
+                        mirror::prepare,
+                    )
                         .in_set(RenderSystems::PrepareResources),
                 ),
             )
@@ -493,10 +499,17 @@ fn init_reduce_pipeline(
 #[derive(Resource, Default)]
 struct Reductions(MainEntityHashMap<Reduction>);
 
+enum Source {
+    /// What the camera itself has drawn
+    Own,
+    Image(AssetId<Image>),
+    /// What was drawn without the GPU
+    Page(TextureView),
+}
+
 struct Reduction {
     pipeline: CachedRenderPipelineId,
-    /// Not what the camera itself has drawn
-    source: Option<AssetId<Image>>,
+    source: Source,
     /// Where to draw, if that isn't everywhere, and how
     parts: Vec<(Option<URect>, Buffer, Option<Turning>)>,
 }
@@ -513,7 +526,8 @@ struct Turning {
 fn prepare_reductions(
     mut reductions: ResMut<Reductions>,
     (drawings, presents): (Res<Drawings>, Res<Presents>),
-    views: Query<(&ExtractedView, &ViewTarget)>,
+    views: Query<(&ExtractedView, &ViewTarget, &ExtractedCamera)>,
+    pages: Option<Res<Shown>>,
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
     cache: Res<PipelineCache>,
@@ -524,7 +538,7 @@ fn prepare_reductions(
     ),
 ) {
     reductions.0.clear();
-    for (view, target) in &views {
+    for (view, target, info) in &views {
         let camera = view.retained_view_entity.main_entity;
         let Some(format) = target.out_texture_view_format() else {
             continue;
@@ -540,7 +554,17 @@ fn prepare_reductions(
             buffer.buffer().expect("just written").clone()
         };
         let reduction = drawings.0.get(&camera).and_then(Drawing::reduction);
+        let page = match &info.target {
+            Some(NormalizedRenderTarget::Window(window)) => {
+                pages.as_ref().and_then(|p| p.get(window.entity()))
+            }
+            _ => None,
+        };
         let (source, parts) = match (presents.0.get(&camera), reduction) {
+            _ if let Some(page) = page => {
+                let whole = (None, uniform(Vec2::ZERO, 1.0, 0.0), None);
+                (Source::Page(page.clone()), vec![whole])
+            }
             (Some(shows), _) => {
                 // The shader counts from the corner of the window.
                 let mut part = |p: &ShowsPart| {
@@ -556,10 +580,10 @@ fn prepare_reductions(
                     (Some(p.at), uniform(offset, p.ratio, p.most), None)
                 };
                 let parts = shows.parts.iter().map(&mut part).collect();
-                (Some(shows.image.id()), parts)
+                (Source::Image(shows.image.id()), parts)
             }
             (None, Some((offset, ratio))) => {
-                (None, vec![(None, uniform(offset, ratio, 0.0), None)])
+                (Source::Own, vec![(None, uniform(offset, ratio, 0.0), None)])
             }
             (None, None) => continue,
         };
@@ -593,9 +617,10 @@ fn reduce(
     ) else {
         return;
     };
-    let source = match reduction.source {
-        None => target.main_texture_view(),
-        Some(image) => match images.get(image) {
+    let source = match &reduction.source {
+        Source::Own => target.main_texture_view(),
+        Source::Page(page) => page,
+        Source::Image(image) => match images.get(*image) {
             Some(image) => &image.texture_view,
             None => return,
         },

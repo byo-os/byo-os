@@ -186,6 +186,7 @@ pub fn add_object_systems(app: &mut App) {
         (
             (
                 font::update_fonts,
+                crate::software::live::choose,
                 screens::arrange,
                 style::theme::update_theme,
                 style::theme::tell_theme,

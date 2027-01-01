@@ -19,6 +19,8 @@ use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
 use super::Software;
 use super::areas::Areas;
 use super::collect::{Kept, Parts, Placed, Target, collect};
+#[cfg(feature = "gpu")]
+use super::gpu::Pages;
 use super::output::Outputs;
 use super::pictures::{Pictures, bytes, unmultiplied};
 use super::present::Windows;
@@ -130,6 +132,17 @@ impl Painter {
         }
     }
 
+    /// The same for other colors or another way to draw, without forgetting what doesn't depend on that
+    pub fn changed(self, software: &Software) -> Self {
+        Self {
+            pictures: self.pictures,
+            sources: self.sources,
+            windows: self.windows,
+            drawn: self.drawn,
+            ..Self::new(software)
+        }
+    }
+
     /// What the main camera has drawn
     #[cfg(test)]
     pub fn picture(&self, main: Entity) -> Option<&Pixmap> {
@@ -149,7 +162,17 @@ pub fn draw(world: &mut World) {
 impl Painter {
     fn update(&mut self, world: &mut World) {
         self.notice(world);
+        #[cfg(feature = "gpu")]
+        let pages = world.get_resource::<Pages>().cloned();
+        #[cfg(feature = "gpu")]
+        for (image, pixels) in pages.iter().flat_map(Pages::take) {
+            self.pictures.found(image, pixels);
+        }
         let needs_frame = self.last.needs_frame(world);
+        #[cfg(feature = "gpu")]
+        if needs_frame && let Some(pages) = &pages {
+            pages.set_due();
+        }
         if self.later.is_some_and(|later| later <= Instant::now()) {
             (self.later, self.is_owed) = (None, true);
         }
@@ -163,7 +186,8 @@ impl Painter {
             .map(|drawn| pause.saturating_sub(drawn.elapsed()));
         let early = early.filter(|early| !early.is_zero());
         // These screens have a clock of their own, and whoever has them waits for it.
-        let early = early.filter(|_| is_ready.is_none() || self.is_eink);
+        let has_clock = is_ready.is_some() || has_gpu(world);
+        let early = early.filter(|_| !has_clock || self.is_eink);
         if needs_frame && is_ready == Some(false) {
             self.is_owed = true;
         }
@@ -227,7 +251,10 @@ impl Painter {
     fn frame(&mut self, world: &mut World) {
         let started = Instant::now();
         self.change_colors();
-        convert(world, &mut self.sources, &mut self.pictures);
+        // If there is a GPU, it does that, as only it can read all of them.
+        if !has_gpu(world) {
+            convert(world, &mut self.sources, &mut self.pictures);
+        }
         self.kept
             .clean(MOST_KEPT, |entity| world.get_entity(entity).is_ok());
         let cameras = self.cameras(world);
@@ -288,12 +315,34 @@ impl Painter {
         }
         self.take_screenshots(world, main);
         self.copy(world, main);
+        self.ask(world);
         crate::frame::answer_now(world);
         debug!(
             "{pixels} pixels: found after {collected:?}, drawn after {painted:?}, shown after {:?}",
             started.elapsed()
         );
     }
+
+    /// Have the GPU give us the pictures that only it has.
+    #[cfg(feature = "gpu")]
+    fn ask(&mut self, world: &mut World) {
+        let missing = std::mem::take(&mut self.pictures.missing);
+        let Some(pages) = world
+            .get_resource::<Pages>()
+            .filter(|_| !missing.is_empty())
+        else {
+            return;
+        };
+        let pages = pages.clone();
+        // These are made here.
+        let mut mirrors = world.query::<&Mirror>();
+        let own: HashSet<_> = mirrors.iter(world).map(|m| m.image.id()).collect();
+        pages.ask(missing.into_iter().filter(|image| !own.contains(image)));
+        pages.set_due();
+    }
+
+    #[cfg(not(feature = "gpu"))]
+    fn ask(&mut self, _: &mut World) {}
 
     /// The cameras that draw something, in the order in which they do it
     fn cameras(&mut self, world: &mut World) -> Vec<Seen> {
@@ -823,6 +872,17 @@ impl Painter {
             Some((&pixels.pixels, pixels.size()))
         });
     }
+}
+
+/// Whether there is a GPU that only shows what is drawn here
+fn has_gpu(world: &World) -> bool {
+    #[cfg(feature = "gpu")]
+    return world.contains_resource::<Pages>();
+    #[cfg(not(feature = "gpu"))]
+    return {
+        let _ = world;
+        false
+    };
 }
 
 fn plane(world: &World) -> Option<AssetId<Image>> {

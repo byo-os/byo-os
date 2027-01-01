@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 155] = [
+const LABELS: [(&str, &str); 157] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -243,6 +243,8 @@ const LABELS: [(&str, &str); 155] = [
     ("wallpapers-per-screen", "Wallpaper"),
     ("display-scale", "Scale"),
     ("display-rendering", "Fractional Scaling"),
+    ("display-renderer", "Rendering"),
+    ("display-colors", "Limit Colors"),
     ("display-hdr", "High Dynamic Range"),
     ("display-screens", "Displays"),
     ("dock-position", "Dock Position"),

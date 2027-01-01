@@ -154,6 +154,11 @@ A class can have what it depends on in front of it, or several of these:
 | `contrast-more:` | with `contrast=high` |
 | `motion-reduce:`, `motion-safe:` | with and without `reduced-motion` |
 | `phone:`, `desktop:` | on [phones](../../services/PHONES.md), and everywhere else. It is about the object, see [`SCREENS.md`](SCREENS.md#a-phone-among-them) |
+| `gpu:`, `software:` | with and without a [GPU](SOFTWARE.md) |
+| `flat:` | if nothing is blurred or mirrored behind glass |
+| `few-colors:` | if there are so few that edges aren't smooth and most colors are made of dots: less than 256, or less than 8 grays |
+| `gray:`, `mono:` | if there are only grays, and only two colors |
+| `eink:` | on e-ink, where nothing should move that doesn't have to |
 
 ```
 +view logo class="bg-white dark:bg-zinc-800 motion-safe:transition-all"

@@ -77,6 +77,8 @@ outside, such as those of QEMU, don't have the other one.
 | 1, 2 and 4 bits | no driver here has them | yes, also with each bit in a plane of its own, as on a VGA card (`vga16fb`, only on PCs and as root) |
 
 `depths` has those that the screen can really do. Most drivers of today only have 32 and 16. How pictures are made of few colors is in [`SOFTWARE.md`](SOFTWARE.md).
+`colors` of the domain `display` says how many everything is drawn with, if that should be less than the screen has. On a screen with a palette, that is
+set to these colors. What draws can be [changed while it runs](SOFTWARE.md#while-it-runs), but there is no GPU here.
 
 ## The console
 

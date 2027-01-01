@@ -101,7 +101,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 401] = [
+static KEYS: [Known; 403] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -442,6 +442,10 @@ static KEYS: [Known; 401] = [
         "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."),
     key("display", "rendering", "'mixed'", &["mixed", "composited"],
         "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."),
+    key("display", "renderer", "'auto'", &["auto", "gpu", "software", "plain", "direct", "simple"],
+        "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."),
+    key("display", "colors", "'auto'", &["auto", "all", "565", "555", "256", "64", "16", "cga", "gray16", "gray4", "mono"],
+        "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."),
     key("display", "hdr", "'off'", &["auto", "on", "off"],
         "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."),
     key("display", "screens", "[]", &[],

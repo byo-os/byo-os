@@ -636,10 +636,11 @@ impl Settings {
         let new = is_set.then(|| {
             let value = get(props, "value").unwrap_or_default();
             let kind = get(props, "type").and_then(kind_of);
-            // A text that looks like a number stays a text.
-            let kind = kind.or(old.map(|o| o.kind));
-            let default = || Setting::guess(get(&wish.props, "default").unwrap_or(value));
-            Setting::new(kind.unwrap_or_else(default), value)
+            let default = get(&wish.props, "default").map(Setting::guess);
+            // A text that looks like a number stays a text, also if someone has written it as a number elsewhere.
+            let kind = kind.or(default.filter(|kind| *kind == "string"));
+            let kind = kind.or(old.map(|o| o.kind)).or(default);
+            Setting::new(kind.unwrap_or_else(|| Setting::guess(value)), value)
         });
         let is_more = new.as_ref().is_some_and(|n| has_more(&n.value, &before));
         if key == ALLOWED && is_more && !is_of(id, &domain) {
@@ -967,6 +968,10 @@ mod tests {
             out.contains("dock:s value=64"),
             "that isn't a number: {out}"
         );
+        send("+setting p:colors domain=display key=colors default=auto");
+        let out = send(".set settings:display colors=256 .set p:colors value=mono");
+        assert!(out.contains("colors=mono"), "{out}");
+        send(".unset p:colors -setting p:colors");
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
         std::fs::remove_dir_all(folder).unwrap();

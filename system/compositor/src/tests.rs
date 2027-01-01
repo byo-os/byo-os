@@ -5000,8 +5000,10 @@ fn several_screens() {
     // Nothing is new about the first one.
     let told = output.take_now();
     assert_eq!(told.matches("+screen ").count(), 1, "{told}");
-    let second = "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" window";
+    let second =
+        "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" renderer=gpu";
     assert!(told.contains(second), "{told}");
+    assert!(told.contains(" colors=all window"), "{told}");
     let place = |app: &App, id: &str| {
         let middle = get::<bevy::ui::UiGlobalTransform>(app, id).translation;
         (middle, get::<ComputedNode>(app, id).size())

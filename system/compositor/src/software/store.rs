@@ -122,17 +122,22 @@ pub fn store(pixels: &[u32], x: usize, y: usize, format: Format, to: &mut [u8]) 
                 *to = ((r << (5 + greens) | g << 5 | b) as u16).to_le_bytes();
             }
         }
-        Format::Indexed8 | Format::Gray8 => {
-            for (to, (i, pixel)) in to[x..].iter_mut().zip(all) {
-                *to = number(pixel, format, dot(i));
-            }
+        _ => {
+            let numbers = all.map(|(i, pixel)| number(pixel, format, dot(i)));
+            put(numbers, x, format, to);
         }
+    }
+}
+
+/// The same with the numbers of colors, for formats that have these
+pub fn put(numbers: impl Iterator<Item = u8>, x: usize, format: Format, to: &mut [u8]) {
+    match format {
         Format::Packed {
             bits,
             is_high_first,
         } => {
             let bits = usize::from(bits);
-            for (i, pixel) in all {
+            for (i, number) in numbers.enumerate() {
                 let at = (x + i) * bits;
                 let shift = match is_high_first {
                     true => 8 - bits - at % 8,
@@ -140,13 +145,12 @@ pub fn store(pixels: &[u32], x: usize, y: usize, format: Format, to: &mut [u8]) 
                 };
                 let mask = (1_u8 << bits) - 1;
                 let byte = &mut to[at / 8];
-                *byte = *byte & !(mask << shift) | number(pixel, format, dot(i)) << shift;
+                *byte = *byte & !(mask << shift) | number << shift;
             }
         }
         Format::Planar4 => {
             let plane = to.len() / 4;
-            for (i, pixel) in all {
-                let number = number(pixel, format, dot(i));
+            for (i, number) in numbers.enumerate() {
                 let (at, bit) = ((x + i) / 8, 0x80 >> ((x + i) % 8));
                 for n in 0..4 {
                     let byte = &mut to[n * plane + at];
@@ -157,6 +161,7 @@ pub fn store(pixels: &[u32], x: usize, y: usize, format: Format, to: &mut [u8]) 
                 }
             }
         }
+        _ => to[x..].iter_mut().zip(numbers).for_each(|(to, n)| *to = n),
     }
 }
 

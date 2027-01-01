@@ -449,6 +449,12 @@ impl Displays {
         }
     }
 
+    /// What can draw everything, if the compositor says so
+    pub fn renderers(&self) -> &[String] {
+        let first = self.places.iter().find_map(|(key, _)| self.screen(key));
+        first.map_or(&[], |screen| &screen.renderers)
+    }
+
     /// How many pixels and colors each one shows, if that can be changed
     pub fn draw_modes(&self, settings: &Settings, page: &mut Page) {
         let all = Wanted::parse_all(settings.get(SETTING));

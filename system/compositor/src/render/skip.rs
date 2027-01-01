@@ -43,6 +43,8 @@ use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::screens;
 use crate::screenshot::{Parts, ScreenshotRequests};
+#[cfg(feature = "gpu")]
+use crate::software::{Software, gpu};
 use crate::wake::Waker;
 
 /// For how long something may be missing from the screen at most.
@@ -84,7 +86,11 @@ impl Plugin for SkipPlugin {
         {
             let mut last = Last::default();
             render_app.set_extract(move |world, render_world| {
-                if last.needs_frame(world) {
+                if world.contains_resource::<Software>() {
+                    // Everything has to be drawn once the GPU does it again.
+                    last = Last::default();
+                    gpu::extract(world, |world| extract(world, render_world));
+                } else if last.needs_frame(world) {
                     extract(world, render_world);
                 }
             });

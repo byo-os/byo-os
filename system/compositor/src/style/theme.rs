@@ -40,7 +40,9 @@ pub struct Theme {
     pub is_bare: bool,
     /// There are too few colors for smooth edges, so letters are made of whole pixels.
     pub is_hard: bool,
-    /// The same for text that is smaller than this, in pixels of the display, as someone wants that.
+    /// How everything is drawn
+    pub drawn: Drawn,
+    /// The same as [`Self::is_hard`] for text that is smaller than this, in pixels of the display, as someone wants that.
     smooth_from: f32,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
@@ -56,6 +58,49 @@ pub struct Theme {
     has_app_accents: bool,
     /// Which of those of the theme that is
     own_palette: Option<usize>,
+}
+
+/// What draws, and in which colors, for classes such as `mono:border-2`
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Drawn {
+    /// There is no GPU, or it isn't used.
+    pub is_software: bool,
+    /// Nothing is blurred or mirrored behind glass.
+    pub is_flat: bool,
+    pub is_eink: bool,
+    /// There are no colors, but only grays.
+    pub is_gray: bool,
+    /// There are only two colors.
+    pub is_mono: bool,
+}
+
+impl Drawn {
+    const USUAL: Self = Self {
+        is_software: false,
+        is_flat: false,
+        is_eink: false,
+        is_gray: false,
+        is_mono: false,
+    };
+
+    fn new(software: &Software) -> Self {
+        let is_gray = |color: u32| {
+            let [b, g, r, _] = color.to_le_bytes();
+            r == g && g == b
+        };
+        let is_gray = match software.paper {
+            Some(Screen::Mono | Screen::Gray(_)) => true,
+            Some(Screen::Inks(inks)) => inks.all().iter().all(|i| is_gray(i.color)),
+            _ => false,
+        };
+        Self {
+            is_software: true,
+            is_flat: software.is_plain || software.is_direct,
+            is_eink: software.is_eink,
+            is_gray,
+            is_mono: software.is_mono(),
+        }
+    }
 }
 
 /// When text has the `pixel-font` of a theme
@@ -82,6 +127,7 @@ const DEFAULT: Theme = Theme {
     is_still: false,
     is_bare: false,
     is_hard: false,
+    drawn: Drawn::USUAL,
     smooth_from: 0.0,
     is_phone: false,
     has_tool_names: false,
@@ -728,6 +774,7 @@ impl Theme {
             is_still: false,
             is_bare: false,
             is_hard: false,
+            drawn: Drawn::USUAL,
             smooth_from: match props.text_smoothing.as_deref() {
                 Some("off") => f32::INFINITY,
                 Some(size) => size.parse().unwrap_or(0.0),
@@ -807,6 +854,7 @@ pub fn update_theme(
         theme.is_light |= software.is_eink && last.is_none();
         theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks(_)));
         theme.is_hard = is_rough;
+        theme.drawn = Drawn::new(&software);
     }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;

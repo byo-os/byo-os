@@ -306,9 +306,99 @@ pub struct Screen {
     /// How many bits each pixel has, if that can be changed
     pub depth: Option<u32>,
     pub depths: Vec<u32>,
+    /// What draws: `gpu`, `software`, `plain`, `direct` or `simple`. See `SOFTWARE.md` of the compositor.
+    pub renderer: Option<String>,
+    /// All that someone could choose now
+    pub renderers: Vec<String>,
+    /// The name of the colors that everything is drawn with, such as `256`, see [`Colors::parse`]
+    pub colors: Option<String>,
+}
+
+/// How many colors there are, for those who want to draw something else with only a few
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Colors {
+    /// `u32::MAX` if it is all of them
+    pub count: u32,
+    /// There are only black, white and what is in between.
+    pub is_gray: bool,
+}
+
+impl Default for Colors {
+    fn default() -> Self {
+        Self {
+            count: u32::MAX,
+            is_gray: false,
+        }
+    }
+}
+
+impl Colors {
+    /// Reads what is in `colors` of a `screen`. What isn't known is as if it were all of them.
+    pub fn parse(name: &str) -> Self {
+        let of = |count, is_gray| Self { count, is_gray };
+        let number = |text: &str| text.parse::<u32>().ok();
+        match name {
+            "mono" => of(2, true),
+            "cga" => of(4, false),
+            "inks" => of(6, false),
+            "332" => of(256, false),
+            "444" => of(4096, false),
+            "555" => of(32_768, false),
+            "565" => of(65_536, false),
+            "8" | "16" | "64" | "256" => of(number(name).unwrap_or(u32::MAX), false),
+            _ => {
+                if let Some(count) = name.strip_prefix("gray").and_then(number) {
+                    return of(count, true);
+                }
+                if let Some(steps) = name.strip_prefix("color").and_then(number) {
+                    return of(steps.saturating_pow(3), false);
+                }
+                let Some(inks) = name.strip_prefix("inks:") else {
+                    return Self::default();
+                };
+                let mut all = inks.split(',').map(|ink| ink.trim_start_matches('#'));
+                let is_gray = |ink: &str| {
+                    let part = |at| ink.get(at..at + 2);
+                    part(0) == part(2) && part(2) == part(4)
+                };
+                let count = all.clone().count() as u32;
+                of(count, all.all(is_gray))
+            }
+        }
+    }
+
+    /// So few that there are no smooth edges, and most colors are a pattern of dots. That is what `few-colors:` is for.
+    pub fn is_few(self) -> bool {
+        self.count < if self.is_gray { 8 } else { 256 }
+    }
+
+    pub fn is_mono(self) -> bool {
+        self.count <= 2
+    }
 }
 
 impl Screen {
+    /// The colors that everything on it is drawn with
+    pub fn palette(&self) -> Colors {
+        self.colors
+            .as_deref()
+            .map(Colors::parse)
+            .unwrap_or_default()
+    }
+
+    /// Whether it is drawn without a GPU, so that large things that move are slow
+    pub fn is_software(&self) -> bool {
+        self.renderer.as_deref().is_some_and(|r| r != "gpu")
+    }
+
+    /// Nothing is blurred or mirrored behind glass.
+    pub fn is_flat(&self) -> bool {
+        matches!(
+            self.renderer.as_deref(),
+            Some("plain" | "direct" | "simple")
+        )
+    }
+
     /// The ID without the name of the compositor. Settings know it by this.
     pub fn key(&self) -> &str {
         self.id
@@ -372,6 +462,12 @@ impl Screen {
                     let all = value.unwrap_or_default().split_whitespace();
                     self.depths = all.filter_map(|d| d.parse().ok()).collect();
                 }
+                "renderer" => self.renderer = value.map(str::to_owned),
+                "renderers" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.renderers = all.map(str::to_owned).collect();
+                }
+                "colors" => self.colors = value.map(str::to_owned),
                 "headroom" => self.headroom = number().unwrap_or(1.0).max(1.0),
                 "gamut" => {
                     let wide = value.filter(|v| matches!(*v, "display-p3" | "bt2020"));
@@ -586,6 +682,35 @@ mod tests {
 
     fn at(places: &[Place]) -> Vec<(f64, f64)> {
         places.iter().map(|p| (p.x, p.y)).collect()
+    }
+
+    #[test]
+    fn how_many_colors() {
+        for (name, count, is_gray, is_few) in [
+            ("all", u32::MAX, false, false),
+            ("mono", 2, true, true),
+            ("gray4", 4, true, true),
+            ("gray16", 16, true, false),
+            ("color16", 4096, false, false),
+            ("16", 16, false, true),
+            ("256", 256, false, false),
+            ("565", 65_536, false, false),
+            ("inks:#000000,#ffffff,#ff8000", 3, false, true),
+            ("inks:#000000,#ffffff", 2, true, true),
+            ("something", u32::MAX, false, false),
+        ] {
+            let colors = Colors::parse(name);
+            assert_eq!(colors, Colors { count, is_gray }, "{name}");
+            assert_eq!(colors.is_few(), is_few, "{name}");
+        }
+        let mut screens = Screens::default();
+        let commands = "+screen c:a colors=mono renderer=plain renderers='gpu software plain'";
+        for command in crate::parser::parse(commands).unwrap() {
+            screens.apply(&command);
+        }
+        let screen = screens.iter().next().unwrap();
+        assert!(screen.palette().is_mono() && screen.is_software() && screen.is_flat());
+        assert_eq!(screen.renderers.len(), 3);
     }
 
     #[test]

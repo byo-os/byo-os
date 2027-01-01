@@ -21,6 +21,8 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `hdr-capable`, `hdr`, `headroom`, `gamut` | Whether it can show more than white, and does, see [`COLOR.md`](COLOR.md#what-programs-hear) |
 | `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
 | `mode`, `modes`, `depth`, `depths` | How many pixels and colors it shows, and could show. Only if that can be changed, see [`KMS.md`](KMS.md#screens) |
+| `renderer`, `renderers`       | What draws now, `gpu`, `software`, `plain`, `direct` or `simple`, and what [someone could choose](SOFTWARE.md#while-it-runs) |
+| `colors`                      | With how many colors: a name of [`--colors`](SOFTWARE.md#few-colors), or `all`. In Rust, `screen.palette()` has the number |
 | `paper`                       | The screen is e-ink, see [`SOFTWARE.md`](SOFTWARE.md#e-ink). Everything is light then, unless someone chooses dark |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows

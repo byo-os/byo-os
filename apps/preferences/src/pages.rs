@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 151] = [
+pub static SETTINGS: [Setting; 153] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -411,6 +411,8 @@ pub static SETTINGS: [Setting; 151] = [
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
     ("display", "display-mode-r", "Resolution", "display screen size pixels refresh rate hz mode"),
     ("display", "display-depth-r", "Colors", "display screen color depth bits 16 256 palette"),
+    ("display", "display-renderer-r", "Rendering", "gpu graphics processor card software hardware acceleration composited direct simple slow fast"),
+    ("display", "display-colors-r", "Limit colors", "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"),
     ("display", "display-hdr-r", "High dynamic range", "hdr brighter than white xdr edr wide gamut colors videos"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

@@ -140,6 +140,12 @@ If BYO/OS runs right on the computer and not in a window or with a graphics card
 
 Fewer colors are for old computers. What is in between is made of small dots then.
 
+## Choose how everything is drawn
+
+Everything is drawn by your graphics card if there is one. In [Display](byo-settings:display), Rendering lets the processor do it instead, for example if the graphics card has problems. “Software, without Transparency” and the ones below it are faster on slow computers.
+
+With Limit Colors, everything has only as many colors as old computers had, or is black and white. Both change at once, and nothing has to be restarted.
+
 ## See videos in high dynamic range
 
 If your display can show it, [Display](byo-settings:display) has High dynamic range. With Automatic, it is on while there is a video or picture that has it. Its bright parts are brighter than white then, and everything else stays as it is.

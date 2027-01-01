@@ -46,6 +46,22 @@ impl Screen {
             Screen::Indexed => true,
         }
     }
+
+    /// A gray in the middle that it really has, so that nothing has to be dots for it
+    pub fn gray(&self) -> Option<u32> {
+        const MIDDLE: u32 = 0xff80_8080;
+        match self {
+            Screen::Mono => None,
+            Screen::Inks(inks) => {
+                let mut all = inks.all().iter().map(|ink| ink.color);
+                all.find(|color| *color == MIDDLE)
+            }
+            // The next one of theirs is close enough.
+            Screen::Gray(count) | Screen::Color(count) => (*count > 2).then_some(MIDDLE),
+            Screen::Bits(r, g, b) => (r.min(g).min(b) > &1).then_some(MIDDLE),
+            Screen::Indexed => Some(MIDDLE),
+        }
+    }
 }
 
 /// The values of a channel
@@ -197,6 +213,17 @@ impl Paper {
 
     pub fn palette_mut(&mut self) -> Option<&mut Palette> {
         self.palette.as_mut()
+    }
+
+    /// All colors that there are, in the order of their numbers, if a palette could have them: at most 256
+    pub fn colors(&self) -> Vec<u32> {
+        let gray = |v: &u8| (u32::from(*v) * 0x01_0101) | 0xff00_0000;
+        match self.screen {
+            Screen::Mono | Screen::Gray(_) => self.ladders[0].values.iter().map(gray).collect(),
+            Screen::Inks(_) => self.inks.iter().map(|(ink, _)| *ink).collect(),
+            Screen::Indexed => (self.palette.iter().flat_map(Palette::colors)).collect(),
+            Screen::Color(_) | Screen::Bits(..) => Vec::new(),
+        }
     }
 
     /// The number of a color of the screen, as it has to be in its memory, for [`Layout::write`](crate::Layout::write)

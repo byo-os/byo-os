@@ -311,8 +311,9 @@ impl Paper {
                         | Look::Glyphs(_) => !is_letters,
                         _ => true,
                     };
-                    // A line of dots is only next to what it belongs to, such as the shadow of a button that one can see through.
-                    let is_line = other.dots.is_some() && matches!(other.look, Look::Border(_));
+                    // A line of dots, or at only some sides, is only next to what it belongs to, such as the shadow of a button that
+                    // one can see through.
+                    let is_line = matches!(&other.look, Look::Border(l) if other.dots.is_some() || l.widths.min_element() <= 0.0);
                     let can = can && !is_line;
                     can && other.bounds().touches(&bounds) && !other.hollow().contains(&bounds)
                 });

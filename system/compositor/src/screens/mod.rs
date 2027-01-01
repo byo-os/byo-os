@@ -22,6 +22,7 @@ mod turn;
 use std::collections::HashMap;
 
 use bevy::camera::ImageRenderTarget;
+use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
 use bevy::window::{Monitor, PrimaryWindow};
 use byo::screens::{self, Place, settle_apart};
@@ -50,6 +51,10 @@ use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::scale::{DisplaySettingsProps, MOST_PIXELS, Scale, whole};
+use crate::software::{
+    Software,
+    live::{Started, colors_name},
+};
 use crate::style::theme::{AppearanceProps, Made};
 use crate::tree::ByoNode;
 
@@ -532,6 +537,23 @@ struct Found {
     has_place: bool,
 }
 
+/// Whether everything is drawn without a GPU
+#[derive(SystemParam)]
+pub struct Ours<'w>(
+    Option<Res<'w, Software>>,
+    #[cfg(feature = "gpu")] Option<Res<'w, crate::software::gpu::Pages>>,
+);
+
+impl Ours<'_> {
+    /// There is a GPU, which still has to show it.
+    fn is_uploaded(&self) -> bool {
+        #[cfg(feature = "gpu")]
+        return self.0.is_some() && self.1.is_some();
+        #[cfg(not(feature = "gpu"))]
+        false
+    }
+}
+
 /// PostUpdate system: find out which screens there are, where they are, and how large everything on
 /// them is, before anything is laid out.
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
@@ -553,7 +575,7 @@ pub fn arrange(
     copies: Query<&output::CopyProps>,
     orientations: Query<(&OrientationProps, &Made)>,
     mut turns: ResMut<Turns>,
-    (device, lights): (Option<Res<RenderDevice>>, Res<Lights>),
+    (device, lights, ours): (Option<Res<RenderDevice>>, Res<Lights>, Ours),
     mut scale: ResMut<Scale>,
     mut screens: ResMut<Screens>,
     mut commands: Commands,
@@ -662,7 +684,10 @@ pub fn arrange(
                 cutout: None,
                 orientation: None,
                 turn: 0,
-                light: lights.of(*entity, hdr),
+                light: match ours.0 {
+                    Some(_) => Light::default(),
+                    None => lights.of(*entity, hdr),
+                },
             };
             found.push(Found {
                 screen,
@@ -801,7 +826,9 @@ pub fn arrange(
         new.iter().any(|s| s.id == without_client(of))
     };
     let has_copies = copies.iter().any(is_of_screen);
-    let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr;
+    let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr
+        // The GPU only shows a picture then, and the main camera has to leave the window to it.
+        || ours.is_uploaded();
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");
@@ -913,7 +940,7 @@ fn tell_screens(
     screens: Res<Screens>,
     windows: Query<(Option<&crate::native::WindowOf>, Option<&Abilities>), With<Window>>,
     follows: Option<Res<FollowsMonitors>>,
-    software: Option<Res<crate::software::Software>>,
+    (software, started): (Option<Res<Software>>, Option<Res<Started>>),
     nodes: Query<&ByoNode>,
     emitter: Option<Res<StdoutEmitter>>,
     mut told: Local<Vec<(String, Vec<Prop>)>>,
@@ -921,7 +948,14 @@ fn tell_screens(
     let Some(emitter) = emitter else {
         return;
     };
+    let software = software.as_deref();
     let is_paper = software.is_some_and(|s| s.is_eink);
+    let started = started.as_deref().cloned().unwrap_or_default();
+    let drawn = [
+        Prop::val("renderer", Software::name(software)),
+        Prop::val("renderers", Software::names(&started).join(" ")),
+        Prop::val("colors", colors_name(software.and_then(|s| s.paper))),
+    ];
     let now: Vec<(String, Vec<Prop>)> = screens
         .iter()
         .enumerate()
@@ -943,6 +977,7 @@ fn tell_screens(
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
             props.extend(screen.light.to_props());
             props.extend(is_paper.then(|| Prop::flag("paper")));
+            props.extend(drawn.clone());
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();

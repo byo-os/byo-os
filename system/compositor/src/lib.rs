@@ -208,8 +208,12 @@ pub fn main() {
         app.add_systems(Startup, setup_light)
             .add_systems(Update, update_effects);
     }
-    if let Some(software) = software {
-        software.build(&mut app);
+    match software {
+        Some(software) => software.build(&mut app),
+        #[cfg(feature = "gpu")]
+        None => software::Software::build_later(&mut app),
+        #[cfg(not(feature = "gpu"))]
+        None => {}
     }
     in_order::run_in_order(&mut app);
     app.run();

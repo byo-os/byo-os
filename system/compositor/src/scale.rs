@@ -40,6 +40,11 @@ pub struct DisplaySettingsProps {
     pub rendering: Option<String>,
     /// Whether screens show what is brighter than white: `on`, `auto` while there is a picture with it, or `off`
     pub hdr: Option<String>,
+    /// What draws: `gpu`, `software`, `plain`, `direct` or `simple`, see `SOFTWARE.md`. Otherwise, it is what the compositor was
+    /// started with.
+    pub renderer: Option<String>,
+    /// How many colors everything has, such as `256`, as in `--colors`
+    pub colors: Option<String>,
 }
 
 /// How many pixels there are for a logical one, in each direction

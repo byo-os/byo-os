@@ -728,7 +728,8 @@ the palette follows what is shown. Photos, videos and plain areas each get anoth
 for areas and `edges="inverted"` for lines. Letters of whole pixels are made from any font, also with a GPU if
 `text-smoothing` of `appearance` says so, and single ones can be drawn by hand, see
 [`TUNED.md`](assets/fonts/tuned/TUNED.md). A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
-[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). It can be built without the feature
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). What draws and how many colors there are can change
+while it runs (`renderer` and `colors` in the domain `display`). Each `screen` says so, and classes such as `few-colors:`, `mono:` and `software:` follow. It can be built without the feature
 `gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
 [`MEMORY.md`](system/compositor/MEMORY.md).
 

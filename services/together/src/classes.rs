@@ -72,7 +72,7 @@ static DOMAINS: [Domain; 65] = [
     domain("dictation", "language", "shortcut", "enabled engine model live-model address online-model allowed"),
     domain("dictionary", "", "", "order off"),
     domain("disk-usage", "size other-volumes view", "", ""),
-    domain("display", "", "", "scale rendering hdr screens"),
+    domain("display", "", "", "scale rendering renderer colors hdr screens"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
     domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),

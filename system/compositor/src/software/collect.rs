@@ -580,7 +580,8 @@ impl NodeItems<'_, '_, '_> {
             None => background,
         };
         // Without relief, nothing needs to know where the light is.
-        let relief = relief.filter(|_| !is_simple);
+        // With only black and white, it would be a few stray dots.
+        let relief = relief.filter(|_| !is_simple && !self.software.is_mono());
         if !background.is_fully_transparent() {
             let look = Look::Fill(Fill {
                 shape,
@@ -817,8 +818,8 @@ impl NodeItems<'_, '_, '_> {
         }
     }
 
-    /// A bubble is only a bit above what is around it, so with few colors it has a line of dots at the right and below. One can see
-    /// through bubbles, so nothing of it may be below them.
+    /// A bubble is only a bit above what is around it, so with few colors it has a thin line at the right and below: gray if there is
+    /// one, or else black. One can see through bubbles, so nothing of it may be below them.
     fn bubble_shadow(
         &mut self,
         stack: u32,
@@ -827,9 +828,12 @@ impl NodeItems<'_, '_, '_> {
         shape: RoundBox,
         clip: &Clip,
     ) {
-        if self.software.paper.is_none_or(|p| p.is_smooth()) {
+        let Some(paper) = self.software.paper.filter(|p| !p.is_smooth()) else {
             return;
-        }
+        };
+        // On something dark, gray would be a light from below.
+        let gray = Some(paper.gray()).filter(|_| crate::style::theme::current().is_light);
+        let color = gray.flatten().map_or(Vec4::W, byo_raster::decode);
         let wide = scale.round().max(1.0);
         let look = Look::Border(Border {
             shape: RoundBox {
@@ -838,14 +842,9 @@ impl NodeItems<'_, '_, '_> {
                 ..shape
             },
             widths: Vec4::new(0.0, 0.0, wide, wide),
-            colors: [Vec4::W; 4],
+            colors: [color; 4],
         });
-        let count = self.to.len();
         self.put((stack, order::SHADOW), place, clip, look);
-        let is_new = self.to.len() > count;
-        if let Some(new) = self.to.last_mut().filter(|_| is_new) {
-            new.item.dots = Some(1.0);
-        }
     }
 
     /// Without groups, a shadow of all that is drawn becomes one of the box.
@@ -908,7 +907,12 @@ impl NodeItems<'_, '_, '_> {
             }
         }
         let is_see_through = effects.bubble > 0.0 || effects.glass.is_some();
-        if is_see_through && !has_outline && lines.outer.is_none() && lines.inner.is_none() {
+        // The outlines of dark bubbles are so faint that nothing would be left of them with only black and white.
+        let is_faint = effects.bubble > 0.0
+            && self.software.is_mono()
+            && !crate::style::theme::current().is_light;
+        let has_outline = has_outline || lines.outer.is_some() || lines.inner.is_some();
+        if is_see_through && (!has_outline || is_faint) {
             let strength = if self.software.is_simple { 0.8 } else { 0.3 };
             let strength = strength * effects.bubble.clamp(0.5, 1.0);
             // With few colors, a fainter one would be dots, which are for those that can't be used.
