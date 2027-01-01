@@ -8,6 +8,7 @@ mod host;
 mod inbox;
 mod input;
 mod menus;
+mod pickers;
 mod resources;
 mod shot;
 mod surroundings;

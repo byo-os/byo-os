@@ -16,6 +16,7 @@ cargo build -p byo-host-gtk --features gtk
 | `element.rs`, `draw.rs`, `text.rs` | A widget for each element, which places what is in it, and draws itself with GSK |
 | `input.rs`, `keys.rs` | Pointers, fingers and keys |
 | `dialogs.rs` | Questions, and dialogs for choosing files |
+| `pickers.rs` | Dialogs for colors and fonts: `GtkColorDialog` and `GtkFontDialog`, which only say at the end what was chosen |
 | `menus.rs` | Menus, with what is in them as a `GMenu` and its actions |
 | `widgets/` | The controls, one file for each kind. `bars.rs` has the styles of toolbars and groups of buttons, and `source_item.rs` the rows of sidebars |
 | `shapes.rs`, `outlines.rs`, `props.rs`, `filters.rs` | What can be tested without a display |

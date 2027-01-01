@@ -27,11 +27,14 @@ use crate::{inbox, menus};
 pub use bars::{note, settle};
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 18] = [
+pub const TYPES: [&str; 21] = [
     "window",
     "menu",
     "alert",
     "file-dialog",
+    "color-dialog",
+    "font-dialog",
+    "font-family-dialog",
     "menu-button",
     "button",
     "checkbox",

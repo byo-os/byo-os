@@ -15,6 +15,7 @@ use byo_host_gtk::props::Props;
 use gtk::{gio, glib};
 
 use crate::inbox;
+use crate::pickers::{self, Picker};
 use crate::window::Window;
 
 /// What GTK calls it if someone closes a question without a button for that
@@ -36,6 +37,7 @@ struct Shown {
 enum What {
     Alert(Alert),
     Files(Rc<Files>),
+    Picker(Rc<Picker>),
 }
 
 impl Dialogs {
@@ -55,6 +57,12 @@ impl Dialogs {
                     window.let_go();
                 }
                 What::Files(Files::open(dialog, window))
+            }
+            kind if pickers::is_picker(kind) => {
+                if let Some(window) = window {
+                    window.let_go();
+                }
+                What::Picker(Picker::open(dialog, window))
             }
             _ => {
                 if let Some(window) = window {
@@ -92,6 +100,7 @@ impl Shown {
                 true
             }
             What::Files(files) => !files.is_over.get() && files.props == dialog.props,
+            What::Picker(picker) => picker.shows(dialog),
             What::Alert(_) => false,
         }
     }
@@ -105,11 +114,12 @@ impl Shown {
                 }
             }
             What::Files(files) => files.end(),
+            What::Picker(picker) => picker.end(),
         }
     }
 }
 
-fn tell(node: NodeId, event: &str, props: Vec<(String, String)>) {
+pub fn tell(node: NodeId, event: &str, props: Vec<(String, String)>) {
     inbox::push(Input::Widget {
         node,
         event: event.to_owned(),
