@@ -95,7 +95,6 @@ in
     };
     boot.kernelParams = [ "quiet" ];
     boot.consoleLogLevel = lib.mkDefault 3;
-    boot.initrd.verbose = lib.mkDefault false;
     system.nixos.distroName = lib.mkDefault branding.brand.NAME;
 
     fonts.packages = [ cfg.package ];
