@@ -15,6 +15,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `icon-theme`, `symbol-theme` | other [themes](#themes) for this one, to show what they look like |
 | `app-icon-shape` | another [shape](#shapes) for this one |
+| `tile`, `background` | it [looks like that of an app](#icons-that-look-like-those-of-apps), and the color behind it |
 | `hidden` | |
 
 ## Names
@@ -78,6 +79,12 @@ Phones have all icons in the same shape. People can have that, too, which is in 
   color of the icon if that can be seen well on it, or else a strong or dark one. Yellow and orange icons get the blue of the sky, as these would be brown.
 - An icon that is a tile already, with one color all around, only gets the other shape. Its own color goes up to the edges, whatever people have chosen.
 - Files, folders and symbols never have tiles, nor do windows whose app isn't known.
+
+### Icons that look like those of apps
+
+With `tile`, an `icon` is drawn as if it was that of an app: from the icon theme, also if it is a symbol, and on the tile that people have chosen, with
+`background` behind it instead of a color that is found. This is for icons of apps that change, see [`WIDGETS.md`](../widgets/WIDGETS.md#icons-of-apps).
+Here, `calendar:17+JUL` is a sheet of a calendar, too: that of the day from the set (`sf:17.calendar`), with the month written into its red bar (`calendar.rs`).
 
 ## Themes
 

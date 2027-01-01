@@ -3268,6 +3268,7 @@ dependencies = [
  "byo-kit",
  "tracing",
  "tracing-subscriber",
+ "ttf-parser",
 ]
 
 [[package]]

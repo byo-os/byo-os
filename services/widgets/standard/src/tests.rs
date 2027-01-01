@@ -139,6 +139,11 @@ fn calendars() {
         day.contains("content=31") && day.contains("content=1 "),
         "{day}"
     );
+    // The set has these, and only the month is written on them.
+    assert!(
+        day.contains("calendar:31+DEC") && day.contains("calendar:1+JAN"),
+        "{day}"
+    );
     let due = drawn(&mut calendar, &icon("reminders-icon"), &tree, &due);
     assert!(due.contains("due-count"), "{due}");
 }
@@ -164,7 +169,11 @@ fn what_the_weather_is_like() {
     );
     // Each hour has its own, so nobody has to be asked before.
     assert!(all.contains(&format!("at={}", NOW + 2 * 3600)), "{all}");
-    drawn(&mut forecast, &icon("icon"), &tree(""), &answer(props));
+    let icons = drawn(&mut forecast, &icon("icon"), &tree(""), &answer(props));
+    assert!(
+        icons.contains("name=sf:cloud.snow.fill") && icons.contains("background=\"#7f9cc4\""),
+        "{icons}"
+    );
     // Without a forecast, apps keep the icon that they have.
     let none = forecast.draw(&icon("icon"), &tree(""), &Vec::new());
     assert_eq!(none.entries(), "");

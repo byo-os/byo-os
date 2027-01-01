@@ -15,11 +15,13 @@ use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
 mod apps;
+mod calendar;
 mod list;
 mod tiles;
 mod tint;
 
 use apps::Apps;
+use tiles::{Shape, Tiles};
 use tint::Tint;
 
 /// So many pictures stay in memory that nobody shows now.
@@ -46,9 +48,18 @@ const LARGEST: u32 = 1024;
 const OPENING: Duration = Duration::from_secs(5);
 
 /// A name with its prefix, as in `sf:arrow.left`, how large it is on the screen, and whether it
-/// has the accent color. If it isn't from the themes that people have chosen, the names of others
-type Key = (String, u32, bool, Themes);
+/// has the accent color. If it isn't from the themes that people have chosen, the names of others, and what it is on if it is
+/// for an app
+type Key = (String, u32, bool, Themes, Option<Tile>);
 type Themes = [Option<String>; 2];
+
+/// An icon that looks like those of apps, with the `tile` of people
+#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+struct Tile {
+    /// Another one than that of people
+    shape: Option<String>,
+    background: Option<[u8; 3]>,
+}
 
 struct Known {
     /// `None` if there is no such icon
@@ -68,6 +79,7 @@ struct Shown {
     themes: Themes,
     /// Another shape of the tile of an app
     shape: Option<String>,
+    tile: Option<Tile>,
     class: String,
     is_hidden: bool,
 }
@@ -215,8 +227,12 @@ impl Icons {
                     self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
-                if self.apps.follow(props, is_patch) || has_themes {
+                let has_tiles = self.apps.follow(props, is_patch);
+                if has_tiles || has_themes {
                     self.apps.load_again();
+                }
+                if has_tiles && !has_themes {
+                    self.load_again(|key| key.4.is_some(), |shown| shown.tile.is_some());
                 }
                 let shape = get(props, "app-icon-shape").map(str::to_owned);
                 let shape = shape.or_else(|| (!is_patch).then(String::new));
@@ -236,7 +252,7 @@ impl Icons {
                 if self.tint != tint {
                     self.tint = tint;
                     self.load_again(
-                        |(_, _, has_accent, _)| *has_accent,
+                        |(_, _, has_accent, ..)| *has_accent,
                         |shown| shown.has_accent,
                     );
                 }
@@ -311,13 +327,19 @@ impl Icons {
             self.next += 1;
             self.next
         });
+        let shape = get(props, "app-icon-shape").map(str::to_owned);
+        let tile = has(props, "tile").then(|| Tile {
+            shape: shape.clone(),
+            background: get(props, "background").and_then(tiles::color_of),
+        });
         let shown = Shown {
             number,
             names: names_of(get(props, "name").unwrap_or_default()),
             size: size.unwrap_or(16u32).clamp(8, 512),
             has_accent: has(props, "accent"),
             themes: ["icon-theme", "symbol-theme"].map(|n| get(props, n).map(str::to_owned)),
-            shape: get(props, "app-icon-shape").map(str::to_owned),
+            shape,
+            tile,
             class: get(props, "class").unwrap_or_default().to_owned(),
             is_hidden: has(props, "hidden"),
         };
@@ -381,12 +403,12 @@ impl Icons {
                 Some(Found::Picture {
                     image,
                     is_shape,
-                    key: (name, ..),
+                    key: (name, .., tile),
                 }) => {
                     let mut props = vec![val("class", "w-full h-full"), image];
                     if is_shape {
                         props.push(val("background-image-color", color_of(&shown.class)));
-                    } else if is_symbol(&name) {
+                    } else if tile.is_none() && is_symbol(&name) {
                         props.push(val("background-image-key", key));
                     }
                     page.put("view", &id, &props);
@@ -430,6 +452,10 @@ impl Icons {
     fn find(&mut self, shown: &Shown) -> Option<Found> {
         self.clock += 1;
         let (size, has_accent) = (shown.size, shown.has_accent);
+        if let Some(tile) = &shown.tile {
+            let all = shown.names.join(" ");
+            return self.picture((all, size, false, shown.themes.clone(), Some(tile.clone())));
+        }
         let mut rest = shown.names.as_slice();
         while let [name, others @ ..] = rest {
             rest = others;
@@ -451,7 +477,7 @@ impl Icons {
                 return Some(Found::Picture {
                     image: image.prop("background-image"),
                     is_shape: false,
-                    key: (name.clone(), size, false, Themes::default()),
+                    key: (name.clone(), size, false, Themes::default(), None),
                 });
             }
             let mut all = name.clone();
@@ -464,7 +490,7 @@ impl Icons {
                 // Themes of others only know those.
                 all = names_joined(name, others);
             }
-            if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone())) {
+            if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone(), None)) {
                 return Some(found);
             }
         }
@@ -473,11 +499,17 @@ impl Icons {
 
     fn picture(&mut self, key: Key) -> Option<Found> {
         if !self.known.contains_key(&key) {
-            let (name, size, has_accent, themes) = &key;
+            let (name, size, has_accent, themes, tile) = &key;
             // Twice as large, for screens with a higher resolution
-            let (mut picture, is_monochrome) = icons::with_themes(themes, || {
-                (icons::by_name(name, size * 2), icons::is_monochrome())
-            });
+            let (mut picture, is_monochrome) = match tile {
+                Some(tile) => (
+                    on_tile(name, size * 2, themes, tile, self.apps.tiles()),
+                    false,
+                ),
+                None => icons::with_themes(themes, || {
+                    (icons::by_name(name, size * 2), icons::is_monochrome())
+                }),
+            };
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
             }
@@ -529,6 +561,43 @@ impl Icons {
             }
         }
     }
+}
+
+/// The first of some names as the icon of an app. It is one, so the theme for these counts, also for symbols: others have those
+/// in one color, and only know the names of `fd:`.
+fn on_tile(
+    names: &str,
+    size: u32,
+    themes: &Themes,
+    tile: &Tile,
+    mut tiles: Tiles,
+) -> Option<Picture> {
+    if let Some(shape) = &tile.shape {
+        tiles.shape = Shape::parse(shape);
+    }
+    let theme = themes[0].clone().unwrap_or_else(icons::chosen);
+    let is_ours = icons::is_our_theme(&theme);
+    let mut names: Vec<&str> = names.split(' ').collect();
+    if !is_ours {
+        names.sort_by_key(|n| !n.starts_with("fd:"));
+    }
+    let symbols = if is_ours {
+        theme.clone()
+    } else {
+        icons::USUAL.to_owned()
+    };
+    // What is behind it takes some of the space, but it should be sharp, too.
+    let large = size * 2;
+    let picture = icons::with_themes(&[Some(theme), Some(symbols)], || {
+        names
+            .into_iter()
+            .find_map(|name| match name.strip_prefix("calendar:") {
+                Some(day) => calendar::sheet(day, large),
+                // Newer themes only have those of one color, which are no icons for apps.
+                None => icons::by_name(name, large).filter(|p| is_ours || !p.is_one_color()),
+            })
+    });
+    Some(tiles.draw(picture?, tile.background, size))
 }
 
 type Answer = (Vec<Prop>, Option<File>);

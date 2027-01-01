@@ -30,6 +30,12 @@ fn sky(icon: &str) -> &'static str {
     }
 }
 
+/// The same in one color, for icons on tiles
+fn behind(icon: &str) -> &'static str {
+    let upper = sky(icon).split_once("from-[").map_or("", |(_, rest)| rest);
+    upper.split_once(']').map_or("", |(color, _)| color)
+}
+
 /// The weather as of an hour
 struct Then<'a> {
     at: i64,
@@ -306,7 +312,7 @@ impl Forecast {
         let mut all = Timeline::new();
         for then in times(ask, weather) {
             let class = format!("{} flex-col items-center justify-center", sky(then.icon));
-            all = all.at(then.at, &class, |page| {
+            all = all.icon(then.at, then.icon, behind(then.icon), &class, |page| {
                 page.symbol("icon", then.icon, 72, "");
                 page.text(
                     "temperature",
@@ -370,10 +376,15 @@ impl Provider for Forecast {
 
     fn draw(&mut self, ask: &Ask, _: &ObjectTree, answers: &Answers) -> Timeline {
         let weather = Weather::read(answers.first().map_or(&[], |a| a));
+        // Without any state, the service isn't there yet, such as right after the start.
+        let again = match &*weather.state {
+            "loading" | "" => 60,
+            _ => 1800,
+        };
         if ask.is_icon {
             return match weather.now {
                 // The usual icon stays.
-                None => Timeline::new(),
+                None => Timeline::new().reload(ask.now + again),
                 Some(_) => Self::icon(ask, &weather),
             };
         }
@@ -384,7 +395,6 @@ impl Provider for Forecast {
                 "trouble" => "The weather isn’t available",
                 _ => "Add a place in Weather",
             };
-            let again = if weather.state == "loading" { 60 } else { 1800 };
             let icon = "sf:cloud.sun.fill fd:weather-few-clouds";
             return look::nothing(ask.now, icon, words, APP).reload(ask.now + again);
         }

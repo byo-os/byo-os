@@ -354,6 +354,22 @@ fn icons_of_apps() {
     let out =
         t.send("+widget-content app-org_clocks:c icon-of=org_clocks entries='+text n content=3'");
     has_all(&out, &["+text b1-n content=3"]);
+    // It can be a picture that there is already, which byo-icons puts on a tile. What is drawn is only inside of it.
+    let out = t.send(
+        "@widget-content app-org_clocks:c entries='+entry e name=\"app:org_clocks sf:cloud.fill\" background=\"#102030\" { +text n content=4 }'",
+    );
+    has_all(
+        &out,
+        &[
+            "+icon b1-p name=sf:cloud.fill size=32 tile app-icon-shape=circle background=\"#102030\" {",
+            "+text b1-n content=4",
+        ],
+    );
+    // With nothing to show, the app has its usual icon again.
+    let out = t.send("@widget-content app-org_clocks:c entries=\"\"");
+    has_all(&out, &["-live-icon live-org_clocks"]);
+    let out = t.send("@widget-content app-org_clocks:c entries='+text n content=5'");
+    has_all(&out, &["+live-icon live-org_clocks for=org_clocks"]);
     let out = t.send("!change 0 live-icons value=false");
     has_all(&out, &["-live-icon live-org_clocks"]);
 }

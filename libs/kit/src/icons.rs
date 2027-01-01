@@ -36,6 +36,8 @@ const MAX_SIDE: u32 = 16384;
 /// The theme that people have chosen, or that of the system until someone says so
 static CHOSEN: RwLock<String> = RwLock::new(String::new());
 const DEFAULT: &str = "Nudge";
+/// Our own theme, which has everything
+pub const USUAL: &str = DEFAULT;
 
 /// The same for symbols, such as those in toolbars, which is a choice of its own
 static SYMBOLS: RwLock<String> = RwLock::new(String::new());
@@ -143,6 +145,11 @@ impl Index {
         });
         found.clone()
     }
+}
+
+/// Whether a theme for apps has symbols in the same style, in several colors
+pub fn is_our_theme(theme: &str) -> bool {
+    [DEFAULT, FLAT].contains(&theme)
 }
 
 /// Whether people have chosen symbols of one color, that of the text around them
