@@ -25,7 +25,3 @@ sizes = ["medium", "small", "large"]
 [[icon]]
 app = "byo-agenda"
 widget = "day-icon"
-
-[[icon]]
-app = "byo-reminders"
-widget = "reminders-icon"

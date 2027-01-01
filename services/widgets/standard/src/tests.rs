@@ -144,8 +144,6 @@ fn calendars() {
         day.contains("calendar:31+DEC") && day.contains("calendar:1+JAN"),
         "{day}"
     );
-    let due = drawn(&mut calendar, &icon("reminders-icon"), &tree, &due);
-    assert!(due.contains("due-count"), "{due}");
 }
 
 #[test]
